@@ -9,7 +9,7 @@ module.exports=function({OUT,root,FPS}){
   const cutB=heroT+heroDur-X1, endC=cutB+B_DUR-X2, total=endC+C_DUR;
   const shots=names.map((n,i)=>{const m=meta[n];return {t0:starts[i],items:m.items,asm:m.asm,switchT:starts[i]+m.switchFrame/FPS}});
   fs.writeFileSync(path.join(OUT,"audio.json"),JSON.stringify({total,shots,heroT,dropT,cutB,endT:endC,speed:SPEED,order:order.order,ms:order.ms}));
-  cp.execFileSync(process.env.PIPER_PY||"python3",[path.join(__dirname,"v3-audio.py"),path.join(OUT,"audio.json"),path.join(OUT,"audio.wav")],{stdio:"inherit"});
+  cp.execFileSync(process.env.PIPER_PY||"python3",[path.join(__dirname,process.env.AUDIO_PY||"v3-audio2.py"),path.join(OUT,"audio.json"),path.join(OUT,"audio.wav")],{stdio:"inherit"});
   const logo=path.join(root,"site/video/ebanist-logo-512.png"), F="/usr/share/fonts/opentype/inter/Inter-Bold.otf", FB="/usr/share/fonts/opentype/inter/Inter-Black.otf";
   const flash=`eq=brightness='0.34*exp(-(t-${dropT.toFixed(3)})*10)*gte(t,${dropT.toFixed(3)})':eval=frame`;
   const grade=`eq=contrast=1.14:saturation=1.1:gamma=0.93,colorbalance=rs=.04:gs=-.01:bs=-.04:rh=.05:bh=-.05,split[a1][b1];[b1]gblur=sigma=22,eq=brightness=-0.06:contrast=1.35[bl];[a1][bl]blend=all_mode=screen:all_opacity=.26,vignette=PI/3.6,noise=alls=7:allf=t,${flash}`;

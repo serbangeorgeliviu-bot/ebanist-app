@@ -13,7 +13,7 @@ fs.mkdirSync(path.join(OUT,"seq"),{recursive:true});
 const SHOTS=[
  {name:"a",cfg:"Base con ante 2.4",   asm:1900,cam:[.9,.30,1.55,.35,.26,1.7],hold:.45,hwS:1.35},
  {name:"b",cfg:"Base con cassetti 2.1",asm:1900,cam:[-.7,.32,1.5,-.25,.3,1.65],hold:.45,hwS:1.35},
- {name:"c",cfg:"Angolo a L (carosello) 1.5",asm:2100,cam:[.2,.42,1.25,.75,.38,1.4],hold:.45,hwS:1.45}];
+ {name:"c",cfg:"Colonna dispensa estraibile 3.4",asm:2300,cam:[.55,.22,1.3,.1,.2,1.45],hold:.45,hwS:1.6}];
 const XF=.35;  /* secunde de dizolvare solid → transparent */
 
 if(MODE==="mux"){ require("./v3-mux.cjs")({OUT,root,FPS}); process.exit(0); }
