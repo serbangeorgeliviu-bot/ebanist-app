@@ -50,15 +50,25 @@ while tk < DROP - .35:
     th = np.sin(2 * np.pi * (62 - 70 * tt) * tt) * np.exp(-tt * 14)
     add(th, tk, 0, .55 * (.55 + .45 * min(1, tk / DROP)))
     tk += iv; iv = max(.20, iv * .86)
-# --- 4. mici impacte de panouri care se așază (mai dese spre drop), pan aleator
-ts = .25
-while ts < DROP - .25:
+# --- 4. impacte sincronizate cu montajul REAL: piesa k aterizează la k*stag + dur (viewer3d.js asmItems); accent la fiecare schimbare de categorie
+order = m.get("order"); MS = m.get("ms")
+def click(ts_, pan, g, up=1.0):
     n = int(.12 * SR); tt = np.arange(n) / SR
-    clk = (np.sin(2 * np.pi * (rng.uniform(700, 1600) - 3000 * tt) * tt) * np.exp(-tt * 55) * .5
-           + rng.standard_normal(n) * np.exp(-tt * 120) * .25)
-    clk = onepole_lp(clk, np.full(n, rng.uniform(2500, 6000)))
-    add(clk, ts, rng.uniform(-.8, .8), .22 + .25 * (ts / DROP))
-    ts += max(.045, .34 * (1 - ts / DROP) ** 1.4 + .05)
+    clk = (np.sin(2 * np.pi * ((rng.uniform(700, 1600) * up) - 3000 * tt) * tt) * np.exp(-tt * 55) * .5 + rng.standard_normal(n) * np.exp(-tt * 120) * .25)
+    add(onepole_lp(clk, np.full(n, rng.uniform(2500, 6000))), ts_, pan, g)
+def thunk(ts_, g):
+    n = int(.22 * SR); tt = np.arange(n) / SR
+    th = np.sin(2 * np.pi * (140 - 220 * tt) * tt) * np.exp(-tt * 22) + .45 * onepole_lp(rng.standard_normal(n), np.full(n, 900)) * np.exp(-tt * 60)
+    add(th, ts_, 0, g)
+if order and MS:
+    n_it = len(order); total_ms = MS; dur = max(500, total_ms * .32); stag = (total_ms - dur) / max(1, n_it - 1)
+    land = [(k * stag + dur) / 1000 for k in range(n_it)]
+    for k in range(0, n_it, 4):                       # ~25 click-uri pe secundă, mai tari spre final
+        click(land[k], rng.uniform(-.8, .8), .10 + .22 * (land[k] / DROP), 1 + 1.3 * k / n_it)   # înălțimea crește pe măsură ce montajul urcă
+    for tb in np.arange(land[0], land[-1], .5):       # puls regulat (thud) sub ritmul de click-uri
+        thunk(tb, .30 + .30 * min(1, tb / DROP))
+    thunk(land[0], .6)
+click(.05, 0, .5); thunk(.04, .7)                      # clipul începe cu sunet din primul cadru
 # --- 5. tăcere scurtă înainte de drop (taie tot ce e aprins) — fereastra e deja goală între DROP-.17 și DROP
 # --- 6. DROP: sub-bas, impact zgomot, «braam» (două dinți de fierăstrău filtrați), flash de înalte
 n = int(3.2 * SR); tt = np.arange(n) / SR

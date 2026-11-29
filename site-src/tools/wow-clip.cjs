@@ -14,7 +14,8 @@ const CAM=JSON.parse(process.env.CAM||"null")||[[0,-1.05,.95,1.35],[3.5,-.55,.85
 if(MODE==="mux"){
   const meta=JSON.parse(fs.readFileSync(path.join(OUT,"meta.json"),"utf8")), n=fs.readdirSync(path.join(OUT,"seq")).length, durA=n/FPS, drop=meta.drop;
   const B_DUR=5.0, X1=.7, C_DUR=3.0, X2=.9, cutB=durA-X1, endC=cutB+B_DUR-X2, total=endC+C_DUR;
-  fs.writeFileSync(path.join(OUT,"audio.json"),JSON.stringify({drop,total,cutB,endT:endC}));
+  const ord=fs.existsSync(path.join(OUT,"order.json"))?JSON.parse(fs.readFileSync(path.join(OUT,"order.json"),"utf8")):null;
+  fs.writeFileSync(path.join(OUT,"audio.json"),JSON.stringify({drop,total,cutB,endT:endC,order:ord&&ord.order,ms:ord&&ord.ms}));
   cp.execFileSync(process.env.PIPER_PY||"python3",[path.join(__dirname,"wow-audio.py"),path.join(OUT,"audio.json"),path.join(OUT,"audio.wav")],{stdio:"inherit"});
   const logo=path.join(root,"site/video/ebanist-logo-512.png"), F="/usr/share/fonts/opentype/inter/Inter-Bold.otf", FB="/usr/share/fonts/opentype/inter/Inter-Black.otf";
   /* gradare: teal în umbre, cald în lumini, contrast, bloom, vignetă, granulație; flash scurt la drop */
@@ -25,7 +26,8 @@ if(MODE==="mux"){
    `color=c=0x05100c:s=1080x1920:r=${FPS}:d=${C_DUR+1}[bg]`,
    `[2:v]scale=300:-1,format=rgba[lg]`,
    `[bg][lg]overlay=(W-w)/2:690,drawtext=fontfile=${FB}:text='E B A N I S T':fontsize=64:fontcolor=white:x=(w-text_w)/2:y=1050,drawtext=fontfile=${F}:text='ebanist.com':fontsize=44:fontcolor=0x9be7b9:x=(w-text_w)/2:y=1150,fade=t=in:st=0:d=0.6,format=yuv420p[c]`,
-   `[a][b]xfade=transition=fade:duration=${X1}:offset=${cutB.toFixed(3)}[ab]`,
+   `[a][b]xfade=transition=fade:duration=${X1}:offset=${cutB.toFixed(3)}[ab0]`,
+   `[ab0]drawtext=fontfile=${FB}:text='E B A N I S T':fontsize=30:fontcolor=white@0.78:borderw=2:bordercolor=black@0.35:x=w-text_w-54:y=150:enable='lt(t,${endC.toFixed(3)})'[ab]`,
    `[ab][c]xfade=transition=fade:duration=${X2}:offset=${endC.toFixed(3)}[v]`];
   cp.execFileSync("ffmpeg",["-loglevel","error","-y","-framerate",String(FPS),"-i",path.join(OUT,"seq","f_%04d.jpg"),"-i",path.join(OUT,"gemini-reveal.mp4"),"-i",logo,"-i",path.join(OUT,"audio.wav"),
     "-filter_complex",fc.join(";")+`;[3:a]loudnorm=I=-14:TP=-1.0:LRA=11[aud]`,"-map","[v]","-map","[aud]","-t",total.toFixed(2),
@@ -56,6 +58,7 @@ const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.ur
  await pg.evaluate(()=>{VIEW.zoom=1.3;VIEW.pitch=.9});
  await pg.evaluate(([ms])=>GL3D.offlineBegin({w:1080,h:1920,bg:"dark",yaw:-1.05,ms,fps:24}),[ASM_MS]);
  const info0=await pg.evaluate(()=>GL3D.asmInfo&&GL3D.asmInfo()); console.log("elemente montaj:",info0&&info0.items);
+ if(process.env.ORDER_ONLY){fs.writeFileSync(path.join(OUT,"order.json"),JSON.stringify({items:info0.items,order:info0.order,ms:ASM_MS}));await pg.evaluate(()=>GL3D.offlineEnd());await b.close();srv.close();console.log("order.json scris");return}
  const camAt=t=>{const c=CAM;if(t<=c[0][0])return c[0].slice(1);for(let i=1;i<c.length;i++)if(t<=c[i][0]){const a=c[i-1],b2=c[i],k=(t-a[0])/(b2[0]-a[0]),s=k*k*(3-2*k);return [1,2,3].map(j=>a[j]+(b2[j]-a[j])*s)}return c[c.length-1].slice(1)};
  let i=0, asmEnd=null, t0=Date.now(); const maxN=Math.round((ASM_MS/1000+POST_S+1.5)*FPS);
  for(;i<maxN;i++){
