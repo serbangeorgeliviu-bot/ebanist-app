@@ -57,8 +57,12 @@ const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.ur
    return Object.keys(proj().configs).filter(n=>/pantry|3\.4|Colonna dispensa/i.test(n))},[PROJ,CFG]);
  console.log("module posibile:",names);
  const cfgName=PROJ.configs[CFG]?CFG:names[0];
- await pg.evaluate(cn=>{window.__cfg=JSON.parse(JSON.stringify(proj().configs[cn]));GL3D.render(window.__cfg,{explode:0});GL3D.set({mode:"real",hw:false,holes:false,dims:false,edges:false,warm:true,ledOn:true})},cfgName);
+ await pg.evaluate(cn=>{window.__cfg=JSON.parse(JSON.stringify(proj().configs[cn]));
+  /* aplicația re-desenează camera întreagă după setView: tăiem camera/cutiile din orice randare și o ținem pe corpul ales */
+  const r0=GL3D.render;GL3D.render=function(cfg,o){const o2=Object.assign({},o);delete o2.boxes;delete o2.room;delete o2.leds;return r0.call(this,window.__cfg,o2)};
+  GL3D.render(window.__cfg,{explode:0});GL3D.set({mode:"real",hw:false,holes:false,dims:false,edges:false,warm:true,ledOn:true})},cfgName);
  await pg.waitForTimeout(1500);
+ await pg.evaluate(([z,pt])=>{VIEW.zoom=z;VIEW.pitch=pt},[+(process.env.ZOOM||1.5),+(process.env.PITCH||.32)]);
  const nOff=await pg.evaluate(([ms])=>{const r=GL3D.offlineBegin({w:1080,h:1920,bg:"dark",yaw:-0.55,ms,fps:24});return r},[ASM_MS]);
  const info0=await pg.evaluate(()=>GL3D.asmInfo&&GL3D.asmInfo());
  console.log("offline",JSON.stringify(nOff),cfgName,"elemente montaj:",info0&&info0.items);
