@@ -8,17 +8,18 @@ const {chromium}=require("/opt/node22/lib/node_modules/playwright");
 const fs=require("fs"),path=require("path"),cp=require("child_process");
 const MODE=process.argv[2]||"layers", root=path.resolve(__dirname,"../.."), OUT=path.join(root,"vid-piano"), LY=path.join(OUT,"layers2"), FPS=24;
 fs.mkdirSync(LY,{recursive:true});
-const VODIR=process.env.VO_DIR||path.join(OUT,"vo2"), DUR=JSON.parse(fs.readFileSync(path.join(VODIR,"dur.json"),"utf8")), GAP=.20; let _t=.15;
+const VODIR=process.env.VO_DIR||path.join(OUT,"vo3"), DUR=JSON.parse(fs.readFileSync(path.join(VODIR,"dur.json"),"utf8")), GAP=.20; let _t=.15;
 const VO=DUR.map(d=>{const s=_t;_t+=d+GAP;return {start:+s.toFixed(3),dur:d}});
-const T_END=+(VO[4].start+VO[4].dur+.8).toFixed(2);
-const A0=0, B0=VO[1].start-.05, C0=VO[2].start-.05, D0=VO[3].start-.05, E0=VO[4].start-.05;
+const T_END=+(VO[VO.length-1].start+VO[VO.length-1].dur+.8).toFixed(2);
+const A0=0, B0=VO[1].start-.05, C0=VO[2].start-.05, D0=VO[3].start-.05, E0=VO[4].start-.05, F0=VO[5].start-.05;
 /* strat: a,b = interval; slide = urcă (px); ghost = doar pentru sunet (fără imagine) */
 const L=[
  {id:"a_tag",a:.20,b:B0},{id:"a_q",a:.12,b:B0},{id:"a_dim",a:2.2,b:B0,ghost:1},
  {id:"b_panel",a:B0,b:C0,slide:24},{id:"b_txt",a:B0+.15,b:C0},
  {id:"c_txt",a:C0,b:D0},{id:"c_stamp",a:C0+.95,b:D0,slide:0},
  {id:"d_top",a:D0,b:E0},{id:"d_phone",a:D0+.05,b:E0,ghost:1},{id:"d_warn",a:D0+1.5,b:E0,slide:30},
- {id:"e_txt",a:E0,b:T_END},{id:"e_web",a:E0+.5,b:T_END}];
+ {id:"e_txt",a:E0,b:F0},{id:"e_web",a:E0+.5,b:T_END},
+ {id:"f_cta",a:F0,b:T_END,slide:34},{id:"f_note",a:F0+1.6,b:T_END,slide:14}];
 if(MODE==="mux"){ muxAll(); process.exit(0); }
 
 (async()=>{
@@ -44,6 +45,8 @@ if(MODE==="mux"){ muxAll(); process.exit(0); }
   d_top:`<div style="position:absolute;left:0;right:0;top:0;height:230px;background:linear-gradient(rgba(5,16,12,.94),rgba(5,16,12,.78) 62%,rgba(5,16,12,0))"></div>`+W("Con Ebanist te lo dice",`top:70px;font-size:22px;font-weight:800;color:#fff`)+W("PRIMA.",`top:98px;font-size:50px;font-weight:900;color:#9be7b9;letter-spacing:-1px`),
   d_warn:`<div style="position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(rgba(5,16,12,0),rgba(5,16,12,.86) 55%)"></div><div style="position:absolute;left:0;right:0;top:520px;text-align:center;${FF}"><div style="display:inline-block;padding:9px 24px;border-radius:14px;background:${RED};color:#fff;font-weight:900;font-size:34px;letter-spacing:2px;box-shadow:0 10px 30px rgba(255,59,48,.5)">NON ENTRA</div><div style="margin-top:10px;font-weight:800;font-size:15px;color:#fff;${SH}">Blat 5001 mm  ›  pannello 4100 mm</div></div>`,
   e_txt:W("Tu non scopri il problema",`top:246px;font-size:27px;font-weight:800;color:#fff`)+W("DOPO<br>aver ordinato.",`top:286px;font-size:54px;font-weight:900;line-height:1;color:#9be7b9;letter-spacing:-1px`),
+  f_cta:W("E tu:",`top:130px;font-size:22px;font-weight:800;color:#f2d9a8`)+W("Qual è l'errore<br>più costoso",`top:166px;font-size:40px;font-weight:900;line-height:1.05;color:#fff;letter-spacing:-.5px`)+W("che hai scoperto <span style='color:#9be7b9'>DOPO</span>?",`top:262px;font-size:29px;font-weight:800;color:#fff`)+`<div style="position:absolute;left:0;right:0;top:340px;text-align:center;${FF}"><span style="display:inline-block;padding:11px 26px;border-radius:99px;background:rgba(155,231,185,.16);border:2px solid #9be7b9;color:#9be7b9;font-weight:900;font-size:22px;box-shadow:0 8px 26px rgba(155,231,185,.22)">Scrivilo nei commenti 👇</span></div>`,
+  f_note:W("Rispondo ai migliori con un video",`top:420px;font-size:15px;font-weight:700;letter-spacing:.3px;color:rgba(255,255,255,.78)`),
   e_web:`<div style="position:absolute;left:0;right:0;top:520px;display:flex;justify-content:center;align-items:center;gap:12px;${FF}"><img src="${logo}" style="width:38px;height:38px;border-radius:10px"><span style="font-weight:800;font-size:22px;color:#9be7b9;letter-spacing:.5px">ebanist.com</span></div>`
  };
  const wrap=(h,bg)=>`<!doctype html><html><body style="margin:0;width:432px;height:768px;overflow:hidden;position:relative;background:${bg||"transparent"}"><div style="position:absolute;inset:0">${h}</div></body></html>`;

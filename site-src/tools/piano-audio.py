@@ -33,6 +33,9 @@ place(fx, S["whoosh2"], a("d_top") - .15, .45)
 place(fx, S["k_impactGlass_light_000"], a("d_phone") + .5, .35, pitch=1.1)
 place(fx, S["k_impactGlass_light_000"], a("d_warn"), .5, pitch=.85); place(fx, S["k_impactMetal_light_000"], a("d_warn"), .5, pitch=.75); place(fx, S["k_impactWood_medium_000"], a("d_warn") + .05, .4, pitch=.7)
 place(fx, S["boom"], a("e_txt"), .38, pitch=.9, dur=1.4); place(fx, S["k_impactGlass_light_000"], a("e_web"), .4, pitch=1.0)
+if "f_cta" in ev:   # întrebarea finală: whoosh + «ping» de notificare, apoi încă unul la nota «rispondo ai migliori»
+    place(fx, S["whoosh1"], a("f_cta") - .1, .35); place(fx, S["k_impactGlass_light_000"], a("f_cta") + .3, .45, pitch=1.15)
+    if "f_note" in ev: place(fx, S["k_impactGlass_light_000"], a("f_note"), .3, pitch=1.4)
 vo = np.zeros((N, 2))
 for i, v in enumerate(VO):
     w = wave.open(os.path.join(vodir, f"l{i+1}.wav")); x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(float) / 32768
