@@ -10,7 +10,8 @@ const http=require("http"),fs=require("fs"),path=require("path"),cp=require("chi
 const MODE=process.argv[2]||"capture", root=path.resolve(__dirname,"../.."), OUT=path.join(root,"vid-piano"), SH=path.join(OUT,"shots"), LY=path.join(OUT,"layers"), FPS=24;
 fs.mkdirSync(SH,{recursive:true}); fs.mkdirSync(LY,{recursive:true});
 /* cronologie: replicile (durate reale după tăierea tăcerilor) cu pauze de 0,2 s */
-const VO_DUR=[4.534,2.888,3.135,4.362,2.835], GAP=.20; let _t=.15; const VO=VO_DUR.map(d=>{const s=_t;_t+=d+GAP;return {start:s,dur:d}});
+const VODIR=process.env.VO_DIR||path.join(OUT,"vo"), OUTNAME=process.env.OUTNAME||"ebanist-piano-it.mp4";
+const VO_DUR=fs.existsSync(path.join(VODIR,"dur.json"))?JSON.parse(fs.readFileSync(path.join(VODIR,"dur.json"),"utf8")):[4.534,2.888,3.135,4.362,2.835], GAP=.20; let _t=.15; const VO=VO_DUR.map(d=>{const s=_t;_t+=d+GAP;return {start:s,dur:d}});
 const T_END=+(VO[4].start+VO[4].dur+.7).toFixed(2);
 const A=[0,VO[1].start-.05], B=[VO[1].start-.05,VO[2].start-.05], C=[VO[2].start-.05,VO[3].start-.05], D=[VO[3].start-.05,VO[4].start-.05], E=[VO[4].start-.05,T_END];
 const L=[ /* id, de la, până la, urcă (px) */
@@ -20,7 +21,7 @@ const L=[ /* id, de la, până la, urcă (px) */
  {id:"d_top",a:D[0],b:D[1]},{id:"d_phone",a:D[0]+.05,b:D[1],slide:70},{id:"d_warn",a:D[0]+1.2,b:D[1],slide:30},
  {id:"e_txt",a:E[0],b:T_END},{id:"e_web",a:E[0]+.5,b:T_END}];
 const BG=[{id:"wood",a:0,b:D[0]},{id:"green",a:D[0],b:T_END}];
-if(MODE==="mux"){ require("./piano-mux.cjs")({OUT,LY,root,FPS,L,BG,T_END,VO}); process.exit(0); }
+if(MODE==="mux"){ require("./piano-mux.cjs")({OUT,LY,root,FPS,L,BG,T_END,VO,VODIR,OUTNAME}); process.exit(0); }
 
 const PROJ=JSON.parse(fs.readFileSync(path.join(root,"vid-boom/proj.json"),"utf8"));
 const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.url.split("?")[0]));if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,"index.html");
