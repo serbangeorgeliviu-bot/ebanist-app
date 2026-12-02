@@ -35,7 +35,7 @@ const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.ur
   await pg.evaluate(()=>{setView("nest");render&&render()}); await pg.waitForTimeout(3000);
   await pg.evaluate(()=>{document.querySelectorAll("*").forEach(e=>{const c=getComputedStyle(e);if(c.position==="fixed")e.style.display="none"});window.scrollTo(0,0)});
   const NF=Math.round(4.4*FPS);
-  const y1=await pg.evaluate(()=>{const w=document.querySelector(".nestwarn");return w?w.getBoundingClientRect().top+window.scrollY-120:0});
+  const y1=await pg.evaluate(()=>{const w=document.querySelector(".nestwarn");return w?w.getBoundingClientRect().top+window.scrollY-250:0});
   console.log("scroll fino a",y1);
   for(let i=0;i<NF;i++){ if(PROBE&&![0,NF>>1,NF-1].includes(i)) continue; const k=sm(Math.min(1,i/(NF*.55))), pulse=(Math.sin(i/NF*Math.PI*6)+1)/2;
     await pg.evaluate(([y,pl])=>{window.scrollTo(0,y);const w=document.querySelector(".nestwarn");if(w){w.style.boxShadow=`0 0 0 ${2+3*pl}px rgba(255,59,48,${.55+.4*pl}),0 0 ${12+26*pl}px rgba(255,59,48,${.35+.4*pl})`;w.style.transition="none"}},[y1*k,pulse]);
