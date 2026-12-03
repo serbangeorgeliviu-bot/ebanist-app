@@ -30,7 +30,19 @@ wood = [S["k_impactWood_light_000"], S["k_impactWood_medium_000"], S["k_impactPl
 veo = loadw(vp); bus_veo = np.zeros((N, 2)); bus_fx = np.zeros((N, 2)); FR = 1 / 24
 # 1) sunetul din Veo, tăiat pe aceleași fragmente ca imaginea (fade de 8 ms ca să nu clicăie)
 for p in tl["pieces"]:
-    place(bus_veo, veo, p["out"], 1.0, off=p["src"], dur=p["dur"], fade=.008)
+    place(bus_veo, veo, p["out"], p.get("gain", 1.0), off=p["src"], dur=p["dur"], fade=.008)
+# 1b) cant: scena din Veo are sunet slab și mai ales zumzet; adaug un șuier de adeziv (E1) și ticuri de așchii (E2), sincronizate cu imaginea
+def band_noise(d, lo, hi):
+    n = int(d * SR); sp = np.fft.rfft(rng.standard_normal(n)); f = np.fft.rfftfreq(n, 1 / SR); sp[(f < lo) | (f > hi)] = 0
+    y = np.fft.irfft(sp, n); return y / (np.abs(y).max() + 1e-9)
+for ex in tl.get("extras", []):
+    t0, d = ex["t"], ex["dur"]
+    if ex["type"] == "hiss":
+        nz = band_noise(d, 3000, 9000) * np.hanning(int(d * SR)) ** 0.6 * .10; place(bus_fx, np.stack([nz, nz * .9], 1), t0, 1.0, fade=.01)
+    elif ex["type"] == "chips":
+        for _ in range(int(d * 34)):
+            tt = t0 + rng.uniform(0, d); n = int(.012 * SR); nz = band_noise(.012, 2500, 10000)[:n] * np.exp(-np.arange(n) / SR * 260)
+            place(bus_fx, np.stack([nz, nz], 1), tt, rng.uniform(.10, .30), pan=rng.uniform(-.6, .6), fade=.0005)
 # 2) la fiecare tăietură: bas scurt + aer; sub loviturile mari: corp de impact
 for c in tl["cuts"]:
     thump(c, .30); place(bus_fx, S["whoosh1"], c - .06, .16, dur=.35)
