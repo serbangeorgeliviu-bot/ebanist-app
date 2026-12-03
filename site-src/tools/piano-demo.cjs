@@ -12,7 +12,7 @@ const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.ur
  const ctx=await b.newContext({viewport:{width:432,height:768},deviceScaleFactor:2.5});
  await ctx.addInitScript(()=>{try{localStorage.setItem("ebanist_lic",JSON.stringify({kind:"stripe",key:"comp_TESTTESTTESTTESTTESTTEST",status:"active",activated:true,checkedAt:Date.now()}))}catch(e){}});
  const pg=await ctx.newPage();pg.on("pageerror",e=>console.log("ERR",String(e).slice(0,200)));pg.setDefaultTimeout(300000);
- await pg.goto("http://localhost:8813/app/index.html?lang=it");await pg.waitForFunction(()=>window.MAT_LOADED===true);await pg.waitForTimeout(3000);
+ await pg.goto("http://localhost:8813/app/index.html?lang="+(process.env.DEMO_LANG||"it")+"");await pg.waitForFunction(()=>window.MAT_LOADED===true);await pg.waitForTimeout(3000);
  await pg.locator('#btnIntroGo').click({timeout:1500}).catch(()=>{});
  await pg.evaluate(([P])=>{closeSheets();const S=state.settings;S.matBody="antracite_storm_grey_19";S.matFront="blue_avio_23196mn_19";S.matBack="antracite_storm_grey_19";state.projects.push(P);state.activeId=P.id;persist()},[PROJ]);
  const sm=k=>k*k*(3-2*k);
@@ -31,7 +31,7 @@ const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.ur
     const src=await pg.evaluate(([y,p,z])=>GL3D.capture(window.__cfg,{w:1080,h:1920,edges:false,warm:true,led:true,yaw:y,pitch:p,zoom:z}).img,[L(0),L(1),L(2)]);
     fs.writeFileSync(path.join(dir,"f_"+String(i+1).padStart(4,"0")+".jpg"),Buffer.from(src.split(",")[1],"base64")); if(i%24===0)console.log("3d",i,"/",NF); }
  } else {
-  const dir=path.join(OUT,"demoui"); fs.rmSync(dir,{recursive:true,force:true}); fs.mkdirSync(dir,{recursive:true});
+  const dir=path.join(OUT,process.env.DEMO_LANG&&process.env.DEMO_LANG!=="it"?"demoui-"+process.env.DEMO_LANG:"demoui"); fs.rmSync(dir,{recursive:true,force:true}); fs.mkdirSync(dir,{recursive:true});
   await pg.evaluate(()=>{setView("nest");render&&render()}); await pg.waitForTimeout(3000);
   await pg.evaluate(()=>{document.querySelectorAll("*").forEach(e=>{const c=getComputedStyle(e);if(c.position==="fixed")e.style.display="none"});window.scrollTo(0,0)});
   const NF=Math.round(4.4*FPS);
