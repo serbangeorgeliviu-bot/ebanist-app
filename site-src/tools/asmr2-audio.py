@@ -1,0 +1,57 @@
+"""Sunetul clipului ASMR v2 (cinematic, dinamic): fragmentele de sunet NATIV din Veo, curățate, tăiate exact ca imaginea; peste ele, straturi de sound design:
+«thump» de bas scurt și o fâșie de aer la fiecare tăietură, corp de impact sub loviturile de îmbinare, riser care urcă sub dezvăluirea corpului, boom la intrarea aplicației,
+lovituri tactile sincronizate cu aterizarea reală a pieselor, «scan» + ping la modul transparent, ping final. Fără muzică și fără voce.
+Rulare: python asmr2-audio.py veo_clean.wav timeline.json out.wav   (mostre CC0 în SFX_DIR; surse în v3-audio2.py)"""
+import sys, os, json, wave
+import numpy as np
+SR = 48000; D = os.environ.get("SFX_DIR", "/tmp/sfx/fsd")
+vp, tp, out = sys.argv[1], sys.argv[2], sys.argv[3]
+tl = json.load(open(tp)); T = tl["T_END"]; N = int(SR * (T + 1.0)); rng = np.random.default_rng(21)
+def loadw(path):
+    w = wave.open(path); x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(float) / 32768
+    return x.reshape(-1, w.getnchannels()) if w.getnchannels() > 1 else np.stack([x, x], 1)
+def load(n): return loadw(os.path.join(D, n + ".wav"))
+def pitched(x, p):
+    if abs(p - 1) < 1e-3: return x
+    n = int(len(x) / p); idx = np.arange(n) * p; return np.stack([np.interp(idx, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1)
+def place(bus, x, t, g=1.0, pitch=1.0, pan=0.0, dur=None, off=0.0, fade=.004):
+    x = pitched(x, pitch); i0 = int(off * SR); x = x[i0:] if dur is None else x[i0:i0 + int(dur * SR)]
+    if len(x) == 0: return
+    f = min(int(fade * SR), len(x) // 2); x = x.copy()
+    if f: x[:f] *= np.linspace(0, 1, f)[:, None]; x[-f:] *= np.linspace(1, 0, f)[:, None]
+    s = int(t * SR)
+    if s >= N or s < 0: return
+    x = x[: N - s]; gg = np.array([1 - max(0, pan), 1 + min(0, pan)]) * g; bus[s:s + len(x)] += x * gg
+def thump(t, g=.3, f0=95, f1=46, d=.16):
+    n = int(d * SR); tt = np.arange(n) / SR; fr = f1 + (f0 - f1) * np.exp(-tt * 28)
+    s = np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.exp(-tt * 20); place(bus_fx, np.stack([s, s], 1), t, g, fade=.002)
+S = {k: load(k) for k in ["whoosh1", "whoosh2", "boom", "riser2", "drawer", "k_impactGlass_light_000", "k_impactMetal_light_000", "k_impactWood_light_000", "k_impactWood_medium_000", "k_impactPlank_medium_000", "k_forceField_000"]}
+wood = [S["k_impactWood_light_000"], S["k_impactWood_medium_000"], S["k_impactPlank_medium_000"]]
+veo = loadw(vp); bus_veo = np.zeros((N, 2)); bus_fx = np.zeros((N, 2)); FR = 1 / 24
+# 1) sunetul din Veo, tăiat pe aceleași fragmente ca imaginea (fade de 8 ms ca să nu clicăie)
+for p in tl["pieces"]:
+    place(bus_veo, veo, p["out"], 1.0, off=p["src"], dur=p["dur"], fade=.008)
+# 2) la fiecare tăietură: bas scurt + aer; sub loviturile mari: corp de impact
+for c in tl["cuts"]:
+    thump(c, .30); place(bus_fx, S["whoosh1"], c - .06, .16, dur=.35)
+for t in tl["punches"]:
+    place(bus_fx, S["boom"], t - .005, .34, dur=.45, fade=.001); thump(t, .38, 80, 40, .22)
+# 3) riser sub dezvăluire (vârful chiar la intrarea aplicației), apoi boom
+rs = tl["riserEnd"]; place(bus_fx, S["riser2"], rs - 1.7, .38, off=2.03, dur=1.7, fade=.01)
+place(bus_fx, S["boom"], rs, .50, dur=.7, fade=.001); thump(rs, .45, 70, 36, .3)
+# 4) aplicația: lovituri tactile sincronizate cu aterizarea reală a pieselor (k·stag + dur)
+sh = tl["app"]; n_it = max(1, sh["items"]); dur = max(500, sh["asm"] * .32); stag = (sh["asm"] - dur) / max(1, n_it - 1)
+for k in range(n_it):
+    ts = sh["t0"] + (k * stag + dur) / 1000 + FR
+    place(bus_fx, wood[k % 3], ts, rng.uniform(.75, 1.0), pitch=rng.uniform(.94, 1.06), pan=rng.uniform(-.55, .55))
+    if k % 3 == 2: place(bus_fx, S["k_impactMetal_light_000"], ts + .01, .28, pitch=rng.uniform(.95, 1.1), pan=rng.uniform(-.6, .6))
+    if k % 5 == 4: thump(ts, .18, 70, 44, .12)
+for ts in tl["switches"]:
+    place(bus_fx, S["k_forceField_000"], ts - .12, .30); place(bus_fx, S["k_impactGlass_light_000"], ts + .22, .30, pitch=.92); place(bus_fx, S["drawer"], ts + .05, .40, dur=1.1, pan=-.15)
+place(bus_fx, S["k_impactGlass_light_000"], tl["endT"] + .35, .30); thump(tl["endT"] + .02, .3)
+# 5) compresie ușoară pe întreg, ca să rămână clar și dinamic; limitare
+mix = bus_veo + bus_fx
+mx = np.abs(mix).max(); mix = mix / max(mx, 1e-9) * .93
+n_out = int(SR * T); mix = mix[:n_out] * np.clip((T - np.arange(n_out) / SR) / .5, 0, 1)[:, None]
+o = wave.open(out, "wb"); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((mix * 32767).astype(np.int16).tobytes()); o.close()
+print("audio", out, round(T, 1), "s")
