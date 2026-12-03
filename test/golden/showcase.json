@@ -8,7 +8,7 @@
   "hwLines": 50,
   "hwQty": 286,
   "hwFree": 10,
-  "netto": 4766.32,
+  "netto": 5458.32,
   "buildWarn": {
    "liftWarn:unv": 4,
    "cuWarn:forced": 1,
@@ -81,7 +81,7 @@
   "hwLines": 55,
   "hwQty": 236,
   "hwFree": 15,
-  "netto": 5073.82,
+  "netto": 5598.82,
   "buildWarn": {
    "slideWarn:noFormula": 1,
    "slideWarn:drawing": 1,
