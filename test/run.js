@@ -3073,9 +3073,9 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     const n0 = errs.length;
     await pg.evaluate(() => { closeSheets(); renderCatalog(); openSheet("shCatalog"); });
     await pg.waitForTimeout(300);
-    ok("Balamale+: catalogul are articolele celor 5 marci, cu prețul 0 de completat, iar Blum rămâne primul (selecția implicită)", await pg.evaluate(() => {
+    ok("Balamale+: catalogul are articolele celor 5 marci, cu preț orientativ estimat (D-198), iar Blum rămâne primul (selecția implicită)", await pg.evaluate(() => {
       const L = HWDB.cern, br = new Set(L.map(x => x.brand)), more = L.filter(x => x.more);
-      return more.length === 214 && ["Hettich", "Salice", "Grass", "Häfele", "Blum"].every(b => br.has(b)) && more.every(x => x.price === 0 && x.art) && !L[0].more && L[0].id === "blum_71b3550"; }));
+      return more.length === 214 && ["Hettich", "Salice", "Grass", "Häfele", "Blum"].every(b => br.has(b)) && more.every(x => x.price > 0 && x.est === 1 && x.art) && !L[0].more && L[0].id === "blum_71b3550"; }));
     ok("Balamale+: același id nu apare de două ori în lista de balamale", await pg.evaluate(() => new Set(HWDB.cern.map(x => x.id)).size === HWDB.cern.length));
     ok("Balamale+: fișa tehnică Hettich 8645i se deschide din Catalog (cu codul, graficul de numărare și nota 3D schematic)", await pg.evaluate(() => {
       state.settings.hwProd = Object.assign({}, state.settings.hwProd, { cern: "het_9071205", plate: null }); renderCatalog();
@@ -3257,7 +3257,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("U.17: catalog — push, sertare, suspendare, șine, alimentatoare, îmbinări noi, toate cu nume în cele 7 limbi", await pg.evaluate(() => {
       const L = ["it", "ro", "en", "fr", "de", "pl", "es"], cats = ["push", "pushd", "pushpsu", "susp", "suprail", "conn"];
       return cats.every(c => HWDB[c].length > 0) && HWDB.push.length >= 20 && HWDB.susp.length >= 20 && HWDB.pushd.length >= 20 && HWDB.conn.length >= 55 &&
-        cats.every(c => HWDB[c].filter(x => x.open).every(x => L.every(l => x.n[l] && x.n[l].length > 4) && x.price === 0)) &&
+        cats.every(c => HWDB[c].filter(x => x.open).every(x => L.every(l => x.n[l] && x.n[l].length > 4) && x.price > 0 && x.est === 1)) &&
         HWDB.conn.some(x => x.id === "het_rastex15_b24") && HWDB.conn.some(x => x.id === "haf_tab18_plug") && HWDB.conn.some(x => x.id === "kn_duo35_ml");
     }));
     ok("U.17: nimic dublat cu catalogul de dinainte (ids unice pe categorie); articolele vechi rămân", await pg.evaluate(() =>
@@ -3352,7 +3352,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("U.17: nume și texte traduse în toate limbile", await pg.evaluate(() => { const L = ["it", "ro", "en", "fr", "de", "pl", "es"], keep = state.lang;
       const k = L.every(l => { state.lang = l; return t("fCU") !== "fCU" && t("opsCornerNoDrill") !== "opsCornerNoDrill" && t("hwCorner") !== "hwCorner" && t("mCorner") !== "mCorner" && t("cuw_range") !== "cuw_range" && t("cuKind_blind") !== "cuKind_blind" && (l === "it" || elName("Fronte estraibile") !== "Fronte estraibile"); });
       state.lang = keep; return k; }));
-    ok("U.17: catalogul «Unități colț» are câte un articol pe unitate, cu preț de completat", await pg.evaluate(() => hwList("corner").length === 57 && hwList("corner").every(x => x.price === 0 && x.brand) && HW_CATS.some(c => c[0] === "corner")));
+    ok("U.17: catalogul «Unități colț» are câte un articol pe unitate, cu preț estimat", await pg.evaluate(() => hwList("corner").length === 57 && hwList("corner").every(x => x.price > 0 && x.est === 1 && x.brand) && HW_CATS.some(c => c[0] === "corner")));
     await pg.evaluate(() => { closeSheets(); setView("build"); buildCfg = { ...PRESETS.angolare, name: "Cu3", L: 1000, L2: 900, H: 800, corner: "dx", shelves: 2, doors: 2, cu: "hettich_salso" }; syncBuildForm(); drawPreview(); });
     await pg.waitForTimeout(250);
     ok("U.17: corp de colț — partea oarbă o dă colțul (rândul «lato cieco» ascuns), unitatea pe aripa A, aripa B neschimbată", await pg.evaluate(() => { const c = cfgFromForm(), b = buildModule(c), plain = buildModule({ ...c, cu: null });
@@ -3880,6 +3880,8 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       ok("H.4 " + label + ": «Preț și cod» pe cardul oricărui articol scrie în settings.hwOvr (aceeași casetă pe care o citește devizul), fără să schimbe implicitul", pk.vis && pe.price === 12.5 && pe.art === "XX-77" && pe.ovr === JSON.stringify({ price: 12.5, art: "XX-77" }) && pe.def === hid, JSON.stringify([pk, pe]));
       await P.evaluate(() => closeSheets()); await P.waitForTimeout(250);
       /* 5. filtrul din foaie: preț de completat */
+      /* filtrul lucrează pe articolele fără preț: cele estimate (D-198) se readuc aici la 0, ca la un catalog fără oferte */
+      await P.evaluate(() => { HWDB.cern.forEach(x => { if (x.more) { x.price = 0; x.est = 0; } }); _hwIdx = null; });
       await openCat(); await change("cern");
       const f1 = await P.evaluate(() => { const lab = document.getElementById("hxsNo0L").textContent, n = +(lab.match(/\((\d+)\)/) || [0, -1])[1];
         const ov = state.settings.hwOvr || {}, exp = hwIndex().filter(e => e.cat === "cern").filter(e => !((ov[e.id] && ov[e.id].price != null ? ov[e.id].price : e.price) > 0)).length;

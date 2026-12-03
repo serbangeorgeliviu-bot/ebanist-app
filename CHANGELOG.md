@@ -5,6 +5,16 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.122.0 — 3 decembrie 2026
+
+**Prețuri estimate pentru feroneria nouă din documente oficiale (D-198).**
+- Articolele generate din cataloagele producătorilor (balamale Hettich/Salice/Grass/Häfele, sisteme de sertar, push și suspendare, uși glisante și escamotabile, unități de colț) intrau cu preț 0, deci devizul ieșea sub preț. Acum fiecare are un preț **orientativ**, pe clasă de articol, în euro **cu TVA**, marcat „estimat” (`est:1`).
+- Cifrele sunt clase de piață din listări publice ale distribuitorilor (Würth, Ostermann, Blazic, Galaxus, Gamma Fittings, Quest Hardware, Rockler, SFS), citite pe 3.12.2026; nu sunt prețuri de listă ale producătorilor. Modulul pur `ebanist-price-hint.js`, aplicat o singură dată la încărcarea catalogului.
+- Un preț existent, un articol propriu (Catalog) sau prețul scris de utilizator nu se ating; prețul din Catalog câștigă mereu.
+- Nicio schimbare de geometrie, de distinctă sau de 3D. Test nou: `cd test && node --test price-hint.test.js`.
+
+---
+
 ## 5.121.0 — 27 noiembrie 2026
 
 **Navigare: cinci file în loc de șapte (D-197).**

@@ -3321,6 +3321,7 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-sliding-data.js"></script>
 <script src="./ebanist-sliding-i18n.js"></script>
 <script src="./ebanist-sliding.js"></script>
+<script src="./ebanist-price-hint.js"></script>
 <script src="./ebanist-ops.js"></script>
 <script src="./ebanist-hinges-data.js"></script>
 <script src="./ebanist-hinges.js"></script>
@@ -5166,6 +5167,8 @@ HWDB.corner=((typeof EBCornerData==="object"&&EBCornerData&&EBCornerData.units)|
   n:{it:u.name,ro:u.name,en:u.name,fr:u.name,de:u.name,pl:u.name,es:u.name},art:(u.codes&&u.codes[0]&&u.codes[0].code)||"\u2014",price:0,corner:1}));
 /* U.17 — sisteme glisante / escamotabile / aripă: câte un articol pe cod de comandă, din EBSlidingData (nume în 7 limbi; prețul se completează în Catalog) */
 HWDB.slide=(typeof EBSliding==="object"&&EBSliding&&EBSliding.catalogEntries)?EBSliding.catalogEntries():[];
+/* D-198: articolele generate din documente oficiale n-au preț de listă; primesc unul orientativ pe clasă (est:1, cu TVA), suprascriibil în Catalog (ebanist-price-hint.js) */
+if(window.EBPriceHint) EBPriceHint.apply(HWDB);
 function hwList(cat){ if(cat==="manS") cat="man"; const add=((state.settings||{}).hwAdd||[]).filter(x=>x.cat===cat);
   return add.length?(HWDB[cat]||[]).concat(add):(HWDB[cat]||[]); }
 function hwItem(cat){ const S=state.settings, id=(S.hwProd||{})[cat]||((HWDB[cat]||[])[0]||{}).id;
@@ -21467,12 +21470,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.121.0"; /* APP_VER-MARKER */
+const APP_VER="5.122.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v316";
+const SW_CACHE="ebanist-v317";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
