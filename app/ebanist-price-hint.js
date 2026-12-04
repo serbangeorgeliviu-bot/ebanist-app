@@ -98,6 +98,17 @@
     return p;
   }
 
+  /* glisierele: prețul estimat e pentru lungimea de referință de 450 mm; în sursele de distribuitori perechea de 600 mm costă cu ~30–40 % mai mult
+     decât cea de 300 mm. Factor liniar 0,75 (250 mm) … 1,25 (650 mm), numai pentru prețuri estimate (est:1). */
+  var NL_REF = 450;
+  function lengthFactor(nl) {
+    var v = +nl; if (!(v > 0)) return 1;
+    v = Math.max(250, Math.min(650, v));
+    return Math.round((0.75 + 0.5 * (v - 250) / 400) * 1000) / 1000;
+  }
+  /* lungimea nominală a glisierei unui corp: adâncimea corpului minus ~60 mm (fața, spatele, jocul), în intervalul 250–650 */
+  function nlOfDepth(depth) { var d = +depth; if (!(d > 0)) return NL_REF; return Math.max(250, Math.min(650, Math.floor((d - 60) / 50) * 50)); }
+
   function generated(e) { return !!(e && (e.more || e.open || e.slide || e.corner) && !e.custom); }
 
   function apply(db) {
@@ -112,5 +123,5 @@
     return n;
   }
 
-  return { RULES: RULES, CATS: CATS, hint: hint, apply: apply, generated: generated };
+  return { RULES: RULES, CATS: CATS, hint: hint, apply: apply, generated: generated, lengthFactor: lengthFactor, nlOfDepth: nlOfDepth, NL_REF: NL_REF };
 });

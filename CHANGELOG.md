@@ -5,6 +5,15 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.123.0 — 4 decembrie 2026
+
+**Prețul glisierei estimate urmează lungimea (D-199).**
+- La glisierele cu preț estimat (`est:1`), devizul înmulțește prețul cu un factor de lungime: 0,75 la 250 mm, 1 la 450 mm, 1,25 la 650 mm. Lungimea nominală se ia din adâncimea corpului minus ~60 mm.
+- Un preț scris de utilizator în Catalog (`hwOvr`) și articolele cu preț de catalog nu se ating.
+- Nicio schimbare de geometrie sau de distinctă. Testele: `cd test && node --test price-hint.test.js`.
+
+---
+
 ## 5.122.0 — 3 decembrie 2026
 
 **Prețuri estimate pentru feroneria nouă din documente oficiale (D-198).**

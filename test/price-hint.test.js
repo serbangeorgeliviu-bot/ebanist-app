@@ -64,3 +64,10 @@ test("clase: soft close costă mai mult decât închidere simplă; unghi mare ma
   assert.ok(P.hint("corner", { brand: "Kesseböhmer", n: { en: "LeMans II" } }) > P.hint("corner", { brand: "Häfele", n: { en: "Tikla table bracket" } }) * 10);
   assert.equal(P.hint("nimic", {}), null);
 });
+
+test("factorul de lungime: 0,75 la 250 mm, 1 la 450, 1,25 la 650; adâncimea corpului → lungimea nominală", () => {
+  assert.equal(P.lengthFactor(250), 0.75); assert.equal(P.lengthFactor(450), 1); assert.equal(P.lengthFactor(650), 1.25);
+  assert.equal(P.lengthFactor(100), 0.75); assert.equal(P.lengthFactor(900), 1.25); assert.equal(P.lengthFactor(0), 1); assert.equal(P.lengthFactor(null), 1);
+  assert.equal(P.nlOfDepth(560), 500); assert.equal(P.nlOfDepth(330), 250); assert.equal(P.nlOfDepth(900), 650); assert.equal(P.nlOfDepth(undefined), 450);
+  for (let n = 250; n < 650; n += 10) assert.ok(P.lengthFactor(n + 10) >= P.lengthFactor(n));
+});

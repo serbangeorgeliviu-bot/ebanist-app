@@ -16832,11 +16832,13 @@ function computeHardware(p,S,byModule){
     const c=cfgByMod(mod), id=c&&c.hwSel&&c.hwSel[HW_CAT_OF[k]];
     if(id){ const o=(selBy[k]=selBy[k]||{}); o[id]=(o[id]||0)+n; } };
   /* le guide si contano per articolo: ogni corpo usa quella del suo sistema */
-  const gBy={}, modsG={};
+  const gBy={}, modsG={}, gF={};
   const cfgOf=x=>{ const C=p.configs||{}, m=x.modulo||""; return C[x.gen]||C[m]||C[m.replace(/ [AB]$/,"")]||null; };
   const zBy={};
   const bumpG=(x,mod,n)=>{ bump(mod,"hwGuida",n); const c=cfgOf(x), id=guidaIdFor(c);
     gBy[id]=(gBy[id]||0)+n; if(byModule){ const o=(modsG[mod]=modsG[mod]||{}); o[id]=(o[id]||0)+n; }
+    /* D-199: prețul estimat al glisierei depinde de lungime; se ține suma ponderată a factorilor (lungimea ≈ adâncimea corpului − 60 mm) */
+    if(window.EBPriceHint) gF[id]=(gF[id]||0)+n*EBPriceHint.lengthFactor(EBPriceHint.nlOfDepth(c&&(c.P||c.depth)));
     /* le sponde del sistema, se non sono gia nel set della guida */
     const lat=drawSys((c&&c.drawerSys)||"legno").lat;
     if(lat){ bump(mod,"hwZarga",n); zBy[lat]=(zBy[lat]||0)+n; } };
@@ -16951,7 +16953,9 @@ function computeHardware(p,S,byModule){
   KEYS.forEach(k=>{
     /* guide di articoli diversi: una riga per articolo, ognuna col suo prezzo */
     if(k==="hwGuida"&&Object.keys(gBy).length){
-      Object.keys(gBy).forEach(id=>{ const prod=hwItemById("guida",id), price=prod?prod.price:(S[k]||0);
+      Object.keys(gBy).forEach(id=>{ const prod=hwItemById("guida",id); let price=prod?prod.price:(S[k]||0);
+        /* numai prețul estimat (est:1) și neschimbat de utilizator în Catalog (hwOvr) se ajustează după lungime */
+        if(prod&&prod.est&&gF[id]>0&&gBy[id]>0&&!((S.hwOvr||{})[id]&&(S.hwOvr[id].price!=null))) price=Math.round(price*(gF[id]/gBy[id])*100)/100;
         items.push({k,qty:gBy[id],price,tot:gBy[id]*price,prod}); });
       return;
     }
@@ -21470,12 +21474,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.122.0"; /* APP_VER-MARKER */
+const APP_VER="5.123.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v317";
+const SW_CACHE="ebanist-v318";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
