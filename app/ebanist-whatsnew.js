@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.123.1", date: "2026-12-05", t: {
+      en: { title: "Site mode in your language", items: ["The Site screens (Fitting, Handover, defects, signature) and two lines of the printed handover record always appeared in English. They now follow the app language."] },
+      ro: { title: "Modul Șantier, în limba ta", items: ["Ecranele Șantier (Montaj, Recepție, defecte, semnătură) și două rânduri din procesul-verbal tipărit apăreau mereu în engleză. Acum urmează limba aplicației."] },
+      it: { title: "Modo cantiere nella tua lingua", items: ["Le schermate Cantiere (Montaggio, Consegna, difetti, firma) e due righe del verbale stampato comparivano sempre in inglese. Ora seguono la lingua dell'app."] },
+      fr: { title: "Le mode chantier dans votre langue", items: ["Les écrans Chantier (Montage, Réception, défauts, signature) et deux lignes du procès-verbal imprimé s'affichaient toujours en anglais. Ils suivent maintenant la langue de l'application."] },
+      de: { title: "Baustellen-Modus in Ihrer Sprache", items: ["Die Baustellen-Ansichten (Montage, Abnahme, Mängel, Unterschrift) und zwei Zeilen des gedruckten Abnahmeprotokolls erschienen immer auf Englisch. Sie folgen jetzt der App-Sprache."] },
+      pl: { title: "Tryb budowy w Twoim języku", items: ["Ekrany trybu budowy (Montaż, Odbiór, wady, podpis) i dwa wiersze wydrukowanego protokołu zawsze były po angielsku. Teraz używają języka aplikacji."] },
+      es: { title: "El modo obra en tu idioma", items: ["Las pantallas de obra (Montaje, Entrega, defectos, firma) y dos líneas del acta impresa aparecían siempre en inglés. Ahora siguen el idioma de la app."] }
+    } },
     { v: "5.123.0", date: "2026-12-04", t: {
       en: { title: "Runner price follows the length", items: ["For drawer runners with an estimated price, the quote now scales with the drawer length (about −25 % at 250 mm to +25 % at 650 mm), taken from the unit's depth.", "A price you type in Catalog is never changed: it is used as written."] },
       ro: { title: "Prețul glisierei urmează lungimea", items: ["La glisierele cu preț estimat, devizul ține acum cont de lungimea sertarului (aproximativ −25 % la 250 mm, +25 % la 650 mm), luată din adâncimea corpului.", "Prețul scris de tine în Catalog nu se schimbă niciodată: se folosește așa cum l-ai scris."] },

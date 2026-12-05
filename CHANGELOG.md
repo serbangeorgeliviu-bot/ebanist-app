@@ -5,6 +5,15 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.123.1 — 5 decembrie 2026
+
+**Modul Șantier apare în limba aplicației (D-200).**
+- Ecranele Șantier (Montaj, Recepție, Defecte, semnătura, textul „recepție parțială”) ieșeau mereu în engleză, indiferent de limba aleasă: codul citea `window.state`, dar `state` e un `let` global, deci nu există pe `window`. Acum citește limba din `state` (cu cădere sigură pe engleză dacă lipsește).
+- Procesul-verbal tipărit: rândurile „Corpuri montate” și „Semnat de client pe șantier” urmează și ele limba (restul documentului era deja tradus).
+- Nicio schimbare de calcul, de distinctă sau de date. Test: `cd test && node --test site.test.js` (două verificări noi).
+
+---
+
 ## 5.123.0 — 4 decembrie 2026
 
 **Prețul glisierei estimate urmează lungimea (D-199).**

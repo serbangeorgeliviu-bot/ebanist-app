@@ -131,3 +131,13 @@ describe("recepția", () => {
     assert.strictEqual(s.defects.length, 1);
   });
 });
+
+describe("ecranul Șantier urmează limba aplicației (5.123.1)", () => {
+  const UI = fs.readFileSync(path.join(__dirname, "..", "app", "ebanist-site-ui.js"), "utf8");
+  test("nu citește window.state: `state` e un let, nu e pe window", () => {
+    assert.ok(!/window\.state/.test(UI), "window.state e mereu undefined pentru un `let` global");
+  });
+  test("st() citește limba din `state`, cu respingere sigură când lipsește", () => {
+    assert.match(UI, /typeof state !== "undefined" && state && state\.lang/);
+  });
+});

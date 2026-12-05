@@ -57,7 +57,7 @@ var S18 = {
 };
 
 function st(k, v) {
-  var o = S18[k] || {}, s = o[(window.state && state.lang) || "en"];
+  var o = S18[k] || {}, s = o[(typeof state !== "undefined" && state && state.lang) || "en"];
   if (s == null) s = o.en;
   if (s == null) s = k;
   if (v) for (var x in v) s = s.split("{" + x + "}").join(v[x]);
