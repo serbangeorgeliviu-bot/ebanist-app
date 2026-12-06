@@ -21,8 +21,9 @@ const spec = {
         { type: "n_cool", w: 600, opts: { cool: "wine_uc" }, up: { type: "w_open", opts: { h: 720 } } },
         { type: "b_drawers", w: 900, opts: { n: 3 }, up: { type: "w_door", opts: { h: 720 } } },
         { type: "b_sink", w: 1000, opts: { sink: "sink15" }, up: { type: "w_glass", opts: { h: 720 } } },
+        { type: "b_drawers", w: 400, opts: { n: 3 }, up: { type: "w_open", opts: { h: 720 } } },
         { type: "b_hobdr", w: 900, opts: { hob: "hob_ind90", n: 3 }, up: { type: "w_hoodspace", opts: { hood: "hood_chim90" } } },
-        { type: "b_drawers", w: 800, opts: { n: 3 }, up: { type: "w_door", opts: { h: 720 } } },
+        { type: "b_drawers", w: 400, opts: { n: 3 }, up: { type: "w_open", opts: { h: 720 } } },
         { type: "c_l", w: 900, opts: { mech: "carousel" }, up: { type: "w_corner", opts: { h: 720 } } }
       ]),
       w2: wall([

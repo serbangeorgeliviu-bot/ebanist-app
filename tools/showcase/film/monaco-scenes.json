@@ -62,21 +62,10 @@
       "Wall unit with doors 1.5 ↑"
      ],
      "t": [
-      1.6,
-      2.6,
-      4.0,
-      4.8
-     ]
-    },
-    {
-     "mods": [
-      "Wall unit with doors 1.8 ↑"
-     ],
-     "t": [
-      3.6,
+      1.4,
+      2.4,
       4.6,
-      6.0,
-      6.8
+      5.4
      ]
     },
     {
@@ -84,10 +73,21 @@
       "Glass-door wall unit 1.6 ↑"
      ],
      "t": [
-      2.6,
-      3.6,
+      2.4,
+      3.4,
       5.0,
       5.8
+     ]
+    },
+    {
+     "mods": [
+      "Blind corner wall unit 1.10 ↑"
+     ],
+     "t": [
+      3.6,
+      4.6,
+      6.0,
+      6.8
      ]
     }
    ]
@@ -225,7 +225,7 @@
     {
      "t": 0,
      "tgt": [
-      3000,
+      2900,
       650,
       450
      ],
@@ -236,7 +236,7 @@
     {
      "t": 6,
      "tgt": [
-      5100,
+      5300,
       650,
       450
      ],
@@ -251,8 +251,8 @@
       "Base unit with drawers 1.5"
      ],
      "t": [
-      0.8,
-      1.6,
+      0.6,
+      1.4,
       4.6,
       5.4
      ]
@@ -262,31 +262,42 @@
       "Sink base unit 1.6"
      ],
      "t": [
-      1.6,
-      2.4,
+      1.4,
+      2.2,
       4.8,
       5.6
      ]
     },
     {
      "mods": [
-      "Hob base unit (drawers) 1.7"
+      "Base unit with drawers 1.7"
      ],
      "t": [
-      2.4,
-      3.2,
+      2.2,
+      3.0,
       5.0,
       5.8
      ]
     },
     {
      "mods": [
-      "Base unit with drawers 1.8"
+      "Hob base unit (drawers) 1.8"
      ],
      "t": [
-      3.2,
-      4.0,
+      3.0,
+      3.8,
       5.2,
+      6.0
+     ]
+    },
+    {
+     "mods": [
+      "Base unit with drawers 1.9"
+     ],
+     "t": [
+      3.6,
+      4.4,
+      5.4,
       6.0
      ]
     }
@@ -322,7 +333,7 @@
    "open": [
     {
      "mods": [
-      "L-shaped corner (carousel) 1.9"
+      "L-shaped corner (carousel) 1.10"
      ],
      "t": [
       0.6,

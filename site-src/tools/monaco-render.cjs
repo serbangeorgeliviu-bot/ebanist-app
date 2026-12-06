@@ -11,13 +11,14 @@ const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.ur
  if(!fs.existsSync(f)){r.statusCode=404;return r.end()}
  /* numai în scriptul de film: cârlig de cameră liberă în copia servită a viewerului; fișierul din repo rămâne neschimbat */
  if(path.basename(f)==="viewer3d.js"){let t=fs.readFileSync(f,"utf8");const a="function focusBounds() {\n  const st = R.st;";if(!t.includes(a))throw new Error("viewer3d.js s-a schimbat: cârligul __CAMOV nu se poate pune");
-   t=t.replace(a,a+"\n  if (window.__CAMOV) { const o = window.__CAMOV; return { cx: o.tgt[0] * MM, cy: o.tgt[1] * MM, cz: o.tgt[2] * MM, rad: o.rad * MM, size: (R.full && R.full.size) || o.rad * MM }; }");
+   const mo="R.renderer.toneMappingExposure = m.exp;";if(!t.includes(mo))throw new Error("applyMood s-a schimbat");t=t.replace(mo,mo+"\n  if (window.__MOODFX) window.__MOODFX(R, m);");
+   t=t.replace(a,a+"\n  window.__R = R;\n  if (window.__CAMOV) { const o = window.__CAMOV; return { cx: o.tgt[0] * MM, cy: o.tgt[1] * MM, cz: o.tgt[2] * MM, rad: o.rad * MM, size: (R.full && R.full.size) || o.rad * MM }; }");
    r.setHeader("content-type","text/javascript");return r.end(t)}
  r.setHeader("content-type",{".html":"text/html",".js":"text/javascript",".json":"application/json",".css":"text/css",".svg":"image/svg+xml",".woff2":"font/woff2",".webp":"image/webp",".png":"image/png"}[path.extname(f)]||"application/octet-stream");fs.createReadStream(f).pipe(r)}).listen(0,async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROME_PATH||"/usr/bin/google-chrome",args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--no-sandbox"]});
  const ctx=await b.newContext({viewport:{width:960,height:540},deviceScaleFactor:1});
  await ctx.addInitScript(()=>{try{localStorage.setItem("ebanist_lic",JSON.stringify({kind:"stripe",key:"comp_TESTTESTTESTTESTTESTTEST",status:"active",activated:true,checkedAt:Date.now()}))}catch(e){}});
- const pg=await ctx.newPage();pg.on("pageerror",e=>console.log("ERR",String(e).slice(0,200)));pg.setDefaultTimeout(600000);
+ const pg=await ctx.newPage();pg.on("console",m=>{const t=m.text();if(/^FX/.test(t))console.log(t)});pg.on("pageerror",e=>console.log("ERR",String(e).slice(0,200)));pg.setDefaultTimeout(600000);
  await pg.goto(`http://127.0.0.1:${srv.address().port}/app/index.html?lang=en`);await pg.waitForFunction(()=>window.MAT_LOADED===true);await pg.waitForTimeout(2500);
  await pg.locator("#btnIntroGo").click({timeout:1500}).catch(()=>{});
  const P=JSON.parse(fs.readFileSync(PJ,"utf8"));
@@ -36,7 +37,7 @@ const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.ur
    const sv=proj().survey.walls,last=fr[fr.length-1],lw=+sv[sv.length-1].len;if(fr.length===sv.length&&lw>0){const e=toRoom(last,lw,0,0);floor.push([e.x,e.y])}
    window.__floor=floor;
    GL3D.set({mode:"real",hw:false,holes:false,dims:false,edges:false,open:false,explode:0});
-   const r0=GL3D.render;GL3D.render=function(cfg,o){return r0.call(this,cfg,Object.assign({},o,{boxes:window.__bx,room:{floor:window.__floor,tone:proj().floorTone},leds:roomLeds()}))};
+   const r0=GL3D.render;GL3D.render=function(cfg,o){return r0.call(this,cfg,Object.assign({},o,{boxes:window.__bx,room:{floor:window.__floor,tone:0xffffff},leds:roomLeds()}))};
    window.__cfg={matBody:state.settings.matBody,matFront:state.settings.matFront};
    window.__PM={}; window.__bx=roomBoxes();
    return n;
@@ -55,6 +56,8 @@ const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.ur
    return {tgt:[0,1,2].map(j=>lerp(a.tgt[j],c.tgt[j],k)),rad:lerp(a.rad,c.rad,k),yaw:lerp(a.yaw,c.yaw,k),pitch:lerp(a.pitch,c.pitch,k),zoom:1}; } } return keys[keys.length-1]; };
  const prog=(o,t)=>{ const [a,bb,c,d]=o.t; return t<=a?0:t<bb?ease((t-a)/(bb-a)):t<=c?1:t<d?1-ease((t-c)/(d-c)):0; };
  for(let i=0;i<2;i++){await pg.evaluate(()=>GL3D.capture(window.__cfg,{w:320,h:180,edges:false,warm:true,led:true}).img);await pg.waitForTimeout(2500)}
+ if(!process.env.NOFX){await pg.evaluate(()=>{window.__WT=JSON.parse(JSON.stringify(proj().worktops))});await pg.addScriptTag({path:path.join(__dirname,"monaco-roomfx.js"),type:"module"});await pg.waitForFunction(()=>window.__ROOMFX_OK===true);
+  for(let i=0;i<2;i++){await pg.evaluate(()=>GL3D.capture(window.__cfg,{w:320,h:180,edges:false,warm:true,led:true}).img);await pg.waitForTimeout(2000)}}
  for(const s of SCN.scenes){
   if(only.length&&!only.includes(s.name)) continue;
   const dir=path.join(OUTD,s.name); fs.rmSync(dir,{recursive:true,force:true}); fs.mkdirSync(dir,{recursive:true});
