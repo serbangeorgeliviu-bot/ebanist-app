@@ -10,7 +10,7 @@ const args = process.argv.slice(2);
 const which = (args.find(a => !a.startsWith("--")) || "all");
 const outDir = args.includes("--out") ? path.resolve(args[args.indexOf("--out") + 1]) : path.join(ROOT, "app", "demo");
 const write = !args.includes("--no-write");
-const IDS = ["living", "kitchen", "bedroom"].filter(id => which === "all" || which === id);
+const IDS = ["living", "kitchen", "bedroom", "monaco"].filter(id => which === id || (which === "all" && id !== "monaco"));
 exports.serve = () => new Promise(res => {
   const s = http.createServer((q, r) => {
     let f = path.join(ROOT, decodeURIComponent(q.url.split("?")[0])); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, "index.html");
