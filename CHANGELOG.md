@@ -5,6 +5,15 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.125.0 — 7 decembrie 2026
+
+**TVA pe feronerie: opțiune în Setări (D-201).**
+- Prețurile din Catalog sunt cu TVA (D-142), iar devizul adaugă TVA la sfârșit: feroneria era taxată de două ori. Setări → Prețuri: bifa nouă „Prețurile feroneriei includ TVA” scoate TVA din feronerie înainte de marjă și TVA. Implicit **debifată**: un proiect existent dă același deviz ca înainte.
+- Pe proiectul demo „Dormitor” (marjă 30 %, TVA 20 %): feroneria € 1.410,72 → 1.175,60; total cu TVA € 8.734,17 → 8.367,38 (−4,2 %).
+- Test nou: `cd test && node --test vatincl.test.js`.
+
+---
+
 ## 5.124.0 — 7 decembrie 2026
 
 **Proiecte ca tablou de bord și fundal 3D de studio (D-200).**

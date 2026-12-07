@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.125.0", date: "2026-12-07", t: {
+      en: { title: "VAT on hardware: new setting", items: ["Settings → Prices has a new option, \"Hardware prices include VAT\": the quote strips VAT out of the hardware before adding margin and VAT, so it is not charged twice.", "It is off by default: existing quotes do not change."] },
+      ro: { title: "TVA pe feronerie: setare nouă", items: ["În Setări → Prețuri e o bifă nouă, „Prețurile feroneriei includ TVA”: devizul scoate TVA din feronerie înainte de marjă și TVA, ca să nu fie taxată de două ori.", "Implicit e debifată: devizele existente nu se schimbă."] },
+      it: { title: "IVA sulla ferramenta: nuova impostazione", items: ["In Impostazioni → Prezzi c'è una nuova opzione, «I prezzi della ferramenta includono l'IVA»: il preventivo scorpora l'IVA dalla ferramenta prima di aggiungere margine e IVA, così non è conteggiata due volte.", "È disattivata di default: i preventivi esistenti non cambiano."] },
+      fr: { title: "TVA sur la quincaillerie : nouveau réglage", items: ["Réglages → Prix : nouvelle option « Les prix de la quincaillerie incluent la TVA » ; le devis retire la TVA de la quincaillerie avant d'ajouter marge et TVA, pour ne pas la compter deux fois.", "Désactivée par défaut : les devis existants ne changent pas."] },
+      de: { title: "MwSt. auf Beschläge: neue Einstellung", items: ["Einstellungen → Preise hat eine neue Option „Beschlagpreise enthalten MwSt.“: Das Angebot rechnet die MwSt. aus den Beschlägen heraus, bevor Marge und MwSt. aufgeschlagen werden, damit sie nicht doppelt anfällt.", "Standardmäßig aus: bestehende Angebote ändern sich nicht."] },
+      pl: { title: "VAT od okuć: nowe ustawienie", items: ["W Ustawienia → Ceny jest nowa opcja „Ceny okuć zawierają VAT”: wycena odlicza VAT od okuć przed dodaniem marży i VAT, żeby nie liczyć go dwa razy.", "Domyślnie wyłączona: istniejące wyceny się nie zmieniają."] },
+      es: { title: "IVA en la herrajería: nuevo ajuste", items: ["En Ajustes → Precios hay una nueva opción, «Los precios de la herrajería incluyen IVA»: el presupuesto quita el IVA de la herrajería antes de añadir margen e IVA, para no contarlo dos veces.", "Está desactivada por defecto: los presupuestos existentes no cambian."] }
+    } },
     { v: "5.124.0", date: "2026-12-07", t: {
       en: { title: "Projects as a dashboard", items: ["The Projects screen now opens with four figures: projects, total parts, how much is cut, and the value of signed quotes.", "Each project card shows its status (quoted, in progress, all cut) and appears with a short animation; on wide screens the cards sit in a grid.", "The 3D view has a softer studio backdrop behind the piece."] },
       ro: { title: "Proiecte ca tablou de bord", items: ["Ecranul Proiecte se deschide acum cu patru cifre: proiecte, piese în total, cât s-a debitat și valoarea ofertelor semnate.", "Fiecare card de proiect arată starea (ofertat, în lucru, totul debitat) și apare cu o scurtă animație; pe ecran lat, cardurile stau pe grilă.", "Vederea 3D are un fundal de studio mai blând în spatele piesei."] },
