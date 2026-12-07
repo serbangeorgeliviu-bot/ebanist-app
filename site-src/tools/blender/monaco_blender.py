@@ -497,6 +497,8 @@ else:
 
 shown = set()
 for fi in idx:
+    if os.path.exists(os.path.join(OUT, "f_%05d.jpg" % fi)):
+        continue
     fr = G["frames"][fi]
     # întoarce la poziția de bază ce s-a mișcat în cadrul anterior, apoi aplică mișcarea acestui cadru
     new = {m[0]: m for m in fr["mv"]}
