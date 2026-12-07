@@ -5,6 +5,17 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.124.0 — 7 decembrie 2026
+
+**Proiecte ca tablou de bord și fundal 3D de studio (D-200).**
+- Ecranul Proiecte are sus patru cifre: proiecte, piese în total, progresul debitării și valoarea ofertelor semnate (ultima ofertă a fiecărui proiect, din Modulul Client). Numai date care existau deja; nu se calculează devize noi.
+- Pe cardul proiectului: starea («Ofertat · € …», «În lucru · x%», «Totul debitat»), miniatura de rezervă desenează un corp, nu un cub, iar cardurile apar în trepte, cu bara de progres care se umple.
+- Pe ecran lat (≥ 900 px) cardurile stau pe grilă; la hover (mouse) cardul se ridică ușor. `prefers-reduced-motion` oprește animațiile (regula globală existentă).
+- Fundalul 3D: pată de lumină în spatele obiectului și vignetă fină, în tema deschisă și în cea închisă. Numai fundal: nicio schimbare de geometrie, de distinctă sau de piese.
+- Textele noi (8 chei) în toate cele 7 limbi.
+
+---
+
 ## 5.123.0 — 4 decembrie 2026
 
 **Prețul glisierei estimate urmează lungimea (D-199).**

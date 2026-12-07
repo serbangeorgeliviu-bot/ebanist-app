@@ -549,11 +549,20 @@ const SNAP = 0.00025;
 let R = null;
 
 function gradientBg(dark) {
-  const cv = document.createElement("canvas"); cv.width = 4; cv.height = 256;
+  const cv = document.createElement("canvas"); cv.width = 128; cv.height = 256;
   const g = cv.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, 256);
   if (dark) { gr.addColorStop(0, "#1f4535"); gr.addColorStop(.62, "#10281d"); gr.addColorStop(1, "#08150f"); }
   else { gr.addColorStop(0, "#f4f5f1"); gr.addColorStop(.62, "#e6e8e1"); gr.addColorStop(1, "#d6d9cf"); }
-  g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 256);
+  /* 5.124.0: pată de lumină de studio în spatele obiectului + vignetă fină la margini; numai fundal, nicio geometrie */
+  const rg = g.createRadialGradient(64, 150, 6, 64, 150, 120);
+  if (dark) { rg.addColorStop(0, "rgba(120,190,150,.20)"); rg.addColorStop(1, "rgba(120,190,150,0)"); }
+  else { rg.addColorStop(0, "rgba(255,255,255,.55)"); rg.addColorStop(1, "rgba(255,255,255,0)"); }
+  g.fillStyle = rg; g.fillRect(0, 0, 128, 256);
+  const vg = g.createLinearGradient(0, 0, 128, 0);
+  vg.addColorStop(0, dark ? "rgba(0,0,0,.18)" : "rgba(60,70,50,.07)"); vg.addColorStop(.22, "rgba(0,0,0,0)");
+  vg.addColorStop(.78, "rgba(0,0,0,0)"); vg.addColorStop(1, dark ? "rgba(0,0,0,.18)" : "rgba(60,70,50,.07)");
+  g.fillStyle = vg; g.fillRect(0, 0, 128, 256);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 /* umbra de contact: un disc cu degrade radial sub corp. Ține loc de

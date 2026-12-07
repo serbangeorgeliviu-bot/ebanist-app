@@ -1392,6 +1392,47 @@ input,select,textarea{border-radius:12px;background:var(--field);border-color:va
 .pj-th.ic{background:var(--raised);color:var(--faint)}
 .pj-th.ic svg{width:30px!important;height:30px;padding:0}
 .pj-stat span svg{width:11px;height:11px;margin-right:4px;vertical-align:-1px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* 5.124.0 — Proiecte ca tablou de bord: rezumat, grilă pe ecran lat, apariție în trepte, stare pe card */
+#pjDash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 14px}
+#pjDash:empty{display:none}
+.pjd{position:relative;overflow:hidden;padding:12px 14px 11px;border-radius:var(--radius);border:1px solid var(--glass-line,var(--line));
+  background:linear-gradient(160deg,var(--gold-tint),transparent 62%),var(--glass,var(--surface));animation:pjIn .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*55ms)}
+.pjd::after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,var(--gold-tint),transparent 70%);pointer-events:none}
+.pjd b{display:block;font-family:var(--font-disp);font-size:27px;line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.pjd b small{font-size:14px;font-weight:600;color:var(--muted);margin-left:3px}
+.pjd span{display:block;margin-top:3px;color:var(--faint);font-size:11px;text-transform:uppercase;letter-spacing:.8px}
+.pjd .pjd-bar{height:4px;border-radius:4px;margin-top:8px;background:var(--line-soft,var(--line));overflow:hidden}
+.pjd .pjd-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--gold-soft));animation:pjBar .9s .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pjIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pjBar{from{width:0}}
+.pj-wrap{animation:pjIn .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*55ms + 120ms)}
+.prog i{animation:pjBar .8s .25s cubic-bezier(.2,.8,.2,1) both}
+.pj-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pj-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:600;letter-spacing:.2px;border:1px solid var(--line);color:var(--muted);background:var(--field)}
+.pj-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85}
+.pj-chip.offer{color:var(--gold-ink);border-color:var(--gold);background:var(--gold-tint)}
+.pj-chip.wip{color:var(--warn);border-color:rgba(245,166,35,.45)}
+.pj-chip.done{color:var(--ok);border-color:rgba(46,125,50,.45)}
+:root[data-theme="dark"] .pj-chip.offer{color:var(--gold-soft)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pj-chip.offer{color:var(--gold-soft)}}
+/* miniatura de rezervă: corp desenat în linii, în loc de cub generic */
+.pj-th.ic.blank{background:linear-gradient(150deg,var(--gold-tint),transparent 70%),var(--raised);color:var(--gold-ink)}
+.pj-th.ic.blank svg{width:40px!important;height:40px!important}
+:root[data-theme="dark"] .pj-th.ic.blank{color:var(--gold-soft)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pj-th.ic.blank{color:var(--gold-soft)}}
+@media (hover:hover){
+  .pj-wrap>.card{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s}
+  .pj-wrap:not(.pj-open)>.card:hover{transform:translateY(-3px);box-shadow:var(--sh-3);border-color:var(--red-line)}
+}
+@media (min-width:900px){
+  #projectList{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;align-items:start}
+  #projectList>.empty{grid-column:1/-1}
+  #projectList .pj-wrap{margin-bottom:0}
+}
+@media (max-width:640px){
+  #pjDash{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pjd b{font-size:24px}
+}
 /* liste grupate, ca în Setări: un rând pe acțiune, cu săgeată */
 #v-summary .grp-body .btnrow{flex-direction:column;flex-wrap:nowrap;gap:0;margin:4px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 #v-summary .grp-body .btnrow .btn{flex:none;width:100%;min-height:48px;justify-content:flex-start;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:transparent!important}
@@ -1812,6 +1853,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
       </button>
     </div>
     <input type="file" id="fileInput" accept=".csv,.json,text/csv,application/json" style="display:none">
+    <div id="pjDash" role="group" aria-label="summary"></div>
     <div id="projectList"></div>
   </section>
 
@@ -4364,6 +4406,13 @@ Object.assign(I18N.ro,{"supTitle": "Furnizori (prețuri private)", "supHint": "I
 Object.assign(I18N.en,{"supTitle": "Suppliers (private prices)", "supHint": "Import a CSV with your supplier's prices. They stay on this device: they never go to the cloud, to sync or into shared projects. Columns: code, price, VAT (incl/excl), currency, date.", "supImport": "Import prices (CSV)", "supTemplate": "CSV template", "supName": "Supplier name:", "supNone": "No supplier imported.", "supExport": "Export", "supDel": "Delete", "supDelAsk": "Delete \"{n}\" and its prices?", "supRows": "{n} items · {m} in catalog · {d}", "supImported": "{n} prices imported ({m} linked to the catalog). No price, skipped: {u}. Rejected rows: {e}.", "supNothing": "No price imported. No price: {u}. Rejected rows: {e}.", "supBadFile": "Empty or unreadable file.", "supNoCols": "Missing columns: {c}.", "supErr_key": "code missing", "supErr_price": "invalid price", "supErr_vat": "VAT missing (incl/excl)", "supErr_cur": "currency missing", "supErr_date": "invalid date", "supErrLine": "row {l}: {r}"});
 Object.assign(I18N.fr,{"supTitle": "Fournisseurs (prix privés)", "supHint": "Importez un CSV avec les prix de votre fournisseur. Ils restent sur cet appareil : ils ne vont ni dans le cloud, ni dans la synchronisation, ni dans les projets partagés. Colonnes : code, prix, TVA (incl/excl), devise, date.", "supImport": "Importer les prix (CSV)", "supTemplate": "Modèle CSV", "supName": "Nom du fournisseur :", "supNone": "Aucun fournisseur importé.", "supExport": "Exporter", "supDel": "Supprimer", "supDelAsk": "Supprimer « {n} » et ses prix ?", "supRows": "{n} articles · {m} au catalogue · {d}", "supImported": "{n} prix importés ({m} liés au catalogue). Sans prix, ignorés : {u}. Lignes rejetées : {e}.", "supNothing": "Aucun prix importé. Sans prix : {u}. Lignes rejetées : {e}.", "supBadFile": "Fichier vide ou illisible.", "supNoCols": "Colonnes manquantes : {c}.", "supErr_key": "code manquant", "supErr_price": "prix invalide", "supErr_vat": "TVA manquante (incl/excl)", "supErr_cur": "devise manquante", "supErr_date": "date invalide", "supErrLine": "ligne {l} : {r}"});
 Object.assign(I18N.de,{"supTitle": "Lieferanten (private Preise)", "supHint": "Importiere eine CSV mit den Preisen deines Lieferanten. Sie bleiben auf diesem Gerät: weder in der Cloud noch in der Synchronisierung noch in geteilten Projekten. Spalten: Code, Preis, MwSt. (incl/excl), Währung, Datum.", "supImport": "Preise importieren (CSV)", "supTemplate": "CSV-Vorlage", "supName": "Name des Lieferanten:", "supNone": "Kein Lieferant importiert.", "supExport": "Exportieren", "supDel": "Löschen", "supDelAsk": "„{n}“ und seine Preise löschen?", "supRows": "{n} Artikel · {m} im Katalog · {d}", "supImported": "{n} Preise importiert ({m} mit dem Katalog verknüpft). Ohne Preis übersprungen: {u}. Abgelehnte Zeilen: {e}.", "supNothing": "Kein Preis importiert. Ohne Preis: {u}. Abgelehnte Zeilen: {e}.", "supBadFile": "Datei leer oder nicht lesbar.", "supNoCols": "Fehlende Spalten: {c}.", "supErr_key": "Code fehlt", "supErr_price": "ungültiger Preis", "supErr_vat": "MwSt. fehlt (incl/excl)", "supErr_cur": "Währung fehlt", "supErr_date": "ungültiges Datum", "supErrLine": "Zeile {l}: {r}"});
+Object.assign(I18N.it,{"dashProjects": "Progetti", "dashPieces": "Pezzi in totale", "dashProgress": "Tagliato", "dashOffered": "Offerte firmate: {n}", "dashNoOffer": "Nessuna offerta firmata", "chipOffered": "Offerto", "chipWip": "In lavorazione", "chipDone": "Tagliato tutto"});
+Object.assign(I18N.ro,{"dashProjects": "Proiecte", "dashPieces": "Piese în total", "dashProgress": "Debitat", "dashOffered": "Oferte semnate: {n}", "dashNoOffer": "Nicio ofertă semnată", "chipOffered": "Ofertat", "chipWip": "În lucru", "chipDone": "Totul debitat"});
+Object.assign(I18N.en,{"dashProjects": "Projects", "dashPieces": "Parts in total", "dashProgress": "Cut", "dashOffered": "Signed quotes: {n}", "dashNoOffer": "No signed quote yet", "chipOffered": "Quoted", "chipWip": "In progress", "chipDone": "All cut"});
+Object.assign(I18N.fr,{"dashProjects": "Projets", "dashPieces": "Pièces au total", "dashProgress": "Débité", "dashOffered": "Devis signés : {n}", "dashNoOffer": "Aucun devis signé", "chipOffered": "Chiffré", "chipWip": "En cours", "chipDone": "Tout débité"});
+Object.assign(I18N.de,{"dashProjects": "Projekte", "dashPieces": "Teile insgesamt", "dashProgress": "Zugeschnitten", "dashOffered": "Unterschriebene Angebote: {n}", "dashNoOffer": "Noch kein unterschriebenes Angebot", "chipOffered": "Angeboten", "chipWip": "In Arbeit", "chipDone": "Alles zugeschnitten"});
+Object.assign(I18N.pl,{"dashProjects": "Projekty", "dashPieces": "Części łącznie", "dashProgress": "Pocięte", "dashOffered": "Podpisane oferty: {n}", "dashNoOffer": "Brak podpisanej oferty", "chipOffered": "Wycenione", "chipWip": "W toku", "chipDone": "Wszystko pocięte"});
+Object.assign(I18N.es,{"dashProjects": "Proyectos", "dashPieces": "Piezas en total", "dashProgress": "Cortado", "dashOffered": "Presupuestos firmados: {n}", "dashNoOffer": "Sin presupuesto firmado", "chipOffered": "Presupuestado", "chipWip": "En curso", "chipDone": "Todo cortado"});
 Object.assign(I18N.pl,{"supTitle": "Dostawcy (ceny prywatne)", "supHint": "Zaimportuj plik CSV z cenami dostawcy. Zostają na tym urządzeniu: nie trafiają do chmury, synchronizacji ani udostępnianych projektów. Kolumny: kod, cena, VAT (incl/excl), waluta, data.", "supImport": "Importuj ceny (CSV)", "supTemplate": "Wzór CSV", "supName": "Nazwa dostawcy:", "supNone": "Brak zaimportowanych dostawców.", "supExport": "Eksportuj", "supDel": "Usuń", "supDelAsk": "Usunąć „{n}” i jego ceny?", "supRows": "{n} pozycji · {m} w katalogu · {d}", "supImported": "Zaimportowano {n} cen ({m} powiązanych z katalogiem). Bez ceny, pominięte: {u}. Odrzucone wiersze: {e}.", "supNothing": "Nie zaimportowano cen. Bez ceny: {u}. Odrzucone wiersze: {e}.", "supBadFile": "Plik pusty lub nieczytelny.", "supNoCols": "Brakujące kolumny: {c}.", "supErr_key": "brak kodu", "supErr_price": "nieprawidłowa cena", "supErr_vat": "brak VAT (incl/excl)", "supErr_cur": "brak waluty", "supErr_date": "nieprawidłowa data", "supErrLine": "wiersz {l}: {r}"});
 Object.assign(I18N.es,{"supTitle": "Proveedores (precios privados)", "supHint": "Importa un CSV con los precios de tu proveedor. Se quedan en este dispositivo: no van a la nube, a la sincronización ni a proyectos compartidos. Columnas: código, precio, IVA (incl/excl), moneda, fecha.", "supImport": "Importar precios (CSV)", "supTemplate": "Plantilla CSV", "supName": "Nombre del proveedor:", "supNone": "Ningún proveedor importado.", "supExport": "Exportar", "supDel": "Eliminar", "supDelAsk": "¿Eliminar «{n}» y sus precios?", "supRows": "{n} artículos · {m} en el catálogo · {d}", "supImported": "{n} precios importados ({m} vinculados al catálogo). Sin precio, omitidos: {u}. Filas rechazadas: {e}.", "supNothing": "No se importó ningún precio. Sin precio: {u}. Filas rechazadas: {e}.", "supBadFile": "Archivo vacío o ilegible.", "supNoCols": "Faltan columnas: {c}.", "supErr_key": "falta el código", "supErr_price": "precio no válido", "supErr_vat": "falta el IVA (incl/excl)", "supErr_cur": "falta la moneda", "supErr_date": "fecha no válida", "supErrLine": "fila {l}: {r}"});
 Object.assign(I18N.it,{"refLbl": "Orientativo", "refVatIncl": "IVA incl.", "refVatExcl": "IVA escl.", "refPiece": "al pezzo", "refPair": "alla coppia", "refSet": "al set", "refByLen": "secondo la lunghezza", "refPartBody": "solo il corpo", "refPartNoPlate": "senza basetta", "refTier": "da {n} pz", "refNote": "Prezzi letti su siti pubblici, a titolo indicativo. Non entrano nei tuoi preventivi: il tuo prezzo resta quello che scrivi sopra."});
@@ -6631,7 +6680,8 @@ const PJ_IC={
   area:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>',
   ruler:'<svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>',
   dup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
-  del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'
+  del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  wardrobe:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h22v28H9z"/><path d="M20 5v28M9 9h22M12 33v2M28 33v2"/><path d="M17.5 19v4M22.5 19v4" stroke-width="2"/></svg>'
 };
 let pjSwipedAt=0;
 /* „Pasul următor” pe cardul proiectului: numai din ce se vede deja pe card (piese, piese bifate); nu schimbă nimic singur */
@@ -6641,12 +6691,37 @@ function nextStep(tot,pct){
   if(pct>0) return {key:"nsLeft",view:"list"};
   return {key:"nsDocs",view:"list"};
 }
+/* Ultima ofertă semnată a proiectului (Modul Client, D-50): { total, date } sau null. Numai citire. */
+function pjLastOffer(p){
+  const o=(p.offers||[]).filter(x=>x&&isFinite(x.total)&&x.total>0).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];
+  return o?{total:o.total,date:o.date}:null;
+}
+/* Tablou de bord: numai cifre care se pot verifica pe carduri (proiecte, piese, progres, oferte semnate). */
+function renderPjDash(){
+  const box=$("pjDash"); if(!box) return;
+  if(!state.projects.length){ box.innerHTML=""; return; }
+  let pcs=0, done=0, offTot=0, offN=0;
+  for(const p of state.projects){
+    try{ pcs+=computeTotals(p).panelPcs; }catch(e){}
+    done+=p.pieces.reduce((s,x)=>s+(x.done&&!isAccPiece(x)?x.pz:0),0);
+    const lo=pjLastOffer(p); if(lo){ offTot+=lo.total; offN++; }
+  }
+  const pct=pcs?Math.round(done/pcs*100):0;
+  const tile=(i,v,lab,extra)=>`<div class="pjd" style="--i:${i}"><b>${v}</b><span>${esc(lab)}</span>${extra||""}</div>`;
+  box.innerHTML=
+    tile(0,state.projects.length,t("dashProjects"))+
+    tile(1,pcs,t("dashPieces"))+
+    tile(2,pct+"<small>%</small>",t("dashProgress"),`<div class="pjd-bar"><i style="width:${pct}%"></i></div>`)+
+    tile(3,offN?"€ "+fmt(offTot,0):"—",offN?t("dashOffered").replace("{n}",offN):t("dashNoOffer"));
+}
 function renderProjects(){
   const box=$("projectList"); box.innerHTML="";
+  renderPjDash();
   if(!state.projects.length){
     box.innerHTML=`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><p>${esc(t("noProjects"))}</p></div>`;
     return;
   }
+  let pjI=0;
   for(const p of state.projects){
     const tot=computeTotals(p);
     const mods=new Set(p.pieces.map(x=>x.modulo)).size;
@@ -6663,7 +6738,7 @@ function renderProjects(){
     const th=projThumb(p);
     div.innerHTML=`
       <div class="row">
-        ${th?`<div class="pj-th" aria-hidden="true">${th}</div>`:`<div class="pj-th ic" aria-hidden="true">${PJ_IC.cube}</div>`}
+        ${th?`<div class="pj-th" aria-hidden="true">${th}</div>`:`<div class="pj-th ic blank" aria-hidden="true">${PJ_IC.wardrobe}</div>`}
         <div class="grow">
           <div class="pj-name">${esc(p.name)}</div>
           <div class="pj-meta">${esc(p.client||"")}${p.client?" · ":""}${esc(p.date||"")}${dl}</div>
@@ -6679,6 +6754,10 @@ function renderProjects(){
         <div class="pj-stat"><b>${fmt(tot.edge,1)}</b><span>${PJ_IC.ruler}ml</span></div>
       </div>
       ${tot.panelPcs?`<div class="prog"><i style="width:${pct}%"></i></div><div class="mini" style="margin-top:4px">${donePz}/${tot.panelPcs} · ${pct}%</div>`:""}
+      ${(lo=>{ const ch=[]; if(lo) ch.push(`<span class="pj-chip offer">${esc(t("chipOffered"))} · € ${esc(fmt(lo.total,0))}</span>`);
+        if(tot.panelPcs&&pct>=100) ch.push(`<span class="pj-chip done">${esc(t("chipDone"))}</span>`);
+        else if(pct>0) ch.push(`<span class="pj-chip wip">${esc(t("chipWip"))} · ${pct}%</span>`);
+        return ch.length?`<div class="pj-chips">${ch.join("")}</div>`:""; })(pjLastOffer(p))}
       ${(ns=>`<button class="pj-next" data-next="${ns.view}">${esc(t(ns.key))}</button>`)(nextStep(tot,pct))}
       <div class="pj-add">
         <button class="btn sm red" data-addmod>＋ ${esc(t("addFurniture"))}</button>
@@ -6696,7 +6775,7 @@ function renderProjects(){
       act(); setView("list");
     });
     /* glisare spre stânga (numai atingere): Duplică / Șterge; ștergerea trece prin același dialog și are „Anulează” */
-    const wrap=document.createElement("div"); wrap.className="pj-wrap";
+    const wrap=document.createElement("div"); wrap.className="pj-wrap"; wrap.style.setProperty("--i",Math.min(pjI++,8));
     const act=document.createElement("div"); act.className="pj-act";
     act.innerHTML=`<button class="pj-a dup" aria-label="${esc(t("dupProject"))}" title="${esc(t("dupProject"))}">${PJ_IC.dup}</button><button class="pj-a del" aria-label="${esc(t("deleteProject"))}" title="${esc(t("deleteProject"))}">${PJ_IC.del}</button>`;
     wrap.appendChild(act); wrap.appendChild(div);
@@ -21474,12 +21553,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.123.0"; /* APP_VER-MARKER */
+const APP_VER="5.124.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v318";
+const SW_CACHE="ebanist-v319";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

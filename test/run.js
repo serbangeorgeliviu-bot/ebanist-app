@@ -6686,7 +6686,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       o.fara = !sheet.querySelector("#stBody").innerText.match(/cnc|verniciatura/i);
       const cap = async a => { PRINT_CAPTURE = []; closeSheets(); document.getElementById("btnStations").click(); await w(300);
         const el = document.querySelector('[data-fs="' + a + '"]'); if (!el || el.disabled) { PRINT_CAPTURE = null; return null; }
-        el.click(); await w(2500); const c = PRINT_CAPTURE; PRINT_CAPTURE = null; return c && c[0] || ""; };
+        el.click(); await w(400); for (let i = 0; i < 280 && !(PRINT_CAPTURE && PRINT_CAPTURE.length); i++) await w(50); const c = PRINT_CAPTURE; PRINT_CAPTURE = null; return c && c[0] || ""; };
       const route = await cap("route"), saw = await cap("saw"), edge = await cap("edge"), drill = await cap("drill"), lab = await cap("labels"), mont = await cap("mont");
       o.parcurs = !!route && /<table/.test(route) && (route.match(/<tr/g) || []).length >= 5 && /Arm/.test(route) && !/undefined|NaN/.test(route);
       o.foi = !!saw && !!edge && !!drill && !!lab && !!mont;
@@ -6702,7 +6702,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       o.marcaj = /class="qk"[^>]*>[PET]</.test(lab);
       /* „Tipărește tot”: dosarul întreg într-o singură tipărire, cu găurirea pe pagină A4 peisaj numită */
       const all = await cap("all");
-      o.tot = !!all && /class="fs-land"/.test(all) && /lbl-grid/.test(all) && (all.match(/class="fs-sec"/g) || []).length >= 6 && !/undefined|NaN/.test(all.replace(/<svg[\s\S]*?<\/svg>/g, ""));
+      o.tot = !!all && /class="fs-land"/.test(all) && /lbl-grid/.test(all) && (all.match(/class="fs-sec"/g) || []).length >= 6 && !/undefined|NaN/.test(all.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/data:image\/[a-z+]+;base64,[A-Za-z0-9+\/=]+/g, ""));
       /* lambriu cu priză: decupajul ajunge pe foaia toupie, nu rămâne doar pe etichetă */
       generateInto(q, { ...F, ...PRESETS.lambriu, name: "Lam", lamCuts: [{ x: 600, y: 300, w: 80, h: 80, type: "presa" }] });
       o.lamToupie = fsCounts(q).toupie >= 1 && /80 × 80/.test(fsRouterDoc(q));
