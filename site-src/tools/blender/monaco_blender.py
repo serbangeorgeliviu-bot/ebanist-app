@@ -371,7 +371,7 @@ for c in cuts:
         bpy.context.active_object.data.materials.append(MAT["blackmetal"])
 
 # pendule din alamă peste insulă
-for px in (2350, 3350, 4350):
+for px in ():
     pz, yB = 2300, 1720
     bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=0.21, radius2=0.11, depth=0.24, end_fill_type="NOTHING", location=P(px, yB + 120, pz))
     sh = bpy.context.active_object; sh.data.materials.append(MAT["brass"])
@@ -383,7 +383,7 @@ for px in (2350, 3350, 4350):
 
 # spoturi îngropate (lumină caldă, 3000 K) + discuri vizibile
 def spot(x, z, tx_, tz_, power=420, cone=60):
-    L = bpy.data.lights.new("spot", "SPOT"); L.energy = power; L.color = (1.0, 0.82, 0.58); L.spot_size = math.radians(cone); L.spot_blend = 0.6; L.shadow_soft_size = 0.04
+    L = bpy.data.lights.new("spot", "SPOT"); L.energy = power; L.color = (1.0, 0.82, 0.58); L.spot_size = math.radians(cone + 25); L.spot_blend = 1.0; L.shadow_soft_size = 0.04
     lo = bpy.data.objects.new("spot", L); lo.location = P(x, CH - 20, z); sc.collection.objects.link(lo)
     d = (Vector(P(tx_, 0, tz_)) - Vector(lo.location)); lo.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
     bpy.ops.mesh.primitive_circle_add(vertices=32, radius=0.045, fill_type="NGON", rotation=(math.pi, 0, 0), location=P(x, CH - 1, z))
