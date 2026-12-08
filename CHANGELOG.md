@@ -5,6 +5,16 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.126.0 — 8 decembrie 2026
+
+**Refilarea plăcii brute în planul de tăiere (D-202).**
+- Setări → Plăci: câmpul nou „Refilare (mm)”. O placă **nouă** pierde atâția mm pe fiecare latură înainte de tăiere (sezionatrica refilează marginea brută); piesele se așază în zona rămasă, iar o piesă cât placa întreagă nu mai încape și apare în lista celor netăiate.
+- Prețul pe plăci întregi urmează același plan. Resturile din stoc nu se refilează. Implicit 0: un plan existent iese identic.
+- Cele patru tăieturi de refilare nu sunt desenate în plan; sunt marginea zonei folosibile.
+- Teste: `cd test && node --test nest.test.js`.
+
+---
+
 ## 5.125.0 — 7 decembrie 2026
 
 **TVA pe feronerie: opțiune în Setări (D-201).**

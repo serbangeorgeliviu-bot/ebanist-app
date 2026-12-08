@@ -35,3 +35,22 @@ test("stoc: resturile se folosesc întâi", () => {
   assert.strictEqual(r.panels.length, 1);
   assert.ok(r.panels[0].stock);
 });
+
+/* D-202 — refilare: placa nouă pierde `trim` mm pe fiecare latură; implicit 0 = ca înainte */
+test("refilare: piesele rămân în interiorul zonei refilate, fără suprapuneri", () => {
+  const ps = [P(800, 400, 6), P(720, 560, 4), P(2000, 300, 2), P(500, 500, 5)];
+  const r = N.nest(ps, 2800, 2070, 4, null, cut, 10);
+  assert.strictEqual(r.skipped.length, 0);
+  for (const b of r.panels) for (const a of b.rects) {
+    assert.ok(a.x >= 10 && a.y >= 10 && a.x + a.w <= b.L - 10 + 1e-6 && a.y + a.h <= b.W - 10 + 1e-6, "în afara zonei refilate");
+  }
+});
+test("refilare: o piesă cât placa întreagă nu mai încape; fără refilare încape", () => {
+  assert.strictEqual(N.nest([P(2800, 2070, 1)], 2800, 2070, 4, null, cut).skipped.length, 0);
+  assert.strictEqual(N.nest([P(2800, 2070, 1)], 2800, 2070, 4, null, cut, 10).skipped.length, 1);
+});
+test("refilare 0 sau lipsă: planul e identic cu cel de dinainte", () => {
+  const ps = [P(800, 400, 6), P(720, 560, 4)];
+  const a = N.nest(ps, 2800, 2070, 4, null, cut), b = N.nest(ps, 2800, 2070, 4, null, cut, 0);
+  assert.strictEqual(JSON.stringify(a.panels.map(p => [p.rects, p.cuts])), JSON.stringify(b.panels.map(p => [p.rects, p.cuts])));
+});

@@ -2838,7 +2838,9 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
     <div class="f"><label data-i="fLength" for="sPanelL">Lungh. (mm)</label><input id="sPanelL" type="number" inputmode="numeric"></div>
     <div class="f"><label data-i="fWidth" for="sPanelW">Largh. (mm)</label><input id="sPanelW" type="number" inputmode="numeric"></div>
     <div class="f"><label data-i="fKerf" for="sKerf">Lama (mm)</label><input id="sKerf" type="number" inputmode="numeric"></div>
+    <div class="f"><label data-i="fTrim" for="sTrim">Rifilo (mm)</label><input id="sTrim" type="number" inputmode="decimal" min="0" max="50" step="1"></div>
   </div>
+  <div class="mini" data-i="fTrimH" style="margin:-2px 0 6px"></div>
   <!-- Il decoro direzionale non e un dettaglio estetico: se la venatura ha un
        verso, un pezzo non si puo ruotare per farlo entrare nella lastra, e il
        controllo del formato cambia risposta. -->
@@ -4408,6 +4410,13 @@ Object.assign(I18N.ro,{"supTitle": "Furnizori (prețuri private)", "supHint": "I
 Object.assign(I18N.en,{"supTitle": "Suppliers (private prices)", "supHint": "Import a CSV with your supplier's prices. They stay on this device: they never go to the cloud, to sync or into shared projects. Columns: code, price, VAT (incl/excl), currency, date.", "supImport": "Import prices (CSV)", "supTemplate": "CSV template", "supName": "Supplier name:", "supNone": "No supplier imported.", "supExport": "Export", "supDel": "Delete", "supDelAsk": "Delete \"{n}\" and its prices?", "supRows": "{n} items · {m} in catalog · {d}", "supImported": "{n} prices imported ({m} linked to the catalog). No price, skipped: {u}. Rejected rows: {e}.", "supNothing": "No price imported. No price: {u}. Rejected rows: {e}.", "supBadFile": "Empty or unreadable file.", "supNoCols": "Missing columns: {c}.", "supErr_key": "code missing", "supErr_price": "invalid price", "supErr_vat": "VAT missing (incl/excl)", "supErr_cur": "currency missing", "supErr_date": "invalid date", "supErrLine": "row {l}: {r}"});
 Object.assign(I18N.fr,{"supTitle": "Fournisseurs (prix privés)", "supHint": "Importez un CSV avec les prix de votre fournisseur. Ils restent sur cet appareil : ils ne vont ni dans le cloud, ni dans la synchronisation, ni dans les projets partagés. Colonnes : code, prix, TVA (incl/excl), devise, date.", "supImport": "Importer les prix (CSV)", "supTemplate": "Modèle CSV", "supName": "Nom du fournisseur :", "supNone": "Aucun fournisseur importé.", "supExport": "Exporter", "supDel": "Supprimer", "supDelAsk": "Supprimer « {n} » et ses prix ?", "supRows": "{n} articles · {m} au catalogue · {d}", "supImported": "{n} prix importés ({m} liés au catalogue). Sans prix, ignorés : {u}. Lignes rejetées : {e}.", "supNothing": "Aucun prix importé. Sans prix : {u}. Lignes rejetées : {e}.", "supBadFile": "Fichier vide ou illisible.", "supNoCols": "Colonnes manquantes : {c}.", "supErr_key": "code manquant", "supErr_price": "prix invalide", "supErr_vat": "TVA manquante (incl/excl)", "supErr_cur": "devise manquante", "supErr_date": "date invalide", "supErrLine": "ligne {l} : {r}"});
 Object.assign(I18N.de,{"supTitle": "Lieferanten (private Preise)", "supHint": "Importiere eine CSV mit den Preisen deines Lieferanten. Sie bleiben auf diesem Gerät: weder in der Cloud noch in der Synchronisierung noch in geteilten Projekten. Spalten: Code, Preis, MwSt. (incl/excl), Währung, Datum.", "supImport": "Preise importieren (CSV)", "supTemplate": "CSV-Vorlage", "supName": "Name des Lieferanten:", "supNone": "Kein Lieferant importiert.", "supExport": "Exportieren", "supDel": "Löschen", "supDelAsk": "„{n}“ und seine Preise löschen?", "supRows": "{n} Artikel · {m} im Katalog · {d}", "supImported": "{n} Preise importiert ({m} mit dem Katalog verknüpft). Ohne Preis übersprungen: {u}. Abgelehnte Zeilen: {e}.", "supNothing": "Kein Preis importiert. Ohne Preis: {u}. Abgelehnte Zeilen: {e}.", "supBadFile": "Datei leer oder nicht lesbar.", "supNoCols": "Fehlende Spalten: {c}.", "supErr_key": "Code fehlt", "supErr_price": "ungültiger Preis", "supErr_vat": "MwSt. fehlt (incl/excl)", "supErr_cur": "Währung fehlt", "supErr_date": "ungültiges Datum", "supErrLine": "Zeile {l}: {r}"});
+Object.assign(I18N.it,{"fTrim": "Rifilo (mm)", "fTrimH": "Mm tolti su ogni lato del pannello nuovo prima di tagliare (la sezionatrice rifila i bordi grezzi). 0 = pannello intero. Vale per il piano di taglio e per il prezzo a pannelli interi; i ritagli in magazzino non si rifilano."});
+Object.assign(I18N.ro,{"fTrim": "Refilare (mm)", "fTrimH": "Mm scoși pe fiecare latură a colii noi înainte de debitare (sezionatrica refilează marginea brută). 0 = coala întreagă. Se aplică planului de tăiere și prețului pe coli întregi; resturile din stoc nu se refilează."});
+Object.assign(I18N.en,{"fTrim": "Trim (mm)", "fTrimH": "Mm removed from each side of a new board before cutting (the saw trims the rough edge). 0 = full board. Applies to the cutting plan and whole-board pricing; offcuts in stock are not trimmed."});
+Object.assign(I18N.fr,{"fTrim": "Parage (mm)", "fTrimH": "Mm retirés sur chaque côté d'un panneau neuf avant la coupe (la scie pare le bord brut). 0 = panneau entier. S'applique au plan de coupe et au prix par panneaux entiers ; les chutes en stock ne sont pas parées."});
+Object.assign(I18N.de,{"fTrim": "Besäumen (mm)", "fTrimH": "Mm, die vor dem Zuschnitt an jeder Seite einer neuen Platte entfallen (die Säge besäumt den Rohrand). 0 = ganze Platte. Gilt für den Schnittplan und die Preisberechnung nach ganzen Platten; Reste im Lager werden nicht besäumt."});
+Object.assign(I18N.pl,{"fTrim": "Obrzynanie (mm)", "fTrimH": "Mm usuwane z każdej strony nowej płyty przed cięciem (piła obrzyna surową krawędź). 0 = cała płyta. Dotyczy planu cięcia i ceny za całe płyty; resztki w magazynie nie są obrzynane."});
+Object.assign(I18N.es,{"fTrim": "Recorte (mm)", "fTrimH": "Mm que se quitan de cada lado de un tablero nuevo antes de cortar (la sierra recorta el borde en bruto). 0 = tablero entero. Vale para el plan de corte y el precio por tableros enteros; los restos en stock no se recortan."});
 Object.assign(I18N.it,{"hwVatInclL": "I prezzi della ferramenta includono l’IVA", "hwVatInclH": "Se attivo, il preventivo scorpora l’IVA dalla ferramenta prima di aggiungere margine e IVA: niente IVA doppia. Disattivo: i prezzi del Catalogo sono trattati come netti, come finora."});
 Object.assign(I18N.ro,{"hwVatInclL": "Prețurile feroneriei includ TVA", "hwVatInclH": "Dacă e bifat, devizul scoate TVA din feronerie înainte de marjă și TVA: fără TVA dublă. Debifat: prețurile din Catalog sunt tratate ca nete, ca până acum."});
 Object.assign(I18N.en,{"hwVatInclL": "Hardware prices include VAT", "hwVatInclH": "When on, the quote strips VAT out of the hardware before adding margin and VAT: no double VAT. Off: Catalogue prices are treated as net, as before."});
@@ -6200,7 +6209,7 @@ function computeTotals(p){
    migliore: prima meno pannelli, poi ritaglio finale piu grande possibile
    (cosi l'avanzo resta un pezzo solo, riutilizzabile). */
 
-const nest=(p,PL,PW,kerf,stock)=>EBNest.nest(p,PL,PW,kerf,stock,cutLW);
+const nest=(p,PL,PW,kerf,stock)=>EBNest.nest(p,PL,PW,kerf,stock,cutLW,(state.settings&&+state.settings.trim)||0);
 
 /* ================= UI HELPERS ================= */
 const $ = id => document.getElementById(id);
@@ -7276,7 +7285,7 @@ $("btnProjectDelete").addEventListener("click",async()=>{
 /* ================= SETTINGS & LANGUAGE ================= */
 $("btnSettings").addEventListener("click",()=>{
   const S=state.settings;
-  $("sPanelL").value=S.panelL;$("sPanelW").value=S.panelW;$("sKerf").value=S.kerf;
+  $("sPanelL").value=S.panelL;$("sPanelW").value=S.panelW;$("sKerf").value=S.kerf;$("sTrim").value=S.trim||0;
   $("sDecorDir").value=S.decor_directional?"1":"0";
   $("sEdgeComp").value=S.edgeComp?"1":"0";
   $("sCutMatTh").value=S.cutMatTh?"1":"0"; $("sCutNoAcc").value=S.cutNoAcc?"1":"0"; $("sCutNoHinge").value=S.cutNoHinge?"1":"0";
@@ -7430,7 +7439,7 @@ $("btnSettingsSave").addEventListener("click",()=>{
   S.decor_directional=$("sDecorDir").value==="1";
   S.edgeComp=$("sEdgeComp").value==="1";
   S.cutMatTh=$("sCutMatTh").value==="1"; S.cutNoAcc=$("sCutNoAcc").value==="1"; S.cutNoHinge=$("sCutNoHinge").value==="1";
-  S.kerf=parseInt($("sKerf").value,10)||4;
+  S.kerf=parseInt($("sKerf").value,10)||4; { const v=parseFloat(String($("sTrim").value).replace(",",".")); S.trim=isFinite(v)&&v>0?Math.min(50,v):0; }
   S.priceM2=parseFloat($("sPriceM2").value)||0; S.priceMl=parseFloat($("sPriceMl").value)||0;
   S.costMode=$("sCostMode").value; S.waste=parseFloat($("sWaste").value)||0; S.labor=parseFloat($("sLabor").value)||0; S.hourly=parseFloat($("sHourly").value)||35;
   S.margin=parseFloat($("sMargin").value)||0; S.iva=parseFloat($("sIva").value)||0; S.hwVatIncl=$("sHwVatIncl").checked?1:0;
@@ -21565,12 +21574,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.125.0"; /* APP_VER-MARKER */
+const APP_VER="5.126.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v320";
+const SW_CACHE="ebanist-v321";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

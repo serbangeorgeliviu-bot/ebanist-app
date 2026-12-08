@@ -68,7 +68,7 @@ function gPlace(bd,it,kerf,rule,pick){
   return true;
 }
 
-function gPack(items,PL,PW,kerf,rule,pick,stock){
+function gPack(items,PL,PW,kerf,rule,pick,stock,trim){
   const boards=[];
   // i ritagli si provano dal piu piccolo: si consuma il magazzino e si
   // tengono interi i pannelli nuovi
@@ -86,7 +86,8 @@ function gPack(items,PL,PW,kerf,rule,pick,stock){
                          :((it.w<=s.L&&it.h<=s.W)||(it.h<=s.L&&it.w<=s.W));
       if(fits){ taken.add(i); bd={root:gNode(0,0,s.L,s.W),rects:[],used:0,L:s.L,W:s.W,stock:s}; break; }
     }
-    if(!bd) bd={root:gNode(0,0,PL,PW),rects:[],used:0,L:PL,W:PW,stock:null};
+    /* refilare (D-202): placa NOUĂ pierde `trim` mm pe fiecare latură; rădăcina arborelui pornește la (trim,trim), coordonatele rămân absolute pe placă */
+    if(!bd) bd={root:gNode(trim||0,trim||0,PL-2*(trim||0),PW-2*(trim||0)),rects:[],used:0,L:PL,W:PW,stock:null,trim:trim||0};
     boards.push(bd);
     if(!gPlace(bd,it,kerf,rule,pick)) return null;
   }
@@ -108,13 +109,15 @@ const G_ORDERS=[
   (a,b)=>b.w-a.w || b.h-a.h,
 ];
 
-function nest(piecesIn,PL,PW,kerf,stock,cutLW){
+function nest(piecesIn,PL,PW,kerf,stock,cutLW,trim){
+  trim=(trim>0&&trim*2<Math.min(PL,PW))?trim:0;
+  const UL=PL-2*trim, UW=PW-2*trim;   // folosibil pe placa nouă
   const items=[];
   for(const x of piecesIn){ const c=cutLW?cutLW(x):{L:x.lung,W:x.larg}; for(let i=0;i<x.pz;i++) items.push({w:c.L,h:c.W,ref:x,norot:!!x.grain}); }
-  const fitsAny=(w,h)=>(w<=PL&&h<=PW)||(h<=PL&&w<=PW);
+  const fitsAny=(w,h)=>(w<=UL&&h<=UW)||(h<=UL&&w<=UW);
   const todo=[],skipped=[];
   for(const it of items){
-    const fits=it.norot?(it.w<=PL&&it.h<=PW):fitsAny(it.w,it.h);
+    const fits=it.norot?(it.w<=UL&&it.h<=UW):fitsAny(it.w,it.h);
     (fits?todo:skipped).push(it);
   }
   // conta i pannelli NUOVI, non i ritagli: quelli sono gia pagati
@@ -122,7 +125,7 @@ function nest(piecesIn,PL,PW,kerf,stock,cutLW){
                   free:r.length?gBiggestFree(r[r.length-1]):0});
   let best=null,bestR=null;
   for(const ord of G_ORDERS) for(const rule of ["short","long"]) for(const pick of ["short","area"]){
-    const r=gPack(todo.slice().sort(ord),PL,PW,kerf,rule,pick,stock);
+    const r=gPack(todo.slice().sort(ord),PL,PW,kerf,rule,pick,stock,trim);
     if(!r) continue;
     const s=rank(r);
     if(!bestR || s.neu<bestR.neu || (s.neu===bestR.neu && s.st<bestR.st) ||

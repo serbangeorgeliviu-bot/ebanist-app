@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.126.0", date: "2026-12-08", t: {
+      en: { title: "Board trimming in the cutting plan", items: ["Settings has a new \"Trim (mm)\" field: a new board loses that many mm on each side before cutting, and the plan and the whole-board price follow.", "It is 0 by default: existing plans do not change."] },
+      ro: { title: "Refilarea plăcii în planul de tăiere", items: ["În Setări e un câmp nou, „Refilare (mm)”: o coală nouă pierde atâția mm pe fiecare latură înainte de tăiere, iar planul și prețul pe coli întregi o urmează.", "Implicit e 0: planurile existente nu se schimbă."] },
+      it: { title: "Rifilo del pannello nel piano di taglio", items: ["In Impostazioni c'è un nuovo campo «Rifilo (mm)»: un pannello nuovo perde quei mm su ogni lato prima del taglio, e il piano e il prezzo a pannelli interi lo seguono.", "Di default è 0: i piani esistenti non cambiano."] },
+      fr: { title: "Parage du panneau dans le plan de coupe", items: ["Les Réglages ont un nouveau champ « Parage (mm) » : un panneau neuf perd ces mm sur chaque côté avant la coupe, et le plan ainsi que le prix par panneaux entiers le suivent.", "Par défaut 0 : les plans existants ne changent pas."] },
+      de: { title: "Besäumen der Platte im Schnittplan", items: ["Die Einstellungen haben ein neues Feld „Besäumen (mm)“: Eine neue Platte verliert diese mm an jeder Seite vor dem Zuschnitt; Schnittplan und Preis nach ganzen Platten folgen.", "Standard ist 0: bestehende Pläne ändern sich nicht."] },
+      pl: { title: "Obrzynanie płyty w planie cięcia", items: ["W Ustawieniach jest nowe pole „Obrzynanie (mm)”: nowa płyta traci tyle mm z każdej strony przed cięciem, a plan i cena za całe płyty to uwzględniają.", "Domyślnie 0: istniejące plany się nie zmieniają."] },
+      es: { title: "Recorte del tablero en el plan de corte", items: ["Los Ajustes tienen un campo nuevo, «Recorte (mm)»: un tablero nuevo pierde esos mm por cada lado antes de cortar, y el plan y el precio por tableros enteros lo siguen.", "Por defecto es 0: los planes existentes no cambian."] }
+    } },
     { v: "5.125.0", date: "2026-12-07", t: {
       en: { title: "VAT on hardware: new setting", items: ["Settings → Prices has a new option, \"Hardware prices include VAT\": the quote strips VAT out of the hardware before adding margin and VAT, so it is not charged twice.", "It is off by default: existing quotes do not change."] },
       ro: { title: "TVA pe feronerie: setare nouă", items: ["În Setări → Prețuri e o bifă nouă, „Prețurile feroneriei includ TVA”: devizul scoate TVA din feronerie înainte de marjă și TVA, ca să nu fie taxată de două ori.", "Implicit e debifată: devizele existente nu se schimbă."] },
