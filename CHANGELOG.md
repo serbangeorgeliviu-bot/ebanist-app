@@ -5,6 +5,16 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.125.0 — 8 decembrie 2026
+
+**Cant ABS sigilat pe baza sub lavoar (D-201).**
+- Baza sub lavoar vine acum cu „Cant sigilat (ABS, 2 mm) pe toate muchiile” bifat: panourile expuse la umezeală (laterale, bază, capac, traverse, rafturi, divizor, soclu) primesc cant pe **toate patru muchiile** (`2L+2C`), nu doar pe fața vizibilă. Spatele nu primește cant. Se poate debifa.
+- Cantul se vede în distinctă, deviz (metri de cant) și etichete, prin `cfg.edgeSeal="wet"`, fără piese noi; un corp făcut fără baza sub lavoar rămâne exact ce era.
+- Fiancurile aveau deja 4 muchii; câștigul e la bază, capac, traverse, rafturi, divizor și soclu. Fără recomandare de adeziv sau grosime a cantului: nu sunt din sursă.
+- Teste: `cd test && node --test vanity.test.js` (31 de teste).
+
+---
+
 ## 5.124.0 — 8 decembrie 2026
 
 **Bază sub lavoar pentru baie (D-200).**

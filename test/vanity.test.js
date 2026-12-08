@@ -179,3 +179,35 @@ describe("Bază sub lavoar — texte", () => {
     for (const l of V.layouts()) assert.ok(I["vnLay_" + l], l);
   });
 });
+
+describe("Cant sigilat (D-201)", () => {
+  const bordoOf = (e, role) => e.pieces.filter(p => p.role === role).map(p => p.bordo);
+  const SEALED = ["fianco", "base", "traversa_cielo"];
+  test("baza sub lavoar are edgeSeal: toate muchiile structurii cantuite, spatele neatins", () => {
+    const r = mk({ basin: "incastrat", layout: "drawer", W: 800 });
+    assert.equal(r.cfg.edgeSeal, "wet");
+    const e = engine(r.cfg);
+    SEALED.forEach(role => { assert.ok(bordoOf(e, role).length, role); assert.ok(bordoOf(e, role).every(b => b === "2L+2C"), role + " " + bordoOf(e, role)); });
+    assert.deepEqual(J(bordoOf(e, "schienale")), [""]);
+    assert.deepEqual(e.close, []); assert.deepEqual(e.inv, []);
+  });
+  test("side: și setto-ul e cantuit pe tot conturul", () => {
+    const e = engine(mk({ basin: "incastrat", layout: "side", W: 900 }).cfg);
+    assert.ok(bordoOf(e, "divisorio").every(b => b === "2L+2C"));
+  });
+  test("seal:false sau un corp fără edgeSeal = distinta de dinainte (doar muchia din față)", () => {
+    const r = mk({ basin: "incastrat", layout: "doors", W: 800, seal: false });
+    assert.equal(r.cfg.edgeSeal, undefined);
+    const e = engine(r.cfg);
+    /* fiancurile au deja 4 muchii; baza și traversa doar fața */
+    assert.ok(bordoOf(e, "base").every(b => b === "1L") && bordoOf(e, "traversa_cielo").every(b => b === "1L"));
+    const base = { type: "standard", L: 900, L2: 900, H: 550, P: 460, plinth: 0, tram: 0, shelves: 0, drawers: 2, doors: 0, back: 1, hang: 0, support: "sospeso", handles: "push" };
+    assert.ok(bordoOf(engine(base), "base_cielo").every(b => b === "1L"));
+  });
+  test("cantul sigilat se vede în metri: mai mulți decât cu muchia din față", () => {
+    const off = engine(mk({ basin: "incastrat", layout: "doors", W: 800, seal: false }).cfg);
+    const on = engine(mk({ basin: "incastrat", layout: "doors", W: 800 }).cfg);
+    const mm = e => e.pieces.reduce((n, p) => n + S.bandingMm(p.bordo, p.lung, p.larg, p.angL, p.angR, p.shape, p.perim) * p.pz, 0);
+    assert.ok(mm(on) > mm(off) + 1000, mm(off) + " → " + mm(on));   // baza (762) și 2 traverse (762) primesc și muchiile lungi din spate și cele scurte
+  });
+});

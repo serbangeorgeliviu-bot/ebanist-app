@@ -6783,11 +6783,13 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await vp.fill("#vn_H", "700"); await vp.click("#dlgYes"); await vp.waitForTimeout(600);
     o.applied = await vp.evaluate(() => ({ closed: !document.getElementById("dlgOverlay").classList.contains("on"), db: buildCfg.drawerBlocks && buildCfg.drawerBlocks[0].yEnd, cut: buildCfg.backCutouts && buildCfg.backCutouts.length, top: buildCfg.top, hung: buildCfg.support }));
     /* corpul trece prin același drum ca oricare: buildModule + închidere */
+    o.seal = await vp.evaluate(() => { try { const c = cfgFromForm(); const b = buildModule(c); const bs = b.pieces.filter(x => x.role === "base"); return { edge: c.edgeSeal, base: bs.map(x => x.bordo), bk: b.pieces.filter(x => x.role === "schienale").map(x => x.bordo) }; } catch (e) { return { err: String(e.message || e) }; } });
     o.engine = await vp.evaluate(() => { try { const c = cfgFromForm(); const b = buildModule(c); const G = deriveCarcass(carcassParams(c, {})); return { n: b.pieces.length, close: Array.from(validateCarcassClosure(c, b.pieces, G)).length, cut: (c.backCutouts || []).length }; } catch (e) { return { err: String(e.message || e) }; } });
     o.i18n = await vp.evaluate(() => { let good = true; for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"]) { state.lang = l; for (const k of ["vnChip", "vnTitle", "vnApply", "kvNoRoom", "kvEstWaste"]) if (ts(k) === k) good = false; } state.lang = "ro"; return good; });
     ok("Bază sub lavoar: butonul din Generator deschide dialogul; câmpurile urmează soluția aleasă", o.chip && o.open && o.fields.upper && o.fields.sink, JSON.stringify(o));
     ok("Bază sub lavoar: ce nu are loc e eroare, dialogul rămâne deschis și nu aplică nimic", o.errStay && o.errNoApply, JSON.stringify(o));
     ok("Bază sub lavoar: aplicată, corpul are sertarul sub sifon, decupajul din spate și se închide la 0 mm", o.applied.closed && o.applied.db === 411 && o.applied.cut === 1 && o.applied.top === "traverse" && o.applied.hung === "sospeso" && o.engine.close === 0 && o.engine.cut === 1 && o.engine.n > 0, JSON.stringify(o));
+    ok("Bază sub lavoar: cant sigilat (D-201) — baza are 4 muchii, spatele niciuna", o.seal.edge === "wet" && o.seal.base.length > 0 && o.seal.base.every(x => x === "2L+2C") && o.seal.bk.every(x => !x), JSON.stringify(o.seal));
     ok("Bază sub lavoar: textele există în toate cele 7 limbi", o.i18n, JSON.stringify(o));
     ok("Bază sub lavoar: nessun errore JS", verr.length === 0, verr.join(" | "));
     await vctx.close();

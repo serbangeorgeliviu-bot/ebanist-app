@@ -38,13 +38,15 @@ function formHtml(v) {
       grid(2, fld("trapDrop", tx("vnTrapDrop"), v.trapDrop) + fld("wx", tx("vnWasteX"), v.wx) + fld("wy", tx("vnWasteY"), v.wy) +
               fld("ww", tx("vnWasteW"), v.ww) + fld("wh", tx("vnWasteH"), v.wh)) +
       '<label class="mini" style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input id="vn_measured" type="checkbox"' +
-        (v.measured ? " checked" : "") + "> " + esc(tx("vnMeasured")) + "</label></details>";
+        (v.measured ? " checked" : "") + "> " + esc(tx("vnMeasured")) + "</label></details>" +
+    '<label class="mini" style="display:flex;gap:8px;align-items:center;margin:10px 0 0"><input id="vn_seal" type="checkbox"' + (v.seal === false ? "" : " checked") + "> " + esc(tx("vnSeal")) + "</label>";
 }
 function readForm(v) {
   var o = Object.assign({}, v);
   ["basin", "layout", "support", "upper", "side"].forEach(function (k) { var e = document.getElementById("vn_" + k); if (e) o[k] = e.value; });
   NUM_F.forEach(function (k) { var e = document.getElementById("vn_" + k); if (e) o[k] = e.value.trim().replace(",", "."); });
   o.measured = !!(document.getElementById("vn_measured") || {}).checked;
+  o.seal = !!(document.getElementById("vn_seal") || {}).checked;
   var dt = document.querySelector("#dlgBody details"); o.open = !!(dt && dt.open);
   return o;
 }
@@ -56,7 +58,7 @@ function toInput(v, t) {
   if (n(v.ww) !== undefined) waste.w = n(v.ww);
   if (n(v.wh) !== undefined) waste.h = n(v.wh);
   return { t: t, basin: v.basin, layout: v.layout, W: n(v.W), H: n(v.H), P: n(v.P), support: v.support, upper: v.upper, side: v.side,
-           sinkCol: n(v.sinkCol), n: n(v.n), trapDrop: n(v.trapDrop), waste: waste };
+           sinkCol: n(v.sinkCol), n: n(v.n), trapDrop: n(v.trapDrop), waste: waste, seal: v.seal !== false };
 }
 function initial(basin) {
   var d = EBVanity.defaults(basin);

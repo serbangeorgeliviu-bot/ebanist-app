@@ -9826,10 +9826,18 @@ function buildModule(cfg){
   const cuP=(typeof EBCorner==="object"&&cfg&&cfg.cu)?EBCorner.prep(cfg):null;
   const r=buildModuleCore(cuP?cuP.cfg2:cfg);
   if(cuP&&r&&r.boxes) EBCorner.apply(cuP,r,{doorKg:cuDoorKg(cfg,r)});
+  if(cfg&&cfg.edgeSeal==="wet"&&r&&Array.isArray(r.pieces)) sealEdges(cfg,r.pieces);
   if(cfg&&cfg.type!=="nisa"&&Array.isArray(cfg.appliances)&&cfg.appliances.length&&r&&r.boxes){
     cfg.appliances.forEach((a,i)=>{ r.boxes.push({x0:a.x,x1:a.x+a.w,y0:a.y,y1:a.y+a.h,z0:a.z||0,z1:(a.z||0)+a.d,kind:"m",role:"aparat",pk:9000+i}); });
   }
   return r;
+}
+/* CANT SIGILAT (D-201, 5.125.0): în încăperile umede (baie) umezeala intră pe muchia necantuită. `cfg.edgeSeal="wet"` pune cant pe TOATE muchiile
+   pieselor de structură (nu doar pe cea din față) și numai unde materialul primește cant (`takesEdge`). Spatele și piesele de sertar nu se ating; frontul are deja 4 muchii.
+   Se schimbă numai textul `bordo` al rândului: metrii de cant, prețul și cota de tăiere (D-69) urmează din el. Fără `edgeSeal` = distinta de dinainte. */
+const SEAL_ROLES=["fianco","base","base_cielo","cielo","traversa_cielo","divisorio","ripiano","zoccolo"];
+function sealEdges(cfg,pieces){
+  pieces.forEach(x=>{ if(SEAL_ROLES.indexOf(x.role)>=0&&takesEdge(cfg,x.elemento,x.role)){ x.bordo="2L+2C"; x.seal=1; } });
 }
 /* U.17 — greutatea unei uși (kg), din rândul ei și din materialul frontului (aceleași densități orientative ca la ridicare); numai pentru console */
 function cuDoorKg(cfg,r){
@@ -21485,12 +21493,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.124.0"; /* APP_VER-MARKER */
+const APP_VER="5.125.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v319";
+const SW_CACHE="ebanist-v320";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

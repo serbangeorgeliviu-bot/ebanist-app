@@ -67,6 +67,7 @@ function build(o) {
   var cfg = { type: "standard", L: W, H: H, P: P, plinth: plinth, support: support, tram: 0, shelves: 0, drawers: 0, doors: 0,
               back: 1, hang: 0, top: bas.top, shelfType: "mobile", handles: o.handles || "push" };
   if (o.drawerSys) cfg.drawerSys = o.drawerSys;
+  if (o.seal !== false) cfg.edgeSeal = "wet";   // baie: cant pe toate muchiile structurii (D-201); `seal:false` = ca înainte
   var info = { basin: bas.id, layout: layout, yIn0: r1(yIn0), yIn1: r1(yIn1), trapBottom: r1(yIn1 - trapDrop),
                drawerZone: null, sinkCol: null, waste: null };
 
@@ -113,6 +114,7 @@ function build(o) {
   if (bas.top === "plin") notes.push({ k: "kvNoteBol" });
   else notes.push({ k: "kvNoteTop" });
   notes.push({ k: "kvNoteTrap", drop: trapDrop });
+  if (cfg.edgeSeal) notes.push({ k: "kvNoteSeal" });
   return { cfg: cfg, info: info, errors: errors, warnings: warnings, notes: notes };
 }
 
