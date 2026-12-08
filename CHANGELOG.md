@@ -5,6 +5,17 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.126.0 — 8 decembrie 2026
+
+**Dulap suspendat cu oglindă și LED (D-202).**
+- În Generator, lângă „+ Bază sub lavoar”: butonul „+ Dulap cu oglindă”. Alegi lățimea, înălțimea, adâncimea, uși (automat: una sub 450 mm, altfel două), rafturile egale, banda LED sus cu întrerupătorul (senzor pe ușă, dimmer la vedere sau îngropat) și cantul sigilat.
+- Oglinda argintată de 4 mm apare în distinctă ca rând-accesoriu «Specchio anta», câte unul pe fiecare ușă, **de aceeași mărime cu ușa**: se comandă la sticlar, nu se taie din placă. Cota se confirmă cu sticlarul; nu scădem rosturi.
+- Ce nu are loc e eroare: lățime 300–1400 mm, înălțime 300–1000 mm, adâncime 100–300 mm, o secțiune între rafturi sub 120 mm, o singură ușă pe peste 600 mm. Adâncimea de 150 mm e o **estimare** până bifezi „măsurat”.
+- Înălțimea de montaj de la pardoseală nu intră în distinctă: se trasează pe perete. Un corp făcut fără butonul nou rămâne exact ce era.
+- Test: `cd test && node --test vanity.test.js` (47 de teste).
+
+---
+
 ## 5.125.0 — 8 decembrie 2026
 
 **Cant ABS sigilat pe baza sub lavoar (D-201).**
