@@ -466,7 +466,7 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
     setView("build"); await wait(400);
     state.settings.presetAdd = []; renderPresetChips();
     out.serie = document.querySelectorAll("#presetChips .chip").length;
-    out.attesi = Object.keys(PRESETS).length + 1 + (document.getElementById("btnVanity") ? 1 : 0) + (document.getElementById("btnMirror") ? 1 : 0);   // tipi di serie + "tipo nuovo" + "baza sub lavoar" (D-200) + "dulap cu oglindă" (D-202)
+    out.attesi = Object.keys(PRESETS).length + 1 + (document.getElementById("btnVanity") ? 1 : 0) + (document.getElementById("btnMirror") ? 1 : 0) + (document.getElementById("btnColumn") ? 1 : 0);   // tipi di serie + "tipo nuovo" + "baza sub lavoar" (D-200) + "dulap cu oglindă" (D-202)
 
     // 1. salvare la configurazione corrente come tipo, con un ostacolo di cantiere presente
     buildObst = [{ x: 100, y: 200, w: 80, h: 80 }];
@@ -6822,6 +6822,35 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Dulap cu oglindă: textele există în toate cele 7 limbi", m.i18n, JSON.stringify(m));
     ok("Dulap cu oglindă: fără erori JS", merr.length === 0, merr.join(" | "));
     await mctx.close();
+  }
+
+  /* ---------- Coloană de baie (D-203) ---------- */
+  {
+    const cctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
+    const cp = await cctx.newPage(); const cerr = []; cp.on("pageerror", e => cerr.push(String(e)));
+    await cp.goto(URL); await cp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
+    await cp.waitForTimeout(3300);
+    await cp.evaluate(() => { closeSheets(); setView("build"); });
+    await cp.waitForTimeout(300);
+    const c = {};
+    c.chip = await cp.evaluate(() => !!document.getElementById("btnColumn"));
+    await cp.click("#btnColumn"); await cp.waitForTimeout(200);
+    c.open = await cp.evaluate(() => document.getElementById("dlgOverlay").classList.contains("on") && !!document.getElementById("vn_cLayout"));
+    /* o ușă pe 1800 mm: eroare, dialogul rămâne, nimic nu se aplică */
+    await cp.selectOption("#vn_cLayout", "door"); await cp.click("#dlgYes"); await cp.waitForTimeout(500);
+    c.errStay = await cp.evaluate(() => document.getElementById("dlgOverlay").classList.contains("on") && !!document.getElementById("vn_cLayout"));
+    c.errNoApply = await cp.evaluate(() => !buildCfg.partitions);
+    await cp.selectOption("#vn_cLayout", "split"); await cp.click("#dlgYes"); await cp.waitForTimeout(600);
+    c.applied = await cp.evaluate(() => { try { const k = cfgFromForm(); const b = buildModule(k); const G = deriveCarcass(carcassParams(k, {}));
+      return { closed: !document.getElementById("dlgOverlay").classList.contains("on"), H: k.H, parts: (k.partitions || []).length, fronts: (k.fronts || []).length, seal: k.edgeSeal,
+               rip: b.pieces.filter(x => x.role === "ripiano").reduce((n, x) => n + x.pz, 0), close: Array.from(validateCarcassClosure(k, b.pieces, G)).length }; } catch (e) { return { err: String(e.message || e) }; } });
+    c.i18n = await cp.evaluate(() => { let good = true; for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"]) { state.lang = l; for (const k of ["vcChip", "vcTitle", "vcHint", "kvcDoorTall", "kvcNoteAnchor"]) if (ts(k) === k) good = false; } state.lang = "ro"; return good; });
+    ok("Coloană de baie: butonul din Generator deschide dialogul", c.chip && c.open, JSON.stringify(c));
+    ok("Coloană de baie: ce nu are loc e eroare, dialogul rămâne deschis și nu aplică nimic", c.errStay && c.errNoApply, JSON.stringify(c));
+    ok("Coloană de baie: aplicată — rafturi la cote absolute, două uși, cant sigilat, se închide la 0 mm", c.applied.closed && c.applied.H === 1800 && c.applied.parts === 4 && c.applied.fronts === 2 && c.applied.seal === "wet" && c.applied.rip === 4 && c.applied.close === 0, JSON.stringify(c.applied));
+    ok("Coloană de baie: textele există în toate cele 7 limbi", c.i18n, JSON.stringify(c));
+    ok("Coloană de baie: fără erori JS", cerr.length === 0, cerr.join(" | "));
+    await cctx.close();
   }
 
   /* ---------- Modul Șantier (D-192) ---------- */

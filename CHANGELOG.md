@@ -5,6 +5,17 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.127.0 — 8 decembrie 2026
+
+**Coloană de baie (D-203).**
+- În Generator: butonul „+ Coloană de baie”. O coloană îngustă și înaltă, pe soclu sau suspendată, cu patru soluții: două uși (jos și sus), o ușă jos și rafturi deschise sus, sertare jos și ușă sus, sau o singură ușă (numai unde coloana nu depășește înălțimea maximă a unei uși).
+- Un raft fix la cota de despărțire (zona de jos, 700 mm implicit) și rafturi egale deasupra, la cote absolute (D-56). Cantul sigilat (D-201) e implicit.
+- Ce nu are loc e eroare: lățime 250–600 mm, înălțime 1200–2400 mm, adâncime 200–450 mm, o ușă mai înaltă de 1500 mm, o zonă de jos sub 300 mm sau care lasă sub 400 mm deasupra, o secțiune între rafturi sub 150 mm, sertare sub 90 mm. Adâncimea de 300 mm și limitele sunt **estimări**.
+- Fixarea de perete (antirăsturnare) nu intră în distinctă: dialogul o amintește.
+- Test: `cd test && node --test vanity.test.js` (60 de teste).
+
+---
+
 ## 5.126.0 — 8 decembrie 2026
 
 **Dulap suspendat cu oglindă și LED (D-202).**

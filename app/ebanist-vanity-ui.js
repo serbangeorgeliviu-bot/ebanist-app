@@ -144,5 +144,48 @@ async function openMirror() {
   }
 }
 
-window.EBVanityUI = { open: open, openMirror: openMirror };
+/* ---- coloană de baie (D-203) ---- */
+function columnForm(v) {
+  var L = ["split", "door", "open", "drawers"];
+  return '<p class="mini" style="margin:0 0 4px">' + esc(tx("vcHint")) + "</p>" +
+    sel("cLayout", tx("vcLayout"), L.map(function (l) { return [l, tx("vcLay_" + l)]; }), v.layout) +
+    grid(3, fld("cW", tx("vnW"), v.W) + fld("cH", tx("vnH"), v.H) + fld("cP", tx("vnP"), v.P)) +
+    grid(2, sel("cSupport", tx("vnSupport"), [["zoccolo", tx("vnSupFloor")], ["sospeso", tx("vnSupHung")]], v.support) +
+            sel("cSide", tx("vnSide"), [["left", tx("vnSideL")], ["right", tx("vnSideR")]], v.side)) +
+    grid(3, fld("cLow", tx("vcLowH"), v.lowH) + fld("cShelves", tx("vmShelves"), v.shelves) + fld("cN", tx("vcN"), v.drawersN)) +
+    '<label class="mini" style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input id="vn_cSeal" type="checkbox"' + (v.seal === false ? "" : " checked") + "> " + esc(tx("vnSeal")) + "</label>";
+}
+function columnRead(v) {
+  var g = function (id) { return document.getElementById("vn_" + id); };
+  var o = Object.assign({}, v), f = function (id) { var e = g(id); return e ? e.value.trim().replace(",", ".") : ""; };
+  o.layout = (g("cLayout") || {}).value || "split"; o.support = (g("cSupport") || {}).value || "zoccolo"; o.side = (g("cSide") || {}).value || "left";
+  o.W = f("cW"); o.H = f("cH"); o.P = f("cP"); o.lowH = f("cLow"); o.shelves = f("cShelves"); o.drawersN = f("cN");
+  o.seal = !!(g("cSeal") || {}).checked;
+  return o;
+}
+async function openColumn() {
+  var d = EBVanity.columnDefaults();
+  var v = { layout: "split", W: d.W, H: d.H, P: d.P, support: "zoccolo", side: "left", lowH: d.lowH, shelves: 3, drawersN: 2, seal: true };
+  for (;;) {
+    var ok = await dialog({ title: tx("vcTitle"), html: columnForm(v), confirm: true, ok: tx("vnApply") });
+    if (!ok) return null;
+    v = columnRead(v);
+    var c = (typeof cfgFromForm === "function") ? cfgFromForm() : {};
+    var m = c.matBody ? matById(c.matBody) : null, n = function (x) { return x === "" || x == null ? undefined : +x; };
+    var r = EBVanity.buildColumn({ t: m ? m.th : NaN, layout: v.layout, W: n(v.W), H: n(v.H), P: n(v.P), support: v.support, side: v.side,
+                                   lowH: n(v.lowH), shelves: n(v.shelves), drawersN: n(v.drawersN), seal: v.seal });
+    if (r.errors && r.errors.length) { toast(msg(r.errors[0])); continue; }
+    var cfg = Object.assign({}, r.cfg);
+    ["matBody", "matFront", "matBack"].forEach(function (k) { if (c[k]) cfg[k] = c[k]; });
+    presetApply({ cfg: cfg, name: tx("vcTitle") });
+    var chips = document.getElementById("presetChips");
+    if (chips) chips.querySelectorAll(".chip").forEach(function (x) { x.classList.remove("on"); });
+    var i = r.info;
+    toast(tx("vcApplied") + " " + tx("vcSummary", { H: i.H, mid: i.yMid == null ? "—" : i.yMid, n: i.shelves, sec: i.secH == null ? "—" : i.secH }));
+    (r.warnings || []).concat(r.notes || []).slice(0, 2).forEach(function (w, k) { setTimeout(function () { toast(msg(w)); }, 2600 * (k + 1)); });
+    return r;
+  }
+}
+
+window.EBVanityUI = { open: open, openMirror: openMirror, openColumn: openColumn };
 })();

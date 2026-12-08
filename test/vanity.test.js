@@ -268,3 +268,51 @@ describe("Dulap cu oglindă și LED (D-202)", () => {
     assert.equal(c.mirror, undefined); assert.equal(c.led, undefined);
   });
 });
+
+describe("Coloană de baie (D-203)", () => {
+  const mc = o => J(V.buildColumn(Object.assign({ t: T }, o)));
+  const CASES = { "implicit (două uși)": {}, "ușă jos, rafturi sus": { layout: "open" }, "sertare jos, ușă sus": { layout: "drawers", drawersN: 3 },
+                  "suspendată": { support: "sospeso" }, "balamale pe dreapta": { side: "right" }, "o ușă (coloană scurtă)": { layout: "door", H: 1400, shelves: 2 },
+                  "fără rafturi": { shelves: 0 }, "îngustă 250": { W: 250 }, "lată 600": { W: 600 } };
+  for (const [name, o] of Object.entries(CASES)) test("trece prin motor: " + name, () => {
+    const r = mc(o);
+    assert.deepEqual(r.errors, [], JSON.stringify(r.errors));
+    const e = engine(r.cfg);
+    assert.deepEqual(e.close, [], "închidere"); assert.deepEqual(e.inv, [], "invarianți");
+    const lay = S.validateLayout(Object.assign({ name: "C", matBody: "__b", matFront: "__f", matBack: "__k" }, J(r.cfg)), e.G);
+    assert.deepEqual(arr(lay.errors), [], "validateLayout");
+  });
+  test("raftul fix stă la cota de despărțire, rafturile de sus sunt egale", () => {
+    const r = mc({ shelves: 3 }), e = engine(r.cfg);
+    const ys = r.cfg.partitions.map(p => p.y).sort((a, b) => a - b);
+    assert.equal(ys.length, 4);
+    assert.ok(Math.abs(ys[0] + T / 2 - r.info.yMid) < 0.2, "raft fix la yMid");
+    const gaps = ys.slice(1).map((y, i) => y - ys[i]);
+    gaps.slice(1).forEach(g => assert.ok(Math.abs(g - gaps[1]) < 0.3, "egale " + gaps));
+    assert.equal(row(e, "ripiano").reduce((n, p) => n + p.pz, 0), 4);
+  });
+  test("sertare jos: blocul de sertare se oprește sub raftul fix", () => {
+    const r = mc({ layout: "drawers", drawersN: 2 });
+    assert.equal(r.cfg.drawerBlocks[0].n, 2);
+    assert.ok(r.cfg.drawerBlocks[0].yEnd <= r.info.yMid - T / 2 + 0.01);
+    assert.equal(r.cfg.fronts.length, 1);   // numai ușa de sus
+  });
+  test("ce nu are loc e eroare, nu piesă mutată", () => {
+    assert.equal(mc({ W: 200 }).errors[0].k, "kvcWidth");
+    assert.equal(mc({ H: 3000 }).errors[0].k, "kvcHeight");
+    assert.equal(mc({ P: 100 }).errors[0].k, "kvcDepth");
+    assert.equal(mc({ layout: "door" }).errors[0].k, "kvcDoorTall");        // 1800 mm nu stă într-o singură ușă
+    assert.equal(mc({ lowH: 200 }).errors[0].k, "kvcLow");
+    assert.equal(mc({ lowH: 1500 }).errors[0].k, "kvcLow");
+    assert.equal(mc({ shelves: 6, H: 1300 }).errors[0].k, "kvcShelves");
+    assert.equal(mc({ layout: "drawers", drawersN: 4, lowH: 330 }).errors[0].k, "kvcDrawer");
+    assert.equal(J(V.buildColumn({ W: 350 })).errors[0].k, "kvNoT");
+  });
+  test("estimare de adâncime până la „măsurat”, notă de fixare la perete, determinism", () => {
+    assert.ok(mc({}).warnings.some(w => w.k === "kvcEstDepth"));
+    assert.ok(!mc({ measured: true }).warnings.some(w => w.k === "kvcEstDepth"));
+    assert.ok(mc({}).notes.some(n => n.k === "kvcNoteAnchor"));
+    assert.deepEqual(mc({ W: 400 }), mc({ W: 400 }));
+    assert.equal(mc({ seal: false }).cfg.edgeSeal, undefined);
+  });
+});

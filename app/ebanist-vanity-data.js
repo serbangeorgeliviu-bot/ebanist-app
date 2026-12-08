@@ -29,6 +29,9 @@ root.VANITY_DATA = {
   wMin: 400, wMax: 1400,
   /* dulapul cu oglindă, suspendat deasupra lavoarului (D-202): valori de pornire și limite ale meseriașului, nu date de producător */
   mirror: { W: 600, H: 700, P: 150, wMin: 300, wMax: 1400, hMin: 300, hMax: 1000, pMin: 100, pMax: 300,
-            shelvesMax: 4, secMin: 120, door1Max: 600, door1Auto: 450, est: true }
+            shelvesMax: 4, secMin: 120, door1Max: 600, door1Auto: 450, est: true },
+  /* coloana de baie, în picioare sau suspendată (D-203): tot valori de pornire ale meseriașului, `est` */
+  column: { W: 350, H: 1800, P: 300, wMin: 250, wMax: 600, hMin: 1200, hMax: 2400, pMin: 200, pMax: 450, plinth: 100,
+            lowH: 700, lowMin: 300, upMin: 400, secMin: 150, doorHMax: 1500, shelvesMax: 6, drawerMin: 90, drawersMax: 4, est: true }
 };
 })(typeof window !== "undefined" ? window : globalThis);

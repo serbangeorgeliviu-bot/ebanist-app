@@ -152,7 +152,72 @@ function buildMirror(o) {
   return { cfg: cfg, info: info, errors: errors, warnings: warnings, notes: notes };
 }
 
-var API = { build: build, buildMirror: buildMirror, mirrorDefaults: function () { return { W: D.mirror.W, H: D.mirror.H, P: D.mirror.P }; }, defaults: defaults, basinOf: basinOf,
+/* ---- coloană de baie (D-203) ----
+   Tot un corp `standard`, în picioare (soclu) sau suspendat, cu cote absolute (D-56): zona de jos închisă (ușă sau sertare) până la `lowH`,
+   un raft fix la cota de despărțire și deasupra, după soluție, o ușă sau rafturi deschise egale. Ce nu are loc e eroare: lățime/înălțime/adâncime
+   în afara limitelor, o zonă de jos prea joasă sau care lasă sub `upMin` deasupra, o secțiune între rafturi sub `secMin`, o ușă mai înaltă decât
+   `doorHMax`, sertare sub `drawerMin`. Fixarea de perete (antirăsturnare) nu intră în distinctă. */
+function buildColumn(o) {
+  o = o || {};
+  var C = D.column, errors = [], warnings = [], notes = [];
+  var t = num(o.t, NaN);
+  if (!(t > 0)) return { errors: [{ k: "kvNoT" }], warnings: warnings, notes: notes };
+  var W = num(o.W, C.W), H = num(o.H, C.H), P = num(o.P, C.P);
+  if (!(W >= C.wMin && W <= C.wMax)) return { errors: [{ k: "kvcWidth", W: W, min: C.wMin, max: C.wMax }], warnings: warnings, notes: notes };
+  if (!(H >= C.hMin && H <= C.hMax)) return { errors: [{ k: "kvcHeight", H: H, min: C.hMin, max: C.hMax }], warnings: warnings, notes: notes };
+  if (!(P >= C.pMin && P <= C.pMax)) return { errors: [{ k: "kvcDepth", P: P, min: C.pMin, max: C.pMax }], warnings: warnings, notes: notes };
+  var layout = ["door", "split", "open", "drawers"].indexOf(o.layout) >= 0 ? o.layout : "split";
+  var support = o.support === "sospeso" ? "sospeso" : "zoccolo";
+  var plinth = support === "zoccolo" ? num(o.plinth, C.plinth) : 0;
+  var yIn0 = plinth + t, yIn1 = H - t, hint = yIn1 - yIn0;
+  var left = o.side === "right" ? false : true, hinge = left ? "left" : "right";
+  var cfg = { type: "standard", L: W, H: H, P: P, plinth: plinth, support: support, tram: 0, shelves: 0, drawers: 0, doors: 0,
+              back: 1, hang: 0, top: "plin", shelfType: "mobile", handles: o.handles || "push" };
+  if (o.seal !== false) cfg.edgeSeal = "wet";
+  var info = { layout: layout, W: W, H: H, P: P, yMid: null, lowH: null, upperH: null, shelves: 0, secH: null, drawers: 0 };
+  var n = Math.max(0, Math.min(C.shelvesMax, Math.round(num(o.shelves, 3))));
+  if (layout === "door") {
+    if (hint > C.doorHMax) return { errors: [{ k: "kvcDoorTall", h: r1(hint), max: C.doorHMax }], warnings: warnings, notes: notes };
+    var sec1 = hint / (n + 1);
+    if (n > 0 && sec1 < C.secMin) return { errors: [{ k: "kvcShelves", sec: r1(sec1), min: C.secMin, n: n }], warnings: warnings, notes: notes };
+    cfg.doors = 1; cfg.shelves = n; info.shelves = n; info.secH = r1(sec1);
+  } else {
+    var lowH = num(o.lowH, C.lowH), yMid = plinth + lowH;               // cota de despărțire, de la pardoseală (axa raftului fix)
+    if (!(lowH >= C.lowMin) || yIn1 - yMid < C.upMin) return { errors: [{ k: "kvcLow", low: r1(lowH), min: C.lowMin, up: r1(yIn1 - yMid), upMin: C.upMin }], warnings: warnings, notes: notes };
+    var tr = t, ys = [], gap = 3, g2 = 1.5;
+    cfg.partitions = [{ type: "ripiano", y: r1(yMid - tr / 2), span: "full" }];
+    var upBase = yMid + tr / 2, upH = yIn1 - upBase;
+    info.yMid = r1(yMid); info.lowH = r1(lowH); info.upperH = r1(upH);
+    if (layout === "open" || layout === "split" || layout === "drawers") {
+      /* rafturi egale în zona de sus (la `split`/`drawers` cu ușă, rafturile stau în spatele ei) */
+      var secU = upH / (n + 1);
+      if (n > 0 && secU - tr < C.secMin) return { errors: [{ k: "kvcShelves", sec: r1(secU - tr), min: C.secMin, n: n }], warnings: warnings, notes: notes };
+      for (var i = 1; i <= n; i++) cfg.partitions.push({ type: "ripiano", y: r1(upBase + i * secU - tr / 2), span: "full" });
+      info.shelves = n; info.secH = r1(secU - tr);
+    }
+    var fx = GAP_OUT, fw = W - 2 * GAP_OUT, fr = [];
+    var f0 = plinth + GAP_IN, fLowTop = yMid - g2, fUpBot = yMid + g2, fTop = H - GAP_OUT;
+    if (layout === "drawers") {
+      var nd = Math.max(1, Math.min(C.drawersMax, Math.round(num(o.drawersN, 2))));
+      var dh = (yMid - tr / 2 - yIn0) / nd;
+      if (dh < C.drawerMin) return { errors: [{ k: "kvcDrawer", h: r1(dh), min: C.drawerMin, n: nd }], warnings: warnings, notes: notes };
+      cfg.drawerBlocks = [{ col: 1, yStart: r1(yIn0), yEnd: r1(yMid - tr / 2), n: nd }]; info.drawers = nd;
+    } else {
+      fr.push({ x: r1(fx), y: r1(f0), w: r1(fw), h: r1(fLowTop - f0), hinge: hinge });
+    }
+    if (layout !== "open") {
+      if (fTop - fUpBot > C.doorHMax) return { errors: [{ k: "kvcDoorTall", h: r1(fTop - fUpBot), max: C.doorHMax }], warnings: warnings, notes: notes };
+      fr.push({ x: r1(fx), y: r1(fUpBot), w: r1(fw), h: r1(fTop - fUpBot), hinge: hinge });
+    }
+    if (fr.length) cfg.fronts = fr;
+  }
+  if (!o.measured) warnings.push({ k: "kvcEstDepth", P: P });
+  notes.push({ k: "kvcNoteAnchor" });
+  if (cfg.edgeSeal) notes.push({ k: "kvNoteSeal" });
+  return { cfg: cfg, info: info, errors: errors, warnings: warnings, notes: notes };
+}
+
+var API = { build: build, buildMirror: buildMirror, buildColumn: buildColumn, columnDefaults: function () { return { W: D.column.W, H: D.column.H, P: D.column.P, lowH: D.column.lowH }; }, mirrorDefaults: function () { return { W: D.mirror.W, H: D.mirror.H, P: D.mirror.P }; }, defaults: defaults, basinOf: basinOf,
             basins: function () { return D.basins.map(function (b) { return b.id; }); },
             layouts: function () { return D.layouts.slice(); } };
 root.EBVanity = API;
