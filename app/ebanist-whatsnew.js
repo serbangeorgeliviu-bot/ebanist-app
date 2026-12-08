@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.127.0", date: "2026-12-08", t: {
+      en: { title: "Wood grain in the cutting plan and CSV", items: ["With \"Directional decor\" on in Settings, wood-decor parts are no longer rotated in the cutting plan.", "The cutting CSV has a new last column with the grain (1 = do not rotate).", "Fixed: changing the trim did not refresh the board count in the Summary."] },
+      ro: { title: "Fibra lemnului în planul de tăiere și în CSV", items: ["Cu «Decoro direzionale» pe Da în Setări, piesele din decor de lemn nu mai sunt rotite în planul de tăiere.", "CSV-ul de debitare are o coloană nouă la sfârșit, cu fibra (1 = nu se rotește).", "Reparat: schimbarea refilării nu reîmprospăta numărul de plăci din Rezumat."] },
+      it: { title: "Venatura nel piano di taglio e nel CSV", items: ["Con «Decoro direzionale» su Sì nelle Impostazioni, i pezzi in decoro legno non vengono più ruotati nel piano di taglio.", "Il CSV di taglio ha una nuova ultima colonna con la venatura (1 = non ruotare).", "Corretto: cambiare il rifilo non aggiornava il numero di pannelli nel Riepilogo."] },
+      fr: { title: "Fil du bois dans le plan de coupe et le CSV", items: ["Avec « Décor directionnel » sur Oui dans les Réglages, les pièces en décor bois ne sont plus pivotées dans le plan de coupe.", "Le CSV de débit a une nouvelle dernière colonne avec le fil (1 = ne pas pivoter).", "Corrigé : changer le parage ne mettait pas à jour le nombre de panneaux du Récapitulatif."] },
+      de: { title: "Maserung im Schnittplan und im CSV", items: ["Ist „Dekor mit Laufrichtung“ in den Einstellungen auf Ja, werden Teile in Holzdekor im Schnittplan nicht mehr gedreht.", "Das Zuschnitt-CSV hat eine neue letzte Spalte mit der Maserung (1 = nicht drehen).", "Behoben: Eine geänderte Besäumung aktualisierte die Plattenzahl in der Übersicht nicht."] },
+      pl: { title: "Usłojenie w planie cięcia i w CSV", items: ["Gdy w Ustawieniach „Dekor kierunkowy” jest na Tak, elementy w dekorze drewna nie są już obracane w planie cięcia.", "CSV cięcia ma nową ostatnią kolumnę z usłojeniem (1 = nie obracać).", "Naprawiono: zmiana obrzynania nie odświeżała liczby płyt w Podsumowaniu."] },
+      es: { title: "Veta de la madera en el plan de corte y en el CSV", items: ["Con «Decoración con veta» en Sí en Ajustes, las piezas de decoración madera ya no se giran en el plan de corte.", "El CSV de corte tiene una nueva última columna con la veta (1 = no girar).", "Corregido: cambiar el recorte no actualizaba el número de tableros en el Resumen."] }
+    } },
     { v: "5.126.0", date: "2026-12-08", t: {
       en: { title: "Board trimming in the cutting plan", items: ["Settings has a new \"Trim (mm)\" field: a new board loses that many mm on each side before cutting, and the plan and the whole-board price follow.", "It is 0 by default: existing plans do not change."] },
       ro: { title: "Refilarea plăcii în planul de tăiere", items: ["În Setări e un câmp nou, „Refilare (mm)”: o coală nouă pierde atâția mm pe fiecare latură înainte de tăiere, iar planul și prețul pe coli întregi o urmează.", "Implicit e 0: planurile existente nu se schimbă."] },

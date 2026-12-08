@@ -5,6 +5,16 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.127.0 — 8 decembrie 2026
+
+**Fibra: din decor în planul de tăiere și în CSV (D-203).**
+- Când Setări → «Decoro direzionale» e **Da**, piesele din decor de lemn (stejar, nuc, frasin, fag, cireș, arțar, wenge din catalog) nu mai sunt rotite în planul de tăiere; până acum setarea o citea doar controlul A10, iar fibra se bifa piesă cu piesă. Fibra curge pe lungimea piesei (cota „lungime” e pe lungimea plăcii). Implicit **Nu**: un plan existent iese identic.
+- CSV-ul de debitare are o coloană nouă la sfârșit, «Fibră (1 = nu se rotește)»; importul citește tot coloanele 0–6, deci nu se strică.
+- Reparat din 5.126.0: schimbarea refilării nu reîmprospăta numărul de plăci din Rezumat până la o altă modificare (cheia de cache nu o conținea).
+- Teste: `cd test && node --test nest.test.js grain.test.js`.
+
+---
+
 ## 5.126.0 — 8 decembrie 2026
 
 **Refilarea plăcii brute în planul de tăiere (D-202).**

@@ -54,3 +54,16 @@ test("refilare 0 sau lipsă: planul e identic cu cel de dinainte", () => {
   const a = N.nest(ps, 2800, 2070, 4, null, cut), b = N.nest(ps, 2800, 2070, 4, null, cut, 0);
   assert.strictEqual(JSON.stringify(a.panels.map(p => [p.rects, p.cuts])), JSON.stringify(b.panels.map(p => [p.rects, p.cuts])));
 });
+
+/* D-203 — fibra: dirFn(x) → piesa nu se rotește */
+test("fibră: o piesă cu dirFn=true nu se rotește (nu încape de-a curmezișul)", () => {
+  const pc = [P(2000, 2100, 1)];                       // 2000 × 2100 pe placa 2800 × 2070: încape numai rotită
+  assert.strictEqual(N.nest(pc, 2800, 2070, 4, null, cut).skipped.length, 0);
+  assert.strictEqual(N.nest(pc, 2800, 2070, 4, null, cut, 0, () => true).skipped.length, 1);
+  assert.strictEqual(N.nest(pc, 2800, 2070, 4, null, cut, 0, () => false).skipped.length, 0);
+});
+test("fibră: fără dirFn planul e identic cu cel de dinainte", () => {
+  const ps = [P(800, 400, 6), P(720, 560, 4)];
+  const a = N.nest(ps, 2800, 2070, 4, null, cut), b = N.nest(ps, 2800, 2070, 4, null, cut, 0, undefined);
+  assert.strictEqual(JSON.stringify(a.panels.map(p => [p.rects, p.cuts])), JSON.stringify(b.panels.map(p => [p.rects, p.cuts])));
+});

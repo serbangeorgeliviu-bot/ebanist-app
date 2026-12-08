@@ -109,11 +109,11 @@ const G_ORDERS=[
   (a,b)=>b.w-a.w || b.h-a.h,
 ];
 
-function nest(piecesIn,PL,PW,kerf,stock,cutLW,trim){
+function nest(piecesIn,PL,PW,kerf,stock,cutLW,trim,dirFn){
   trim=(trim>0&&trim*2<Math.min(PL,PW))?trim:0;
   const UL=PL-2*trim, UW=PW-2*trim;   // folosibil pe placa nouă
   const items=[];
-  for(const x of piecesIn){ const c=cutLW?cutLW(x):{L:x.lung,W:x.larg}; for(let i=0;i<x.pz;i++) items.push({w:c.L,h:c.W,ref:x,norot:!!x.grain}); }
+  for(const x of piecesIn){ const c=cutLW?cutLW(x):{L:x.lung,W:x.larg}; for(let i=0;i<x.pz;i++) items.push({w:c.L,h:c.W,ref:x,norot:!!x.grain||!!(dirFn&&dirFn(x))}); }
   const fitsAny=(w,h)=>(w<=UL&&h<=UW)||(h<=UL&&w<=UW);
   const todo=[],skipped=[];
   for(const it of items){
