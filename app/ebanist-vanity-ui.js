@@ -1,0 +1,103 @@
+/* Ebanist — Bază sub lavoar: panoul din Generator (D-200).
+   Un dialog cu câmpurile, `EBVanity.build` (pur) și aplicarea prin `presetApply` — același drum ca la orice
+   tip din bara de tipuri: corpul rezultat e un corp `standard` cu cote absolute, deci trece prin
+   `validateLayout`, distinta, găurirea și 3D-ul ca oricare altul. Nu scrie nimic în proiect până la «Aplică».
+   O eroare (nu are loc, țeava lovește sertarul, evacuarea iese din coloană) se arată și dialogul se redeschide
+   cu aceleași valori: nimic nu se mută pe tăcute. */
+(function () {
+"use strict";
+var NUM_F = ["W", "H", "P", "trapDrop", "wx", "wy", "ww", "wh", "sinkCol", "n"];
+
+function tx(k, p) {
+  var s = (typeof ts === "function") ? ts(k) : k;
+  if (p) Object.keys(p).forEach(function (q) { s = s.split("{" + q + "}").join(String(p[q])); });
+  return s;
+}
+function opt(v, label, cur) { return '<option value="' + v + '"' + (String(cur) === String(v) ? " selected" : "") + ">" + esc(label) + "</option>"; }
+function fld(id, label, val, forL) {
+  return '<label class="mini vn-f" data-for="' + (forL || "") + '" style="display:block;margin:6px 0">' + esc(label) +
+    '<input id="vn_' + id + '" type="text" inputmode="decimal" autocomplete="off" value="' + (val == null ? "" : esc(String(val))) +
+    '" style="width:100%"></label>';
+}
+function sel(id, label, opts, cur, forL) {
+  return '<label class="mini vn-f" data-for="' + (forL || "") + '" style="display:block;margin:6px 0">' + esc(label) +
+    '<select id="vn_' + id + '" style="width:100%">' + opts.map(function (o) { return opt(o[0], o[1], cur); }).join("") + "</select></label>";
+}
+function grid(n, inner) { return '<div style="display:grid;grid-template-columns:repeat(' + n + ',1fr);gap:0 8px">' + inner + "</div>"; }
+function formHtml(v) {
+  var B = EBVanity.basins(), L = EBVanity.layouts();
+  return '<p class="mini" style="margin:0 0 4px">' + esc(tx("vnHint")) + "</p>" +
+    sel("basin", tx("vnBasin"), B.map(function (b) { return [b, tx("vnBasin_" + b)]; }), v.basin) +
+    sel("layout", tx("vnLayout"), L.map(function (l) { return [l, tx("vnLay_" + l)]; }), v.layout) +
+    grid(3, fld("W", tx("vnW"), v.W) + fld("H", tx("vnH"), v.H) + fld("P", tx("vnP"), v.P)) +
+    grid(2, sel("support", tx("vnSupport"), [["sospeso", tx("vnSupHung")], ["zoccolo", tx("vnSupFloor")]], v.support) +
+            sel("upper", tx("vnUpper"), [["open", tx("vnUpperOpen")], ["door", tx("vnUpperDoor")]], v.upper, "drawer") +
+            sel("side", tx("vnSide"), [["left", tx("vnSideL")], ["right", tx("vnSideR")]], v.side, "side")) +
+    grid(2, fld("sinkCol", tx("vnSinkCol"), v.sinkCol, "side") + fld("n", tx("vnN"), v.n, "side")) +
+    '<details style="margin-top:8px"' + (v.open ? " open" : "") + '><summary class="mini" style="cursor:pointer">' + esc(tx("vnWasteGroup")) + "</summary>" +
+      grid(2, fld("trapDrop", tx("vnTrapDrop"), v.trapDrop) + fld("wx", tx("vnWasteX"), v.wx) + fld("wy", tx("vnWasteY"), v.wy) +
+              fld("ww", tx("vnWasteW"), v.ww) + fld("wh", tx("vnWasteH"), v.wh)) +
+      '<label class="mini" style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input id="vn_measured" type="checkbox"' +
+        (v.measured ? " checked" : "") + "> " + esc(tx("vnMeasured")) + "</label></details>";
+}
+function readForm(v) {
+  var o = Object.assign({}, v);
+  ["basin", "layout", "support", "upper", "side"].forEach(function (k) { var e = document.getElementById("vn_" + k); if (e) o[k] = e.value; });
+  NUM_F.forEach(function (k) { var e = document.getElementById("vn_" + k); if (e) o[k] = e.value.trim().replace(",", "."); });
+  o.measured = !!(document.getElementById("vn_measured") || {}).checked;
+  var dt = document.querySelector("#dlgBody details"); o.open = !!(dt && dt.open);
+  return o;
+}
+function toInput(v, t) {
+  var n = function (x) { return x === "" || x == null ? undefined : +x; };
+  var waste = { measured: v.measured };
+  if (n(v.wx) !== undefined) waste.x = n(v.wx);
+  if (n(v.wy) !== undefined) waste.y = n(v.wy);
+  if (n(v.ww) !== undefined) waste.w = n(v.ww);
+  if (n(v.wh) !== undefined) waste.h = n(v.wh);
+  return { t: t, basin: v.basin, layout: v.layout, W: n(v.W), H: n(v.H), P: n(v.P), support: v.support, upper: v.upper, side: v.side,
+           sinkCol: n(v.sinkCol), n: n(v.n), trapDrop: n(v.trapDrop), waste: waste };
+}
+function initial(basin) {
+  var d = EBVanity.defaults(basin);
+  return { basin: d.basin, layout: "doors", W: d.W, H: d.H, P: d.P, support: "sospeso", upper: "open", side: "left",
+           sinkCol: 400, n: 2, trapDrop: d.trapDrop, wx: "", wy: "", ww: "", wh: "", measured: false };
+}
+function toggle() {
+  var l = (document.getElementById("vn_layout") || {}).value;
+  document.querySelectorAll(".vn-f[data-for]").forEach(function (e) { var f = e.getAttribute("data-for"); e.style.display = !f || f === l ? "block" : "none"; });
+}
+function msg(e) { return tx(e.k, e); }
+
+async function open() {
+  var v = initial("incastrat");
+  for (;;) {
+    var p = dialog({ title: tx("vnTitle"), html: formHtml(v), confirm: true, ok: tx("vnApply") });
+    var b = document.getElementById("vn_basin"), l = document.getElementById("vn_layout");
+    if (b) b.addEventListener("change", function () {
+      var d = EBVanity.defaults(b.value);
+      [["W", d.W], ["H", d.H], ["P", d.P], ["trapDrop", d.trapDrop]].forEach(function (q) { var e = document.getElementById("vn_" + q[0]); if (e) e.value = q[1]; });
+    });
+    if (l) l.addEventListener("change", toggle);
+    toggle();
+    var ok = await p;
+    if (!ok) return null;
+    v = readForm(v);
+    var c = (typeof cfgFromForm === "function") ? cfgFromForm() : {};
+    var m = c.matBody ? matById(c.matBody) : null;
+    var r = EBVanity.build(toInput(v, m ? m.th : NaN));
+    if (r.errors && r.errors.length) { toast(msg(r.errors[0])); continue; }
+    var cfg = Object.assign({}, r.cfg);
+    ["matBody", "matFront", "matBack"].forEach(function (k) { if (c[k]) cfg[k] = c[k]; });
+    presetApply({ cfg: cfg, name: tx("vnTitle") });
+    var chips = document.getElementById("presetChips");
+    if (chips) chips.querySelectorAll(".chip").forEach(function (x) { x.classList.remove("on"); });
+    var i = r.info;
+    toast(tx("vnApplied") + " " + tx("vnSummary", { trap: i.trapBottom, w: i.waste.w, h: i.waste.h, x: i.waste.x, y: i.waste.y }));
+    (r.warnings || []).concat(r.notes || []).slice(0, 2).forEach(function (w, k) { setTimeout(function () { toast(msg(w)); }, 2600 * (k + 1)); });
+    return r;
+  }
+}
+
+window.EBVanityUI = { open: open };
+})();

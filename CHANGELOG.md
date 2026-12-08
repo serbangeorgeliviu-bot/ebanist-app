@@ -5,6 +5,17 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.124.0 — 8 decembrie 2026
+
+**Bază sub lavoar pentru baie (D-200).**
+- În Generator, lângă bara de tipuri: butonul „+ Bază sub lavoar”. Alegi montajul lavoarului (castron pe blat → capac plin; încastrat sau blat cu lavoar integrat → două traverse, D-72) și fronturile: două uși cu sifonul liber, un sertar **sub** sifon (cu uși sau gol deasupra), sau o coloană pentru sifon lângă o coloană de sertare.
+- Corpul primește deschiderea din spate pentru evacuare (`backCutouts`, D-103); sertarul urcă numai până sub sifon (aer 20 mm). Dacă țeava ar lovi sertarul, sifonul nu lasă 90 mm pentru sertar sau evacuarea iese din coloana sifonului, **eroare**, nu piesă mutată.
+- Cotele sifonului (250 mm sub blat) și poziția evacuării sunt **estimări** (`est`), nu date de producător; avertismentul rămâne până bifezi „măsurate pe șantier”. Găurile deschiderii nu intră în fișe de mașină.
+- Un corp făcut fără butonul nou (inclusiv „Mobile bagno”) rămâne exact ce era. Modul nou nu calculează piese: dă cote absolute motorului existent.
+- Test nou: `cd test && node --test vanity.test.js` (26 de teste).
+
+---
+
 ## 5.123.0 — 4 decembrie 2026
 
 **Prețul glisierei estimate urmează lungimea (D-199).**

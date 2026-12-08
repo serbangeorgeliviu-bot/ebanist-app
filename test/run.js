@@ -466,7 +466,7 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
     setView("build"); await wait(400);
     state.settings.presetAdd = []; renderPresetChips();
     out.serie = document.querySelectorAll("#presetChips .chip").length;
-    out.attesi = Object.keys(PRESETS).length + 1;   // tipi di serie + "tipo nuovo"
+    out.attesi = Object.keys(PRESETS).length + 1 + (document.getElementById("btnVanity") ? 1 : 0);   // tipi di serie + "tipo nuovo" + "baza sub lavoar" (D-200)
 
     // 1. salvare la configurazione corrente come tipo, con un ostacolo di cantiere presente
     buildObst = [{ x: 100, y: 200, w: 80, h: 80 }];
@@ -6759,6 +6759,38 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Picioare: clipsurile soclului în deviz după regula fâșiei (lungime/600 + 1) și în fișa de montaj", r.soc1 === r.socExp && r.soc1 >= 2 && r.mont, JSON.stringify(r));
     ok("Picioare: fără erori JS", lerr.length === 0, lerr.join(" | ").slice(0, 200));
     await lctx.close();
+  }
+
+  /* ---------- Bază sub lavoar (D-200) ---------- */
+  {
+    const vctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
+    const vp = await vctx.newPage(); const verr = []; vp.on("pageerror", e => verr.push(String(e)));
+    await vp.goto(URL); await vp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
+    await vp.waitForTimeout(3300);
+    await vp.evaluate(() => { closeSheets(); setView("build"); });
+    await vp.waitForTimeout(300);
+    const o = {};
+    o.chip = await vp.evaluate(() => !!document.getElementById("btnVanity"));
+    await vp.click("#btnVanity"); await vp.waitForTimeout(200);
+    o.open = await vp.evaluate(() => document.getElementById("dlgOverlay").classList.contains("on") && !!document.getElementById("vn_layout"));
+    /* soluția „sertar sub sifon”: câmpurile specifice apar, cele de coloană se ascund */
+    await vp.selectOption("#vn_layout", "drawer");
+    o.fields = await vp.evaluate(() => ({ upper: document.getElementById("vn_upper").closest("label").style.display !== "none", sink: document.getElementById("vn_sinkCol").closest("label").style.display === "none" }));
+    /* o înălțime care nu lasă loc sertarului: eroare, dialogul rămâne deschis, nimic nu se aplică */
+    await vp.fill("#vn_H", "380"); await vp.click("#dlgYes"); await vp.waitForTimeout(500);
+    o.errStay = await vp.evaluate(() => document.getElementById("dlgOverlay").classList.contains("on") && !!document.getElementById("vn_layout"));
+    o.errNoApply = await vp.evaluate(() => !buildCfg.backCutouts);
+    await vp.fill("#vn_H", "700"); await vp.click("#dlgYes"); await vp.waitForTimeout(600);
+    o.applied = await vp.evaluate(() => ({ closed: !document.getElementById("dlgOverlay").classList.contains("on"), db: buildCfg.drawerBlocks && buildCfg.drawerBlocks[0].yEnd, cut: buildCfg.backCutouts && buildCfg.backCutouts.length, top: buildCfg.top, hung: buildCfg.support }));
+    /* corpul trece prin același drum ca oricare: buildModule + închidere */
+    o.engine = await vp.evaluate(() => { try { const c = cfgFromForm(); const b = buildModule(c); const G = deriveCarcass(carcassParams(c, {})); return { n: b.pieces.length, close: Array.from(validateCarcassClosure(c, b.pieces, G)).length, cut: (c.backCutouts || []).length }; } catch (e) { return { err: String(e.message || e) }; } });
+    o.i18n = await vp.evaluate(() => { let good = true; for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"]) { state.lang = l; for (const k of ["vnChip", "vnTitle", "vnApply", "kvNoRoom", "kvEstWaste"]) if (ts(k) === k) good = false; } state.lang = "ro"; return good; });
+    ok("Bază sub lavoar: butonul din Generator deschide dialogul; câmpurile urmează soluția aleasă", o.chip && o.open && o.fields.upper && o.fields.sink, JSON.stringify(o));
+    ok("Bază sub lavoar: ce nu are loc e eroare, dialogul rămâne deschis și nu aplică nimic", o.errStay && o.errNoApply, JSON.stringify(o));
+    ok("Bază sub lavoar: aplicată, corpul are sertarul sub sifon, decupajul din spate și se închide la 0 mm", o.applied.closed && o.applied.db === 411 && o.applied.cut === 1 && o.applied.top === "traverse" && o.applied.hung === "sospeso" && o.engine.close === 0 && o.engine.cut === 1 && o.engine.n > 0, JSON.stringify(o));
+    ok("Bază sub lavoar: textele există în toate cele 7 limbi", o.i18n, JSON.stringify(o));
+    ok("Bază sub lavoar: nessun errore JS", verr.length === 0, verr.join(" | "));
+    await vctx.close();
   }
 
   /* ---------- Modul Șantier (D-192) ---------- */
