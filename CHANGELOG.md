@@ -5,6 +5,17 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.128.0 — 8 decembrie 2026
+
+**Devizul flexibil (D-204).**
+- În fișa proiectului, secțiunea nouă «Prețul ofertei» (opțională): marjă și TVA ale proiectului (goale = din Setări), rabat în % sau în €, linii libere (montaj, transport; sume nete, negativ = scădere) și valabilitatea ofertei în zile.
+- Oferta PDF arată liniile libere și rabatul sub tabelul cu module, TVA-ul proiectului și «Valabilă N zile»; modul Client (cardul, JPG-ul trimis, oferta semnată) folosește același calcul și aceeași valabilitate.
+- Rezumatul arată prețul ofertei lângă costul de producție când proiectul are prețuri proprii.
+- Un proiect fără aceste câmpuri dă exact același deviz ca înainte (30 de zile, marja și TVA din Setări). Calculul stă în `ebanist-pricing.js` (pur).
+- Teste: `cd test && node --test pricing-flex.test.js`.
+
+---
+
 ## 5.127.0 — 8 decembrie 2026
 
 **Fibra: din decor în planul de tăiere și în CSV (D-203).**

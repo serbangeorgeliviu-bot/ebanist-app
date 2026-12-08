@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.128.0", date: "2026-12-08", t: {
+      en: { title: "Flexible quote", items: ["Each project can now have its own quote price: margin and VAT, a discount (% or €), free lines such as installation or transport, and the validity in days.", "The PDF quote and Client mode show the lines, the discount and the validity; a project without them quotes exactly as before."] },
+      ro: { title: "Deviz flexibil", items: ["Fiecare proiect poate avea prețul lui de ofertă: marjă și TVA, rabat (% sau €), linii libere ca montaj sau transport și valabilitatea în zile.", "Oferta PDF și modul Client arată liniile, rabatul și valabilitatea; un proiect fără ele se calculează exact ca înainte."] },
+      it: { title: "Preventivo flessibile", items: ["Ogni progetto può avere il proprio prezzo d'offerta: margine e IVA, uno sconto (% o €), righe libere come montaggio o trasporto e la validità in giorni.", "Il preventivo PDF e la modalità Cliente mostrano le righe, lo sconto e la validità; un progetto senza questi campi si calcola come prima."] },
+      fr: { title: "Devis flexible", items: ["Chaque projet peut avoir son propre prix d'offre : marge et TVA, une remise (% ou €), des lignes libres comme la pose ou le transport, et la validité en jours.", "Le devis PDF et le mode Client affichent les lignes, la remise et la validité ; un projet sans ces champs se calcule comme avant."] },
+      de: { title: "Flexibles Angebot", items: ["Jedes Projekt kann einen eigenen Angebotspreis haben: Marge und MwSt., einen Rabatt (% oder €), freie Zeilen wie Montage oder Transport und die Gültigkeit in Tagen.", "Das PDF-Angebot und der Kundenmodus zeigen die Zeilen, den Rabatt und die Gültigkeit; ein Projekt ohne diese Felder rechnet wie bisher."] },
+      pl: { title: "Elastyczna wycena", items: ["Każdy projekt może mieć własną cenę oferty: marżę i VAT, rabat (% lub €), wolne pozycje, np. montaż lub transport, oraz ważność w dniach.", "Oferta PDF i tryb Klienta pokazują pozycje, rabat i ważność; projekt bez tych pól liczy się jak dotąd."] },
+      es: { title: "Presupuesto flexible", items: ["Cada proyecto puede tener su propio precio de oferta: margen e IVA, un descuento (% o €), líneas libres como montaje o transporte y la validez en días.", "El presupuesto PDF y el modo Cliente muestran las líneas, el descuento y la validez; un proyecto sin estos campos se calcula como antes."] },
+    } },
     { v: "5.127.0", date: "2026-12-08", t: {
       en: { title: "Wood grain in the cutting plan and CSV", items: ["With \"Directional decor\" on in Settings, wood-decor parts are no longer rotated in the cutting plan.", "The cutting CSV has a new last column with the grain (1 = do not rotate).", "Fixed: changing the trim did not refresh the board count in the Summary."] },
       ro: { title: "Fibra lemnului în planul de tăiere și în CSV", items: ["Cu «Decoro direzionale» pe Da în Setări, piesele din decor de lemn nu mai sunt rotite în planul de tăiere.", "CSV-ul de debitare are o coloană nouă la sfârșit, cu fibra (1 = nu se rotește).", "Reparat: schimbarea refilării nu reîmprospăta numărul de plăci din Rezumat."] },
