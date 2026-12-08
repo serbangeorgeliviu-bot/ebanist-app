@@ -5399,6 +5399,7 @@ const ACC_I18N={
   "Accessorio — asta appendiabiti ovale":{ro:"Accesoriu — bară umerașe ovală",en:"Accessory — oval hanging rail",fr:"Accessoire — tringle ovale",de:"Zubehör — ovale Kleiderstange",pl:"Akcesorium — owalny drążek na ubrania",es:"Accesorio — barra de colgar ovalada"},
   "Accessorio — piedino regolabile":{ro:"Accesoriu — picior reglabil",en:"Accessory — adjustable foot",fr:"Accessoire — vérin réglable",de:"Zubehör — Stellfuß",pl:"Akcesorium — nóżka regulowana",es:"Accesorio — pata regulable"},
   "Accessorio — piedino cadru (Häfele 637.42)":{ro:"Accesoriu — picior cadru (Häfele 637.42)",en:"Accessory — frame foot (Häfele 637.42)",fr:"Accessoire — pied de cadre (Häfele 637.42)",de:"Zubehör — Rahmenfuß (Häfele 637.42)",pl:"Akcesorium — nóżka ramy (Häfele 637.42)",es:"Accesorio — pata de bastidor (Häfele 637.42)"},
+  "Accessorio — specchio argentato 4mm":{ro:"Accesoriu — oglindă argintată 4 mm",en:"Accessory — silvered mirror 4 mm",fr:"Accessoire — miroir argenté 4 mm",de:"Zubehör — Silberspiegel 4 mm",pl:"Akcesorium — lustro srebrzone 4 mm",es:"Accesorio — espejo plateado 4 mm"},
   "Accessorio — vetro temperato 4mm":{ro:"Accesoriu — sticlă securizată 4 mm",en:"Accessory — tempered glass 4 mm",fr:"Accessoire — verre trempé 4 mm",de:"Zubehör — Einscheibensicherheitsglas 4 mm",pl:"Akcesorium — szkło hartowane 4 mm",es:"Accesorio — vidrio templado 4 mm"},
   "Accessorio — gamba legno massello 70×70":{ro:"Accesoriu — picior lemn masiv 70×70",en:"Accessory — solid wood leg 70×70",fr:"Accessoire — pied bois massif 70×70",de:"Zubehör — Massivholzbein 70×70",pl:"Akcesorium — noga z litego drewna 70×70",es:"Accesorio — pata de madera maciza 70×70"},
   "Accessorio — doga faggio curvata 68mm":{ro:"Accesoriu — șipcă fag curbată 68 mm",en:"Accessory — curved beech slat 68 mm",fr:"Accessoire — latte hêtre cintrée 68 mm",de:"Zubehör — gebogene Buchenlatte 68 mm",pl:"Akcesorium — wygięta listwa bukowa 68 mm",es:"Accesorio — lama de haya curvada 68 mm"}
@@ -7643,6 +7644,7 @@ const MAT_PIED_CADRU="Accessorio — piedino cadru (Häfele 637.42)";
    suporturilor de soclu. Generice, de confirmat în atelier. */
 const SOC_FRAME={gap:8,pitch:600,verificat:false};
 const MAT_VETRO="Accessorio — vetro temperato 4mm";
+const MAT_SPECCHIO="Accessorio — specchio argentato 4mm";   // D-202: oglinda lipită pe ușă, comandată la sticlar; mărimea = a ușii
 
 /* ================= PEZZI TRAPEZOIDALI + SPEZZATURA AUTOMATICA ================= */
 const ANG_MIN=45, ANG_MAX=135;
@@ -9827,6 +9829,7 @@ function buildModule(cfg){
   const r=buildModuleCore(cuP?cuP.cfg2:cfg);
   if(cuP&&r&&r.boxes) EBCorner.apply(cuP,r,{doorKg:cuDoorKg(cfg,r)});
   if(cfg&&cfg.edgeSeal==="wet"&&r&&Array.isArray(r.pieces)) sealEdges(cfg,r.pieces);
+  if(cfg&&cfg.mirror&&r&&Array.isArray(r.pieces)) addMirror(cfg,r.pieces);
   if(cfg&&cfg.type!=="nisa"&&Array.isArray(cfg.appliances)&&cfg.appliances.length&&r&&r.boxes){
     cfg.appliances.forEach((a,i)=>{ r.boxes.push({x0:a.x,x1:a.x+a.w,y0:a.y,y1:a.y+a.h,z0:a.z||0,z1:(a.z||0)+a.d,kind:"m",role:"aparat",pk:9000+i}); });
   }
@@ -9838,6 +9841,14 @@ function buildModule(cfg){
 const SEAL_ROLES=["fianco","base","base_cielo","cielo","traversa_cielo","divisorio","ripiano","zoccolo"];
 function sealEdges(cfg,pieces){
   pieces.forEach(x=>{ if(SEAL_ROLES.indexOf(x.role)>=0&&takesEdge(cfg,x.elemento,x.role)){ x.bordo="2L+2C"; x.seal=1; } });
+}
+/* OGLINDĂ PE UȘĂ (D-202, 5.126.0): `cfg.mirror` adaugă, pentru fiecare ușă plină, un rând-accesoriu «Specchio anta» de aceeași mărime cu ușa
+   (oglinda argintată de 4 mm se comandă la sticlar, nu se taie din placă). Nu schimbă ușa, nici geometria, nici închiderea; cota oglinzii e a ușii finite,
+   fără scădere de rost sau de cant (nu avem o cotă de la sticlar). Uși din sticlă, curbe, pliante sau glisante nu primesc oglindă. Fără `mirror` = distinta de dinainte. */
+function addMirror(cfg,pieces){
+  const f=cfg.front||"piena"; if(f!=="piena") return;
+  pieces.filter(x=>x.role==="frontale"&&/^Anta(?! (vetro|curva|pieghevole|a scomparsa))/.test(x.elemento)).forEach(x=>{
+    pieces.push({elemento:"Specchio anta",lung:x.lung,larg:x.larg,pz:x.pz,bordo:"",mat:MAT_SPECCHIO,role:"accessorio"}); });
 }
 /* U.17 — greutatea unei uși (kg), din rândul ei și din materialul frontului (aceleași densități orientative ca la ridicare); numai pentru console */
 function cuDoorKg(cfg,r){
@@ -13549,6 +13560,11 @@ function renderPresetChips(){
     vn.className="chip chip-add"; vn.id="btnVanity"; vn.textContent="+ "+ts("vnChip");
     vn.addEventListener("click",()=>{ EBVanityUI.open(); });
     chips.appendChild(vn);
+    /* dulap cu oglindă și LED (D-202) */
+    const vm=document.createElement("button");
+    vm.className="chip chip-add"; vm.id="btnMirror"; vm.textContent="+ "+ts("vmChip");
+    vm.addEventListener("click",()=>{ EBVanityUI.openMirror(); });
+    chips.appendChild(vm);
   }
 }
 async function presetSaveCurrent(){

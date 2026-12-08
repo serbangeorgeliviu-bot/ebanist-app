@@ -211,3 +211,60 @@ describe("Cant sigilat (D-201)", () => {
     assert.ok(mm(on) > mm(off) + 1000, mm(off) + " → " + mm(on));   // baza (762) și 2 traverse (762) primesc și muchiile lungi din spate și cele scurte
   });
 });
+
+describe("Dulap cu oglindă și LED (D-202)", () => {
+  const mm = o => J(V.buildMirror(Object.assign({ t: T }, o)));
+  const CASES = { "implicit": {}, "o ușă": { W: 400 }, "lat, 3 rafturi": { W: 1000, shelves: 3 }, "fără rafturi": { shelves: 0 }, "fără LED": { led: false },
+                  "fără oglindă": { mirror: false }, "senzor vizibil": { ledSw: "visible" }, "adânc": { P: 250 } };
+  for (const [name, o] of Object.entries(CASES)) test("trece prin motor: " + name, () => {
+    const r = mm(o);
+    assert.deepEqual(r.errors, [], JSON.stringify(r.errors));
+    const e = engine(r.cfg);
+    assert.deepEqual(e.close, [], "închidere"); assert.deepEqual(e.inv, [], "invarianți");
+    assert.equal(r.cfg.support, "sospeso"); assert.equal(e.pieces.filter(p => p.role === "fianco").length > 0, true);
+  });
+  test("oglinda: un rând-accesoriu pe fiecare ușă, de mărimea ușii, din materialul oglinzii", () => {
+    const e = engine(mm({ W: 800 }).cfg);
+    const doors = e.pieces.filter(p => p.role === "frontale" && /^Anta/.test(p.elemento));
+    const mir = e.pieces.filter(p => p.elemento === "Specchio anta");
+    assert.equal(mir.length, doors.length); assert.ok(mir.length >= 1);
+    mir.forEach((m, i) => { assert.equal(m.lung, doors[i].lung); assert.equal(m.larg, doors[i].larg); assert.equal(m.pz, doors[i].pz); assert.equal(m.role, "accessorio"); assert.match(m.mat, /specchio/); assert.equal(m.bordo, ""); });
+    assert.equal(mm({ W: 800 }).info.mirrorDoors, 2);
+  });
+  test("fără oglindă = fără rânduri de oglindă; un corp obișnuit nu primește niciodată", () => {
+    assert.equal(engine(mm({ mirror: false }).cfg).pieces.filter(p => p.elemento === "Specchio anta").length, 0);
+    const plain = { type: "standard", L: 600, H: 700, P: 150, plinth: 0, tram: 0, shelves: 1, drawers: 0, doors: 2, back: 1, hang: 0, support: "sospeso", handles: "push" };
+    assert.equal(engine(plain).pieces.filter(p => p.elemento === "Specchio anta").length, 0);
+  });
+  test("LED: lungimea benzii = lumina interioară; fără LED nu există rând de bandă", () => {
+    const r = mm({ W: 600 }), e = engine(r.cfg);
+    assert.equal(r.info.ledLen, 600 - 2 * T);
+    const led = e.pieces.filter(p => /LED/.test(p.mat || ""));
+    assert.equal(led.length, 1); assert.equal(led[0].lung, 600 - 2 * T);
+    assert.equal(engine(mm({ led: false }).cfg).pieces.filter(p => /LED/.test(p.mat || "")).length, 0);
+  });
+  test("cantul sigilat e implicit și se poate scoate", () => {
+    assert.equal(mm({}).cfg.edgeSeal, "wet"); assert.equal(mm({ seal: false }).cfg.edgeSeal, undefined);
+  });
+  test("ce nu are loc e eroare, nu piesă mutată", () => {
+    assert.equal(mm({ W: 200 }).errors[0].k, "kvmWidth");
+    assert.equal(mm({ H: 1200 }).errors[0].k, "kvmHeight");
+    assert.equal(mm({ P: 50 }).errors[0].k, "kvmDepth");
+    assert.equal(mm({ H: 400, shelves: 4 }).errors[0].k, "kvmShelves");
+    assert.equal(mm({ W: 900, doors: 1 }).errors[0].k, "kvmDoor1");
+    assert.equal(J(V.buildMirror({ W: 600 })).errors[0].k, "kvNoT");
+  });
+  test("numărul de uși automat și rafturile egale", () => {
+    assert.equal(mm({ W: 450 }).info.doors, 1); assert.equal(mm({ W: 451 }).info.doors, 2);
+    const r = mm({ shelves: 2, H: 700 }); assert.equal(r.info.secH, Math.round((700 - 2 * T) / 3 * 10) / 10);
+  });
+  test("adâncimea e estimare până bifezi măsurat; determinism", () => {
+    assert.ok(mm({}).warnings.some(w => w.k === "kvmEstDepth"));
+    assert.ok(!mm({ measured: true }).warnings.some(w => w.k === "kvmEstDepth"));
+    assert.deepEqual(mm({ W: 700 }), mm({ W: 700 }));
+  });
+  test("baza sub lavoar de dinainte rămâne neschimbată (fără oglindă, fără LED)", () => {
+    const c = mk({ basin: "incastrat", layout: "doors", W: 800 }).cfg;
+    assert.equal(c.mirror, undefined); assert.equal(c.led, undefined);
+  });
+});

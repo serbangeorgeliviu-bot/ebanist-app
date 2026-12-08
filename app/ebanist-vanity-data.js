@@ -26,6 +26,9 @@ root.VANITY_DATA = {
   drawerMin: 90,        // un sertar mai jos de atât nu are sens
   sinkColMin: 250,      // coloana sifonului, lumina interioară, minimum
   sinkColDefault: 400,
-  wMin: 400, wMax: 1400
+  wMin: 400, wMax: 1400,
+  /* dulapul cu oglindă, suspendat deasupra lavoarului (D-202): valori de pornire și limite ale meseriașului, nu date de producător */
+  mirror: { W: 600, H: 700, P: 150, wMin: 300, wMax: 1400, hMin: 300, hMax: 1000, pMin: 100, pMax: 300,
+            shelvesMax: 4, secMin: 120, door1Max: 600, door1Auto: 450, est: true }
 };
 })(typeof window !== "undefined" ? window : globalThis);

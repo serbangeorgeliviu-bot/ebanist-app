@@ -101,5 +101,48 @@ async function open() {
   }
 }
 
-window.EBVanityUI = { open: open };
+/* ---- dulap cu oglindă și LED (D-202): același drum, alt dialog ---- */
+function mirrorForm(v) {
+  var d = [["auto", tx("vmDoorsAuto")], ["1", "1"], ["2", "2"]];
+  return '<p class="mini" style="margin:0 0 4px">' + esc(tx("vmHint")) + "</p>" +
+    grid(3, fld("mW", tx("vnW"), v.W) + fld("mH", tx("vnH"), v.H) + fld("mP", tx("vnP"), v.P)) +
+    grid(2, sel("mDoors", tx("vmDoors"), d, v.doors) + fld("mShelves", tx("vmShelves"), v.shelves)) +
+    '<label class="mini" style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input id="vn_mMirror" type="checkbox"' + (v.mirror === false ? "" : " checked") + "> " + esc(tx("vmMirror")) + "</label>" +
+    '<label class="mini" style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input id="vn_mLed" type="checkbox"' + (v.led === false ? "" : " checked") + "> " + esc(tx("vmLed")) + "</label>" +
+    sel("mLedSw", tx("vmLedSw"), [["door", tx("vmSwDoor")], ["visible", tx("vmSwVis")], ["hidden", tx("vmSwHid")]], v.ledSw) +
+    '<label class="mini" style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input id="vn_mSeal" type="checkbox"' + (v.seal === false ? "" : " checked") + "> " + esc(tx("vnSeal")) + "</label>";
+}
+function mirrorRead(v) {
+  var g = function (id) { return document.getElementById("vn_" + id); };
+  var o = Object.assign({}, v);
+  ["W", "H", "P", "Shelves"].forEach(function (k) { var e = g("m" + k); if (e) o[k === "Shelves" ? "shelves" : k] = e.value.trim().replace(",", "."); });
+  o.doors = (g("mDoors") || {}).value || "auto"; o.ledSw = (g("mLedSw") || {}).value || "door";
+  o.mirror = !!(g("mMirror") || {}).checked; o.led = !!(g("mLed") || {}).checked; o.seal = !!(g("mSeal") || {}).checked;
+  return o;
+}
+async function openMirror() {
+  var d = EBVanity.mirrorDefaults();
+  var v = { W: d.W, H: d.H, P: d.P, doors: "auto", shelves: 1, mirror: true, led: true, ledSw: "door", seal: true };
+  for (;;) {
+    var ok = await dialog({ title: tx("vmTitle"), html: mirrorForm(v), confirm: true, ok: tx("vnApply") });
+    if (!ok) return null;
+    v = mirrorRead(v);
+    var c = (typeof cfgFromForm === "function") ? cfgFromForm() : {};
+    var m = c.matBody ? matById(c.matBody) : null, n = function (x) { return x === "" || x == null ? undefined : +x; };
+    var r = EBVanity.buildMirror({ t: m ? m.th : NaN, W: n(v.W), H: n(v.H), P: n(v.P), doors: v.doors === "auto" ? undefined : +v.doors, shelves: n(v.shelves),
+                                   mirror: v.mirror, led: v.led, ledSw: v.ledSw, seal: v.seal });
+    if (r.errors && r.errors.length) { toast(msg(r.errors[0])); continue; }
+    var cfg = Object.assign({}, r.cfg);
+    ["matBody", "matFront", "matBack"].forEach(function (k) { if (c[k]) cfg[k] = c[k]; });
+    presetApply({ cfg: cfg, name: tx("vmTitle") });
+    var chips = document.getElementById("presetChips");
+    if (chips) chips.querySelectorAll(".chip").forEach(function (x) { x.classList.remove("on"); });
+    var i = r.info;
+    toast(tx("vmApplied") + " " + tx("vmSummary", { doors: i.doors, n: i.shelves, sec: i.secH, led: i.ledLen }));
+    (r.warnings || []).concat(r.notes || []).slice(0, 2).forEach(function (w, k) { setTimeout(function () { toast(msg(w)); }, 2600 * (k + 1)); });
+    return r;
+  }
+}
+
+window.EBVanityUI = { open: open, openMirror: openMirror };
 })();

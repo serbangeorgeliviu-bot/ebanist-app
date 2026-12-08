@@ -118,7 +118,41 @@ function build(o) {
   return { cfg: cfg, info: info, errors: errors, warnings: warnings, notes: notes };
 }
 
-var API = { build: build, defaults: defaults, basinOf: basinOf,
+/* ---- dulap suspendat cu oglindă și LED (D-202) ----
+   Tot un corp `standard` pentru motorul existent: suspendat, adânc puțin, cu uși pline, rafturi egale și banda LED
+   a motorului (`led:"top"`, D-157). Oglinda e `cfg.mirror` (rând-accesoriu pe fiecare ușă, la mărimea ușii).
+   Ce nu are loc e eroare: lățime/înălțime/adâncime în afara limitelor, un raft care lasă o secțiune sub `secMin`,
+   o singură ușă pe un corp prea lat. Înălțimea de montaj nu intră în distinctă. */
+function buildMirror(o) {
+  o = o || {};
+  var M = D.mirror, errors = [], warnings = [], notes = [];
+  var t = num(o.t, NaN);
+  if (!(t > 0)) return { errors: [{ k: "kvNoT" }], warnings: warnings, notes: notes };
+  var W = num(o.W, M.W), H = num(o.H, M.H), P = num(o.P, M.P);
+  if (!(W >= M.wMin && W <= M.wMax)) return { errors: [{ k: "kvmWidth", W: W, min: M.wMin, max: M.wMax }], warnings: warnings, notes: notes };
+  if (!(H >= M.hMin && H <= M.hMax)) return { errors: [{ k: "kvmHeight", H: H, min: M.hMin, max: M.hMax }], warnings: warnings, notes: notes };
+  if (!(P >= M.pMin && P <= M.pMax)) return { errors: [{ k: "kvmDepth", P: P, min: M.pMin, max: M.pMax }], warnings: warnings, notes: notes };
+  var n = Math.max(0, Math.min(M.shelvesMax, Math.round(num(o.shelves, 1))));
+  var hint = H - 2 * t, sec = hint / (n + 1);
+  if (sec < M.secMin) return { errors: [{ k: "kvmShelves", sec: r1(sec), min: M.secMin, n: n }], warnings: warnings, notes: notes };
+  var doors = o.doors === 1 || o.doors === "1" ? 1 : o.doors === 2 || o.doors === "2" ? 2 : (W <= M.door1Auto ? 1 : 2);
+  if (doors === 1 && W > M.door1Max) return { errors: [{ k: "kvmDoor1", W: W, max: M.door1Max }], warnings: warnings, notes: notes };
+  var led = o.led !== false, mirror = o.mirror !== false;
+  var cfg = { type: "standard", L: W, H: H, P: P, plinth: 0, support: "sospeso", tram: 0, shelves: n, drawers: 0, doors: doors,
+              back: 1, hang: 0, top: "plin", shelfType: "mobile", handles: o.handles || "push" };
+  if (mirror) cfg.mirror = 1;
+  if (led) { cfg.led = "top"; cfg.ledSw = ["visible", "hidden", "door"].indexOf(o.ledSw) >= 0 ? o.ledSw : "door"; }
+  if (o.seal !== false) cfg.edgeSeal = "wet";
+  var info = { doors: doors, shelves: n, secH: r1(sec), ledLen: led ? r1(W - 2 * t) : 0, mirrorDoors: mirror ? doors : 0, W: W, H: H, P: P };
+  if (!(o.measured)) warnings.push({ k: "kvmEstDepth", P: P });
+  if (mirror) notes.push({ k: "kvmNoteMirror" });
+  if (led) notes.push({ k: "kvmNoteLed", len: info.ledLen });
+  notes.push({ k: "kvmNoteMount" });
+  if (cfg.edgeSeal) notes.push({ k: "kvNoteSeal" });
+  return { cfg: cfg, info: info, errors: errors, warnings: warnings, notes: notes };
+}
+
+var API = { build: build, buildMirror: buildMirror, mirrorDefaults: function () { return { W: D.mirror.W, H: D.mirror.H, P: D.mirror.P }; }, defaults: defaults, basinOf: basinOf,
             basins: function () { return D.basins.map(function (b) { return b.id; }); },
             layouts: function () { return D.layouts.slice(); } };
 root.EBVanity = API;
