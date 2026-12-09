@@ -6882,9 +6882,9 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     /* corp suspendat din Constructor (D-205): selectorul apare sub Suport și scrie în hwSel */
     await ap.evaluate(() => { presetApply({ cfg: { type: "standard", name: "Pensile", L: 800, H: 720, P: 320, shelves: 1, doors: 2, support: "zoccolo" }, name: "Pensile" }); });
     a.pickHidden = await ap.evaluate(() => document.getElementById("rowSuspPick").style.display === "none");
-    await ap.selectOption("#bSupport", "sospeso"); await ap.waitForTimeout(200);
+    await ap.evaluate(() => { const e = document.getElementById("bSupport"); e.value = "sospeso"; e.dispatchEvent(new Event("change", { bubbles: true })); }); await ap.waitForTimeout(200);
     a.pickShown = await ap.evaluate(() => document.getElementById("rowSuspPick").style.display !== "none" && document.getElementById("bSuspPick").options.length > 5);
-    await ap.selectOption("#bSuspPick", "het_sah215"); await ap.waitForTimeout(300);
+    await ap.evaluate(() => { const e = document.getElementById("bSuspPick"); e.value = "het_sah215"; e.dispatchEvent(new Event("change", { bubbles: true })); }); await ap.waitForTimeout(300);
     a.pick = await ap.evaluate(() => { const k = cfgFromForm(), b = buildModule(k), G = deriveCarcass(carcassParams(k, {})), o = generateOperations({ boxes: b.boxes, cfg: k, G }); return { susp: (k.hwSel || {}).susp, rail: (k.hwSel || {}).suprail, h: o.hw.filter(x => x.type === "susphang").length }; });
     ok("Agățare corp suspendat: selectorul apare numai la Suport = suspendat și alege sistemul + șina", a.pickHidden && a.pickShown && a.pick.susp === "het_sah215" && a.pick.rail === "het_rail_b" && a.pick.h === 2, JSON.stringify(a));
     ok("Agățare baie: fără erori JS", aerr.length === 0, aerr.join(" | "));
