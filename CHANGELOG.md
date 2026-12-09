@@ -5,20 +5,20 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
-## 5.129.0 — 9 decembrie 2026
+## 5.130.0 — 9 decembrie 2026
 
-**Pat cu ladă ridicabilă: mecanismul desenat în 3D (D-206).**
+**Pat cu ladă ridicabilă: mecanismul desenat în 3D (D-208).**
 - Patul cu ladă pe pistoane arată acum: cele două **pistoane cu gaz** (corp Ø20 pe peretele ladei, tijă Ø8 pe somieră), care se lungesc la „Deschide” din pozițiile reale ale prinderilor (calculul D-126); **consolele de oțel** de pe perete și de pe somieră, cu bolț; **două balamale grele** la cap (foaie fixă pe tăblie, foaie mobilă pe traversa de cap, bolț); **suporturile de doagă** la ambele capete ale fiecărei doage (cu doage, nu cu panou).
 - **Cutiile de sub pat** arată patru rotile (talpă, furcă, roată Ø30), la înălțimea din model.
 - Modelul „cu piston” e cel al sistemelor Richelieu Kangaroo / Rockler (pistoane cu gaz pe console de oțel, deschidere ~60°), dar **formele sunt de referință**: cataloagele dau doar coduri și sarcini, nu desene cotate. Tot ce e desenat aici e `verificat:false`, nu intră în distinctă, deviz sau găuri; geometria exactă așteaptă instrucțiunile de montaj sau un STEP de la furnizor.
 - Nu s-a atins: feroneria sertarelor laterale (glisierele) încă nu se desenează; doagele sunt tot cutii drepte (nu arcuite).
-- Teste: blocul e2e „pat cu ladă (D-206)”.
+- Teste: blocul e2e „pat cu ladă (D-208)”.
 
 ---
 
-## 5.128.1 — 9 decembrie 2026
+## 5.129.1 — 9 decembrie 2026
 
-**Pat: sertarele laterale și cutiile pe rotile se deschid în 3D (D-205).**
+**Pat: sertarele laterale și cutiile pe rotile se deschid în 3D (D-207).**
 - **Sertare laterale:** la „Deschide” nu se mișca nimic. Două cauze. Corpurile sunt rotite ±90° și sertarul aluneca pe direcția veche (spre picioare), unde îl oprea un obstacol. În plus, corpul moștenea din formular „bară de haine” (`secMode`), deci un sertar de 300 mm primea o bară și un rând de suporți în distinctă. Acum ies lateral, spre exteriorul patului, iar bara și suporții dispar din distinctă și din feronerie.
 - **Cutii pe rotile:** glisau spre picioare și se loveau între ele (19 mm). Acum ies lateral, fiecare spre latura ei.
 - **„Pat” din lista „Tip corp”:** cotele de dulap (1000×2200×600) se înlocuiesc cu cele ale patului (1660×950×2060). Cu 600 mm adâncime sertarele nu aveau loc și 3D-ul rămânea pe corpul de dinainte.
@@ -28,14 +28,24 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
-## 5.128.0 — 9 decembrie 2026
+## 5.129.0 — 9 decembrie 2026
 
-**Cant pe piesă, direct din 3D (D-204).**
+**Cant pe piesă, direct din 3D (D-206).**
 - În Studio, când atingi o piesă în 3D, sub numele ei apare „Cant”: câte laturi lungi și câte scurte au cant (0, 1 sau 2), plus „Toate”, „Fără” și „Implicit”. Distinta, metrii de cant, prețul și cota de tăiere se refac pe loc.
 - Alegerea e pe **rolul** piesei și se aplică tuturor pieselor acelui rol din corp (toți montanții, toate rafturile…). Câștigă peste regula implicită și peste cantul sigilat (D-201); „Implicit” o șterge.
 - Cu un singur cant lung se cantuiește latura din față, ca până acum. Nu se poate alege *care* latură (față sau spate): modelul păstrează numărul de laturi, nu poziția lor.
 - Materialele fără cant și accesoriile nu primesc panoul. Un corp fără alegere = distinta de dinainte.
 - Idee din clipul unui plugin SketchUp (click pe piesă → cant pe laturi). Test: `cd test && node --test edgeov.test.js` (7 teste).
+## 5.128.0 — 9 decembrie 2026
+
+**Sistem de agățare pe perete la corpurile suspendate (baie și bucătărie), cu 3D detaliat (D-204).**
+- Dialogurile „Bază sub lavoar”, „Dulap cu oglindă” și „Coloană de baie” au câmpul „Sistem de agățare pe perete” (catalogul existent: Hettich SAH, Häfele, Camar) și sarcina prevăzută (kg, conținut + lavoar). Alegerea scrie aceleași câmpuri ca în Constructor (`hwSel.susp`, `hwSel.suprail`, `suspKg`), deci verificările de capacitate și avertismentele sunt cele existente. Fără alegere, corpul e ca înainte.
+- 3D-ul agățătorului și al șinei, mult mai detaliat: corpul agățătorului lipit de lateral cu brațul orizontal sub tavan, limba de agățare care intră în șină, șurubul de reglaj în înălțime, siguranța contra ridicării, șuruburile de prindere; șina de perete cu buza de agățare și capetele șuruburilor în găurile oblongi Ø6,5; la SAH 500 placa de perete de 118 mm cu două șuruburi la pasul de 48 mm.
+- **Ce e din sursă și ce nu:** din surse vin înălțimea de 118 (SAH 500) și 148 mm (Camar 816), pasul de 48 mm, profilul șinei (68 mm înălțime, 1,75 mm grosime) și Ø6,5. Grosimea tablei agățătorului, brațul, limba, șuruburile, lungimea găurilor oblongi și buza șinei sunt **schematice** (`est`), toate `verificat:false`. Planșa de cote din PDF-ul producătorului (Hettich SAH 500) nu a putut fi descărcată; cota de 42 mm a profilului șinei nu e folosită în 3D (nu se știe care e axa ei).
+- În Constructor, când „Suport” = suspendat (orice corp standard, deci și bucătăria), apare imediat dedesubt „Sistem de agățare pe perete”: alegi sistemul (Hettich SAH, Häfele, Camar), șina se alege singură. Panoul Feronerie rămâne neschimbat. 3D-ul are variante pe familie: SAH 130 cu cele două dibluri Ø10 la pasul de 32 mm (din foaia de montaj Hettich), SAH 305 cu discul Ø30 × 11,5 din spate.
+- **Găurirea pentru agățare nu se generează încă:** foaia SAH 130 dă Ø10, pasul 32, 20,5, 11,5, 23,7 și „3–5”, dar fără adâncimea găurii și fără a spune clar de la ce muchie se măsoară fiecare cotă (regula D-165). Dispare avertismentul când avem desenul.
+- Feroneria (balamale, sertare, mânere) a corpurilor de baie se alege ca la orice corp, din panoul Feronerie; dialogul o amintește.
+- Test: `cd test && node --test susp3d.test.js` (7 teste) + blocul e2e „Agățare baie”.
 
 ---
 

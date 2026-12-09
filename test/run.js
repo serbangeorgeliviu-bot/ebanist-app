@@ -628,8 +628,7 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
   ok("nessuna etichetta mostra il nome della chiave", i18n.raw.length === 0,
      i18n.raw.length ? i18n.raw.slice(0, 8).join(", ") : undefined);
 
-  /* ===================================================================
-     Regressioni dell'audit del 16.08.2026 (v4.22.0).
+  /* ============================================================     Regressioni dell'audit del 16.08.2026 (v4.22.0).
      Ognuno di questi bug e stato riprodotto in browser prima di essere
      corretto: qui restano perche non tornino.
      =================================================================== */
@@ -3167,7 +3166,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       return top(open) > top(closed) + 300 && zmax(open) < zmax(closed) ? true : "closed top " + top(closed) + " open top " + top(open) + " zmax " + zmax(closed) + "→" + zmax(open);
     } catch (e) { return String(e); } });
     ok("pat cu ladă: «Deschide» ridică somiera la picioare (nu rămâne pe loc)", bedOpen === true, String(bedOpen));
-    /* D-206: mecanismul desenat — două pistoane care se lungesc la deschidere, tija rămâne prinsă la capătul pistonului; rotile sub cutii */
+    /* D-208: mecanismul desenat — două pistoane care se lungesc la deschidere, tija rămâne prinsă la capătul pistonului; rotile sub cutii */
     const bedMech = await pg.evaluate(async () => { try { const w = ms => new Promise(r => setTimeout(r, ms)), out = {};
       for (const fr of ["slats", "panel"]) {
         const c = { ...PRESETS.letto, name: "BedMech", L: 1660, P: 2000, H: 950, bedStor: "lift", bedFrame: fr, bedMat: 30 };
@@ -3178,9 +3177,9 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       GL3D.render({ ...PRESETS.letto, name: "BedBx", L: 1660, P: 2000, H: 950, bedStor: "boxes", bedBox: "sx", bedBoxN: 2 }, { explode: 0 }); await w(200);
       out.boxHw = GL3D.hwCount(); out.noPiston = GL3D.pistonInfo().length;
       return out; } catch (e) { return String(e); } });
-    ok("pat cu ladă (D-206): 2 pistoane în 3D, mai lungi când somiera e ridicată (cadru cu doage și cu panou)",
+    ok("pat cu ladă (D-208): 2 pistoane în 3D, mai lungi când somiera e ridicată (cadru cu doage și cu panou)",
       typeof bedMech === "object" && ["slats", "panel"].every(k => bedMech[k].n === 2 && bedMech[k].open.every((v, i) => v > bedMech[k].closed[i] + 50) && bedMech[k].hw > 8), JSON.stringify(bedMech));
-    ok("pat cu cutii (D-206): rotile desenate (4 pe cutie), fără pistoane", typeof bedMech === "object" && bedMech.noPiston === 0 && bedMech.boxHw >= 8, JSON.stringify(bedMech));
+    ok("pat cu cutii (D-208): rotile desenate (4 pe cutie), fără pistoane", typeof bedMech === "object" && bedMech.noPiston === 0 && bedMech.boxHw >= 8, JSON.stringify(bedMech));
     const rdOpen = await pg.evaluate(() => { try { const out = [];
       for (const c of [{ ...PRESETS.tondo, name: "RdT", rOpen: 120, rDoor: 1 }, { ...PRESETS.raccordato, name: "RdR", rOpen: 400, rDoor: 1 }]) {
         GL3D.render(c, { explode: 0 });
@@ -6867,7 +6866,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cctx.close();
   }
 
-  /* ---------- Cant pe piesă din 3D (D-204) ---------- */
+  /* ---------- Cant pe piesă din 3D (D-206) ---------- */
   {
     const ectx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const ep = await ectx.newPage(); const eerr = []; ep.on("pageerror", e => eerr.push(String(e)));
@@ -6901,7 +6900,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await ectx.close();
   }
 
-  /* ---------- Pat: sertare laterale și cutii pe rotile se deschid în 3D (D-205) ---------- */
+  /* ---------- Pat: sertare laterale și cutii pe rotile se deschid în 3D (D-207) ---------- */
   {
     const bctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const bp = await bctx.newPage(); const berr = []; bp.on("pageerror", e => berr.push(String(e)));
@@ -6932,6 +6931,43 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Pat: cutiile pe rotile se deschid lateral, nu spre picioare", bd.fara_gl || (bd.boxes.moved >= 8 && bd.boxes.outward === bd.boxes.moved), JSON.stringify(bd.boxes));
     ok("Pat: fără erori JS", berr.length === 0, berr.join(" | "));
     await bctx.close();
+=======
+  /* ---------- Agățare baie, 3D detaliat (D-204) ---------- */
+  {
+    const actx = await browser.newContext({ viewport: { width: 412, height: 915 } });
+    const ap = await actx.newPage(); const aerr = []; ap.on("pageerror", e => aerr.push(String(e)));
+    await ap.goto(URL); await ap.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
+    await ap.waitForTimeout(3300);
+    await ap.evaluate(() => { closeSheets(); setView("build"); });
+    await ap.waitForTimeout(300);
+    const a = {};
+    await ap.click("#btnVanity"); await ap.waitForTimeout(200);
+    a.field = await ap.evaluate(() => !!document.getElementById("vn_susp") && !!document.getElementById("vn_suspKg") && document.getElementById("vn_susp").options.length > 5);
+    await ap.selectOption("#vn_susp", "het_sah215"); await ap.fill("#vn_suspKg", "30");
+    await ap.click("#dlgYes"); await ap.waitForTimeout(700);
+    a.cfg = await ap.evaluate(() => { try { const k = cfgFromForm(); const b = buildModule(k); const G = deriveCarcass(carcassParams(k, {}));
+      const o = generateOperations({ boxes: b.boxes, cfg: k, G }), sh = o.hw.filter(h => h.type === "susphang" || h.type === "suprail").flatMap(h => EBOpen.shapesOf(h));
+      return { susp: k.hwSel && k.hwSel.susp, rail: k.hwSel && k.hwSel.suprail, kg: k.suspKg, hangers: o.hw.filter(h => h.type === "susphang").length, rails: o.hw.filter(h => h.type === "suprail").length,
+               shapes: sh.length, roles: Array.from(new Set(sh.map(s => s.role))).sort().join(","), finite: sh.every(s => [s.lo, s.hi, s.a, s.b].every(v => !v || v.every(Number.isFinite))) }; } catch (e) { return { err: String(e.message || e) }; } });
+    /* fără alegere: dialogul aplică ca înainte, nu apar instanțe */
+    await ap.click("#btnVanity"); await ap.waitForTimeout(200);
+    await ap.selectOption("#vn_susp", ""); await ap.click("#dlgYes"); await ap.waitForTimeout(600);
+    a.none = await ap.evaluate(() => { const k = cfgFromForm(); return { susp: (k.hwSel || {}).susp || null, kg: k.suspKg }; });
+    a.i18n = await ap.evaluate(() => { let good = true; for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"]) { state.lang = l; for (const k of ["vsSusp", "vsNone", "vsKg", "vsHint"]) if (ts(k) === k) good = false; } state.lang = "ro"; return good; });
+    ok("Agățare baie: câmpul de agățare și sarcina apar în dialogul bazei", a.field, JSON.stringify(a));
+    ok("Agățare baie: alegerea ajunge în cfg (agățător + șină + kg) și în 3D (două agățătoare, o șină, primitive finite)", a.cfg.susp === "het_sah215" && a.cfg.rail === "het_rail_b" && a.cfg.kg === 30 && a.cfg.hangers === 2 && a.cfg.rails === 1 && a.cfg.shapes > 10 && a.cfg.finite, JSON.stringify(a.cfg));
+    ok("Agățare baie: fără alegere nu rămâne nimic din agățare", a.none.susp === null && !a.none.kg, JSON.stringify(a.none));
+    ok("Agățare baie: textele există în toate cele 7 limbi", a.i18n, JSON.stringify(a));
+    /* corp suspendat din Constructor (D-205): selectorul apare sub Suport și scrie în hwSel */
+    await ap.evaluate(() => { presetApply({ cfg: { type: "standard", name: "Pensile", L: 800, H: 720, P: 320, shelves: 1, doors: 2, support: "zoccolo" }, name: "Pensile" }); });
+    a.pickHidden = await ap.evaluate(() => document.getElementById("rowSuspPick").style.display === "none");
+    await ap.evaluate(() => { const e = document.getElementById("bSupport"); e.value = "sospeso"; e.dispatchEvent(new Event("change", { bubbles: true })); }); await ap.waitForTimeout(200);
+    a.pickShown = await ap.evaluate(() => document.getElementById("rowSuspPick").style.display !== "none" && document.getElementById("bSuspPick").options.length > 5);
+    await ap.evaluate(() => { const e = document.getElementById("bSuspPick"); e.value = "het_sah215"; e.dispatchEvent(new Event("change", { bubbles: true })); }); await ap.waitForTimeout(300);
+    a.pick = await ap.evaluate(() => { const k = cfgFromForm(), b = buildModule(k), G = deriveCarcass(carcassParams(k, {})), o = generateOperations({ boxes: b.boxes, cfg: k, G }); return { susp: (k.hwSel || {}).susp, rail: (k.hwSel || {}).suprail, h: o.hw.filter(x => x.type === "susphang").length }; });
+    ok("Agățare corp suspendat: selectorul apare numai la Suport = suspendat și alege sistemul + șina", a.pickHidden && a.pickShown && a.pick.susp === "het_sah215" && a.pick.rail === "het_rail_b" && a.pick.h === 2, JSON.stringify(a));
+    ok("Agățare baie: fără erori JS", aerr.length === 0, aerr.join(" | "));
+    await actx.close();
   }
 
   /* ---------- Modul Șantier (D-192) ---------- */

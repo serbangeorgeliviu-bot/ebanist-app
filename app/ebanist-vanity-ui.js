@@ -24,6 +24,35 @@ function sel(id, label, opts, cur, forL) {
     '<select id="vn_' + id + '" style="width:100%">' + opts.map(function (o) { return opt(o[0], o[1], cur); }).join("") + "</select></label>";
 }
 function grid(n, inner) { return '<div style="display:grid;grid-template-columns:repeat(' + n + ',1fr);gap:0 8px">' + inner + "</div>"; }
+/* ---- sistem de agățare (D-204): același câmp ca în Constructor (cfg.hwSel.susp/suprail + sarcina din #bSuspKg) ---- */
+function suspHtml(v) {
+  var L = (window.EBOpen && EBOpen.all) ? EBOpen.all("susp") : [];
+  if (!L.length) return "";
+  return '<div style="margin-top:10px">' +
+    sel("susp", tx("vsSusp"), [["", tx("vsNone")]].concat(L.map(function (x) { return [x.id, x.brand + " " + x.model + (x.art ? " (" + String(x.art).split(" ")[0] + ")" : "")]; })), v.susp || "") +
+    fld("suspKg", tx("vsKg"), v.suspKg == null ? "" : v.suspKg) +
+    '<p class="mini" style="margin:2px 0 0">' + esc(tx("vsHint")) + "</p></div>";
+}
+function suspRead(o) {
+  var g = function (id) { return document.getElementById("vn_" + id); };
+  o.susp = (g("susp") || {}).value || ""; o.suspKg = (g("suspKg") || {}).value ? (g("suspKg").value.trim().replace(",", ".")) : "";
+  return o;
+}
+/* pune alegerea în cfg (înainte de presetApply) */
+function suspCfg(cfg, v) {
+  if (!v.susp || !window.EBOpen) return cfg;
+  var su = EBOpen.get(v.susp); if (!su) return cfg;
+  var hs = Object.assign({}, cfg.hwSel || {}, { susp: su.id });
+  if (su.wall !== "hook" && su.rails && su.rails.length) hs.suprail = su.rails[0]; else delete hs.suprail;
+  cfg.hwSel = hs; return cfg;
+}
+/* după presetApply: sarcina stă în câmpul din Constructor, de unde o citește cfgFromForm */
+function suspAfter(v) {
+  var e = document.getElementById("bSuspKg"); if (!e) return;
+  e.value = v.susp && +v.suspKg > 0 ? v.suspKg : "";
+  if (typeof renderSuspRow === "function") renderSuspRow();
+  if (typeof drawPreview === "function") drawPreview();
+}
 function formHtml(v) {
   var B = EBVanity.basins(), L = EBVanity.layouts();
   return '<p class="mini" style="margin:0 0 4px">' + esc(tx("vnHint")) + "</p>" +
@@ -39,14 +68,14 @@ function formHtml(v) {
               fld("ww", tx("vnWasteW"), v.ww) + fld("wh", tx("vnWasteH"), v.wh)) +
       '<label class="mini" style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input id="vn_measured" type="checkbox"' +
         (v.measured ? " checked" : "") + "> " + esc(tx("vnMeasured")) + "</label></details>" +
-    '<label class="mini" style="display:flex;gap:8px;align-items:center;margin:10px 0 0"><input id="vn_seal" type="checkbox"' + (v.seal === false ? "" : " checked") + "> " + esc(tx("vnSeal")) + "</label>";
+    '<label class="mini" style="display:flex;gap:8px;align-items:center;margin:10px 0 0"><input id="vn_seal" type="checkbox"' + (v.seal === false ? "" : " checked") + "> " + esc(tx("vnSeal")) + "</label>" + suspHtml(v);
 }
 function readForm(v) {
   var o = Object.assign({}, v);
   ["basin", "layout", "support", "upper", "side"].forEach(function (k) { var e = document.getElementById("vn_" + k); if (e) o[k] = e.value; });
   NUM_F.forEach(function (k) { var e = document.getElementById("vn_" + k); if (e) o[k] = e.value.trim().replace(",", "."); });
   o.measured = !!(document.getElementById("vn_measured") || {}).checked;
-  o.seal = !!(document.getElementById("vn_seal") || {}).checked;
+  o.seal = !!(document.getElementById("vn_seal") || {}).checked; suspRead(o);
   var dt = document.querySelector("#dlgBody details"); o.open = !!(dt && dt.open);
   return o;
 }
@@ -91,7 +120,7 @@ async function open() {
     if (r.errors && r.errors.length) { toast(msg(r.errors[0])); continue; }
     var cfg = Object.assign({}, r.cfg);
     ["matBody", "matFront", "matBack"].forEach(function (k) { if (c[k]) cfg[k] = c[k]; });
-    presetApply({ cfg: cfg, name: tx("vnTitle") });
+    suspCfg(cfg, v); presetApply({ cfg: cfg, name: tx("vnTitle") }); suspAfter(v);
     var chips = document.getElementById("presetChips");
     if (chips) chips.querySelectorAll(".chip").forEach(function (x) { x.classList.remove("on"); });
     var i = r.info;
@@ -110,14 +139,14 @@ function mirrorForm(v) {
     '<label class="mini" style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input id="vn_mMirror" type="checkbox"' + (v.mirror === false ? "" : " checked") + "> " + esc(tx("vmMirror")) + "</label>" +
     '<label class="mini" style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input id="vn_mLed" type="checkbox"' + (v.led === false ? "" : " checked") + "> " + esc(tx("vmLed")) + "</label>" +
     sel("mLedSw", tx("vmLedSw"), [["door", tx("vmSwDoor")], ["visible", tx("vmSwVis")], ["hidden", tx("vmSwHid")]], v.ledSw) +
-    '<label class="mini" style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input id="vn_mSeal" type="checkbox"' + (v.seal === false ? "" : " checked") + "> " + esc(tx("vnSeal")) + "</label>";
+    '<label class="mini" style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input id="vn_mSeal" type="checkbox"' + (v.seal === false ? "" : " checked") + "> " + esc(tx("vnSeal")) + "</label>" + suspHtml(v);
 }
 function mirrorRead(v) {
   var g = function (id) { return document.getElementById("vn_" + id); };
   var o = Object.assign({}, v);
   ["W", "H", "P", "Shelves"].forEach(function (k) { var e = g("m" + k); if (e) o[k === "Shelves" ? "shelves" : k] = e.value.trim().replace(",", "."); });
   o.doors = (g("mDoors") || {}).value || "auto"; o.ledSw = (g("mLedSw") || {}).value || "door";
-  o.mirror = !!(g("mMirror") || {}).checked; o.led = !!(g("mLed") || {}).checked; o.seal = !!(g("mSeal") || {}).checked;
+  o.mirror = !!(g("mMirror") || {}).checked; o.led = !!(g("mLed") || {}).checked; o.seal = !!(g("mSeal") || {}).checked; suspRead(o);
   return o;
 }
 async function openMirror() {
@@ -134,7 +163,7 @@ async function openMirror() {
     if (r.errors && r.errors.length) { toast(msg(r.errors[0])); continue; }
     var cfg = Object.assign({}, r.cfg);
     ["matBody", "matFront", "matBack"].forEach(function (k) { if (c[k]) cfg[k] = c[k]; });
-    presetApply({ cfg: cfg, name: tx("vmTitle") });
+    suspCfg(cfg, v); presetApply({ cfg: cfg, name: tx("vmTitle") }); suspAfter(v);
     var chips = document.getElementById("presetChips");
     if (chips) chips.querySelectorAll(".chip").forEach(function (x) { x.classList.remove("on"); });
     var i = r.info;
@@ -153,14 +182,14 @@ function columnForm(v) {
     grid(2, sel("cSupport", tx("vnSupport"), [["zoccolo", tx("vnSupFloor")], ["sospeso", tx("vnSupHung")]], v.support) +
             sel("cSide", tx("vnSide"), [["left", tx("vnSideL")], ["right", tx("vnSideR")]], v.side)) +
     grid(3, fld("cLow", tx("vcLowH"), v.lowH) + fld("cShelves", tx("vmShelves"), v.shelves) + fld("cN", tx("vcN"), v.drawersN)) +
-    '<label class="mini" style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input id="vn_cSeal" type="checkbox"' + (v.seal === false ? "" : " checked") + "> " + esc(tx("vnSeal")) + "</label>";
+    '<label class="mini" style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input id="vn_cSeal" type="checkbox"' + (v.seal === false ? "" : " checked") + "> " + esc(tx("vnSeal")) + "</label>" + suspHtml(v);
 }
 function columnRead(v) {
   var g = function (id) { return document.getElementById("vn_" + id); };
   var o = Object.assign({}, v), f = function (id) { var e = g(id); return e ? e.value.trim().replace(",", ".") : ""; };
   o.layout = (g("cLayout") || {}).value || "split"; o.support = (g("cSupport") || {}).value || "zoccolo"; o.side = (g("cSide") || {}).value || "left";
   o.W = f("cW"); o.H = f("cH"); o.P = f("cP"); o.lowH = f("cLow"); o.shelves = f("cShelves"); o.drawersN = f("cN");
-  o.seal = !!(g("cSeal") || {}).checked;
+  o.seal = !!(g("cSeal") || {}).checked; suspRead(o);
   return o;
 }
 async function openColumn() {
@@ -177,7 +206,7 @@ async function openColumn() {
     if (r.errors && r.errors.length) { toast(msg(r.errors[0])); continue; }
     var cfg = Object.assign({}, r.cfg);
     ["matBody", "matFront", "matBack"].forEach(function (k) { if (c[k]) cfg[k] = c[k]; });
-    presetApply({ cfg: cfg, name: tx("vcTitle") });
+    suspCfg(cfg, v); presetApply({ cfg: cfg, name: tx("vcTitle") }); suspAfter(v);
     var chips = document.getElementById("presetChips");
     if (chips) chips.querySelectorAll(".chip").forEach(function (x) { x.classList.remove("on"); });
     var i = r.info;

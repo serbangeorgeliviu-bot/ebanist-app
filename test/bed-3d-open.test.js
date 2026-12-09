@@ -1,4 +1,4 @@
-/* Ebanist — pat: sertare laterale și cutii pe rotile se deschid în 3D (D-205).
+/* Ebanist — pat: sertare laterale și cutii pe rotile se deschid în 3D (D-207).
  *
  *   node --test test/bed-3d-open.test.js
  *

@@ -1155,7 +1155,7 @@ function buildLiftHw() {
     });
   });
 }
-/* D-206 — pat cu ladă ridicabilă pe pistoane: mecanismul, SCHEMATIC (verificat:false). Geometria e cea din calculul D-126 (ebanist-lift.js): prinderea de pe somieră (A) și cea de pe peretele
+/* D-208 — pat cu ladă ridicabilă pe pistoane: mecanismul, SCHEMATIC (verificat:false). Geometria e cea din calculul D-126 (ebanist-lift.js): prinderea de pe somieră (A) și cea de pe peretele
    ladei (B), la cotele din model. Formele (Ø20 corp ca rândul «Pistone a gas», tijă Ø8, console de oțel, două balamale grele de 120 mm) sunt de REFERINȚĂ: nu avem desenul cotat al
    unui producător (cataloagele Richelieu Kangaroo / Rockler dau doar sarcini și coduri), deci nicio cotă de aici nu merge în fabrică. Pistonul e un corp (pe perete) și o tijă (pe somieră),
    recalculate la fiecare cadru din pozițiile reale ale celor două prinderi; consolele și balamalele stau pe piesele lor și se mișcă cu ele. */
@@ -1196,7 +1196,7 @@ function buildBedLiftHw() {
     cap.P.hw.add(tag(cyl("__inox", [x0 - 2, topY + 0.6, hz], [x1 + 2, topY + 0.6, hz], 9), cap.P));
   });
 }
-/* D-206 — rotilele cutiilor de sub pat (D-120), SCHEMATIC: patru pe cutie, la 45 mm de capete; talpă 40×40, două obraji de furcă și roata Ø30 cu axa pe z (cutia se scoate pe x).
+/* D-208 — rotilele cutiilor de sub pat (D-120), SCHEMATIC: patru pe cutie, la 45 mm de capete; talpă 40×40, două obraji de furcă și roata Ø30 cu axa pe z (cutia se scoate pe x).
    Înălțimea (BED_CASTOR_H) vine din model; restul formelor sunt de referință (rândul din distinctă dă doar înălțimea și numărul). */
 function buildBedCastors() {
   for (const P of R.pieces.values()) for (const b of P.boxes) {
@@ -2029,7 +2029,7 @@ function step() {
   return moving;
 }
 
-/* pistoanele patului cu ladă: corpul pornește din prinderea de pe perete, tija ajunge la cea de pe somieră (D-206) */
+/* pistoanele patului cu ladă: corpul pornește din prinderea de pe perete, tija ajunge la cea de pe somieră (D-208) */
 const VQ = new THREE.Quaternion(), VU = new THREE.Vector3();
 function updatePistons() {
   if (!R.pistons) return;
@@ -2551,7 +2551,7 @@ const GL3D = {
   tgtOf(pk) { const P = R && R.pieces.get(String(pk)); return P ? { ex: P.tgt.ex / MM, ey: P.tgt.ey / MM, ez: P.tgt.ez / MM, ang: P.tgt.ang, sl: P.tgt.sl / MM, sub: P.sub, grp: P.grp, pivot: P.pivot ? { ...P.pivot } : null } : null; },
   /* pentru teste: ce fel de plasă are fiecare piesă (prismă = contur propriu, altfel cutie unitate scalată) */
   meshKinds() { const o = []; if (R) for (const P of R.pieces.values()) o.push({ pk: P.pk, role: P.role, prism: P.meshes.map(m => !!m.userData.prism) }); return o; },
-  /* D-206: pistoanele patului cu ladă — lungimea curentă (mm) între prinderea de pe perete și cea de pe somieră, ca în updatePistons */
+  /* D-208: pistoanele patului cu ladă — lungimea curentă (mm) între prinderea de pe perete și cea de pe somieră, ca în updatePistons */
   pistonInfo() { return (R && R.pistons || []).map(K => { VLA.set(K.a[0] * MM, K.a[1] * MM, K.a[2] * MM).applyMatrix4(K.P.g.matrix); VLB.set(K.b[0] * MM, K.b[1] * MM, K.b[2] * MM).applyMatrix4(K.A.g.matrix); return { len: Math.round(VLA.distanceTo(VLB) / MM * 10) / 10, rodEnd: K.rod.position.distanceTo(VLB) / MM + K.rod.scale.y / MM / 2 }; }); },
   hwCount() { let n = 0; if (R) for (const P of R.pieces.values()) n += P.hw.children.length; return n; },
   ssao(on) { SSAO.enabled = !!on; if (!on) SSAO.U.uAoOn.value = 0; if (R) { R.need = true; kick(); } },

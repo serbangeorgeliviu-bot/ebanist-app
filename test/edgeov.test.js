@@ -1,4 +1,4 @@
-/* Ebanist — D-204: cant pe piesă din 3D (`cfg.edgeOv`, pe rol).
+/* Ebanist — D-206: cant pe piesă din 3D (`cfg.edgeOv`, pe rol).
  *
  *   node --test test/edgeov.test.js
  *
