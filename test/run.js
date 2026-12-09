@@ -6879,6 +6879,14 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Agățare baie: alegerea ajunge în cfg (agățător + șină + kg) și în 3D (două agățătoare, o șină, primitive finite)", a.cfg.susp === "het_sah215" && a.cfg.rail === "het_rail_b" && a.cfg.kg === 30 && a.cfg.hangers === 2 && a.cfg.rails === 1 && a.cfg.shapes > 10 && a.cfg.finite, JSON.stringify(a.cfg));
     ok("Agățare baie: fără alegere nu rămâne nimic din agățare", a.none.susp === null && !a.none.kg, JSON.stringify(a.none));
     ok("Agățare baie: textele există în toate cele 7 limbi", a.i18n, JSON.stringify(a));
+    /* corp suspendat din Constructor (D-205): selectorul apare sub Suport și scrie în hwSel */
+    await ap.evaluate(() => { presetApply({ cfg: { type: "standard", name: "Pensile", L: 800, H: 720, P: 320, shelves: 1, doors: 2, support: "zoccolo" }, name: "Pensile" }); });
+    a.pickHidden = await ap.evaluate(() => document.getElementById("rowSuspPick").style.display === "none");
+    await ap.selectOption("#bSupport", "sospeso"); await ap.waitForTimeout(200);
+    a.pickShown = await ap.evaluate(() => document.getElementById("rowSuspPick").style.display !== "none" && document.getElementById("bSuspPick").options.length > 5);
+    await ap.selectOption("#bSuspPick", "het_sah215"); await ap.waitForTimeout(300);
+    a.pick = await ap.evaluate(() => { const k = cfgFromForm(), b = buildModule(k), G = deriveCarcass(carcassParams(k, {})), o = generateOperations({ boxes: b.boxes, cfg: k, G }); return { susp: (k.hwSel || {}).susp, rail: (k.hwSel || {}).suprail, h: o.hw.filter(x => x.type === "susphang").length }; });
+    ok("Agățare corp suspendat: selectorul apare numai la Suport = suspendat și alege sistemul + șina", a.pickHidden && a.pickShown && a.pick.susp === "het_sah215" && a.pick.rail === "het_rail_b" && a.pick.h === 2, JSON.stringify(a));
     ok("Agățare baie: fără erori JS", aerr.length === 0, aerr.join(" | "));
     await actx.close();
   }

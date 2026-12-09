@@ -329,6 +329,10 @@
     if (su.liftOff) out.push(est(cyl("__blackmetal", [xin + dir * 14, yt - 14, z1 - 6], [xin + dir * 14, yt - 2, z1 - 6], 4, "guard")));
     /* șuruburile de prindere în lateral: două, la capete */
     [yt - H + 18, yt - 18].forEach(function (y) { var c = X(t, t + 1.5); out.push(est(cyl("__inox", [c[0], y, zm], [c[1], y, zm], 7, "screw"))); });
+    /* variante pe familie (câmpul ph din catalog): SAH 130 se presează în panoul de sus cu două dibluri Ø10 la pasul de 32 (din foaia de montaj; poziția și lungimea nu sunt sigure → est);
+       SAH 305 are un disc Ø30 × 11,5 în spatele corpului (din catalog; poziția e est) */
+    if (su.ph === "s_pressin") [-16, 16].forEach(function (o) { var c = X(11.5, 11.5)[0]; out.push(est(cyl("__zinc", [c, yt - 2, zm + o], [c, yt + 8, zm + o], 10, "pin"))); });
+    if (su.ph === "s_rearpanel") out.push(est(cyl("__zinc", [xin + dir * 40, yt - 60, zb - 1], [xin + dir * 40, yt - 60, zb + 10.5], 30, "disc")));
     /* SAH 500 și Camar 816 au element de perete propriu: placă cu două șuruburi la pasul din sursă */
     if (su.wall === "element" || su.wall === "plate") {
       var pitch = su.wallHolePitch || null, cx = xin + dir * 10, yc = yt - H / 2, wzz = zb - 5;

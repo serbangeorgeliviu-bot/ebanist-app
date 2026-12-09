@@ -2200,6 +2200,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
             <select id="bHandles"><option value="maniglia" data-i="hManiglia">Maniglie</option><option value="push" data-i="hPush">Push-open</option><option value="gola" data-i="hGola">Gola (profil)</option><option value="raza" data-i="hRaza">Raza</option></select></div>
           <div class="f"><label data-i="fSupport" for="bSupport">Supporto</label>
             <select id="bSupport"><option value="zoccolo" data-i="supPlinth">Zoccolo</option><option value="piedini" data-i="supFeet">Piedini</option><option value="cadru" data-i="supFrame">Cadru</option><option value="sospeso" data-i="supWall">Sospeso</option></select></div>
+          <div class="f" id="rowSuspPick" style="display:none"><label data-i="fSuspPick" for="bSuspPick">Sistema di aggancio</label><select id="bSuspPick"></select><p class="mini" id="suspPickHint" style="margin:4px 0 0"></p></div>
           <div class="f"><label data-i="fPlinth" for="bPlinth">Zoccolo (mm)</label><input id="bPlinth" type="number" inputmode="numeric"></div>
         </div>
         <div class="f" id="rowGolaType" style="display:none"><label data-i="fGolaType" for="bGolaType">Tipo di gola</label>
@@ -4139,6 +4140,13 @@ Object.assign(I18N.fr,{hwManS:"Poignées tiroirs",hwSelSame:"comme les portes"})
 Object.assign(I18N.de,{hwManS:"Schubladengriffe",hwSelSame:"wie die Türen"});
 Object.assign(I18N.pl,{hwManS:"Uchwyty szuflad",hwSelSame:"jak w drzwiach"});
 Object.assign(I18N.es,{hwManS:"Tiradores de cajón",hwSelSame:"como las puertas"});
+Object.assign(I18N.it,{fSuspPick:"Sistema di aggancio a parete",suspPickHint:"Scegli il sistema con cui il mobile sospeso si appende al muro (guida, staffe). Il peso previsto si indica in Ferramenta."});
+Object.assign(I18N.ro,{fSuspPick:"Sistem de agățare pe perete",suspPickHint:"Alege sistemul cu care corpul suspendat se agață pe perete (șină, agățători). Sarcina prevăzută se introduce în Feronerie."});
+Object.assign(I18N.en,{fSuspPick:"Wall hanging system",suspPickHint:"Choose how the wall-hung cabinet hangs on the wall (rail, brackets). The expected load is entered in Hardware."});
+Object.assign(I18N.fr,{fSuspPick:"Système de suspension murale",suspPickHint:"Choisissez comment le meuble suspendu s'accroche au mur (rail, pattes). La charge prévue se saisit dans Quincaillerie."});
+Object.assign(I18N.de,{fSuspPick:"Wandaufhängung",suspPickHint:"Wähle, wie der Hängeschrank an der Wand hängt (Schiene, Aufhänger). Die erwartete Last wird unter Beschläge eingegeben."});
+Object.assign(I18N.pl,{fSuspPick:"System zawieszenia na ścianie",suspPickHint:"Wybierz, jak szafka wisząca mocuje się do ściany (szyna, zawieszki). Przewidywane obciążenie podaje się w Okuciach."});
+Object.assign(I18N.es,{fSuspPick:"Sistema de colgado en pared",suspPickHint:"Elige cómo se cuelga el mueble en la pared (carril, colgadores). La carga prevista se introduce en Herrajes."});
 Object.assign(I18N.it,{ms21k:"Monta i {n} pomelli ({p}) con la vite del set nel foro passante.",ms21f:"Inserisci le {n} maniglie a incasso ({p}) nelle sedi fresate: a pressione o incollate, secondo l'articolo.",ms21e:"Monta le {n} maniglie a filo bordo ({p}) sul bordo dell'anta/cassetto, con le viti dal retro nei fori guida Ø3."});
 Object.assign(I18N.ro,{ms21k:"Montează cele {n} butoane ({p}) cu șurubul din set prin gaura străpunsă.",ms21f:"Montează cele {n} mânere încastrate ({p}) în locașurile frezate: prin presare sau lipite, după articol.",ms21e:"Montează cele {n} mânere pe muchie ({p}) pe muchia ușii/sertarului, cu șuruburile din spate în găurile de ghidaj Ø3."});
 Object.assign(I18N.en,{ms21k:"Fit the {n} knobs ({p}) with the screw from the set through the through-hole.",ms21f:"Fit the {n} flush pulls ({p}) into the milled pockets: press-fit or glued, depending on the item.",ms21e:"Fit the {n} edge pulls ({p}) on the door/drawer edge, with the screws from the back into the Ø3 pilot holes."});
@@ -12638,7 +12646,21 @@ function renderHwSel(sel){
   }).join("");
   box.querySelectorAll("select[data-cat]").forEach(hwSearchWire);
   const n=Object.keys(cur).length; const sm=$("sumHw"); if(sm) sm.textContent=n?String(n):"";
-  renderSuspRow();
+  renderSuspRow(); renderSuspPick();
+}
+/* corp suspendat: alegerea agățării direct sub „Suport” (D-205); scrie în același cfg.hwSel.susp/suprail ca panoul Feronerie */
+function renderSuspPick(){
+  const row=$("rowSuspPick"), sl=$("bSuspPick"); if(!row||!sl) return;
+  const on=$("bSupport").value==="sospeso"&&($("bTipo").value||"standard")==="standard"&&window.EBOpen;
+  row.style.display=on?"":"none"; if(!on) return;
+  const cur=(readHwSel()||{}).susp||"";
+  sl.innerHTML=`<option value="">${esc(t("hwSelNone"))}</option>`+EBOpen.all("susp").map(x=>`<option value="${x.id}"${x.id===cur?" selected":""}>${esc(x.brand+" "+x.model+(x.art?" ("+String(x.art).split(" ")[0]+")":""))}</option>`).join("");
+  const h=$("suspPickHint"); if(h) h.textContent=t("suspPickHint");
+}
+function suspPickChange(){
+  const id=$("bSuspPick").value, cur=readHwSel()||{}, su=id&&EBOpen.get(id);
+  if(id){ cur.susp=id; if(su.wall!=="hook"&&su.rails&&su.rails.length) cur.suprail=su.rails[0]; else delete cur.suprail; } else { delete cur.susp; delete cur.suprail; }
+  renderHwSel(cur); drawPreview();
 }
 /* sarcina conținutului corpului suspendat: apare numai când e aleasă o suspendare */
 function renderSuspRow(){ const r=$("rowSuspKg"), h=$("suspHint"); if(!r) return; const on=!!(readHwSel()||{}).susp; r.style.display=on?"":"none"; if(h){ h.style.display=on?"":"none"; h.textContent=on?t("suspHint"):""; } }
@@ -13415,6 +13437,7 @@ function renderBuild(){
     $("grpHw").addEventListener("toggle",()=>{ if($("grpHw").open) renderHwSel(); });
     $("hwSelBox").addEventListener("change",()=>{ renderHwSel(); drawPreview(); });
     $("bSuspKg").addEventListener("input",drawPreview);
+    $("bSuspPick").addEventListener("change",suspPickChange); $("bSupport").addEventListener("change",renderSuspPick); $("bTipo").addEventListener("change",renderSuspPick);
     $("bTipo").addEventListener("change",renderAbs);
     ["bTipo","bDeskKb","bDeskPed","bBedStor","bDeskMod","bDeskRet"].forEach(id=>$(id).addEventListener("change",deskRows));
     $("bTipo").addEventListener("change",()=>{
