@@ -5,6 +5,18 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.128.1 — 9 decembrie 2026
+
+**Pat: sertarele laterale și cutiile pe rotile se deschid în 3D (D-205).**
+- **Sertare laterale:** la „Deschide” nu se mișca nimic. Două cauze. Corpurile sunt rotite ±90° și sertarul aluneca pe direcția veche (spre picioare), unde îl oprea un obstacol. În plus, corpul moștenea din formular „bară de haine” (`secMode`), deci un sertar de 300 mm primea o bară și un rând de suporți în distinctă. Acum ies lateral, spre exteriorul patului, iar bara și suporții dispar din distinctă și din feronerie.
+- **Cutii pe rotile:** glisau spre picioare și se loveau între ele (19 mm). Acum ies lateral, fiecare spre latura ei.
+- **„Pat” din lista „Tip corp”:** cotele de dulap (1000×2200×600) se înlocuiesc cu cele ale patului (1660×950×2060). Cu 600 mm adâncime sertarele nu aveau loc și 3D-ul rămânea pe corpul de dinainte.
+- **Eroarea de la „Generează” rămâne scrisă sub desen** (nu doar în mesajul care dispare), ca să se vadă de ce 3D-ul nu s-a schimbat.
+- Audit pe pat (închis, deschis, explodat, găuri, distinctă): fără erori de găurire și fără avertismente; singurele suprapuneri în starea închisă sunt de 3–5 mm (spatele și fundul în canal), normale. **Nu se desenează încă** feroneria sertarelor laterale în 3D (glisiere, rotile): corpurile sunt rotite și desenul presupune fața pe +z (D-103).
+- Teste: `cd test && node --test bed-3d-open.test.js` (5 teste) + blocul e2e „Pat”.
+
+---
+
 ## 5.128.0 — 9 decembrie 2026
 
 **Cant pe piesă, direct din 3D (D-204).**

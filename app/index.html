@@ -10313,7 +10313,7 @@ function buildModuleCore(cfg){
       let gi=0;
       sides.forEach(sd=>{ for(let k=0;k<N;k++){
         const z0=zA+k*(Lb+20), z1=z0+Lb, g="BX"+(++gi), mx=(a,b)=>sd?[L-b,L-a]:[a,b];
-        const put=(a,b,y0,y1,za,zb,role,sub)=>{ const [x0,x1]=mx(a,b); B({x0,x1,y0,y1,z0:za,z1:zb,grp:g},role,sub); };
+        const put=(a,b,y0,y1,za,zb,role,sub)=>{ const [x0,x1]=mx(a,b); B({x0,x1,y0,y1,z0:za,z1:zb,grp:g,slx:sd?1:-1},role,sub); };   /* slx: se scoate lateral, spre exteriorul patului (3D) */
         put(0,D,yb,yb+t,z0,z1,"cutie_fond","fondo");
         put(0,t,yb+t,yb+hb,z0,z1,"cutie_front","frontale");
         put(D-t,D,yb+t,yb+hb,z0,z1,"cutie_front","retro");
@@ -10329,7 +10329,9 @@ function buildModuleCore(cfg){
       if(Wb>1200) throw new Error("Pat: "+N+" sertar"+(N>1?"e":"")+" pe o latură ar fi mai larg de 1200 mm ("+Wb+" mm): alege mai multe sertare");
       /* frontul sertarului iese în fața carcasei cu grosimea lui: carcasa are Dd − t, ca fața să cadă în planul exterior al patului */
       const pcfg={...cfg,type:"standard",L:Wb,H:Hd,P:Dd-t,plinth:0,tram:0,shelves:0,drawers:1,doors:0,back:1,hang:0,support:"zoccolo",
-                  boxes:1,bedBox:null,bedBoxN:null,bedStor:null};
+                  boxes:1,bedBox:null,bedBoxN:null,bedStor:null,
+                  /* opțiunile de dulap ale formularului nu ajung în sertar: `secMode` ["hang",…] punea o bară de haine într-un corp de 300 mm și îi bloca ieșirea în 3D */
+                  secMode:null,secDrawers:null,secDrawerH:null,secDrawerNL:null,secPull:null,led:"",lift:null,cu:null,fold:null,slide:null,hwSel:null,topProfile:null,top:null,stepH:0,stepP:0};
       const PB=buildCore(pcfg), nB=N*drSides.length;
       PB.pieces.forEach(q=>pieces.push({...q,wing:"B",pz:q.pz*nB}));
       let bi=0;
@@ -13118,7 +13120,9 @@ function drawPreview(){
      e lasciare a vista i numeri del corpo precedente. */
   let built;
   try{ built=buildModule(buildCfg); }
-  catch(e){ if(buildCfg.type==="contur"){ if(contLast&&contLast.ok) $("contHint").textContent=auT(e&&e.message||String(e)); return; } toast(auT(e&&e.message||String(e))); return; }
+  catch(e){ if(buildCfg.type==="contur"){ if(contLast&&contLast.ok) $("contHint").textContent=auT(e&&e.message||String(e)); return; }
+    /* eroarea rămâne scrisă sub desen, nu doar în toast: altfel 3D-ul rămâne pe corpul de dinainte și pare că „nu se schimbă nimic” */
+    toast(auT(e&&e.message||String(e))); $("buildInfo").textContent="⚠︎ "+auT(e&&e.message||String(e)); return; }
   const pieces=built.pieces;
   liftInfoShow(built);
   /* lo stesso conto della distinta e della vista dei pezzi: i fondi in HDF
@@ -13470,6 +13474,8 @@ function renderBuild(){
       $("rowRc").style.display=($("bTipo").value==="raccordato")?"":"none";
       if($("bTipo").value==="raccordato"&&!$("bRc").value) $("bRc").value=80;
       renderOpenRow();
+      /* un pat cu adâncimea dulapului (600 mm) nu e un pat: la trecerea pe „Pat” cotele de dulap se înlocuiesc cu cele din presetul patului, ca la butonul din Generator */
+      if($("bTipo").value==="letto"&&(parseInt($("bP").value,10)||0)<1500){ const pr=PRESETS.letto; $("bL").value=pr.L; $("bH").value=pr.H; $("bP").value=pr.P; }
       lamRows();
       if($("bTipo").value==="lambriu"){ if(!$("bLamW").value) $("bLamW").value=40; if(!$("bLamGap").value) $("bLamGap").value=20; }
       if($("bTipo").value==="contur"){ if(buildCfg.type!=="contur"){ contPartsF=[]; contCur=0; } if(!$("bContPz").value) $("bContPz").value=1; if($("bContShape").value==="custom"&&!$("bContSrc").value){ $("bContShape").value="scoop"; $("bContRise").value=$("bContRise").value||80; } }
@@ -21563,12 +21569,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.128.0"; /* APP_VER-MARKER */
+const APP_VER="5.128.1"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v323";
+const SW_CACHE="ebanist-v324";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

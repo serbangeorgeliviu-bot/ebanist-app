@@ -1652,6 +1652,9 @@ function slideOpenX(boxes) {
 /* direcția în care iese un sertar, în lume: [x, z]. La aripa B a corpului de colț, sertarul iese pe direcția „înainte” a aripii (axa locală z), care în lume e ±x
    (D-136; înainte ieșea mereu pe +z, adică prin peretele vecin). Formulele sunt cele ale lui mapB din index.html. */
 function slideDir(b) {
+  /* sertar lateral de pat (D-121): corpul e rotit ±90° în plan (`body.xf.a`), deci fața lui — și direcția de deschidere — e pe ±x, nu pe +z */
+  const xf = b && b.body && b.body.xf; if (xf && xf.a) return [xf.a > 0 ? 1 : -1, 0];
+  if (b && b.slx) return [b.slx > 0 ? 1 : -1, 0];   /* cutii pe rotile (D-120): se scot lateral, nu spre picioare */
   const r = b && b.rot; if (!r) return [0, 1];
   const int = r.k !== "ext", dx = !!r.dx;
   return [int ? (dx ? -1 : 1) : (dx ? 1 : -1), 0];
@@ -1674,7 +1677,7 @@ function setTargets(boxesOrig) {
   boxesOrig.forEach((b, i) => { const k = String(b.pk); if (!first.has(k)) first.set(k, i); });
   /* profondità di ogni cassetto: sertarul iese cât jumătate din el */
   const grpD = {};
-  boxesOrig.forEach(b => { if (b.grp && b.sub === "dbox") grpD[b.grp] = Math.max(grpD[b.grp] || 0, slideDir(b)[0] ? b.x1 - b.x0 : b.z1 - b.z0); });
+  boxesOrig.forEach(b => { if (b.grp && (b.sub === "dbox" || b.slx)) grpD[b.grp] = Math.max(grpD[b.grp] || 0, slideDir(b)[0] ? b.x1 - b.x0 : b.z1 - b.z0); });
   for (const P of R.pieces.values()) {
     const i = first.get(P.pk); if (i == null) continue;
     const a = boxesOrig[i], b = ex[i];

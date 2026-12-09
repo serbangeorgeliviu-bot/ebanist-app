@@ -6887,6 +6887,39 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await ectx.close();
   }
 
+  /* ---------- Pat: sertare laterale și cutii pe rotile se deschid în 3D (D-205) ---------- */
+  {
+    const bctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const bp = await bctx.newPage(); const berr = []; bp.on("pageerror", e => berr.push(String(e)));
+    await bp.goto(URL); await bp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
+    await bp.waitForTimeout(3300);
+    await bp.evaluate(() => { closeSheets(); setView("build"); });
+    await bp.waitForTimeout(400);
+    const bd = await bp.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms));
+      if (!(window.GL3D && GL3D.ok)) return { fara_gl: true };
+      const T = document.getElementById("bTipo"); T.value = "letto"; T.dispatchEvent(new Event("change", { bubbles: true })); await w(300);
+      const dims = [+document.getElementById("bL").value, +document.getElementById("bH").value, +document.getElementById("bP").value];
+      const out = { dims };
+      for (const stor of ["drawers", "boxes"]) {
+        const S = document.getElementById("bBedStor"); S.value = stor; S.dispatchEvent(new Event("change", { bubbles: true })); await w(200);
+        const B = document.getElementById("bBedBox"); B.value = "both"; B.dispatchEvent(new Event("change", { bubbles: true })); await w(500);
+        GL3D.set({ open: false }); await w(300);
+        const c = GL3D.worldBoxes({ open: 0, explode: 0 }), o = GL3D.worldBoxes({ open: 1, explode: 0 });
+        let moved = 0, outward = 0; const L = buildCfg.L;
+        o.forEach((P, i) => { const q = c[i]; if (!q || !P.boxes[0] || !q.boxes[0]) return; const a = P.boxes[0][0], b = q.boxes[0][0]; const dx = a[0] - b[0];
+          if (Math.abs(dx) + Math.abs(a[2] - b[2]) > 5) { moved++; if (Math.abs(dx) > 5 && Math.abs(a[2] - b[2]) < 1 && (dx < 0 ? b[0] < L / 2 : b[0] >= L / 2 - 1)) outward++; } });
+        out[stor] = { moved, outward, rod: GL3D.worldBoxes({ open: 0, explode: 0 }).some(P => P.role === "asta") };
+      }
+      return out;
+    });
+    ok("Pat: la „Pat” din listă cotele devin cele ale patului (nu rămân cele de dulap)", bd.fara_gl || (bd.dims[2] >= 1500), JSON.stringify(bd));
+    ok("Pat: sertarele laterale se deschid în 3D, lateral, spre exteriorul patului, fără bară de haine", bd.fara_gl || (bd.drawers.moved >= 8 && bd.drawers.outward === bd.drawers.moved && !bd.drawers.rod), JSON.stringify(bd.drawers));
+    ok("Pat: cutiile pe rotile se deschid lateral, nu spre picioare", bd.fara_gl || (bd.boxes.moved >= 8 && bd.boxes.outward === bd.boxes.moved), JSON.stringify(bd.boxes));
+    ok("Pat: fără erori JS", berr.length === 0, berr.join(" | "));
+    await bctx.close();
+  }
+
   /* ---------- Modul Șantier (D-192) ---------- */
   {
     const lctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
