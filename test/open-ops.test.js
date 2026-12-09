@@ -123,9 +123,18 @@ describe("Sertare cu push/electric și suspendare: instanțe pentru 3D, fără g
     const h = o.hw.filter(w => w.type === "susphang"), r = o.hw.filter(w => w.type === "suprail");
     assert.equal(h.length, 2); assert.equal(r.length, 1); assert.equal(r[0].catalog, "het_rail_b");
     assert.ok(h.every(x => x.w[1] > 600), "sus"); assert.equal(h[0].dir + h[1].dir, 0);
-    assert.ok(o.warnings.some(w => w.k === "wOpenSuspNoDrill"));
+    assert.ok(o.warnings.some(w => w.k === "wOpenSuspSetback"), "spate retras 10 < 16: fără găuri, cu avertisment");
     const k = build({ hwSel: { susp: "het_sah305" } }).ops(); assert.equal(k.hw.filter(w => w.type === "suprail").length, 0);
-    assert.equal(o.pieces.reduce((n, p) => n + p.operations.length, 0), build({}).ops().pieces.reduce((n, p) => n + p.operations.length, 0), "nicio gaură în plus");
+    assert.ok(k.warnings.some(w => w.k === "wOpenSuspNoDrill"), "SAH 305: fără găuri");
+    assert.equal(k.pieces.reduce((n, p) => n + p.operations.length, 0), build({}).ops().pieces.reduce((n, p) => n + p.operations.length, 0), "SAH 305: nicio gaură în plus");
+    /* SAH 216, spate retras 18 mm: 3 × Ø10 × 12,5 pe fiecare lateral, pas 32, axa la 5 mm în spatele spatelui (față de muchia din spate: 13), prima la 72 sub tavan */
+    const o2 = build({ geom: { nut_off: 18 }, hwSel: { susp: "het_sah216ahs", suprail: "het_rail_b" } }).ops();
+    assert.ok(o2.warnings.some(w => w.k === "wOpenSuspPattern"));
+    const hs = o2.pieces.flatMap(p => p.operations.filter(x => /agățare/.test(x.note || "")));
+    assert.equal(hs.length, 6); hs.forEach(x => { assert.equal(x.dia, 10); assert.equal(x.depth, 12.5); assert.equal(x.ver, false); });
+    const ys = hs.filter(x => x._side === 1).map(x => x.x).sort((a, c) => a - c); assert.equal(+(ys[2] - ys[0]).toFixed(1), 64); assert.equal(+(ys[1] - ys[0]).toFixed(1), 32);
+    hs.forEach(x => assert.ok([13, 337].includes(+x.y.toFixed(1)), "y " + x.y));
+    assert.equal(build({ geom: { nut_off: 18 }, hwSel: { susp: "het_sah500" } }).ops().pieces.flatMap(p => p.operations.filter(x => /agățare/.test(x.note || ""))).length, 0, "SAH 500: fără găuri (sursă neclară)");
   });
   test("SAH 500: elementul de perete de 118 mm din sursă dă înălțimea desenului; la cele fără cotă desenul e schematic", () => {
     const a = build({ hwSel: { susp: "het_sah500" } }).ops().hw.find(w => w.type === "susphang"); assert.equal(a.h, 118);

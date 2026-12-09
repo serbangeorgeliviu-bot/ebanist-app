@@ -43,6 +43,11 @@ describe("Sistem de agățare 3D (D-204)", () => {
     sh.filter(s => ["hook", "adj", "guard"].includes(s.role)).forEach(s => assert.equal(s.est, true));
     assert.equal(sh.filter(s => s.role === "hanger").length >= 4, true);
   });
+  test("SAH 216 cu spate retras 18: trei dibluri Ø9,6 în găurile din lateral; cu spate la 10 nu apar", () => {
+    const a = shapes(build({ geom: { nut_off: 18 }, hwSel: { susp: "het_sah216", suprail: "het_rail_b" } })).filter(s => s.role === "peg");
+    assert.equal(a.length, 6); a.forEach(s => assert.equal(s.est, true));
+    assert.equal(shapes(build({ hwSel: { susp: "het_sah216", suprail: "het_rail_b" } })).filter(s => s.role === "peg").length, 0);
+  });
   test("SAH 305 (agățare în cârlig, fără șină): fără șină și fără placă de perete", () => {
     const sh = shapes(build({ hwSel: { susp: "het_sah305" } }));
     assert.ok(!sh.some(s => s.role === "rail" || s.role === "wallplate"));

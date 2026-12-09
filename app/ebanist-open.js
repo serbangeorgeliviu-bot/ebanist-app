@@ -300,9 +300,26 @@
         out.hw.push({ id: "hw_" + out.hw.length, type: "suprail", catalog: rl ? rl.id : null, piece: sides[0].pk, against: sides[0].pk, w: [sides[0].min[0], topIn - 30, zb], x1: sides[sides.length - 1].max[0],
                       schem: true, note: rl ? rl.model : su.model });
       }
-      warnOnce(out, { piece: null, k: "wOpenSuspNoDrill", sys: su.model });
+      var sd = SUSP_DRILL.ids.indexOf(su.id) >= 0 ? SUSP_DRILL : null, bk = null;
+      pcs.forEach(function (q) { if (q.role === "schienale") bk = bk == null ? q.min[2] : Math.max(bk, q.min[2]); });
+      var setback = bk != null ? bk - zb : 0;
+      if (sd && bk != null && setback < 16) warnOnce(out, { piece: null, k: "wOpenSuspSetback", sys: su.model, v: Math.round(setback * 10) / 10 });
+      else if (sd && ctx.hole && sides.length >= 2 && bk != null) {
+        var hid0 = out.hw.length ? out.hw[out.hw.length - (su.wall === "hook" ? 1 : 2)].id : null;
+        [[sides[0], 1, sides[0].max[0]], [sides[sides.length - 1], -1, sides[sides.length - 1].min[0]]].forEach(function (q) {
+          for (var k = 0; k < sd.n; k++) ctx.hole(q[0], 0, q[1], [q[2], topIn - sd.fromTop - k * sd.pitch, bk - sd.behind], sd.dia, sd.depth, hid0, "foro agățare " + su.model);
+        });
+        out.hw.forEach(function (hh) { if (hh.type === "susphang" && hh.catalog === su.id) hh.peg = { y0: topIn - sd.fromTop, z: bk - sd.behind, n: sd.n, pitch: sd.pitch, depth: sd.depth, dia: sd.dia }; });
+        warnOnce(out, { piece: null, k: "wOpenSuspPattern", sys: su.model });
+      } else warnOnce(out, { piece: null, k: "wOpenSuspNoDrill", sys: su.model });
     }
   }
+
+  /* Găurirea laterală a agățătoarelor SAH 215/216: trei găuri Ø10 în fața interioară a laterală, pas 32, adâncime 12,5, cu axa la 5 mm în spatele nutului spatelui;
+     prima gaură la 72 (16 + 56) sub fața de jos a tavanului (desenul SAH 216; la SAH 215 poziția e liberă, aceeași ales de aplicație). Sursă ALTERNATIVĂ: pagina 8.6.3 din
+     catalogul Hettich TA, prin toolz4you.com (nu de pe hettich.com); citită din desen, nu din text: distanța de 5 mm și adâncimea 12,5 sunt de confirmat pe piesă (verificat:false). */
+  var SUSP_DRILL = { ids: ["het_sah215", "het_sah215ahs", "het_sah216", "het_sah216ahs"], dia: 10, depth: 12.5, pitch: 32, n: 3, fromTop: 72, behind: 5,
+                     src: "Hettich TA 8.6.3 (copie toolz4you.com), SAH 215/216 Montage", verificat: false };
 
   /* ===== 3D: primitive pure (cil / cutie), în mm, coordonate lume ===== */
   function cyl(mat, a, b, d, role) { return { t: "cyl", mat: mat, a: a, b: b, d: d, role: role }; }
@@ -331,6 +348,8 @@
     [yt - H + 18, yt - 18].forEach(function (y) { var c = X(t, t + 1.5); out.push(est(cyl("__inox", [c[0], y, zm], [c[1], y, zm], 7, "screw"))); });
     /* variante pe familie (câmpul ph din catalog): SAH 130 se presează în panoul de sus cu două dibluri Ø10 la pasul de 32 (din foaia de montaj; poziția și lungimea nu sunt sigure → est);
        SAH 305 are un disc Ø30 × 11,5 în spatele corpului (din catalog; poziția e est) */
+    /* SAH 215/216: cele 3 dibluri laterale în găurile Ø10 × 12,5 din lateral (poziția = a găurilor generate) */
+    if (h.peg) for (var pk = 0; pk < h.peg.n; pk++) out.push(est(cyl("__zinc", [xin - dir * h.peg.depth, h.peg.y0 - pk * h.peg.pitch, h.peg.z], [xin + dir * 2, h.peg.y0 - pk * h.peg.pitch, h.peg.z], h.peg.dia - 0.4, "peg")));
     if (su.ph === "s_pressin") [-16, 16].forEach(function (o) { var c = X(11.5, 11.5)[0]; out.push(est(cyl("__zinc", [c, yt - 2, zm + o], [c, yt + 8, zm + o], 10, "pin"))); });
     if (su.ph === "s_rearpanel") out.push(est(cyl("__zinc", [xin + dir * 40, yt - 60, zb - 1], [xin + dir * 40, yt - 60, zb + 10.5], 30, "disc")));
     /* SAH 500 și Camar 816 au element de perete propriu: placă cu două șuruburi la pasul din sursă */
@@ -436,7 +455,7 @@
       default: return rep(t(w.k), { sys: w.sys, v: w.v });          // opsOpen*, wOpenConnNoDrill, wOpenSuspNoDrill
     }
   }
-  var OPS_NOTES = ["opsOpenNoDrill", "opsOpenPlace", "opsOpenB", "opsOpenNoF", "opsOpenThick", "wOpenConnNoDrill", "wOpenSuspNoDrill"];
+  var OPS_NOTES = ["opsOpenNoDrill", "opsOpenPlace", "opsOpenB", "opsOpenNoF", "opsOpenThick", "wOpenConnNoDrill", "wOpenSuspNoDrill", "wOpenSuspPattern", "wOpenSuspSetback"];
 
   return { OPS_NOTES: OPS_NOTES, msg: msg, CATS: CATS, LANGS: LANGS, all: all, get: get, nameOf: nameOf, catalog: catalog, doorCheck: doorCheck, doorQty: doorQty, drawerCheck: drawerCheck, psuCount: psuCount,
            suspCap: suspCap, railCap: railCap, suspCheck: suspCheck, railFor: railFor, connCheck: connCheck, joints: joints, opsJoint: opsJoint, pushMount: pushMount,

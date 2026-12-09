@@ -166,7 +166,7 @@
   }
 
   /* ------------------------------------------------------------------ avertismentele EBOpen → slot */
-  var OPEN_SUSP = { load: 1, rail: 1, sideT: 1, suspRails: 1, notHung: 1, noKg: 1, wOpenSuspNoDrill: 1 };
+  var OPEN_SUSP = { load: 1, rail: 1, sideT: 1, suspRails: 1, notHung: 1, noKg: 1, wOpenSuspNoDrill: 1, wOpenSuspPattern: 1, wOpenSuspSetback: 1 };
   /* w = avertisment din built.warn.openWarn; sel = cfg.hwSel; O = EBOpen. Slotul: după articolul al cărui text `sys` îl poartă, apoi după tipul avertismentului. */
   function openWarnSlot(w, sel, O) {
     sel = sel || {};
