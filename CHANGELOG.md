@@ -5,6 +5,17 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.128.0 — 9 decembrie 2026
+
+**Cant pe piesă, direct din 3D (D-204).**
+- În Studio, când atingi o piesă în 3D, sub numele ei apare „Cant”: câte laturi lungi și câte scurte au cant (0, 1 sau 2), plus „Toate”, „Fără” și „Implicit”. Distinta, metrii de cant, prețul și cota de tăiere se refac pe loc.
+- Alegerea e pe **rolul** piesei și se aplică tuturor pieselor acelui rol din corp (toți montanții, toate rafturile…). Câștigă peste regula implicită și peste cantul sigilat (D-201); „Implicit” o șterge.
+- Cu un singur cant lung se cantuiește latura din față, ca până acum. Nu se poate alege *care* latură (față sau spate): modelul păstrează numărul de laturi, nu poziția lor.
+- Materialele fără cant și accesoriile nu primesc panoul. Un corp fără alegere = distinta de dinainte.
+- Idee din clipul unui plugin SketchUp (click pe piesă → cant pe laturi). Test: `cd test && node --test edgeov.test.js` (7 teste).
+
+---
+
 ## 5.127.0 — 8 decembrie 2026
 
 **Coloană de baie (D-203).**

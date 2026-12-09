@@ -849,6 +849,7 @@ nav button{font-family:var(--font-body);text-transform:none;letter-spacing:0;fon
 .vsel-t small{display:block;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .vsel-x{width:28px;height:28px;border-radius:8px;font-size:18px;color:var(--muted);flex:none}
 .vsel-b{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.vsel-e{margin-top:8px;border-top:1px solid var(--line,#ddd);padding-top:7px}.vsel-er{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:5px}.vsel-er span{font-size:11px;opacity:.7}.vsel-e small{display:block;font-size:11px;opacity:.7}
 .bld-view.full{position:fixed;inset:0;z-index:70;border-radius:0;margin:0;border:none;display:flex;flex-direction:column}
 .bld-view.full .vp{flex:1;height:auto}
 .bld-view.full .vt-top{top:calc(8px + env(safe-area-inset-top))}
@@ -4293,6 +4294,13 @@ Object.assign(I18N.it,{vtOpen:"Apri",vtHw:"Ferramenta",vtHoles:"Fori",vtHint:"Tr
 Object.assign(I18N.ro,{vtOpen:"Deschide",vtHw:"Feronerie",vtHoles:"Găuri",vtHint:"Trage pentru a roti · atinge o piesă",vtPieces:"Piese",vtNoPieces:"Nicio piesă: configurează corpul.",vtNeedGL:"Piesele și găurile cer 3D WebGL.",vtHolesN:"găuri",vtHwN:"feronerie",vtIsolate:"Izolează",vtShowAll:"Arată tot",vtSheet:"Fișa piesei",hw_cerniera:"Balamale",hw_maniglia:"Mânere",hw_guida:"Glisiere sertar",hw_reggipiano:"Suporți poliță",hw_minifix:"Minifix (excentrice)",hw_tassello:"Dibluri",hwVerify:"Cote de găurire din catalog (Blum/Häfele), neverificate încă pe o piesă reală: verifică înainte de mașină.",role_fianco:"Laterală",role_divisorio:"Montant",role_base:"Bază",role_cielo:"Tavan",role_base_cielo:"Bază / Tavan",role_ripiano:"Poliță",role_schienale:"Spate",role_zoccolo:"Soclu",role_frontale:"Ușă",role_traversa:"Traversă",role_cassetto_frontale:"Front sertar",role_cassetto_fianco:"Cutie sertar",role_cassetto_fondo:"Fund sertar",sideL:"stânga",sideR:"dreapta",partFace:"Fața",partW:"Lăț.",partT:"Gros.",partApprox:"Piesă împărțită sau profilată: rândul din distinta e cel al rolului, cotele sunt ale piesei întregi.",partOther:"cealaltă față",partThrough:"străpuns",pfErr:"{n} verificări de găurire picate",pfOk:"Găurire: verificări trecute",pfWarn:"{n} găuri aproape de margine",pfFlip:"găuri pe două fețe: piesa se întoarce",opOp:"Operație",opFace:"Față",opDepth:"Adânc.",partNoOps:"Nicio găurire pe această piesă.",partAxes:"Fața 5 = cea cu cele mai multe găuri, sus pe mașină. X de-a lungul lungimii, Y de-a lungul lățimii, originea jos-stânga. Pe canturi: u de-a lungul cantului, z de la fața 6.",partIn3D:"Vezi în 3D",partCsv:"CSV găuri",op_groove:"Canal spate",op_cup:"Cupă balama Ø35",op_hdowel:"Diblu balama",op_plate:"Talpă balama",op_bolt:"Bolț minifix",op_shank:"Tijă minifix",op_cam:"Excentric minifix",op_dowel:"Diblu Ø8",op_pin:"Suport poliță",op_pinAdj:"Suport poliță (reglaj)",op_slide:"Glisieră sertar",op_wtBolt:"Locaș șurub blat",op_cutSink:"Decupaj chiuvetă",op_cutHob:"Decupaj plită",op_cutOther:"Decupaj blat",op_handle:"Mâner",partNotFound:"Piesa nu s-a găsit în configurația corpului",listHoles:"Găuri"});
 Object.assign(I18N.en,{vtOpen:"Open",vtHw:"Hardware",vtHoles:"Holes",vtHint:"Drag to orbit · tap a part",vtPieces:"Parts",vtNoPieces:"No parts: configure the unit.",vtNeedGL:"Parts and holes need WebGL 3D.",vtHolesN:"holes",vtHwN:"hardware",vtIsolate:"Isolate",vtShowAll:"Show all",vtSheet:"Part sheet",hw_cerniera:"Hinges",hw_maniglia:"Handles",hw_guida:"Drawer runners",hw_reggipiano:"Shelf supports",hw_minifix:"Minifix (cams)",hw_tassello:"Dowels",hwVerify:"Drilling values from the catalogue (Blum/Häfele), not yet checked on a real part: verify before sending to the machine.",role_fianco:"Side",role_divisorio:"Divider",role_base:"Bottom",role_cielo:"Top",role_base_cielo:"Bottom / Top",role_ripiano:"Shelf",role_schienale:"Back",role_zoccolo:"Plinth",role_frontale:"Door",role_traversa:"Rail",role_cassetto_frontale:"Drawer front",role_cassetto_fianco:"Drawer box",role_cassetto_fondo:"Drawer bottom",sideL:"left",sideR:"right",partFace:"Face",partW:"Width",partT:"Thick.",partApprox:"Split or shaped part: the cut-list row is the one of its role, dimensions are the whole part.",partOther:"other face",partThrough:"through",pfErr:"{n} drilling checks failed",pfOk:"Drilling: checks passed",pfWarn:"{n} holes close to the edge",pfFlip:"holes on both faces: the part is flipped",opOp:"Operation",opFace:"Face",opDepth:"Depth",partNoOps:"No drilling on this part.",partAxes:"Face 5 = the one with most holes, up on the machine. X along the length, Y along the width, origin bottom-left. On edges: u along the edge, z from face 6.",partIn3D:"Show in 3D",partCsv:"Holes CSV",op_groove:"Back groove",op_cup:"Hinge cup Ø35",op_hdowel:"Hinge dowel",op_plate:"Hinge plate",op_bolt:"Minifix bolt",op_shank:"Minifix shank",op_cam:"Minifix cam",op_dowel:"Dowel Ø8",op_pin:"Shelf support",op_pinAdj:"Shelf support (adjust)",op_slide:"Drawer runner",op_wtBolt:"Worktop bolt pocket",op_cutSink:"Sink cut-out",op_cutHob:"Hob cut-out",op_cutOther:"Worktop cut-out",op_handle:"Handle",partNotFound:"Part not found in the unit configuration",listHoles:"Holes"});
 Object.assign(I18N.fr,{vtOpen:"Ouvrir",vtHw:"Quincaillerie",vtHoles:"Perçages",vtHint:"Glisser pour tourner · touchez une pièce",vtPieces:"Pièces",vtNoPieces:"Aucune pièce : configurez le meuble.",vtNeedGL:"Pièces et perçages demandent la 3D WebGL.",vtHolesN:"perçages",vtHwN:"quincaillerie",vtIsolate:"Isoler",vtShowAll:"Tout afficher",vtSheet:"Fiche pièce",hw_cerniera:"Charnières",hw_maniglia:"Poignées",hw_guida:"Coulisses",hw_reggipiano:"Taquets",hw_minifix:"Minifix (excentriques)",hw_tassello:"Tourillons",hwVerify:"Cotes de perçage du catalogue (Blum/Häfele), pas encore vérifiées sur une pièce réelle : contrôlez avant la machine.",role_fianco:"Côté",role_divisorio:"Séparation",role_base:"Dessous",role_cielo:"Dessus",role_base_cielo:"Dessous / Dessus",role_ripiano:"Étagère",role_schienale:"Fond",role_zoccolo:"Socle",role_frontale:"Porte",role_traversa:"Traverse",role_cassetto_frontale:"Façade tiroir",role_cassetto_fianco:"Caisson tiroir",role_cassetto_fondo:"Fond tiroir",sideL:"gauche",sideR:"droit",partFace:"Face",partW:"Larg.",partT:"Ép.",partApprox:"Pièce divisée ou profilée : la ligne de débit est celle de son rôle, les cotes sont celles de la pièce entière.",partOther:"autre face",partThrough:"traversant",pfErr:"{n} contrôles de perçage échoués",pfOk:"Perçage : contrôles passés",pfWarn:"{n} perçages proches du bord",pfFlip:"perçages sur deux faces : la pièce se retourne",opOp:"Opération",opFace:"Face",opDepth:"Prof.",partNoOps:"Aucun perçage sur cette pièce.",partAxes:"Face 5 = celle avec le plus de perçages, en haut sur la machine. X le long de la longueur, Y de la largeur, origine en bas à gauche. Sur chants : u le long du chant, z depuis la face 6.",partIn3D:"Voir en 3D",partCsv:"CSV perçages",op_groove:"Rainure fond",op_cup:"Cuvette charnière Ø35",op_hdowel:"Tourillon charnière",op_plate:"Embase charnière",op_bolt:"Boulon minifix",op_shank:"Tige minifix",op_cam:"Excentrique minifix",op_dowel:"Tourillon Ø8",op_pin:"Taquet",op_pinAdj:"Taquet (réglage)",op_slide:"Coulisse tiroir",op_wtBolt:"Logement boulon plan",op_cutSink:"Découpe évier",op_cutHob:"Découpe plaque",op_cutOther:"Découpe plan",op_handle:"Poignée",partNotFound:"Pièce introuvable dans la configuration du meuble",listHoles:"Perçages"});
+Object.assign(I18N.en,{"vtEdgeT": "Edge band", "vtEdgeL": "Long", "vtEdgeC": "Short", "vtEdgeAll": "All", "vtEdgeNone": "None", "vtEdgeDef": "Default", "vtEdgeRole": "Applies to all «{n}» parts of this cabinet.", "vtEdgeFront": "With one long edge, the front edge is banded."});
+Object.assign(I18N.ro,{"vtEdgeT": "Cant", "vtEdgeL": "Lungi", "vtEdgeC": "Scurte", "vtEdgeAll": "Toate", "vtEdgeNone": "Fără", "vtEdgeDef": "Implicit", "vtEdgeRole": "Se aplică tuturor pieselor «{n}» din corp.", "vtEdgeFront": "Cu un singur cant lung se cantuiește latura din față."});
+Object.assign(I18N.it,{"vtEdgeT": "Bordo", "vtEdgeL": "Lunghi", "vtEdgeC": "Corti", "vtEdgeAll": "Tutti", "vtEdgeNone": "Nessuno", "vtEdgeDef": "Predefinito", "vtEdgeRole": "Vale per tutti i pezzi «{n}» di questo mobile.", "vtEdgeFront": "Con un solo bordo lungo si borda il lato a vista, il fronte."});
+Object.assign(I18N.fr,{"vtEdgeT": "Chant", "vtEdgeL": "Longs", "vtEdgeC": "Courts", "vtEdgeAll": "Tous", "vtEdgeNone": "Aucun", "vtEdgeDef": "Par défaut", "vtEdgeRole": "S'applique à toutes les pièces «{n}» du meuble.", "vtEdgeFront": "Avec un seul chant long, c'est le chant avant qui est plaqué."});
+Object.assign(I18N.de,{"vtEdgeT": "Kante", "vtEdgeL": "Lang", "vtEdgeC": "Kurz", "vtEdgeAll": "Alle", "vtEdgeNone": "Keine", "vtEdgeDef": "Standard", "vtEdgeRole": "Gilt für alle Teile «{n}» dieses Korpus.", "vtEdgeFront": "Bei nur einer Längskante wird die Vorderkante beklebt."});
+Object.assign(I18N.pl,{"vtEdgeT": "Okleina", "vtEdgeL": "Długie", "vtEdgeC": "Krótkie", "vtEdgeAll": "Wszystkie", "vtEdgeNone": "Brak", "vtEdgeDef": "Domyślnie", "vtEdgeRole": "Dotyczy wszystkich części «{n}» tej szafki.", "vtEdgeFront": "Przy jednej długiej krawędzi okleja się krawędź przednią."});
+Object.assign(I18N.es,{"vtEdgeT": "Canto", "vtEdgeL": "Largos", "vtEdgeC": "Cortos", "vtEdgeAll": "Todos", "vtEdgeNone": "Ninguno", "vtEdgeDef": "Por defecto", "vtEdgeRole": "Se aplica a todas las piezas «{n}» de este mueble.", "vtEdgeFront": "Con un solo canto largo se canta el lado frontal."});
 Object.assign(I18N.it,{fStep:"Gradino del muro in basso",fStepH:"Altezza (mm)",fStepP:"Sporgenza (mm)",
   stepHint:"Il muro sporge in basso? I fianchi si intagliano a L, lo schienale esce in due pezzi.",stepHit:"Un ripiano o un cassetto cade nel gradino del muro: spostalo o riduci il gradino"});
 Object.assign(I18N.ro,{fStep:"Treaptă în perete, jos",fStepH:"Înălțime (mm)",fStepP:"Ieșire (mm)",
@@ -9829,6 +9837,7 @@ function buildModule(cfg){
   const r=buildModuleCore(cuP?cuP.cfg2:cfg);
   if(cuP&&r&&r.boxes) EBCorner.apply(cuP,r,{doorKg:cuDoorKg(cfg,r)});
   if(cfg&&cfg.edgeSeal==="wet"&&r&&Array.isArray(r.pieces)) sealEdges(cfg,r.pieces);
+  if(cfg&&cfg.edgeOv&&r&&Array.isArray(r.pieces)) applyEdgeOv(cfg,r.pieces);
   if(cfg&&cfg.mirror&&r&&Array.isArray(r.pieces)) addMirror(cfg,r.pieces);
   if(cfg&&cfg.type!=="nisa"&&Array.isArray(cfg.appliances)&&cfg.appliances.length&&r&&r.boxes){
     cfg.appliances.forEach((a,i)=>{ r.boxes.push({x0:a.x,x1:a.x+a.w,y0:a.y,y1:a.y+a.h,z0:a.z||0,z1:(a.z||0)+a.d,kind:"m",role:"aparat",pk:9000+i}); });
@@ -9841,6 +9850,18 @@ function buildModule(cfg){
 const SEAL_ROLES=["fianco","base","base_cielo","cielo","traversa_cielo","divisorio","ripiano","zoccolo"];
 function sealEdges(cfg,pieces){
   pieces.forEach(x=>{ if(SEAL_ROLES.indexOf(x.role)>=0&&takesEdge(cfg,x.elemento,x.role)){ x.bordo="2L+2C"; x.seal=1; } });
+}
+/* CANT PE PIESĂ, DIN 3D (D-204, 5.128.0): `cfg.edgeOv` = { rol: "2L+1C" | "" } — cantul ales de om pe piesa selectată în 3D, valabil pentru toate piesele
+   acelui rol din corp (aceeași cheie ca materialele, D-41). Câștigă peste regula implicită și peste `edgeSeal`. Se schimbă numai textul `bordo` al rândului
+   (metri de cant, preț și cota de tăiere D-69 urmează din el); accesoriile și materialele fără cant (`noEdge`) nu se ating; un text care nu e de forma
+   «1L», «2L+1C», … se ignoră. Fără `edgeOv` = distinta de dinainte. */
+const EDGE_OV_RX=/^(?:[12][LC](?:\+[12][LC])*)?$/;
+function edgeOvValid(v){ return typeof v==="string"&&EDGE_OV_RX.test(v)&&bandCount(v).nL<=2&&bandCount(v).nC<=2&&!/(\dL.*\dL|\dC.*\dC)/i.test(v); }
+function applyEdgeOv(cfg,pieces){
+  const o=cfg.edgeOv; if(!o||typeof o!=="object") return;
+  pieces.forEach(x=>{ if(!x.role||x.role==="accessorio"||!Object.prototype.hasOwnProperty.call(o,x.role)||!edgeOvValid(o[x.role])) return;
+    if(!takesEdge(cfg,x.elemento,x.role)) return;
+    x.bordo=o[x.role]; x.edgeOv=1; delete x.seal; });
 }
 /* OGLINDĂ PE UȘĂ (D-202, 5.126.0): `cfg.mirror` adaugă, pentru fiecare ușă plină, un rând-accesoriu «Specchio anta» de aceeași mărime cu ușa
    (oglinda argintată de 4 mm se comandă la sticlar, nu se taie din placă). Nu schimbă ușa, nici geometria, nici închiderea; cota oglinzii e a ușii finite,
@@ -11311,10 +11332,38 @@ function paintSel(){
     `<small>${fmtMM(pc.length)} × ${fmtMM(pc.width)} × ${fmtMM(pc.thickness)} mm · ${nDrill(pc)} ${esc(t("vtHolesN"))}${row.bordo?" · "+esc(row.bordo):""}</small></div>`+
     `<button class="vsel-x" data-x aria-label="×">×</button></div>`+
     `<div class="vsel-b"><button class="chip sm${st.iso?" on":""}" data-iso>${esc(st.iso?t("vtShowAll"):t("vtIsolate"))}</button>`+
-    `<button class="chip sm" data-sheet>${esc(t("vtSheet"))}</button></div>`;
+    `<button class="chip sm" data-sheet>${esc(t("vtSheet"))}</button></div>`+edgeOvHtml(M,row);
   el.querySelector("[data-x]").addEventListener("click",()=>window.GL3D.select(null));
   el.querySelector("[data-iso]").addEventListener("click",()=>window.GL3D.select(pc.pk,!st.iso));
   el.querySelector("[data-sheet]").addEventListener("click",()=>openPartSheet(M,pc));
+  el.querySelectorAll("[data-eov]").forEach(b=>b.addEventListener("click",()=>edgeOvSet(row.role,b.dataset.eov)));
+}
+/* CANT PE PIESĂ DIN 3D (D-204): panoul de sub piesa selectată. Scrie în `buildCfg.edgeOv[rol]`; distinta se reface din `buildModule` (applyEdgeOv). */
+function edgeOvHtml(M,row){
+  if(!row||!row.role||row.role==="accessorio"||currentView!=="build"||typeof buildCfg!=="object"||!buildCfg||!M||!M.cfg||M.cfg.name!==buildCfg.name) return "";
+  if(!takesEdge(buildCfg,row.elemento,row.role)) return "";
+  const c=bandCount(row.bordo||""), ov=buildCfg.edgeOv&&Object.prototype.hasOwnProperty.call(buildCfg.edgeOv,row.role);
+  const grp=(k,n)=>[0,1,2].map(i=>`<button type="button" class="chip sm${n===i?" on":""}" data-eov="${k}${i}">${i}</button>`).join("");
+  return `<div class="vsel-e"><div class="vsel-er"><b>${esc(t("vtEdgeT"))}</b> `+
+    `<span>${esc(t("vtEdgeL"))}</span>${grp("L",c.nL)} <span>${esc(t("vtEdgeC"))}</span>${grp("C",c.nC)}</div>`+
+    `<div class="vsel-er"><button type="button" class="chip sm" data-eov="all">${esc(t("vtEdgeAll"))}</button>`+
+    `<button type="button" class="chip sm" data-eov="none">${esc(t("vtEdgeNone"))}</button>`+
+    (ov?`<button type="button" class="chip sm on" data-eov="def">${esc(t("vtEdgeDef"))}</button>`:"")+`</div>`+
+    `<small>${esc(t("vtEdgeRole").replace("{n}",row.elemento))}${c.nL===1?" "+esc(t("vtEdgeFront")):""}</small></div>`;
+}
+function edgeOvSet(role,k){
+  if(!role||typeof buildCfg!=="object"||!buildCfg) return;
+  const M=gl3dOn()?window.GL3D.model():null, st=window.GL3D.state, sel=st&&st.sel;
+  const row=M&&sel!=null&&M.meta[String(sel)]?M.meta[String(sel)].row:null; if(!row) return;
+  const c=bandCount(row.bordo||""); let nL=c.nL, nC=c.nC, del=false;
+  if(k==="all"){ nL=2; nC=2; } else if(k==="none"){ nL=0; nC=0; } else if(k==="def") del=true;
+  else if(k[0]==="L") nL=+k[1]; else if(k[0]==="C") nC=+k[1];
+  const o=Object.assign({},buildCfg.edgeOv||{});
+  if(del) delete o[role]; else o[role]=[nL?nL+"L":"",nC?nC+"C":""].filter(Boolean).join("+");
+  if(Object.keys(o).length) buildCfg.edgeOv=o; else delete buildCfg.edgeOv;
+  drawPreview();
+  if(String(window.GL3D.state.sel)!==String(sel)) window.GL3D.select(sel,false);
+  paintSel();
 }
 function studioInit(){
   if(studioInit.done) return; studioInit.done=1;
@@ -12346,7 +12395,7 @@ function contSync(redraw){
   contStore(); renderContParts();
   if(redraw) drawPreview();
 }
-const CFG_CARRY=LAYOUT_KEYS.concat(FIT_KEYS,["backMode","geom","edgeSeal","mirror"]);
+const CFG_CARRY=LAYOUT_KEYS.concat(FIT_KEYS,["backMode","geom","edgeSeal","mirror","edgeOv"]);
 function cfgCarry(src){
   const o={}; if(!src) return o;
   CFG_CARRY.forEach(k=>{ const v=src[k];
@@ -21514,12 +21563,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.127.0"; /* APP_VER-MARKER */
+const APP_VER="5.128.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v322";
+const SW_CACHE="ebanist-v323";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

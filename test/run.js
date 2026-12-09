@@ -6853,6 +6853,40 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cctx.close();
   }
 
+  /* ---------- Cant pe piesă din 3D (D-204) ---------- */
+  {
+    const ectx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const ep = await ectx.newPage(); const eerr = []; ep.on("pageerror", e => eerr.push(String(e)));
+    await ep.goto(URL); await ep.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
+    await ep.waitForTimeout(3300);
+    await ep.evaluate(() => { closeSheets(); setView("build"); });
+    await ep.waitForTimeout(400);
+    const e = {};
+    e.i18n = await ep.evaluate(() => { let good = true; for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"]) { state.lang = l; for (const k of ["vtEdgeT", "vtEdgeL", "vtEdgeC", "vtEdgeAll", "vtEdgeNone", "vtEdgeDef", "vtEdgeRole", "vtEdgeFront"]) if (t(k) === k) good = false; } state.lang = "ro"; return good; });
+    e.ui = await ep.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms));
+      if (!(window.GL3D && GL3D.ok)) return { fara_gl: true };
+      drawPreview(); await w(400);
+      const M = GL3D.model(); const pc = M.ops.pieces.find(q => { const m = M.meta[String(q.pk)]; return m && m.row && m.row.role === "fianco"; });
+      if (!pc) return { err: "fără fianco" };
+      GL3D.select(pc.pk, false); await w(200);
+      const el = document.getElementById("vSel"); const has = !!el.querySelector("[data-eov]");
+      el.querySelector('[data-eov="L1"]').click(); await w(300);
+      const k1 = buildCfg.edgeOv && buildCfg.edgeOv.fianco;
+      const b1 = buildModule(buildCfg).pieces.filter(x => x.role === "fianco").map(x => x.bordo);
+      const stay = String(GL3D.state.sel) === String(pc.pk);
+      document.getElementById("vSel").querySelector('[data-eov="none"]').click(); await w(300);
+      const k2 = buildCfg.edgeOv && buildCfg.edgeOv.fianco;
+      document.getElementById("vSel").querySelector('[data-eov="def"]').click(); await w(300);
+      return { has, k1, b1, stay, k2, k3: buildCfg.edgeOv };
+    });
+    ok("Cant din 3D: textele există în toate cele 7 limbi", e.i18n, JSON.stringify(e));
+    ok("Cant din 3D: panoul apare, alegerea intră în cfg.edgeOv, distinta o urmează, piesa rămâne selectată, „Implicit” o șterge",
+      e.ui.fara_gl || (e.ui.has && /^1L(\+\dC)?$/.test(e.ui.k1) && e.ui.b1.every(b => b === e.ui.k1) && e.ui.stay && e.ui.k2 === "" && e.ui.k3 === undefined), JSON.stringify(e.ui));
+    ok("Cant din 3D: fără erori JS", eerr.length === 0, eerr.join(" | "));
+    await ectx.close();
+  }
+
   /* ---------- Modul Șantier (D-192) ---------- */
   {
     const lctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
