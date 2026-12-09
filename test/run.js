@@ -6853,6 +6853,36 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cctx.close();
   }
 
+  /* ---------- Agățare baie, 3D detaliat (D-204) ---------- */
+  {
+    const actx = await browser.newContext({ viewport: { width: 412, height: 915 } });
+    const ap = await actx.newPage(); const aerr = []; ap.on("pageerror", e => aerr.push(String(e)));
+    await ap.goto(URL); await ap.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
+    await ap.waitForTimeout(3300);
+    await ap.evaluate(() => { closeSheets(); setView("build"); });
+    await ap.waitForTimeout(300);
+    const a = {};
+    await ap.click("#btnVanity"); await ap.waitForTimeout(200);
+    a.field = await ap.evaluate(() => !!document.getElementById("vn_susp") && !!document.getElementById("vn_suspKg") && document.getElementById("vn_susp").options.length > 5);
+    await ap.selectOption("#vn_susp", "het_sah215"); await ap.fill("#vn_suspKg", "30");
+    await ap.click("#dlgYes"); await ap.waitForTimeout(700);
+    a.cfg = await ap.evaluate(() => { try { const k = cfgFromForm(); const b = buildModule(k); const G = deriveCarcass(carcassParams(k, {}));
+      const o = generateOperations({ boxes: b.boxes, cfg: k, G }), sh = o.hw.filter(h => h.type === "susphang" || h.type === "suprail").flatMap(h => EBOpen.shapesOf(h));
+      return { susp: k.hwSel && k.hwSel.susp, rail: k.hwSel && k.hwSel.suprail, kg: k.suspKg, hangers: o.hw.filter(h => h.type === "susphang").length, rails: o.hw.filter(h => h.type === "suprail").length,
+               shapes: sh.length, roles: Array.from(new Set(sh.map(s => s.role))).sort().join(","), finite: sh.every(s => [s.lo, s.hi, s.a, s.b].every(v => !v || v.every(Number.isFinite))) }; } catch (e) { return { err: String(e.message || e) }; } });
+    /* fără alegere: dialogul aplică ca înainte, nu apar instanțe */
+    await ap.click("#btnVanity"); await ap.waitForTimeout(200);
+    await ap.selectOption("#vn_susp", ""); await ap.click("#dlgYes"); await ap.waitForTimeout(600);
+    a.none = await ap.evaluate(() => { const k = cfgFromForm(); return { susp: (k.hwSel || {}).susp || null, kg: k.suspKg }; });
+    a.i18n = await ap.evaluate(() => { let good = true; for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"]) { state.lang = l; for (const k of ["vsSusp", "vsNone", "vsKg", "vsHint"]) if (ts(k) === k) good = false; } state.lang = "ro"; return good; });
+    ok("Agățare baie: câmpul de agățare și sarcina apar în dialogul bazei", a.field, JSON.stringify(a));
+    ok("Agățare baie: alegerea ajunge în cfg (agățător + șină + kg) și în 3D (două agățătoare, o șină, primitive finite)", a.cfg.susp === "het_sah215" && a.cfg.rail === "het_rail_b" && a.cfg.kg === 30 && a.cfg.hangers === 2 && a.cfg.rails === 1 && a.cfg.shapes > 10 && a.cfg.finite, JSON.stringify(a.cfg));
+    ok("Agățare baie: fără alegere nu rămâne nimic din agățare", a.none.susp === null && !a.none.kg, JSON.stringify(a.none));
+    ok("Agățare baie: textele există în toate cele 7 limbi", a.i18n, JSON.stringify(a));
+    ok("Agățare baie: fără erori JS", aerr.length === 0, aerr.join(" | "));
+    await actx.close();
+  }
+
   /* ---------- Modul Șantier (D-192) ---------- */
   {
     const lctx = await browser.newContext({ viewport: { width: 412, height: 915 } });

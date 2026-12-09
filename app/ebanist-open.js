@@ -308,6 +308,49 @@
   function cyl(mat, a, b, d, role) { return { t: "cyl", mat: mat, a: a, b: b, d: d, role: role }; }
   function box(mat, lo, hi, role, r) { var s = { t: "box", mat: mat, lo: lo, hi: hi, role: role }; if (r) s.r = r; return s; }
   function bx(mat, c, sx, sy, sz, role, r) { return box(mat, [c[0] - sx / 2, c[1] - sy / 2, c[2] - sz / 2], [c[0] + sx / 2, c[1] + sy / 2, c[2] + sz / 2], role, r); }
+  /* ===== Sistem de agățare, 3D detaliat (D-204) =====
+     Sursa dă: înălțimea elementului (SAH 500: 118; Camar 816: 148), pasul găurilor de perete (48), profilul șinei (68 înalt), grosimea ei (1,75), Ø6,5 al
+     găurilor oblongi. Restul (grosimea tablei agățătorului, brațul orizontal, limba de agățare, șuruburile, lungimea găurilor oblongi) e SCHEMATIC și poartă
+     est:true; planșa de cote din PDF-ul producătorului nu a fost accesibilă, deci forma exactă nu e din sursă. Fiecare piesă poartă `ver:1` doar dacă
+     cota ei vine din catalog. Coordonate lume: x lățime, y înălțime, z adâncime (z min = spatele corpului, peretele e în spate). */
+  function est(s) { s.est = true; return s; }
+  function suspHangShapes(h, out) {
+    var su = get(h.catalog) || {}, w = h.w, dir = h.dir, xin = w[0], yt = w[1], zb = w[2], H = h.h, z0 = zb + 4, z1 = zb + 4 + h.d, zm = (z0 + z1) / 2;
+    var X = function (a, b) { var p = xin + dir * a, q = xin + dir * b; return [Math.min(p, q), Math.max(p, q)]; };
+    var bxX = function (mat, a, b, ya, yb, za, zb2, role, r) { var x = X(a, b); return box(mat, [x[0], ya, za], [x[1], yb, zb2], role, r); };
+    var t = 2;                                                           // tabla agățătorului (est)
+    var plate = bxX("__zinc", 0, t, yt - H, yt - 2, z0, z1, "hanger", 1); if (h.schem) est(plate); out.push(plate);   // corpul, lipit de lateral: înălțimea e din sursă
+    out.push(est(bxX("__zinc", 0, 20, yt - 2, yt, z0, z1, "hanger", 0.5)));      // brațul orizontal, sub tavan
+    /* limba de agățare: iese în spate, în șina de perete, și o prinde de buza ei */
+    out.push(est(bxX("__zinc", t, 16, yt - 62, yt - 32, zb - 1.25, z0 + 1, "hook", 0.5)));
+    out.push(est(bxX("__zinc", t, 16, yt - 32, yt - 30, zb - 1.25, zb + 3, "hook", 0)));
+    /* șurub de reglaj în înălțime (câmpul adj.h al catalogului) și siguranța contra ridicării (liftOff) */
+    if (su.adj && su.adj.h) out.push(est(cyl("__blackmetal", [xin + dir * 10, yt - 2 - su.adj.h - 6, zm], [xin + dir * 10, yt - 2, zm], 6, "adj")));
+    if (su.liftOff) out.push(est(cyl("__blackmetal", [xin + dir * 14, yt - 14, z1 - 6], [xin + dir * 14, yt - 2, z1 - 6], 4, "guard")));
+    /* șuruburile de prindere în lateral: două, la capete */
+    [yt - H + 18, yt - 18].forEach(function (y) { var c = X(t, t + 1.5); out.push(est(cyl("__inox", [c[0], y, zm], [c[1], y, zm], 7, "screw"))); });
+    /* SAH 500 și Camar 816 au element de perete propriu: placă cu două șuruburi la pasul din sursă */
+    if (su.wall === "element" || su.wall === "plate") {
+      var pitch = su.wallHolePitch || null, cx = xin + dir * 10, yc = yt - H / 2, wzz = zb - 5;
+      var pl = box("__zinc", [cx - 20, yt - H, wzz], [cx + 20, yt, wzz + 2], "wallplate", 1); if (!su.wallElementH) est(pl); out.push(pl);
+      [-1, 1].forEach(function (sg) {
+        var yy = pitch ? yc + sg * pitch / 2 : yc + sg * 30, sc = cyl("__inox", [cx, yy, wzz - 1], [cx, yy, wzz + 0.5], 8, "screw");
+        if (!pitch) est(sc); out.push(sc);
+      });
+    }
+  }
+  function suspRailShapes(h, out) {
+    var rl = get(h.catalog) || {}, x0 = h.w[0], x1 = h.x1, yt = h.w[1], zb = h.w[2], hh = (rl.profile && rl.profile[0]) || 20, th = rl.thick || 1.75, zw = zb - 3;
+    var pl = box("__inox", [x0, yt - hh, zw], [x1, yt, zw + th], "rail", 0.5); if (!rl.profile) est(pl); out.push(pl);        // peretele: 68 mm înălțime și 1,75 grosime, din sursă
+    out.push(est(box("__inox", [x0, yt - th, zw], [x1, yt, zw + 6], "rail", 0)));                                             // buza de sus pe care se agață
+    /* găuri oblongi Ø6,5 (din sursă), reprezentate prin capul șurubului; lungimea și pasul găurilor nu sunt din sursă */
+    var n = Math.max(2, Math.round((x1 - x0) / 400) + 1), cy = yt - hh / 2;
+    for (var i = 0; i < n; i++) {
+      var x = x0 + 40 + i * ((x1 - x0 - 80) / (n - 1));
+      out.push(est(cyl("__blackmetal", [x, cy, zw + th], [x, cy, zw + th + 0.9], 6.5, "screw")));
+    }
+  }
+
   function shapesOf(h) {
     var out = [], w = h.w;
     if (h.type === "pushunit") {
@@ -326,10 +369,9 @@
     } else if (h.type === "pushdunit") {
       out.push(bx(h.elec ? "__blackmetal" : "__zinc", h.w, h.unit.x, h.unit.y, h.unit.z, "unit", 2));
     } else if (h.type === "susphang") {
-      var xin = h.w[0], x0b = Math.min(xin, xin + h.dir * 6), x1b = Math.max(xin, xin + h.dir * 6);
-      out.push(box("__zinc", [x0b, h.w[1] - h.h, h.w[2] + 4], [x1b, h.w[1] - 2, h.w[2] + 4 + h.d], "hanger", 1.5));
+      suspHangShapes(h, out);
     } else if (h.type === "suprail") {
-      out.push(box("__inox", [h.w[0], h.w[1] - 20, h.w[2] - 3], [h.x1, h.w[1], h.w[2]], "rail", 0.5));
+      suspRailShapes(h, out);
     }
     return out.map(function (s) { s.src = [h.id]; return s; });
   }

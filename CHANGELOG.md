@@ -5,6 +5,17 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.128.0 — 9 decembrie 2026
+
+**Sistem de agățare pe perete la mobilierul de baie, cu 3D detaliat (D-204).**
+- Dialogurile „Bază sub lavoar”, „Dulap cu oglindă” și „Coloană de baie” au câmpul „Sistem de agățare pe perete” (catalogul existent: Hettich SAH, Häfele, Camar) și sarcina prevăzută (kg, conținut + lavoar). Alegerea scrie aceleași câmpuri ca în Constructor (`hwSel.susp`, `hwSel.suprail`, `suspKg`), deci verificările de capacitate și avertismentele sunt cele existente. Fără alegere, corpul e ca înainte.
+- 3D-ul agățătorului și al șinei, mult mai detaliat: corpul agățătorului lipit de lateral cu brațul orizontal sub tavan, limba de agățare care intră în șină, șurubul de reglaj în înălțime, siguranța contra ridicării, șuruburile de prindere; șina de perete cu buza de agățare și capetele șuruburilor în găurile oblongi Ø6,5; la SAH 500 placa de perete de 118 mm cu două șuruburi la pasul de 48 mm.
+- **Ce e din sursă și ce nu:** din surse vin înălțimea de 118 (SAH 500) și 148 mm (Camar 816), pasul de 48 mm, profilul șinei (68 mm înălțime, 1,75 mm grosime) și Ø6,5. Grosimea tablei agățătorului, brațul, limba, șuruburile, lungimea găurilor oblongi și buza șinei sunt **schematice** (`est`), toate `verificat:false`. Planșa de cote din PDF-ul producătorului (Hettich SAH 500) nu a putut fi descărcată; cota de 42 mm a profilului șinei nu e folosită în 3D (nu se știe care e axa ei).
+- Feroneria (balamale, sertare, mânere) a corpurilor de baie se alege ca la orice corp, din panoul Feronerie; dialogul o amintește.
+- Test: `cd test && node --test susp3d.test.js` (7 teste) + blocul e2e „Agățare baie”.
+
+---
+
 ## 5.127.0 — 8 decembrie 2026
 
 **Coloană de baie (D-203).**
