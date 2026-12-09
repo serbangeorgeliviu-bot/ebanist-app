@@ -6932,6 +6932,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Pat: cutiile pe rotile se deschid lateral, nu spre picioare", bd.fara_gl || (bd.boxes.moved >= 8 && bd.boxes.outward === bd.boxes.moved), JSON.stringify(bd.boxes));
     ok("Pat: fără erori JS", berr.length === 0, berr.join(" | "));
     await bctx.close();
+  }
   /* ---------- Agățare baie, 3D detaliat (D-204) ---------- */
   {
     const actx = await browser.newContext({ viewport: { width: 412, height: 915 } });
