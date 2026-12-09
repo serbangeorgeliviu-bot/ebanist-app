@@ -3167,6 +3167,20 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       return top(open) > top(closed) + 300 && zmax(open) < zmax(closed) ? true : "closed top " + top(closed) + " open top " + top(open) + " zmax " + zmax(closed) + "→" + zmax(open);
     } catch (e) { return String(e); } });
     ok("pat cu ladă: «Deschide» ridică somiera la picioare (nu rămâne pe loc)", bedOpen === true, String(bedOpen));
+    /* D-206: mecanismul desenat — două pistoane care se lungesc la deschidere, tija rămâne prinsă la capătul pistonului; rotile sub cutii */
+    const bedMech = await pg.evaluate(async () => { try { const w = ms => new Promise(r => setTimeout(r, ms)), out = {};
+      for (const fr of ["slats", "panel"]) {
+        const c = { ...PRESETS.letto, name: "BedMech", L: 1660, P: 2000, H: 950, bedStor: "lift", bedFrame: fr, bedMat: 30 };
+        GL3D.render(c, { explode: 0 }); await w(200);
+        GL3D.set({ open: false }); await w(1500); const a = GL3D.pistonInfo(); GL3D.set({ open: true }); await w(1800); const b = GL3D.pistonInfo();
+        out[fr] = { n: a.length, closed: a.map(x => x.len), open: b.map(x => x.len), hw: GL3D.hwCount() };
+      }
+      GL3D.render({ ...PRESETS.letto, name: "BedBx", L: 1660, P: 2000, H: 950, bedStor: "boxes", bedBox: "sx", bedBoxN: 2 }, { explode: 0 }); await w(200);
+      out.boxHw = GL3D.hwCount(); out.noPiston = GL3D.pistonInfo().length;
+      return out; } catch (e) { return String(e); } });
+    ok("pat cu ladă (D-206): 2 pistoane în 3D, mai lungi când somiera e ridicată (cadru cu doage și cu panou)",
+      typeof bedMech === "object" && ["slats", "panel"].every(k => bedMech[k].n === 2 && bedMech[k].open.every((v, i) => v > bedMech[k].closed[i] + 50) && bedMech[k].hw > 8), JSON.stringify(bedMech));
+    ok("pat cu cutii (D-206): rotile desenate (4 pe cutie), fără pistoane", typeof bedMech === "object" && bedMech.noPiston === 0 && bedMech.boxHw >= 8, JSON.stringify(bedMech));
     const rdOpen = await pg.evaluate(() => { try { const out = [];
       for (const c of [{ ...PRESETS.tondo, name: "RdT", rOpen: 120, rDoor: 1 }, { ...PRESETS.raccordato, name: "RdR", rOpen: 400, rDoor: 1 }]) {
         GL3D.render(c, { explode: 0 });

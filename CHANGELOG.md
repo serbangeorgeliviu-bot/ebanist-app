@@ -5,6 +5,17 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.129.0 — 9 decembrie 2026
+
+**Pat cu ladă ridicabilă: mecanismul desenat în 3D (D-206).**
+- Patul cu ladă pe pistoane arată acum: cele două **pistoane cu gaz** (corp Ø20 pe peretele ladei, tijă Ø8 pe somieră), care se lungesc la „Deschide” din pozițiile reale ale prinderilor (calculul D-126); **consolele de oțel** de pe perete și de pe somieră, cu bolț; **două balamale grele** la cap (foaie fixă pe tăblie, foaie mobilă pe traversa de cap, bolț); **suporturile de doagă** la ambele capete ale fiecărei doage (cu doage, nu cu panou).
+- **Cutiile de sub pat** arată patru rotile (talpă, furcă, roată Ø30), la înălțimea din model.
+- Modelul „cu piston” e cel al sistemelor Richelieu Kangaroo / Rockler (pistoane cu gaz pe console de oțel, deschidere ~60°), dar **formele sunt de referință**: cataloagele dau doar coduri și sarcini, nu desene cotate. Tot ce e desenat aici e `verificat:false`, nu intră în distinctă, deviz sau găuri; geometria exactă așteaptă instrucțiunile de montaj sau un STEP de la furnizor.
+- Nu s-a atins: feroneria sertarelor laterale (glisierele) încă nu se desenează; doagele sunt tot cutii drepte (nu arcuite).
+- Teste: blocul e2e „pat cu ladă (D-206)”.
+
+---
+
 ## 5.128.1 — 9 decembrie 2026
 
 **Pat: sertarele laterale și cutiile pe rotile se deschid în 3D (D-205).**
