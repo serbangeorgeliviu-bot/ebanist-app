@@ -3167,6 +3167,20 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       return top(open) > top(closed) + 300 && zmax(open) < zmax(closed) ? true : "closed top " + top(closed) + " open top " + top(open) + " zmax " + zmax(closed) + "→" + zmax(open);
     } catch (e) { return String(e); } });
     ok("pat cu ladă: «Deschide» ridică somiera la picioare (nu rămâne pe loc)", bedOpen === true, String(bedOpen));
+    /* D-208: mecanismul desenat — două pistoane care se lungesc la deschidere, tija rămâne prinsă la capătul pistonului; rotile sub cutii */
+    const bedMech = await pg.evaluate(async () => { try { const w = ms => new Promise(r => setTimeout(r, ms)), out = {};
+      for (const fr of ["slats", "panel"]) {
+        const c = { ...PRESETS.letto, name: "BedMech", L: 1660, P: 2000, H: 950, bedStor: "lift", bedFrame: fr, bedMat: 30 };
+        GL3D.render(c, { explode: 0 }); await w(200);
+        GL3D.set({ open: false }); await w(1500); const a = GL3D.pistonInfo(); GL3D.set({ open: true }); await w(1800); const b = GL3D.pistonInfo();
+        out[fr] = { n: a.length, closed: a.map(x => x.len), open: b.map(x => x.len), hw: GL3D.hwCount() };
+      }
+      GL3D.render({ ...PRESETS.letto, name: "BedBx", L: 1660, P: 2000, H: 950, bedStor: "boxes", bedBox: "sx", bedBoxN: 2 }, { explode: 0 }); await w(200);
+      out.boxHw = GL3D.hwCount(); out.noPiston = GL3D.pistonInfo().length;
+      return out; } catch (e) { return String(e); } });
+    ok("pat cu ladă (D-208): 2 pistoane în 3D, mai lungi când somiera e ridicată (cadru cu doage și cu panou)",
+      typeof bedMech === "object" && ["slats", "panel"].every(k => bedMech[k].n === 2 && bedMech[k].open.every((v, i) => v > bedMech[k].closed[i] + 50) && bedMech[k].hw > 8), JSON.stringify(bedMech));
+    ok("pat cu cutii (D-208): rotile desenate (4 pe cutie), fără pistoane", typeof bedMech === "object" && bedMech.noPiston === 0 && bedMech.boxHw >= 8, JSON.stringify(bedMech));
     const rdOpen = await pg.evaluate(() => { try { const out = [];
       for (const c of [{ ...PRESETS.tondo, name: "RdT", rOpen: 120, rDoor: 1 }, { ...PRESETS.raccordato, name: "RdR", rOpen: 400, rDoor: 1 }]) {
         GL3D.render(c, { explode: 0 });
@@ -6853,6 +6867,72 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cctx.close();
   }
 
+  /* ---------- Cant pe piesă din 3D (D-206) ---------- */
+  {
+    const ectx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const ep = await ectx.newPage(); const eerr = []; ep.on("pageerror", e => eerr.push(String(e)));
+    await ep.goto(URL); await ep.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
+    await ep.waitForTimeout(3300);
+    await ep.evaluate(() => { closeSheets(); setView("build"); });
+    await ep.waitForTimeout(400);
+    const e = {};
+    e.i18n = await ep.evaluate(() => { let good = true; for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"]) { state.lang = l; for (const k of ["vtEdgeT", "vtEdgeL", "vtEdgeC", "vtEdgeAll", "vtEdgeNone", "vtEdgeDef", "vtEdgeRole", "vtEdgeFront"]) if (t(k) === k) good = false; } state.lang = "ro"; return good; });
+    e.ui = await ep.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms));
+      if (!(window.GL3D && GL3D.ok)) return { fara_gl: true };
+      drawPreview(); await w(400);
+      const M = GL3D.model(); const pc = M.ops.pieces.find(q => { const m = M.meta[String(q.pk)]; return m && m.row && m.row.role === "fianco"; });
+      if (!pc) return { err: "fără fianco" };
+      GL3D.select(pc.pk, false); await w(200);
+      const el = document.getElementById("vSel"); const has = !!el.querySelector("[data-eov]");
+      el.querySelector('[data-eov="L1"]').click(); await w(300);
+      const k1 = buildCfg.edgeOv && buildCfg.edgeOv.fianco;
+      const b1 = buildModule(buildCfg).pieces.filter(x => x.role === "fianco").map(x => x.bordo);
+      const stay = String(GL3D.state.sel) === String(pc.pk);
+      document.getElementById("vSel").querySelector('[data-eov="none"]').click(); await w(300);
+      const k2 = buildCfg.edgeOv && buildCfg.edgeOv.fianco;
+      document.getElementById("vSel").querySelector('[data-eov="def"]').click(); await w(300);
+      return { has, k1, b1, stay, k2, k3: buildCfg.edgeOv };
+    });
+    ok("Cant din 3D: textele există în toate cele 7 limbi", e.i18n, JSON.stringify(e));
+    ok("Cant din 3D: panoul apare, alegerea intră în cfg.edgeOv, distinta o urmează, piesa rămâne selectată, „Implicit” o șterge",
+      e.ui.fara_gl || (e.ui.has && /^1L(\+\dC)?$/.test(e.ui.k1) && e.ui.b1.every(b => b === e.ui.k1) && e.ui.stay && e.ui.k2 === "" && e.ui.k3 === undefined), JSON.stringify(e.ui));
+    ok("Cant din 3D: fără erori JS", eerr.length === 0, eerr.join(" | "));
+    await ectx.close();
+  }
+
+  /* ---------- Pat: sertare laterale și cutii pe rotile se deschid în 3D (D-207) ---------- */
+  {
+    const bctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const bp = await bctx.newPage(); const berr = []; bp.on("pageerror", e => berr.push(String(e)));
+    await bp.goto(URL); await bp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
+    await bp.waitForTimeout(3300);
+    await bp.evaluate(() => { closeSheets(); setView("build"); });
+    await bp.waitForTimeout(400);
+    const bd = await bp.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms));
+      if (!(window.GL3D && GL3D.ok)) return { fara_gl: true };
+      const T = document.getElementById("bTipo"); T.value = "letto"; T.dispatchEvent(new Event("change", { bubbles: true })); await w(300);
+      const dims = [+document.getElementById("bL").value, +document.getElementById("bH").value, +document.getElementById("bP").value];
+      const out = { dims };
+      for (const stor of ["drawers", "boxes"]) {
+        const S = document.getElementById("bBedStor"); S.value = stor; S.dispatchEvent(new Event("change", { bubbles: true })); await w(200);
+        const B = document.getElementById("bBedBox"); B.value = "both"; B.dispatchEvent(new Event("change", { bubbles: true })); await w(500);
+        GL3D.set({ open: false }); await w(300);
+        const c = GL3D.worldBoxes({ open: 0, explode: 0 }), o = GL3D.worldBoxes({ open: 1, explode: 0 });
+        let moved = 0, outward = 0; const L = buildCfg.L;
+        o.forEach((P, i) => { const q = c[i]; if (!q || !P.boxes[0] || !q.boxes[0]) return; const a = P.boxes[0][0], b = q.boxes[0][0]; const dx = a[0] - b[0];
+          if (Math.abs(dx) + Math.abs(a[2] - b[2]) > 5) { moved++; if (Math.abs(dx) > 5 && Math.abs(a[2] - b[2]) < 1 && (dx < 0 ? b[0] < L / 2 : b[0] >= L / 2 - 1)) outward++; } });
+        out[stor] = { moved, outward, rod: GL3D.worldBoxes({ open: 0, explode: 0 }).some(P => P.role === "asta") };
+      }
+      return out;
+    });
+    ok("Pat: la „Pat” din listă cotele devin cele ale patului (nu rămân cele de dulap)", bd.fara_gl || (bd.dims[2] >= 1500), JSON.stringify(bd));
+    ok("Pat: sertarele laterale se deschid în 3D, lateral, spre exteriorul patului, fără bară de haine", bd.fara_gl || (bd.drawers.moved >= 8 && bd.drawers.outward === bd.drawers.moved && !bd.drawers.rod), JSON.stringify(bd.drawers));
+    ok("Pat: cutiile pe rotile se deschid lateral, nu spre picioare", bd.fara_gl || (bd.boxes.moved >= 8 && bd.boxes.outward === bd.boxes.moved), JSON.stringify(bd.boxes));
+    ok("Pat: fără erori JS", berr.length === 0, berr.join(" | "));
+    await bctx.close();
+  }
   /* ---------- Agățare baie, 3D detaliat (D-204) ---------- */
   {
     const actx = await browser.newContext({ viewport: { width: 412, height: 915 } });

@@ -5,6 +5,37 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.130.0 — 9 decembrie 2026
+
+**Pat cu ladă ridicabilă: mecanismul desenat în 3D (D-208).**
+- Patul cu ladă pe pistoane arată acum: cele două **pistoane cu gaz** (corp Ø20 pe peretele ladei, tijă Ø8 pe somieră), care se lungesc la „Deschide” din pozițiile reale ale prinderilor (calculul D-126); **consolele de oțel** de pe perete și de pe somieră, cu bolț; **două balamale grele** la cap (foaie fixă pe tăblie, foaie mobilă pe traversa de cap, bolț); **suporturile de doagă** la ambele capete ale fiecărei doage (cu doage, nu cu panou).
+- **Cutiile de sub pat** arată patru rotile (talpă, furcă, roată Ø30), la înălțimea din model.
+- Modelul „cu piston” e cel al sistemelor Richelieu Kangaroo / Rockler (pistoane cu gaz pe console de oțel, deschidere ~60°), dar **formele sunt de referință**: cataloagele dau doar coduri și sarcini, nu desene cotate. Tot ce e desenat aici e `verificat:false`, nu intră în distinctă, deviz sau găuri; geometria exactă așteaptă instrucțiunile de montaj sau un STEP de la furnizor.
+- Nu s-a atins: feroneria sertarelor laterale (glisierele) încă nu se desenează; doagele sunt tot cutii drepte (nu arcuite).
+- Teste: blocul e2e „pat cu ladă (D-208)”.
+
+---
+
+## 5.129.1 — 9 decembrie 2026
+
+**Pat: sertarele laterale și cutiile pe rotile se deschid în 3D (D-207).**
+- **Sertare laterale:** la „Deschide” nu se mișca nimic. Două cauze. Corpurile sunt rotite ±90° și sertarul aluneca pe direcția veche (spre picioare), unde îl oprea un obstacol. În plus, corpul moștenea din formular „bară de haine” (`secMode`), deci un sertar de 300 mm primea o bară și un rând de suporți în distinctă. Acum ies lateral, spre exteriorul patului, iar bara și suporții dispar din distinctă și din feronerie.
+- **Cutii pe rotile:** glisau spre picioare și se loveau între ele (19 mm). Acum ies lateral, fiecare spre latura ei.
+- **„Pat” din lista „Tip corp”:** cotele de dulap (1000×2200×600) se înlocuiesc cu cele ale patului (1660×950×2060). Cu 600 mm adâncime sertarele nu aveau loc și 3D-ul rămânea pe corpul de dinainte.
+- **Eroarea de la „Generează” rămâne scrisă sub desen** (nu doar în mesajul care dispare), ca să se vadă de ce 3D-ul nu s-a schimbat.
+- Audit pe pat (închis, deschis, explodat, găuri, distinctă): fără erori de găurire și fără avertismente; singurele suprapuneri în starea închisă sunt de 3–5 mm (spatele și fundul în canal), normale. **Nu se desenează încă** feroneria sertarelor laterale în 3D (glisiere, rotile): corpurile sunt rotite și desenul presupune fața pe +z (D-103).
+- Teste: `cd test && node --test bed-3d-open.test.js` (5 teste) + blocul e2e „Pat”.
+
+---
+
+## 5.129.0 — 9 decembrie 2026
+
+**Cant pe piesă, direct din 3D (D-206).**
+- În Studio, când atingi o piesă în 3D, sub numele ei apare „Cant”: câte laturi lungi și câte scurte au cant (0, 1 sau 2), plus „Toate”, „Fără” și „Implicit”. Distinta, metrii de cant, prețul și cota de tăiere se refac pe loc.
+- Alegerea e pe **rolul** piesei și se aplică tuturor pieselor acelui rol din corp (toți montanții, toate rafturile…). Câștigă peste regula implicită și peste cantul sigilat (D-201); „Implicit” o șterge.
+- Cu un singur cant lung se cantuiește latura din față, ca până acum. Nu se poate alege *care* latură (față sau spate): modelul păstrează numărul de laturi, nu poziția lor.
+- Materialele fără cant și accesoriile nu primesc panoul. Un corp fără alegere = distinta de dinainte.
+- Idee din clipul unui plugin SketchUp (click pe piesă → cant pe laturi). Test: `cd test && node --test edgeov.test.js` (7 teste).
 ## 5.128.0 — 9 decembrie 2026
 
 **Sistem de agățare pe perete la corpurile suspendate (baie și bucătărie), cu 3D detaliat (D-204).**

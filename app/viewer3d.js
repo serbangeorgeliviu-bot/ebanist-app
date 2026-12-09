@@ -1155,6 +1155,62 @@ function buildLiftHw() {
     });
   });
 }
+/* D-208 — pat cu ladă ridicabilă pe pistoane: mecanismul, SCHEMATIC (verificat:false). Geometria e cea din calculul D-126 (ebanist-lift.js): prinderea de pe somieră (A) și cea de pe peretele
+   ladei (B), la cotele din model. Formele (Ø20 corp ca rândul «Pistone a gas», tijă Ø8, console de oțel, două balamale grele de 120 mm) sunt de REFERINȚĂ: nu avem desenul cotat al
+   unui producător (cataloagele Richelieu Kangaroo / Rockler dau doar sarcini și coduri), deci nicio cotă de aici nu merge în fabrică. Pistonul e un corp (pe perete) și o tijă (pe somieră),
+   recalculate la fiecare cadru din pozițiile reale ale celor două prinderi; consolele și balamalele stau pe piesele lor și se mișcă cu ele. */
+function buildBedLiftHw() {
+  const all = []; for (const P of R.pieces.values()) P.boxes.forEach(b => all.push({ b, P }));
+  const lat = all.filter(x => x.b.role === "somiera_lat" && x.b.lift), wall = all.filter(x => x.b.role === "fianco" && x.b.lift);
+  if (!lat.length || !wall.length) return;
+  const li = lat[0].b.lift, L = li.L, t = Math.min(...wall.map(x => x.b.x1 - x.b.x0));
+  if (!li.A || !li.B) return;
+  if (!R.linkG) { R.linkG = new THREE.Group(); R.root.add(R.linkG); }
+  R.pistons = R.pistons || [];
+  const tag = (m, P) => { m.userData.hw = "bedlift"; m.userData.always = true; m.userData.rel = [String(P.pk)]; return m; };
+  const hz = li.hingeZ, topY = li.topY, ay = topY - li.A.depth, az = hz + li.A.z, by = topY - li.B.depth, bz = hz + li.B.z;
+  const cap = all.find(x => x.b.role === "somiera_cap" && x.b.z0 < hz + 20) || all.find(x => x.b.role === "somiera_pan"), head = all.find(x => x.b.sub === "testiera");
+  [[0, 1], [1, -1]].forEach(([side, sd]) => {
+    const Fl = lat.find(x => (side ? x.b.x1 > L - 1 : x.b.x0 < 1)), Wl = wall.find(x => (side ? x.b.x1 > L - 1 : x.b.x0 < 1)); if (!Fl || !Wl) return;
+    const xin = side ? L - t : t, X = (d) => xin + sd * d;           // d = adâncimea spre interior, de la fața interioară a lateralului
+    const bx = (d0, d1, y0, y1, z0, z1, mat, P, r) => P.hw.add(tag(box(mat, [Math.min(X(d0), X(d1)), y0, z0], [Math.max(X(d0), X(d1)), y1, z1], r), P));
+    /* console pe perete (B) și pe somieră (A): placă de oțel de 3 mm pe fața interioară, cu un bolț Ø8 pe care stă ochiul pistonului */
+    bx(0, 3, by - 24, by + 24, bz - 26, bz + 26, "__zinc", Wl.P, 1);
+    bx(0, 3, ay - 24, ay + 24, az - 26, az + 26, "__zinc", Fl.P, 1);
+    Wl.P.hw.add(tag(cyl("__inox", [X(3), by, bz], [X(30), by, bz], 8), Wl.P));
+    Fl.P.hw.add(tag(cyl("__inox", [X(3), ay, az], [X(30), ay, az], 8), Fl.P));
+    const body = new THREE.Mesh(CYL, materialFor("__blackmetal")), rod = new THREE.Mesh(CYL, materialFor("__inox"));
+    [body, rod].forEach(m => { m.castShadow = true; tag(m, Fl.P); m.userData.own = false; R.linkG.add(m); });
+    R.pistons.push({ body, rod, P: Fl.P, A: Wl.P, a: [X(17), ay, az], b: [X(17), by, bz], Lb: Math.max(60, 0.6 * li.Lc), dB: 20, dR: 8 });
+    /* suporturile de doagă (câte unul la fiecare capăt al doagii): bucșă de plastic sub capătul doagii, pe fața interioară a lateralului somierei */
+    all.filter(x => x.b.role === "doga").forEach(({ b: d }) => {
+      const w = d.z1 - d.z0, hw = Math.max(20, Math.min(w + 4, 72));
+      bx(0, 14, d.y0 - 9, d.y0, (d.z0 + d.z1) / 2 - hw / 2, (d.z0 + d.z1) / 2 + hw / 2, "__blackmetal", Fl.P, 1.2);
+    });
+  });
+  /* două balamale grele la cap (axa pe muchia de sus a somierei, la balamaua modelului D-126): foaie fixă pe tăblie, foaie mobilă pe traversa de cap, bolț Ø9 */
+  if (cap && head) [0.2, 0.8].forEach(k => {
+    const xh = Math.max(t + 70, Math.min(L - t - 70, L * k)), x0 = xh - 60, x1 = xh + 60;
+    head.P.hw.add(tag(box("__zinc", [x0, topY - 45, hz - 2], [x1, topY - 5, hz - 0.2], 0.8), head.P));
+    cap.P.hw.add(tag(box("__zinc", [x0, topY, hz + 0.5], [x1, topY + 2.4, hz + 36], 0.8), cap.P));
+    cap.P.hw.add(tag(cyl("__inox", [x0 - 2, topY + 0.6, hz], [x1 + 2, topY + 0.6, hz], 9), cap.P));
+  });
+}
+/* D-208 — rotilele cutiilor de sub pat (D-120), SCHEMATIC: patru pe cutie, la 45 mm de capete; talpă 40×40, două obraji de furcă și roata Ø30 cu axa pe z (cutia se scoate pe x).
+   Înălțimea (BED_CASTOR_H) vine din model; restul formelor sunt de referință (rândul din distinctă dă doar înălțimea și numărul). */
+function buildBedCastors() {
+  for (const P of R.pieces.values()) for (const b of P.boxes) {
+    if (!(b.grp && /^BX/.test(b.grp) && b.sub === "fondo")) continue;
+    const h = Math.max(20, b.y0), tag = (m) => { m.userData.hw = "castor"; m.userData.always = true; m.userData.rel = [String(P.pk)]; return m; };
+    const dia = Math.min(30, h - 4), rc = dia / 2 + 1;
+    [b.x0 + 45, b.x1 - 45].forEach(cx => [b.z0 + 40, b.z1 - 40].forEach(cz => {
+      P.hw.add(tag(box("__zinc", [cx - 20, h - 3, cz - 20], [cx + 20, h, cz + 20], 1)));
+      [-7, 7].forEach(dz => P.hw.add(tag(box("__zinc", [cx - 14, rc, cz + dz - 1], [cx + 14, h - 3, cz + dz + 1], 0.5))));
+      P.hw.add(tag(cyl("__blackmetal", [cx, rc, cz - 5], [cx, rc, cz + 5], dia)));
+      P.hw.add(tag(cyl("__inox", [cx, rc, cz - 8], [cx, rc, cz + 8], 5)));
+    }));
+  }
+}
 /* Balama de la altă marcă (h.g din ebanist-ops.js → ebanist-hinges-more.js). Din date: Ø și adâncimea cupei (din operație), modelul fixărilor (numai unde e cunoscut),
    rândul de găuri și interaxul placuței, lungimea brațului (unde producătorul o etichetează), tipul suprapunerii. Forma corpului și a brațului e de REFERINȚĂ
    (EBHingesMore.SCHEM): producătorii nu publică gabaritul. Fără cupă în lemn (sticlă, cadru de aluminiu) nu se desenează decupajul. */
@@ -1266,10 +1322,13 @@ function buildHardware(model) {
   for (const P of R.pieces.values()) { clearGroup(P.hw); clearGroup(P.holes); P.pivot = null; }
   if (R.linkG) clearGroup(R.linkG);
   R.links = [];
+  R.pistons = [];
   R.halves = [];
   if (!model || !model.ops) return;
   const O = model.ops;
   buildLiftHw();
+  buildBedLiftHw();
+  buildBedCastors();
   buildSlideHw();
   /* conectori: forma 3D iese din aceleași operații (găuri și canale) ca fișa piesei (ebanist-hwgeom.js) */
   const OPS = EBHwGeom.opsByHw(O.pieces);
@@ -1615,6 +1674,7 @@ function applyState() {
     });
     P.holes.visible = st.holes || hwMode || isSel;
   }
+  (R.pistons || []).forEach(K => { K.body.visible = K.rod.visible = K.P.g.visible && K.A.g.visible; });
   (R.links || []).forEach(L => { L.m.visible = (st.hw || hwMode || (!!sel && L.rel.indexOf(sel) >= 0)) && L.P.g.visible && L.A.g.visible; if (L.ends) L.ends.forEach(e => { e.visible = L.m.visible; }); });
   if (R.dims) R.dims.visible = !!st.dims && !(st.explode > 0.01) && !(st.iso && sel);
   fadeWalls();
@@ -1652,6 +1712,9 @@ function slideOpenX(boxes) {
 /* direcția în care iese un sertar, în lume: [x, z]. La aripa B a corpului de colț, sertarul iese pe direcția „înainte” a aripii (axa locală z), care în lume e ±x
    (D-136; înainte ieșea mereu pe +z, adică prin peretele vecin). Formulele sunt cele ale lui mapB din index.html. */
 function slideDir(b) {
+  /* sertar lateral de pat (D-121): corpul e rotit ±90° în plan (`body.xf.a`), deci fața lui — și direcția de deschidere — e pe ±x, nu pe +z */
+  const xf = b && b.body && b.body.xf; if (xf && xf.a) return [xf.a > 0 ? 1 : -1, 0];
+  if (b && b.slx) return [b.slx > 0 ? 1 : -1, 0];   /* cutii pe rotile (D-120): se scot lateral, nu spre picioare */
   const r = b && b.rot; if (!r) return [0, 1];
   const int = r.k !== "ext", dx = !!r.dx;
   return [int ? (dx ? -1 : 1) : (dx ? 1 : -1), 0];
@@ -1674,7 +1737,7 @@ function setTargets(boxesOrig) {
   boxesOrig.forEach((b, i) => { const k = String(b.pk); if (!first.has(k)) first.set(k, i); });
   /* profondità di ogni cassetto: sertarul iese cât jumătate din el */
   const grpD = {};
-  boxesOrig.forEach(b => { if (b.grp && b.sub === "dbox") grpD[b.grp] = Math.max(grpD[b.grp] || 0, slideDir(b)[0] ? b.x1 - b.x0 : b.z1 - b.z0); });
+  boxesOrig.forEach(b => { if (b.grp && (b.sub === "dbox" || b.slx)) grpD[b.grp] = Math.max(grpD[b.grp] || 0, slideDir(b)[0] ? b.x1 - b.x0 : b.z1 - b.z0); });
   for (const P of R.pieces.values()) {
     const i = first.get(P.pk); if (i == null) continue;
     const a = boxesOrig[i], b = ex[i];
@@ -1961,10 +2024,24 @@ function step() {
     P.g.matrix.copy(M4); P.g.matrixWorldNeedsUpdate = true;
   }
   updateLinks();
+  updatePistons();
   updateHalves();
   return moving;
 }
 
+/* pistoanele patului cu ladă: corpul pornește din prinderea de pe perete, tija ajunge la cea de pe somieră (D-208) */
+const VQ = new THREE.Quaternion(), VU = new THREE.Vector3();
+function updatePistons() {
+  if (!R.pistons) return;
+  for (const K of R.pistons) {
+    VLA.set(K.a[0] * MM, K.a[1] * MM, K.a[2] * MM).applyMatrix4(K.P.g.matrix);
+    VLB.set(K.b[0] * MM, K.b[1] * MM, K.b[2] * MM).applyMatrix4(K.A.g.matrix);
+    const len = Math.max(VLA.distanceTo(VLB), 1e-5), lb = Math.min(K.Lb * MM, len * 0.85);
+    VU.copy(VLA).sub(VLB).normalize(); VQ.setFromUnitVectors(UPY, VU);
+    K.body.position.copy(VLB).addScaledVector(VU, lb / 2); K.body.quaternion.copy(VQ); K.body.scale.set(K.dB * MM, lb, K.dB * MM);
+    K.rod.position.copy(VLB).addScaledVector(VU, lb + (len - lb) / 2); K.rod.quaternion.copy(VQ); K.rod.scale.set(K.dR * MM, len - lb, K.dR * MM);
+  }
+}
 /* șina intermediară a glisierei merge cu jumătate din cursa sertarului: e copilul sertarului (care merge cu toată cursa), deci i se scade jumătate */
 function updateHalves() {
   if (!R.halves) return;
@@ -2474,6 +2551,8 @@ const GL3D = {
   tgtOf(pk) { const P = R && R.pieces.get(String(pk)); return P ? { ex: P.tgt.ex / MM, ey: P.tgt.ey / MM, ez: P.tgt.ez / MM, ang: P.tgt.ang, sl: P.tgt.sl / MM, sub: P.sub, grp: P.grp, pivot: P.pivot ? { ...P.pivot } : null } : null; },
   /* pentru teste: ce fel de plasă are fiecare piesă (prismă = contur propriu, altfel cutie unitate scalată) */
   meshKinds() { const o = []; if (R) for (const P of R.pieces.values()) o.push({ pk: P.pk, role: P.role, prism: P.meshes.map(m => !!m.userData.prism) }); return o; },
+  /* D-208: pistoanele patului cu ladă — lungimea curentă (mm) între prinderea de pe perete și cea de pe somieră, ca în updatePistons */
+  pistonInfo() { return (R && R.pistons || []).map(K => { VLA.set(K.a[0] * MM, K.a[1] * MM, K.a[2] * MM).applyMatrix4(K.P.g.matrix); VLB.set(K.b[0] * MM, K.b[1] * MM, K.b[2] * MM).applyMatrix4(K.A.g.matrix); return { len: Math.round(VLA.distanceTo(VLB) / MM * 10) / 10, rodEnd: K.rod.position.distanceTo(VLB) / MM + K.rod.scale.y / MM / 2 }; }); },
   hwCount() { let n = 0; if (R) for (const P of R.pieces.values()) n += P.hw.children.length; return n; },
   ssao(on) { SSAO.enabled = !!on; if (!on) SSAO.U.uAoOn.value = 0; if (R) { R.need = true; kick(); } },
   touch() { if (this.ok) { R.need = true; kick(); } },
