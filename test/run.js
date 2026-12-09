@@ -3181,6 +3181,16 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("pat cu ladă (D-208): 2 pistoane în 3D, mai lungi când somiera e ridicată (cadru cu doage și cu panou)",
       typeof bedMech === "object" && ["slats", "panel"].every(k => bedMech[k].n === 2 && bedMech[k].open.every((v, i) => v > bedMech[k].closed[i] + 50) && bedMech[k].hw > 8), JSON.stringify(bedMech));
     ok("pat cu cutii (D-208): rotile desenate (4 pe cutie), fără pistoane", typeof bedMech === "object" && bedMech.noPiston === 0 && bedMech.boxHw >= 8, JSON.stringify(bedMech));
+    /* D-209: doage arcuite (aspect, cota rămâne cea din distinctă) și glisierele sertarelor laterale în 3D */
+    const bedD9 = await pg.evaluate(async () => { try { const w = ms => new Promise(r => setTimeout(r, ms)), out = {};
+      const c = { ...PRESETS.letto, name: "BedArc", L: 1660, P: 2000, H: 950, bedStor: "lift", bedFrame: "slats", bedMat: 30 };
+      GL3D.render(c, { explode: 0 }); await w(200); out.slats = GL3D.archInfo(); out.nSlats = buildModule(c).boxes.filter(b => b.role === "doga").length;
+      GL3D.render({ ...c, bedFrame: "panel" }, { explode: 0 }); await w(200); out.panel = GL3D.archInfo();
+      const d = { ...PRESETS.letto, name: "BedDr", L: 1660, P: 2060, H: 950, bedStor: "drawers", bedBox: "both", bedBoxN: 2 };
+      GL3D.render(d, { explode: 0 }); await w(300); out.drHw = GL3D.hwCount();
+      return out; } catch (e) { return String(e); } });
+    ok("pat (D-209): fiecare doagă e arcuită (bombare 0 < b ≤ 10 mm), panoul plin nu", typeof bedD9 === "object" && bedD9.slats.n === bedD9.nSlats && bedD9.nSlats >= 10 && bedD9.slats.mx > 0 && bedD9.slats.mx <= 10 && bedD9.panel.n === 0, JSON.stringify(bedD9));
+    ok("pat cu sertare laterale (D-209): glisierele se desenează (nu 0)", typeof bedD9 === "object" && bedD9.drHw > 100, JSON.stringify(bedD9));
     const rdOpen = await pg.evaluate(() => { try { const out = [];
       for (const c of [{ ...PRESETS.tondo, name: "RdT", rOpen: 120, rDoor: 1 }, { ...PRESETS.raccordato, name: "RdR", rOpen: 400, rDoor: 1 }]) {
         GL3D.render(c, { explode: 0 });

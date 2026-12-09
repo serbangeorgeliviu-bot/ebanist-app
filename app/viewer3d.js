@@ -541,6 +541,22 @@ function keyOf(b, cfg) {
 /* ============ 3. VIEWER ============================================ */
 const UNIT = new THREE.BoxGeometry(1, 1, 1);
 const UNIT_EDGES = new THREE.EdgesGeometry(UNIT);
+/* D-209 — doagă arcuită (lamelă de fag curbată): cutia unitate cu vârful bombat în sus pe lungime, parabolic, 0,65 % din lungime (cel mult 10 mm), capetele rămân în planul cutiei din distinctă.
+   Doar aspect: piesa, cotele și selecția rămân cele ale cutiei; geometria e în spațiul unitar, deci o scalează restOf ca pe orice cutie. Cache pe (bombare, grosime). */
+const ARCH = new Map();
+function archGeom(b) {
+  const sx = Math.abs(b.x1 - b.x0), sy = Math.max(Math.abs(b.y1 - b.y0), 1), cam = Math.min(10, Math.round(sx * 0.0065 * 2) / 2);
+  if (!(sx > 200) || !(cam > 0)) return null;
+  const k = cam + "/" + Math.round(sy * 2) / 2; let e = ARCH.get(k);
+  if (!e) {
+    const g = new THREE.BoxGeometry(1, 1, 1, 40, 1, 1), pos = g.attributes.position, up = cam / sy;
+    for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), t = 1 - 4 * x * x; pos.setY(i, pos.getY(i) + up * t); }
+    g.computeVertexNormals();
+    e = { g, edges: new THREE.EdgesGeometry(g, 8) }; ARCH.set(k, e);
+  }
+  return e;
+}
+
 const DISC = new THREE.CircleGeometry(0.5, 24);
 const CYL = new THREE.CylinderGeometry(0.5, 0.5, 1, 20);
 const EASE = 0.2;
@@ -655,10 +671,11 @@ function makeMesh(b, cfg) {
     mesh.position.set(cx * MM, cy * MM, cz * MM); mesh.updateMatrix();
     mesh.userData.prism = true;
   } else if (isRectPC(b.pc)) {
-    mesh = new THREE.Mesh(UNIT, perMesh(materialFor(key)));
+    const ar = b.role === "doga" ? archGeom(b) : null;
+    mesh = new THREE.Mesh(ar ? ar.g : UNIT, perMesh(materialFor(key)));
     const c = restOf(b); mesh.userData.cur = Object.assign({}, c); mesh.userData.tgt = c;
     applyRest(mesh, c);
-    const ln = new THREE.LineSegments(UNIT_EDGES, new THREE.LineBasicMaterial({ color: 0x2b2a26, transparent: true, opacity: .16 }));
+    const ln = new THREE.LineSegments(ar ? ar.edges : UNIT_EDGES, new THREE.LineBasicMaterial({ color: 0x2b2a26, transparent: true, opacity: .16 }));
     ln.raycast = () => {}; mesh.add(ln); mesh.userData.lines = ln;
   } else {
     const pc = pcOf(b);
@@ -1318,6 +1335,13 @@ function buildSlideHw() {
     [d.y1 - 120, d.y0 + 80].forEach(y => DP.hw.add(tag(box("__blackmetal", [px, y, d.z0 - SLH.bracket[2]], [px + SLH.bracket[0], y + SLH.bracket[1], d.z0], 1), DP, SP)));
   });
 }
+/* D-209: rotirea în plan a unui corp de sertare lateral (xf din model) — din cadrul local al corpului în lume și înapoi */
+const _box0 = box, _cyl0 = cyl, _sph0 = sph;
+function bodyXf(id) {
+  if (id == null) return null;
+  for (const P of R.pieces.values()) for (const b of P.boxes) if (b.body && b.body.id === id && b.body.xf) return b.body.xf;
+  return null;
+}
 function buildHardware(model) {
   for (const P of R.pieces.values()) { clearGroup(P.hw); clearGroup(P.holes); P.pivot = null; }
   if (R.linkG) clearGroup(R.linkG);
@@ -1336,7 +1360,9 @@ function buildHardware(model) {
   /* cerniere: dicono anche da che parte si apre l'anta */
   O.hw.forEach(h => {
     if (h.type === "led" || h.type === "leddim" || h.type === "leddoor") return;   /* se desenează în buildLed (D-157) */
-    if (h.wing === "B") return;   /* aripa B a corpului de colț: balamalele, glisierele și mânerele se desenează presupunând fața pe +z (D-103); fără desen, nu desen greșit */
+    /* sertarele laterale ale patului (D-121) sunt corpuri rotite ±90°: glisierele lor se desenează în cadrul local al corpului și se mapează în lume (D-209); restul feroneriei lor nu */
+    const xfB = h.wing === "B" && h.type === "guida" ? bodyXf(h.body) : null;
+    if (h.wing === "B" && !xfB) return;   /* aripa B a corpului de colț: balamalele, glisierele și mânerele se desenează presupunând fața pe +z (D-103); fără desen, nu desen greșit */
     const P = R.pieces.get(String(h.piece)); if (!P) return;
     const A = h.against != null ? R.pieces.get(String(h.against)) : null;
     const tag = (m, always) => { m.userData.hw = h.type; m.userData.always = !!always; m.userData.rel = [String(h.piece), String(h.against)]; return m; };
@@ -1434,6 +1460,15 @@ function buildHardware(model) {
          placa de pe spatele ușii stă pe ușă (se mișcă cu ea) */
       if (window.EBOpen) EBOpen.shapesOf(h).forEach(sh => (sh.role === "plate" && A ? A : P).hw.add(tag(shapeMesh(sh))));
     } else if (h.type === "guida") {
+      /* sertar lateral (corp rotit): h.w e în lume, desenul e în cadrul local; box/cyl/sph mapează înapoi (D-209) */
+      let T = null;
+      if (xfB) {
+        const a = xfB.a, ox = xfB.ox, oz = xfB.oz;
+        T = a > 0 ? (l => [l[2] + ox, l[1], oz - l[0]]) : (l => [ox - l[2], l[1], oz + l[0]]);
+        const w0 = h.w;
+        h = { ...h, w: a > 0 ? [oz - w0[2], w0[1], w0[0] - ox] : [w0[2] - oz, w0[1], ox - w0[0]] };
+      }
+      const box = T ? (m, lo, hi, r) => _box0(m, T(lo), T(hi), r) : _box0, cyl = T ? (m, a, b, d, ch) => _cyl0(m, T(a), T(b), d, ch) : _cyl0, sph = T ? (m, c, d) => _sph0(m, T(c), d) : _sph0;
       /* culisantă ascunsă: șina corpului (profil C pe lateral, rolă, fixare în
          spate) rămâne pe loc; alergătorul cu clemă de față merge cu sertarul */
       const w = h.w, s = h.side < 0 ? 1 : -1, y = w[1], z1 = w[2], zf = z1 - h.len, gid = (typeof EBDrawersMore === "object" && EBDrawersMore && EBDrawersMore.kind(h.catalog)) ? h.catalog : hwId("guida");
@@ -1446,7 +1481,7 @@ function buildHardware(model) {
       bx("__zinc", 0, 13, 24.2, 26, zf + 6, z1 - 6);              // buza de sus
       bx("__zinc", 0, 10, -10, 26, zf, zf + 6);                   // consola din spate
       bx("__zinc", 0, 8, -10, 26, z1 - 6, z1);                    // reazemul din față
-      EBHwGeom.slideScrews(h, OPS[h.id], HW_DRILL, 1.8).forEach(sh => P.hw.add(tag(shapeMesh(sh))));   // șuruburile stau în găurile din fișa piesei
+      if (!xfB) EBHwGeom.slideScrews(h, OPS[h.id], HW_DRILL, 1.8).forEach(sh => P.hw.add(tag(shapeMesh(sh))));   // șuruburile stau în găurile din fișa piesei
       const x0 = w[0] + s * 4, rl = [x0, y + 8, z1 - 24];
       P.hw.add(tag(cyl("__nylon", rl, [x0 + s * 7, rl[1], rl[2]], 13)));
       if (side) {
@@ -1463,7 +1498,7 @@ function buildHardware(model) {
       let D = null;
       for (const Q of R.pieces.values()) {
         if (!Q.grp || Q.role !== "cassetto_fianco" || !Q.boxes.length) continue;
-        const B = Q.boxes[0]; if (B.x1 - B.x0 > 30) continue;
+        const B = xfB ? (Q.boxes[0].body && Q.boxes[0].body.id === h.body ? Q.boxes[0].loc : null) : Q.boxes[0]; if (!B || B.x1 - B.x0 > 30) continue;
         const fxd = h.side < 0 ? B.x0 : B.x1;
         if (Math.abs(fxd - w[0]) < 40 && y >= B.y0 - 6 && y <= B.y1 && B.z0 < z1 && B.z1 > zf) { D = Q; break; }
       }
@@ -2553,6 +2588,8 @@ const GL3D = {
   meshKinds() { const o = []; if (R) for (const P of R.pieces.values()) o.push({ pk: P.pk, role: P.role, prism: P.meshes.map(m => !!m.userData.prism) }); return o; },
   /* D-208: pistoanele patului cu ladă — lungimea curentă (mm) între prinderea de pe perete și cea de pe somieră, ca în updatePistons */
   pistonInfo() { return (R && R.pistons || []).map(K => { VLA.set(K.a[0] * MM, K.a[1] * MM, K.a[2] * MM).applyMatrix4(K.P.g.matrix); VLB.set(K.b[0] * MM, K.b[1] * MM, K.b[2] * MM).applyMatrix4(K.A.g.matrix); return { len: Math.round(VLA.distanceTo(VLB) / MM * 10) / 10, rodEnd: K.rod.position.distanceTo(VLB) / MM + K.rod.scale.y / MM / 2 }; }); },
+  /* D-209: doagele arcuite — câte cutii au geometrie bombată și cât de mult ies (mm) deasupra planului cutiei */
+  archInfo() { let n = 0, mx = 0; if (R) for (const P of R.pieces.values()) for (const m of P.meshes) if (!m.userData.prism && m.geometry !== UNIT) { n++; m.geometry.computeBoundingBox(); mx = Math.max(mx, (m.geometry.boundingBox.max.y - 0.5) * m.scale.y / MM); } return { n, mx: Math.round(mx * 10) / 10 }; },
   hwCount() { let n = 0; if (R) for (const P of R.pieces.values()) n += P.hw.children.length; return n; },
   ssao(on) { SSAO.enabled = !!on; if (!on) SSAO.U.uAoOn.value = 0; if (R) { R.need = true; kick(); } },
   touch() { if (this.ok) { R.need = true; kick(); } },
