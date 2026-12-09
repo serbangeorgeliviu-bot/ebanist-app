@@ -5,6 +5,16 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.131.0 — 9 decembrie 2026
+
+**Pat: glisierele sertarelor laterale și doage arcuite în 3D (D-209).**
+- **Sertarele laterale** (D-121) arată acum glisierele: șina corpului, alergătorul și clema de pe sertar, rolele; se mișcă la „Deschide”. Corpurile sunt rotite ±90°, deci desenul glisierei se face în cadrul local al corpului și se mapează în lume. Mânerele și șuruburile din găuri ale acestor sertare nu se desenează încă.
+- **Doagele** sunt desenate ca lamele de fag arcuite: bombate parabolic în sus, 0,65 % din lungime (cel mult 10 mm), capetele rămân în planul din distinctă. E numai aspect: cotele, selecția și numărul rămân cele din distinctă; panoul plin nu se bombează.
+- Formele glisierelor sunt de referință (`verificat:false`); nu intră în distinctă, deviz sau găuri.
+- Teste: blocul e2e „pat (D-209)”.
+
+---
+
 ## 5.130.0 — 9 decembrie 2026
 
 **Pat cu ladă ridicabilă: mecanismul desenat în 3D (D-208).**
