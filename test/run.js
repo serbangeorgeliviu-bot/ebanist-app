@@ -628,7 +628,8 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
   ok("nessuna etichetta mostra il nome della chiave", i18n.raw.length === 0,
      i18n.raw.length ? i18n.raw.slice(0, 8).join(", ") : undefined);
 
-  /* ============================================================     Regressioni dell'audit del 16.08.2026 (v4.22.0).
+  /* ===================================================================
+     Regressioni dell'audit del 16.08.2026 (v4.22.0).
      Ognuno di questi bug e stato riprodotto in browser prima di essere
      corretto: qui restano perche non tornino.
      =================================================================== */
@@ -6931,7 +6932,6 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Pat: cutiile pe rotile se deschid lateral, nu spre picioare", bd.fara_gl || (bd.boxes.moved >= 8 && bd.boxes.outward === bd.boxes.moved), JSON.stringify(bd.boxes));
     ok("Pat: fără erori JS", berr.length === 0, berr.join(" | "));
     await bctx.close();
-=======
   /* ---------- Agățare baie, 3D detaliat (D-204) ---------- */
   {
     const actx = await browser.newContext({ viewport: { width: 412, height: 915 } });
