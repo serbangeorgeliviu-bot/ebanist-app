@@ -92,7 +92,7 @@ var PANEL_DEFAULTS = { panelL: 2800, panelW: 2070, decor_directional: false };
 var ROLES = ["fianco", "fianco_sx", "fianco_dx", "base", "cielo", "base_cielo", "traversa_cielo",
              "schienale", "ripiano", "frontale", "cassetto_fianco", "cassetto_fondo",
              "cassetto_frontale", "divisorio", "zoccolo", "traversa", "blat", "accessorio",
-             "traversa_spate", "filler", "raft_tast", "raft_sub", "somiera_lat", "somiera_cap", "somiera_pan", "cutie_front", "cutie_lat", "cutie_fond"];
+             "traversa_spate", "filler", "raft_tast", "raft_sub", "somiera_lat", "somiera_cap", "somiera_pan", "cutie_front", "cutie_lat", "cutie_fond", "pannello_anta"];
 
 /* Perche esiste `fianco` accanto a `fianco_sx`/`fianco_dx`, e `base_cielo`
    accanto a `base`/`cielo`: una RIGA di distinta non e un pezzo, e un
@@ -117,6 +117,7 @@ var ROLE_AXES = {
   traversa_cielo:    { lung: "L", larg: "P", sp: "H" },
   blat:              { lung: "L", larg: "P", sp: "H" },
   schienale:         { lung: "L", larg: "H", sp: "P" },
+  pannello_anta:     { lung: "H", larg: "L", sp: "P" },   /* panoul ușii cu ramă (D-210): din materialul spatelui */
   ripiano:           { lung: "L", larg: "P", sp: "H" },
   lamela:            { lung: "H", larg: "L", sp: "P" },
   rama_montant:      { lung: "H", larg: "L", sp: "P" },   /* boiserie: montant vertical al ramei */
@@ -1150,7 +1151,7 @@ function validateInvariants(corpo, pieces, geometry, opts) {
      Allentare la regola per farle passare vorrebbe dire non controllare piu
      nemmeno le ante normali. */
   var scorrevole = (c.type === "scorrevole" && +c.doors > 0);
-  var telaio = (c.front === "vetro");
+  var telaio = (c.front === "vetro" || c.front === "shaker");
   /* ușa ESCAMOTABILĂ (pocket, U.17): intră în corp (inset) și are lățimea din formula producătorului (deschiderea interioară minus rosturile ei), nu din
      suma lățimilor + jocurile de ușă pe balamale: regula I4 de mai jos n-are ce măsura. Ce se verifică în schimb: nicio ușă mai lată decât deschiderea. */
   var pocket = fronts.length > 0 && fronts.every(function (r) { return /scomparsa/i.test(String(r.elemento || "")); });
@@ -1312,7 +1313,7 @@ function validateInvariants(corpo, pieces, geometry, opts) {
 var ROLE_SP_KEY = {
   fianco: "sp_fianco", fianco_sx: "sp_fianco", fianco_dx: "sp_fianco",
   base: "sp_base", cielo: "sp_cielo", base_cielo: "sp_base", traversa_cielo: "sp_cielo",
-  schienale: "sp_schienale", ripiano: "sp_ripiano", divisorio: "sp_divisorio",
+  schienale: "sp_schienale", pannello_anta: "sp_schienale", ripiano: "sp_ripiano", divisorio: "sp_divisorio",
   zoccolo: "sp_zoccolo", frontale: "sp_frontale", traversa: "sp_frontale", blat: "sp_fianco",
   traversa_spate: "sp_fianco", filler: "sp_frontale", raft_tast: "sp_ripiano", raft_sub: "sp_ripiano", somiera_lat: "sp_fianco", somiera_cap: "sp_fianco", somiera_pan: "sp_ripiano", cutie_front: "sp_frontale", cutie_lat: "sp_fianco", cutie_fond: "sp_fianco",
   cassetto_frontale: "sp_frontale", cassetto_fianco: "sp_fianco",
@@ -1320,7 +1321,7 @@ var ROLE_SP_KEY = {
 };
 var ROLE_MAT_OF = {
   fianco: "fianco", fianco_sx: "fianco", fianco_dx: "fianco",
-  base: "base", cielo: "cielo", base_cielo: "base", traversa_cielo: "cielo", schienale: "schienale",
+  base: "base", cielo: "cielo", base_cielo: "base", traversa_cielo: "cielo", schienale: "schienale", pannello_anta: "schienale",
   ripiano: "ripiano", divisorio: "divisorio", zoccolo: "zoccolo",
   frontale: "frontale", traversa: "frontale", cassetto_frontale: "frontale", blat: "fianco",
   traversa_spate: "fianco", filler: "frontale", raft_tast: "ripiano", raft_sub: "ripiano", somiera_lat: "fianco", somiera_cap: "fianco", somiera_pan: "ripiano", cutie_front: "frontale", cutie_lat: "fianco", cutie_fond: "fianco",
@@ -1723,7 +1724,7 @@ function validateLayout(cfg, G, opts) {
     out.drawers = DB.blocks; errors.push.apply(errors, DB.errors);
   }
   if (hasF) {
-    if (c.front === "vetro" || c.front === "curvo")
+    if (c.front === "vetro" || c.front === "shaker" || c.front === "curvo")
       errors.push("ușile cu cote absolute sunt doar panouri pline (front '" + c.front + "' nu e suportat)");
     var VF = validateFronts(c.fronts, W, H);
     out.fronts = VF.fronts; errors.push.apply(errors, VF.errors);

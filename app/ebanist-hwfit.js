@@ -80,7 +80,7 @@
     ctx.corner = (I && CF) ? { supported: C.supported(cfg), d: { L: +cfg.L, H: +cfg.H, P: +cfg.P, wi: I.ix1 - I.ix0, hi: I.iy1 - I.iy0, depth: I.iz1 - I.iz0, body: CF.bodyOf(cfg), doorKg: ctx.door && ctx.door.kg > 0 ? ctx.door.kg : null } } : null;
     var LF = R("EBLiftFit");
     ctx.lift = (typeof cfg.lift === "string" && cfg.lift && LF && LF.get(cfg.lift)) ? cfg.lift : null;
-    ctx.liftBlock = (cfg.front === "vetro" || cfg.front === "curvo" || (+cfg.fold >= 2 && +cfg.fold <= 4) || !!cfg.topProfile) ? true : false;
+    ctx.liftBlock = (cfg.front === "vetro" || cfg.front === "shaker" || cfg.front === "curvo" || (+cfg.fold >= 2 && +cfg.fold <= 4) || !!cfg.topProfile) ? true : false;
     return ctx;
   }
 

@@ -767,7 +767,7 @@ function carcassAO(boxes) {
    toată lățimea, ca pivotul să rămână cel al ușii; sticla primește `glassOf` = placa ușii și urmează ușa la deschidere (setTargets). Distinta, ops și
    documentele nu se ating (cutiile din buildModule rămân cele de dinainte). Uși rotite în cameră (pc neortogonal) rămân plăci. */
 function expandGlassFrames(boxes) {
-  const glass = boxes.filter(b => b.kind === "g" && b.role === "vetro" && isRectPC(b.pc));
+  const glass = boxes.filter(b => (b.kind === "g" && b.role === "vetro" || b.role === "pannello_anta") && isRectPC(b.pc));
   if (!glass.length) return boxes;
   const out = [], inside = (g, b) => g.x0 >= b.x0 - 1 && g.x1 <= b.x1 + 1 && g.y0 >= b.y0 - 1 && g.y1 <= b.y1 + 1 && g.z0 >= b.z0 - 1 && g.z1 <= b.z1 + 1 && g.rmMod === b.rmMod;
   const used = new Set();

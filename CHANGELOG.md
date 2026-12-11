@@ -5,6 +5,20 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.132.0 — 11 decembrie 2026
+
+**Uși Shaker: ramă + panou plin (D-210).**
+- Front nou „Ramă + panou (Shaker)” în Constructor: fiecare ușă iese din 2 montanți, 2 traverse și un panou plin pus în canalul ramei. Toate sunt rânduri în distinctă, cu cota finită; montanții și traversele au cant, panoul nu.
+- **Lățimea ramei** se alege (45–120 mm, implicit 70). Același câmp merge acum și la ușa cu ramă + sticlă; fără câmp, 70 mm ca înainte.
+- Panoul vine din **materialul spatelui** (grosimea din rol, D-41) și intră 8 mm în canal pe fiecare latură (convenție de atelier, `SHAKER_GROOVE`, de confirmat pe prima ușă făcută).
+- Dacă câmpul liber ar rămâne sub 60 mm (sau ușa e prea mică), ușa rămâne plină și apare un avertisment; la ușa cu sticlă tăcerea de dinainte devine același avertisment.
+- Balamalele se numără pe montant, ca la ușa cu sticlă. Mecanismele de ridicare și ușile glisante nu se aplică (ca la sticlă); selectorul de feronerie știe.
+- 3D: ramă și panou desenate separat, panoul îngropat în ramă și urmând ușa la deschidere. Asistentul AI știe `shaker` și `frameW`.
+- **Neschimbat:** o ușă plină, o ușă cu sticlă fără `frameW` și proiectele vechi dau aceeași distinctă. Găurile de balama pe montant nu sunt încă generate pentru ușa cu ramă (`verificat:false`, ca la sticlă).
+- Teste: `cd test && node --test shaker.test.js`.
+
+---
+
 ## 5.131.0 — 9 decembrie 2026
 
 **Pat: glisierele sertarelor laterale și doage arcuite în 3D (D-209).**
