@@ -50,3 +50,8 @@ test("capătul deschis al canalului iese prin cant, în rost", () => {
   const R = N.nest([b], {}), sp = N.sheetPiece(R.sheets[0], R.opts), g = sp.operations.find(o => o.type === "groove"), q = R.sheets[0].placements[0];
   assert.ok(g.from.x < q.x && g.to.x > q.x + q.w);
 });
+test("banc de probă (loturi sintetice): totul se așază, nu mai multe panouri decât ghilotina de ferăstrău, peste minimul teoretic", () => {
+  const B = require("./bench-nest.js"); let cnc = 0, saw = 0;
+  B.LOTS.forEach(l => { const r = B.bench(l); assert.equal(r.cnc.unplaced, 0); assert.ok(r.cnc.sheets >= r.lowerBound); cnc += r.cnc.sheets; saw += r.saw.sheets; });
+  assert.ok(cnc <= saw, "CNC " + cnc + " > ferăstrău " + saw);
+});

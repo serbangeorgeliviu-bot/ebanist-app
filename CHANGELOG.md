@@ -5,6 +5,12 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.138.0 — 13 decembrie 2026
+
+**Nesting CNC: mai puține panouri, cu bancă de probă (D-216).**
+- `EBCncNest` încearcă 6 ordini de sortare × 2 reguli (primul panou care încape / cel mai strâns) și păstrează varianta cu cele mai puține panouri, apoi cu cel mai gol panou cât mai gol; determinist.
+- Banc de probă `test/bench-nest.js` (5 loturi sintetice, PRNG cu sămânță): 64 de panouri, ca ghilotina de ferăstrău din aplicație (înainte 65); minim teoretic 58 (fibra și piesele lungi). Nu e o comparație cu OptiNest/bSolid.
+
 ## 5.137.0 — 13 decembrie 2026
 
 **Simulator CNC: profilul Biesse Rover B FT și `.cix` mai complet (D-215).**

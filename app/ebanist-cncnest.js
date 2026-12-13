@@ -23,7 +23,7 @@ Bin.prototype.fit = function (w, h, canRot) {
       if (c[2] && !canRot) return;
       if (c[0] > f.w + 1e-9 || c[1] > f.h + 1e-9) return;
       var sh = Math.min(f.w - c[0], f.h - c[1]), lo = Math.max(f.w - c[0], f.h - c[1]);
-      if (sh < bs - 1e-9 || (Math.abs(sh - bs) < 1e-9 && lo < bl)) { bs = sh; bl = lo; best = { x: f.x, y: f.y, w: c[0], h: c[1], rot: c[2] }; }
+      if (sh < bs - 1e-9 || (Math.abs(sh - bs) < 1e-9 && lo < bl)) { bs = sh; bl = lo; best = { x: f.x, y: f.y, w: c[0], h: c[1], rot: c[2], fw: f.w, fh: f.h }; }
     });
   }
   return best;
@@ -51,19 +51,38 @@ function nest(parts, o) {
   parts.forEach(function (p) { var k = (p.mat || "") + "|" + p.T; if (!groups[k]) { groups[k] = { mat: p.mat || "", T: p.T, parts: [] }; order.push(k); } groups[k].parts.push(p); });
   var sheets = [], unplaced = [], n = 0;
   order.forEach(function (k) {
-    var g = groups[k], list = g.parts.slice().sort(function (a, b) { return b.L * b.W - a.L * a.W || String(a.id).localeCompare(String(b.id)); });
-    var bins = [];
+    var g = groups[k], base = g.parts.slice().sort(function (a, b) { return String(a.id).localeCompare(String(b.id)); });
     /* spațiul util = panoul minus marginea; o piesă ocupă (L+gap)×(W+gap), iar panoul util e mărit cu gap ca ultimul rost să nu se numere */
     var UW = P.sheetL - 2 * P.margin + P.gap, UH = P.sheetW - 2 * P.margin + P.gap;
-    list.forEach(function (p) {
+    var bad = [], ok = [];
+    base.forEach(function (p) {
       var w = p.L + P.gap, h = p.W + P.gap;
       var fitU = w <= UW + 1e-9 && h <= UH + 1e-9, fitR = h <= UW + 1e-9 && w <= UH + 1e-9;
-      if (!fitU && !fitR) { unplaced.push({ id: p.id, name: p.name, why: "toobig" }); return; }
-      if (!fitU && p.grain) { unplaced.push({ id: p.id, name: p.name, why: "grain" }); return; }
-      var put = null, bi;
-      for (bi = 0; bi < bins.length && !put; bi++) { put = bins[bi].fit(w, h, !p.grain); if (put) { bins[bi].place(put); put.part = p; } }
-      if (!put) { var b = new Bin(UW, UH); bins.push(b); put = b.fit(w, h, !p.grain); b.place(put); put.part = p; }
+      if (!fitU && !fitR) bad.push({ id: p.id, name: p.name, why: "toobig" });
+      else if (!fitU && p.grain) bad.push({ id: p.id, name: p.name, why: "grain" });
+      else ok.push(p);
     });
+    bad.forEach(function (u) { unplaced.push(u); });
+    /* mai multe ordini × două reguli de alegere a panoului; câștigă cele mai puține panouri, apoi cel mai mult loc liber într-unul singur
+       (resturile mari se refolosesc). Determinist: ordinea încercărilor e fixă, egalitatea se rezolvă în favoarea primei. */
+    var ORD = [function (a, b) { return b.L * b.W - a.L * a.W; }, function (a, b) { return Math.max(b.L, b.W) - Math.max(a.L, a.W) || b.L * b.W - a.L * a.W; },
+      function (a, b) { return Math.min(b.L, b.W) - Math.min(a.L, a.W) || b.L * b.W - a.L * a.W; }, function (a, b) { return (b.L + b.W) - (a.L + a.W); },
+      function (a, b) { return b.W - a.W || b.L - a.L; }, function (a, b) { return b.L - a.L || b.W - a.W; }];
+    var bestBins = null, bestKey = null;
+    ORD.forEach(function (cmp) { ["first", "best"].forEach(function (rule) {
+      var list = ok.slice().sort(function (a, b) { return cmp(a, b) || String(a.id).localeCompare(String(b.id)); }), bins = [];
+      list.forEach(function (p) {
+        var w = p.L + P.gap, h = p.W + P.gap, put = null, bin = null, bi;
+        if (rule === "first") { for (bi = 0; bi < bins.length && !put; bi++) { put = bins[bi].fit(w, h, !p.grain); if (put) bin = bins[bi]; } }
+        else { var bs = Infinity; for (bi = 0; bi < bins.length; bi++) { var q = bins[bi].fit(w, h, !p.grain); if (q) { var sc = Math.min(q.fw - q.w, q.fh - q.h); if (sc < bs - 1e-9) { bs = sc; put = q; bin = bins[bi]; } } } }
+        if (!put) { bin = new Bin(UW, UH); bins.push(bin); put = bin.fit(w, h, !p.grain); }
+        bin.place(put); put.part = p;
+      });
+      var usedAreas = bins.map(function (b) { return b.placed.reduce(function (t, r) { return t + r.w * r.h; }, 0); });
+      var key = [bins.length, -Math.min.apply(null, usedAreas.concat([Infinity]))];            /* mai puține panouri; apoi cel mai gol panou cât mai gol */
+      if (!bestKey || key[0] < bestKey[0] || (key[0] === bestKey[0] && key[1] < bestKey[1])) { bestKey = key; bestBins = bins; }
+    }); });
+    var bins = bestBins || [];
     bins.forEach(function (b) {
       n++;
       var pl = b.placed.map(function (r) { return { part: r.part, x: P.margin + r.x, y: P.margin + r.y, w: r.rot ? r.part.W : r.part.L, h: r.rot ? r.part.L : r.part.W, rot: !!r.rot }; });
