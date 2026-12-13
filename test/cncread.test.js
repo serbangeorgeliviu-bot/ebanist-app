@@ -165,3 +165,20 @@ test("corpus real: toate fișierele .tcn se citesc; verificare încrucișată cu
   /* numărul de găuri NU coincide la toate: în .tcn apar în plus găuri Ø35 (probabil cupe de balama) și alte Ø5 — export diferit al PolyBoard, de lămurit */
   assert.ok(sameBores >= 40, "găuri egale pe " + sameBores + " din 65");
 });
+
+test("corpus real: pozițiile găurilor din .cix se regăsesc exact în .tcn (cu răsturnare X la unele piese, fața 2 la altele)", { skip: !CORPUS }, () => {
+  const all = walk(CORPUS), key = f => path.basename(path.dirname(f)) + "/" + path.basename(f).replace(/\.(cix|tcn)$/i, "").replace(/_f\d$/, "");
+  const r = v => Math.round(v * 100) / 100, cix = {}, tcn = {};
+  all.filter(f => /\.cix$/i.test(f)).forEach(f => { cix[key(f)] = R.parse(fs.readFileSync(f, "utf8")); });
+  all.filter(f => /\.tcn$/i.test(f) && /Felder TCN/.test(f)).forEach(f => { tcn[key(f)] = R.parseTcn(fs.readFileSync(f, "latin1")); });
+  const tally = { "f1/id": 0, "f1/mx": 0, "f2": 0 };
+  for (const k in cix) {
+    const c = cix[k], t = tcn[k], Lt = t.piece.L, C = new Set(c.ops.filter(o => o.kind === "bore").map(o => [r(o.x), r(o.y), o.dia].join()));
+    const S = (face, fx) => new Set(t.ops.filter(o => o.kind === "bore" && o.side === face).map(o => [r(fx(o.x)), r(o.y), o.dia].join()));
+    const has = T => [...C].every(v => T.has(v));
+    if (has(S(1, x => x))) tally["f1/id"]++; else if (has(S(1, x => Lt - x))) tally["f1/mx"]++;
+    else if (has(S(2, x => x)) || has(S(2, x => Lt - x))) tally.f2++; else assert.fail("găuri .cix negăsite în .tcn: " + k);
+  }
+  assert.strictEqual(tally["f1/id"] + tally["f1/mx"] + tally.f2, 65);
+  assert.ok(tally["f1/id"] >= 35, JSON.stringify(tally));
+});
