@@ -309,9 +309,101 @@ function parseTcn(text) {
   M.ok = M.errors.length === 0; return M;
 }
 
+
+/* ---- Homag woodWOP `.mpr` (D-219): numai ce s-a văzut în 103 fișiere publice (PolyBoard): [H, [001, ]k cu $E0 KP / KL / KA, <100 \WerkStck\,
+   <102 \BohrVert\, <105 \Konturfraesen\, <109 \Nuten\. Orice altă macro ajunge în `unknown`. Semnificația lui ZA/RK/MDA nu se interpretează (rămân în `raw`). ---- */
+function mprBlocks(text) {
+  var lines = text.replace(/^﻿/, "").split(/\r?\n/), blocks = [], cur = null;
+  lines.forEach(function (ln, i) {
+    var t = ln.replace(/\s+$/, "");
+    var h = /^\[(\w+)\s*$/.exec(t), c = /^\](\d+)\s*$/.exec(t), m = /^<(\d+)\s+\\([^\\]*)\\\s*$/.exec(t);
+    if (h) { cur = { type: "H", name: h[1], kv: {}, line: i + 1 }; blocks.push(cur); }
+    else if (c) { cur = { type: "C", id: +c[1], els: [], line: i + 1, kv: {} }; blocks.push(cur); }
+    else if (m) { cur = { type: "M", code: +m[1], name: m[2], kv: {}, line: i + 1 }; blocks.push(cur); }
+    else if (!t || t === "!") { if (cur && cur.type === "M") cur = null; }
+    else if (cur) {
+      var e = /^\$E(\d+)$/.exec(t);
+      if (cur.type === "C" && e) { cur.els.push({ n: +e[1], kv: {} }); cur.el = cur.els[cur.els.length - 1]; return; }
+      if (cur.type === "C" && cur.el && /^(KP|KL|KA)$/.test(t)) { cur.el.t = t; return; }
+      var kv = /^(\.?[A-Za-z_][A-Za-z0-9_]*)=(.*)$/.exec(t);
+      if (kv) { var tgt = (cur.type === "C" && cur.el) ? cur.el.kv : cur.kv; tgt[kv[1]] = kv[2].replace(/^"(.*)"$/, "$1"); }
+    }
+  });
+  return blocks;
+}
+function parseMpr(text) {
+  var M = { format: "mpr", dialect: "woodwop", header: { rel: null, axis: null, name: null }, piece: null, ops: [], unknown: [], warnings: [], errors: [], ok: false };
+  var warn = function (line, msg) { M.warnings.push({ line: line, msg: msg }); }, err = function (line, msg) { M.errors.push({ line: line, msg: msg }); };
+  if (typeof text !== "string" || !/^\s*\[H/.test(text.replace(/^﻿/, ""))) { err(1, "nu e un fișier .mpr (lipsește [H)"); return M; }
+  var B = mprBlocks(text), H = B.filter(function (b) { return b.type === "H" && b.name === "H"; })[0], ctr = {};
+  if (H) { M.header.rel = num(String(H.kv.VERSION || "").replace(/"/g, "")); var L = num(H.kv._BSX), W = num(H.kv._BSY), T = num(H.kv._BSZ); if (L !== null && W !== null && T !== null) M.piece = { L: L, W: W, T: T, ox: 0, oy: 0, oz: 0 }; }
+  B.forEach(function (b) { if (b.type === "C") ctr[b.id] = b; });
+  if (!M.piece) { var wk = B.filter(function (b) { return b.type === "M" && b.code === 100; })[0]; if (wk) { var l2 = num(wk.kv.LA), w2 = num(wk.kv.BR), t2 = num(wk.kv.DI); if (l2 !== null && w2 !== null && t2 !== null) M.piece = { L: l2, W: w2, T: t2, ox: 0, oy: 0, oz: 0 }; } }
+  if (!M.piece) err(1, "lipsesc dimensiunile piesei");
+  var contourToRoute = function (c, from, to, line) {
+    var els = c.els, p0 = els[0] && els[0].kv, st = p0 && num(p0.X) !== null ? { x: num(p0.X), y: num(p0.Y), z: num(p0.Z) || 0 } : null, segs = [];
+    if (!st) return null;
+    for (var i = Math.max(1, from + 1 > 1 ? from + 1 : 1); i < els.length && i <= (to === null ? els.length : to); i++) {
+      var e = els[i], k = e.kv;
+      if (e.t === "KL") segs.push({ t: "line", x: num(k.X), y: num(k.Y), zs: num(k[".Z"]) || 0, ze: num(k[".Z"]) || 0 });
+      else if (e.t === "KA") segs.push({ t: "arc", x: num(k.X), y: num(k.Y), cx: num(k[".I"]), cy: num(k[".J"]), dir: k.DS === "1" ? "dirCCW" : "dirCW", zs: null, ze: num(k[".Z"]) || 0 });
+    }
+    var last = segs[segs.length - 1];
+    return { start: st, segs: segs, closed: !!last && Math.abs(last.x - st.x) < 1e-9 && Math.abs(last.y - st.y) < 1e-9 };
+  };
+  B.forEach(function (b) {
+    if (b.type !== "M") return;
+    var k = b.kv;
+    if (b.code === 100) return;
+    if (b.code === 102) {
+      var x = num(k.XA), y = num(k.YA), d = num(k.TI), dia = num(k.DU);
+      var thru = d === null && k.BM === "LSL";                           /* fără TI, cu BM="LSL" (văzut la spatele pieselor): adâncimea nu e în fișier → null, nu se ghicește */
+      if (x === null || y === null || (d === null && !thru) || dia === null) { err(b.line, "BohrVert incomplet"); return; }
+      M.ops.push({ kind: "bore", side: 0, x: x, y: y, z: 0, depth: d, dia: dia, raw: k, line: b.line });
+    } else if (b.code === 105) {
+      var ea = /^(\d+):(\d+)$/.exec(k.EA || ""), ee = /^(\d+):(\d+)$/.exec(k.EE || "");
+      if (!ea || !ctr[+ea[1]]) { err(b.line, "Konturfraesen fără contur " + (k.EA || "?")); return; }
+      var r = contourToRoute(ctr[+ea[1]], +ea[2], ee ? +ee[2] : null, b.line); if (!r) { err(b.line, "contur fără punct de start"); return; }
+      M.ops.push({ kind: "route", side: 0, depth: null, start: r.start, segs: r.segs, closed: r.closed, raw: k, line: b.line });
+    } else if (b.code === 109) {
+      var xa = num(k.XA), ya = num(k.YA), xe = num(k.XE), ye = num(k.YE);
+      if (xa === null || ya === null || xe === null || ye === null) { err(b.line, "Nuten incomplet"); return; }
+      M.ops.push({ kind: "route", side: 0, depth: num(k.TI), start: { x: xa, y: ya, z: 0 }, segs: [{ t: "line", x: xe, y: ye, zs: 0, ze: 0 }], closed: false, groove: { width: num(k.NB) }, raw: k, line: b.line });
+    } else { M.unknown.push({ work: "<" + b.code + " " + b.name, params: k, line: b.line }); warn(b.line, "macro necunoscută: <" + b.code + " \\" + b.name + "\\"); }
+  });
+  M.ok = M.errors.length === 0; return M;
+}
+
+/* ---- SCM Xilog `.xxl` (D-219): H DX DY DZ, XBO, G0 + XL2P/XA2P (cu sau fără GIN/GOUT). Arc: G=2 → CCW, G=3 → CW (confruntat cu .mpr/.cix în test). ---- */
+function xxlKv(s) { var o = {}, re = /([A-Za-z]+)=("[^"]*"|[^\s#]+)/g, m; while ((m = re.exec(s))) o[m[1]] = m[2].replace(/^"(.*)"$/, "$1"); return o; }
+function parseXxl(text) {
+  var M = { format: "xxl", dialect: "xilog", header: { rel: null, axis: null, name: null }, piece: null, ops: [], unknown: [], warnings: [], errors: [], ok: false };
+  var lines = typeof text === "string" ? text.replace(/^﻿/, "").split(/\r?\n/) : [];
+  if (!lines.length || !/^H\s+DX=/.test(lines[0])) { M.errors.push({ line: 1, msg: "nu e un fișier .xxl (lipsește H DX=)" }); return M; }
+  var h = xxlKv(lines[0]), L = num(h.DX), W = num(h.DY), T = num(h.DZ);
+  if (L === null || W === null || T === null) M.errors.push({ line: 1, msg: "lipsesc DX/DY/DZ" }); else M.piece = { L: L, W: W, T: T, ox: 0, oy: 0, oz: 0 };
+  var part = 0, cur = null, flush = function () { if (cur && cur.segs.length) { var l = cur.segs[cur.segs.length - 1]; cur.closed = Math.abs(l.x - cur.start.x) < 1e-9 && Math.abs(l.y - cur.start.y) < 1e-9; cur.part = part; M.ops.push(cur); } cur = null; };
+  for (var i = 1; i < lines.length; i++) {
+    var ln = lines[i].replace(/\s+$/, ""); if (!ln) continue;
+    var cmd = /^([A-Za-z0-9]+)/.exec(ln); cmd = cmd ? cmd[1] : ""; var k = xxlKv(ln);
+    if (cmd === "XBO") { flush(); var x = num(k.X), y = num(k.Y), z = num(k.Z), d = num(k.D); if (x === null || y === null || z === null || d === null) { M.errors.push({ line: i + 1, msg: "XBO incomplet" }); continue; } M.ops.push({ kind: "bore", side: 0, part: part, x: x, y: y, z: 0, depth: z, dia: d, raw: k, line: i + 1 }); }
+    else if (cmd === "G0") { flush(); var gx = num(k.X), gy = num(k.Y); if (gx === null || gy === null) { M.errors.push({ line: i + 1, msg: "G0 incomplet" }); continue; } cur = { kind: "route", side: 0, depth: null, start: { x: gx, y: gy, z: num(k.Z) || 0 }, segs: [], closed: false, raw: k, line: i + 1 }; }
+    else if (cmd === "XL2P" && cur) { cur.segs.push({ t: "line", x: num(k.X), y: num(k.Y), zs: 0, ze: 0 }); }
+    else if (cmd === "XA2P" && cur) { cur.segs.push({ t: "arc", x: num(k.X), y: num(k.Y), cx: num(k.I), cy: num(k.J), dir: k.G === "2" ? "dirCCW" : "dirCW", zs: null, ze: 0 }); }
+    else if (cmd === "GOUT" || cmd === "GIN") { flush(); }
+    else if (cmd === "N") { flush(); part++; }
+    else if (/^(SET|XO|C|F|H)$/.test(cmd) || /^F=/.test(ln)) { flush(); }
+    else { flush(); M.unknown.push({ work: cmd, params: k, line: i + 1 }); M.warnings.push({ line: i + 1, msg: "comandă necunoscută: " + cmd }); }
+  }
+  flush(); M.parts = M.ops.reduce(function (m, o) { return Math.max(m, (o.part || 0) + 1); }, 1); M.ok = M.errors.length === 0; return M;
+}
+
 function parseAuto(text) {
   var t = typeof text === "string" ? text.replace(/^﻿/, "") : "";
-  return /^TPA\\ALBATROS\\/.test(t) ? parseTcn(t) : parse(t);
+  if (/^TPA\\ALBATROS\\/.test(t)) return parseTcn(t);
+  if (/^\s*\[H\b/.test(t)) return parseMpr(t);
+  if (/^H\s+DX=/.test(t)) return parseXxl(t);
+  return parse(t);
 }
 
 function summary(M) {
@@ -322,5 +414,5 @@ function summary(M) {
   return { bores: b, routes: r, dias: dias, depths: deps };
 }
 
-root.EBCncRead = { parse: parse, parseTcn: parseTcn, parseAuto: parseAuto, summary: summary };
+root.EBCncRead = { parse: parse, parseMpr: parseMpr, parseXxl: parseXxl, parseTcn: parseTcn, parseAuto: parseAuto, summary: summary };
 })(typeof globalThis !== "undefined" ? globalThis : this);

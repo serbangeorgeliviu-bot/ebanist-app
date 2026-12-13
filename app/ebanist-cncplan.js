@@ -448,18 +448,21 @@ function fromCix(model) {
   var out = { length: 0, width: 0, thickness: 0, operations: [], notes: [], fromFile: true };
   if (!model || !model.ok || !model.piece) { out.notes.push({ code: "badModel", a: [] }); return out; }
   out.length = model.piece.L; out.width = model.piece.W; out.thickness = model.piece.T;
-  var top = model.format === "tcn" ? 1 : 0, skipped = 0, sim = root.EBCncSim;
+  var top = model.format === "tcn" ? 1 : 0, skipped = 0, depUnk = false, sim = root.EBCncSim;
   model.ops.forEach(function (op, i) {
     if (op.kind === "saw") { skipped++; return; }
     if ((op.kind === "bore" || op.kind === "route") && op.side !== null && op.side !== undefined && op.side !== top) { skipped++; return; }
-    if (op.kind === "bore") out.operations.push({ id: "f" + i, type: "drill", face: 5, x: op.x, y: op.y, dia: op.dia, depth: op.depth, through: op.depth >= model.piece.T - 0.01 });
+    if (op.part > 0) { skipped++; return; }                                  /* .xxl cu mai multe părți: a doua e fața opusă, în alt cadru; se arată prima */
+    if (op.kind === "bore") { var thru = op.depth === null || op.depth === undefined; out.operations.push({ id: "f" + i, type: "drill", face: 5, x: op.x, y: op.y, dia: op.dia, depth: thru ? model.piece.T : op.depth, through: thru || op.depth >= model.piece.T - 0.01 }); }
     else if (op.kind === "route" && sim) {
       var pp = sim.pathPoints(op); if (pp.pts.length < 2) return;
       var dep = op.depth !== null && op.depth !== undefined ? op.depth : (op.segs[0] && op.segs[0].zs !== undefined && op.segs[0].zs !== null ? Math.abs(op.segs[0].zs) : 0);
+      if (!dep && (model.format === "mpr" || model.format === "xxl")) { dep = model.piece.T; depUnk = true; }   /* adâncimea traseului nu e interpretată din .mpr/.xxl: se desenează prin placă, cu notă */
       out.operations.push({ id: "f" + i, type: "polyroute", face: 5, pts: pp.pts, depth: dep, closed: !!op.closed });
     }
   });
   if (skipped) out.notes.push({ code: "skipped", a: [skipped] });
+  if (depUnk) out.notes.push({ code: "depthUnk", a: [] });
   return out;
 }
 

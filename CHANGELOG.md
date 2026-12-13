@@ -5,6 +5,12 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.141.0 — 13 decembrie 2026
+
+**Cititoare `.mpr` (Homag woodWOP) și `.xxl` (SCM Xilog) pentru simulator (D-219).**
+- `EBCncRead.parseMpr` / `parseXxl` (și `parseAuto`) citesc găuri, contururi (linie + arc) și canale în același model ca `.cix`; simulatorul din `tools/cncsim` deschide acum și `.mpr`/`.xxl`. Nu se vede nimic nou în aplicație (fără intrare în Noutăți).
+- Verificat pe 103 `.mpr` + 98 `.xxl` publice (PolyBoard): toate se citesc fără erori; găurile coincid între `.mpr` și `.xxl` până la o oglindire a feței a doua (convenția diferă). Adâncimea traseelor nu se interpretează din aceste formate.
+
 ## 5.140.0 — 13 decembrie 2026
 
 **Simulator CNC: verificări de coliziune de bază (D-218).**
