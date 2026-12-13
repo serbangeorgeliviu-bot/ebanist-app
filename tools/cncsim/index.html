@@ -24,30 +24,30 @@ aside h2{font-size:13px;margin:10px 0 4px;color:#8fb4dc}.warn{background:#3a2d12
 <main><div id="tbl"><div style="padding:10px;color:#8a9bb0">Alege unul sau mai multe fișiere (de ex. toate piesele unui corp) sau „Exemplu”.</div></div>
 <div id="host"><div id="hud"></div></div><aside><div id="info"></div></aside></main>
 <div id="bar"><button id="pl">▶</button><input id="sl" type="range" min="0" max="1000" value="0"><select id="sp"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="3">3×</option><option value="10">10×</option></select><small id="st"></small></div>
-<script src="../../app/ebanist-cncread.js"></script><script src="../../app/ebanist-cncsim.js"></script>
+<script src="../../app/ebanist-cncread.js"></script><script src="../../app/ebanist-cncplan.js"></script>
 <script type="module">
 import { createCncView } from "../../app/cncview.js";
 const $=i=>document.getElementById(i), r1=v=>Math.round(v*10)/10, esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const V=createCncView($("host"),{routeDia:16,preserve:true}); window.__cncview=V;
+const V=createCncView($("host"),{preserve:true}); window.__cncview=V;
 let S=null, FILES=[], cur=-1;
 let SAMPLE="BEGIN ID CID3\n\tREL= 5.0\nEND ID\n\nBEGIN MAINDATA\n\tLPX=400\n\tLPY=250\n\tLPZ=18\n\tORLST=\"1\"\nEND MAINDATA\n\nBEGIN VB\n\tVBLINE=\"\"\nEND VB\n\n";
 function bg(x,y,d,dia){return "BEGIN MACRO\n\tNAME=BG\n\tPARAM,NAME=SIDE,VALUE=0\n\tPARAM,NAME=X,VALUE="+x+"\n\tPARAM,NAME=Y,VALUE="+y+"\n\tPARAM,NAME=Z,VALUE=0\n\tPARAM,NAME=DP,VALUE="+d+"\n\tPARAM,NAME=DIA,VALUE="+dia+"\n\tPARAM,NAME=RTY,VALUE=rpNO\n\tPARAM,NAME=LAY,VALUE=\"Drilling\"\nEND MACRO\n\n";}
 function mc(n,p){return "BEGIN MACRO\n\tNAME="+n+"\n"+Object.keys(p||{}).map(function(k){return "\tPARAM,NAME="+k+",VALUE="+p[k]+"\n"}).join("")+"END MACRO\n\n";}
 SAMPLE+=bg(37,37,13,5)+bg(37,125,13,5)+bg(37,213,13,5)+bg(80,60,12,8)+bg(80,190,12,8)+mc("ROUT",{SIDE:0,DP:8,LAY:'"Groove"'})+mc("START_POINT",{X:150,Y:60,Z:0})+mc("LINE_EP",{XE:330,YE:60,ZS:0,ZE:0})+mc("ARC_EPCE",{XE:330,YE:100,XC:330,YC:80,DIR:"dirCCW",ZS:0,ZE:0})+mc("LINE_EP",{XE:150,YE:100,ZS:0,ZE:0})+mc("ARC_EPCE",{XE:150,YE:60,XC:150,YC:80,DIR:"dirCCW",ZS:0,ZE:0})+mc("ENDPATH");
 
-function modelOf(text){ const M=EBCncRead.parseAuto(text); return {M,S:EBCncSim.buildScene(M)}; }
+function modelOf(text){ const M=EBCncRead.parseAuto(text), P=EBCncPlan.fromCix(M), S=EBCncPlan.plan(P); return {M,P,S}; }
 function show(i){
   const f=FILES[i]; if(!f) return; cur=i; S=f.S; M=f.M;
   V.load(S); V.pause(); $("pl").textContent="▶";
   let h="<b>"+esc(f.name)+"</b><br>";
   if(f.M.dialect) h+="format: "+(f.M.format||"cix")+" · dialect: "+f.M.dialect+(f.M.header.rel!=null?" · REL "+f.M.header.rel:"")+"<br>";
-  if(S.panel) h+="panou "+S.panel.L+" × "+S.panel.W+" × "+S.panel.T+" mm<br>"+S.bores.length+" găuri · "+S.routes.length+" trasee<br>";
+  if(S.ok&&S.panel) h+="panou "+S.panel.L+" × "+S.panel.W+" × "+S.panel.T+" mm<br>"+S.stats.holes+" găuri · "+S.stats.tools+" scule · "+S.stats.changes+" schimburi · "+Math.round(S.total)+" s<br>";
   f.M.errors.forEach(e=>{h+="<div class='warn err'>eroare"+(e.line?" (linia "+e.line+")":"")+": "+esc(e.msg)+"</div>"});
-  (S.notes||[]).forEach(n=>{h+="<div class='warn'>"+esc(n)+"</div>"});
+  (S.notes||[]).concat(S.warnings||[]).forEach(n=>{h+="<div class='warn'>"+esc(n.code+" "+(n.a||[]).join(" "))+"</div>"});
   f.M.warnings.slice(0,5).forEach(w=>{h+="<div class='warn'>linia "+w.line+": "+esc(w.msg)+"</div>"});
-  if(S.ok){ h+="<h2>Pași</h2>"; S.steps.forEach((s,k)=>{ const lab=s.t==="bore"?"gaură Ø"+s.dia+" × "+s.depth+" @ "+r1(s.to[0])+", "+r1(s.to[1]):"traseu ("+S.routes[s.ref].pts.length+" pct, ad. "+r1(s.depth)+")"; h+="<div class='op' data-i='"+k+"'>"+(k+1)+". "+esc(lab)+"</div>"; }); }
+  if(S.ok){ h+="<h2>Pași</h2>"; S.steps.forEach((s,k)=>{ const o=(f.P&&f.P.operations[s.op])||{}; const lab=s.t==="flip"?"întoarcere":s.t==="bore"?"gaură "+s.tool+" Ø"+(o.dia||"")+" × "+(o.depth||""):s.tool+" "+s.t; h+="<div class='op' data-i='"+k+"'>"+(k+1)+". "+esc(lab)+"</div>"; }); }
   $("info").innerHTML=h;
-  document.querySelectorAll(".op").forEach(e=>{e.onclick=()=>{ V.setProgress(S.steps[+e.dataset.i].start); }});
+  document.querySelectorAll(".op").forEach(e=>{e.onclick=()=>{ V.setProgress(S.steps[+e.dataset.i].t0); }});
   document.querySelectorAll("#tbl tr.row").forEach(r=>r.classList.toggle("sel",+r.dataset.i===i));
 }
 function table(){

@@ -5,6 +5,17 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.135.0 — 13 decembrie 2026
+
+**Simulator CNC: filă proprie, planificator de lucrare și profil de mașină (D-213).**
+- **Filă „CNC” în meniul din stânga** (numai cu licența Enterprise), nu foaie ascunsă în Genera: piese, scule folosite, program pe pași (click = salt în timp), profil de mașină și vederea 3D pe un singur ecran.
+- Planificator nou (`ebanist-cncplan.js`, pur): sculă după diametrul găurii (burghiu exact; altfel frezare elicoidală cu freză mai mică; altfel avertisment), burghie orizontale pentru găuri pe cant, freze pentru canale și buzunare cu treceri laterale și pe adâncime, **gola cu freza profilată**, disc pentru lamele, întoarcerea piesei pentru fața de jos; ordine pe sculă, schimbări de sculă cu magazie (sau bloc de burghie fără schimb), timp pe segment.
+- Vederea 3D arată magazia, scula în cap, schimbarea (ridicare, depunere, preluare), găurile pe cant, canalele și golea, trasee și timpul real; viteza simulării 1×–100×, avans %, camere iso/sus/față/urmărire/magazie.
+- Profil de mașină editabil (rapid, avans, turații, timp de schimb, scule active), salvat local. **Toate valorile sunt ipoteze** până se setează pe o mașină reală.
+- Exportul `.cix`/`.tcn` rămâne numai pentru găurile feței mari.
+
+---
+
 ## 5.134.0 — 13 decembrie 2026
 
 **Simulator CNC în 3D, pentru licența Enterprise (D-212).**
