@@ -5,6 +5,13 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.137.0 — 13 decembrie 2026
+
+**Simulator CNC: profilul Biesse Rover B FT și `.cix` mai complet (D-215).**
+- Profilul implicit al filei CNC e Biesse Rover B FT 2231 (masă 3100×2205×250 mm, electrovreteno 1.000–24.000 rpm, magazie 16 locuri, rapid 85 m/min X/Y, 35 m/min Z); preset separat Rover B FT HD (128 m/min). Fiecare valoare își arată sursa; schimbul de sculă, avansurile de lucru și timpul de întoarcere nu sunt publicate și rămân ipoteze etichetate.
+- Avertismente noi: magazie plină și panou mai mare decât masa.
+- `.cix`-ul exportat (pe piesă sau pe panou) conține acum găurile fața 5 și traseele axei sculei (canale, gola, decupări, contur) în forma ROUT observată în exemplele PolyBoard; cantul (SIDE 1–4) și fața 6 nu se scriu, cu motiv afișat. Nimic nu e verificat pe o mașină reală.
+
 ## 5.136.0 — 13 decembrie 2026
 
 **Simulator CNC: nesting pe panou întreg (D-214).**

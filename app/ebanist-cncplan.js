@@ -16,8 +16,9 @@
 var TAU = Math.PI * 2;
 
 var DEFAULT_PROFILE = {
-  id: "generic", name: "Profil generic (ipoteze editabile)", est: true,
-  rapid: 30000, zRapid: 15000, safeZ: 20,
+  id: "rover-bft", name: "Biesse Rover B FT (2231)", est: true, machine: "rover-bft",
+  table: { L: 3100, W: 2205, Z: 250 }, rpmMin: 1000, rpmMax: 24000, magSlots: 16,
+  rapid: 85000, zRapid: 35000, safeZ: 20,
   changeSec: 8, flipSec: 30, blockSelectSec: 0.6,
   drillMode: "magazine",                       /* "magazine": schimb de sculă la fiecare diametru · "block": bloc de burghie, fără schimb */
   feedPct: 100,
@@ -40,12 +41,30 @@ var DEFAULT_PROFILE = {
 };
 DEFAULT_PROFILE.tools.forEach(function (t) { t.on = true; });
 
+/* MAȘINA: Biesse Rover B FT (alegerea din D-211 / §4). Ce are sursă e în `SRC`; restul rămâne ipoteză (`est`).
+   Surse (13.12.2026): [W17] Wood Tec Pedia, „BIESSE ROVER B FT”, date 2017: X/Y/Z 85/85/35 m/min, vector până la 120 m/min, magazie 8–29 poziții,
+   câmpuri B FT 2231 = 3100/2205/200 mm, freză 13,2–19,2 kW; [W23] Wood Tec Pedia, „ROVER B FT HD”, 2023: X 128 m/min, vector 172 m/min,
+   câmp 2231 = 3100/2205/250 mm (Y și Z nu sunt date); [KFT] broșura oficială Biesse Rover K FT: electrospindle 1.000–24.000 rpm (familia Rover, nu B FT HD);
+   [RB] broșura oficială Biesse Rover B: magazie revolver 16 poziții, lanț 33, de la 9 la 42 de burghie. NU sunt date: timpul de schimb al sculei,
+   avansurile de lucru, rotirea piesei, lista de scule a atelierului. */
+var MACHINES = {
+  "rover-bft": { name: "Biesse Rover B FT (2231)", patch: { rapid: 85000, zRapid: 35000, table: { L: 3100, W: 2205, Z: 200 }, magSlots: 16 },
+    src: { rapid: "W17: X/Y 85 m/min", zRapid: "W17: Z 35 m/min", table: "W17: 3100×2205×200", magSlots: "RB: revolver 16 (B FT: 8–29, W17)", rpm: "KFT: 1.000–24.000 rpm" } },
+  "rover-bft-hd": { name: "Biesse Rover B FT HD (2231)", patch: { rapid: 128000, zRapid: 35000, table: { L: 3100, W: 2205, Z: 250 }, magSlots: 16 },
+    src: { rapid: "W23: X 128 m/min (Y neindicat, presupus la fel)", zRapid: "W17: Z 35 m/min (HD neindicat)", table: "W23: 3100×2205×250", magSlots: "RB: revolver 16 (B FT: 8–29, W17)", rpm: "KFT: 1.000–24.000 rpm" } },
+  "generic": { name: "Profil generic (ipoteze)", patch: { rapid: 30000, zRapid: 15000, table: { L: 99999, W: 99999, Z: 250 }, magSlots: 99 }, src: {} }
+};
+
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
 function num(v, d, lo, hi) { v = parseFloat(v); if (!isFinite(v)) return d; if (lo !== undefined && v < lo) return lo; if (hi !== undefined && v > hi) return hi; return v; }
 
 /* profil din ceva scris de om / din localStorage: ce nu e număr bun revine la implicit */
 function normalizeProfile(p) {
   var d = clone(DEFAULT_PROFILE); if (!p || typeof p !== "object") return d;
+  if (p.machine && MACHINES[p.machine]) { var mm = MACHINES[p.machine]; d.machine = p.machine; d.id = p.machine; d.name = mm.name; Object.keys(mm.patch).forEach(function (k) { d[k] = clone(mm.patch[k]); }); }
+  d.src = (MACHINES[d.machine] || {}).src || {};
+  if (p.table && typeof p.table === "object") d.table = { L: num(p.table.L, d.table.L, 100), W: num(p.table.W, d.table.W, 100), Z: num(p.table.Z, d.table.Z, 10) };
+  d.magSlots = Math.round(num(p.magSlots, d.magSlots, 1, 200));
   ["rapid", "zRapid", "safeZ", "changeSec", "flipSec", "blockSelectSec"].forEach(function (k) { d[k] = num(p[k], d[k], k === "safeZ" ? 2 : 0, 1e6); });
   d.rapid = Math.max(100, d.rapid); d.zRapid = Math.max(100, d.zRapid);
   d.feedPct = num(p.feedPct, 100, 10, 200);
@@ -53,6 +72,7 @@ function normalizeProfile(p) {
   [["drill", ["rpm", "plunge"]], ["route", ["rpm", "feed", "plunge", "stepDown", "stepOver"]], ["hdrill", ["rpm", "feed", "standoff"]], ["disc", ["rpm", "feed", "plunge"]], ["magazine", ["x", "pitch"]]].forEach(function (g) {
     g[1].forEach(function (k) { var v = p[g[0]] && p[g[0]][k]; d[g[0]][k] = num(v, d[g[0]][k], k === "x" ? -1e5 : (k === "stepOver" ? 0.1 : 1), k === "stepOver" ? 1 : 1e6); });
   });
+  ["drill", "route", "hdrill", "disc"].forEach(function (g) { d[g].rpm = Math.min(d.rpmMax, Math.max(d.rpmMin, d[g].rpm)); });
   if (Array.isArray(p.tools)) d.tools.forEach(function (t) { var q = p.tools.filter(function (x) { return x && x.id === t.id; })[0]; if (q) { if (q.on === false) t.on = false; if (isFinite(q.dia) && q.dia > 0) t.dia = +q.dia; } });
   if (p.name) d.name = String(p.name).slice(0, 80);
   return d;
@@ -109,7 +129,7 @@ function Builder(P, panel) {
 function plan(piece, profile, opts) {
   opts = opts || {};
   var P = normalizeProfile(profile); if (opts.feedPct !== undefined) P.feedPct = num(opts.feedPct, P.feedPct, 10, 200);
-  var S = { ok: false, mode: "plan", panel: null, setups: [], tools: [], steps: [], segs: [], marks: [], total: 0, time: null, stats: null, warnings: [], notes: [], profile: P };
+  var S = { ok: false, mode: "plan", panel: null, setups: [], tools: [], steps: [], jobs: [], segs: [], marks: [], total: 0, time: null, stats: null, warnings: [], notes: [], profile: P };
   if (!piece || !isFinite(piece.length) || !isFinite(piece.width) || !isFinite(piece.thickness) || piece.length <= 0 || piece.width <= 0 || piece.thickness <= 0) { S.notes.push({ code: "noDims", a: [] }); return S; }
   var L = +piece.length, W = +piece.width, T = +piece.thickness;
   S.ok = true; S.panel = { L: L, W: W, T: T };
@@ -272,6 +292,7 @@ function plan(piece, profile, opts) {
     ensureTool(j.tool, stepIdx);
     B.stepIdx = stepIdx; B.tool = j.tool.id; B.setup = j.setup;
     var st = { i: stepIdx, t: j.kind, op: j.op, setup: j.setup, tool: j.tool.id, t0: B.t, face: j.face, label: j.label || null };
+    S.jobs.push({ kind: j.kind, op: j.op, setup: j.setup, tool: j.tool.id, toolDia: j.tool.dia, toolKind: j.tool.kind, label: j.label || null, face: j.face, depth: j.depth, through: !!j.through, x: j.x, y: j.y, dia: j.dia, strokes: j.strokes ? j.strokes.map(function (q) { return q.pts.map(function (r) { return [r[0], r[1]]; }); }) : null, missing: !!j.tool.missing });
     var stat = statOf(j.tool); stat.uses++; if (stat.first < 0) stat.first = S.steps.length;
     var t0 = B.t;
     if (j.kind === "bore") {
@@ -331,6 +352,8 @@ function plan(piece, profile, opts) {
     st.t1 = B.t; stat.time += st.t1 - t0; S.steps.push(st); stepNo++;
   });
   if (!ordered.length) S.notes.push({ code: "none", a: [] });
+  if (usedTools.length > P.magSlots) warn("magFull", [usedTools.length, P.magSlots]);
+  if (P.table && !((L <= P.table.L + 0.5 && W <= P.table.W + 0.5) || (L <= P.table.W + 0.5 && W <= P.table.L + 0.5))) warn("tableBig", [L, W, P.table.L, P.table.W]);
 
   /* ---- 4. rezultate ---- */
   S.segs = B.segs; S.total = B.t;
@@ -383,5 +406,5 @@ function fromCix(model) {
   return out;
 }
 
-root.EBCncPlan = { DEFAULT_PROFILE: DEFAULT_PROFILE, normalizeProfile: normalizeProfile, plan: plan, toolAt: toolAt, fromCix: fromCix, offsetPoly: offsetPoly };
+root.EBCncPlan = { MACHINES: MACHINES, DEFAULT_PROFILE: DEFAULT_PROFILE, normalizeProfile: normalizeProfile, plan: plan, toolAt: toolAt, fromCix: fromCix, offsetPoly: offsetPoly };
 })(typeof globalThis !== "undefined" ? globalThis : this);

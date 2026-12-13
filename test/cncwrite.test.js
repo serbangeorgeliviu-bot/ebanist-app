@@ -57,3 +57,26 @@ test("străpungere: avertisment că TTP/#1001 sunt deduse; .cix: DP = grosime", 
   const t = R.parseTcn(W.toTcn(p).text); assert.strictEqual(t.ops[0].depth, 8);
 });
 test("piesă fără dimensiuni → nimic scris", () => { assert.strictEqual(W.toCix({}).text, ""); assert.strictEqual(W.toTcn(null).text, ""); });
+
+/* ---- D-215: toCixPlan (din plan) ---- */
+{
+  const T2 = require("node:test"), A2 = require("node:assert/strict");
+  require("../app/ebanist-cncplan.js"); require("../app/ebanist-cncsim.js"); require("../app/ebanist-cncread.js"); require("../app/ebanist-cncwrite.js");
+  const Pl = globalThis.EBCncPlan, Wr = globalThis.EBCncWrite, Rd = globalThis.EBCncRead;
+  const pc = { length: 600, width: 400, thickness: 18, operations: [
+    { id: "d1", type: "drill", face: 5, x: 37, y: 37, dia: 5, depth: 13 }, { id: "d2", type: "drill", face: 5, x: 100, y: 100, dia: 8, depth: 18, through: true },
+    { id: "g1", type: "groove", face: 5, from: { x: 50, y: 200 }, to: { x: 550, y: 200 }, width: 6, depth: 8 },
+    { id: "m1", type: "mill", face: 5, shape: "rect", x: 300, y: 300, w: 80, d: 60, depth: 10 },
+    { id: "e1", type: "drill", face: 1, x: 100, y: 0, z: 9, dia: 8, depth: 20 }, { id: "f6", type: "drill", face: 6, x: 80, y: 80, dia: 5, depth: 10 } ] };
+  T2("toCixPlan: găuri + canal + buzunar scrise, cant și fața 6 nescrise cu motiv", () => {
+    const S = Pl.plan(pc, null), w = Wr.toCixPlan(S);
+    A2.equal(w.skipped.length, 2); A2.ok(/NAME=ROUT/.test(w.text) && /NAME=BG/.test(w.text) && /VALUE="Groove"/.test(w.text) && /VALUE="Inner Tooling"/.test(w.text));
+    const M = Rd.parse(w.text); A2.ok(M.ok, JSON.stringify(M.errors));
+    A2.equal(M.ops.filter(o => o.kind === "bore").length, 2); A2.ok(M.ops.filter(o => o.kind === "route").length >= 2);
+    A2.equal(M.piece.L, 600); A2.equal(M.piece.W, 400);
+  });
+  T2("toCixPlan: determinist și fără plan → text gol", () => {
+    const S = Pl.plan(pc, null); A2.equal(Wr.toCixPlan(S).text, Wr.toCixPlan(Pl.plan(pc, null)).text);
+    A2.equal(Wr.toCixPlan({ ok: false }).text, "");
+  });
+}

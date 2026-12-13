@@ -37,6 +37,49 @@ function toCix(piece) {
   return { text: t, written: s.w.length, skipped: s.sk, warnings: warnings };
 }
 
+/* Din PLAN (ebanist-cncplan.js): găuri + traseele frezelor, în ordinea programului. Scrie numai forme văzute în cele 70 de `.cix` PolyBoard:
+   BG SIDE=0; ROUT cu SIDE=0, Z=0, THR=NO, TTP=103, TCL=1, DP, strat „Groove”/„Inner Tooling”, apoi START_POINT / LINE_EP / ENDPATH.
+   Alegeri ale noastre (neobservate ca atare, de verificat pe Rover): traseul e al AXEI sculei (CRC=0, TIN/TOU=0, DIA = scula din plan), deci nu depindem
+   de sensul compensării; contururile de nesting au stratul „Outline” (numele stratului e text liber); trecerea prin material = DP = grosime + 0,8 cu THR=NO.
+   NU se scriu: fața 6, găuri/lamele pe canturi (SIDE 1–4 neobservat), scule lipsă din profil. */
+var LAYER = { slot: "Groove", groove: "Groove", gola: "Groove", cutout: "Inner Tooling", inner: "Inner Tooling", file: "Inner Tooling", contour: "Outline" };
+function toCixPlan(S) {
+  if (!S || !S.ok || !S.panel) return { text: "", written: 0, skipped: [], warnings: ["plan fără piesă"] };
+  var P = S.panel, t = "", w = 0, sk = [], warnings = [], th = false, outline = false;
+  t += "BEGIN ID CID3\n\tREL= 5.0\nEND ID\n\nBEGIN MAINDATA\n\tLPX=" + f(P.L) + "\n\tLPY=" + f(P.W) + "\n\tLPZ=" + f(P.T) + "\n\tORLST=\"1\"\nEND MAINDATA\n\nBEGIN VB\n\tVBLINE=\"\"\nEND VB\n\n";
+  (S.jobs || []).forEach(function (j) {
+    var id = "op" + j.op;
+    if (j.missing) { sk.push({ id: id, why: "fără sculă în profil" }); return; }
+    if (j.setup !== 1) { sk.push({ id: id, why: "fața 6 (după întoarcere) nescrisă" }); return; }
+    if (j.kind === "ebore" || j.kind === "eslot") { sk.push({ id: id, why: "operație pe cant nescrisă (SIDE 1–4 neobservat)" }); return; }
+    if (j.kind === "bore") {
+      if (j.through) th = true;
+      t += "BEGIN MACRO\n\tNAME=BG\n\tPARAM,NAME=SIDE,VALUE=0\n\tPARAM,NAME=X,VALUE=" + f(j.x) + "\n\tPARAM,NAME=Y,VALUE=" + f(j.y) + "\n\tPARAM,NAME=Z,VALUE=0\n\tPARAM,NAME=DP,VALUE=" + f(j.through ? P.T : j.depth) +
+           "\n\tPARAM,NAME=DIA,VALUE=" + f(j.dia) + "\n\tPARAM,NAME=RTY,VALUE=rpNO\n\tPARAM,NAME=AZ,VALUE=0\n\tPARAM,NAME=AR,VALUE=0\n\tPARAM,NAME=CKA,VALUE=azrNO\n\tPARAM,NAME=TTP,VALUE=" + (j.through ? 1 : 0) +
+           "\n\tPARAM,NAME=TCL,VALUE=0\n\tPARAM,NAME=LAY,VALUE=\"Drilling\"\nEND MACRO\n\n";
+      w++; return;
+    }
+    if (j.kind === "route" && j.strokes) {
+      var lay = LAYER[j.label] || "Inner Tooling"; if (lay === "Outline") outline = true;
+      j.strokes.forEach(function (pts) {
+        if (!pts || pts.length < 2) return;
+        t += "BEGIN MACRO\n\tNAME=ROUT\n\tPARAM,NAME=SIDE,VALUE=0\n\tPARAM,NAME=Z,VALUE=0\n\tPARAM,NAME=DP,VALUE=" + f(j.depth) + "\n\tPARAM,NAME=ZS,VALUE=0\n\tPARAM,NAME=ZE,VALUE=0\n\tPARAM,NAME=THR,VALUE=NO\n\tPARAM,NAME=TTP,VALUE=103\n\tPARAM,NAME=TCL,VALUE=1\n\tPARAM,NAME=CRC,VALUE=0\n\tPARAM,NAME=TIN,VALUE=0\n\tPARAM,NAME=AIN,VALUE=0\n\tPARAM,NAME=TOU,VALUE=0\n\tPARAM,NAME=AOU,VALUE=0\n\tPARAM,NAME=DIA,VALUE=" + f(j.toolDia) + "\n\tPARAM,NAME=LAY,VALUE=\"" + lay + "\"\nEND MACRO\n\n";
+        t += "BEGIN MACRO\n\tNAME=START_POINT\n\tPARAM,NAME=X,VALUE=" + f(pts[0][0]) + "\n\tPARAM,NAME=Y,VALUE=" + f(pts[0][1]) + "\n\tPARAM,NAME=Z,VALUE=0\nEND MACRO\n\n";
+        for (var i = 1; i < pts.length; i++) t += "BEGIN MACRO\n\tNAME=LINE_EP\n\tPARAM,NAME=XE,VALUE=" + f(pts[i][0]) + "\n\tPARAM,NAME=YE,VALUE=" + f(pts[i][1]) + "\n\tPARAM,NAME=ZS,VALUE=0\n\tPARAM,NAME=ZE,VALUE=0\nEND MACRO\n\n";
+        t += "BEGIN MACRO\n\tNAME=ENDPATH\nEND MACRO\n\n";
+      });
+      if (j.through) th = true;
+      w++; return;
+    }
+    sk.push({ id: id, why: "operație „" + j.kind + "” nescrisă" });
+  });
+  warnings.push("traseele sunt ale axei sculei (CRC=0), cu DIA din profilul mașinii; neverificat pe mașină");
+  if (th) warnings.push(DEDUCED);
+  if (outline) warnings.push("stratul „Outline” pentru conturul pieselor e ales de noi (neobservat în fișiere reale)");
+  if (sk.length) warnings.push(sk.length + " operații nescrise");
+  return { text: t, written: w, skipped: sk, warnings: warnings };
+}
+
 function toTcn(piece) {
   if (!valid(piece)) return { text: "", written: 0, skipped: [], warnings: ["piesă fără dimensiuni"] };
   var s = split(piece), warnings = [], th = false, i = 0;
@@ -52,5 +95,5 @@ function toTcn(piece) {
   return { text: t, written: s.w.length, skipped: s.sk, warnings: warnings };
 }
 
-root.EBCncWrite = { toCix: toCix, toTcn: toTcn };
+root.EBCncWrite = { toCix: toCix, toTcn: toTcn, toCixPlan: toCixPlan };
 })(typeof globalThis !== "undefined" ? globalThis : this);
