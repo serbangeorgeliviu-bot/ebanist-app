@@ -16452,6 +16452,8 @@ function cncRenderMach(){
    +'<div class="mini" style="margin:-2px 0 8px">'+esc(cncFill("cnTableInfo",[P.table.L,P.table.W,P.table.Z,P.magSlots]))+'</div>'
    +'<label class="cnc-f"><span>'+esc(ts("cnFeedPct"))+'</span><input type="number" data-pf="feedPct" min="10" max="200" step="5" value="'+P.feedPct+'"></label>'
    +'<label class="cnc-f"><span>'+esc(ts("cnDrillMode"))+'</span><select data-pf="drillMode"><option value="magazine"'+(P.drillMode==="magazine"?" selected":"")+'>'+esc(ts("cnDrillMag"))+'</option><option value="block"'+(P.drillMode==="block"?" selected":"")+'>'+esc(ts("cnDrillBlk"))+'</option></select></label>'
+   +num("spoil",ts("cnSpoil"),P.spoil,0.5)+num("smallMin",ts("cnSmallMin"),P.smallMin,10)
+   +'<label class="cnc-f" style="grid-column:1/-1"><span>'+esc(ts("cnClamps"))+'</span><textarea id="cncClamps" rows="3" style="width:100%;font:12px monospace">'+esc((P.clamps||[]).map(c=>[c.x,c.y,c.w,c.d,c.h].join(",")).join("\n"))+'</textarea></label>'
    +num("rapid",ts("cnRapid"),P.rapid,500)+num("route.feed",ts("cnFeedR"),P.route.feed,100)+num("drill.plunge",ts("cnPlungeD"),P.drill.plunge,100)
    +num("route.rpm",ts("cnRpmR"),P.route.rpm,500)+num("drill.rpm",ts("cnRpmD"),P.drill.rpm,500)+num("changeSec",ts("cnChgSec"),P.changeSec,1)+num("flipSec",ts("cnFlipSec"),P.flipSec,1);
   h+='<h4 class="cnc-h4">'+esc(ts("cnMagH"))+'</h4><div class="cnc-tools">'+P.tools.map(x=>'<label class="cnc-chip"><input type="checkbox" data-tool="'+x.id+'"'+(x.on!==false?" checked":"")+'><span>'+esc(x.id)+' Ø'+x.dia+'</span></label>').join("")+'</div>';
@@ -16464,6 +16466,7 @@ function cncRenderMach(){
     if(k.length===2) P[k[0]][k[1]]=v; else P[k[0]]=v;
     CNC.prof=EBCncPlan.normalizeProfile(P); cncSaveProf(); cncReplan();
   });
+  $("cncClamps").onchange=()=>{ P.clamps=$("cncClamps").value.split("\n").map(l=>l.split(/[,;\s]+/).filter(Boolean).map(Number)).filter(a=>a.length>=4&&a.every(isFinite)).map(a=>({x:a[0],y:a[1],w:a[2],d:a[3],h:a[4]||50})); CNC.prof=EBCncPlan.normalizeProfile(P); cncSaveProf(); cncReplan(); };
   el.querySelectorAll("[data-tool]").forEach(i=>i.onchange=()=>{ P.tools.forEach(x=>{ if(x.id===i.dataset.tool) x.on=i.checked; }); CNC.prof=EBCncPlan.normalizeProfile(P); cncSaveProf(); cncReplan(); });
   $("cncReset").onclick=()=>{ CNC.prof=EBCncPlan.normalizeProfile(null); cncSaveProf(); cncRenderMach(); cncReplan(); };
 }
@@ -21958,12 +21961,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.139.0"; /* APP_VER-MARKER */
+const APP_VER="5.140.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v335";
+const SW_CACHE="ebanist-v336";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

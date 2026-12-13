@@ -19,6 +19,7 @@ var DEFAULT_PROFILE = {
   id: "rover-bft", name: "Biesse Rover B FT (2231)", est: true, machine: "rover-bft",
   table: { L: 3100, W: 2205, Z: 250 }, rpmMin: 1000, rpmMax: 24000, magSlots: 16,
   rapid: 85000, zRapid: 35000, safeZ: 20,
+  spoil: 3, smallMin: 150, clamps: [],            /* ipoteze: adâncimea maximă în placa de sacrificiu (mm), latura sub care o piesă fără punți e riscantă (mm), cleme/ventuze {x,y,w,d,h} (mm; goală = nu se verifică) */
   changeSec: 8, flipSec: 30, blockSelectSec: 0.6,
   drillMode: "magazine",                       /* "magazine": schimb de sculă la fiecare diametru · "block": bloc de burghie, fără schimb */
   feedPct: 100,
@@ -68,6 +69,8 @@ function normalizeProfile(p) {
   ["rapid", "zRapid", "safeZ", "changeSec", "flipSec", "blockSelectSec"].forEach(function (k) { d[k] = num(p[k], d[k], k === "safeZ" ? 2 : 0, 1e6); });
   d.rapid = Math.max(100, d.rapid); d.zRapid = Math.max(100, d.zRapid);
   d.feedPct = num(p.feedPct, 100, 10, 200);
+  d.spoil = num(p.spoil, d.spoil, 0, 50); d.smallMin = num(p.smallMin, d.smallMin, 0, 1000);
+  d.clamps = Array.isArray(p.clamps) ? p.clamps.map(function (c) { return c && isFinite(c.x) && isFinite(c.y) && c.w > 0 && c.d > 0 ? { x: +c.x, y: +c.y, w: +c.w, d: +c.d, h: isFinite(c.h) && c.h > 0 ? +c.h : 50 } : null; }).filter(Boolean).slice(0, 60) : d.clamps.slice();
   d.drillMode = p.drillMode === "block" ? "block" : "magazine";
   [["drill", ["rpm", "plunge"]], ["route", ["rpm", "feed", "plunge", "stepDown", "stepOver"]], ["hdrill", ["rpm", "feed", "standoff"]], ["disc", ["rpm", "feed", "plunge"]], ["magazine", ["x", "pitch"]]].forEach(function (g) {
     g[1].forEach(function (k) { var v = p[g[0]] && p[g[0]][k]; d[g[0]][k] = num(v, d[g[0]][k], k === "x" ? -1e5 : (k === "stepOver" ? 0.1 : 1), k === "stepOver" ? 1 : 1e6); });
@@ -396,6 +399,29 @@ function plan(piece, profile, opts) {
   tm.total = S.total; S.time = tm;
   S.stats = { tools: rows.length, changes: changes, selects: selects, holes: holes, edgeHoles: eholes, cutLen: cutLen, setups: S.setups.length, steps: S.steps.length, tabs: ordered.reduce(function (t, q) { return t + (q.tabs && q.tabSpec ? Object.keys(q.tabs).length : 0); }, 0) };
   S.mag = { x: mg.x, pitch: mg.pitch, n: usedTools.length, slots: rows.map(function (r) { return { id: r.id, slot: Math.max(0, r.slot), kind: r.kind, dia: r.dia, profile: r.profile || null, y: W / 2 + (Math.max(0, r.slot) - (usedTools.length - 1) / 2) * mg.pitch }; }) };
+  /* ---- verificări de coliziune de bază (D-218): cleme, placa de sacrificiu, masa, piese mici fără punți. NU e CSG: scula e un cilindru de rază dia/2, panoul un paralelipiped. ---- */
+  (function () {
+    var diaOf = {}; P.tools.forEach(function (q) { diaOf[q.id] = q.dia; });
+    var tw = P.table ? ((L <= P.table.L + 0.5 && W <= P.table.W + 0.5) ? [P.table.L, P.table.W] : [P.table.W, P.table.L]) : null;
+    var segRectDist = function (a, b, c) {
+      var dx = b[0] - a[0], dy = b[1] - a[1], best = Infinity, n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 5));
+      for (var i = 0; i <= n; i++) { var x = a[0] + dx * i / n, y = a[1] + dy * i / n, ex = Math.max(c.x - x, 0, x - (c.x + c.w)), ey = Math.max(c.y - y, 0, y - (c.y + c.d)); best = Math.min(best, Math.hypot(ex, ey)); }
+      return best;
+    };
+    var hit = {}, outT = false;
+    S.segs.forEach(function (sg) {
+      if (sg.k !== "cut" && sg.k !== "plunge") return;
+      var r = (diaOf[sg.tool] || 0) / 2, zmin = Math.min(sg.a[2], sg.b[2]);
+      (P.clamps || []).forEach(function (c, ci) { if (zmin < -T + c.h && segRectDist(sg.a, sg.b, c) < r - 1e-6) { var hk = hit[ci] || (hit[ci] = { c: ci + 1, st: {} }); hk.st[sg.step] = 1; } });
+      if (tw && !outT && sg.k === "cut" && !sg.link && (Math.min(sg.a[0], sg.b[0]) < -20 || Math.max(sg.a[0], sg.b[0]) > tw[0] + 20 || Math.min(sg.a[1], sg.b[1]) < -20 || Math.max(sg.a[1], sg.b[1]) > tw[1] + 20)) outT = true;   /* axa sculei față de masă, cu 20 mm toleranță (poziția panoului pe masă nu se știe; panoul prea mare e avertizat separat: tableBig) */
+    });
+    Object.keys(hit).forEach(function (k) { warn("clampHit", [hit[k].c, Object.keys(hit[k].st).length]); });
+    if (outT) warn("outTable", [tw[0], tw[1]]);
+    S.jobs.forEach(function (j) {
+      if (j.through && j.depth - T > P.spoil + 1e-6) warn("spoilDeep", [+(j.depth - T).toFixed(1), P.spoil]);
+      if (j.label === "contour" && !j.tabs && j.area > 0 && j.area < 2 * P.smallMin * P.smallMin) warn("smallNoTab", [Math.round(Math.sqrt(j.area)), P.smallMin]);
+    });
+  })();
   Object.keys(missing).forEach(function (k) { /* sculele lipsă rămân în tabel, marcate */ });
   delete S._wk;
   if (P.est) S.notes.push({ code: "est", a: [] });

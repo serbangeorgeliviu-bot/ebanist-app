@@ -5,6 +5,13 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.140.0 — 13 decembrie 2026
+
+**Simulator CNC: verificări de coliziune de bază (D-218).**
+- Planificatorul avertizează: scula peste o clemă/ventuză definită în profil (`clamps`, x,y,l,a,h; listă goală = nu se verifică), tăiere prin placă mai adâncă decât `spoil` (implicit 3 mm), traseu la peste 20 mm în afara mesei, piesă mică (sub ~150 mm) fără punți.
+- Câmpuri noi în cardul Mașină: „Sacrificiu max”, „Piesă mică sub”, lista de cleme.
+- Nu e CSG: scula e un cilindru, panoul un bloc; portscula și axul nu se verifică. Valorile implicite (3 mm, 150 mm) sunt ipoteze.
+
 ## 5.139.0 — 13 decembrie 2026
 
 **Simulator CNC: punți (tabs) și ordinea de tăiere (D-217).**

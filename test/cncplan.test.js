@@ -157,3 +157,22 @@ test("operație necunoscută: avertisment, restul rămâne", () => {
   const S = P.plan(piece([dr("a", 50, 32, 8, 12), { id: "z", type: "ceva", face: 5 }]));
   assert.equal(S.stats.holes, 1); assert.ok(S.warnings.some(w => w.code === "unknown" && w.a[0] === "ceva"));
 });
+test("coliziuni de bază: clemă sub traseu, placa de sacrificiu, masă, piesă mică fără punți", () => {
+  const pc = (ops, L, W) => ({ length: L || 600, width: W || 300, thickness: 18, operations: ops });
+  const contour = [{ id: "c", type: "contour", face: 5, pts: [[0, 0], [600, 0], [600, 300], [0, 300], [0, 0]], rect: true, toolDia: 8 }];
+  const codes = S => S.warnings.map(w => w.code);
+  /* fără cleme definite nu se verifică nimic */
+  assert.ok(!codes(P.plan(pc(contour), null)).includes("clampHit"));
+  /* clemă înaltă de 50 mm sub traseul conturului = coliziune; clemă departe = nu */
+  const near = P.normalizeProfile({ clamps: [{ x: 280, y: -10, w: 60, d: 40, h: 50 }] }), far = P.normalizeProfile({ clamps: [{ x: 280, y: 500, w: 60, d: 40, h: 50 }] });
+  assert.ok(codes(P.plan(pc(contour), near)).includes("clampHit")); assert.ok(!codes(P.plan(pc(contour), far)).includes("clampHit"));
+  /* clemă joasă (sub adâncimea de tăiere nu e cazul: tăierea trece de placă) — o clemă de 0,5 mm înălțime tot e atinsă de o tăiere prin placă */
+  /* sacrificiu: toleranță mică => străpungere prea adâncă */
+  assert.ok(codes(P.plan(pc(contour), P.normalizeProfile({ spoil: 0.5 }))).includes("spoilDeep")); assert.ok(!codes(P.plan(pc(contour), null)).includes("spoilDeep"));
+  /* masă mică: traseul iese din masă */
+  assert.ok(codes(P.plan(pc(contour), P.normalizeProfile({ table: { L: 500, W: 300, Z: 250 } }))).includes("outTable"));
+  assert.ok(!codes(P.plan(pc(contour), null)).includes("outTable"));
+  /* piesă mică fără punți */
+  const small = [{ id: "c", type: "contour", face: 5, pts: [[0, 0], [100, 0], [100, 80], [0, 80], [0, 0]], rect: true, toolDia: 8 }];
+  assert.ok(codes(P.plan(pc(small, 100, 80), null)).includes("smallNoTab")); assert.ok(!codes(P.plan(pc(contour), null)).includes("smallNoTab"));
+});
