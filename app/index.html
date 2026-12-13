@@ -2613,6 +2613,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
         <div class="cnc-card"><h3 data-i="cnProgH">Program</h3><div id="cncProg" class="cnc-scroll" style="max-height:38vh"></div></div>
         <div class="cnc-card"><h3 data-i="cnMachH">Mașină</h3><div id="cncMach"></div></div>
         <div class="cnc-card cncExp">
+          <label class="cnc-f" style="flex:1 1 100%"><input type="checkbox" id="cncHyp"> <span data-i="cnHyp">Export cu ipoteze: canturi + fața 6</span></label>
           <button class="btn red" id="cncCix" data-i="cnExpCix">Descarcă .cix</button>
           <button class="btn" id="cncTcn" data-i="cnExpTcn">Descarcă .tcn</button>
           <button class="btn" id="cncZip" data-i="cnExpAll">Toate .cix (zip)</button>
@@ -16545,25 +16546,26 @@ async function cncEnter(){
 function cncStop(){ if(CNC.view){ CNC.view.pause(); CNC.view.setActive(false); const b=document.getElementById("cncPl"); if(b) b.textContent="▶"; } }
 function cncDownload(name,text,mime){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:mime||"text/plain"})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
 function cncPlanOf(i){ const r=CNC.rows[i]; return r?EBCncPlan.plan(r.pc,cncProfile()):null; }
+function cncHypOpts(){ const on=!!($("cncHyp")&&$("cncHyp").checked); return {face6:on,edges:on}; }
 function cncExport(kind){
   if(!entOn()) return;
   if(typeof exportAllowed==="function"&&!exportAllowed()) return;
   if(CNC.mode==="sheet"){
     if(kind!=="cix"){ toast(ts("cnNestNoExp")); return; }
-    const R=CNC.nest; if(!R||!R.plans[CNC.curSheet]) return; const sh=R.sheets[CNC.curSheet], w=EBCncWrite.toCixPlan(R.plans[CNC.curSheet].S);
+    const R=CNC.nest; if(!R||!R.plans[CNC.curSheet]) return; const sh=R.sheets[CNC.curSheet], w=EBCncWrite.toCixPlan(R.plans[CNC.curSheet].S,cncHypOpts());
     if(!w.text||!w.written){ toast(ts("cnNoWrite")); return; }
     cncDownload(cncSafe((proj()&&proj().name||"ebanist")+"_pannello"+sh.n)+".cix",w.text); toast(w.warnings.join(" · ")); return;
   }
   if(CNC.cur<0) return;
-  const r=CNC.rows[CNC.cur], w=kind==="tcn"?EBCncWrite.toTcn(r.pc):EBCncWrite.toCixPlan(CNC.S); if(!w.text||!w.written){ toast(ts("cnNoWrite")); return; }
-  cncDownload(cncSafe(r.mod+"_"+r.name)+"."+kind,w.text); if(w.warnings&&w.warnings.length) toast(w.warnings.join(" · "));
+  const r=CNC.rows[CNC.cur], w=kind==="tcn"?EBCncWrite.toTcn(r.pc):EBCncWrite.toCixPlan(CNC.S,cncHypOpts()); if(!w.text||!w.written){ toast(ts("cnNoWrite")); return; }
+  cncDownload(cncSafe(r.mod+"_"+r.name)+"."+kind,w.text); if(kind==="cix"&&w.text6) setTimeout(()=>cncDownload(cncSafe(r.mod+"_"+r.name)+"_fata6.cix",w.text6),400); if(w.warnings&&w.warnings.length) toast(w.warnings.join(" · "));
 }
 async function cncZip(){
   if(!entOn()||!CNC.rows.length) return;
   if(typeof exportAllowed==="function"&&!exportAllowed()) return;
   try{
     const F=await import("./vendor/fflate.module.js"), files={}, used={};
-    const put=(base,S)=>{ const w=EBCncWrite.toCixPlan(S); if(!w.text||!w.written) return; let n=cncSafe(base); used[n]=(used[n]||0)+1; if(used[n]>1) n+="_"+used[n]; files[n+".cix"]=F.strToU8(w.text); };
+    const put=(base,S)=>{ const w=EBCncWrite.toCixPlan(S,cncHypOpts()); if(!w.text||!w.written) return; let n=cncSafe(base); used[n]=(used[n]||0)+1; if(used[n]>1) n+="_"+used[n]; files[n+".cix"]=F.strToU8(w.text); if(w.text6) files[n+"_fata6.cix"]=F.strToU8(w.text6); };
     if(CNC.mode==="sheet"&&CNC.nest) CNC.nest.plans.forEach((x,i)=>put("pannello"+(i+1),x.S));
     else CNC.rows.forEach((r,i)=>put((i+1)+"_"+r.mod+"_"+r.name,EBCncPlan.plan(r.pc,cncProfile())));
     if(!Object.keys(files).length){ toast(ts("cnNoWrite")); return; }
@@ -21961,12 +21963,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.141.0"; /* APP_VER-MARKER */
+const APP_VER="5.142.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v337";
+const SW_CACHE="ebanist-v338";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

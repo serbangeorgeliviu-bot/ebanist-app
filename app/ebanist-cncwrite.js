@@ -43,33 +43,48 @@ function toCix(piece) {
    de sensul compensării; contururile de nesting au stratul „Outline” (numele stratului e text liber); trecerea prin material = DP = grosime + 0,8 cu THR=NO.
    NU se scriu: fața 6, găuri/lamele pe canturi (SIDE 1–4 neobservat), scule lipsă din profil. */
 var LAYER = { slot: "Groove", groove: "Groove", gola: "Groove", cutout: "Inner Tooling", inner: "Inner Tooling", file: "Inner Tooling", contour: "Outline" };
-function toCixPlan(S) {
+/* opts (ambele implicit false = comportamentul de dinainte):
+   • face6 — operațiile fazei 2 (fața 6, după întoarcere) se scriu într-un AL DOILEA program `text6`, tot cu SIDE=0 (formă observată), pe piesa întoarsă;
+     axa de întoarcere (Y → W−Y) e convenția planificatorului, nu a mașinii; programul 2 nu e legat de primul decât prin nume;
+   • edges — găuri pe cant ca `BG` cu SIDE=1..4 (fața din Modelul de Operații): IPOTEZĂ; valorile SIDE 1–4, sensul X/Y/Z și Z față de fața de jos nu apar în niciun fișier văzut. */
+function toCixPlan(S, opts) {
+  opts = opts || {};
   if (!S || !S.ok || !S.panel) return { text: "", written: 0, skipped: [], warnings: ["plan fără piesă"] };
-  var P = S.panel, t = "", w = 0, sk = [], warnings = [], th = false, outline = false;
-  t += "BEGIN ID CID3\n\tREL= 5.0\nEND ID\n\nBEGIN MAINDATA\n\tLPX=" + f(P.L) + "\n\tLPY=" + f(P.W) + "\n\tLPZ=" + f(P.T) + "\n\tORLST=\"1\"\nEND MAINDATA\n\nBEGIN VB\n\tVBLINE=\"\"\nEND VB\n\n";
+  var P = S.panel, t = "", w = 0, sk = [], warnings = [], th = false, outline = false, t6 = "", w6 = 0, edgeW = 0;
+  var HDR = "BEGIN ID CID3\n\tREL= 5.0\nEND ID\n\nBEGIN MAINDATA\n\tLPX=" + f(P.L) + "\n\tLPY=" + f(P.W) + "\n\tLPZ=" + f(P.T) + "\n\tORLST=\"1\"\nEND MAINDATA\n\nBEGIN VB\n\tVBLINE=\"\"\nEND VB\n\n";
+  t = HDR;
   (S.jobs || []).forEach(function (j) {
-    var id = "op" + j.op;
+    var id = "op" + j.op, to6 = false, b = "", fl = function () { if (to6) { t6 += b; w6++; } else { t += b; w++; } };
     if (j.missing) { sk.push({ id: id, why: "fără sculă în profil" }); return; }
-    if (j.setup !== 1) { sk.push({ id: id, why: "fața 6 (după întoarcere) nescrisă" }); return; }
+    if (j.setup !== 1) {
+      if (!opts.face6) { sk.push({ id: id, why: "fața 6 (după întoarcere) nescrisă" }); return; }
+      if (j.kind === "ebore" || j.kind === "eslot") { sk.push({ id: id, why: "operație pe cant nescrisă (SIDE 1–4 neobservat)" }); return; }
+      to6 = true; if (!t6) t6 = HDR;
+    }
+    if (j.kind === "ebore" && opts.edges && j.face >= 1 && j.face <= 4 && j.setup === 1) {
+      b += "BEGIN MACRO\n\tNAME=BG\n\tPARAM,NAME=SIDE,VALUE=" + j.face + "\n\tPARAM,NAME=X,VALUE=" + f(j.mouth[0]) + "\n\tPARAM,NAME=Y,VALUE=" + f(j.mouth[1]) + "\n\tPARAM,NAME=Z,VALUE=" + f(j.z + P.T) + "\n\tPARAM,NAME=DP,VALUE=" + f(j.depth) +
+           "\n\tPARAM,NAME=DIA,VALUE=" + f(j.dia) + "\n\tPARAM,NAME=RTY,VALUE=rpNO\n\tPARAM,NAME=AZ,VALUE=0\n\tPARAM,NAME=AR,VALUE=0\n\tPARAM,NAME=CKA,VALUE=azrNO\n\tPARAM,NAME=TTP,VALUE=0\n\tPARAM,NAME=TCL,VALUE=0\n\tPARAM,NAME=LAY,VALUE=\"Drilling\"\nEND MACRO\n\n";
+      edgeW++; fl(); return;
+    }
     if (j.kind === "ebore" || j.kind === "eslot") { sk.push({ id: id, why: "operație pe cant nescrisă (SIDE 1–4 neobservat)" }); return; }
     if (j.kind === "bore") {
       if (j.through) th = true;
-      t += "BEGIN MACRO\n\tNAME=BG\n\tPARAM,NAME=SIDE,VALUE=0\n\tPARAM,NAME=X,VALUE=" + f(j.x) + "\n\tPARAM,NAME=Y,VALUE=" + f(j.y) + "\n\tPARAM,NAME=Z,VALUE=0\n\tPARAM,NAME=DP,VALUE=" + f(j.through ? P.T : j.depth) +
+      b += "BEGIN MACRO\n\tNAME=BG\n\tPARAM,NAME=SIDE,VALUE=0\n\tPARAM,NAME=X,VALUE=" + f(j.x) + "\n\tPARAM,NAME=Y,VALUE=" + f(j.y) + "\n\tPARAM,NAME=Z,VALUE=0\n\tPARAM,NAME=DP,VALUE=" + f(j.through ? P.T : j.depth) +
            "\n\tPARAM,NAME=DIA,VALUE=" + f(j.dia) + "\n\tPARAM,NAME=RTY,VALUE=rpNO\n\tPARAM,NAME=AZ,VALUE=0\n\tPARAM,NAME=AR,VALUE=0\n\tPARAM,NAME=CKA,VALUE=azrNO\n\tPARAM,NAME=TTP,VALUE=" + (j.through ? 1 : 0) +
            "\n\tPARAM,NAME=TCL,VALUE=0\n\tPARAM,NAME=LAY,VALUE=\"Drilling\"\nEND MACRO\n\n";
-      w++; return;
+      fl(); return;
     }
     if (j.kind === "route" && j.strokes) {
       var lay = LAYER[j.label] || "Inner Tooling"; if (lay === "Outline") outline = true;
       j.strokes.forEach(function (pts) {
         if (!pts || pts.length < 2) return;
-        t += "BEGIN MACRO\n\tNAME=ROUT\n\tPARAM,NAME=SIDE,VALUE=0\n\tPARAM,NAME=Z,VALUE=0\n\tPARAM,NAME=DP,VALUE=" + f(j.depth) + "\n\tPARAM,NAME=ZS,VALUE=0\n\tPARAM,NAME=ZE,VALUE=0\n\tPARAM,NAME=THR,VALUE=NO\n\tPARAM,NAME=TTP,VALUE=103\n\tPARAM,NAME=TCL,VALUE=1\n\tPARAM,NAME=CRC,VALUE=0\n\tPARAM,NAME=TIN,VALUE=0\n\tPARAM,NAME=AIN,VALUE=0\n\tPARAM,NAME=TOU,VALUE=0\n\tPARAM,NAME=AOU,VALUE=0\n\tPARAM,NAME=DIA,VALUE=" + f(j.toolDia) + "\n\tPARAM,NAME=LAY,VALUE=\"" + lay + "\"\nEND MACRO\n\n";
-        t += "BEGIN MACRO\n\tNAME=START_POINT\n\tPARAM,NAME=X,VALUE=" + f(pts[0][0]) + "\n\tPARAM,NAME=Y,VALUE=" + f(pts[0][1]) + "\n\tPARAM,NAME=Z,VALUE=0\nEND MACRO\n\n";
-        for (var i = 1; i < pts.length; i++) t += "BEGIN MACRO\n\tNAME=LINE_EP\n\tPARAM,NAME=XE,VALUE=" + f(pts[i][0]) + "\n\tPARAM,NAME=YE,VALUE=" + f(pts[i][1]) + "\n\tPARAM,NAME=ZS,VALUE=0\n\tPARAM,NAME=ZE,VALUE=0\nEND MACRO\n\n";
-        t += "BEGIN MACRO\n\tNAME=ENDPATH\nEND MACRO\n\n";
+        b += "BEGIN MACRO\n\tNAME=ROUT\n\tPARAM,NAME=SIDE,VALUE=0\n\tPARAM,NAME=Z,VALUE=0\n\tPARAM,NAME=DP,VALUE=" + f(j.depth) + "\n\tPARAM,NAME=ZS,VALUE=0\n\tPARAM,NAME=ZE,VALUE=0\n\tPARAM,NAME=THR,VALUE=NO\n\tPARAM,NAME=TTP,VALUE=103\n\tPARAM,NAME=TCL,VALUE=1\n\tPARAM,NAME=CRC,VALUE=0\n\tPARAM,NAME=TIN,VALUE=0\n\tPARAM,NAME=AIN,VALUE=0\n\tPARAM,NAME=TOU,VALUE=0\n\tPARAM,NAME=AOU,VALUE=0\n\tPARAM,NAME=DIA,VALUE=" + f(j.toolDia) + "\n\tPARAM,NAME=LAY,VALUE=\"" + lay + "\"\nEND MACRO\n\n";
+        b += "BEGIN MACRO\n\tNAME=START_POINT\n\tPARAM,NAME=X,VALUE=" + f(pts[0][0]) + "\n\tPARAM,NAME=Y,VALUE=" + f(pts[0][1]) + "\n\tPARAM,NAME=Z,VALUE=0\nEND MACRO\n\n";
+        for (var i = 1; i < pts.length; i++) b += "BEGIN MACRO\n\tNAME=LINE_EP\n\tPARAM,NAME=XE,VALUE=" + f(pts[i][0]) + "\n\tPARAM,NAME=YE,VALUE=" + f(pts[i][1]) + "\n\tPARAM,NAME=ZS,VALUE=0\n\tPARAM,NAME=ZE,VALUE=0\nEND MACRO\n\n";
+        b += "BEGIN MACRO\n\tNAME=ENDPATH\nEND MACRO\n\n";
       });
       if (j.through) th = true;
-      w++; return;
+      fl(); return;
     }
     sk.push({ id: id, why: "operație „" + j.kind + "” nescrisă" });
   });
@@ -77,8 +92,10 @@ function toCixPlan(S) {
   if (th) warnings.push(DEDUCED);
   if (outline) warnings.push("stratul „Outline” pentru conturul pieselor e ales de noi (neobservat în fișiere reale)");
   if (S.jobs.some(function (j) { return j.tabs > 0; })) warnings.push("punțile (tabs) NU sunt scrise: conturul din .cix e continuu pe toată grosimea, piesele se desprind; fixează-le sau taie cu punțile din programul postprocesorului");
+  if (edgeW) warnings.push("IPOTEZĂ: " + edgeW + " găuri pe cant scrise ca BG cu SIDE 1–4 (X/Y = gura găurii pe cant, Z = înălțimea de la fața de jos); convenția nu apare în niciun fișier văzut — de confruntat cu un fișier real înainte de mașină");
+  if (w6) warnings.push("fața 6: " + w6 + " operații în programul al doilea (`text6`), SIDE=0 pe piesa întoarsă; axa de întoarcere (Y → W−Y) e a planificatorului, neconfirmată pe mașină");
   if (sk.length) warnings.push(sk.length + " operații nescrise");
-  return { text: t, written: w, skipped: sk, warnings: warnings };
+  return { text: t, written: w, text6: w6 ? t6 : "", written6: w6, skipped: sk, warnings: warnings };
 }
 
 function toTcn(piece) {

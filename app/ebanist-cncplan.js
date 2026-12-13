@@ -315,7 +315,7 @@ function plan(piece, profile, opts) {
     ensureTool(j.tool, stepIdx);
     B.stepIdx = stepIdx; B.tool = j.tool.id; B.setup = j.setup;
     var st = { i: stepIdx, t: j.kind, op: j.op, setup: j.setup, tool: j.tool.id, t0: B.t, face: j.face, label: j.label || null };
-    S.jobs.push({ tabs: (j.tabs && j.tabSpec) ? Object.keys(j.tabs).length : 0, area: j.area || 0, kind: j.kind, op: j.op, setup: j.setup, tool: j.tool.id, toolDia: j.tool.dia, toolKind: j.tool.kind, label: j.label || null, face: j.face, depth: j.depth, through: !!j.through, x: j.x, y: j.y, dia: j.dia, strokes: j.strokes ? j.strokes.map(function (q) { return q.pts.map(function (r) { return [r[0], r[1]]; }); }) : null, missing: !!j.tool.missing });
+    S.jobs.push({ tabs: (j.tabs && j.tabSpec) ? Object.keys(j.tabs).length : 0, area: j.area || 0, kind: j.kind, op: j.op, setup: j.setup, tool: j.tool.id, toolDia: j.tool.dia, toolKind: j.tool.kind, label: j.label || null, face: j.face, depth: j.depth, through: !!j.through, mouth: j.mouth || null, z: j.z, x: j.x, y: j.y, dia: j.dia, strokes: j.strokes ? j.strokes.map(function (q) { return q.pts.map(function (r) { return [r[0], r[1]]; }); }) : null, missing: !!j.tool.missing });
     var stat = statOf(j.tool); stat.uses++; if (stat.first < 0) stat.first = S.steps.length;
     var t0 = B.t;
     if (j.kind === "bore") {

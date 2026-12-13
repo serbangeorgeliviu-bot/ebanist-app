@@ -5,6 +5,14 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.142.0 — 13 decembrie 2026
+
+**Export `.cix` cu ipoteze: canturi + fața 6 (D-220).**
+- Comutator opțional în fila CNC (implicit oprit = exportul de dinainte). Pornit: operațiile de pe fața 6 ies într-un al doilea program `_fata6.cix` (SIDE=0 pe piesa întoarsă, Y → W−Y, convenția planificatorului); găurile de pe cant ies ca `BG` cu `SIDE` 1–4 (X/Y = gura pe cant, Z = înălțimea de la fața de jos).
+- **Ipoteze, neobservate în niciun fișier real:** valorile `SIDE` 1–4 și sensul X/Y/Z. Fiecare export poartă avertisment; de confruntat cu un fișier real de la Rover. Lamelele de pe cant rămân nescrise.
+
+---
+
 ## 5.141.0 — 13 decembrie 2026
 
 **Cititoare `.mpr` (Homag woodWOP) și `.xxl` (SCM Xilog) pentru simulator (D-219).**

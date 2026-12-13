@@ -87,3 +87,22 @@ test("toCixPlan: avertizează că punțile nu sunt scrise", () => {
   const mk = tabs => { const R = N.nest([part("a", 600, 300)], { tabs }); return W.toCixPlan(P.plan(N.sheetPiece(R.sheets[0], R.opts), null)); };
   assert.ok(mk(true).warnings.some(w => /punțile \(tabs\) NU/.test(w))); assert.ok(!mk(false).warnings.some(w => /punțile \(tabs\)/.test(w)));
 });
+
+/* ---- D-220: export cu ipoteze (cant + fața 6) ---- */
+test("toCixPlan opts: implicit nimic nou; face6 → al doilea program; edges → BG SIDE 1–4 cu avertisment", () => {
+  require("../app/ebanist-cncplan.js"); require("../app/ebanist-cncsim.js"); require("../app/ebanist-cncread.js");
+  const P = globalThis.EBCncPlan, Rd = globalThis.EBCncRead;
+  const pc = { length: 600, width: 400, thickness: 18, operations: [
+    { id: "d1", type: "drill", face: 5, x: 37, y: 37, dia: 5, depth: 13 },
+    { id: "e1", type: "drill", face: 1, x: 100, y: 0, z: 9, dia: 8, depth: 20 },
+    { id: "f6", type: "drill", face: 6, x: 80, y: 80, dia: 5, depth: 10 } ] };
+  const S = P.plan(pc, null), a = W.toCixPlan(S), b = W.toCixPlan(S, { face6: true, edges: true });
+  assert.strictEqual(a.skipped.length, 2); assert.strictEqual(a.text6 || "", ""); assert.ok(!/SIDE,VALUE=1/.test(a.text));
+  assert.strictEqual(b.skipped.length, 0); assert.strictEqual(b.written, 2); assert.strictEqual(b.written6, 1);
+  assert.ok(/SIDE,VALUE=1\b/.test(b.text)); assert.ok(b.warnings.some(w => /IPOTEZĂ/.test(w)) && b.warnings.some(w => /fața 6/.test(w)));
+  const M6 = Rd.parse(b.text6); assert.ok(M6.ok, JSON.stringify(M6.errors));
+  assert.strictEqual(M6.ops.length, 1); assert.strictEqual(M6.ops[0].y, 320); assert.strictEqual(M6.ops[0].side, 0);
+  const M = Rd.parse(b.text); assert.ok(M.ok); assert.deepStrictEqual(M.ops.map(o => o.side), [0, 1]);
+  assert.strictEqual(M.ops[1].x, 100); assert.strictEqual(M.ops[1].z, 9);
+  assert.strictEqual(b.text, W.toCixPlan(S, { face6: true, edges: true }).text);
+});
