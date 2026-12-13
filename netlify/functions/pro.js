@@ -4,6 +4,7 @@
      POST /api/pro  { session: "cs_…" }   după plată: sesiunea de checkout
      POST /api/pro  { sub: "sub_…" }      reverificare / alt dispozitiv
      POST /api/pro  { sub: "comp_…" }     Pro gratuit (D-63), fără Stripe
+     POST /api/pro  { sub: "ent_…" }      Enterprise (D-211), plan "enterprise", fără Stripe
 
    Founders (plată unică, Pro pe viață): sesiunea de checkout e și codul
    de activare (`cs_live_…`), pentru că nu există abonament. Reverificarea
@@ -45,6 +46,8 @@ const LIFETIME = { ebanist_pro_founders: "founders" };
 const SESSION = /^cs_(live|test)_[A-Za-z0-9]{10,200}$/;
 const SUB = /^sub_[A-Za-z0-9]{8,64}$/;
 const COMP = /^comp_[A-Za-z0-9]{24,64}$/;
+/* Ebanist Enterprise (D-211): cod `ent_…`, ca `comp_…` dar cu planul „enterprise”; dă și Pro. */
+const ENT = /^ent_[A-Za-z0-9]{24,64}$/;
 
 /* Pro gratuit, pe viață (D-63): pentru autor și testeri. Codurile stau
    numai în Netlify, în PRO_COMP_CODES, PRO_COMP_CODES_2 și PRO_COMP_CODES_4 (separate prin
@@ -52,16 +55,19 @@ const COMP = /^comp_[A-Za-z0-9]{24,64}$/;
    coduri fără a rescrie valoarea secretă a primei); un cod scos din liste
    se închide la următoarea reverificare a aplicației. Comparația merge pe amprente de lungime fixă, ca timpul
    de răspuns să nu spună cât dintr-un cod e corect. */
-function compKnown(code) {
+function listKnown(code, names) {
   const h = s => createHash("sha256").update(s).digest();
   const want = h(code);
   let hit = false;
-  const all = String(process.env.PRO_COMP_CODES || "") + "\n" + String(process.env.PRO_COMP_CODES_2 || "") + "\n" + String(process.env.PRO_COMP_CODES_4 || "");
+  const all = names.map(n => String(process.env[n] || "")).join("\n");
   for (const c of all.split(/[\s,;]+/)) {
     if (c && timingSafeEqual(h(c), want)) hit = true;
   }
   return hit;
 }
+function compKnown(code) { return listKnown(code, ["PRO_COMP_CODES", "PRO_COMP_CODES_2", "PRO_COMP_CODES_4"]); }
+/* Coduri Enterprise: numai în ENTERPRISE_CODES (Netlify), aceleași reguli ca la comp. */
+function entKnown(code) { return listKnown(code, ["ENTERPRISE_CODES"]); }
 
 export async function stripe(path, key) {
   const ctl = new AbortController();
@@ -168,6 +174,12 @@ export default async (req) => {
   if (COMP.test(subId)) {
     return compKnown(subId)
       ? reply({ ok: true, sub: subId, status: "active", periodEnd: null, plan: "comp" })
+      : reply({ ok: false, error: "not-found" }, 404);
+  }
+
+  if (ENT.test(subId)) {
+    return entKnown(subId)
+      ? reply({ ok: true, sub: subId, status: "active", periodEnd: null, plan: "enterprise" })
       : reply({ ok: false, error: "not-found" }, 404);
   }
 

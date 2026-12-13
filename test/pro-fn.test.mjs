@@ -111,6 +111,19 @@ describe("/api/pro", () => {
     assert.deepStrictEqual(await r.json(), { ok: true, sub: COMP, status: "active", periodEnd: null, plan: "comp" });
     assert.strictEqual(seen.length, 0);
   });
+  /* Enterprise (D-211): codici in ENTERPRISE_CODES, piano "enterprise", nessuna chiamata a Stripe. */
+  const ENT = "ent_" + "Z9y8X7w6V5u4T3s2R1q0P9o8";
+  test("codice ent in ENTERPRISE_CODES → attivo, piano enterprise; tolto → 404; un comp non e un ent", async () => {
+    delete process.env.STRIPE_SECRET_KEY; stripeReplies({});
+    process.env.ENTERPRISE_CODES = "ent_altroCodiceAltroCodice12, " + ENT;
+    const r = await call({ sub: ENT });
+    assert.deepStrictEqual(await r.json(), { ok: true, sub: ENT, status: "active", periodEnd: null, plan: "enterprise" });
+    assert.strictEqual(seen.length, 0);
+    process.env.PRO_COMP_CODES = ENT; // la lista Pro non apre un ent_
+    delete process.env.ENTERPRISE_CODES;
+    assert.strictEqual((await call({ sub: ENT })).status, 404);
+    delete process.env.PRO_COMP_CODES;
+  });
   test("codice comp nella seconda variabile PRO_COMP_CODES_2 → attivo; tolto da entrambe → 404", async () => {
     stripeReplies({});
     process.env.PRO_COMP_CODES = "comp_altroCodiceAltroCodice12";

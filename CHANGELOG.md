@@ -5,6 +5,15 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.133.0 — 13 decembrie 2026
+
+**Cod Enterprise (D-211), numai în straturi interne.**
+- `/api/pro` recunoaște coduri `ent_…` (lista `ENTERPRISE_CODES` din Netlify) și răspunde cu planul „enterprise”; `EBLicense.isEnterprise` cere Pro activ plus acest plan. Un cod Enterprise dă și Pro; nimic nu se schimbă pentru ceilalți utilizatori.
+- Nicio funcție vizibilă nouă încă: exportul de fișiere mașină așteaptă verificarea pe o mașină reală.
+- Teste: `cd test && node --test license.test.js pro-fn.test.mjs`.
+
+---
+
 ## 5.132.0 — 11 decembrie 2026
 
 **Uși Shaker: ramă + panou plin (D-210).**

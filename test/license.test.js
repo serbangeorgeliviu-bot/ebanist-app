@@ -160,6 +160,15 @@ describe("Abbonamenti Stripe (D-58)", () => {
     assert.strictEqual(L.keyKind("sub_"), "unknown");
     assert.strictEqual(L.keyKind("cs_live_abc"), "unknown");
   });
+  test("Enterprise (D-211): ent_ e un cod verificato dal server; isEnterprise cere Pro attivo + piano enterprise", () => {
+    assert.strictEqual(L.keyKind("ent_Z9y8X7w6V5u4T3s2R1q0P9o8"), "stripe");
+    assert.strictEqual(L.keyKind("ent_corto"), "unknown");
+    const lic = L.shapeFromStripe({ ok: true, sub: "ent_Z9y8X7w6V5u4T3s2R1q0P9o8", status: "active", periodEnd: null, plan: "enterprise" }, null);
+    assert.strictEqual(L.isEnterprise(lic), true);
+    assert.strictEqual(L.isEnterprise(Object.assign({}, lic, { status: "disabled" })), false);
+    assert.strictEqual(L.isEnterprise(Object.assign({}, lic, { plan: "comp" })), false);
+    assert.strictEqual(L.isEnterprise(null), false);
+  });
   test("codice Pro gratuito comp_ (D-63): verificato come gli altri da /api/pro", () => {
     assert.strictEqual(L.keyKind(" comp_A1b2C3d4E5f6G7h8J9k0L1m2 "), "stripe");
     assert.strictEqual(L.normalize(" comp_A1b2C3d4E5f6G7h8J9k0L1m2\n"), "comp_A1b2C3d4E5f6G7h8J9k0L1m2");

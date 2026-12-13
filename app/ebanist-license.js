@@ -46,6 +46,7 @@
     if (/^sub_[A-Za-z0-9]+$/.test(s)) return s;                    // Stripe: maiuscole e minuscole contano
     if (/^cs_(live|test)_[A-Za-z0-9]+$/.test(s)) return s;         // Founders: la sessione di pagamento
     if (/^comp_[A-Za-z0-9]+$/.test(s)) return s;                   // Pro gratuito (D-63): maiuscole e minuscole contano
+    if (/^ent_[A-Za-z0-9]+$/.test(s)) return s;                    // Enterprise (D-211): idem
     if (/^[0-9a-fA-F-]{36}$/.test(s)) return s.toLowerCase();     // UUID: resta com'e
     return s.toUpperCase();
   }
@@ -61,7 +62,7 @@
   function isStripeShape(key) {
     var k = String(key || "");
     return /^sub_[A-Za-z0-9]{8,64}$/.test(k) || /^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(k) ||
-      /^comp_[A-Za-z0-9]{24,64}$/.test(k);
+      /^comp_[A-Za-z0-9]{24,64}$/.test(k) || /^ent_[A-Za-z0-9]{24,64}$/.test(k);
   }
 
   function keyKind(key) {
@@ -116,6 +117,11 @@
       if (now > exp) return { pro: true, reason: "grace" };
     }
     return { pro: true, reason: "ok" };
+  }
+
+  /* Enterprise (D-211): Pro activ + planul „enterprise” dat de server. Nu schimbă Pro. */
+  function isEnterprise(lic, now) {
+    return !!(lic && lic.plan === "enterprise" && proFrom(lic, now).pro);
   }
 
   function needsRecheck(lic, now) {
@@ -278,6 +284,7 @@
     accountCodes: accountCodes,
     shapeFromStripe: shapeFromStripe,
     keyKind: keyKind,
+    isEnterprise: isEnterprise,
     proFrom: proFrom,
     needsRecheck: needsRecheck,
     graceDaysLeft: graceDaysLeft,
