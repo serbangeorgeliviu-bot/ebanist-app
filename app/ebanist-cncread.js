@@ -206,6 +206,114 @@ function parse(text) {
   return M;
 }
 
+
+/* ───────── TCN (TpaCAD / Format-4 / Felder) — D-211, S.1a ─────────
+   Semantica vine din „Description of possible interface with TpaCAD 4.0” (Format-4, REV_01 2016), vezi
+   ebanist-hq/01-arhitectura/Ebanist-TCN-Format-Observat-v1.md. Ce implementăm: antet, ::UNm DL DH DS, SIDE#n{ … }SIDE,
+   lucrări W#nn{ ::WTx … }W pe una sau mai multe linii, coordonate care se MOȘTENESC de la lucrarea anterioară (#8015=0 absolut,
+   1 relativ), gaura W#81 (WTp), setup-ul de frezare W#89 (WTs), linia W#2201 (WTl), arcul W#2101 (WTa: centru RELATIV la început,
+   #34: 0=CW implicit, 1=CCW; dacă lipsește un centru se deduce din egalitatea razelor), ferăstrăul W#1050 (WT2).
+   Ce nu: fețe fictive, subprograme, variabile, ISO, 5 axe, W#102 (setup rapid) → `unknown`. Adâncimea = −Z (în fișiere Z e negativ sub față). */
+function parseTcn(text) {
+  var M = { format: "tcn", dialect: "tcn", header: { rel: null, axis: null, name: null, version: null, comment: null }, piece: null,
+            ops: [], unknown: [], warnings: [], errors: [], ok: false };
+  if (typeof text !== "string" || !text.trim()) { M.errors.push({ line: 0, msg: "fișier gol" }); return M; }
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  var lines = text.replace(/\r/g, "").split("\n");
+  function err(i, m) { M.errors.push({ line: i + 1, msg: m }); }
+  function warn(i, m) { M.warnings.push({ line: i + 1, msg: m }); }
+  var h = /^TPA\\ALBATROS\\(\w+)\\(\d+\.\d+)(?::(\d+):r(\d+)w(\d+)h(\d+))?/.exec((lines[0] || "").trim());
+  if (!h) { err(0, "prima linie nu e antetul TCN (TPA\\ALBATROS\\…)"); return M; }
+  M.header.version = h[1] + " " + h[2];
+  var i = 1, face = null, route = null, st = { x: null, y: null, z: null }, sawDims = false;
+  function closeRoute() {
+    if (!route) return; var r = route; route = null;
+    var l = r.segs.length ? r.segs[r.segs.length - 1] : null;
+    r.closed = !!(r.start && l && same(l.x, r.start.x) && same(l.y, r.start.y)); M.ops.push(r);
+  }
+  for (; i < lines.length; i++) {
+    var s = lines[i].trim(); if (!s) continue;
+    if (s.slice(0, 2) === "$=") { if (face === null) M.header.comment = s.slice(2); continue; }
+    var d = /^::UN([mi])\s+(.*)$/.exec(s);
+    if (d) {
+      if (d[1] === "i") { err(i, "unitate inch (UNi) neacceptată: convertirea nu e implementată"); continue; }
+      var kv = {}; d[2].split(/\s+/).forEach(function (t) { var q = /^(\w+)=(.*)$/.exec(t); if (q) kv[q[1]] = q[2]; });
+      var L = num(kv.DL), W = num(kv.DH), T = num(kv.DS);
+      if (L === null || W === null || T === null) err(i, "::UNm fără DL/DH/DS numerice"); else { M.piece = { L: L, W: W, T: T }; sawDims = true; }
+      continue;
+    }
+    if (/^::/.test(s)) continue;
+    var sd = /^SIDE#(\d+)\{/.exec(s);
+    if (sd) { face = parseInt(sd[1], 10); st = { x: null, y: null, z: null }; continue; }
+    if (/^\}SIDE/.test(s)) { closeRoute(); face = null; continue; }
+    var wm = /^W#(\d+)\{/.exec(s);
+    if (wm) {
+      var startLine = i, buf = s;
+      while (!/\}W\s*$/.test(buf) && i + 1 < lines.length) { i++; buf += " " + lines[i].trim(); }
+      if (!/\}W\s*$/.test(buf)) { err(startLine, "lucrare W#" + wm[1] + " neînchisă"); break; }
+      if (face === null) { err(startLine, "lucrare în afara unui SIDE"); continue; }
+      work(parseInt(wm[1], 10), buf, startLine);
+      continue;
+    }
+    /* EXE{ OFFS{ VARV{ VAR{ … }EXE etc.: ignorate */
+    if (/^(EXE|OFFS|VARV|VAR)\{/.test(s)) { while (i + 1 < lines.length && !/^\}(EXE|OFFS|VARV|VAR)/.test(lines[i].trim())) i++; continue; }
+  }
+  closeRoute();
+  if (!sawDims) err(0, "lipsește ::UNm DL DH DS");
+
+  function work(code, buf, ln) {
+    var wt = /::WT(\w)/.exec(buf), P = {}, m, re = /#(\d+)=([^\s}]+)/g;
+    if (!wt) { err(ln, "lucrare fără ::WT?"); return; }
+    while ((m = re.exec(buf))) P[m[1]] = m[2];
+    var rel = P["8015"] === "1", bad = false;
+    function coord(k, key) {
+      if (P[k] === undefined) return;
+      var v = num(P[k]); if (v === null) { err(ln, "valoare nenumerică la #" + k + ": " + P[k]); bad = true; return; }
+      st[key] = rel && st[key] !== null ? st[key] + v : v;
+    }
+    var kind = wt[1];
+    if (kind === "p" || kind === "s" || kind === "l" || kind === "a") { coord("1", "x"); coord("2", "y"); coord("3", "z"); if (bad) return; }
+    function need() { if (st.x === null || st.y === null || st.z === null) { err(ln, "coordonată lipsă și nimic de moștenit (W#" + code + ")"); return false; } return true; }
+    if (kind === "p" && code === 81) {
+      closeRoute(); if (!need()) return;
+      var dia = P["1002"] !== undefined ? num(P["1002"]) : null;
+      if (dia === null) warn(ln, "gaură fără #1002 (diametru): se face după sculă #" + P["205"] + ", diametru necunoscut");
+      if (st.z > 0) warn(ln, "gaură cu Z pozitiv (deasupra feței)");
+      M.ops.push({ kind: "bore", side: face, x: st.x, y: st.y, z: st.z, depth: -st.z, dia: dia, raw: P, line: ln + 1 });
+    } else if (kind === "s" && code === 89) {
+      closeRoute(); if (!need()) return;
+      route = { kind: "route", side: face, depth: -st.z, start: { x: st.x, y: st.y, z: st.z }, segs: [], closed: false, tool: { name: P["205"] || null }, raw: P, line: ln + 1 };
+    } else if (kind === "l" && code === 2201) {
+      if (!route) { err(ln, "WTl (linie) fără WTs înainte"); return; } if (!need()) return;
+      route.segs.push({ t: "line", x: st.x, y: st.y, zs: null, ze: st.z });
+    } else if (kind === "a" && code === 2101) {
+      if (!route) { err(ln, "WTa (arc) fără WTs înainte"); return; } if (!need()) return;
+      var last = route.segs.length ? route.segs[route.segs.length - 1] : route.start, sx = last.x, sy = last.y, ex = st.x, ey = st.y;
+      var dx = P["31"] !== undefined ? num(P["31"]) : null, dy = P["32"] !== undefined ? num(P["32"]) : null;
+      if (dx === null && dy === null) { err(ln, "arc fără centru (#31/#32)"); return; }
+      var cxA, cyA;
+      if (dx !== null && dy !== null) { cxA = sx + dx; cyA = sy + dy; }
+      else if (dx !== null) { cxA = sx + dx; if (same(ey, sy)) { err(ln, "arc: Cy trebuie dat când Ye = Ys"); return; } cyA = (ey * ey - sy * sy - dx * dx + (ex - cxA) * (ex - cxA)) / (2 * (ey - sy)); }
+      else { cyA = sy + dy; if (same(ex, sx)) { err(ln, "arc: Cx trebuie dat când Xe = Xs"); return; } cxA = (ex * ex - sx * sx - dy * dy + (ey - cyA) * (ey - cyA)) / (2 * (ex - sx)); }
+      var ccw = P["34"] === "1";
+      route.segs.push({ t: "arc", x: ex, y: ey, cx: cxA, cy: cyA, dir: ccw ? "dirCCW" : "dirCW", zs: null, ze: st.z });
+    } else if (kind === "2" && code === 1050) {
+      closeRoute();
+      var x0 = num(P["8510"]), x1 = num(P["8517"]), y = num(P["8511"]), z = num(P["8512"]);
+      if (x0 === null || x1 === null || y === null || z === null) { M.unknown.push({ work: "W#1050 WT2 (alt tip de ferăstrău: parametri #8020…#8022, nu #8510…)", params: P, line: ln + 1 }); warn(ln, "ferăstrău cu parametri diferiți de „Saw X” din specificație: păstrat în unknown"); return; }
+      M.ops.push({ kind: "saw", side: face, x0: x0, x1: x1, y: y, z: z, depth: -z, raw: P, line: ln + 1 });
+    } else {
+      closeRoute(); M.unknown.push({ work: "W#" + code + " WT" + kind, params: P, line: ln + 1 }); warn(ln, "lucrare necunoscută: W#" + code + " WT" + kind);
+    }
+  }
+  M.ok = M.errors.length === 0; return M;
+}
+
+function parseAuto(text) {
+  var t = typeof text === "string" ? text.replace(/^﻿/, "") : "";
+  return /^TPA\\ALBATROS\\/.test(t) ? parseTcn(t) : parse(t);
+}
+
 function summary(M) {
   var dias = {}, deps = {}, b = 0, r = 0;
   (M.ops || []).forEach(function (o) {
@@ -214,5 +322,5 @@ function summary(M) {
   return { bores: b, routes: r, dias: dias, depths: deps };
 }
 
-root.EBCncRead = { parse: parse, summary: summary };
+root.EBCncRead = { parse: parse, parseTcn: parseTcn, parseAuto: parseAuto, summary: summary };
 })(typeof globalThis !== "undefined" ? globalThis : this);

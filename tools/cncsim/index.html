@@ -13,7 +13,7 @@ aside h2{font-size:13px;margin:10px 0 4px;color:#8fb4dc}.warn{background:#3a2d12
 #bar{padding:8px 12px;background:#161e28;border-top:1px solid #263243;display:flex;gap:10px;align-items:center}#bar input[type=range]{flex:1}small{color:#8a9bb0}
 </style></head><body>
 <header><h1>Simulator fișier CNC</h1>
-<label class="btn">Deschide .cix / .cid<input id="f" type="file" accept=".cix,.cid,.txt"></label>
+<label class="btn">Deschide .cix / .cid / .tcn<input id="f" type="file" accept=".cix,.cid,.tcn,.txt"></label>
 <button id="ex">Exemplu</button><button id="vt">Sus</button><button id="vi" class="on">Izometric</button>
 <small>Fișierul se citește local, în browser; nu se trimite nicăieri. Experimental (D-211): originea și sensul lui Z sunt presupuse, neverificate pe mașină.</small></header>
 <main><canvas id="cv"></canvas><aside><div id="info">Alege un fișier sau „Exemplu”.</div></aside></main>
@@ -29,9 +29,9 @@ function bg(x,y,d,dia){return "BEGIN MACRO\n\tNAME=BG\n\tPARAM,NAME=SIDE,VALUE=0
 function mc(n,p){return "BEGIN MACRO\n\tNAME="+n+"\n"+Object.keys(p||{}).map(function(k){return "\tPARAM,NAME="+k+",VALUE="+p[k]+"\n"}).join("")+"END MACRO\n\n";}
 SAMPLE+=bg(37,37,13,5)+bg(37,125,13,5)+bg(37,213,13,5)+bg(80,60,12,8)+bg(80,190,12,8)+mc("ROUT",{SIDE:0,DP:8,LAY:'"Groove"'})+mc("START_POINT",{X:150,Y:60,Z:0})+mc("LINE_EP",{XE:330,YE:60,ZS:0,ZE:0})+mc("ARC_EPCE",{XE:330,YE:100,XC:330,YC:80,DIR:"dirCCW",ZS:0,ZE:0})+mc("LINE_EP",{XE:150,YE:100,ZS:0,ZE:0})+mc("ARC_EPCE",{XE:150,YE:60,XC:150,YC:80,DIR:"dirCCW",ZS:0,ZE:0})+mc("ENDPATH");
 function load(text,name){
-  M=EBCncRead.parse(text);S=EBCncSim.buildScene(M);pos=0;playing=false;$("pl").textContent="▶";
+  M=EBCncRead.parseAuto(text);S=EBCncSim.buildScene(M);pos=0;playing=false;$("pl").textContent="▶";
   var h="<b>"+esc(name||"")+"</b><br>";
-  if(M.dialect)h+="dialect: "+M.dialect+(M.header.rel!=null?" · REL "+M.header.rel:"")+(M.header.axis?" · AXIS "+esc(M.header.axis):"")+"<br>";
+  if(M.dialect)h+="format: "+(M.format||"cix")+" · dialect: "+M.dialect+(M.header.rel!=null?" · REL "+M.header.rel:"")+(M.header.axis?" · AXIS "+esc(M.header.axis):"")+"<br>";
   if(S.panel)h+="panou "+S.panel.L+" × "+S.panel.W+" × "+S.panel.T+" mm<br>"+S.bores.length+" găuri · "+S.routes.length+" trasee<br>";
   M.errors.forEach(function(e){h+="<div class='warn err'>eroare"+(e.line?" (linia "+e.line+")":"")+": "+esc(e.msg)+"</div>"});
   (S.notes||[]).forEach(function(n){h+="<div class='warn'>"+esc(n)+"</div>"});

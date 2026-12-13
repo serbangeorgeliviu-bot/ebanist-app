@@ -58,3 +58,12 @@ test("corpus real: scena se construiește pe toate fișierele .cix și .cid", { 
     const e = S.toolAt(sc, sc.total); assert.ok(Number.isFinite(e.x) && Number.isFinite(e.z), f);
   }
 });
+test("tcn: doar fața 1 se desenează; ferăstrăul și alte fețe doar se numără", () => {
+  const m = { ok: true, format: "tcn", piece: { L: 100, W: 80, T: 19 }, ops: [
+    { kind: "bore", side: 1, x: 10, y: 10, depth: 8, dia: 8, line: 1 }, { kind: "bore", side: 3, x: 10, y: 10, depth: 8, dia: 8, line: 2 }, { kind: "saw", side: 1, x0: 0, x1: 5, y: 1, z: -2, depth: 2, line: 3 }] };
+  const sc = S.buildScene(m); assert.strictEqual(sc.bores.length, 1); assert.ok(sc.notes.some(n => /2 operații nedesenate/.test(n)));
+});
+test("corpus real: scena se construiește și pe .tcn", { skip: !CORPUS }, () => {
+  const fl = walk(CORPUS).filter(f => /\.tcn$/i.test(f)); assert.ok(fl.length >= 90);
+  for (const f of fl) { const sc = S.buildScene(R.parseAuto(fs.readFileSync(f, "latin1"))); assert.strictEqual(sc.ok, true, f); assert.ok(Number.isFinite(sc.total), f); const e = S.toolAt(sc, sc.total); assert.ok(Number.isFinite(e.x) && Number.isFinite(e.z), f); }
+});

@@ -101,3 +101,67 @@ test("corpus real: 103 fișiere .cid (nesting) citite fără erori", { skip: !CO
   assert.ok(files.length > 0);
   for (const f of files) { const m = R.parse(fs.readFileSync(f, "utf8")); assert.strictEqual(m.ok, true, f + " " + JSON.stringify(m.errors.slice(0, 2))); assert.strictEqual(m.dialect, "cid"); }
 });
+
+/* ───────── TCN ───────── */
+const TCN = (body, dims = "DL=100 DH=80 DS=19") => `TPA\\ALBATROS\\EDICAD\\01.00:4:r0w0h0\n$=[part=x]\n::SIDE=1;\n::UNm ${dims}\nEXE{\n#0=0\n}EXE\nSIDE#1{\n${body}}SIDE\n`;
+test("tcn: antet, dimensiuni, gaură cu Z negativ → adâncime pozitivă", () => {
+  const m = R.parseTcn(TCN("W#81{ ::WTp WS=2 #8015=0 #201=1 #1=102.5 #2=41.5 #3=-13 #1002=8 #1001=0 }W\n"));
+  assert.strictEqual(m.ok, true, JSON.stringify(m.errors)); assert.strictEqual(m.dialect, "tcn");
+  assert.deepStrictEqual(m.piece, { L: 100, W: 80, T: 19 });
+  assert.deepStrictEqual(m.ops.map(o => [o.kind, o.side, o.x, o.y, o.depth, o.dia]), [["bore", 1, 102.5, 41.5, 13, 8]]);
+});
+test("tcn: coordonatele lipsă se moștenesc de la lucrarea anterioară; relative (#8015=1) se adună", () => {
+  const m = R.parseTcn(TCN("W#81{ ::WTp #8015=0 #1=10 #2=20 #3=-5 #1002=8 }W\nW#81{ ::WTp #8015=0 #1=30 #1002=8 }W\nW#81{ ::WTp #8015=1 #1=5 #2=-2 #1002=8 }W\n"));
+  assert.deepStrictEqual(m.ops.map(o => [o.x, o.y, o.z]), [[10, 20, -5], [30, 20, -5], [35, 18, -5]]);
+  const bad = R.parseTcn(TCN("W#81{ ::WTp #1=30 #1002=8 }W\n")); assert.strictEqual(bad.ok, false);
+});
+test("tcn: lucrare pe mai multe linii = aceeași ca pe una", () => {
+  const a = R.parseTcn(TCN("W#81{ ::WTp #1=1 #2=2 #3=-3 #1002=5 }W\n")), b = R.parseTcn(TCN("W#81{ ::WTp\n#1=1 #2=2\n#3=-3 #1002=5\n}W\n"));
+  assert.deepStrictEqual(b.ops.map(o => o.x + "," + o.y + "," + o.depth), a.ops.map(o => o.x + "," + o.y + "," + o.depth));
+});
+test("tcn: traseu WTs + WTl + WTa; arc cu centru relativ, CW implicit, CCW cu #34=1; închis", () => {
+  const body = "W#89{ ::WTs #8015=0 #1=0 #2=0 #3=-19.2 #205=1010 }W\nW#2201{ ::WTl #1=10 #2=0 }W\nW#2101{ ::WTa #1=10 #2=10 #31=0 #32=5 #34=1 }W\nW#2201{ ::WTl #1=0 #2=10 }W\nW#2201{ ::WTl #1=0 #2=0 }W\n";
+  const m = R.parseTcn(TCN(body)); assert.strictEqual(m.ok, true, JSON.stringify(m.errors));
+  const r = m.ops[0]; assert.strictEqual(r.kind, "route"); assert.strictEqual(r.depth, 19.2); assert.strictEqual(r.closed, true);
+  assert.deepStrictEqual(r.segs.map(s => s.t), ["line", "arc", "line", "line"]);
+  assert.deepStrictEqual([r.segs[1].cx, r.segs[1].cy, r.segs[1].dir], [10, 5, "dirCCW"]);
+  const cw = R.parseTcn(TCN(body.replace(" #34=1", ""))); assert.strictEqual(cw.ops[0].segs[1].dir, "dirCW");
+});
+test("tcn: arc cu un singur centru: celălalt se deduce din egalitatea razelor", () => {
+  /* semicerc de la (0,0) la (10,0), centru (5,0): se dă doar Cy? Ye=Ys ⇒ trebuie Cy. Aici: Cx dat, Ye≠Ys */
+  const m = R.parseTcn(TCN("W#89{ ::WTs #1=0 #2=0 #3=-1 #205=1 }W\nW#2101{ ::WTa #1=0 #2=10 #32=5 #34=1 }W\n"));
+  assert.strictEqual(m.ok, false); /* Xe = Xs ⇒ Cx trebuie dat */
+  const k = R.parseTcn(TCN("W#89{ ::WTs #1=0 #2=0 #3=-1 #205=1 }W\nW#2101{ ::WTa #1=10 #2=0 #32=0 #31=5 #34=1 }W\n"));
+  assert.strictEqual(k.ok, true); assert.deepStrictEqual([k.ops[0].segs[0].cx, k.ops[0].segs[0].cy], [5, 0]);
+  const q = R.parseTcn(TCN("W#89{ ::WTs #1=0 #2=0 #3=-1 #205=1 }W\nW#2101{ ::WTa #1=6 #2=8 #31=3 #34=1 }W\n")); /* de la (0,0) la (6,8), Cx=3 ⇒ Cy=4 */
+  assert.deepStrictEqual([q.ops[0].segs[0].cx, q.ops[0].segs[0].cy], [3, 4]);
+});
+test("tcn: erori și necunoscut — inch, antet greșit, lucrare neînchisă, W#102", () => {
+  assert.strictEqual(R.parseTcn("nu e tcn").ok, false);
+  assert.strictEqual(R.parseTcn(TCN("", "DL=1 DH=1 DS=1").replace("UNm", "UNi")).ok, false);
+  assert.strictEqual(R.parseTcn(TCN("W#81{ ::WTp #1=1 #2=2 #3=-1 #1002=5\n")).ok, false);
+  const u = R.parseTcn(TCN("W#102{ ::WTs WS=8 #203=1 #201=1 #205=1 #1=20 #2=65 }W\n")); assert.strictEqual(u.ok, true); assert.strictEqual(u.unknown.length, 1);
+});
+test("parseAuto: alege dialectul după prima linie", () => {
+  assert.strictEqual(R.parseAuto(TCN("")).dialect, "tcn");
+  assert.strictEqual(R.parseAuto(HEAD(10, 10, 1) + BG(1, 1, 1, 1)).dialect, "bsolid");
+});
+test("corpus real: toate fișierele .tcn se citesc; verificare încrucișată cu .cix pe aceeași piesă", { skip: !CORPUS }, () => {
+  const all = walk(CORPUS), key = f => path.basename(path.dirname(f)) + "/" + path.basename(f).replace(/\.(cix|tcn)$/i, "").replace(/_f\d$/, "");
+  const tcnF = all.filter(f => /\.tcn$/i.test(f)); assert.ok(tcnF.length >= 90);
+  const cix = {}, tcn = {};
+  all.filter(f => /\.cix$/i.test(f)).forEach(f => { cix[key(f)] = R.parse(fs.readFileSync(f, "utf8")); });
+  tcnF.filter(f => /Felder TCN/.test(f)).forEach(f => { const m = R.parseTcn(fs.readFileSync(f, "latin1")); assert.strictEqual(m.ok, true, f + JSON.stringify(m.errors.slice(0, 2))); tcn[key(f)] = m; });
+  tcnF.forEach(f => assert.strictEqual(R.parseTcn(fs.readFileSync(f, "latin1")).ok, true, f));
+  let matched = 0, sameDims = 0, sameBores = 0;
+  for (const k in cix) {
+    const t = tcn[k]; if (!t) continue; matched++;
+    const P = cix[k].piece, Q = t.piece;
+    if ((P.L === Q.L && P.W === Q.W) || (P.L === Q.W && P.W === Q.L)) sameDims++;
+    if (R.summary(cix[k]).bores === R.summary(t).bores) sameBores++;
+  }
+  assert.strictEqual(matched, 65);
+  assert.strictEqual(sameDims, 65, "dimensiunile pieselor trebuie să coincidă în .cix și .tcn");
+  /* numărul de găuri NU coincide la toate: în .tcn apar în plus găuri Ø35 (probabil cupe de balama) și alte Ø5 — export diferit al PolyBoard, de lămurit */
+  assert.ok(sameBores >= 40, "găuri egale pe " + sameBores + " din 65");
+});

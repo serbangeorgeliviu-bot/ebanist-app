@@ -45,9 +45,13 @@ function buildScene(model) {
   var S = { ok: false, panel: null, bores: [], routes: [], steps: [], total: 0, notes: [], bbox: null };
   if (!model || !model.ok || !model.piece) { S.notes.push("model invalid"); return S; }
   S.ok = true; S.panel = { L: model.piece.L, W: model.piece.W, T: model.piece.T };
+  /* fața de sus: .cix/.cid → SIDE 0 (sau lipsă); .tcn → fața 1 (specificația Format-4). Restul se numără, nu se desenează. */
+  var topSide = model.format === "tcn" ? 1 : 0, skipped = 0;
   var safe = 5, pos = [0, 0], dist = 0, minx = 0, miny = 0, maxx = S.panel.L, maxy = S.panel.W, outside = 0, assumed = false;
   function grow(x, y) { if (x < minx) minx = x; if (x > maxx) maxx = x; if (y < miny) miny = y; if (y > maxy) maxy = y; }
   model.ops.forEach(function (op, idx) {
+    if (op.kind === "saw") { skipped++; return; }
+    if ((op.kind === "bore" || op.kind === "route") && op.side !== null && op.side !== undefined && op.side !== topSide) { skipped++; return; }
     if (op.kind === "bore") {
       var b = { id: S.bores.length, op: idx, x: op.x, y: op.y, dia: op.dia, depth: op.depth, side: op.side };
       S.bores.push(b); grow(op.x, op.y);
@@ -70,6 +74,7 @@ function buildScene(model) {
   S.total = dist; S.bbox = { minx: minx, miny: miny, maxx: maxx, maxy: maxy };
   if (outside) S.notes.push(outside + " găuri în afara panoului (după originea presupusă)");
   if (maxx > S.panel.L + 1e-6 || maxy > S.panel.W + 1e-6 || minx < -1e-6 || miny < -1e-6) S.notes.push("traseu(e) ies din panou (dimensiunea sculei, nu o eroare dovedită)");
+  if (skipped) S.notes.push(skipped + " operații nedesenate (ferăstrău sau alte fețe decât cea de sus)");
   if (assumed) S.notes.push("direcția arcurilor CID presupusă (V=O → CCW), neconfirmată");
   return S;
 }
