@@ -3,13 +3,14 @@
    egal cu diametrul frezei de tăiere + 2 mm, margine, rotire de 90° numai unde fibra o permite; apoi construiește, pentru fiecare
    panou, o „piesă-panou” cu operațiile pieselor mutate la poziția lor (găuri, canale, lamele, buzunare pe fața 5) + conturul
    fiecărei piese, ca să treacă prin același planificator `EBCncPlan` (scule, schimbări, timp).
-   Limite asumate: numai piese dreptunghiulare; fără punți/tabs și fără ordine anti-vibrație; operațiile pe alte fețe decât 5
+   Punți (tabs): opțional (`tabs`, `tabW`, `tabH`, `tabN`): conturul rămâne netăiat pe o înălțime `tabH` la mijlocul celor `tabN` laturi cele mai lungi, planificatorul le sare cu rampe; contururile se taie de la piesa mică la cea mare.
+   Limite asumate: numai piese dreptunghiulare; operațiile pe alte fețe decât 5
    (cant, fața 6) NU se pun pe panou — se numără în `skippedOps` și piesa rămâne de făcut separat pentru acele operații.
    Dimensiunea panoului e o intrare a omului (implicit 2800 × 2070, ipoteză). */
 (function (root) {
 "use strict";
 
-var DEFAULTS = { sheetL: 2800, sheetW: 2070, cutDia: 8, margin: 10, extra: 2 };
+var DEFAULTS = { sheetL: 2800, sheetW: 2070, cutDia: 8, margin: 10, extra: 2, tabs: false, tabW: 10, tabH: 3, tabN: 2 };
 
 function num(v, d, lo) { v = parseFloat(v); if (!isFinite(v)) return d; return lo !== undefined && v < lo ? lo : v; }
 
@@ -45,7 +46,7 @@ Bin.prototype.place = function (r) {
 /* parts: [{ id, name, L, W, T, mat, grain, ops }]  →  { sheets, unplaced, opts } */
 function nest(parts, o) {
   o = o || {};
-  var P = { sheetL: num(o.sheetL, DEFAULTS.sheetL, 100), sheetW: num(o.sheetW, DEFAULTS.sheetW, 100), cutDia: num(o.cutDia, DEFAULTS.cutDia, 1), margin: num(o.margin, DEFAULTS.margin, 0), extra: num(o.extra, DEFAULTS.extra, 0) };
+  var P = { sheetL: num(o.sheetL, DEFAULTS.sheetL, 100), sheetW: num(o.sheetW, DEFAULTS.sheetW, 100), cutDia: num(o.cutDia, DEFAULTS.cutDia, 1), margin: num(o.margin, DEFAULTS.margin, 0), extra: num(o.extra, DEFAULTS.extra, 0), tabs: !!o.tabs, tabW: num(o.tabW, DEFAULTS.tabW, 1), tabH: num(o.tabH, DEFAULTS.tabH, 0.5), tabN: Math.round(num(o.tabN, DEFAULTS.tabN, 1)) };
   P.gap = P.cutDia + P.extra;
   var groups = {}, order = [];
   parts.forEach(function (p) { var k = (p.mat || "") + "|" + p.T; if (!groups[k]) { groups[k] = { mat: p.mat || "", T: p.T, parts: [] }; order.push(k); } groups[k].parts.push(p); });
@@ -123,7 +124,9 @@ function sheetPiece(sheet, o) {
   });
   sheet.placements.forEach(function (pl) {                   /* conturul fiecărei piese, la urmă (planificatorul pune `contour` ultimul) */
     var x0 = pl.x, y0 = pl.y, x1 = pl.x + pl.w, y1 = pl.y + pl.h;
-    ops.push({ id: "c" + pl.part.id, type: "contour", face: 5, pts: [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]], rect: true, toolDia: cut, pk: pl.part.id });
+    var ct = { id: "c" + pl.part.id, type: "contour", face: 5, pts: [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]], rect: true, toolDia: cut, pk: pl.part.id };
+    if (o.tabs) ct.tabs = { w: num(o.tabW, DEFAULTS.tabW, 1), h: num(o.tabH, DEFAULTS.tabH, 0.5), n: Math.round(num(o.tabN, DEFAULTS.tabN, 1)) };
+    ops.push(ct);
   });
   return { pk: "sheet" + sheet.n, length: sheet.L, width: sheet.W, thickness: sheet.T, operations: ops, skippedOps: skipped, movedOps: nOps };
 }

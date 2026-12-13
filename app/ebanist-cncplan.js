@@ -109,6 +109,24 @@ function offsetPoly(pts, d) {
   out.push(out[0].slice()); return out;
 }
 
+/* ---------- punți (tabs) pe contur: la mijlocul celor mai lungi laturi, fiecare cu o rampă de 3 mm ---------- */
+function polyAreaAbs(p) { return Math.abs(polyArea(p)); }
+function edgeKey(a, b) { var k1 = a[0].toFixed(3) + "," + a[1].toFixed(3), k2 = b[0].toFixed(3) + "," + b[1].toFixed(3); return k1 < k2 ? k1 + "|" + k2 : k2 + "|" + k1; }
+function pickTabEdges(path, spec) {
+  var w = +spec.w, n = Math.max(1, Math.round(spec.n || 2)), min = w + 2 * TAB_RAMP + 10, es = [];
+  for (var i = 1; i < path.length; i++) { var l = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]); if (l >= min) es.push({ k: edgeKey(path[i - 1], path[i]), l: l }); }
+  es.sort(function (a, b) { return b.l - a.l || (a.k < b.k ? -1 : 1); });
+  var out = {}; es.slice(0, n).forEach(function (e) { out[e.k] = true; });
+  return Object.keys(out).length ? out : null;
+}
+var TAB_RAMP = 3;
+/* o latură → bucăți [{a, b, z}] unde z = 0 (adâncime normală) sau 1 (la înălțimea punții, ramp = 2) */
+function tabPieces(a, b, spec) {
+  var l = Math.hypot(b[0] - a[0], b[1] - a[1]), w = spec.w, r = TAB_RAMP, ux = (b[0] - a[0]) / l, uy = (b[1] - a[1]) / l, m = l / 2;
+  var pt = function (t) { return [a[0] + ux * t, a[1] + uy * t]; };
+  return [{ a: pt(0), b: pt(m - w / 2 - r), up: 0 }, { a: pt(m - w / 2 - r), b: pt(m - w / 2), up: 1 }, { a: pt(m - w / 2), b: pt(m + w / 2), up: 2 }, { a: pt(m + w / 2), b: pt(m + w / 2 + r), up: 3 }, { a: pt(m + w / 2 + r), b: pt(l), up: 0 }];
+}
+
 /* ---------- constructorul de mișcări ---------- */
 function Builder(P, panel) {
   var b = { segs: [], steps: [], t: 0, pos: null, tool: null, setup: 0, P: P, panel: panel, stepIdx: -1 };
@@ -202,7 +220,8 @@ function plan(piece, profile, opts) {
       if (root.EBContour && root.EBContour.flatten) { try { flat = root.EBContour.flatten(o.pts.map(function (q) { return [q[0], Y(q[1]), setup === 2 ? -(+q[2] || 0) : (+q[2] || 0)]; }), 0.2).map(function (q) { return [q[0], q[1]]; }); } catch (e) {} }
       var tool5 = (o.toolDia && byDia(rt, o.toolDia)) || rt.filter(function (q) { return q.dia >= 8; }).sort(function (a, c) { return a.dia - c.dia; })[0] || rt[0] || miss("router", 12);
       var path = offsetPoly(flat, (o.inner ? -1 : 1) * tool5.dia / 2);
-      jobs.push({ op: idx, o: o, kind: "route", setup: setup, tool: tool5, width: tool5.dia, depth: T + 0.8, strokes: [{ pts: path }], label: o.inner ? "inner" : "contour", face: face, levels: true, through: true, last: true });
+      var tabSet = (o.tabs && !o.inner && o.tabs.w > 0 && o.tabs.h > 0) ? pickTabEdges(path, o.tabs) : null;
+      jobs.push({ op: idx, o: o, kind: "route", setup: setup, tool: tool5, width: tool5.dia, depth: T + 0.8, strokes: [{ pts: path }], label: o.inner ? "inner" : "contour", face: face, levels: true, through: true, last: true, tabs: tabSet, tabSpec: tabSet ? { w: +o.tabs.w, h: Math.min(+o.tabs.h, T - 0.5) } : null, area: polyAreaAbs(path) });
       if (!o.rect) warn("contour");
     } else if (ty === "polyroute" && o.pts && o.pts.length >= 2) {
       var tool6 = rt.slice().sort(function (a, c) { return Math.abs(a.dia - 16) - Math.abs(c.dia - 16); })[0] || miss("router", 16);
@@ -229,6 +248,7 @@ function plan(piece, profile, opts) {
     var cur = [0, 0];
     gl.forEach(function (g) {
       var rest = g.jobs.slice();
+      if (g.last) { rest.sort(function (a, c) { return (a.area || 0) - (c.area || 0); }); rest.forEach(function (q) { ordered.push(q); }); cur = rest.length ? rest[rest.length - 1].strokes[0].pts[0] : cur; rest = []; }
       while (rest.length) {
         var bi = 0, bd = Infinity; rest.forEach(function (q, i) { var d = dist(cur, jobPos(q)); if (d < bd) { bd = d; bi = i; } });
         var j = rest.splice(bi, 1)[0]; ordered.push(j); var p = jobPos(j); cur = j.kind === "route" ? j.strokes[j.strokes.length - 1].pts.slice(-1)[0] : p;
@@ -292,7 +312,7 @@ function plan(piece, profile, opts) {
     ensureTool(j.tool, stepIdx);
     B.stepIdx = stepIdx; B.tool = j.tool.id; B.setup = j.setup;
     var st = { i: stepIdx, t: j.kind, op: j.op, setup: j.setup, tool: j.tool.id, t0: B.t, face: j.face, label: j.label || null };
-    S.jobs.push({ kind: j.kind, op: j.op, setup: j.setup, tool: j.tool.id, toolDia: j.tool.dia, toolKind: j.tool.kind, label: j.label || null, face: j.face, depth: j.depth, through: !!j.through, x: j.x, y: j.y, dia: j.dia, strokes: j.strokes ? j.strokes.map(function (q) { return q.pts.map(function (r) { return [r[0], r[1]]; }); }) : null, missing: !!j.tool.missing });
+    S.jobs.push({ tabs: (j.tabs && j.tabSpec) ? Object.keys(j.tabs).length : 0, area: j.area || 0, kind: j.kind, op: j.op, setup: j.setup, tool: j.tool.id, toolDia: j.tool.dia, toolKind: j.tool.kind, label: j.label || null, face: j.face, depth: j.depth, through: !!j.through, x: j.x, y: j.y, dia: j.dia, strokes: j.strokes ? j.strokes.map(function (q) { return q.pts.map(function (r) { return [r[0], r[1]]; }); }) : null, missing: !!j.tool.missing });
     var stat = statOf(j.tool); stat.uses++; if (stat.first < 0) stat.first = S.steps.length;
     var t0 = B.t;
     if (j.kind === "bore") {
@@ -341,13 +361,24 @@ function plan(piece, profile, opts) {
             cur = [p0[0], p0[1], cur[2]];
           }
           if (Math.abs(cur[2] - zl) > 1e-6) { B.seg("plunge", cur, [p0[0], p0[1], zl], plR); cur = [p0[0], p0[1], zl]; }
+          var zTab = j.tabSpec ? -(T - j.tabSpec.h) : null, useTabs = j.tabs && zTab !== null && zl < zTab - 1e-6;
           for (var q = 1; q < sk.pts.length; q++) {
-            var sg2 = B.seg("cut", [sk.pts[q - 1][0], sk.pts[q - 1][1], zl], [sk.pts[q][0], sk.pts[q][1], zl], feedR, { w: j.tool.dia, kerf: j.width, through: dep >= T - 0.01 });
-            st.cutLen += sg2.len; cur = [sk.pts[q][0], sk.pts[q][1], zl];
+            var pa = sk.pts[q - 1], pb = sk.pts[q];
+            if (useTabs && j.tabs[edgeKey(pa, pb)]) {
+              tabPieces(pa, pb, j.tabSpec).forEach(function (pc) {
+                var za = pc.up >= 2 ? zTab : zl, zb = (pc.up === 1 || pc.up === 2) ? zTab : zl;
+                if (Math.hypot(pc.b[0] - pc.a[0], pc.b[1] - pc.a[1]) < 1e-6) return;
+                var sg3 = B.seg("cut", [pc.a[0], pc.a[1], za], [pc.b[0], pc.b[1], zb], feedR, { w: j.tool.dia, kerf: j.width, through: pc.up === 0 && dep >= T - 0.01, tab: pc.up === 2 });
+                st.cutLen += sg3.len; cur = [pc.b[0], pc.b[1], zb];
+              });
+              continue;
+            }
+            var sg2 = B.seg("cut", [pa[0], pa[1], zl], [pb[0], pb[1], zl], feedR, { w: j.tool.dia, kerf: j.width, through: dep >= T - 0.01 });
+            st.cutLen += sg2.len; cur = [pb[0], pb[1], zl];
           }
         });
       }
-      B.seg("retract", cur, [cur[0], cur[1], safe], 0); cutLen += st.cutLen; stat.len += st.cutLen;
+      B.seg("retract", cur, [cur[0], cur[1], safe], 0); cutLen += st.cutLen; stat.len += st.cutLen; if (j.tabs && j.tabSpec) { var nt = Object.keys(j.tabs).length; stat.tabs = (stat.tabs || 0) + nt; }
     }
     st.t1 = B.t; stat.time += st.t1 - t0; S.steps.push(st); stepNo++;
   });
@@ -363,7 +394,7 @@ function plan(piece, profile, opts) {
   var tm = { cut: 0, rapid: 0, change: 0, flip: 0, dwell: 0 };
   B.segs.forEach(function (s) { if (s.k === "cut" || s.k === "plunge") tm.cut += s.dur; else if (s.k === "rapid" && s.tc) tm.change += s.dur; else if (s.k === "rapid" || s.k === "retract") tm.rapid += s.dur; else if (s.k === "swap") tm.change += s.dur; else if (s.k === "flip") tm.flip += s.dur; else tm.dwell += s.dur; });
   tm.total = S.total; S.time = tm;
-  S.stats = { tools: rows.length, changes: changes, selects: selects, holes: holes, edgeHoles: eholes, cutLen: cutLen, setups: S.setups.length, steps: S.steps.length };
+  S.stats = { tools: rows.length, changes: changes, selects: selects, holes: holes, edgeHoles: eholes, cutLen: cutLen, setups: S.setups.length, steps: S.steps.length, tabs: ordered.reduce(function (t, q) { return t + (q.tabs && q.tabSpec ? Object.keys(q.tabs).length : 0); }, 0) };
   S.mag = { x: mg.x, pitch: mg.pitch, n: usedTools.length, slots: rows.map(function (r) { return { id: r.id, slot: Math.max(0, r.slot), kind: r.kind, dia: r.dia, profile: r.profile || null, y: W / 2 + (Math.max(0, r.slot) - (usedTools.length - 1) / 2) * mg.pitch }; }) };
   Object.keys(missing).forEach(function (k) { /* sculele lipsă rămân în tabel, marcate */ });
   delete S._wk;

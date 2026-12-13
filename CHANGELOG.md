@@ -5,6 +5,13 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.139.0 — 13 decembrie 2026
+
+**Simulator CNC: punți (tabs) și ordinea de tăiere (D-217).**
+- Opțiune „Punți” la nesting-ul pe panou: conturul fiecărei piese rămâne netăiat pe înălțimea punții (implicit 3 mm, lățime 10 mm) la mijlocul celor 2 laturi cele mai lungi; planificatorul ridică freza cu rampe de 3 mm, segmentele-punte sunt marcate în program și numărate.
+- Contururile se taie de la piesa mică la cea mare (înainte: cel mai apropiat vecin).
+- Punțile NU sunt scrise în `.cix` (conturul din fișier e continuu): exportul avertizează. Mărimea și poziția sunt ipoteze, neverificate pe mașină.
+
 ## 5.138.0 — 13 decembrie 2026
 
 **Nesting CNC: mai puține panouri, cu bancă de probă (D-216).**

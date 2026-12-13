@@ -55,3 +55,22 @@ test("banc de probă (loturi sintetice): totul se așază, nu mai multe panouri 
   B.LOTS.forEach(l => { const r = B.bench(l); assert.equal(r.cnc.unplaced, 0); assert.ok(r.cnc.sheets >= r.lowerBound); cnc += r.cnc.sheets; saw += r.saw.sheets; });
   assert.ok(cnc <= saw, "CNC " + cnc + " > ferăstrău " + saw);
 });
+test("punți: fără opțiune = ca înainte; cu opțiune, conturul rămâne netăiat la înălțimea punții pe cele mai lungi laturi", () => {
+  const parts = [part("a", 600, 300), part("b", 400, 250)];
+  const R0 = N.nest(parts, {}), R1 = N.nest(parts, { tabs: true, tabW: 10, tabH: 3 });
+  const pc0 = N.sheetPiece(R0.sheets[0], R0.opts), pc1 = N.sheetPiece(R1.sheets[0], R1.opts);
+  assert.ok(pc0.operations.every(o => !o.tabs)); assert.ok(pc1.operations.filter(o => o.type === "contour").every(o => o.tabs && o.tabs.w === 10));
+  const S0 = Plan.plan(pc0, null), S1 = Plan.plan(pc1, null);
+  assert.ok(S0.ok && S1.ok); assert.equal(S0.stats.tabs, 0); assert.equal(S1.stats.tabs, 4);   /* 2 piese × 2 laturi */
+  const tabSegs = S1.segs.filter(s => s.tab); assert.ok(tabSegs.length > 0);
+  const T = 18; tabSegs.forEach(s => { assert.ok(Math.abs(s.a[2] + (T - 3)) < 1e-6 && Math.abs(s.b[2] + (T - 3)) < 1e-6, "puntea la " + (T - 3) + " mm sub suprafață"); });
+  assert.equal(S0.segs.filter(s => s.tab).length, 0);
+  const cut0 = S0.segs.filter(s => s.k === "cut" && s.step === S0.steps.length - 1).length, cut1 = S1.segs.filter(s => s.k === "cut" && s.step === S1.steps.length - 1).length;
+  assert.ok(cut1 > cut0, "laturile cu punți sunt tăiate în bucăți");
+});
+test("ordinea contururilor: de la piesa mică la cea mare", () => {
+  const R = N.nest([part("big", 900, 600), part("small", 200, 150), part("mid", 500, 300)], {}), S = Plan.plan(N.sheetPiece(R.sheets[0], R.opts), null);
+  const c = S.jobs.filter(j => j.label === "contour"); assert.equal(c.length, 3);
+  const areaOf = op => c.find(j => j.op === op).area, run = S.steps.map(s => areaOf(s.op));
+  assert.deepEqual(run, run.slice().sort((a, b) => a - b));
+});

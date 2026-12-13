@@ -76,6 +76,7 @@ function toCixPlan(S) {
   warnings.push("traseele sunt ale axei sculei (CRC=0), cu DIA din profilul mașinii; neverificat pe mașină");
   if (th) warnings.push(DEDUCED);
   if (outline) warnings.push("stratul „Outline” pentru conturul pieselor e ales de noi (neobservat în fișiere reale)");
+  if (S.jobs.some(function (j) { return j.tabs > 0; })) warnings.push("punțile (tabs) NU sunt scrise: conturul din .cix e continuu pe toată grosimea, piesele se desprind; fixează-le sau taie cu punțile din programul postprocesorului");
   if (sk.length) warnings.push(sk.length + " operații nescrise");
   return { text: t, written: w, skipped: sk, warnings: warnings };
 }

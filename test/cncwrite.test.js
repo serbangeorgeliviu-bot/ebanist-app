@@ -80,3 +80,10 @@ test("piesă fără dimensiuni → nimic scris", () => { assert.strictEqual(W.to
     A2.equal(Wr.toCixPlan({ ok: false }).text, "");
   });
 }
+test("toCixPlan: avertizează că punțile nu sunt scrise", () => {
+  require("../app/ebanist-cncnest.js"); require("../app/ebanist-cncplan.js");
+  const N = globalThis.EBCncNest, P = globalThis.EBCncPlan;
+  const part = (id, L, Wd) => ({ id, name: id, L, W: Wd, T: 18, mat: "M", grain: false, ops: [] });
+  const mk = tabs => { const R = N.nest([part("a", 600, 300)], { tabs }); return W.toCixPlan(P.plan(N.sheetPiece(R.sheets[0], R.opts), null)); };
+  assert.ok(mk(true).warnings.some(w => /punțile \(tabs\) NU/.test(w))); assert.ok(!mk(false).warnings.some(w => /punțile \(tabs\)/.test(w)));
+});
