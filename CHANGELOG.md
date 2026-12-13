@@ -5,6 +5,15 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.136.0 — 13 decembrie 2026
+
+**Simulator CNC: nesting pe panou întreg (D-214).**
+- Mod „Panouri (nesting)” în fila CNC: piesele proiectului se așază pe panouri întregi (dimensiune și freză de tăiere editabile), MaxRects cu rost = Ø freză + 2 mm, margine 10 mm, rotire de 90° numai fără fibră; panouri separate pe material și grosime.
+- Fiecare panou trece prin planificator: găurile, canalele, lamelele și buzunarele fața 5 la poziția lor, apoi conturul fiecărei piese; se văd așezarea (SVG), gradul de utilizare, timpul și simularea 3D a panoului întreg.
+- Limite asumate: numai piese dreptunghiulare, fără punți (tabs); operațiile pe cant sau fața 6 nu sunt pe panou (numărate și semnalate); exportul `.cix` rămâne pe piesă.
+
+---
+
 ## 5.135.0 — 13 decembrie 2026
 
 **Simulator CNC: filă proprie, planificator de lucrare și profil de mașină (D-213).**

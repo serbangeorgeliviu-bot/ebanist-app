@@ -7074,14 +7074,15 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       o.prof = await pg.evaluate(() => { const t0 = CNC.S.total; document.querySelector("[data-pf=feedPct]").value = "50"; document.querySelector("[data-pf=feedPct]").dispatchEvent(new Event("change")); const ok = CNC.S.total > t0 * 1.1 && JSON.parse(localStorage.getItem(CNC_PROF_KEY)).feedPct === 50; document.getElementById("cncReset").click(); return ok && Math.abs(CNC.S.total - t0) < 1e-6; });
       o.blk = await pg.evaluate(() => { const a = CNC.S.stats.changes; CNC.prof.drillMode = "block"; cncShow(CNC.cur); const b = CNC.S.stats.changes; cncProfile().drillMode = "magazine"; cncShow(CNC.cur); return b <= a; });
       o.hud = await pg.evaluate(() => /X -?[0-9.]+ +Y/.test(document.getElementById("cncHud").textContent));
+      o.nest = await pg.evaluate(async () => { cncSetMode("sheet"); await new Promise(r => setTimeout(r, 300)); const R = CNC.nest; if (!R || !R.sheets.length) return false; const n = R.sheets.reduce((q, x) => q + x.placements.length, 0); const ok = n + R.unplaced.length === CNC.rows.length && R.plans.every(p => p.S.ok && p.S.steps.length > 0) && document.querySelectorAll("#cncNestList tr[data-si2]").length === R.sheets.length && !!document.querySelector("#cncNestSvg svg"); cncSetMode("part"); return ok; });
       await pg.evaluate(() => { CNC.view.setView("follow"); CNC.view.setView("top"); });
     }
-    o.i18n = await pg.evaluate(() => ["en", "ro", "it", "fr", "de", "pl", "es"].every(l => ["cnNav", "cnTitle", "cnCols", "cnEmpty", "cnView", "cnExpCix", "cnExpTcn", "cnExpAll", "cnExpNote", "cnSpeed", "cnFeedPct", "cnEst", "cnNeed", "cnW_helix", "cnBChange"].every(k => CNC_I18N[l] && CNC_I18N[l][k])));
+    o.i18n = await pg.evaluate(() => ["en", "ro", "it", "fr", "de", "pl", "es"].every(l => ["cnNav", "cnTitle", "cnCols", "cnModeH", "cnNestRun", "cnNestNote", "cnEmpty", "cnView", "cnExpCix", "cnExpTcn", "cnExpAll", "cnExpNote", "cnSpeed", "cnFeedPct", "cnEst", "cnNeed", "cnW_helix", "cnBChange"].every(k => CNC_I18N[l] && CNC_I18N[l][k])));
     o.close = await pg.evaluate(() => { setView("projects"); return true; });
     ok("Simulator CNC: fără licență Enterprise butonul e ascuns; cu licență apare", o0.hidden === true && o0.ent === false && o.btn, JSON.stringify([o0, o.btn]));
     ok("Simulator CNC: tabelul are toate piesele tuturor corpurilor proiectului", o.rows > 10 && o.rows === o.trs && o.bodies === "A,B" && o.some, JSON.stringify(o));
     ok("Simulator CNC: pentru fiecare piesă, fișierul scris și citit înapoi are exact găurile din model", o.rt, JSON.stringify(o));
-    ok("Simulator CNC: vederea 3D pornește, progresul se pune și se citesc X/Y/Z; camerele nu dau eroare", o.view && o.prog && o.hud && o.steps && o.prof && o.blk, JSON.stringify(o));
+    ok("Simulator CNC: vederea 3D pornește, progresul se pune și se citesc X/Y/Z; camerele nu dau eroare", o.view && o.prog && o.hud && o.steps && o.prof && o.blk && o.nest, JSON.stringify(o));
     ok("Simulator CNC: textele sunt în toate cele 7 limbi", o.i18n, JSON.stringify(o));
     ok("Simulator CNC: fără erori JS", E.er.length === 0, E.er.join(" | ").slice(0, 200));
     await E.c.close();

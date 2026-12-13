@@ -180,10 +180,10 @@ function plan(piece, profile, opts) {
     } else if (ty === "contour" && o.pts && o.pts.length >= 2) {
       var flat = o.pts.map(function (q) { return [q[0], Y(q[1])]; });
       if (root.EBContour && root.EBContour.flatten) { try { flat = root.EBContour.flatten(o.pts.map(function (q) { return [q[0], Y(q[1]), setup === 2 ? -(+q[2] || 0) : (+q[2] || 0)]; }), 0.2).map(function (q) { return [q[0], q[1]]; }); } catch (e) {} }
-      var tool5 = rt.filter(function (q) { return q.dia >= 8; }).sort(function (a, c) { return a.dia - c.dia; })[0] || rt[0] || miss("router", 12);
+      var tool5 = (o.toolDia && byDia(rt, o.toolDia)) || rt.filter(function (q) { return q.dia >= 8; }).sort(function (a, c) { return a.dia - c.dia; })[0] || rt[0] || miss("router", 12);
       var path = offsetPoly(flat, (o.inner ? -1 : 1) * tool5.dia / 2);
       jobs.push({ op: idx, o: o, kind: "route", setup: setup, tool: tool5, width: tool5.dia, depth: T + 0.8, strokes: [{ pts: path }], label: o.inner ? "inner" : "contour", face: face, levels: true, through: true, last: true });
-      warn("contour");
+      if (!o.rect) warn("contour");
     } else if (ty === "polyroute" && o.pts && o.pts.length >= 2) {
       var tool6 = rt.slice().sort(function (a, c) { return Math.abs(a.dia - 16) - Math.abs(c.dia - 16); })[0] || miss("router", 16);
       jobs.push({ op: idx, o: o, kind: "route", setup: 1, tool: tool6, width: tool6.dia, depth: o.depth, strokes: [{ pts: o.pts }], label: "file", face: 5, levels: true });

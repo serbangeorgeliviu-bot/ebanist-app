@@ -60,6 +60,8 @@
 .cnc-marks span.fl{background:#e5484d;height:12px}
 .cnc-tm{font:12px ui-monospace,monospace;color:var(--muted);white-space:nowrap}
 .cnc-views{display:flex;gap:4px;flex-wrap:wrap}.cnc-views .btn.on{outline:2px solid var(--accent,#2f6fb5)}
+.cnc-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#cncNestSvg svg{width:100%;height:auto;margin-top:6px;border:1px solid rgba(128,128,128,.3);border-radius:8px;background:#1a2028}
 .cnc-chk{display:flex;gap:4px;align-items:center;font-size:12px}
 .cnc-f{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--muted);margin-bottom:6px}
 .cnc-f input,.cnc-f select{padding:5px 7px;font-size:13px;width:100%}
@@ -2569,7 +2571,22 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
     <p class="mini" data-i="cnSub"></p>
     <div class="cnc">
       <aside class="cnc-l">
-        <div class="cnc-card"><h3 data-i="cnPartsH">Piese</h3><div id="cncTbl" class="cnc-scroll" style="max-height:34vh"></div></div>
+        <div class="cnc-views" id="cncMode"></div>
+        <div class="cnc-card" id="cncNestCard" hidden>
+          <h3 data-i="cnNestH">Nesting</h3>
+          <div class="cnc-grid3">
+            <label class="cnc-f"><span data-i="cnSheetL">L</span><input type="number" id="cncShL" value="2800" step="10"></label>
+            <label class="cnc-f"><span data-i="cnSheetW">l</span><input type="number" id="cncShW" value="2070" step="10"></label>
+            <label class="cnc-f"><span data-i="cnCutDia">Ø</span><input type="number" id="cncCutD" value="8" step="1" min="3"></label>
+          </div>
+          <button class="btn sm red" id="cncNestRun" data-i="cnNestRun">Calcola</button>
+          <div id="cncNestTot" class="mini" style="margin:8px 0 4px"></div>
+          <div id="cncNestList" class="cnc-scroll" style="max-height:20vh"></div>
+          <div id="cncNestSvg"></div>
+          <div id="cncNestWarn" class="mini cnc-warn"></div>
+          <p class="mini" data-i="cnNestNote"></p>
+        </div>
+        <div class="cnc-card" id="cncPartsCard"><h3 data-i="cnPartsH">Piese</h3><div id="cncTbl" class="cnc-scroll" style="max-height:34vh"></div></div>
         <div class="cnc-card"><h3 data-i="cnToolsH">Scule folosite</h3><div id="cncToolTbl" class="cnc-scroll"></div></div>
       </aside>
       <div class="cnc-c">
@@ -3422,6 +3439,7 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-cncsim.js"></script>
 <script src="./ebanist-cncwrite.js"></script>
 <script src="./ebanist-cncplan.js"></script>
+<script src="./ebanist-cncnest.js"></script>
 <script src="./ebanist-cnc-i18n.js"></script>
 <script src="./ebanist-cncplan.js"></script>
 <script src="./ebanist-cnc-i18n.js"></script>
@@ -16354,7 +16372,7 @@ function cncSync(){
   if(!entOn()&&typeof currentView!=="undefined"&&currentView==="cnc") setView("projects");
 }
 const CNC_PROF_KEY="ebanist_cncprofile";
-const CNC={rows:[],cur:-1,view:null,S:null,loading:false,prof:null,vw:"iso",paths:true,speed:10};
+const CNC={rows:[],cur:-1,mode:"part",nest:null,curSheet:0,curPiece:null,view:null,S:null,loading:false,prof:null,vw:"iso",paths:true,speed:10};
 function cncProfile(){
   if(!CNC.prof){ let raw=null; try{ raw=JSON.parse(localStorage.getItem(CNC_PROF_KEY)||"null"); }catch(e){} CNC.prof=EBCncPlan.normalizeProfile(raw); }
   return CNC.prof;
@@ -16371,7 +16389,7 @@ function cncCollect(){
     const M={cfg,rows:built.pieces,ops,meta};
     ops.pieces.forEach(pc=>{
       const w=EBCncWrite.toCix(pc), drills=pc.operations.filter(o=>o.type==="drill"&&o.face===5).length, row=(meta[String(pc.pk)]||{}).row||{};
-      out.push({mod:cfg.name||k,name:partName(M,pc),mat:row.materiale||"",pc,drills,other:pc.operations.length-drills,ver:pc.operations.length>0&&pc.operations.every(o=>o.ver!==false&&o.ver!==undefined)});
+      out.push({mod:cfg.name||k,name:partName(M,pc),mat:row.materiale||"",grain:!!row.grain,pc,drills,other:pc.operations.length-drills,ver:pc.operations.length>0&&pc.operations.every(o=>o.ver!==false&&o.ver!==undefined)});
     });
   });
   return out;
@@ -16391,7 +16409,7 @@ function cncTable(){
   el.querySelectorAll("tr[data-ci]").forEach(tr=>tr.onclick=()=>cncShow(+tr.dataset.ci));
 }
 function cncStepText(st,S){
-  const o=(CNC.rows[CNC.cur]||{pc:{operations:[]}}).pc.operations[st.op]||{};
+  const o=((CNC.curPiece||{}).operations||[])[st.op]||{};
   if(st.t==="flip") return ts("cnOpFlip");
   if(st.t==="bore") return cncFill("cnOpBore",[o.dia,o.through?ts("cnOpThru"):o.depth]);
   if(st.t==="ebore") return cncFill("cnOpEdge",[o.face,o.dia,o.depth]);
@@ -16434,14 +16452,14 @@ function cncRenderMach(){
   el.querySelectorAll("[data-pf]").forEach(i=>i.onchange=()=>{
     const k=i.dataset.pf.split("."), v=i.tagName==="SELECT"?i.value:parseFloat(i.value);
     if(k.length===2) P[k[0]][k[1]]=v; else P[k[0]]=v;
-    CNC.prof=EBCncPlan.normalizeProfile(P); cncSaveProf(); cncShow(CNC.cur,true);
+    CNC.prof=EBCncPlan.normalizeProfile(P); cncSaveProf(); cncReplan();
   });
-  el.querySelectorAll("[data-tool]").forEach(i=>i.onchange=()=>{ P.tools.forEach(x=>{ if(x.id===i.dataset.tool) x.on=i.checked; }); CNC.prof=EBCncPlan.normalizeProfile(P); cncSaveProf(); cncShow(CNC.cur,true); });
-  $("cncReset").onclick=()=>{ CNC.prof=EBCncPlan.normalizeProfile(null); cncSaveProf(); cncRenderMach(); cncShow(CNC.cur,true); };
+  el.querySelectorAll("[data-tool]").forEach(i=>i.onchange=()=>{ P.tools.forEach(x=>{ if(x.id===i.dataset.tool) x.on=i.checked; }); CNC.prof=EBCncPlan.normalizeProfile(P); cncSaveProf(); cncReplan(); });
+  $("cncReset").onclick=()=>{ CNC.prof=EBCncPlan.normalizeProfile(null); cncSaveProf(); cncRenderMach(); cncReplan(); };
 }
 function cncShow(i,keepPos){
   const r=CNC.rows[i]; if(!r) return; CNC.cur=i;
-  const S=EBCncPlan.plan(r.pc,cncProfile()); CNC.S=S;
+  CNC.curPiece=r.pc; const S=EBCncPlan.plan(r.pc,cncProfile()); CNC.S=S;
   $("cncTbl").querySelectorAll("tr[data-ci]").forEach(tr=>tr.classList.toggle("on",+tr.dataset.ci===i));
   cncRenderInfo();
   if(!CNC.view) return;
@@ -16458,9 +16476,45 @@ function cncHud(at,step){
   $("cncHud").innerHTML=(tl?'<b>'+esc(tl.id)+'</b> Ø'+tl.dia+' · ':'')+'F '+Math.round(at.feed||0)+' · S '+Math.round(at.rpm||0)+'<br>X '+(Math.round(at.x*10)/10)+'  Y '+(Math.round(at.y*10)/10)+'  Z '+(Math.round(at.z*10)/10)+' · '+esc(cncFill("cnSetupH",[at.setup,at.setup===2?6:5]))+b;
   document.querySelectorAll("#cncProg .cnc-st").forEach(d=>d.classList.toggle("on",step&&+d.dataset.si===step.i));
 }
+/* ---- nesting pe panou întreg (D-214) ---- */
+function cncNestParts(){ return CNC.rows.map((r,i)=>({id:"r"+i,name:r.mod+" · "+r.name,L:r.pc.length,W:r.pc.width,T:r.pc.thickness,mat:r.mat,grain:r.grain,ops:r.pc.operations})); }
+function cncSheetSvg(sh){
+  const col=["#3b7dd8","#c8791b","#2f9e6a","#a24ec9","#d1495b","#2a9d8f"], k={};
+  let h='<svg viewBox="0 0 '+sh.L+' '+sh.W+'"><rect x="0" y="0" width="'+sh.L+'" height="'+sh.W+'" fill="none" stroke="#6b7a8c" stroke-width="6"/>';
+  sh.placements.forEach((q,i)=>{ h+='<rect x="'+q.x+'" y="'+q.y+'" width="'+q.w+'" height="'+q.h+'" fill="'+col[i%col.length]+'" fill-opacity=".55" stroke="#fff" stroke-width="2"><title>'+esc(q.part.name)+' '+q.part.L+'×'+q.part.W+(q.rot?' ⟳':'')+'</title></rect>'; });
+  return h+'</svg>';
+}
+function cncNestRun(){
+  const R=EBCncNest.nest(cncNestParts(),{sheetL:$("cncShL").value,sheetW:$("cncShW").value,cutDia:$("cncCutD").value});
+  R.plans=R.sheets.map(sh=>{ const pc=EBCncNest.sheetPiece(sh,R.opts); return {pc,S:EBCncPlan.plan(pc,cncProfile())}; });
+  CNC.nest=R; CNC.curSheet=Math.min(Math.max(CNC.curSheet,0),Math.max(0,R.sheets.length-1));
+  const tt=R.plans.reduce((s,x)=>s+x.S.total,0), ut=R.sheets.length?R.sheets.reduce((s,x)=>s+x.util,0)/R.sheets.length:0, sk=R.plans.reduce((s,x)=>s+x.pc.skippedOps,0);
+  $("cncNestTot").textContent=cncFill("cnNestTot",[R.sheets.length,Math.round(ut*100),cncFmt(tt)]);
+  $("cncNestList").innerHTML='<table class="cnc-t">'+R.sheets.map((sh,i)=>'<tr data-si2="'+i+'" style="cursor:pointer"><td>'+esc(cncFill("cnSheetRow",[sh.n,(sh.mat||"—")+" "+sh.T,sh.placements.length,Math.round(sh.util*100)]))+'</td><td>'+cncFmt(R.plans[i].S.total)+'</td></tr>').join("")+'</table>';
+  $("cncNestList").querySelectorAll("tr[data-si2]").forEach(tr=>tr.onclick=()=>cncShowSheet(+tr.dataset.si2));
+  $("cncNestWarn").innerHTML=[R.unplaced.length?"⚠ "+cncFill("cnNestUnplaced",[R.unplaced.length]):"",sk?"ℹ "+cncFill("cnNestSkipped",[sk]):""].filter(Boolean).map(esc).join("<br>");
+  if(R.sheets.length) cncShowSheet(CNC.curSheet); else { $("cncNestSvg").innerHTML=""; }
+}
+function cncShowSheet(i){
+  const R=CNC.nest; if(!R||!R.plans[i]) return; CNC.curSheet=i; const x=R.plans[i];
+  CNC.curPiece=x.pc; CNC.S=EBCncPlan.plan(x.pc,cncProfile()); R.plans[i].S=CNC.S;
+  $("cncNestList").querySelectorAll("tr[data-si2]").forEach(tr=>tr.classList.toggle("on",+tr.dataset.si2===i));
+  $("cncNestSvg").innerHTML=cncSheetSvg(R.sheets[i]);
+  cncRenderInfo();
+  if(!CNC.view) return;
+  CNC.view.load(CNC.S); CNC.view.speed=CNC.speed; CNC.view.showPaths(CNC.paths); CNC.view.setView(CNC.vw);
+  CNC.view.pause(); $("cncPl").textContent="▶"; $("cncSl").value=0; $("cncTm").textContent="0:00 / "+cncFmt(CNC.S.total);
+}
+function cncReplan(){ if(CNC.mode==="sheet"&&CNC.nest) cncNestRun(); else cncShow(CNC.cur); }
+function cncSetMode(m){
+  CNC.mode=m; $("cncNestCard").hidden=m!=="sheet"; $("cncPartsCard").hidden=m==="sheet";
+  $("cncMode").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+  if(m==="sheet"){ if(!CNC.nest) cncNestRun(); else cncShowSheet(CNC.curSheet); } else if(CNC.rows.length) cncShow(Math.max(0,CNC.cur));
+}
 async function cncEnter(){
   if(!entOn()){ toast(ts("cnNeed")); setView("projects"); return; }
-  CNC.rows=cncCollect(); cncTable(); cncRenderMach();
+  CNC.rows=cncCollect(); CNC.nest=null; cncTable(); cncRenderMach();
+  { const ml=cncList("cnModeH"); $("cncMode").innerHTML=["part","sheet"].map((m,k)=>'<button class="btn sm'+(m===CNC.mode?" on":"")+'" data-m="'+m+'">'+esc(ml[k]||m)+'</button>').join(""); $("cncMode").querySelectorAll("button").forEach(b=>b.onclick=()=>cncSetMode(b.dataset.m)); $("cncNestCard").hidden=CNC.mode!=="sheet"; $("cncPartsCard").hidden=CNC.mode==="sheet"; }
   if(!CNC.view&&!CNC.loading){
     CNC.loading=true;
     try{
@@ -16473,18 +16527,20 @@ async function cncEnter(){
     }catch(e){ console.warn(e); toast(ts("cnNoGL")); }
     CNC.loading=false;
   }
-  if(CNC.view){ CNC.view.setActive(true); if(CNC.rows.length) cncShow(Math.max(0,Math.min(CNC.cur,CNC.rows.length-1))); }
+  if(CNC.view){ CNC.view.setActive(true); if(CNC.mode==="sheet") cncSetMode("sheet"); else if(CNC.rows.length) cncShow(Math.max(0,Math.min(CNC.cur,CNC.rows.length-1))); }
 }
 function cncStop(){ if(CNC.view){ CNC.view.pause(); CNC.view.setActive(false); const b=document.getElementById("cncPl"); if(b) b.textContent="▶"; } }
 function cncDownload(name,text,mime){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:mime||"text/plain"})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
 function cncExport(kind){
   if(!entOn()||CNC.cur<0) return;
+  if(CNC.mode==="sheet"){ toast(ts("cnNestNoExp")); return; }
   if(typeof exportAllowed==="function"&&!exportAllowed()) return;
   const r=CNC.rows[CNC.cur], w=kind==="tcn"?EBCncWrite.toTcn(r.pc):EBCncWrite.toCix(r.pc); if(!w.text){ toast(ts("cnNoWrite")); return; }
   cncDownload(cncSafe(r.mod+"_"+r.name)+"."+kind,w.text); if(w.warnings&&w.warnings.length) toast(w.warnings[0]);
 }
 async function cncZip(){
   if(!entOn()||!CNC.rows.length) return;
+  if(CNC.mode==="sheet"){ toast(ts("cnNestNoExp")); return; }
   if(typeof exportAllowed==="function"&&!exportAllowed()) return;
   try{
     const F=await import("./vendor/fflate.module.js"), files={}, used={};
@@ -16497,6 +16553,7 @@ $("cncPl").addEventListener("click",()=>{ if(CNC.view&&CNC.S&&CNC.S.ok) $("cncPl
 $("cncSl").addEventListener("input",()=>{ if(CNC.view&&CNC.S&&CNC.S.ok){ CNC.view.pause(); $("cncPl").textContent="▶"; CNC.view.setProgress(CNC.S.total*$("cncSl").value/1000); } });
 $("cncSp").addEventListener("change",()=>{ CNC.speed=parseFloat($("cncSp").value); if(CNC.view) CNC.view.speed=CNC.speed; });
 $("cncPaths").addEventListener("change",()=>{ CNC.paths=$("cncPaths").checked; if(CNC.view) CNC.view.showPaths(CNC.paths); });
+$("cncNestRun").addEventListener("click",cncNestRun);
 $("cncCix").addEventListener("click",()=>cncExport("cix"));
 $("cncTcn").addEventListener("click",()=>cncExport("tcn"));
 $("cncZip").addEventListener("click",cncZip);
@@ -21883,12 +21940,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.135.0"; /* APP_VER-MARKER */
+const APP_VER="5.136.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v331";
+const SW_CACHE="ebanist-v332";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
