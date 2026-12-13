@@ -5,6 +5,18 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.134.0 — 13 decembrie 2026
+
+**Simulator CNC în 3D, pentru licența Enterprise (D-212).**
+- Buton „Simulator CNC” în Genera, vizibil numai cu licență Enterprise. Foaia are un **tabel cu toate piesele proiectului** (corp, piesă, cote, găuri, operații nescrise) și o vedere 3D detaliată.
+- Se simulează fișierul `.cix` pe care l-ar scrie Ebanist, **citit înapoi** (scriitor → cititor → simulare), nu un desen separat. Descărcare `.cix` sau `.tcn` pe piesă și zip cu toate piesele; exportul trece prin `assertExportable` (D-44).
+- Vederea 3D (`app/cncview.js`, același three.js local): burghie și freză cu canale elicoidale care se rotesc, piuliță, motor de spindle, papuc de aspirație, portal și cap care urmează scula, masă cu rețea de vid, găuri deschise în panou (perete și fund), trasee pictate pe față, așchii, camere Izometric / Sus / Față / Scula.
+- `tools/cncsim` (pagina de reclamă, gratuită, neindexată) folosește aceeași vedere și acceptă mai multe fișiere deodată, cu tabel de piese.
+- **Neverificat pe mașină:** originea, fața, sensul lui Z și diametrul frezei de traseu (16 mm) sunt presupuse; canelurile, găurile pe canturi și pe fața de jos nu se scriu.
+- Teste: `cd test && node --test cncwrite.test.js cncsim.test.js cncread.test.js` + blocul e2e „Simulator CNC”.
+
+---
+
 ## 5.133.0 — 13 decembrie 2026
 
 **Cod Enterprise (D-211), numai în straturi interne.**

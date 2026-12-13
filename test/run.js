@@ -7040,6 +7040,49 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await lctx.close();
   }
 
+  /* ---------- Simulator CNC, numai Enterprise (D-212, 5.134.0) ---------- */
+  {
+    const ENT = "ent_" + "Z9y8X7w6V5u4T3s2R1q0P9o8", LICJ = JSON.stringify({ kind: "stripe", key: ENT, status: "active", plan: "enterprise", activated: true, checkedAt: Date.now(), expiresAt: null });
+    const mk = async (lic) => {
+      const c = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      if (lic) await c.addInitScript(j => { try { localStorage.setItem("ebanist_lic", j); } catch (e) {} }, LICJ);
+      const pg = await c.newPage(); const er = []; pg.on("pageerror", e => er.push(String(e)));
+      await pg.route("**/api/pro", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, sub: ENT, status: "active", periodEnd: null, plan: "enterprise" }) }));
+      await pg.goto(URL); await pg.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 }); await pg.waitForTimeout(2500);
+      return { c, pg, er };
+    };
+    const free = await mk(false);
+    const o0 = await free.pg.evaluate(() => ({ hidden: document.getElementById("btnCnc").hidden, ent: entOn() }));
+    await free.c.close();
+    const E = await mk(true), pg = E.pg, o = {};
+    o.btn = await pg.evaluate(() => !document.getElementById("btnCnc").hidden && entOn());
+    await pg.evaluate(() => closeSheets());
+    await pg.evaluate(() => { const q = proj(); q.configs = { A: Object.assign({}, buildCfg, { name: "A", L: 900, H: 2000, P: 560, type: "standard" }), B: Object.assign({}, buildCfg, { name: "B", L: 600, H: 720, P: 560, drawers: 3, doors: 0, type: "standard" }) }; cncOpen(); });
+    await pg.waitForFunction(() => CNC.view || CNC.loading === false, null, { timeout: 15000 }); await pg.waitForTimeout(800);
+    o.rows = await pg.evaluate(() => CNC.rows.length);
+    o.bodies = await pg.evaluate(() => [...new Set(CNC.rows.map(r => r.mod))].join(","));
+    o.trs = await pg.evaluate(() => document.querySelectorAll("#cncTbl tr[data-ci]").length);
+    o.view = await pg.evaluate(() => !!CNC.view);
+    /* dus-întors în aplicație: pentru FIECARE piesă din tabel, fișierul scris și citit înapoi are exact găurile din model */
+    o.rt = await pg.evaluate(() => CNC.rows.every(r => { const m = EBCncRead.parse(EBCncWrite.toCix(r.pc).text); return m.ok && EBCncSim.buildScene(m).bores.length === r.drills; }));
+    o.some = await pg.evaluate(() => CNC.rows.some(r => r.drills > 0));
+    if (o.view) {
+      await pg.evaluate(() => { const i = CNC.rows.findIndex(r => r.drills > 3); cncShow(i < 0 ? 0 : i); CNC.view.setProgress(CNC.S.total * 0.5); });
+      o.prog = await pg.evaluate(() => Math.abs(CNC.view.progress - CNC.S.total * 0.5) < 1e-6 && CNC.S.bores.length > 3);
+      o.hud = await pg.evaluate(() => /^X /.test(document.getElementById("cncHud").textContent));
+      await pg.evaluate(() => { CNC.view.setView("follow"); CNC.view.setView("top"); });
+    }
+    o.i18n = await pg.evaluate(() => ["en", "ro", "it", "fr", "de", "pl", "es"].every(l => ["cncBtn", "cncTitle", "cncIntro", "cncCols", "cncEmpty", "cncView", "cncExpCix", "cncExpTcn", "cncExpAll", "cncNote", "cncHoles", "cncNotWritten", "cncNoDrill", "cncNeed", "cncNoGL"].every(k => I18N[l][k] && I18N[l][k].length > 0)) && ["en", "ro", "it", "fr", "de", "pl", "es"].every(l => I18N[l].cncCols.split("|").length === 5 && I18N[l].cncView.split("|").length === 4));
+    o.close = await pg.evaluate(() => { closeSheets(); return true; });
+    ok("Simulator CNC: fără licență Enterprise butonul e ascuns; cu licență apare", o0.hidden === true && o0.ent === false && o.btn, JSON.stringify([o0, o.btn]));
+    ok("Simulator CNC: tabelul are toate piesele tuturor corpurilor proiectului", o.rows > 10 && o.rows === o.trs && o.bodies === "A,B" && o.some, JSON.stringify(o));
+    ok("Simulator CNC: pentru fiecare piesă, fișierul scris și citit înapoi are exact găurile din model", o.rt, JSON.stringify(o));
+    ok("Simulator CNC: vederea 3D pornește, progresul se pune și se citesc X/Y/Z; camerele nu dau eroare", o.view && o.prog && o.hud, JSON.stringify(o));
+    ok("Simulator CNC: textele sunt în toate cele 7 limbi", o.i18n, JSON.stringify(o));
+    ok("Simulator CNC: fără erori JS", E.er.length === 0, E.er.join(" | ").slice(0, 200));
+    await E.c.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();
