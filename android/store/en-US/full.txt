@@ -5,6 +5,7 @@ Fast Furniture Design: Site to Workshop
 • Enter the main width, height, and depth; the app parametrically calculates every carcass, door, drawer, and shelf part for you.
 • Show clients a live 3D model with real Egger decors and get instant sign-off using Client Mode on a tablet, where they can watch the price update in real time.
 • Generate a complete workshop package from one consistent model: cut lists, part labels, cutting plans, and assembly sheets, ensuring all documents match perfectly.
+• New: drawer calculator, slopes and under-stair, cutting-layout preview, recessed edge handles
 
 Professional Documents, Instantly
 • Get accurate cut lists with finished sizes to 0.1 mm, edge banding details, and material specified for every part.
@@ -26,11 +27,11 @@ Free & Pro Versions
 • Pro also includes Client Mode, a tablet-friendly presentation view for your furniture design projects. Let clients switch finishes, see the price update live, and provide a digital signature on the spot to close the deal faster.
 
 Your Workshop, Your Data
-• Works completely offline after the first launch, so you can design and quote on a job site or in a workshop with no internet connection.
-• Requires no account, displays no ads, and performs absolutely no user tracking. Your business data and client information are your own.
+• Works offline after the first launch, on a job site or in the workshop.
+• No account, no ads, no tracking. Your business and client data stay yours.
 • All your project data stays securely on your device. Nothing is uploaded to the cloud, giving you full control and privacy.
 • Back up all your work to a single file and move it to a new device.
 
 Available in 7 languages: EN, RO, IT, FR, DE, ES, PL.
 
-Use it for kitchen cabinets, wardrobes and built-in closets, bookcases, TV units, desks, tables and beds in melamine chipboard, MDF and HDF panels (Egger decors). Built for independent cabinetmakers, small furniture workshops, kitchen fitters and renovation contractors who want fast cabinet design and an exact cutting list without desktop CAD.
+Use it for kitchen cabinets, wardrobes and built-in closets, bookcases, TV units, desks, tables and beds in melamine chipboard, MDF and HDF panels (Egger decors). Built for independent cabinetmakers, small workshops, kitchen fitters and renovation contractors who want fast design and an exact cutting list without desktop CAD.

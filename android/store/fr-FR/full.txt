@@ -12,6 +12,7 @@ CE QUE FAIT EBANIST
 • « Dans votre pièce » : placez le meuble sur la photo de la pièce du client et exportez un JPG pour WhatsApp
 • Prix fixés par vous au matériau, à la main-d'œuvre et à la marge
 • Les perçages sur chaque pièce : rangées système 32 et cuvettes de charnières
+• Nouveau : calculateur de tiroirs, pentes et sous-escalier, aperçu de coupe, poignées encastrées
 
 POURQUOI VOUS GAGNEZ DU TEMPS
 • Fini les fiches de débit additionnées à la main le soir
@@ -37,7 +38,7 @@ COMMENT SE PASSE UN CHANTIER
 4. Vous envoyez la fiche de débit au fournisseur et imprimez les étiquettes et la fiche de montage pour le poseur
 
 FONCTIONNE HORS LIGNE, VOS DONNÉES RESTENT À VOUS
-Après le premier lancement, tout fonctionne sans réseau : conception, 3D, fiche de débit et documents. Pas de compte, pas de publicité, pas de pistage. Les projets restent sur votre appareil, et une sauvegarde complète tient dans un seul fichier que vous exportez quand vous voulez, gratuitement.
+Après le premier lancement, tout marche sans réseau. Pas de compte, pas de publicité, pas de pistage. Les projets restent sur votre appareil, et une sauvegarde complète tient dans un seul fichier que vous exportez quand vous voulez, gratuitement.
 
 GRATUIT ET PRO
 Gratuit, sans limite de durée : 1 projet, tous les types de meubles, la 3D avec pièces et perçages, la fiche de débit et le devis à l'écran.
@@ -47,7 +48,7 @@ LANGUES
 7 langues : FR, EN, IT, RO, DE, ES, PL.
 
 POUR QUI
-Pour cuisines, dressings et placards, bibliothèques, meubles TV, bureaux, tables et lits en mélaminé, MDF et HDF (décors Egger). Ébénistes et menuisiers indépendants, petits ateliers d'agencement, poseurs de cuisines et de placards et entreprises de rénovation qui veulent une conception de meubles rapide et une fiche de débit exacte, sans logiciel de CAO de bureau.
+Pour cuisines, dressings et placards, bibliothèques, meubles TV, bureaux, tables et lits en mélaminé, MDF et HDF (décors Egger). Ébénistes et menuisiers indépendants, petits ateliers, poseurs de cuisines et entreprises de rénovation qui veulent concevoir vite et avoir une fiche de débit exacte, sans CAO de bureau.
 
 Questions ou suggestions : feedback@ebanist.com
 
