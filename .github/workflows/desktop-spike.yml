@@ -7,7 +7,7 @@ name: desktop-spike
 on:
   push:
     branches: ["claude/**"]
-    paths: ["desktop/**", ".github/workflows/desktop-spike.yml"]
+    paths: ["desktop/**", "app/**", "fonts/**", "order-rail/**", ".github/workflows/desktop-spike.yml"]
   workflow_dispatch:
 
 permissions:
