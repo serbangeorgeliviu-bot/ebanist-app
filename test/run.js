@@ -7104,14 +7104,14 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
         requestPermission: async () => { window.__perm = "granted"; sessionStorage.setItem("__perm", "granted"); return "granted"; },
         getFile: async () => ({ text: async () => (window.__openText != null ? window.__openText : files[name]) }),
         createWritable: async () => { let buf = ""; return { write: async (x) => { buf += x; }, close: async () => { files[name] = buf; sessionStorage.setItem("__files", JSON.stringify(files)); window.__fsw.push({ name, text: buf }); } }; } });
-      window.__mkHandle = mk;
+      window.__mkHandle = mk; window.__files = files;
       window.showSaveFilePicker = async (o) => { window.__fsaPicks.save++; window.__lastSuggest = o.suggestedName; return mk(o.suggestedName); };
       window.showOpenFilePicker = async () => { window.__fsaPicks.open++; return [mk("deschis.ebanist")]; };
       /* mânerele nu se pot stoca ca atare în sessionStorage: magazinul `filerecents` e simulat, mânerele se recreează după nume */
       let _s;
       Object.defineProperty(window, "EBStore", { configurable: true, get: () => _s, set: (v) => { _s = Object.assign({}, v, {
         get: (k) => k === "filerecents" ? Promise.resolve((() => { const r = JSON.parse(sessionStorage.getItem("__recents") || "null"); return r && { v: 1, items: r.items.map((x) => ({ ...x, handle: mk(x.h) })) }; })()) : v.get(k),
-        set: (k, val) => k === "filerecents" ? (sessionStorage.setItem("__recents", JSON.stringify({ v: 1, items: val.items.map((x) => ({ name: x.name, at: x.at, pid: x.pid, h: x.handle.name })) })), Promise.resolve()) : v.set(k, val) }); } });
+        set: (k, val) => k === "filerecents" ? (sessionStorage.setItem("__recents", JSON.stringify({ v: 1, items: val.items.map((x) => ({ name: x.name, at: x.at, pid: x.pid, dh: x.dh, h: x.handle.name })) })), Promise.resolve()) : v.set(k, val) }); } });
     });
     const fp = await fctx.newPage(); const ferr = []; fp.on("pageerror", e => ferr.push(String(e)));
     await fp.goto(URL); await fp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
@@ -7230,6 +7230,59 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Fișiere/Recente: după repornire legătura rămâne; fără permisiune autosalvarea stă în pauză, cu «Reconectează»", rr.restored && rr.recentsAfter >= 2 && rr.btnShown && rr.pausedNoWrite, JSON.stringify(rr));
     ok("Fișiere/Recente: «Reconectează» cere permisiunea și autosalvarea reia cu textul nou", rr.reconnected && rr.writesAfter, JSON.stringify(rr));
     ok("Fișiere/Recente: clic pe rând deschide fișierul (confirmare pentru același id); × scoate rândul și se păstrează", rr.fromRecent && rr.forgot, JSON.stringify(rr));
+    /* ---------- Fișier schimbat din afară (E1, D-223) ---------- */
+    const cf = {};
+    const st = () => fp.evaluate(() => { const e = EBFilesUI.links[proj().id]; return e ? { conflict: !!e.conflict, reload: !document.getElementById("flReload").hidden, keep: !document.getElementById("flKeep").hidden, txt: document.getElementById("flStatus").textContent } : null; });
+    const ext = (name) => fp.evaluate((n) => { const f = window.__files; const k = Object.keys(f).pop(); f[k] = EBProjectFile.build(Object.assign({}, JSON.parse(JSON.stringify(proj())), { name: n }), {}); sessionStorage.setItem("__files", JSON.stringify(f)); return k; }, name);
+    await fp.evaluate(() => { window.__openText = null; setView("summary"); });
+    await fp.click("#flSaveAs"); await fp.waitForTimeout(700);
+    const w0 = await fp.evaluate(() => window.__fsw.length);
+    await fp.evaluate(() => { proj().name = "Local 1"; persist(); }); await fp.waitForTimeout(2800);
+    cf.normal = (await fp.evaluate(() => window.__fsw.length)) === w0 + 1 && !(await st()).conflict;
+    /* schimbare din afară + modificare locală: nu se scrie, apar cele două alegeri */
+    const fname = await ext("Extern 1");
+    const w1 = await fp.evaluate(() => window.__fsw.length);
+    await fp.evaluate(() => { proj().name = "Local 2"; persist(); }); await fp.waitForTimeout(2800);
+    const s1 = await st();
+    cf.blocked = (await fp.evaluate(() => window.__fsw.length)) === w1 && s1.conflict && s1.reload && s1.keep && s1.txt.includes(fname);
+    cf.diskKept = await fp.evaluate((k) => EBProjectFile.parse(window.__files[k]).project.name === "Extern 1", fname);
+    /* „Păstrează versiunea mea”: se scrie proiectul de aici, conflictul dispare */
+    await fp.evaluate(() => setView("summary")); await fp.click("#flKeep"); await fp.waitForTimeout(2800);
+    const s2 = await st();
+    cf.keep = !s2.conflict && !s2.reload && !s2.keep && await fp.evaluate((k) => EBProjectFile.parse(window.__files[k]).project.name === "Local 2", fname);
+    /* schimbare din afară fără modificări locale: se vede la întoarcerea în fereastră (fără scriere), „Încarcă din fișier” preia fără întrebare */
+    await ext("Extern 2");
+    const w2 = await fp.evaluate(() => window.__fsw.length);
+    await fp.waitForTimeout(3200);
+    await fp.evaluate(() => window.dispatchEvent(new Event("focus"))); await fp.waitForTimeout(500);
+    const s3 = await st();
+    cf.focus = s3.conflict && s3.reload && (await fp.evaluate(() => window.__fsw.length)) === w2;
+    await fp.evaluate(() => setView("summary")); await fp.click("#flReload"); await fp.waitForTimeout(600);
+    cf.reloaded = await fp.evaluate(() => proj().name === "Extern 2" && !EBFilesUI.links[proj().id].conflict);
+    await fp.waitForTimeout(2800);
+    cf.noRewrite = (await fp.evaluate(() => window.__fsw.length)) === w2;
+    /* cu modificări nescrise, „Încarcă” cere confirmare: refuz = nimic nu se schimbă */
+    await ext("Extern 3");
+    await fp.evaluate(() => { proj().name = "Local 3"; persist(); }); await fp.waitForTimeout(2800);
+    await fp.evaluate(() => setView("summary")); await fp.click("#flReload"); await fp.waitForSelector("#dlgOverlay.on", { timeout: 4000 });
+    await fp.click("#dlgNo"); await fp.waitForTimeout(300);
+    cf.refuse = await fp.evaluate(() => proj().name === "Local 3" && !!EBFilesUI.links[proj().id].conflict);
+    await fp.evaluate(() => setView("summary")); await fp.click("#flReload"); await fp.waitForSelector("#dlgOverlay.on", { timeout: 4000 });
+    await fp.click("#dlgYes"); await fp.waitForTimeout(600);
+    cf.accept = await fp.evaluate(() => proj().name === "Extern 3" && !EBFilesUI.links[proj().id].conflict);
+    /* fișier schimbat cât aplicația era închisă: se vede la repornire (amprenta e în Recente) */
+    await fp.evaluate(() => { proj().name = "Local 4"; persist(); }); await fp.waitForTimeout(2800);
+    await fp.evaluate(() => EBFilesUI.flushAll());
+    await ext("Extern 4");
+    await fp.reload(); await fp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 }); await fp.waitForTimeout(3600);
+    await fp.evaluate(() => { closeSheets(); setView("summary"); });
+    const s4 = await st();
+    cf.restart = !!s4 && s4.conflict && s4.reload;
+    ok("Fișiere/Extern: o scriere normală trece; fișierul schimbat din afară NU e suprascris, autosalvarea stă și apar «Încarcă»/«Păstrează»", cf.normal && cf.blocked && cf.diskKept, JSON.stringify(cf));
+    ok("Fișiere/Extern: «Păstrează versiunea mea» rescrie cu proiectul de aici și închide conflictul", cf.keep, JSON.stringify(cf));
+    ok("Fișiere/Extern: la întoarcerea în fereastră schimbarea se vede fără scriere; «Încarcă din fișier» o preia și nu rescrie", cf.focus && cf.reloaded && cf.noRewrite, JSON.stringify(cf));
+    ok("Fișiere/Extern: cu modificări nescrise «Încarcă» cere confirmare (refuz = neschimbat, accept = din fișier)", cf.refuse && cf.accept, JSON.stringify(cf));
+    ok("Fișiere/Extern: schimbarea făcută cât aplicația era închisă se vede la repornire", cf.restart, JSON.stringify(cf));
     ok("Fișiere: fără erori JS", ferr.length === 0, ferr.join(" | ").slice(0, 200));
     await fctx.close();
     /* fără API de fișiere (telefon, Safari): nu apare nimic, aplicația rămâne ca înainte */

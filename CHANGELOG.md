@@ -5,6 +5,16 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.145.0 — 15 decembrie 2026
+
+**Fișier schimbat din afară: nu se mai suprascrie (E1, D-223).**
+- Înainte de fiecare autosalvare, Ebanist citește fișierul `.ebanist` și îl compară cu ce a scris sau citit el ultima dată. Dacă altcineva l-a schimbat (alt program, sincronizare tip OneDrive, alt dispozitiv), **nu scrie**: autosalvarea stă în pauză și apar „Încarcă din fișier” și „Păstrează versiunea mea”; „Salvează în fișier…” face o copie nouă.
+- Aceeași verificare, fără scriere, când te întorci în fereastră și la repornire (amprenta fișierului se păstrează în Recente), deci se vede și o schimbare făcută cât aplicația era închisă.
+- „Încarcă din fișier” cere confirmare numai dacă ai modificări care nu au ajuns încă în fișier. Un fișier șters sau mutat se recreează la următoarea salvare, nu e conflict.
+- Limite: amprenta e pe conținut, nu pe data fișierului; la o legătură veche, fără amprentă salvată, prima scriere după repornire nu poate verifica. Fără îmbinare automată a două versiuni (revizii: M5). Verificat în Chromium cu API-ul de fișiere simulat, nu cu un dialog real sau un OneDrive real.
+
+---
+
 ## 5.144.0 — 15 decembrie 2026
 
 **Lista „Recente” și legătura fișierului după repornire (E1, D-223).**

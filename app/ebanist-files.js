@@ -71,6 +71,27 @@
     return s + ext;
   }
 
+  /* amprentă ieftină a textului fișierului (FNV-1a pe unități UTF-16 + lungime): pentru a vedea dacă s-a schimbat pe disc, nu criptografic */
+  function hashText(text) {
+    var t = String(text == null ? "" : text), h = 0x811c9dc5;
+    for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h.toString(16) + ":" + t.length;
+  }
+  /* fișierul nu mai există (șters/mutat): se recreează la scriere, nu e conflict */
+  function isMissing(err) {
+    var m = String(err && (err.name || "") + " " + (err && err.message || err || ""));
+    return /NotFoundError|ENOENT|No such file|not found|os error 2\b|nu a fost g[ăa]sit/i.test(m);
+  }
+  /* citește fișierul și îl compară cu amprenta știută: { changed:false } | { changed:true, hash, text } | { missing:true }.
+     Fără amprentă știută (hash == null) nu se poate judeca: nu se blochează. Eroarea de citire (alta decât „lipsește”) se propagă. */
+  function verifyDisk(read, expected) {
+    if (expected == null) return Promise.resolve({ changed: false, unknown: true });
+    return Promise.resolve().then(read).then(function (text) {
+      var h = hashText(text);
+      return h === expected ? { changed: false, hash: h } : { changed: true, hash: h, text: text };
+    }, function (err) { if (isMissing(err)) return { changed: false, missing: true }; throw err; });
+  }
+
   function createAutosaver(opts) {
     var write = opts.write;
     var delay = opts.delay == null ? 2000 : opts.delay;
@@ -144,6 +165,7 @@
         return inv("write_atomic", { path: handle.path, contents: text, keepBak: true }).then(function () { return handle; });
       };
       /* o cale dată de sistemul de operare (dublu-clic): shell-ul a acordat-o deja */
+      api.read = function (handle) { return inv("read_text", { path: handle.path }); };
       api.readPath = function (path) {
         return inv("read_text", { path: path }).then(function (text) { return { text: text, handle: { path: path }, name: path }; });
       };
@@ -163,6 +185,7 @@
           function (e) { if (e && e.name === "AbortError") return null; throw e; });
       };
       api.save = put;
+      api.read = function (h) { return h.getFile().then(function (f) { return f.text(); }); };
     } else {
       api.openProject = function () { return Promise.resolve(null); };   // importul existent (input file) rămâne
       api.saveAs = function (suggested, text) {
@@ -170,11 +193,12 @@
         return Promise.resolve(null);
       };
       api.save = function () { return Promise.reject(new Error("fără acces la fișier")); };
+      api.read = function () { return Promise.reject(new Error("fără acces la fișier")); };
     }
     return api;
   }
 
-  var API = { FORMAT: FORMAT, SCHEMA: SCHEMA, EXT: EXT, build: build, parse: parse, safeName: safeName, createAutosaver: createAutosaver };
+  var API = { FORMAT: FORMAT, SCHEMA: SCHEMA, EXT: EXT, build: build, parse: parse, safeName: safeName, hashText: hashText, isMissing: isMissing, verifyDisk: verifyDisk, createAutosaver: createAutosaver };
   var EBFiles = { make: make };
   global.EBProjectFile = API; global.EBFiles = EBFiles;
 })(typeof window !== "undefined" ? window : globalThis);

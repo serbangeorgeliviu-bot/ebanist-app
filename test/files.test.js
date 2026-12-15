@@ -173,3 +173,39 @@ test("EBFiles download: saveAs descarcă cu nume sigur; save e refuzat", async (
   assert.deepStrictEqual(got, [["a b.ebanist", "T", "application/json"]]);
   await assert.rejects(() => f.save({}, "x"));
 });
+
+test("hashText: stabil, sensibil la orice schimbare, la fel pentru același text", () => {
+  const a = F.hashText("abc"), b = F.hashText("abd"), c = F.hashText("abc ");
+  assert.strictEqual(a, F.hashText("abc"));
+  assert.notStrictEqual(a, b); assert.notStrictEqual(a, c);
+  assert.notStrictEqual(F.hashText(""), F.hashText("\u0000"));
+  assert.match(F.hashText("ă"), /^[0-9a-f]+:1$/);
+  assert.strictEqual(F.hashText(null), F.hashText(""));
+});
+
+test("verifyDisk: același text = nesch.; text schimbat = conflict cu amprenta nouă; fără amprentă = nu judecă", async () => {
+  const t = F.build(P, { savedAt: "x" });
+  assert.deepStrictEqual(await F.verifyDisk(() => t, F.hashText(t)), { changed: false, hash: F.hashText(t) });
+  const r = await F.verifyDisk(() => Promise.resolve(t + " "), F.hashText(t));
+  assert.strictEqual(r.changed, true); assert.strictEqual(r.hash, F.hashText(t + " ")); assert.strictEqual(r.text, t + " ");
+  let reads = 0;
+  const u = await F.verifyDisk(() => { reads++; return t; }, null);
+  assert.strictEqual(u.changed, false); assert.strictEqual(u.unknown, true); assert.strictEqual(reads, 0);
+});
+
+test("verifyDisk: fișier lipsă (NotFound / ENOENT) nu e conflict; altă eroare de citire se propagă", async () => {
+  const nf = Object.assign(new Error("x"), { name: "NotFoundError" });
+  assert.deepStrictEqual(await F.verifyDisk(() => Promise.reject(nf), "1:1"), { changed: false, missing: true });
+  assert.strictEqual((await F.verifyDisk(() => { throw new Error("No such file or directory (os error 2)"); }, "1:1")).missing, true);
+  await assert.rejects(() => F.verifyDisk(() => Promise.reject(new Error("Permission denied")), "1:1"), /Permission denied/);
+  assert.ok(F.isMissing("ENOENT: no such file") && !F.isMissing("Permission denied"));
+});
+
+test("fiecare backend are citire: tauri read_text pe cale, fsa getFile().text()", async () => {
+  const calls = [];
+  const tau = EBFiles.make({ tauri: { core: { invoke: (c, a) => { calls.push([c, a]); return Promise.resolve("TXT"); } } } });
+  assert.strictEqual(await tau.read({ path: "/x/a.ebanist" }), "TXT");
+  assert.deepStrictEqual(calls, [["read_text", { path: "/x/a.ebanist" }]]);
+  const fsa = EBFiles.make({ window: { showSaveFilePicker() {}, showOpenFilePicker() {} } });
+  assert.strictEqual(await fsa.read({ getFile: async () => ({ text: async () => "FSA" }) }), "FSA");
+});

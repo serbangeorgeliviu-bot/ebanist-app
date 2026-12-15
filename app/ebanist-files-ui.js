@@ -23,6 +23,13 @@
      permisiunea de scriere: legătura rămâne, autosalvarea stă în pauză până la
      „Reconectează fișierul” (cere gest). Lista NU intră în backup (mânerele
      nu se pot muta pe alt dispozitiv).
+   - fișier schimbat din afară (alt program, sincronizare, alt dispozitiv):
+     înainte de FIECARE scriere fișierul se citește și se compară cu amprenta
+     ultimului text scris/citit de noi; dacă diferă, NU se scrie și autosalvarea
+     stă în pauză cu alegerea „Încarcă din fișier” / „Păstrează versiunea mea”
+     (sau „Salvează în fișier…” = copie nouă). Aceeași verificare, fără scriere,
+     la întoarcerea în fereastră. Amprenta se păstrează și în Recente (`dh`),
+     deci se vede și o schimbare făcută cât aplicația era închisă.
    ===================================================================== */
 (function () {
 "use strict";
@@ -54,6 +61,11 @@ var T = {
   flReconnect: ["Riconnetti il file", "Reconectează fișierul", "Reconnect the file", "Reconnecter le fichier", "Datei erneut verbinden", "Połącz plik ponownie", "Reconectar el archivo"],
   flReconnectHint: ["Il browser chiede di nuovo il permesso di scrivere in {name}. Il salvataggio automatico è in pausa.", "Browserul cere din nou permisiunea de a scrie în {name}. Autosalvarea e în pauză.", "The browser asks again for permission to write to {name}. Autosave is paused.", "Le navigateur redemande l'autorisation d'écrire dans {name}. L'enregistrement automatique est en pause.", "Der Browser fragt erneut nach der Schreibberechtigung für {name}. Automatisches Speichern ist pausiert.", "Przeglądarka ponownie prosi o zgodę na zapis do {name}. Autozapis jest wstrzymany.", "El navegador vuelve a pedir permiso para escribir en {name}. El guardado automático está en pausa."],
   flForget: ["Rimuovi dai recenti", "Elimină din recente", "Remove from recent", "Retirer des récents", "Aus „Zuletzt“ entfernen", "Usuń z ostatnich", "Quitar de recientes"],
+  flConflict: ["«{name}» è stato modificato fuori da Ebanist (un altro programma, la sincronizzazione o un altro dispositivo). Il salvataggio automatico è in pausa per non sovrascrivere quella versione. Con «{save}» puoi anche creare una copia.", "„{name}” a fost modificat în afara Ebanist (alt program, sincronizare sau alt dispozitiv). Autosalvarea e în pauză, ca să nu suprascrie acea versiune. Cu „{save}” poți face și o copie.", "“{name}” was changed outside Ebanist (another program, sync, or another device). Autosave is paused so it doesn't overwrite that version. You can also make a copy with “{save}”.", "« {name} » a été modifié en dehors d'Ebanist (autre programme, synchronisation ou autre appareil). L'enregistrement automatique est en pause pour ne pas écraser cette version. Avec « {save} » vous pouvez aussi faire une copie.", "„{name}“ wurde außerhalb von Ebanist geändert (anderes Programm, Synchronisierung oder anderes Gerät). Das automatische Speichern ist pausiert, damit diese Version nicht überschrieben wird. Mit „{save}“ kannst du auch eine Kopie anlegen.", "„{name}” został zmieniony poza Ebanist (inny program, synchronizacja lub inne urządzenie). Autozapis jest wstrzymany, żeby nie nadpisać tej wersji. Przyciskiem „{save}” możesz też zrobić kopię.", "«{name}» se modificó fuera de Ebanist (otro programa, la sincronización u otro dispositivo). El guardado automático está en pausa para no sobrescribir esa versión. Con «{save}» también puedes hacer una copia."],
+  flReloadBtn: ["Carica dal file", "Încarcă din fișier", "Load from the file", "Charger depuis le fichier", "Aus der Datei laden", "Wczytaj z pliku", "Cargar desde el archivo"],
+  flKeepBtn: ["Mantieni la mia versione", "Păstrează versiunea mea", "Keep my version", "Garder ma version", "Meine Version behalten", "Zachowaj moją wersję", "Conservar mi versión"],
+  flReloadAsk: ["Caricando dal file perdi le modifiche di questo progetto non ancora scritte nel file. Continuare?", "Dacă încarci din fișier, pierzi modificările acestui proiect care nu au ajuns încă în fișier. Continui?", "Loading from the file discards this project's changes that haven't reached the file yet. Continue?", "Charger depuis le fichier supprime les modifications de ce projet qui ne sont pas encore dans le fichier. Continuer ?", "Beim Laden aus der Datei gehen Änderungen dieses Projekts verloren, die noch nicht in der Datei stehen. Fortfahren?", "Wczytanie z pliku odrzuci zmiany tego projektu, które nie trafiły jeszcze do pliku. Kontynuować?", "Al cargar desde el archivo se pierden los cambios de este proyecto que aún no están en el archivo. ¿Continuar?"],
+  flToastReloaded: ["Progetto ricaricato dal file", "Proiect reîncărcat din fișier", "Project reloaded from the file", "Projet rechargé depuis le fichier", "Projekt aus der Datei neu geladen", "Projekt wczytany ponownie z pliku", "Proyecto recargado desde el archivo"],
   flNoProj: ["Apri o crea prima un progetto.", "Deschide sau creează întâi un proiect.", "Open or create a project first.", "Ouvrez ou créez d'abord un projet.", "Öffne oder erstelle zuerst ein Projekt.", "Najpierw otwórz lub utwórz projekt.", "Abre o crea primero un proyecto."]
 };
 
@@ -137,19 +149,78 @@ function textFor(p) {
   return Promise.resolve(mk(null));
 }
 
-function link(pid, handle, quiet) {
+/* amprenta fișierului în Recente: o schimbare făcută cât aplicația era închisă se vede la repornire */
+function setDh(pid, h) { var ch = false; recents.forEach(function (r) { if (r.pid === pid && r.dh !== h) { r.dh = h; ch = true; } }); if (ch) saveRecents(); }
+
+/* fișierul s-a schimbat în afara noastră: nu se mai scrie până la alegerea omului */
+function setConflict(pid, e, v) { e.conflict = { hash: v.hash }; e.saver.cancel(); paint(); }
+function verify(e) { return EBProjectFile.verifyDisk(function () { return files.read(e.handle); }, e.diskHash); }
+
+function link(pid, handle, quiet, diskHash) {
   if (links[pid] && links[pid].saver) links[pid].saver.cancel();
-  var e = { handle: handle, name: baseName(handle), lastKey: null, nextKey: null, st: "saved", err: null, at: Date.now() };
+  var e = { handle: handle, name: baseName(handle), lastKey: null, nextKey: null, st: "saved", err: null, at: Date.now(), diskHash: diskHash == null ? null : diskHash, conflict: null, checking: false };
   e.saver = EBProjectFile.createAutosaver({
     delay: 2000,
     write: function (text) {
-      return files.save(e.handle, text).then(function (h) { e.handle = h || e.handle; e.lastKey = e.nextKey; e.at = Date.now(); });
+      /* nu se suprascrie niciodată un fișier schimbat din afară */
+      return verify(e).then(function (v) {
+        if (v.changed) { e.conflict = { hash: v.hash }; var c = new Error("conflict"); c.code = "conflict"; throw c; }
+        return files.save(e.handle, text);
+      }).then(function (h) { e.handle = h || e.handle; e.lastKey = e.nextKey; e.at = Date.now(); e.diskHash = EBProjectFile.hashText(text); setDh(pid, e.diskHash); });
     },
     onState: function (s, err) { e.st = s; e.err = err; paint(); }
   });
   links[pid] = e;
-  if (!quiet) addRecent(handle, pid);
+  if (!quiet) addRecent(handle, pid).then(function () { if (e.diskHash) setDh(pid, e.diskHash); });
+  else if (e.diskHash) setDh(pid, e.diskHash);
   return e;
+}
+
+/* verificare fără scriere (la întoarcerea în fereastră, la reconectare): schimbat pe disc → conflict */
+var lastCheck = 0;
+function checkAll(force) {
+  var now = Date.now(); if (!force && now - lastCheck < 3000) return; lastCheck = now;
+  Object.keys(links).forEach(function (pid) {
+    var e = links[pid]; if (!e || e.needsPerm || e.conflict || e.checking || e.st === "saving") return;
+    e.checking = true;
+    verify(e).then(function (v) { e.checking = false; if (v.changed && !e.conflict && links[pid] === e) setConflict(pid, e, v); },
+                   function () { e.checking = false; });
+  });
+}
+
+/* „Păstrează versiunea mea”: se acceptă starea de pe disc ca bază și se rescrie cu proiectul de aici */
+function keepMine() {
+  var p = null; try { p = proj(); } catch (x) {}
+  var e = p && links[p.id]; if (!e || !e.conflict) return;
+  e.diskHash = e.conflict.hash; e.conflict = null; e.lastKey = null;
+  paint(); touch(p.id);
+}
+
+/* „Încarcă din fișier”: proiectul de aici devine cel din fișier */
+function reloadFromFile() {
+  var p = null; try { p = proj(); } catch (x) {}
+  var e = p && links[p.id]; if (!e || !e.conflict) return;
+  var unsaved = e.st !== "saved";
+  var go = function () {
+    return Promise.resolve(files.read(e.handle)).then(function (text) {
+      var r = EBProjectFile.parse(text);
+      if (!r.ok) { toast(tx(ERR[r.code] || "flErrUnknown")); return; }
+      var o = r.project; if (o.id && o.id !== p.id) { toast(tx("flErrUnknown")); return; }
+      o.id = p.id; delete o.demo;
+      if (typeof svPhRestore === "function" && o.svPhotos) svPhRestore(o.svPhotos);
+      delete o.svPhotos;
+      for (var i = 0; i < state.projects.length; i++) if (state.projects[i].id === p.id) state.projects[i] = o;
+      return textFor(o).then(function (t) {
+        e.lastKey = t.key; e.nextKey = t.key; e.diskHash = EBProjectFile.hashText(text); setDh(p.id, e.diskHash);
+        e.conflict = null; e.st = "saved"; e.err = null; e.at = Date.now();
+        persist();
+        try { setView("list"); } catch (x) {}
+        toast(tx("flToastReloaded")); paint();
+      });
+    }).catch(function (x) { toast(tx("flErrOpen", { err: errMsg(x) })); });
+  };
+  if (unsaved) return confirmDlg(tx("flReloadAsk")).then(function (ok) { if (ok) return go(); });
+  return go();
 }
 
 function unlink(pid) {
@@ -157,7 +228,7 @@ function unlink(pid) {
 }
 
 function touch(pid) {
-  var e = links[pid]; if (!e || e.needsPerm) return;
+  var e = links[pid]; if (!e || e.needsPerm || e.conflict) return;
   e.saver.touch(function () {
     var p = findProject(pid); if (!p) return null;
     return textFor(p).then(function (r) {
@@ -180,13 +251,13 @@ function saveAs() {
   textFor(p).then(function (r) {
     return files.saveAs(p.name || "proiect", r.text).then(function (h) {
       if (!h) return;
-      var e = link(p.id, h); e.lastKey = r.key; e.nextKey = r.key;
+      var e = link(p.id, h, false, EBProjectFile.hashText(r.text)); e.lastKey = r.key; e.nextKey = r.key;
       toast(tx("flToastSaved")); paint();
     });
   }).catch(function (e) { toast(tx("flErrSave", { err: errMsg(e) })); });
 }
 
-function importParsed(r, handle) {
+function importParsed(r, handle, text) {
   var o = r.project; if (!o.id) o.id = uid();
   delete o.demo;
   var idx = -1; for (var i = 0; i < state.projects.length; i++) if (state.projects[i].id === o.id) { idx = i; break; }
@@ -196,7 +267,7 @@ function importParsed(r, handle) {
     if (replace) state.projects[idx] = o; else state.projects.unshift(o);
     state.activeId = o.id;
     persist();
-    if (!r.legacy && handle) link(o.id, handle);
+    if (!r.legacy && handle) link(o.id, handle, false, text != null ? EBProjectFile.hashText(text) : null);
     else if (handle) addRecent(handle, null);       // exportul vechi: în Recente, dar nelegat
     try { setView("list"); } catch (e) {}
     toast(tx("flToastOpened")); paint();
@@ -211,7 +282,7 @@ function handleOpened(res) {
   if (!res) return;
   var r = EBProjectFile.parse(res.text);
   if (!r.ok) { toast(tx(ERR[r.code] || "flErrUnknown")); return; }
-  return importParsed(r, res.handle);
+  return importParsed(r, res.handle, res.text);
 }
 function openFile() { files.openProject().then(handleOpened).catch(function (e) { toast(tx("flErrOpen", { err: errMsg(e) })); }); }
 function openPath(path) { if (files.readPath) files.readPath(path).then(handleOpened).catch(function (e) { toast(tx("flErrOpen", { err: errMsg(e) })); }); }
@@ -226,15 +297,18 @@ function paint() {
   var e = p && links[p.id];
   q("flStop").hidden = !e;
   q("flReconnect").hidden = !(e && e.needsPerm); q("flReconnect").textContent = tx("flReconnect");
+  var cf = !!(e && e.conflict && !e.needsPerm);
+  q("flReload").hidden = !cf; q("flKeep").hidden = !cf; q("flReload").textContent = tx("flReloadBtn"); q("flKeep").textContent = tx("flKeepBtn");
   var s;
   if (!e) s = tx("flNone");
   else if (e.needsPerm) s = tx("flReconnectHint", { name: e.name });
+  else if (e.conflict) s = tx("flConflict", { name: e.name, save: tx("flSaveAs").replace(/…$/, "") });
   else if (e.st === "error") s = tx("flError", { err: errMsg(e.err) });
   else if (e.st === "saving") s = tx("flSaving", { name: e.name });
   else if (e.st === "pending") s = tx("flPending", { name: e.name });
   else s = tx("flSaved", { time: new Date(e.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), name: e.name });
   q("flStatus").textContent = s;
-  q("flStatus").style.color = e && e.st === "error" ? "var(--danger,#e5534b)" : "";
+  q("flStatus").style.color = e && (e.conflict || e.st === "error") ? "var(--danger,#e5534b)" : "";
   paintRecents();
 }
 
@@ -277,7 +351,7 @@ function reconnect() {
   var p = null; try { p = proj(); } catch (e) {}
   var e = p && links[p.id]; if (!e || !e.needsPerm) return;
   Promise.resolve(e.handle.requestPermission({ mode: "readwrite" })).then(function (st) {
-    if (st === "granted") { e.needsPerm = false; touch(p.id); }
+    if (st === "granted") { e.needsPerm = false; touch(p.id); checkAll(true); }
     paint();
   }).catch(function (err) { toast(tx("flErrOpen", { err: errMsg(err) })); });
 }
@@ -293,6 +367,7 @@ function boot() {
       '<button type="button" class="btn ghost" id="flOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span> </span></button>' +
       '</div><p class="mini" id="flStatus" style="margin:8px 0 2px"></p>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn" id="flReconnect" hidden></button>' +
+      '<button type="button" class="btn" id="flReload" hidden></button><button type="button" class="btn ghost" id="flKeep" hidden></button>' +
       '<button type="button" class="btn ghost" id="flStop" hidden></button></div>' +
       '<div id="flRecentBox" hidden style="margin-top:10px"><div class="mini" id="flRecentT" style="margin-bottom:4px;font-weight:600"></div><div id="flRecent"></div></div>';
     anchor.insertAdjacentElement("afterend", c);
@@ -300,6 +375,8 @@ function boot() {
     document.getElementById("flOpen").addEventListener("click", openFile);
     document.getElementById("flStop").addEventListener("click", function () { var p = proj(); if (p) unlink(p.id); });
     document.getElementById("flReconnect").addEventListener("click", reconnect);
+    document.getElementById("flReload").addEventListener("click", reloadFromFile);
+    document.getElementById("flKeep").addEventListener("click", keepMine);
   }
   /* lista „Recente” și legăturile din sesiunea trecută */
   recentsReady = loadRecents().then(function (items) {
@@ -308,14 +385,14 @@ function boot() {
     recents.forEach(function (r) {
       if (!r.pid || !findProject(r.pid) || links[r.pid]) return;
       chain = chain.then(function () {
-        var e = link(r.pid, r.handle, true);
+        var e = link(r.pid, r.handle, true, r.dh || null);
         if (r.handle.path == null && typeof r.handle.queryPermission === "function") {
           return Promise.resolve(r.handle.queryPermission({ mode: "readwrite" })).then(function (st) { if (st !== "granted") e.needsPerm = true; }, function () { e.needsPerm = true; });
         }
       });
     });
     return chain;
-  }).then(paint);
+  }).then(function () { paint(); checkAll(true); });
   if (files.kind === "tauri") {
     var Tz = window.__TAURI__;
     try { if (Tz.event && Tz.event.listen) Tz.event.listen("ebanist://open-files", function (ev) { (ev.payload || []).forEach(openPath); }); } catch (e) {}
@@ -323,10 +400,11 @@ function boot() {
   }
   paint();
   document.addEventListener("click", function () { setTimeout(paint, 80); }, true);
-  document.addEventListener("visibilitychange", function () { if (document.hidden) flushAll(); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) flushAll(); else checkAll(); });
+  window.addEventListener("focus", function () { checkAll(); });
   window.addEventListener("pagehide", flushAll);
 }
 
-window.EBFilesUI = { kind: files.kind, onPersist: onPersist, flushAll: flushAll, saveAs: saveAs, openFile: openFile, openPath: openPath, link: link, unlink: unlink, links: links, recents: function () { return recents; }, openRecent: openRecent, forget: forget, reconnect: reconnect, T: T, tx: tx };
+window.EBFilesUI = { kind: files.kind, onPersist: onPersist, flushAll: flushAll, saveAs: saveAs, openFile: openFile, openPath: openPath, link: link, unlink: unlink, links: links, recents: function () { return recents; }, openRecent: openRecent, forget: forget, reconnect: reconnect, check: checkAll, keepMine: keepMine, reload: reloadFromFile, T: T, tx: tx };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
