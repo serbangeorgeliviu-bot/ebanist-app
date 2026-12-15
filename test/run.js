@@ -7230,6 +7230,35 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Fișiere/Recente: după repornire legătura rămâne; fără permisiune autosalvarea stă în pauză, cu «Reconectează»", rr.restored && rr.recentsAfter >= 2 && rr.btnShown && rr.pausedNoWrite, JSON.stringify(rr));
     ok("Fișiere/Recente: «Reconectează» cere permisiunea și autosalvarea reia cu textul nou", rr.reconnected && rr.writesAfter, JSON.stringify(rr));
     ok("Fișiere/Recente: clic pe rând deschide fișierul (confirmare pentru același id); × scoate rândul și se păstrează", rr.fromRecent && rr.forgot, JSON.stringify(rr));
+    /* ---------- Pro-gate pe fișierele locale (D-226) ---------- */
+    const pg = {};
+    const PROLIC = { kind: "stripe", key: "comp_TESTTESTTESTTESTTESTTEST", status: "active", activated: true, checkedAt: Date.now() };
+    await fp.evaluate(() => { window.__openText = null; setView("summary"); });
+    await fp.click("#flSaveAs"); await fp.waitForTimeout(700);
+    const wA = await fp.evaluate(() => window.__fsw.length);
+    await fp.evaluate(() => { proj().name = "Pro A"; persist(); }); await fp.waitForTimeout(2800);
+    pg.proWrites = (await fp.evaluate(() => window.__fsw.length)) === wA + 1;
+    /* Pro se închide cu proiectul legat: nu se mai scrie, legătura rămâne, proiectul e întreg */
+    await fp.evaluate((l) => { licWrite(null); }, PROLIC);
+    await fp.evaluate(() => { proj().name = "Free B"; persist(); }); await fp.waitForTimeout(2800);
+    pg.noWrite = (await fp.evaluate(() => window.__fsw.length)) === wA + 1;
+    pg.hint = await fp.evaluate(() => /is in Pro/.test(document.getElementById("flStatus").textContent));
+    pg.kept = await fp.evaluate(() => !!EBFilesUI.links[proj().id] && proj().name === "Free B");
+    /* fără Pro: «Salvează în fișier» deschide ecranul Pro, nu dialogul de fișier; «Deschide» rămâne liber */
+    const sv0 = await fp.evaluate(() => window.__fsaPicks.save);
+    await fp.evaluate(() => setView("summary")); await fp.click("#flSaveAs"); await fp.waitForTimeout(400);
+    pg.gated = (await fp.evaluate(() => window.__fsaPicks.save)) === sv0 && await fp.evaluate(() => document.getElementById("shPro").classList.contains("on"));
+    await fp.evaluate(() => closeSheets());
+    const op0 = await fp.evaluate(() => window.__fsaPicks.open);
+    await fp.evaluate(() => { window.__openText = "{rupt"; }); await flOpenClick(); await fp.waitForTimeout(300);
+    pg.openFree = (await fp.evaluate(() => window.__fsaPicks.open)) === op0 + 1 && !(await fp.evaluate(() => document.getElementById("shPro").classList.contains("on")));
+    await fp.evaluate(() => { window.__openText = null; });
+    /* Pro revine: se scrie ce s-a schimbat între timp */
+    await fp.evaluate((l) => { licWrite(l); persist(); }, PROLIC); await fp.waitForTimeout(2800);
+    pg.resumed = await fp.evaluate(() => { const l = window.__fsw[window.__fsw.length - 1]; return !!l && EBProjectFile.parse(l.text).project.name === "Free B"; });
+    ok("Fișiere/Pro: cu Pro autosalvarea scrie; fără Pro nu scrie, legătura și proiectul rămân, cu mesaj", pg.proWrites && pg.noWrite && pg.hint && pg.kept, JSON.stringify(pg));
+    ok("Fișiere/Pro: fără Pro «Salvează în fișier» duce la ecranul Pro (fără dialog de fișier); «Deschide» rămâne liber", pg.gated && pg.openFree, JSON.stringify(pg));
+    ok("Fișiere/Pro: când Pro revine, autosalvarea reia cu starea curentă", pg.resumed, JSON.stringify(pg));
     /* ---------- Fișier schimbat din afară (E1, D-223) ---------- */
     const cf = {};
     const st = () => fp.evaluate(() => { const e = EBFilesUI.links[proj().id]; return e ? { conflict: !!e.conflict, reload: !document.getElementById("flReload").hidden, keep: !document.getElementById("flKeep").hidden, txt: document.getElementById("flStatus").textContent } : null; });

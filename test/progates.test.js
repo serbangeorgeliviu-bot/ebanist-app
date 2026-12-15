@@ -68,3 +68,22 @@ describe("documentul de probă gratuit, cu filigran (D-180)", () => {
     assert.equal((SRC.match(/window\.print\(\)/g) || []).length, 1);
   });
 });
+
+describe("fișierele locale: salvarea în fișier e Pro, deschiderea și JSON rămân libere (D-226)", () => {
+  const UI = fs.readFileSync(path.join(__dirname, "..", "app", "ebanist-files-ui.js"), "utf8");
+  const head = (m, n = 260) => { const i = UI.indexOf(m); assert.ok(i >= 0, m); return UI.slice(i, i + n); };
+  test("saveAs() are poarta „file” la început, înainte de orice lucru", () => assert.ok(/proGate\("file"\)/.test(head("function saveAs() {", 300))));
+  test("openFile / openPath / openRecent / reconnect / reloadFromFile / keepMine nu au poartă", () => {
+    for (const f of ["function openFile()", "function openPath(path)", "function openRecent(i)", "function reconnect()", "function reloadFromFile()", "function keepMine()"])
+      assert.ok(!/proGate\(/.test(head(f, 420)), f);
+  });
+  test("fără Pro autosalvarea nu scrie: touch() verifică isPro și scrierea refuză cu cod „nopro”", () => {
+    assert.ok(/!proOk\(\)/.test(head("function touch(pid) {", 420)));
+    assert.ok(/code = "nopro"/.test(head("write: function (text) {", 260)));
+  });
+  test("exportul JSON al proiectului rămâne fără poartă (nu ține datele ostatice)", () => assert.ok(!/proGate\(/.test(after('$("btnJson").addEventListener("click"', 120))));
+  test("motivul „file” e în PRO_WHY și are text în ro, it, en, fr", () => {
+    assert.match(SRC, /file:"proSubFile"/);
+    assert.strictEqual((SRC.match(/proSubFile:"/g) || []).length, 4);
+  });
+});

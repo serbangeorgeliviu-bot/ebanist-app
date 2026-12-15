@@ -23,6 +23,11 @@
      permisiunea de scriere: legătura rămâne, autosalvarea stă în pauză până la
      „Reconectează fișierul” (cere gest). Lista NU intră în backup (mânerele
      nu se pot muta pe alt dispozitiv).
+   - Pro (D-226): „Salvează în fișier…” (legarea + autosalvarea) cere Pro, la începutul
+     butonului, ca orice export; „Deschide fișier…”, Recente, reconectarea și
+     «Încarcă din fișier» rămân gratuite, iar exportul JSON nu se blochează
+     niciodată. Dacă Pro se închide cu proiectul legat, autosalvarea stă în
+     pauză (nimic nu se șterge, legătura rămâne) și reia când Pro revine;
    - fișier schimbat din afară (alt program, sincronizare, alt dispozitiv):
      înainte de FIECARE scriere fișierul se citește și se compară cu amprenta
      ultimului text scris/citit de noi; dacă diferă, NU se scrie și autosalvarea
@@ -66,6 +71,7 @@ var T = {
   flKeepBtn: ["Mantieni la mia versione", "Păstrează versiunea mea", "Keep my version", "Garder ma version", "Meine Version behalten", "Zachowaj moją wersję", "Conservar mi versión"],
   flReloadAsk: ["Caricando dal file perdi le modifiche di questo progetto non ancora scritte nel file. Continuare?", "Dacă încarci din fișier, pierzi modificările acestui proiect care nu au ajuns încă în fișier. Continui?", "Loading from the file discards this project's changes that haven't reached the file yet. Continue?", "Charger depuis le fichier supprime les modifications de ce projet qui ne sont pas encore dans le fichier. Continuer ?", "Beim Laden aus der Datei gehen Änderungen dieses Projekts verloren, die noch nicht in der Datei stehen. Fortfahren?", "Wczytanie z pliku odrzuci zmiany tego projektu, które nie trafiły jeszcze do pliku. Kontynuować?", "Al cargar desde el archivo se pierden los cambios de este proyecto que aún no están en el archivo. ¿Continuar?"],
   flToastReloaded: ["Progetto ricaricato dal file", "Proiect reîncărcat din fișier", "Project reloaded from the file", "Projet rechargé depuis le fichier", "Projekt aus der Datei neu geladen", "Projekt wczytany ponownie z pliku", "Proyecto recargado desde el archivo"],
+  flNoPro: ["Il salvataggio automatico su file è in Pro. Il progetto resta qui, intero; l'esportazione JSON è gratuita.", "Autosalvarea în fișier e în Pro. Proiectul rămâne aici, întreg; exportul JSON e gratuit.", "Autosave to file is in Pro. Your project stays here, complete; the JSON export is free.", "L'enregistrement automatique dans un fichier est dans Pro. Votre projet reste ici, complet ; l'export JSON est gratuit.", "Automatisches Speichern in eine Datei ist in Pro. Dein Projekt bleibt hier vollständig; der JSON-Export ist kostenlos.", "Autozapis do pliku jest w Pro. Projekt zostaje tu w całości; eksport JSON jest bezpłatny.", "El guardado automático en archivo está en Pro. Tu proyecto se queda aquí, completo; la exportación JSON es gratuita."],
   flNoProj: ["Apri o crea prima un progetto.", "Deschide sau creează întâi un proiect.", "Open or create a project first.", "Ouvrez ou créez d'abord un projet.", "Öffne oder erstelle zuerst ein Projekt.", "Najpierw otwórz lub utwórz projekt.", "Abre o crea primero un proyecto."]
 };
 
@@ -96,6 +102,7 @@ var links = {};               // projectId -> { handle, name, saver, lastKey, ne
 var recents = [];             // [{ name, at, handle, pid|null }], cea mai nouă prima
 var recentsReady = Promise.resolve();   // addRecent așteaptă încărcarea listei, ca să nu o suprascrie
 
+function proOk() { return typeof isPro === "function" ? isPro() : false; }
 function store() { return typeof EBStore !== "undefined" ? EBStore : null; }
 function saveRecents() {
   var st = store(); if (!st) return Promise.resolve();
@@ -162,13 +169,14 @@ function link(pid, handle, quiet, diskHash) {
   e.saver = EBProjectFile.createAutosaver({
     delay: 2000,
     write: function (text) {
+      if (!proOk()) { e.noPro = true; var np = new Error("pro"); np.code = "nopro"; return Promise.reject(np); }
       /* nu se suprascrie niciodată un fișier schimbat din afară */
       return verify(e).then(function (v) {
         if (v.changed) { e.conflict = { hash: v.hash }; var c = new Error("conflict"); c.code = "conflict"; throw c; }
         return files.save(e.handle, text);
       }).then(function (h) { e.handle = h || e.handle; e.lastKey = e.nextKey; e.at = Date.now(); e.diskHash = EBProjectFile.hashText(text); setDh(pid, e.diskHash); });
     },
-    onState: function (s, err) { e.st = s; e.err = err; paint(); }
+    onState: function (s, err) { e.st = s; e.err = err; if (err && err.code === "nopro") { e.st = "saved"; e.err = null; } paint(); }
   });
   links[pid] = e;
   if (!quiet) addRecent(handle, pid).then(function () { if (e.diskHash) setDh(pid, e.diskHash); });
@@ -181,7 +189,7 @@ var lastCheck = 0;
 function checkAll(force) {
   var now = Date.now(); if (!force && now - lastCheck < 3000) return; lastCheck = now;
   Object.keys(links).forEach(function (pid) {
-    var e = links[pid]; if (!e || e.needsPerm || e.conflict || e.checking || e.st === "saving") return;
+    var e = links[pid]; if (!e || e.needsPerm || e.conflict || e.noPro || e.checking || e.st === "saving") return;
     e.checking = true;
     verify(e).then(function (v) { e.checking = false; if (v.changed && !e.conflict && links[pid] === e) setConflict(pid, e, v); },
                    function () { e.checking = false; });
@@ -229,6 +237,8 @@ function unlink(pid) {
 
 function touch(pid) {
   var e = links[pid]; if (!e || e.needsPerm || e.conflict) return;
+  if (!proOk()) { e.noPro = true; e.saver.cancel(); e.st = "saved"; paint(); return; }   // fără Pro nu se scrie; proiectul rămâne întreg în aplicație
+  if (e.noPro) { e.noPro = false; e.lastKey = null; }                                   // Pro a revenit: se rescrie ce s-a schimbat între timp
   e.saver.touch(function () {
     var p = findProject(pid); if (!p) return null;
     return textFor(p).then(function (r) {
@@ -248,6 +258,7 @@ function flushAll() { Object.keys(links).forEach(function (pid) { try { links[pi
 /* ---------- salvare / deschidere ---------- */
 function saveAs() {
   var p = proj(); if (!p) { toast(tx("flNoProj")); return; }
+  if (typeof proGate === "function" && !proGate("file")) return;   // D-226: legarea de fișier + autosalvarea sunt Pro
   textFor(p).then(function (r) {
     return files.saveAs(p.name || "proiect", r.text).then(function (h) {
       if (!h) return;
@@ -302,6 +313,7 @@ function paint() {
   var s;
   if (!e) s = tx("flNone");
   else if (e.needsPerm) s = tx("flReconnectHint", { name: e.name });
+  else if (e.noPro || !proOk()) s = tx("flNoPro");
   else if (e.conflict) s = tx("flConflict", { name: e.name, save: tx("flSaveAs").replace(/…$/, "") });
   else if (e.st === "error") s = tx("flError", { err: errMsg(e.err) });
   else if (e.st === "saving") s = tx("flSaving", { name: e.name });

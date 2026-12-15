@@ -5,6 +5,16 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.146.0 — 15 decembrie 2026
+
+**Pro-gate pe fișierele locale (D-226, partea „fișiere”).**
+- „Salvează în fișier…” (legarea proiectului de un `.ebanist` și autosalvarea) cere **Pro**, la începutul butonului, ca orice export: fără Pro se deschide ecranul Pro, nu dialogul de fișier (motiv nou în pâlnie: `file`).
+- Rămân **gratuite**: „Deschide fișier…”, lista Recente, „Reconectează”, „Încarcă din fișier” și **exportul JSON al proiectului** (copia de siguranță nu se blochează niciodată). Proiectul rămâne întreg în aplicație.
+- Dacă Pro se închide cât un proiect e legat, autosalvarea stă în pauză cu un mesaj (nimic nu se șterge, legătura rămâne) și reia singură, cu starea curentă, când Pro revine.
+- Limita gratuită de proiecte nu se schimbă. Prețul și restul granițelor din D-226 (Enterprise) rămân propunere.
+
+---
+
 ## 5.145.0 — 15 decembrie 2026
 
 **Fișier schimbat din afară: nu se mai suprascrie (E1, D-223).**
