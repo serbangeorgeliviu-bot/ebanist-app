@@ -5,6 +5,16 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.144.0 — 15 decembrie 2026
+
+**Lista „Recente” și legătura fișierului după repornire (E1, D-223).**
+- Cardul „Fișier pe disc” are lista **Recente** (până la 10 fișiere `.ebanist`, cel mai nou primul, fără dubluri): un clic redeschide fișierul, × îl scoate din listă. Un fișier deschis ca același proiect cere confirmare, ca la „Deschide fișier…”.
+- Legătura proiect ↔ fișier **se păstrează după repornire**. În shell-ul de PC autosalvarea continuă; în Chrome/Edge, dacă browserul cere din nou permisiunea de scriere, autosalvarea stă în pauză și apare **„Reconectează fișierul”** (un clic, nimic nu se pierde).
+- Lista stă pe dispozitiv (IndexedDB), nu în backup și nu se trimite nicăieri. Numele fișierelor se afișează ca text.
+- Limite: fără Pro-gate (D-226 e încă propunere); nu detectează un fișier schimbat din altă parte (revizii: M5). Verificat în Chromium cu API-ul de fișiere simulat (inclusiv repornire și permisiune „prompt”), nu cu un dialog real.
+
+---
+
 ## 5.143.0 — 15 decembrie 2026
 
 **Fișiere de proiect `.ebanist` pe disc, cu autosalvare (E1, D-223).**

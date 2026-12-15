@@ -7096,11 +7096,22 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     const fctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     /* File System Access simulat: dialogul real nu se poate apăsa în test; contractul (handle, createWritable) e cel real */
     await fctx.addInitScript(() => {
-      window.__fsw = []; window.__openText = null; window.__fsaPicks = { save: 0, open: 0 };
-      const mk = (name) => ({ name, getFile: async () => ({ text: async () => window.__openText }),
-        createWritable: async () => { let buf = ""; return { write: async (x) => { buf += x; }, close: async () => { window.__fsw.push({ name, text: buf }); } }; } });
+      window.__fsw = []; window.__openText = null; window.__fsaPicks = { save: 0, open: 0 }; window.__perm = sessionStorage.getItem("__perm") || "granted";
+      const files = JSON.parse(sessionStorage.getItem("__files") || "{}");
+      const mk = (name) => ({ name, kind: "file",
+        isSameEntry: async (o) => !!o && o.name === name,
+        queryPermission: async () => window.__perm,
+        requestPermission: async () => { window.__perm = "granted"; sessionStorage.setItem("__perm", "granted"); return "granted"; },
+        getFile: async () => ({ text: async () => (window.__openText != null ? window.__openText : files[name]) }),
+        createWritable: async () => { let buf = ""; return { write: async (x) => { buf += x; }, close: async () => { files[name] = buf; sessionStorage.setItem("__files", JSON.stringify(files)); window.__fsw.push({ name, text: buf }); } }; } });
+      window.__mkHandle = mk;
       window.showSaveFilePicker = async (o) => { window.__fsaPicks.save++; window.__lastSuggest = o.suggestedName; return mk(o.suggestedName); };
       window.showOpenFilePicker = async () => { window.__fsaPicks.open++; return [mk("deschis.ebanist")]; };
+      /* mânerele nu se pot stoca ca atare în sessionStorage: magazinul `filerecents` e simulat, mânerele se recreează după nume */
+      let _s;
+      Object.defineProperty(window, "EBStore", { configurable: true, get: () => _s, set: (v) => { _s = Object.assign({}, v, {
+        get: (k) => k === "filerecents" ? Promise.resolve((() => { const r = JSON.parse(sessionStorage.getItem("__recents") || "null"); return r && { v: 1, items: r.items.map((x) => ({ ...x, handle: mk(x.h) })) }; })()) : v.get(k),
+        set: (k, val) => k === "filerecents" ? (sessionStorage.setItem("__recents", JSON.stringify({ v: 1, items: val.items.map((x) => ({ name: x.name, at: x.at, pid: x.pid, h: x.handle.name })) })), Promise.resolve()) : v.set(k, val) }); } });
     });
     const fp = await fctx.newPage(); const ferr = []; fp.on("pageerror", e => ferr.push(String(e)));
     await fp.goto(URL); await fp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
@@ -7178,6 +7189,47 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Fișiere: exportul JSON vechi se deschide dar nu se leagă (autosalvarea nu-i rescrie formatul)", o.legacyOpened && o.legacyUnlinked, JSON.stringify(o));
     ok("Fișiere: backup complet, JSON rupt, schemă mai nouă, fișier gol și fișier străin sunt refuzate cu mesaje diferite, fără proiect adăugat", o.badToasts && o.nBad === 0, JSON.stringify([o.badToasts, o.nBad, bads]));
     ok("Fișiere: textele sunt în toate cele 7 limbi, cu aceleași substituții", o.i18n, JSON.stringify(o.i18n));
+    /* ---------- Recente, repornire, reconectare ---------- */
+    const rr = {};
+    rr.rows = await fp.evaluate(() => { setView("summary"); return [...document.querySelectorAll("#flRecent [data-fl-recent]")].map(b => b.firstChild.textContent); });
+    rr.count = await fp.evaluate(() => EBFilesUI.recents().length);
+    rr.dedupe = rr.rows.filter(x => x === "deschis.ebanist").length === 1 && rr.rows.length >= 2 && rr.rows.length === rr.count;
+    /* numele fișierului vine din exterior: nu se interpretează ca HTML */
+    await fp.evaluate(() => { EBFilesUI.recents().unshift({ name: "<img src=x onerror=window.__xss=1>.ebanist", at: Date.now(), handle: window.__mkHandle("x.ebanist"), pid: null }); document.body.click(); });
+    await fp.waitForTimeout(250);
+    rr.xss = await fp.evaluate(() => !window.__xss && document.querySelectorAll("#flRecent img").length === 0 && document.querySelector("#flRecent [data-fl-recent]").firstChild.textContent.startsWith("<img"));
+    await fp.evaluate(() => { EBFilesUI.recents().shift(); document.body.click(); });
+    /* repornire cu permisiune „prompt”: legătura rămâne, autosalvarea stă în pauză până la «Reconectează» */
+    await fp.evaluate(() => { window.__openText = null; setView("summary"); });
+    await fp.click("#flSaveAs"); await fp.waitForTimeout(700);
+    rr.linked = await fp.evaluate(() => Object.keys(EBFilesUI.links).length);
+    await fp.evaluate(() => { sessionStorage.setItem("__perm", "prompt"); });
+    await fp.reload(); await fp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 }); await fp.waitForTimeout(3300);
+    await fp.evaluate(() => { closeSheets(); setView("summary"); });
+    rr.restored = await fp.evaluate(() => { const e = EBFilesUI.links[proj().id]; return !!e && e.needsPerm === true; });
+    rr.recentsAfter = await fp.evaluate(() => EBFilesUI.recents().length);
+    rr.btnShown = await fp.evaluate(() => !document.getElementById("flReconnect").hidden);
+    await fp.evaluate(() => { proj().name = "Dupa repornire"; persist(); }); await fp.waitForTimeout(2800);
+    rr.pausedNoWrite = (await fp.evaluate(() => window.__fsw.length)) === 0;
+    if (rr.btnShown) await fp.click("#flReconnect"); await fp.waitForTimeout(300);
+    rr.reconnected = await fp.evaluate(() => !EBFilesUI.links[proj().id].needsPerm && document.getElementById("flReconnect").hidden);
+    await fp.evaluate(() => { proj().name = "Dupa reconectare"; persist(); }); await fp.waitForTimeout(2800);
+    rr.writesAfter = await fp.evaluate(() => { const l = window.__fsw[window.__fsw.length - 1]; return !!l && EBProjectFile.parse(l.text).project.name === "Dupa reconectare"; });
+    /* clic pe un rând din Recente deschide fișierul (același id → confirmare) */
+    await fp.evaluate(() => { const p = JSON.parse(JSON.stringify(proj())); p.name = "Din recente"; window.__openText = EBProjectFile.build(p, { appVer: APP_VER }); });
+    await fp.click("#flRecent [data-fl-recent]"); await fp.waitForSelector("#dlgOverlay.on", { timeout: 4000 });
+    await fp.click("#dlgYes"); await fp.waitForTimeout(500);
+    rr.fromRecent = await fp.evaluate(() => proj().name === "Din recente");
+    /* ștergere din recente: dispare rândul și rămâne dispărut */
+    await fp.evaluate(() => setView("summary"));
+    const nR = await fp.evaluate(() => EBFilesUI.recents().length);
+    await fp.click("#flRecent [data-fl-forget]"); await fp.waitForTimeout(300);
+    rr.forgot = (await fp.evaluate(() => EBFilesUI.recents().length)) === nR - 1 && (await fp.evaluate(() => JSON.parse(sessionStorage.getItem("__recents")).items.length)) === nR - 1;
+    ok("Fișiere/Recente: câte un rând per fișier (dedupe pe aceeași intrare), la fel în DOM și în memorie", rr.dedupe, JSON.stringify(rr));
+    ok("Fișiere/Recente: numele cu HTML nu se execută și nu creează elemente", rr.xss, JSON.stringify(rr));
+    ok("Fișiere/Recente: după repornire legătura rămâne; fără permisiune autosalvarea stă în pauză, cu «Reconectează»", rr.restored && rr.recentsAfter >= 2 && rr.btnShown && rr.pausedNoWrite, JSON.stringify(rr));
+    ok("Fișiere/Recente: «Reconectează» cere permisiunea și autosalvarea reia cu textul nou", rr.reconnected && rr.writesAfter, JSON.stringify(rr));
+    ok("Fișiere/Recente: clic pe rând deschide fișierul (confirmare pentru același id); × scoate rândul și se păstrează", rr.fromRecent && rr.forgot, JSON.stringify(rr));
     ok("Fișiere: fără erori JS", ferr.length === 0, ferr.join(" | ").slice(0, 200));
     await fctx.close();
     /* fără API de fișiere (telefon, Safari): nu apare nimic, aplicația rămâne ca înainte */
