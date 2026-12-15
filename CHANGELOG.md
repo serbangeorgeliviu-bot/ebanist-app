@@ -5,6 +5,16 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.144.0 — 15 decembrie 2026
+
+**Calculator de sertare (D-222).** Idee din clipul @rozrys_pl („Kalkulator szuflad”): ai deja corpurile și vrei doar piesele sertarelor.
+- Buton nou „Calculator de sertare” pe ecranul Proiecte. Pe fiecare corp: lățime, adâncime, sistem (Blum LEGRABOX/TANDEMBOX, Häfele Matrix, Hettich, GRASS, sertar din lemn) și grupuri «N sertare la înălțimea X» (cod de înălțime la metal, înălțimea frontului în mm la lemn). Mai multe corpuri în aceeași listă.
+- **Nicio formulă nouă:** `app/ebanist-drawcalc.js` (pur) construiește un corp `standard` fără uși prin `buildModule` și citește piesele sertarelor din rândurile lui. Cotele sunt deci cele din proiect (`drawerPlan`, un singur loc de cotă); testul compară fundul și spatele cu un corp real.
+- Rezultat: lista de piese însumată (fund, spate, față/spate și laterale la lemn; fronturile la cerere), suprafață, cant, numărul de plăci și randamentul. **Gratuit:** cifrele; **Pro:** planul de tăiere desenat și CSV-ul (D-55). „Adaugă piesele în proiect” le pune ca piese libere, într-un modul „Sertare calculator”.
+- Un corp prea puțin adânc, un cod de înălțime inexistent sau un front prea jos dau motivul, nu piese ghicite.
+- Textele în 7 limbi (`ebanist-drawcalc-i18n.js`). **Nu se schimbă:** niciun proiect existent.
+- **Test:** `cd test && node --test drawcalc.test.js` + blocul e2e „Calculator de sertare”.
+
 ## 5.143.0 — 15 decembrie 2026
 
 **Mâner cu profil îngropat în cant (D-221).** Idee din clipul „aluminum1”: ușa sau sertarul are un profil de aluminiu îngropat în cantul de sus (sau în muchia liberă a unei uși înalte), fără șuruburi pe față.

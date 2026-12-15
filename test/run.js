@@ -4257,6 +4257,22 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       return o; });
     ok("Mânere (D-89): fiecare articol din catalog găurește după tipul lui (bară 2 găuri, buton 1, încastrat locaș, pe muchie 2 găuri pe spate)", hd.bad.length === 0 && Object.keys(hd.types).length >= 9, JSON.stringify(hd));
     ok("Mânere (D-89): sertarele au mânerul lor, pe rând separat în deviz", hd.man.some(x => x[1] === "gen_bar160_inox" && x[0] === 2) && hd.manS.some(x => x[1] === "gen_knob_wood" && x[0] === 2) && hd.mont === true && hd.i18n, JSON.stringify(hd));
+    /* D-222 — calculator de sertare: piesele vin din motorul aplicației, aceleași cote ca un corp real; „Adaugă” le pune în proiect */
+    const dcv = await pg.evaluate(() => {
+      const o = {}; closeSheets(); PRO = true;
+      localStorage.removeItem("ebanist_drawcalc"); DC = null; dcSheet();
+      o.open = document.getElementById("shDrawCalc").classList.contains("on") && !!document.querySelector("#dcBody .dc-row");
+      o.parts = DCR_RES.parts.length; o.ok = DCR_RES.groups.every(g => g.ok);
+      const real = buildModule({ name: "R", type: "standard", L: 800, H: 720, P: 500, plinth: 0, tram: 0, shelves: 0, doors: 0, drawers: 3, back: 1, hang: 0, drawerSys: "tandembox", drawerH: "K", drawerDist: "uguali", matBody: state.settings.matBody, matFront: state.settings.matBody, matBack: state.settings.matBack });
+      const rb = real.pieces.find(x => /^Fondo cassetto/.test(x.elemento)), cb = DCR_RES.parts.find(x => x.k === "base");
+      o.same = !!(rb && cb && rb.lung === cb.lung && rb.larg === cb.larg);
+      o.svg = document.getElementById("dcRes").innerHTML.includes("<svg");
+      const p = proj(); const n0 = p.pieces.length; document.getElementById("dcAdd").click();
+      o.added = p.pieces.length - n0 === DCR_RES.parts.length;
+      p.pieces = p.pieces.filter(x => x.modulo !== t("dcModule")); persist();
+      o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["dcBtn", "dcTitle", "dcGrp", "dcAdd", "dcNote", "dcPart_base", "dcNoCode"].every(k => I18N[l][k]));
+      closeSheets(); return o; });
+    ok("Calculator de sertare (D-222): se deschide, cotele = ale unui corp real, planul de tăiere (Pro), „Adaugă” pune piesele în proiect, texte în 7 limbi", dcv.open && dcv.parts > 0 && dcv.ok && dcv.same && dcv.svg && dcv.added && dcv.i18n, JSON.stringify(dcv));
     /* D-89 — tipuri de gola: L+C în corp, J pe fiecare front, frezată în front */
     const gl = await pg.evaluate(() => {
       const o = {};
