@@ -1,0 +1,80 @@
+# Spike E0 (D-222) — shell Tauri 2 in jurul app/. Nu atinge app/ si nu publica nimic.
+# Linux: teste (stage + Rust). Windows: build NSIS per-user NESEMNAT, 0.0.1 si 0.0.2,
+# cu o cheie de updater de unica folosinta generata in corsa (cheia de productie
+# NU exista inca; cand se alege, ea intra ca secret si numele ei in Registrul de secrete).
+name: desktop-spike
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["desktop/**", ".github/workflows/desktop-spike.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Dependente sistem (WebKitGTK)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev
+      - name: Teste stage + Rust
+        working-directory: desktop
+        run: |
+          npm ci
+          npm test
+          npm run stage
+          cargo test --manifest-path src-tauri/Cargo.toml --lib
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cheie de updater de unica folosinta + pubkey in config
+        shell: bash
+        working-directory: desktop
+        run: |
+          npm ci
+          npx tauri signer generate -w "$RUNNER_TEMP/e0.key" --ci -p ""
+          node -e "
+            const fs=require('fs');
+            const p='src-tauri/tauri.conf.json';
+            const c=JSON.parse(fs.readFileSync(p,'utf8'));
+            c.plugins.updater.pubkey=fs.readFileSync(process.env.RUNNER_TEMP+'/e0.key.pub','utf8').trim();
+            fs.writeFileSync(p,JSON.stringify(c,null,2));
+          "
+          npm run stage
+      - name: Build 0.0.1 (NSIS, per-user, nesemnat)
+        shell: bash
+        working-directory: desktop
+        env:
+          TAURI_SIGNING_PRIVATE_KEY_PATH: ${{ runner.temp }}/e0.key
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
+        run: |
+          export TAURI_SIGNING_PRIVATE_KEY="$(cat "$RUNNER_TEMP/e0.key")"
+          npx tauri build
+          mkdir -p "$RUNNER_TEMP/out/0.0.1"
+          cp -r src-tauri/target/release/bundle/nsis/* "$RUNNER_TEMP/out/0.0.1/"
+      - name: Build 0.0.2 (pentru proba de update)
+        shell: bash
+        working-directory: desktop
+        run: |
+          export TAURI_SIGNING_PRIVATE_KEY="$(cat "$RUNNER_TEMP/e0.key")"
+          npx tauri build --config '{"version":"0.0.2"}'
+          mkdir -p "$RUNNER_TEMP/out/0.0.2"
+          cp -r src-tauri/target/release/bundle/nsis/* "$RUNNER_TEMP/out/0.0.2/"
+          ls -la "$RUNNER_TEMP/out/0.0.1" "$RUNNER_TEMP/out/0.0.2"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ebanist-desktop-e0
+          path: ${{ runner.temp }}/out
+          retention-days: 14

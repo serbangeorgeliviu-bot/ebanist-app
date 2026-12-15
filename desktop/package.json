@@ -1,0 +1,15 @@
+{
+  "name": "ebanist-desktop",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Spike E0 - shell Tauri 2 in jurul app/ (D-222). Nu atinge app/.",
+  "scripts": {
+    "stage": "node tools/stage.mjs",
+    "dev": "npm run stage && tauri dev",
+    "build": "npm run stage && tauri build",
+    "test": "node --test tools/stage.test.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}
