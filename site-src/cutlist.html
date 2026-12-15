@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- GENERAT de site-src/build.mjs din site-src/cutlist.html + site-src/i18n/{{@lang}}.json.
+     Nu edita aici: modificările se pierd la următorul build. -->
+<html lang="{{@lang}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eaeee4">
+<meta name="color-scheme" content="light">
+<title>{{cut.title}}</title>
+<meta name="description" content="{{cut.desc}}">
+<link rel="canonical" href="{{@url}}">
+{{@hreflang}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ebanist">
+<meta property="og:locale" content="{{_locale}}">
+<meta property="og:url" content="{{@url}}">
+<meta property="og:title" content="{{cut.title}}">
+<meta property="og:description" content="{{cut.desc}}">
+<meta property="og:image" content="{{@cfg.SITE_URL}}/site/og/{{@og}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/app/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/app/icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/app/icons/apple-touch-icon-180.png">
+<link rel="preload" href="/fonts/site-fraunces-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>{{@css}}</style>
+<script type="application/ld+json">{{@jsonld}}</script>
+<script data-goatcounter="{{@cfg.GOATCOUNTER}}" data-goatcounter-settings='{"allow_local":false}' async src="/site/js/count.js"></script>
+</head>
+<body class="case-page cut-page">
+{{@logo}}
+<a class="skip" href="#main">{{nav.skip}}</a>
+
+<header class="top solid">
+  <div class="wrap bar">
+    <a class="brand" href="{{@home}}" aria-label="{{blog.back}}">
+      <span class="badge" aria-hidden="true"><svg><use href="#ebLogo"/></svg></span>
+      <span>EBANIST</span>
+    </a>
+    <span class="sp"></span>
+    <nav class="langs" aria-label="{{nav.langLabel}}">{{@langlinks}}</nav>
+    {{@langpick}}
+    <a class="btn btn-laser btn-sm" href="{{@app}}" data-goatcounter-click="cut-header">{{nav.cta}}</a>
+  </div>
+</header>
+
+<main id="main" class="case cut">
+  <header class="wrap blog-hero">
+    <p class="kicker mono">{{cut.nav}}</p>
+    <h1 class="case-h1">{{cut.h}}</h1>
+    <p class="sub">{{cut.lead}}</p>
+  </header>
+  <section class="wrap cut-tool" id="cutTool"
+    data-sheet="{{cut.sheet}}" data-skipped="{{cut.skipped}}" data-empty="{{cut.empty}}" data-keep="{{cut.kept}}">
+    <form class="cut-form" id="cutForm" novalidate>
+      <fieldset class="cut-dims">
+        <legend>{{cut.panel}}</legend>
+        <label>{{cut.pl}}<input id="cutPL" type="number" inputmode="numeric" min="50" value="2800"></label>
+        <label>{{cut.pw}}<input id="cutPW" type="number" inputmode="numeric" min="50" value="2070"></label>
+        <label>{{cut.kerf}}<input id="cutKerf" type="number" inputmode="decimal" min="0" step="0.5" value="3"></label>
+      </fieldset>
+      <label class="cut-parts">{{cut.parts}}
+        <textarea id="cutParts" rows="9" spellcheck="false" aria-describedby="cutHint"></textarea>
+      </label>
+      <p class="cut-hint" id="cutHint">{{cut.hint}}</p>
+      <div class="cut-actions">
+        <button class="btn btn-laser" type="submit">{{cut.go}}</button>
+        <button class="btn btn-ghost" type="button" id="cutExample">{{cut.example}}</button>
+        <button class="btn btn-ghost" type="button" id="cutPrint" hidden>{{cut.print}}</button>
+      </div>
+    </form>
+    <div class="cut-out" id="cutOut" aria-live="polite">
+      <dl class="cut-kpis" id="cutKpis" hidden>
+        <div><dt>{{cut.sheets}}</dt><dd id="kSheets"></dd></div>
+        <div><dt>{{cut.yield}}</dt><dd id="kYield"></dd></div>
+        <div><dt>{{cut.pcs}}</dt><dd id="kPcs"></dd></div>
+        <div><dt>{{cut.area}}</dt><dd id="kArea"></dd></div>
+      </dl>
+      <p class="cut-msg" id="cutMsg" role="status"></p>
+      <div id="cutPanels"></div>
+      <p class="cut-note" id="cutNote" hidden>{{cut.cuts}}</p>
+    </div>
+  </section>
+  <section class="wrap cut-promo">
+    <h2 class="case-h2">{{cut.ctaH}}</h2>
+    <p>{{cut.ctaP}}</p>
+    <p class="cut-note">{{cut.note}}</p>
+    <a class="btn btn-laser" href="{{@app}}" data-goatcounter-click="cut-cta">{{nav.cta}}</a>
+  </section>
+</main>
+<script src="/app/ebanist-nest.js"></script>
+<script src="/site/js/cutlist.js"></script>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="badge badge-lg" aria-hidden="true"><svg><use href="#ebLogo"/></svg></span>
+      <div>
+      <p class="foot-by">{{foot.by}}</p>
+      <p class="mono foot-legal">{{foot.legal}}</p>
+      </div>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="{{@helpIdx}}">{{help.nav}}</a>
+      <a href="{{@cutIdx}}">{{cut.nav}}</a>
+      <a href="{{@blogIdx}}">{{foot.blog}}</a>
+      <a href="/termeni.html">{{foot.terms}}</a>
+      <a href="/privacy.html">{{foot.privacy}}</a>
+      <a href="/rambursare.html">{{foot.refund}}</a>
+      <a href="mailto:{{@cfg.EMAIL}}">{{@cfg.EMAIL}}</a>
+      <a href="{{@cfg.TIKTOK_URL}}" rel="noopener" target="_blank">TikTok {{@cfg.TIKTOK_HANDLE}}</a>
+    </nav>
+    <nav class="langs langs-foot" aria-label="{{nav.langLabel}}">{{@langlinks}}</nav>
+  </div>
+</footer>
+</body>
+</html>

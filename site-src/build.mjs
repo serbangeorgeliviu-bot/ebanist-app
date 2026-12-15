@@ -33,6 +33,7 @@ const GUIDES = fs.readdirSync(path.join(SRC, "guides")).filter(f => f.endsWith("
   .map(f => ({ slug: f.slice(0, -5), file: `guides/${f}`, ...JSON.parse(read(`guides/${f}`)) }))
   .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 const tplHelp = read("help.html");
+const tplCut = read("cutlist.html");
 /* ajutorul: conținutul e al aplicației (app/ebanist-help.js), nu al site-ului — o singură sursă (D-109) */
 const EBHelp = new Function(fs.readFileSync(path.join(ROOT, "app/ebanist-help.js"), "utf8") + "\nreturn globalThis.EBHelp;")();
 const pieces = JSON.parse(read("data/wardrobe-pieces.json"));
@@ -88,6 +89,9 @@ const blogUrl = l => cfg.SITE_URL + blogHome(l), postUrl = l => cfg.SITE_URL + p
 /* pagina de ajutor: aceeași adresă sub fiecare limbă */
 const HELP = "help/";
 const helpHome = l => home(l) + HELP, helpUrl = l => cfg.SITE_URL + helpHome(l);
+/* optimizatorul public de debitare (D-223): aceeași adresă sub fiecare limbă */
+const CUT = "tools/cutting-optimizer/";
+const cutHome = l => home(l) + CUT, cutUrl = l => cfg.SITE_URL + cutHome(l);
 const vidLang = l => ((cfg.VIDEO_LANGS || []).includes(l) ? l : cfg.DEFAULT_LANG);
 const caseAsset = l => ((cfg.CASE_ASSET_LANGS || cfg.LANGS).includes(l) ? l : cfg.DEFAULT_LANG);
 
@@ -298,6 +302,11 @@ function helpJsonld(L) {
     { "@type": "FAQPage", inLanguage: L, mainEntity: faq }] }).replace(/</g, "\\u003c");
 }
 
+function cutJsonld(L) {
+  return JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: strip(t(L, "cut.nav")), description: strip(t(L, "cut.desc")), inLanguage: L, url: cutUrl(L),
+    applicationCategory: "DesignApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" }, isPartOf: { "@type": "WebSite", name: "Ebanist", url: cfg.SITE_URL } }).replace(/</g, "\\u003c");
+}
+
 /* ---------- ghiduri ---------- */
 function guideBlocks(L, g) {
   const c = g[L], u = l => guideUrl(l, g.slug), h = l => guideHome(l, g.slug);
@@ -325,7 +334,7 @@ function render(L, tplSrc = tpl, mode = null) {
     css: CSS, logo: LOGO, splash: SPLASH, lang: L, caseAssetLang: caseAsset(L), url: pageUrl(L), play: `${cfg.PLAY_URL}&hl=${L}&referrer=utm_source%3Debanist-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-${L}`, home: home(L), app: `${cfg.APP_URL}?lang=${L}`, ver: SITE_VER,
     hreflang: hreflang(), langlinks: langLinks(L), langpick: langPick(L), jsonld: jsonld(L), runtime: runtime(L),
     cutrows: cutRows(L), labels: labels(L), assembly: assembly(L), types: types(L), swatches: swatches(),
-    sheets: sheets(L), caseUrl: caseHome(L), caserows: caseRows(L), priceMonthly: esc(PRICE_M), blogIdx: blogHome(L), helpIdx: helpHome(L), postUrl: postHome(L), post5Url: post5Home(L), post6Url: post6Home(L), video: `/site/video/ebanist-whats-new-${vidLang(L)}.mp4`, poster: `/site/video/poster-${vidLang(L)}.webp`, og: "blog-whats-new.jpg", guidecards: guideCards(L), priceFounders: esc(PRICE_F), cmp: cmpRows(L), yearly: esc(t(L, "price.yearly").replace("{y}", PRICE_Y))
+    sheets: sheets(L), caseUrl: caseHome(L), caserows: caseRows(L), priceMonthly: esc(PRICE_M), blogIdx: blogHome(L), helpIdx: helpHome(L), cutIdx: cutHome(L), postUrl: postHome(L), post5Url: post5Home(L), post6Url: post6Home(L), video: `/site/video/ebanist-whats-new-${vidLang(L)}.mp4`, poster: `/site/video/poster-${vidLang(L)}.webp`, og: "blog-whats-new.jpg", guidecards: guideCards(L), priceFounders: esc(PRICE_F), cmp: cmpRows(L), yearly: esc(t(L, "price.yearly").replace("{y}", PRICE_Y))
   };
   if (isCase) Object.assign(blocks, { url: caseUrl(L), hreflang: hreflang(caseUrl), langlinks: langLinks(L, caseHome), langpick: langPick(L, caseHome), jsonld: caseJsonld(L) });
   if (mode === "post") Object.assign(blocks, { url: postUrl(L), hreflang: hreflang(postUrl), langlinks: langLinks(L, postHome), langpick: langPick(L, postHome), jsonld: postJsonld(L) });
@@ -333,6 +342,7 @@ function render(L, tplSrc = tpl, mode = null) {
   if (mode === "post5") Object.assign(blocks, { url: post5Url(L), hreflang: hreflang(post5Url), langlinks: langLinks(L, post5Home), langpick: langPick(L, post5Home), jsonld: post5Jsonld(L) });
   if (mode === "help") Object.assign(blocks, { url: helpUrl(L), hreflang: hreflang(helpUrl), langlinks: langLinks(L, helpHome), langpick: langPick(L, helpHome), jsonld: helpJsonld(L), helptoc: helpToc(L), helpbody: helpBody(L), helpfaq: helpFaq(L),
     helpTopicsH: esc(EBHelp.ui(L).topics), helpFaqH: esc(EBHelp.ui(L).faq), helpContactH: esc(EBHelp.ui(L).contact), og: "og-" + L + ".jpg" });
+  if (mode === "cut") Object.assign(blocks, { url: cutUrl(L), hreflang: hreflang(cutUrl), langlinks: langLinks(L, cutHome), langpick: langPick(L, cutHome), jsonld: cutJsonld(L), og: "og-" + L + ".jpg" });
   if (guide) Object.assign(blocks, guideBlocks(L, guide), { og: "blog-whats-new.jpg" });
   if (mode === "blogIdx") Object.assign(blocks, { url: blogUrl(L), hreflang: hreflang(blogUrl), langlinks: langLinks(L, blogHome), langpick: langPick(L, blogHome), jsonld: blogJsonld(L) });
   return stripHtmlComments(tplSrc.replace(/\{\{([@a-zA-Z0-9_.:-]+)\}\}/g, (m, key, off, src) => {
@@ -371,7 +381,7 @@ for (const L of cfg.LANGS) {
     fs.writeFileSync(o, render(L, tplGuide, "guide:" + g.slug));
     console.log("✓", path.relative(OUT, o));
   }
-  for (const [dir, src, md] of [[blogHome(L), tplBlogIdx, "blogIdx"], [postHome(L), tplPost, "post"], [post5Home(L), tplPost5, "post5"], [post6Home(L), tplPost6, "post6"], [helpHome(L), tplHelp, "help"]]) {
+  for (const [dir, src, md] of [[blogHome(L), tplBlogIdx, "blogIdx"], [postHome(L), tplPost, "post"], [post5Home(L), tplPost5, "post5"], [post6Home(L), tplPost6, "post6"], [helpHome(L), tplHelp, "help"], [cutHome(L), tplCut, "cut"]]) {
     const o = path.join(OUT, dir.slice(1), "index.html");
     fs.mkdirSync(path.dirname(o), { recursive: true });
     fs.writeFileSync(o, render(L, src, md));
@@ -396,7 +406,7 @@ const lmod = files => {
   return best || today;
 };
 const LMI = cfg.LANGS.map(l => `i18n/${l}.json`);
-const LM = { home: lmod(["template.html", ...LMI]), cse: lmod(["case-bagno.html", ...LMI]), help: lmod(["help.html", ...LMI]), blog: lmod(["blog-index.html", ...LMI, ...GUIDES.map(g => g.file)]), post: lmod(["blog-post.html", ...LMI]), post5: lmod(["blog-post-5.html", ...LMI]), post6: lmod(["blog-post-6.html", ...LMI]), legal: lmod(["template.html"]) };
+const LM = { home: lmod(["template.html", ...LMI]), cse: lmod(["case-bagno.html", ...LMI]), help: lmod(["help.html", ...LMI]), cut: lmod(["cutlist.html", ...LMI]), blog: lmod(["blog-index.html", ...LMI, ...GUIDES.map(g => g.file)]), post: lmod(["blog-post.html", ...LMI]), post5: lmod(["blog-post-5.html", ...LMI]), post6: lmod(["blog-post-6.html", ...LMI]), legal: lmod(["template.html"]) };
 const xdef = u => `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${u}"/>`;
 const alts = cfg.LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${pageUrl(l)}"/>`).join("\n") + xdef(pageUrl(cfg.DEFAULT_LANG));
 const urls = cfg.LANGS.map(l => `  <url><loc>${pageUrl(l)}</loc><lastmod>${LM.home}</lastmod><priority>${l === cfg.DEFAULT_LANG ? "1.0" : "0.9"}</priority>\n${alts}\n  </url>`);
@@ -407,6 +417,8 @@ const postAlts = cfg.LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="$
 const post5Alts = cfg.LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${post5Url(l)}"/>`).join("\n") + xdef(post5Url(cfg.DEFAULT_LANG));
 const post6Alts = cfg.LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${post6Url(l)}"/>`).join("\n") + xdef(post6Url(cfg.DEFAULT_LANG));
 const helpAlts = cfg.LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${helpUrl(l)}"/>`).join("\n") + xdef(helpUrl(cfg.DEFAULT_LANG));
+const cutAlts = cfg.LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${cutUrl(l)}"/>`).join("\n") + xdef(cutUrl(cfg.DEFAULT_LANG));
+for (const l of cfg.LANGS) urls.push(`  <url><loc>${cutUrl(l)}</loc><lastmod>${LM.cut}</lastmod><priority>0.7</priority>\n${cutAlts}\n  </url>`);
 for (const l of cfg.LANGS) urls.push(`  <url><loc>${helpUrl(l)}</loc><lastmod>${LM.help}</lastmod><priority>0.7</priority>\n${helpAlts}\n  </url>`);
 for (const l of cfg.LANGS) urls.push(`  <url><loc>${blogUrl(l)}</loc><lastmod>${LM.blog}</lastmod><priority>0.6</priority>\n${blogAlts}\n  </url>`);
 for (const l of cfg.LANGS) urls.push(`  <url><loc>${postUrl(l)}</loc><lastmod>${LM.post}</lastmod><priority>0.7</priority>\n${postAlts}\n  </url>`);
