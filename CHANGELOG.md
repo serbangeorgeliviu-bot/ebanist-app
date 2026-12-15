@@ -5,6 +5,16 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.143.0 — 15 decembrie 2026
+
+**Mâner cu profil îngropat în cant (D-221).** Idee din clipul „aluminum1”: ușa sau sertarul are un profil de aluminiu îngropat în cantul de sus (sau în muchia liberă a unei uși înalte), fără șuruburi pe față.
+- Tip nou de mâner în catalog, `hm.t:"edgeRec"`: trei articole generice (`gen_edgerec200_black`, `gen_edgerec200_bronze`, `gen_edgerec400_alu`), marcate estimate (`est:1`). Se aleg ca orice mâner, la „Feronerie corp → Mâner” (uși) sau „Mâner sertare”.
+- **Găurire:** un locaș la freză pe fața ușii/frontului, deschis spre muchie (`mill`, notă „locaș profil în cant”): lățime 30 mm de la muchie, adâncime 10 mm de la față, rază 3 mm, lungimea profilului. Pe sertar și ușă joasă stă la muchia de sus; pe ușă înaltă, la muchia liberă. Dacă sub locaș rămân sub 4 mm de material, avertisment `opsHandleFit`. Apare în fișa piesei, CSV, DXF (strat FREZA) și în planificatorul CNC ca orice locaș.
+- **3D:** profilul se desenează la muchie, cu locașul închis la culoare și banda profilului pe cant. Montaj: rând nou în fișa de montaj (`ms21r`), în 7 limbi.
+- **Neverificat:** lățimea, adâncimea și raza sunt estimări generice, nu ale unui profil anume; mânerul rămâne `verificat:false` (`hwVerified` nu-l acoperă). De măsurat pe profilul cumpărat înainte de tăiere. Cantul trece peste locaș: de întrebat atelierul dacă se cantuiește înainte sau după frezare.
+- **Nu se schimbă:** niciun proiect existent (fără acest mâner distinta, găurile și 3D-ul sunt cele de dinainte).
+- **Test:** `cd test && node --test edgerec.test.js`; e2e „Mânere (D-89)” acoperă și noul tip.
+
 ## 5.142.0 — 13 decembrie 2026
 
 **Export `.cix` cu ipoteze: canturi + fața 6 (D-220).**

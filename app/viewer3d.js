@@ -964,6 +964,23 @@ function drawHandle(P, h, tag) {
       l2[n] = s > 0 ? e.at - 24 : e.at - 2; h2[n] = s > 0 ? e.at + 2 : e.at + 24;
       l2[2] = w[2] + 8; h2[2] = w[2] + 10;
       add(box(F, l2, h2)); break; }
+    case "edgeRec": {
+      /* D-221 — profil îngropat în cant: locașul nu se taie din ușă, se desenează la nivelul feței: rama în finisaj pe trei laturi,
+         fundul închis, deschis spre muchie; plus banda profilului pe cant. Schematic. */
+      const e = h.edge || { n: 0, s: 1, at: w[0] }, Le = m.L || 200, We = m.W || 30, de = m.depth || 10, n = e.n, s = e.s, along = 1 - n;
+      const lo = w.slice(), hi = w.slice();
+      lo[along] = w[along] - Le / 2; hi[along] = w[along] + Le / 2;
+      lo[n] = s > 0 ? e.at - We : e.at; hi[n] = s > 0 ? e.at : e.at + We;
+      lo[2] = w[2] - 0.2; hi[2] = w[2] + 0.9;
+      add(box(F, lo, hi));
+      const l2 = lo.slice(), h2 = hi.slice(); l2[along] += 3; h2[along] -= 3;
+      if (s > 0) l2[n] += 3; else h2[n] -= 3;
+      l2[2] = w[2] + 0.6; h2[2] = w[2] + 1.0;
+      add(box("__flushdark", l2, h2));
+      const l3 = lo.slice(), h3 = hi.slice();
+      l3[n] = s > 0 ? e.at : e.at - 0.8; h3[n] = s > 0 ? e.at + 0.8 : e.at;
+      l3[2] = w[2] - de; h3[2] = w[2] + 0.9;
+      add(box(F, l3, h3)); break; }
     case "cup": {
       const Lc = m.L || ia + 30, lo = w.slice(), hi = w.slice();
       lo[ax] -= Lc / 2; hi[ax] += Lc / 2; const vx = 1 - ax;

@@ -155,7 +155,8 @@ var HW_DRILL = {
         front: [37],
         nlExact: { 229: [133, 229], 305: [165, 261], 381: [165, 357], 457: [261, 453], 533: [261, 517] } }
     } },
-  handle: { dia: 5, interaxis: 128, from_edge: 40, from_top: 60, tall_y: 1050, min_edge: 20 },
+  handle: { dia: 5, interaxis: 128, from_edge: 40, from_top: 60, tall_y: 1050, min_edge: 20,
+            edgeRecWeb: 4 /* D-221: material minim rămas sub locașul profilului îngropat în cant; alegere de practică, nemăsurată */ },
   /* gola frezată (D-89): priza pe spatele muchiei de sus a frontului, la 45°. Date generice, de verificat. */
   golaFresata: { w: 20, d: 12, ang: 45, verificat: false },
   /* front cu decupaj în rază (D-117): colțul de la muchia de deschidere rotunjit în loc de mâner.
@@ -374,6 +375,23 @@ function placeHandle(out, D, m, o) {
       inst.w = [xe, o.y, zF]; inst.vertical = true; inst.edge = { n: 0, s: o.freeS, at: xe };
     }
     inst.note = "Maniglia a filo bordo " + len + " mm";
+  } else if (t === "edgeRec") {
+    /* D-221 — profil îngropat în cant: locaș la freză pe fața ușii, deschis spre muchie (W de la muchie spre interior, `depth` de la față).
+       Pe muchia de sus (sertar, ușă joasă) sau pe muchia liberă (ușă înaltă), ca mânerul pe muchie. Cotele (W, depth, raza frezei) sunt
+       estimări generice, nu ale unui profil anume: rămân neverificate (`hwVerified` = false) până se măsoară profilul cumpărat. */
+    var Wr = m.W || 30, dr = m.depth || 10, rr = m.r != null ? m.r : 3, topR = !o.vertical || D.max[1] < 1100;
+    if (zF - zB - dr < HW_DRILL.handle.edgeRecWeb) out.warnings.push({ piece: D.pk, k: "opsHandleFit" });
+    if (topR) {
+      var cxr = o.vertical && o.freeX != null ? o.freeX - o.freeS * (len / 2 + 30) : o.x, ytr = D.max[1];
+      cxr = Math.max(D.min[0] + len / 2 + 5, Math.min(D.max[0] - len / 2 - 5, cxr));
+      D.mills.push({ ax: 2, side: 1, c: [cxr, ytr - Wr / 2, zF], du: len, dv: Wr, r: rr, depth: dr, through: false, hw: hid, note: "locaș profil în cant" });
+      inst.w = [cxr, ytr, zF]; inst.vertical = false; inst.edge = { n: 1, s: 1, at: ytr };
+    } else {
+      var xr = o.freeX;
+      D.mills.push({ ax: 2, side: 1, c: [xr - o.freeS * Wr / 2, o.y, zF], du: Wr, dv: len, r: rr, depth: dr, through: false, hw: hid, note: "locaș profil în cant" });
+      inst.w = [xr, o.y, zF]; inst.vertical = true; inst.edge = { n: 0, s: o.freeS, at: xr };
+    }
+    inst.note = "Maniglia a profilo incassata nel bordo " + len + " mm";
   } else {
     var p1 = [o.x, o.y, zF], p2 = [o.x, o.y, zF]; p1[ax] -= ia / 2; p2[ax] += ia / 2;
     hole(D, 2, 1, p1, HW_DRILL.handle.dia, 0, hid, "maniglia", true);
@@ -1061,7 +1079,7 @@ function generate1(input) {
     if (fr && hingeSel === "maniglia" && fr.sub === "drawer") {
       var hmS = handleOf(cfg, "drawer"), lenS = handleLen(hmS);
       var yc = fr.ext[1] > 250 ? fr.max[1] - H.handle.from_top : (fr.min[1] + fr.max[1]) / 2;
-      if (hmS.t === "edge") yc = fr.max[1];
+      if (hmS.t === "edge" || hmS.t === "edgeRec") yc = fr.max[1];
       placeHandle(out, fr, hmS, { vertical: false, x: (fr.min[0] + fr.max[0]) / 2, y: yc });
     }
     if (!body.length) return;
@@ -1703,9 +1721,11 @@ function localize(p) {
     /* `uAx` = axa lumii pe care merge `du` (implicit 0 = x, ca la blat; 0 și la spate/uși, unde dv merge pe y, nu pe z) */
     var uA = m.uAx != null ? m.uAx : 0;
     var wX = aL === uA ? m.du : m.dv, dY = aL === uA ? m.dv : m.du;
-    push({ type: "mill", shape: "rect", face: m.through ? 5 : (m.side === s5 ? 5 : 6),
+    var mo = { type: "mill", shape: "rect", face: m.through ? 5 : (m.side === s5 ? 5 : 6),
            x: R1(X(m.c)), y: R1(Y(m.c)), w: R1(wX), d: R1(dY), r: R1(m.r), depth: R1(m.depth),
-           through: !!m.through, note: m.note });
+           through: !!m.through, note: m.note };
+    if (m.hw) mo.hw = m.hw;          // D-221: locașul profilului în cant poartă mânerul lui, ca să urmeze „neverificat”
+    push(mo);
   });
 
   /* il contorno: le scatole del pezzo nel sistema della faccia 5 */

@@ -4241,7 +4241,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
         const m = handleModel(cfg, "door"), door = ops.pieces.find(q => q.role === "frontale");
         const nTh = door.operations.filter(x => x.type === "drill" && x.through && x.dia === 5).length;
         const nMill = door.operations.filter(x => x.type === "mill").length, nBack = door.operations.filter(x => x.type === "drill" && x.dia === 3).length;
-        const want = m.knob ? [1, 0, 0] : (m.t === "flush" || m.t === "flushR") ? [0, 1, 0] : m.t === "edge" ? [0, 0, 2] : [2, 0, 0];
+        const want = m.knob ? [1, 0, 0] : (m.t === "flush" || m.t === "flushR" || m.t === "edgeRec") ? [0, 1, 0] : m.t === "edge" ? [0, 0, 2] : [2, 0, 0];
         o.types[m.t] = (o.types[m.t] || 0) + 1;
         if (h.length !== 2 || h[0].catalog !== it.id || JSON.stringify([nTh, nMill, nBack]) !== JSON.stringify(want)) o.bad.push([it.id, h.length, nTh, nMill, nBack]);
       }
