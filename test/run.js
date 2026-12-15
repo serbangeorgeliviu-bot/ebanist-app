@@ -4340,6 +4340,56 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("nesting: legenda apare cu resturi și dispare fără", n.legenda === true && n.zero === true);
   }
 
+  /* M1 (D-228): stocul se scade singur, o singură dată pe lucrare; anulare; actualizare; etichetă cu QR; coală întreagă */
+  {
+    const r = await pg.evaluate(async () => {
+      const w = ms => new Promise(x => setTimeout(x, ms)), o = {};
+      closeSheets(); const p = proj(); p.pieces = []; p.configs = {}; delete p.stockBooked;
+      const keepStock = state.stock, keepMin = state.settings.stockMin;
+      state.stock = []; state.settings.stockMin = 150;
+      generateInto(p, { ...PRESETS.armadio, name: "Z" });
+      setView("nest"); await w(300); renderNest();
+      const bl = document.getElementById("btnLeft");
+      o.vis = bl.style.display !== "none"; o.txt1 = bl.querySelector("span").textContent;
+      bl.click(); await w(100);
+      o.booked = !!p.stockBooked; o.n1 = state.stock.reduce((s, x) => s + x.n, 0);
+      o.txt2 = bl.querySelector("span").textContent; o.on = bl.classList.contains("on");
+      renderNest(); o.sigSame = p.stockBooked.sig === nestPlan.sig;       // planul nu se schimbă după înregistrare
+      bl.click(); await w(100);
+      o.undone = !p.stockBooked && state.stock.length === 0;
+      bl.click(); await w(100); const a1 = JSON.stringify(state.stock);
+      renderNest(); bl.click(); await w(100); bl.click(); await w(100); bl.click(); await w(100);
+      o.idem = JSON.stringify(state.stock) === a1 && !!p.stockBooked;       // apăsări repetate = același stoc
+      /* lucrare schimbată → „Actualizează", fără dublare */
+      p.pieces[0].pz += 1; persist(); renderNest();
+      o.upd = /./.test(bl.querySelector("span").textContent) && p.stockBooked.sig !== nestPlan.sig;
+      bl.click(); await w(100); o.sig2 = p.stockBooked.sig === nestPlan.sig;
+      /* etichete: print captat */
+      const rl = document.getElementById("btnRestLbl"); o.rl = rl.style.display !== "none";
+      const realPrint = window.print; let printed = 0; window.print = () => { printed++; };
+      try { rl.click(); await w(200); } finally { window.print = realPrint; }
+      o.lbl = document.querySelectorAll("#printArea .lbl").length; o.qr = document.querySelectorAll("#printArea .lbl .qr svg").length;
+      /* QR → #r= */
+      const e0 = state.stock[0]; const u = EBStock.url(e0);
+      o.url = /^https:\/\/ebanist\.com\/app\/#r=/.test(u);
+      location.hash = u.slice(u.indexOf("#")); await w(900);
+      o.opened = document.getElementById("shStock").classList.contains("on") && !!document.querySelector('#stockList .strow[data-rid="' + e0.id + '"]');
+      closeSheets();
+      /* coală întreagă: butonul pune formatul materialului */
+      renderStock(); const mat = document.getElementById("stMat").value, PN = panelFor(mat);
+      document.getElementById("btnStockWhole").click();
+      o.whole = +document.getElementById("stL").value === PN.L && +document.getElementById("stW").value === PN.W;
+      closeSheets(); delete p.stockBooked; p.pieces = []; p.configs = {}; state.stock = keepStock; state.settings.stockMin = keepMin; persist(); setView("projects");
+      return o;
+    });
+    ok("stoc M1: butonul apare și se înregistrează o singură dată", r.vis && r.booked && r.on && r.n1 > 0, JSON.stringify(r));
+    ok("stoc M1: după înregistrare planul rămâne același (nu își folosește propriile resturi)", r.sigSame === true);
+    ok("stoc M1: anulare readuce stocul; apăsări repetate nu dublează", r.undone === true && r.idem === true);
+    ok("stoc M1: lucrare schimbată → actualizare, apoi din nou la zi", r.upd === true && r.sig2 === true);
+    ok("stoc M1: etichete de rest cu QR și link #r= care deschide stocul", r.rl && r.lbl > 0 && r.qr === r.lbl && r.url && r.opened, JSON.stringify(r));
+    ok("stoc M1: „Coală întreagă” pune formatul materialului", r.whole === true);
+  }
+
   /* iconița de cant pe rândul din lista de debitare (edgeSvg, ca pe etichete) */
   {
     const e = await pg.evaluate(async () => {

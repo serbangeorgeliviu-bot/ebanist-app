@@ -471,6 +471,7 @@ body.kb-open .sheet.on{bottom:var(--kb,0px);max-height:calc(100vh - var(--kb,0px
   border-radius:10px;margin-bottom:6px;background:var(--field)}
 .strow b{font-family:var(--font-disp);font-size:17px;letter-spacing:.3px;font-variant-numeric:tabular-nums}
 .strow span{color:var(--muted);font-size:13px;margin-right:auto}
+.strow .stock-tag{margin-right:0}
 .tr-tag{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;
   place-items:center;font-weight:700;font-size:14px}
 .tr-tag.ok{background:rgba(46,125,50,.14);color:var(--ok)}
@@ -2457,6 +2458,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg>
       <span>—</span>
     </button>
+    <button class="btn sm" id="btnRestLbl" style="display:none;margin:0 0 10px 6px" data-i="stkLabels">Etichete resturi</button>
     <div id="nestOut"></div>
   </section>
 
@@ -3348,6 +3350,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   </div>
   <div class="f"><label data-i="stockMat" for="stMat">Material</label><select id="stMat"></select></div>
   <button class="btn red sm" id="btnStockAdd"><span data-i="stockAdd">Adaugă restul</span></button>
+  <button class="btn sm" id="btnStockWhole" style="margin-left:6px" data-i="stkWholeBtn">Coală întreagă</button>
   <div class="eyebrow" style="margin-top:16px" data-i="stockList">În stoc</div>
   <div id="stockList"></div>
   <div class="f" style="margin-top:14px"><label data-i="stockMinLbl" for="sStockMin">Păstrează resturile de la (mm)</label>
@@ -3468,6 +3471,7 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-present-i18n.js"></script>
 <script src="./ebanist-survey.js"></script>
 <script src="./ebanist-nest.js"></script>
+<script src="./ebanist-stock.js"></script>
 <script src="./ebanist-sheet.js"></script>
 <script src="./ebanist-elab.js"></script>
 <script src="./ebanist-asm.js"></script>
@@ -4522,6 +4526,13 @@ Object.assign(I18N.fr,{nestKeep:"Chute à garder",nestWaste:"Perte"});
 Object.assign(I18N.de,{nestKeep:"Wiederverwendbarer Rest",nestWaste:"Verschnitt"});
 Object.assign(I18N.pl,{nestKeep:"Resztka do zachowania",nestWaste:"Odpad"});
 Object.assign(I18N.es,{nestKeep:"Retal reutilizable",nestWaste:"Desperdicio"});
+Object.assign(I18N.it,{"stkBook": "Scarica dal magazzino e aggiungi i resti ({u} usati, {n} nuovi)", "stkBooked": "Registrato in magazzino ✓ — tocca per annullare", "stkUpdate": "Lavoro cambiato: aggiorna il magazzino ({u} usati, {n} nuovi)", "stkDone": "Magazzino aggiornato: −{u} usati, +{n} resti", "stkUndone": "Registrazione annullata", "stkShort": "{n} resti aggiunti dal lavoro sono già stati usati in un altro", "stkMissing": "{n} resti non erano più in magazzino", "stkLabel": "Etichetta del resto", "stkLabels": "Etichette resti", "stkRest": "RESTO", "stkNotHere": "Resto {L}×{W} mm: non è nel magazzino di questo dispositivo", "stkWholeBtn": "Pannello intero", "stkWholeTag": "pannello intero"});
+Object.assign(I18N.ro,{"stkBook": "Scade din stoc și adaugă resturile ({u} folosite, {n} noi)", "stkBooked": "Înregistrat în stoc ✓ — apasă ca să anulezi", "stkUpdate": "Lucrarea s-a schimbat: actualizează stocul ({u} folosite, {n} noi)", "stkDone": "Stoc actualizat: −{u} folosite, +{n} resturi", "stkUndone": "Înregistrare anulată", "stkShort": "{n} resturi adăugate de lucrare au fost deja folosite în alta", "stkMissing": "{n} resturi nu mai erau în stoc", "stkLabel": "Etichetă de rest", "stkLabels": "Etichete resturi", "stkRest": "REST", "stkNotHere": "Rest {L}×{W} mm: nu e în stocul acestui dispozitiv", "stkWholeBtn": "Coală întreagă", "stkWholeTag": "coală întreagă"});
+Object.assign(I18N.en,{"stkBook": "Deduct from stock and add the offcuts ({u} used, {n} new)", "stkBooked": "Booked into stock ✓ — tap to undo", "stkUpdate": "Job changed: update the stock ({u} used, {n} new)", "stkDone": "Stock updated: −{u} used, +{n} offcuts", "stkUndone": "Booking undone", "stkShort": "{n} offcuts added by this job were already used in another", "stkMissing": "{n} offcuts were no longer in stock", "stkLabel": "Offcut label", "stkLabels": "Offcut labels", "stkRest": "OFFCUT", "stkNotHere": "Offcut {L}×{W} mm: not in this device’s stock", "stkWholeBtn": "Whole board", "stkWholeTag": "whole board"});
+Object.assign(I18N.fr,{"stkBook": "Déduire du stock et ajouter les chutes ({u} utilisées, {n} nouvelles)", "stkBooked": "Enregistré en stock ✓ — touchez pour annuler", "stkUpdate": "Travail modifié : mettre le stock à jour ({u} utilisées, {n} nouvelles)", "stkDone": "Stock mis à jour : −{u} utilisées, +{n} chutes", "stkUndone": "Enregistrement annulé", "stkShort": "{n} chutes ajoutées par ce travail ont déjà servi dans un autre", "stkMissing": "{n} chutes n’étaient plus en stock", "stkLabel": "Étiquette de chute", "stkLabels": "Étiquettes de chutes", "stkRest": "CHUTE", "stkNotHere": "Chute {L}×{W} mm : absente du stock de cet appareil", "stkWholeBtn": "Panneau entier", "stkWholeTag": "panneau entier"});
+Object.assign(I18N.de,{"stkBook": "Vom Lager abziehen und Reste hinzufügen ({u} verwendet, {n} neu)", "stkBooked": "Im Lager gebucht ✓ — antippen zum Rückgängigmachen", "stkUpdate": "Auftrag geändert: Lager aktualisieren ({u} verwendet, {n} neu)", "stkDone": "Lager aktualisiert: −{u} verwendet, +{n} Reste", "stkUndone": "Buchung rückgängig gemacht", "stkShort": "{n} Reste dieses Auftrags wurden schon in einem anderen verwendet", "stkMissing": "{n} Reste waren nicht mehr im Lager", "stkLabel": "Restetikett", "stkLabels": "Resteetiketten", "stkRest": "REST", "stkNotHere": "Rest {L}×{W} mm: nicht im Lager dieses Geräts", "stkWholeBtn": "Ganze Platte", "stkWholeTag": "ganze Platte"});
+Object.assign(I18N.pl,{"stkBook": "Odejmij z magazynu i dodaj resztki ({u} użyte, {n} nowe)", "stkBooked": "Zapisano w magazynie ✓ — dotknij, aby cofnąć", "stkUpdate": "Zlecenie zmienione: zaktualizuj magazyn ({u} użyte, {n} nowe)", "stkDone": "Magazyn zaktualizowany: −{u} użyte, +{n} resztek", "stkUndone": "Zapis cofnięty", "stkShort": "{n} resztek dodanych przez to zlecenie użyto już w innym", "stkMissing": "{n} resztek nie było już w magazynie", "stkLabel": "Etykieta resztki", "stkLabels": "Etykiety resztek", "stkRest": "RESZTKA", "stkNotHere": "Resztka {L}×{W} mm: brak w magazynie tego urządzenia", "stkWholeBtn": "Cała płyta", "stkWholeTag": "cała płyta"});
+Object.assign(I18N.es,{"stkBook": "Descontar del stock y añadir los retales ({u} usados, {n} nuevos)", "stkBooked": "Registrado en stock ✓ — toca para deshacer", "stkUpdate": "Trabajo modificado: actualiza el stock ({u} usados, {n} nuevos)", "stkDone": "Stock actualizado: −{u} usados, +{n} retales", "stkUndone": "Registro deshecho", "stkShort": "{n} retales añadidos por este trabajo ya se usaron en otro", "stkMissing": "{n} retales ya no estaban en stock", "stkLabel": "Etiqueta de retal", "stkLabels": "Etiquetas de retales", "stkRest": "RETAL", "stkNotHere": "Retal {L}×{W} mm: no está en el stock de este dispositivo", "stkWholeBtn": "Tablero entero", "stkWholeTag": "tablero entero"});
 Object.assign(I18N.it,{vtDims:"Quote"});
 Object.assign(I18N.ro,{vtDims:"Cote"});
 Object.assign(I18N.en,{vtDims:"Dimensions"});
@@ -7062,22 +7073,33 @@ function renderList(){
   }
 }
 
+/* M1 (D-228): stocul pe care îl vede optimizarea pentru lucrarea p. O lucrare deja înregistrată în stoc se planifică pe stocul de
+   DINAINTE de înregistrare (altfel și-ar folosi propriile resturi noi și planul s-ar schimba după apăsarea butonului). */
+function stockBase(p){
+  const b=p&&p.stockBooked;
+  if(!b||!window.EBStock) return state.stock||[];
+  try{ return EBStock.undo(state.stock||[],b,()=>"tmp").stock; }catch(e){ return state.stock||[]; }
+}
+function stockFor(p,mat){
+  return stockBase(p).filter(r=>r.mat===mat)
+    .flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
+}
 function renderNest(){
   const p=proj(); const out=$("nestOut"); const kp=$("nestKpis"); out.innerHTML=""; kp.innerHTML="";
-  if(!p||!p.pieces.length){out.innerHTML=`<div class="empty"><p>${esc(t("noPieces"))}</p></div>`;return;}
+  if(!p||!p.pieces.length){out.innerHTML=`<div class="empty"><p>${esc(t("noPieces"))}</p></div>`; ["btnLeft","btnRestLbl"].forEach(id=>{const b=$(id); if(b) b.style.display="none";}); return;}
   const S=state.settings;
   const tot=computeTotals(p);
   let panelCount=0, effSum=0, effN=0, stockUsed=0;
-  const leftovers=[];
+  const leftovers=[], nestRuns=[];
   const oversize=[];
   const frag=document.createDocumentFragment();
   for(const k of Object.keys(tot.mats)){
     const m=tot.mats[k];
     if(/^accessorio/i.test(m.label)) continue;
     const PN=panelFor(m.label);
-    const stk=(state.stock||[]).filter(r=>r.mat===m.label)
-      .flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
+    const stk=stockFor(p,m.label);
     const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk);
+    nestRuns.push({mat:m.label,panels:res.panels});
     res.skipped.forEach(it=>oversize.push(`${elName(it.ref.elemento)} ${it.ref.lung}×${it.ref.larg} — ${m.label} (${PN.L}×${PN.W})`));
     panelCount+=res.panels.filter(x=>!x.stock).length;
     stockUsed+=res.panels.filter(x=>x.stock).length;
@@ -7130,9 +7152,20 @@ function renderNest(){
     w.querySelector("#btnNestPro").onclick=()=>openPro("nest");
   }
   nestLeftovers=leftovers;
-  const bl=$("btnLeft");
-  if(bl){ bl.style.display=(pro&&leftovers.length)?"":"none";
-    bl.querySelector("span").textContent=t("addLeft").replace("{n}",leftovers.length); }
+  stockRefresh(p,nestRuns);
+}
+/* butonul „Închide lucrarea": trei stări — de înregistrat, înregistrat (apasă = anulează), lucrare schimbată (actualizează) */
+let nestPlan=null;
+function stockRefresh(p,runs){
+  const bl=$("btnLeft"), rl=$("btnRestLbl"); if(!bl) return;
+  const pl=EBStock.plan(runs,state.settings.stockMin); nestPlan=pl;
+  const b=p.stockBooked, same=!!(b&&b.sig===pl.sig);
+  const u=pl.used.reduce((s,x)=>s+x.n,0), n=pl.add.reduce((s,x)=>s+x.n,0);
+  const key=same?"stkBooked":b?"stkUpdate":"stkBook";
+  bl.style.display=(isPro()&&(!pl.empty||b))?"":"none";
+  bl.classList.toggle("on",same);
+  bl.querySelector("span").textContent=t(key).replace("{u}",u).replace("{n}",n);
+  if(rl){ rl.style.display=(isPro()&&b&&(b.put||[]).length)?"":"none"; }
 }
 let nestLeftovers=[];
 /* Il resto che vale la pena tenere (lato corto >= stockMin, la stessa soglia
@@ -16099,9 +16132,12 @@ function renderStock(){
     const head=document.createElement("div"); head.className="mini"; head.style.margin="10px 0 4px";
     head.textContent=mat; box.appendChild(head);
     for(const r of byMat[mat].sort((a,b)=>b.L*b.W-a.L*a.W)){
-      const row=document.createElement("div"); row.className="strow";
-      row.innerHTML=`<b>${r.L}×${r.W}</b><span>×${r.n}</span>
+      const row=document.createElement("div"); row.className="strow"; row.dataset.rid=r.id;
+      const PNr=(typeof panelFor==="function")?panelFor(mat):null, whole=!!(PNr&&EBStock.isWhole(r,PNr.L,PNr.W));
+      row.innerHTML=`<b>${r.L}×${r.W}</b>${whole?`<span class="stock-tag">${esc(t("stkWholeTag"))}</span>`:""}<span>×${r.n}</span>
+        <button class="iconbtn" data-lbl="${r.id}" title="${esc(t("stkLabel"))}" aria-label="${esc(t("stkLabel"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"/></svg></button>
         <button class="iconbtn" data-del="${r.id}" title="${esc(t("deletePiece"))}" aria-label="${esc(t("deletePiece"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>`;
+      row.querySelector("[data-lbl]").addEventListener("click",()=>restLabels([{id:r.id,mat:r.mat,L:r.L,W:r.W,n:r.n}],{}));
       row.querySelector("[data-del]").addEventListener("click",()=>{
         state.stock=state.stock.filter(x=>x.id!==r.id); persist(); renderStock(); renderNest();
       });
@@ -16115,6 +16151,41 @@ function stockAdd(mat,L,W,n){
   if(L<W){const s=L;L=W;W=s;}                       // lato lungo sempre per primo
   const hit=(state.stock||[]).find(x=>x.mat===mat&&x.L===L&&x.W===W);
   if(hit) hit.n+=n; else state.stock.push({id:uid(),mat,L,W,n});
+}
+/* Etichetă de rest (M1, D-228): material, format, data, lucrarea de unde vine și un QR (#r=…) care deschide restul în aplicație.
+   Un rând de stoc poate avea mai multe bucăți: se tipărește câte o etichetă pe bucată (cel mult 30 odată). */
+function restLabels(items,ctx){
+  if(!items||!items.length) return;
+  if(!proGateSample("doc")) return;
+  const date=(ctx&&ctx.date)||new Date().toISOString().slice(0,10);
+  let html=`<div class="lbl-grid">`, k=0;
+  for(const r of items){
+    const u=EBStock.url(r), qr=(u&&window.EBQR)?EBQR.svg(u,{border:1}):"";
+    const dec=matDecorByLabel(r.mat);
+    const matShort=(matLabelUI(r.mat||"").replace(/Truciolare Bilaminato/i,"PAL")+(dec?" · "+dec:"")).slice(0,38);
+    for(let i=1;i<=Math.min(30,r.n|0||1);i++){
+      k++;
+      html+=`<div class="lbl${qr?" hasqr":""}">${qr?`<div class="qr">${qr}</div>`:""}
+        <div class="l1">${esc(t("stkRest"))} · ${esc(date)}${ctx&&ctx.project?` · ${esc(ctx.project)}`:""}</div>
+        <div class="l2">${esc(matShort)}</div>
+        <div class="dim">${r.L} × ${r.W}</div>
+        <div class="l3"><span>#${esc(String(r.id))}${r.n>1?` · ${i}/${Math.min(30,r.n)}`:""}</span></div></div>`;
+    }
+  }
+  html+=`</div>`;
+  $("printArea").innerHTML=html; printOut();
+}
+/* QR-ul etichetei de rest: deschide stocul și arată rândul; pe un dispozitiv care nu-l are, spune formatul din cod */
+function restFromHash(){
+  try{
+    const m=EBStock.parse(location.hash); if(!m) return false;
+    try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+    closeSheets(); renderStock(); openSheet("shStock");
+    const row=[...document.querySelectorAll("#stockList .strow")].find(x=>x.dataset.rid===m.id);
+    if(row){ row.scrollIntoView({block:"center"}); row.style.outline="2px solid var(--ok)"; }
+    else toast(t("stkNotHere").replace("{L}",m.L).replace("{W}",m.W));
+    return true;
+  }catch(e){ return false; }
 }
 /* ---------- passa dalla porta? ----------
    Un corpo montato in laboratorio che non entra in casa e un corpo da
@@ -16235,8 +16306,7 @@ function orderRows(p,opts){
     const m=tot.mats[k];
     if(/^accessorio/i.test(m.label)) continue;
     const PN=panelFor(m.label);
-    const stk=(opts&&opts.noStock)?[]:(state.stock||[]).filter(r=>r.mat===m.label)
-      .flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W})));
+    const stk=(opts&&opts.noStock)?[]:stockFor(p,m.label).map(r=>({L:r.L,W:r.W}));
     const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk);
     const neu=res.panels.filter(x=>!x.stock).length;
     const fromStock=res.panels.filter(x=>x.stock).length;
@@ -16309,14 +16379,35 @@ $("btnStockAdd").addEventListener("click",()=>{
            Math.max(1,parseInt($("stN").value,10)||1));
   persist(); renderStock(); renderNest(); toast(t("stockSaved"));
 });
+$("btnStockWhole").addEventListener("click",()=>{
+  const PN=panelFor($("stMat").value); if(!PN) return;
+  $("stL").value=PN.L; $("stW").value=PN.W;                 /* formatul materialului: cotele vin din panelFor, nu se scriu aici */
+});
 $("sStockMin").addEventListener("change",()=>{
   state.settings.stockMin=Math.max(0,parseInt($("sStockMin").value,10)||0);
   persist(); renderNest();
 });
 $("btnLeft").addEventListener("click",()=>{
-  if(!nestLeftovers.length) return;
-  for(const f of nestLeftovers) stockAdd(f.mat,f.L,f.W,1);
-  persist(); renderStock(); renderNest(); toast(t("stockSaved"));
+  const p=proj(); if(!p||!nestPlan||!isPro()) return;
+  const b=p.stockBooked;
+  if(b&&b.sig===nestPlan.sig){                       /* deja înregistrat: apasă = anulează */
+    const r=EBStock.undo(state.stock||[],b,uid); state.stock=r.stock; delete p.stockBooked;
+    persist(); renderStock(); renderNest(); toast(t("stkUndone")+(r.short?" · "+t("stkShort").replace("{n}",r.short):"")); return;
+  }
+  let base=state.stock||[];
+  if(b) base=EBStock.undo(base,b,uid).stock;         /* lucrare schimbată: se desface vechea înregistrare, apoi se face cea nouă */
+  const r=EBStock.apply(base,nestPlan,uid);
+  state.stock=r.stock; p.stockBooked=Object.assign({at:new Date().toISOString().slice(0,10)},r.booking);
+  const u=r.booking.took.reduce((s,x)=>s+x.n,0), n=r.booking.put.reduce((s,x)=>s+x.n,0);
+  persist(); renderStock(); renderNest();
+  toast(t("stkDone").replace("{u}",u).replace("{n}",n)+(r.missing?" · "+t("stkMissing").replace("{n}",r.missing):""));
+});
+$("btnRestLbl").addEventListener("click",()=>{
+  const p=proj(); if(!p||!p.stockBooked) return;
+  const items=(p.stockBooked.put||[]).map(a=>{
+    const e=(state.stock||[]).find(x=>x.mat===a.mat&&x.L===a.L&&x.W===a.W);
+    return e?{id:e.id,mat:a.mat,L:a.L,W:a.W,n:a.n}:null; }).filter(Boolean);
+  restLabels(items,{project:p.name,date:p.stockBooked.at});
 });
 $("btnCuts").addEventListener("click",()=>{
   const on=$("nestOut").classList.toggle("showcuts");
@@ -17714,7 +17805,8 @@ $("btnProjectDup").addEventListener("click",()=>{
      aggirava aprendo un progetto e premendo «Duplica». */
   if(!gateNewProject()) return;
   const c=JSON.parse(JSON.stringify(src));
-  delete c.demo; delete c.showcase; delete c.site;   /* montajul și recepția semnată sunt ale șantierului de origine (D-192) */
+  delete c.demo; delete c.showcase; delete c.site; delete c.stockBooked;   /* înregistrarea în stoc e a lucrării de origine (D-228) */
+     /* montajul și recepția semnată sunt ale șantierului de origine (D-192) */
   c.id=uid(); c.name=src.name+" "+t("copySuffix"); c.date=new Date().toISOString().slice(0,10);
   c.pieces.forEach(x=>{x.id=uid();x.done=0;});
   state.projects.unshift(c); state.activeId=c.id;
@@ -19846,7 +19938,7 @@ function atDocSaw(p){
     const m=tot.mats[k];
     if(/^accessorio/i.test(m.label)) continue;
     const PN=panelFor(m.label);
-    const stk=(state.stock||[]).filter(r=>r.mat===m.label).flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
+    const stk=stockFor(p,m.label);
     const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk);
     res.panels.forEach((pan,i)=>{
       n++;
@@ -22036,7 +22128,8 @@ function pieceFromHash(){
   }catch(e){ return false; }
 }
 if(/^#p=/.test(location.hash)) setTimeout(pieceFromHash,700);
-window.addEventListener("hashchange",()=>{ if(/^#p=/.test(location.hash)) pieceFromHash(); });
+window.addEventListener("hashchange",()=>{ if(/^#p=/.test(location.hash)) pieceFromHash(); if(/^#r=/.test(location.hash)) restFromHash(); });
+if(/^#r=/.test(location.hash)) setTimeout(restFromHash,700);
 applyLang();
 aiMount();
 mountSheetClosers();
@@ -22050,12 +22143,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.147.0"; /* APP_VER-MARKER */
+const APP_VER="5.148.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v343";
+const SW_CACHE="ebanist-v344";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
