@@ -86,9 +86,11 @@
       if (!dirty || !getText) { return Promise.resolve(); }
       dirty = false;
       set("saving");
-      var text;
-      try { text = getText(); } catch (e) { dirty = true; lastError = e; set("error"); return Promise.resolve(); }
-      writing = Promise.resolve().then(function () { return write(text); }).then(function () {
+      /* getText poate întoarce text, o promisiune de text sau null (= nimic de scris) */
+      writing = Promise.resolve().then(getText).then(function (text) {
+        if (text == null) return;
+        return write(text);
+      }).then(function () {
         lastError = null;
       }, function (e) {
         dirty = true; lastError = e;
@@ -140,6 +142,10 @@
       };
       api.save = function (handle, text) {
         return inv("write_atomic", { path: handle.path, contents: text, keepBak: true }).then(function () { return handle; });
+      };
+      /* o cale dată de sistemul de operare (dublu-clic): shell-ul a acordat-o deja */
+      api.readPath = function (path) {
+        return inv("read_text", { path: path }).then(function (text) { return { text: text, handle: { path: path }, name: path }; });
       };
     } else if (kind === "fsa") {
       var types = [{ description: "Proiect Ebanist", accept: { "application/json": [EXT, ".json"] } }];

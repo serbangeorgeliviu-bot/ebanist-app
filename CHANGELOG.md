@@ -5,6 +5,15 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.143.0 — 15 decembrie 2026
+
+**Fișiere de proiect `.ebanist` pe disc, cu autosalvare (E1, D-223).**
+- Card „Fișier pe disc” lângă Backup JSON: „Salvează în fișier…” leagă proiectul de un fișier `.ebanist` (antet `schema:1` + proiectul neschimbat); de atunci fiecare `persist()` pune în coadă scrierea (debounce 2 s, fără scrieri suprapuse, reîncercare după eroare). „Deschide fișier…” citește `.ebanist` sau exportul JSON vechi (acesta se deschide, dar nu se leagă). Un proiect cu același `id` deja pe dispozitiv se înlocuiește numai după confirmare.
+- Apare numai unde se poate scrie într-un fișier: shell-ul de PC (căi acordate prin dialog, scriere temp + rename, `.bak1..3`) sau Chrome/Edge (File System Access API). Pe telefon și în browserele fără API nu se schimbă nimic.
+- Limite: fără Pro-gate (D-226 e încă propunere); legătura FSA nu se păstrează după repornire (în shell da); autosalvarea nu detectează un fișier schimbat din altă parte (revizii: M5). Verificat în Chromium cu API-ul simulat, nu cu un dialog real.
+
+---
+
 ## 5.142.0 — 13 decembrie 2026
 
 **Export `.cix` cu ipoteze: canturi + fața 6 (D-220).**

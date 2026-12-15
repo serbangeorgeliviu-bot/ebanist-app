@@ -7091,6 +7091,101 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await E.c.close();
   }
 
+  /* ---------- Fișiere de proiect .ebanist + autosalvare (E1, D-223) ---------- */
+  {
+    const fctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    /* File System Access simulat: dialogul real nu se poate apăsa în test; contractul (handle, createWritable) e cel real */
+    await fctx.addInitScript(() => {
+      window.__fsw = []; window.__openText = null; window.__fsaPicks = { save: 0, open: 0 };
+      const mk = (name) => ({ name, getFile: async () => ({ text: async () => window.__openText }),
+        createWritable: async () => { let buf = ""; return { write: async (x) => { buf += x; }, close: async () => { window.__fsw.push({ name, text: buf }); } }; } });
+      window.showSaveFilePicker = async (o) => { window.__fsaPicks.save++; window.__lastSuggest = o.suggestedName; return mk(o.suggestedName); };
+      window.showOpenFilePicker = async () => { window.__fsaPicks.open++; return [mk("deschis.ebanist")]; };
+    });
+    const fp = await fctx.newPage(); const ferr = []; fp.on("pageerror", e => ferr.push(String(e)));
+    await fp.goto(URL); await fp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
+    await fp.waitForTimeout(3300); await fp.evaluate(() => { closeSheets(); setView("summary"); });
+    const o = {};
+    o.kind = await fp.evaluate(() => EBFilesUI.kind);
+    o.card = await fp.evaluate(() => !!document.getElementById("flCard") && !document.getElementById("flCard").hidden);
+    o.none = await fp.evaluate(() => document.getElementById("flStatus").textContent);
+    o.stopHidden0 = await fp.evaluate(() => document.getElementById("flStop").hidden);
+    const pid = await fp.evaluate(() => proj().id);
+    await fp.click("#flSaveAs"); await fp.waitForTimeout(400);
+    o.w1 = await fp.evaluate(() => window.__fsw.length);
+    o.name1 = await fp.evaluate(() => window.__lastSuggest);
+    o.parse1 = await fp.evaluate((id) => { const r = EBProjectFile.parse(window.__fsw[0].text); return r.ok && !r.legacy && r.header.id === id && r.header.schema === 1 && r.header.app === APP_VER && r.project.pieces.length === proj().pieces.length; }, pid);
+    o.linked = await fp.evaluate(() => !document.getElementById("flStop").hidden);
+    o.saved = await fp.evaluate(() => /·/.test(document.getElementById("flStatus").textContent));
+    /* autosalvare: o modificare → după ~2 s apare o a doua scriere cu numele nou; fără modificare nu se rescrie */
+    await fp.evaluate(() => { proj().name = "Nume schimbat E1"; persist(); });
+    await fp.waitForTimeout(500);
+    o.pendingTxt = await fp.evaluate(() => document.getElementById("flStatus").textContent);
+    o.w1b = await fp.evaluate(() => window.__fsw.length);
+    await fp.waitForTimeout(2600);
+    o.w2 = await fp.evaluate(() => window.__fsw.length);
+    o.name2 = await fp.evaluate(() => EBProjectFile.parse(window.__fsw[window.__fsw.length - 1].text).project.name);
+    await fp.evaluate(() => { persist(); persist(); }); await fp.waitForTimeout(2700);
+    o.w2b = await fp.evaluate(() => window.__fsw.length);
+    /* oprire autosalvare */
+    await fp.click("#flStop"); await fp.waitForTimeout(150);
+    await fp.evaluate(() => { proj().name = "Dupa oprire"; persist(); }); await fp.waitForTimeout(2600);
+    o.w3 = await fp.evaluate(() => window.__fsw.length);
+    o.stopHidden1 = await fp.evaluate(() => document.getElementById("flStop").hidden);
+    /* deschidere: proiect nou (alt id) din fișier .ebanist */
+    const n0 = await fp.evaluate(() => state.projects.length);
+    await fp.evaluate(() => { const p = JSON.parse(JSON.stringify(proj())); p.id = "e1-file-new"; p.name = "Din fișier"; window.__openText = EBProjectFile.build(p, { appVer: APP_VER }); });
+    await fp.click("#flOpen"); await fp.waitForTimeout(500);
+    o.n1 = await fp.evaluate(() => state.projects.length) - n0;
+    o.active = await fp.evaluate(() => state.activeId === "e1-file-new" && proj().name === "Din fișier");
+    o.linked2 = await fp.evaluate(() => !!EBFilesUI.links["e1-file-new"]);
+    /* același id: cere confirmare; refuz = neschimbat, accept = înlocuit */
+    await fp.evaluate(() => { const p = JSON.parse(JSON.stringify(proj())); p.name = "Înlocuit din fișier"; window.__openText = EBProjectFile.build(p, { appVer: APP_VER }); window.__asked = 0; window.confirmDlg = () => { window.__asked++; return Promise.resolve(false); }; });
+    await fp.click("#flOpen"); await fp.waitForTimeout(400);
+    o.refused = await fp.evaluate(() => window.__asked === 1 && proj().name === "Din fișier");
+    await fp.evaluate(() => { window.confirmDlg = () => Promise.resolve(true); });
+    await fp.click("#flOpen"); await fp.waitForTimeout(400);
+    o.replaced = await fp.evaluate(() => proj().name === "Înlocuit din fișier");
+    o.nSame = await fp.evaluate(() => state.projects.filter(x => x.id === "e1-file-new").length);
+    /* export JSON vechi (fără antet): se deschide, dar NU se leagă */
+    await fp.evaluate(() => { const p = JSON.parse(JSON.stringify(proj())); p.id = "e1-legacy"; p.name = "Vechi JSON"; window.__openText = JSON.stringify(p); });
+    await fp.click("#flOpen"); await fp.waitForTimeout(400);
+    o.legacyOpened = await fp.evaluate(() => state.activeId === "e1-legacy");
+    o.legacyUnlinked = await fp.evaluate(() => !EBFilesUI.links["e1-legacy"]);
+    /* fișiere refuzate: nu se adaugă nimic și apare un mesaj, nu o excepție */
+    const nBad0 = await fp.evaluate(() => state.projects.length);
+    const bads = {};
+    for (const [k, txt] of [["backup", JSON.stringify({ ebanist_backup: 1, state: { projects: [] } })], ["json", "{rupt"], ["newer", JSON.stringify({ format: "ebanist-project", schema: 99, project: { name: "x", pieces: [] } })], ["empty", ""], ["alt", JSON.stringify({ a: 1 })]]) {
+      await fp.evaluate((t) => { window.__openText = t; }, txt);
+      await fp.click("#flOpen"); await fp.waitForTimeout(250);
+      bads[k] = await fp.evaluate(() => document.getElementById("toast").textContent);
+    }
+    o.badToasts = Object.values(bads).every(x => x && x.length > 5) && new Set(Object.values(bads)).size === 5;
+    o.nBad = await fp.evaluate(() => state.projects.length) - nBad0;
+    /* textele: toate cele 7 limbi, aceleași substituții */
+    o.i18n = await fp.evaluate(() => Object.keys(EBFilesUI.T).every(k => EBFilesUI.T[k].length === 7 && EBFilesUI.T[k].every(v => v && v.length > 3) &&
+      EBFilesUI.T[k].every(v => (v.match(/\{[a-z]+\}/g) || []).sort().join() === (EBFilesUI.T[k][0].match(/\{[a-z]+\}/g) || []).sort().join())));
+    ok("Fișiere: cu API de fișiere cardul apare, proiectul nu e legat la început", o.kind === "fsa" && o.card && o.stopHidden0 && /\S/.test(o.none), JSON.stringify(o));
+    ok("Fișiere: «Salvează în fișier» scrie `.ebanist` valid (antet schema 1, id, versiune, aceleași piese), cu nume sigur, și leagă proiectul", o.w1 === 1 && /\.ebanist$/.test(o.name1) && o.parse1 && o.linked && o.saved, JSON.stringify(o));
+    ok("Fișiere: autosalvarea scrie după ~2 s (nu imediat), cu textul nou; fără modificare nu rescrie", o.w1b === 1 && o.w2 === 2 && o.name2 === "Nume schimbat E1" && o.w2b === 2, JSON.stringify(o));
+    ok("Fișiere: după «Oprește autosalvarea» nu se mai scrie nimic și butonul dispare", o.w3 === 2 && o.stopHidden1, JSON.stringify(o));
+    ok("Fișiere: «Deschide» aduce proiectul (id păstrat, activ, legat); același id cere confirmare: refuz = neschimbat, accept = înlocuit, fără duplicat", o.n1 === 1 && o.active && o.linked2 && o.refused && o.replaced && o.nSame === 1, JSON.stringify(o));
+    ok("Fișiere: exportul JSON vechi se deschide dar nu se leagă (autosalvarea nu-i rescrie formatul)", o.legacyOpened && o.legacyUnlinked, JSON.stringify(o));
+    ok("Fișiere: backup complet, JSON rupt, schemă mai nouă, fișier gol și fișier străin sunt refuzate cu mesaje diferite, fără proiect adăugat", o.badToasts && o.nBad === 0, JSON.stringify([o.badToasts, o.nBad, bads]));
+    ok("Fișiere: textele sunt în toate cele 7 limbi, cu aceleași substituții", o.i18n, JSON.stringify(o.i18n));
+    ok("Fișiere: fără erori JS", ferr.length === 0, ferr.join(" | ").slice(0, 200));
+    await fctx.close();
+    /* fără API de fișiere (telefon, Safari): nu apare nimic, aplicația rămâne ca înainte */
+    const dctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
+    await dctx.addInitScript(() => { delete window.showSaveFilePicker; delete window.showOpenFilePicker; });
+    const dp = await dctx.newPage(); const derr = []; dp.on("pageerror", e => derr.push(String(e)));
+    await dp.goto(URL); await dp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
+    await dp.waitForTimeout(3300);
+    const d = await dp.evaluate(() => ({ kind: EBFilesUI.kind, card: !!document.getElementById("flCard"), json: !!document.getElementById("btnJson") }));
+    ok("Fișiere: fără API de fișiere nu apare cardul (btnJson rămâne) și nu sunt erori", d.kind === "download" && !d.card && d.json && derr.length === 0, JSON.stringify(d) + derr.join("|"));
+    await dctx.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

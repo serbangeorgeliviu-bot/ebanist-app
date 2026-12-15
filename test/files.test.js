@@ -107,6 +107,20 @@ test("autosave: flush scrie imediat, fără să aștepte timerul; cancel renunț
   assert.deepStrictEqual(written, ["z"]);
 });
 
+test("autosave: getText poate fi promisiune, iar null înseamnă nimic de scris", async () => {
+  const t = fakeTimers(); const written = [];
+  const a = F.createAutosaver({ write: async (x) => written.push(x), setTimeout: t.setTimeout, clearTimeout: t.clearTimeout });
+  a.touch(() => Promise.resolve("asincron")); t.fire(); await tick(); await tick();
+  a.touch(() => null); t.fire(); await tick(); await tick();
+  assert.deepStrictEqual(written, ["asincron"]); assert.strictEqual(a.state, "saved");
+});
+
+test("EBFiles tauri: readPath citește o cale dată de sistem", async () => {
+  const f = EBFiles.make({ tauri: { core: { invoke: (c, a) => Promise.resolve(c === "read_text" ? "T:" + a.path : null) } } });
+  const r = await f.readPath("C:\\x\\a.ebanist");
+  assert.strictEqual(r.text, "T:C:\\x\\a.ebanist"); assert.deepStrictEqual(r.handle, { path: "C:\\x\\a.ebanist" });
+});
+
 test("autosave: getText care aruncă nu pierde starea murdară", async () => {
   const t = fakeTimers(); const written = []; let bad = true;
   const a = F.createAutosaver({ write: async (x) => written.push(x), setTimeout: t.setTimeout, clearTimeout: t.clearTimeout });
