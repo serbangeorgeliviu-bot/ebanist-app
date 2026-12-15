@@ -78,3 +78,41 @@ jobs:
           name: ebanist-desktop-e0
           path: ${{ runner.temp }}/out
           retention-days: 14
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - name: Cheie de updater de unica folosinta + pubkey in config
+        shell: bash
+        working-directory: desktop
+        run: |
+          npm ci
+          npx tauri signer generate -w "$RUNNER_TEMP/e0.key" --ci -p ""
+          node -e "
+            const fs=require('fs');
+            const p='src-tauri/tauri.conf.json';
+            const c=JSON.parse(fs.readFileSync(p,'utf8'));
+            c.plugins.updater.pubkey=fs.readFileSync(process.env.RUNNER_TEMP+'/e0.key.pub','utf8').trim();
+            fs.writeFileSync(p,JSON.stringify(c,null,2));
+          "
+          npm run stage
+      - name: Build .dmg universal (nesemnat, ne-notarizat)
+        shell: bash
+        working-directory: desktop
+        run: |
+          export TAURI_SIGNING_PRIVATE_KEY="$(cat "$RUNNER_TEMP/e0.key")"
+          npx tauri build --target universal-apple-darwin --bundles app,dmg
+          mkdir -p "$RUNNER_TEMP/out-mac"
+          cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg "$RUNNER_TEMP/out-mac/"
+          ls -la "$RUNNER_TEMP/out-mac"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ebanist-desktop-e0-macos
+          path: ${{ runner.temp }}/out-mac
+          retention-days: 14
