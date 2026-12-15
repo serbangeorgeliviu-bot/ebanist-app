@@ -4,7 +4,7 @@ Shell **Tauri 2** în jurul aplicației web. **Nu modifică `app/`.** Scop: să 
 
 ## Ce conține
 - `tools/stage.mjs` — construiește `dist/` = `app/` + `fonts/` + `order-rail/` (index.html cere `/fonts/…` și `/order-rail/…` cu cale absolută), **fără `sw.js`**.
-- `src-tauri/src/lib.rs` — `write_atomic` (temp + fsync + rotire `.bak1..3` + rename), `read_text`, `launch_args`, single-instance, dialog, updater, process. Teste Rust: `cargo test --lib`.
+- `src-tauri/src/lib.rs` — `write_atomic` (temp + fsync + rotire `.bak1..3` + rename), `read_text`, `pick_open`, `pick_save`, `launch_args`, single-instance, dialog, updater, process. **E1:** comenzile de fișier primesc numai căi *acordate* (alese în dialog sau date de sistem prin dublu-clic), păstrate în `grants.json` din directorul de date al aplicației; numai `.ebanist`/`.json`, scriere numai în `.ebanist`. Teste Rust: `cargo test --lib` (12).
 - `src-tauri/src/init.js` — rulează înaintea paginii: rescrie `/api/…` → `https://ebanist.com/api/…` și adaugă panoul de probe (Ctrl+Shift+E).
 - `.github/workflows/desktop-spike.yml` — Linux: teste; Windows: NSIS per-user nesemnat 0.0.1 și 0.0.2 (artefact `ebanist-desktop-e0`), cu cheie de updater de unică folosință.
 
@@ -31,7 +31,7 @@ Dacă 1–5 pică din cauza WebView2 → aceeași probă pe Electron (D-221).
 - `index.html` cere `/fonts/…` și `/order-rail/…` în afara lui `app/`: `frontendDist` nu poate fi `app/` ca atare → `stage.mjs`.
 - Aplicația apelează `/api/…` relativ: în shell trebuie rescris spre `https://ebanist.com` (făcut în `init.js`), iar funcțiile Netlify trebuie să accepte originea `http://tauri.localhost` (CORS) — de verificat.
 - Aplicația își înregistrează `sw.js` pentru că `http:` e protocolul pe Windows; lipsa fișierului din `dist/` îl face inofensiv.
-- `read_text`/`write_atomic` acceptă orice cale — numai pentru spike; în E1 se restrâng la căile alese prin dialog.
+- (rezolvat în E1) `read_text`/`write_atomic` acceptau orice cale; acum cer acordare prin dialog sau dublu-clic. Butonul **Refuz** din panou încearcă să citească `/etc/hosts` și `win.ini` și trebuie să le refuze.
 
 ## Mac
 Job `macos` în CI → artefactul `ebanist-desktop-e0-macos` (`.dmg` universal, nesemnat, ne-notarizat). Prima pornire: click-dreapta → Open, sau `xattr -cr /Applications/Ebanist.app`. Motorul e WKWebView (Safari), nu WebView2: rezultatele nu înlocuiesc proba pe Windows. Updater-ul pe Mac nu a fost configurat în spike (nu există `latest.json` pentru `darwin-*`).

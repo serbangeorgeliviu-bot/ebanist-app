@@ -56,20 +56,19 @@
   }
 
   async function doOpen() {
-    var f = await T.dialog.open({ multiple: false, filters: [{ name: "Proiect Ebanist", extensions: ["ebanist", "json"] }] });
-    if (!f) return log("Open anulat");
     var t0 = performance.now();
-    var txt = await inv("read_text", { path: f });
-    var obj = JSON.parse(txt);
-    report.checks.open = { path: f, bytes: txt.length, ms: Math.round(performance.now() - t0), keys: Object.keys(obj).slice(0, 8) };
-    log("Open OK: " + f + " (" + txt.length + " B)");
+    var r = await inv("pick_open");
+    if (!r) return log("Open anulat");
+    var obj = JSON.parse(r.text);
+    report.checks.open = { path: r.path, bytes: r.text.length, ms: Math.round(performance.now() - t0), keys: Object.keys(obj).slice(0, 8) };
+    log("Open OK: " + r.path + " (" + r.text.length + " B)");
   }
 
   async function doSave() {
     var raw = null;
     try { raw = localStorage.getItem("tagliapro"); } catch (e) {}
     var body = raw || sample(2048);
-    var f = await T.dialog.save({ defaultPath: "spike.ebanist", filters: [{ name: "Proiect Ebanist", extensions: ["ebanist"] }] });
+    var f = await inv("pick_save", { suggested: "spike.ebanist" });
     if (!f) return log("Save anulat");
     var n = await inv("write_atomic", { path: f, contents: body, keepBak: true });
     report.checks.save = { path: f, bytes: n, fromLocalStorage: !!raw };
@@ -77,7 +76,7 @@
   }
 
   async function doBig() {
-    var f = await T.dialog.save({ defaultPath: "spike-20mb.ebanist", filters: [{ name: "Proiect Ebanist", extensions: ["ebanist"] }] });
+    var f = await inv("pick_save", { suggested: "spike-20mb.ebanist" });
     if (!f) return log("Test 20 MB anulat (alege un director OneDrive pentru criteriul 5)");
     var body = sample(20 * 1024 * 1024);
     var t0 = performance.now();
@@ -87,6 +86,15 @@
     var back = await inv("read_text", { path: f });
     report.checks.big20mb = { path: f, bytes: n, writeMs: ms, readMs: Math.round(performance.now() - t1), roundTripOk: back.length === body.length };
     log("20 MB: scriere " + ms + " ms, citire " + report.checks.big20mb.readMs + " ms, identic=" + report.checks.big20mb.roundTripOk);
+  }
+
+  async function doDenied() {
+    var res = [];
+    for (var i = 0; i < 2; i++) {
+      var path = i ? "C:\\Windows\\win.ini" : "/etc/hosts";
+      try { await inv("read_text", { path: path }); res.push(path + ": CITIT (GREȘIT)"); } catch (e) { res.push(path + ": refuzat (corect)"); }
+    }
+    report.checks.deniedPaths = res; log(res.join(" | "));
   }
 
   async function doUpdate() {
@@ -125,7 +133,7 @@
     p.style.cssText = "position:fixed;right:8px;bottom:8px;z-index:2147483647;width:340px;background:#111c;color:#fff;border:1px solid #888;border-radius:6px;padding:6px;font:11px/1.35 ui-monospace,monospace;display:none;backdrop-filter:blur(4px)";
     p.innerHTML = '<div style="display:flex;justify-content:space-between"><b>Spike E0</b><span id="e0fps"></span></div>';
     var row = document.createElement("div");
-    [["Info", doInfo], ["Open", doOpen], ["Save", doSave], ["20 MB", doBig], ["Print", function () { window.print(); }], ["Update", doUpdate],
+    [["Info", doInfo], ["Refuz", doDenied], ["Open", doOpen], ["Save", doSave], ["20 MB", doBig], ["Print", function () { window.print(); }], ["Update", doUpdate],
      ["Raport", function () { var t = JSON.stringify(report, null, 2); try { navigator.clipboard.writeText(t); log("Raport copiat în clipboard"); } catch (e) { log(t); } }]
     ].forEach(function (x) { row.appendChild(btn(x[0], x[1])); });
     p.appendChild(row);
