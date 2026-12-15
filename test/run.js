@@ -4358,8 +4358,8 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       bl.click(); await w(100);
       o.undone = !p.stockBooked && state.stock.length === 0;
       bl.click(); await w(100); const a1 = JSON.stringify(state.stock);
-      renderNest(); bl.click(); await w(100); bl.click(); await w(100); bl.click(); await w(100);
-      o.idem = JSON.stringify(state.stock) === a1 && !!p.stockBooked;       // apăsări repetate = același stoc
+      renderNest(); renderNest(); setView("summary"); setView("nest"); await w(200);
+      o.idem = JSON.stringify(state.stock) === a1 && !!p.stockBooked;       // redesenarea nu atinge stocul (doar apăsarea o face)
       /* lucrare schimbată → „Actualizează", fără dublare */
       p.pieces[0].pz += 1; persist(); renderNest();
       o.upd = /./.test(bl.querySelector("span").textContent) && p.stockBooked.sig !== nestPlan.sig;

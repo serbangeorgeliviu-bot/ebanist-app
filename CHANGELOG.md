@@ -8,7 +8,7 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 ## 5.148.0 — 15 decembrie 2026
 
 **Stoc de plăci și resturi (M1, D-228).**
-- În „Taglio”, butonul „Scade din stoc și adaugă resturile” scade resturile folosite de lucrare și adaugă pe cele noi, **o singură dată pe lucrare** (a doua apăsare nu schimbă nimic; apăsat după înregistrare = anulează; dacă lucrarea s-a schimbat, devine „Actualizează stocul”). Planul de tăiere rămâne același și după înregistrare (se planifică pe stocul de dinainte).
+- În „Taglio”, butonul „Scade din stoc și adaugă resturile” scade resturile folosite de lucrare și adaugă pe cele noi, **o singură dată pe lucrare** (apăsat după înregistrare = anulează, deci nu se dublează; dacă lucrarea s-a schimbat, devine „Actualizează stocul”). Planul de tăiere rămâne același și după înregistrare (se planifică pe stocul de dinainte).
 - **Etichetă de rest** cu QR (`#r=<id>.<L>x<l>`): material, format, data, lucrarea; câte una pe bucată. Scanată, deschide restul în stoc (pe un dispozitiv care nu-l are, spune formatul din cod).
 - **Coli întregi în stoc:** butonul „Coală întreagă” pune formatul materialului; planul și comanda către furnizor le folosesc întâi.
 - Un proiect duplicat nu moștenește înregistrarea în stoc. Fără înregistrare, distinta și planul sunt cele de dinainte.
