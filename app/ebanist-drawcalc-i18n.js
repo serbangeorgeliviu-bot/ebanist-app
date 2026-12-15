@@ -40,7 +40,13 @@ var DRAWCALC_I18N = {
   "dcPlan": "Piano di taglio",
   "dcEmpty": "Aggiungi un corpo con i suoi cassetti per vedere i pezzi.",
   "dcModule": "Cassetti calcolatore",
-  "dcCode": "Codice"
+  "dcCode": "Codice",
+  "snTitle": "Schema di taglio (anteprima)",
+  "snRow": "{n} pannelli · resa {y}%",
+  "snNone": "Nessun pezzo da tagliare.",
+  "snPro": "Il disegno dei pannelli è Pro; qui vedi quanti ne servono e la resa.",
+  "snSkip": "{n} pezzi non entrano nel pannello.",
+  "snOpen": "Apri lo schema di taglio completo"
  },
  "ro": {
   "dcBtn": "Calculator de sertare",
@@ -82,7 +88,13 @@ var DRAWCALC_I18N = {
   "dcPlan": "Plan de tăiere",
   "dcEmpty": "Adaugă un corp cu sertarele lui ca să vezi piesele.",
   "dcModule": "Sertare calculator",
-  "dcCode": "Cod"
+  "dcCode": "Cod",
+  "snTitle": "Rost de debitare (previzualizare)",
+  "snRow": "{n} plăci · randament {y}%",
+  "snNone": "Nicio piesă de tăiat.",
+  "snPro": "Desenul plăcilor e Pro; aici vezi câte trebuie și randamentul.",
+  "snSkip": "{n} piese nu încap în placă.",
+  "snOpen": "Deschide planul de tăiere complet"
  },
  "en": {
   "dcBtn": "Drawer calculator",
@@ -124,7 +136,13 @@ var DRAWCALC_I18N = {
   "dcPlan": "Cutting plan",
   "dcEmpty": "Add a cabinet with its drawers to see the parts.",
   "dcModule": "Calculator drawers",
-  "dcCode": "Code"
+  "dcCode": "Code",
+  "snTitle": "Cutting layout (preview)",
+  "snRow": "{n} sheets · yield {y}%",
+  "snNone": "No parts to cut.",
+  "snPro": "The drawn layout is Pro; here you see how many sheets you need and the yield.",
+  "snSkip": "{n} parts do not fit the sheet.",
+  "snOpen": "Open the full cutting plan"
  },
  "fr": {
   "dcBtn": "Calculateur de tiroirs",
@@ -166,7 +184,13 @@ var DRAWCALC_I18N = {
   "dcPlan": "Plan de coupe",
   "dcEmpty": "Ajoutez un caisson avec ses tiroirs pour voir les pièces.",
   "dcModule": "Tiroirs calculateur",
-  "dcCode": "Code"
+  "dcCode": "Code",
+  "snTitle": "Plan de coupe (aperçu)",
+  "snRow": "{n} panneaux · rendement {y}%",
+  "snNone": "Aucune pièce à couper.",
+  "snPro": "Le dessin des panneaux est Pro ; ici vous voyez combien il en faut et le rendement.",
+  "snSkip": "{n} pièces ne tiennent pas dans le panneau.",
+  "snOpen": "Ouvrir le plan de coupe complet"
  },
  "de": {
   "dcBtn": "Schubladenrechner",
@@ -208,7 +232,13 @@ var DRAWCALC_I18N = {
   "dcPlan": "Schnittplan",
   "dcEmpty": "Einen Korpus mit seinen Schubladen hinzufügen, um die Teile zu sehen.",
   "dcModule": "Rechner-Schubladen",
-  "dcCode": "Code"
+  "dcCode": "Code",
+  "snTitle": "Schnittplan (Vorschau)",
+  "snRow": "{n} Platten · Ausbeute {y}%",
+  "snNone": "Keine Teile zu schneiden.",
+  "snPro": "Die gezeichneten Platten sind Pro; hier sehen Sie Plattenzahl und Ausbeute.",
+  "snSkip": "{n} Teile passen nicht auf die Platte.",
+  "snOpen": "Vollständigen Schnittplan öffnen"
  },
  "pl": {
   "dcBtn": "Kalkulator szuflad",
@@ -250,7 +280,13 @@ var DRAWCALC_I18N = {
   "dcPlan": "Plan cięcia",
   "dcEmpty": "Dodaj korpus z jego szufladami, aby zobaczyć części.",
   "dcModule": "Szuflady z kalkulatora",
-  "dcCode": "Kod"
+  "dcCode": "Kod",
+  "snTitle": "Plan rozkroju (podgląd)",
+  "snRow": "{n} płyt · uzysk {y}%",
+  "snNone": "Brak formatek do cięcia.",
+  "snPro": "Rysunek płyt jest w Pro; tu widzisz, ile płyt trzeba i uzysk.",
+  "snSkip": "{n} formatek nie mieści się w płycie.",
+  "snOpen": "Otwórz pełny plan rozkroju"
  },
  "es": {
   "dcBtn": "Calculadora de cajones",
@@ -292,7 +328,13 @@ var DRAWCALC_I18N = {
   "dcPlan": "Plan de corte",
   "dcEmpty": "Añade un mueble con sus cajones para ver las piezas.",
   "dcModule": "Cajones de la calculadora",
-  "dcCode": "Código"
+  "dcCode": "Código",
+  "snTitle": "Plan de corte (vista previa)",
+  "snRow": "{n} tableros · aprovechamiento {y}%",
+  "snNone": "Ninguna pieza que cortar.",
+  "snPro": "El dibujo de los tableros es Pro; aquí ves cuántos hacen falta y el aprovechamiento.",
+  "snSkip": "{n} piezas no caben en el tablero.",
+  "snOpen": "Abrir el plan de corte completo"
  }
 };
 if (typeof module === "object" && module.exports) module.exports = DRAWCALC_I18N;

@@ -1952,6 +1952,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
       <summary><span data-i="grpBase">Corpo e misure</span><i class="grp-sum" id="sumBase"></i></summary>
       <div class="grp-body">
         <div class="f"><label data-i="fModule" for="bName">Rif. Modulo</label><input id="bName"></div>
+        <button class="btn" id="btnSlopeCalc" type="button" style="margin:0 0 8px"><span data-i="slBtn">Pendenze e sottoscala</span></button>
         <div class="f2">
           <div class="f"><label data-i="fType" for="bTipo">Tipo</label>
             <select id="bTipo"><option value="standard" data-i="typeStandard">Standard</option><option value="angolare" data-i="typeCorner">Angolare</option><option value="scorrevole" data-i="typeSliding">Ante scorrevoli</option><option value="scrivania" data-i="typeDesk">Scrivania</option><option value="tavolo" data-i="typeTable">Tavolo</option><option value="letto" data-i="typeBed">Letto</option><option value="tondo" data-i="typeRound">Tondo / ovale</option><option value="raccordato" data-i="typeFillet">Angoli raccordati</option><option value="lambriu" data-i="typeLambriu">Boiserie a lamelle</option><option value="boiserie" data-i="typeBoiserie">Boiserie a cornici</option><option value="contur" data-i="typeContur">Pezzo a contorno libero</option></select></div>
@@ -2481,6 +2482,10 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
         <div class="card card-tbl"><table class="t" id="hwTable"></table></div>
       </div>
     </details>
+    <details class="grp sg" id="sgSumNest" data-ic="layers">
+      <summary><span data-i="snTitle">Rost de debitare</span></summary>
+      <div class="grp-body"><div id="sumNest"></div></div>
+    </details>
     <details class="grp sg" id="sgSumCost" data-ic="euro" open>
       <summary><span data-i="costs">Costi stimati</span></summary>
       <div class="grp-body">
@@ -2824,6 +2829,19 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   <div id="demoBody"></div>
   <p class="mini" style="margin-top:10px" data-i="demoNote"></p>
   <div class="btnrow" style="margin-top:12px"><button class="btn" id="demoClose" data-i="cancel">Annulla</button></div>
+</div>
+
+<!-- D-224: calculator de pante (ebanist-slope.js, pur). Nu scrie piese: pune valorile în Constructor. -->
+<div class="sheet" id="shSlope">
+  <div class="sheet-grip"></div>
+  <h3 data-i="slTitle">Pendenze</h3>
+  <p class="vsub" data-i="slSub"></p>
+  <div class="f"><label data-i="slPresets">Esempi</label><div class="btnrow"><button class="btn" type="button" data-slp="stair" data-i="slStair">Sottoscala</button><button class="btn" type="button" data-slp="attic" data-i="slAttic">Mansarda</button></div></div>
+  <div class="f"><label for="slAxis" data-i="slAxis">Direzione</label><select id="slAxis"><option value="x" data-i="slAxisX">x</option><option value="z" data-i="slAxisZ">z</option></select></div>
+  <div class="f2"><div class="f"><label for="slL" data-i="slL">Larghezza</label><input id="slL" type="number" inputmode="numeric"></div><div class="f"><label for="slD" data-i="slD">Profondità</label><input id="slD" type="number" inputmode="numeric"></div></div>
+  <div class="f2"><div class="f"><label id="slH0l" for="slH0"></label><input id="slH0" type="number" inputmode="numeric"></div><div class="f"><label id="slH1l" for="slH1"></label><input id="slH1" type="number" inputmode="numeric"></div></div>
+  <div id="slOut" style="margin-top:8px"></div>
+  <div class="btnrow" style="margin-top:12px"><button class="btn" id="slClose" data-i="cancel">Annulla</button><button class="btn red" id="slApply" data-i="slApply">Applica</button></div>
 </div>
 
 <!-- D-222: calculator de sertare (ebanist-drawcalc.js, pur). Piesele vin din motorul aplicației; nu scrie în proiect decât la „Adaugă piesele”. -->
@@ -3426,6 +3444,8 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-demo-i18n.js"></script>
 <script src="./ebanist-drawcalc-i18n.js"></script>
 <script src="./ebanist-drawcalc.js"></script>
+<script src="./ebanist-slope-i18n.js"></script>
+<script src="./ebanist-slope.js"></script>
 <script src="./ebanist-demo.js"></script>
 <script src="./ebanist-hwui-i18n.js"></script>
 <script src="./ebanist-hwui.js"></script>
@@ -4877,6 +4897,7 @@ if(typeof HWFIT_I18N!=="undefined") for(const L of Object.keys(HWFIT_I18N)) Obje
 if(typeof HWUI_I18N!=="undefined") for(const L of Object.keys(HWUI_I18N)) Object.assign(I18N[L],HWUI_I18N[L]);
 if(typeof DEMO_I18N!=="undefined") for(const L of Object.keys(DEMO_I18N)) Object.assign(I18N[L],DEMO_I18N[L]);   // FAZA T: «Proiecte demo»
 if(typeof DRAWCALC_I18N!=="undefined") for(const L of Object.keys(DRAWCALC_I18N)) Object.assign(I18N[L],DRAWCALC_I18N[L]);   // D-222: calculator de sertare
+if(typeof SLOPE_I18N!=="undefined") for(const L of Object.keys(SLOPE_I18N)) Object.assign(I18N[L],SLOPE_I18N[L]);   // D-224: calculator de pante
 /* U.17 — textele unităților de colț / scoase / mecanisme: în ebanist-corner-i18n.js (7 limbi), aici doar se adaugă în I18N */
 if(typeof CORNER_I18N==="object") Object.keys(I18N).forEach(l=>Object.assign(I18N[l],CORNER_I18N[l]||CORNER_I18N.it));
 /* balamale Hettich / Salice / Grass / Häfele / Blum 105°: textele (avertismente, fișă, cuvintele din nume) vin din ebanist-hinges-more-i18n.js */
@@ -7115,6 +7136,26 @@ function panelSvg(pan,PL,PW,kerf,stockMin,codeOf){
     <g class="cutlay">${cuts}</g></svg>`;
 }
 
+/* D-225: previzualizarea rostului în sumar — aceleași `nest()` și `panelSvg()` ca în Rost; desenul e Pro (D-55), cifrele sunt gratuite */
+function renderSumNest(p){
+  const el=$("sumNest"); if(!el) return;
+  if(!p||!p.pieces.length){ el.innerHTML=""; return; }
+  const S=state.settings, tot=computeTotals(p);
+  let h="", sheets=0, effS=0, effN=0, skipped=0;
+  for(const k of Object.keys(tot.mats)){
+    const m=tot.mats[k]; if(/^accessorio/i.test(m.label)) continue;
+    const PN=panelFor(m.label), res=nest(m.pieces,PN.L,PN.W,S.kerf,[]);
+    skipped+=res.skipped.length;
+    const eff=res.panels.length?res.panels.reduce((a,x)=>a+x.eff,0)/res.panels.length:0;
+    sheets+=res.panels.length; res.panels.forEach(x=>{effS+=x.eff;effN++;});
+    h+=`<div class="sn-mat" style="margin:0 0 12px"><div class="eff"><b>${esc(matLabelUI(m.label))}</b> · ${esc(t("snRow").replace("{n}",res.panels.length).replace("{y}",fmt(eff,1)))} · ${PN.L}×${PN.W} mm</div>`
+      +(isPro()&&res.panels[0]?`<div class="sn-thumb" style="max-width:420px">${panelSvg(res.panels[0],res.panels[0].L,res.panels[0].W,S.kerf,S.stockMin)}</div>`:"")+`</div>`;
+  }
+  if(!sheets){ el.innerHTML=`<p class="mini">${esc(t("snNone"))}</p>`; return; }
+  h+=(isPro()?"":`<p class="mini">${esc(t("snPro"))}</p>`)+(skipped?`<p class="mini" style="color:#c02f2f">${esc(t("snSkip").replace("{n}",skipped))}</p>`:"")
+    +`<button class="btn" id="btnSnOpen" type="button">${esc(t("snOpen"))}</button>`;
+  el.innerHTML=h; $("btnSnOpen").addEventListener("click",()=>setView("nest"));
+}
 function renderSummary(){
   const p=proj(); const kp=$("sumKpis"); const mt=$("matTable"); const hwT=$("hwTable"); const ct=$("costTable");
   kp.innerHTML=""; mt.innerHTML=""; hwT.innerHTML=""; ct.innerHTML="";
@@ -7161,6 +7202,7 @@ function renderSummary(){
     <tr><td>${esc(t("hardware"))}</td><td class="n">€ ${fmt(C.hwTot)}</td></tr>
     ${C.cLabor>0?`<tr><td>${esc(t("cLabor"))}${C.hours>0?` ${fmt(C.hours,1)}h × €${fmt(C.hourly)}`:""}${S.labor>0?` + ${S.labor}%`:""}</td><td class="n">€ ${fmt(C.cLabor)}</td></tr>`:""}
     <tr><td><b>${esc(t("cTotal"))}</b></td><td class="n"><b>€ ${fmt(C.netto)}</b></td></tr>`;
+  renderSumNest(p);
 }
 
 /* ================= PIECE EDITOR ================= */
@@ -7586,6 +7628,43 @@ async function demoLoad(id){
   state.activeId=p.id; persist(); closeSheets(); setView("build"); toast(t("demoDone").replace("{n}",p.name));
 }
 $("btnDemo").addEventListener("click",demoSheet);
+/* ===== CALCULATOR DE PANTE (D-224, ebanist-slope.js): unghi și înălțimi; „Aplică” pune valorile în Constructor ===== */
+function slRead(){ return {axis:$("slAxis").value,L:+$("slL").value,D:+$("slD").value,h0:+$("slH0").value,h1:+$("slH1").value,t:19}; }
+function slRender(){
+  const o=slRead(), ax=o.axis;
+  $("slH0l").textContent=t(ax==="x"?"slopeH0x":"slopeH0z"); $("slH1l").textContent=t(ax==="x"?"slopeH1x":"slopeH1z");
+  const r=EBSlope.calc(o,{minDiff:TOPPROFILE.min_diff,maxDeg:TOPPROFILE.max_deg}), out=$("slOut");
+  let h="";
+  if(r.error==="input") h=`<p class="mini">${esc(t("slErrInput"))}</p>`;
+  else{
+    if(r.error) h+=`<p class="mini" style="color:#c02f2f">${esc(t(r.error==="flat"?"slErrFlat":"slErrSteep").replace("{m}",TOPPROFILE.min_diff).replace("{d}",TOPPROFILE.max_deg))}</p>`;
+    h+=`<div class="kpis"><div class="kpi hl"><b>${fmt(r.deg,1)}°</b><span>${esc(t("slAngle"))}</span></div><div class="kpi"><b>${fmt(r.dh,0)}</b><span>${esc(t("slDiff"))} (mm)</span></div><div class="kpi"><b>${fmt(r.run,0)}</b><span>${esc(t("slRun"))} (mm)</span></div><div class="kpi"><b>${fmt(r.mmPerM,0)}</b><span>${esc(t("slPerM"))}</span></div></div>`;
+    h+=`<table class="t"><tr><th colspan="2">${esc(t("slAt"))}</th></tr>`+r.heights.map(x=>`<tr><td>${esc(t("slFrom").replace("{s}",x.at))}</td><td class="n">${fmt(x.h,0)} mm</td></tr>`).join("")+`</table>`;
+  }
+  out.innerHTML=h; $("slApply").disabled=!!r.error;
+}
+function slSheet(){
+  const c=(typeof buildCfg!=="undefined"&&buildCfg)||{};
+  const tp=c.topProfile;
+  if(!(+$("slL").value)){ const P=EBSlope.PRESETS.stair; $("slAxis").value=P.axis; $("slL").value=+$("bL").value||P.L; $("slD").value=+$("bP").value||P.D; $("slH0").value=P.h0; $("slH1").value=P.h1; }
+  if(tp&&(tp.axis==="x"||tp.axis==="z")){ $("slAxis").value=tp.axis; $("slH0").value=tp.h0; $("slH1").value=tp.h1; }
+  slRender(); openSheet("shSlope");
+}
+$("btnSlopeCalc").addEventListener("click",slSheet);
+$("slClose").addEventListener("click",closeSheets);
+["slAxis","slL","slD","slH0","slH1"].forEach(id=>{ $(id).addEventListener("input",slRender); $(id).addEventListener("change",slRender); });
+document.querySelectorAll("[data-slp]").forEach(b=>b.addEventListener("click",()=>{ const P=EBSlope.PRESETS[b.dataset.slp];
+  $("slAxis").value=P.axis; $("slL").value=P.L; $("slD").value=P.D; $("slH0").value=P.h0; $("slH1").value=P.h1; slRender(); }));
+$("slApply").addEventListener("click",()=>{
+  const o=slRead(), r=EBSlope.calc(o,{minDiff:TOPPROFILE.min_diff,maxDeg:TOPPROFILE.max_deg}); if(r.error) return;
+  closeSheets();
+  if(($("bTipo").value||"standard")!=="standard"){ $("bTipo").value="standard"; $("bTipo").dispatchEvent(new Event("change")); }
+  $("bL").value=Math.round(o.L); $("bP").value=Math.round(o.D);
+  $("bSlope").value=o.axis; $("bSlopeH0").value=Math.round(o.h0); $("bSlopeH1").value=Math.round(o.h1);
+  renderSlope(); buildCfg=cfgFromForm(); drawPreview();
+  const dt=$("bSlope").closest("details"); if(dt) dt.open=true;
+  toast(t("slApplied"));
+});
 /* ===== CALCULATOR DE SERTARE (D-222, ebanist-drawcalc.js): piesele sertarelor din motorul aplicației, fără proiect ===== */
 let DC=null;
 const DC_KEY="ebanist_drawcalc";
@@ -22094,12 +22173,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.144.0"; /* APP_VER-MARKER */
+const APP_VER="5.145.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v340";
+const SW_CACHE="ebanist-v341";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

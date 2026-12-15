@@ -5,6 +5,14 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.145.0 — 15 decembrie 2026
+
+**Calculator de pante și previzualizare rost (D-224, D-225).** Din clipul @rozrys_pl („Skosy / pochylenia”, „Planer”): pante dedicate și rostul vizibil din sumar.
+- Buton nou «Pante și sub scară» în Constructor. Introduci direcția pantei, lățimea/adâncimea și cele două înălțimi măsurate; primești unghiul, diferența, mm pe metru și înălțimile la 0/25/50/75/100 % din lungimea pantei (două exemple: sub scară, mansardă). **Nicio formulă de piese:** `app/ebanist-slope.js` (pur) doar calculează unghiul și verifică limitele (`TOPPROFILE`: diferență ≥ 20 mm, ≤ 60°); «Aplică în Constructor» completează aceleași câmpuri ca până acum (`bSlope`, `bSlopeH0/H1`), iar `deriveCarcass` rămâne singurul care calculează piesele (D-86).
+- Sumarul proiectului are un grup nou «Rost de debitare (previzualizare)»: pe fiecare material, numărul de plăci și randamentul (aceleași `nest()` și `panelSvg()` ca în ecranul Rost); **gratuit:** cifrele; **Pro:** desenul primei plăci; buton spre planul complet (D-55).
+- Textele în 7 limbi (`ebanist-slope-i18n.js`, chei `sn*` în `ebanist-drawcalc-i18n.js`). **Nu se schimbă:** niciun proiect existent, nicio piesă.
+- **Test:** `cd test && node --test slope.test.js` + blocul e2e „Pante și previzualizare rost”.
+
 ## 5.144.0 — 15 decembrie 2026
 
 **Calculator de sertare (D-222).** Idee din clipul @rozrys_pl („Kalkulator szuflad”): ai deja corpurile și vrei doar piesele sertarelor.

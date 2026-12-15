@@ -4273,6 +4273,27 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["dcBtn", "dcTitle", "dcGrp", "dcAdd", "dcNote", "dcPart_base", "dcNoCode"].every(k => I18N[l][k]));
       closeSheets(); return o; });
     ok("Calculator de sertare (D-222): se deschide, cotele = ale unui corp real, planul de tăiere (Pro), „Adaugă” pune piesele în proiect, texte în 7 limbi", dcv.open && dcv.parts > 0 && dcv.ok && dcv.same && dcv.svg && dcv.added && dcv.i18n, JSON.stringify(dcv));
+    /* D-224/D-225 — calculator de pante + previzualizare rost în sumar */
+    const slv = await pg.evaluate(() => {
+      const o = {};
+      setView("build"); buildCfg = { ...PRESETS.base }; syncBuildForm();
+      document.getElementById("btnSlopeCalc").click();
+      o.open = document.getElementById("shSlope").classList.contains("open") || document.getElementById("shSlope").classList.contains("on");
+      document.querySelector('[data-slp="stair"]').click();
+      o.angle = /°/.test(document.getElementById("slOut").textContent);
+      document.getElementById("slApply").click();
+      o.applied = document.getElementById("bSlope").value === "x" && +document.getElementById("bSlopeH0").value === 2000 && +document.getElementById("bSlopeH1").value === 700;
+      o.cfg = !!(buildCfg.topProfile && buildCfg.topProfile.axis === "x");
+      const r = buildModule({ ...buildCfg });
+      o.pieces = r.pieces.length > 0;
+      const p = proj(); p.pieces = []; p.configs = {}; p.layout = {};
+      generateInto(p, { ...PRESETS.armadio, name: "SN", L: 800, H: 2000, P: 500 }); persist();
+      renderSummary();
+      o.sn = /%/.test(document.getElementById("sumNest").textContent) && !!document.getElementById("btnSnOpen");
+      p.pieces = []; p.configs = {}; persist();
+      o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["slBtn", "slTitle", "slApply", "slErrFlat", "snTitle", "snRow", "snOpen"].every(k => I18N[l][k]));
+      closeSheets(); return o; });
+    ok("Pante și previzualizare rost (D-224/D-225): calculatorul se deschide, «Aplică» completează Constructorul, sumarul arată rostul, texte în 7 limbi", slv.open && slv.angle && slv.applied && slv.cfg && slv.pieces && slv.sn && slv.i18n, JSON.stringify(slv));
     /* D-89 — tipuri de gola: L+C în corp, J pe fiecare front, frezată în front */
     const gl = await pg.evaluate(() => {
       const o = {};
@@ -4342,12 +4363,12 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       generateInto(p, { ...PRESETS.armadio, name: "Z" });
       const keep = state.settings.stockMin;
       state.settings.stockMin = 250; setView("nest"); await w(300); renderNest();
-      const zs = [...document.querySelectorAll("svg .keepz")];
+      const zs = [...document.querySelectorAll("#nestOut svg .keepz")];
       o.zone = zs.length; o.egale = zs.length === nestLeftovers.length;
       o.soglia = zs.every(z => Math.min(+z.getAttribute("width"), +z.getAttribute("height")) >= 250);
       o.legenda = !!document.querySelector(".nest-legend");
       state.settings.stockMin = 99999; renderNest();
-      o.zero = document.querySelectorAll("svg .keepz").length === 0 && !document.querySelector(".nest-legend");
+      o.zero = document.querySelectorAll("#nestOut svg .keepz").length === 0 && !document.querySelector(".nest-legend");
       state.settings.stockMin = keep; renderNest(); p.pieces = []; p.configs = {}; persist(); setView("projects");
       return o;
     });
