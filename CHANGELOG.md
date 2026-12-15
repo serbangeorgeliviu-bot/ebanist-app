@@ -5,6 +5,15 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.147.0 — 15 decembrie 2026
+
+**Licență Enterprise cu posturi (E2, D-224).**
+- Un cod `ent_…` poate fi legat de un contract: organizație, număr de posturi, valabilitate. Fiecare PC primește un loc la activare; la „Dezactivează” locul se eliberează.
+- Serverul semnează un **bilet** (ECDSA P-256) verificat local cu cheia publică; împrumut de **30 de zile**, reînnoit la fiecare conectare. După expirare, modulele Enterprise se opresc, dar proiectele rămân accesibile și exportabile, iar Pro urmează regula obișnuită.
+- Fără contract, codul `ent_…` din D-212 rămâne valabil ca până acum. Până la punerea cheii publice în aplicație, nimic nu se schimbă pentru utilizatori.
+
+---
+
 ## 5.146.0 — 15 decembrie 2026
 
 **Pro-gate pe fișierele locale (D-226, partea „fișiere”).**

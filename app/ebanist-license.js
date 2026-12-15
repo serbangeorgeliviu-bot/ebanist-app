@@ -120,8 +120,17 @@
   }
 
   /* Enterprise (D-211): Pro activ + planul „enterprise” dat de server. Nu schimbă Pro. */
+  /* E2 (D-224): un cod cu contract (bilet semnat, `lic.entTicket`) deschide Enterprise numai cât timp biletul
+     a fost verificat local (starea vine din `entSet`, în memorie, nu din localStorage) și lease-ul + contractul
+     nu au expirat. Un cod fără contract (D-212) rămâne ca până acum. Proiectele și Pro nu depind de asta. */
+  var ENT_STATE = null;
+  function entSet(st) { ENT_STATE = st && st.ok ? st : null; }
+  function entLast() { return ENT_STATE; }
   function isEnterprise(lic, now) {
-    return !!(lic && lic.plan === "enterprise" && proFrom(lic, now).pro);
+    if (!(lic && lic.plan === "enterprise" && proFrom(lic, now).pro)) return false;
+    if (!lic.entTicket) return true;
+    now = now || Date.now();
+    return !!(ENT_STATE && ENT_STATE.ticket === lic.entTicket && ENT_STATE.leaseUntil > now && ENT_STATE.contractUntil > now);
   }
 
   function needsRecheck(lic, now) {
@@ -285,6 +294,8 @@
     shapeFromStripe: shapeFromStripe,
     keyKind: keyKind,
     isEnterprise: isEnterprise,
+    entSet: entSet,
+    entLast: entLast,
     proFrom: proFrom,
     needsRecheck: needsRecheck,
     graceDaysLeft: graceDaysLeft,

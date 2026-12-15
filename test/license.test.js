@@ -205,3 +205,41 @@ describe("Abbonamenti Stripe (D-58)", () => {
     assert.strictEqual(L.shapeFromStripe({ ok: true, sub: lic.key, status: "active", periodEnd: null }, lic).email, "a@b.c");
   });
 });
+
+describe("Enterprise cu bilet (E2, D-224): isEnterprise cere starea verificată, lease și contract", () => {
+  const NOW = Date.parse("2026-12-15T10:00:00Z"), DAY = 864e5;
+  const lic = (extra) => Object.assign({ kind: "stripe", key: "ent_" + "A".repeat(26), status: "active", activated: true, plan: "enterprise", checkedAt: NOW }, extra);
+  const st = (o) => Object.assign({ ok: true, ticket: "T1", leaseUntil: NOW + 10 * DAY, contractUntil: NOW + 100 * DAY }, o);
+  test("cod fără bilet (D-212): Enterprise ca până acum, indiferent de starea din memorie", () => {
+    L.entSet(null);
+    assert.strictEqual(L.isEnterprise(lic(), NOW), true);
+  });
+  test("cu bilet: fără stare verificată = oprit; cu stare verificată a aceluiași bilet = pornit", () => {
+    L.entSet(null);
+    assert.strictEqual(L.isEnterprise(lic({ entTicket: "T1" }), NOW), false);
+    L.entSet(st());
+    assert.strictEqual(L.isEnterprise(lic({ entTicket: "T1" }), NOW), true);
+    assert.strictEqual(L.isEnterprise(lic({ entTicket: "T2" }), NOW), false, "starea altui bilet nu se aplică");
+  });
+  test("lease sau contract trecut = oprit; verificarea eșuată (ok:false) nu lasă nicio stare", () => {
+    L.entSet(st());
+    assert.strictEqual(L.isEnterprise(lic({ entTicket: "T1" }), NOW + 11 * DAY), false);
+    assert.strictEqual(L.isEnterprise(lic({ entTicket: "T1" }), NOW + 9 * DAY), true);
+    L.entSet(st({ leaseUntil: NOW + 500 * DAY }));
+    assert.strictEqual(L.isEnterprise(lic({ entTicket: "T1" }), NOW + 101 * DAY), false);
+    L.entSet({ ok: false, reason: "signature" });
+    assert.strictEqual(L.entLast(), null);
+    assert.strictEqual(L.isEnterprise(lic({ entTicket: "T1" }), NOW), false);
+  });
+  test("Pro nu depinde de bilet: lease expirat oprește Enterprise, nu și Pro", () => {
+    L.entSet(null);
+    const l = lic({ entTicket: "T1" });
+    assert.strictEqual(L.proFrom(l, NOW).pro, true);
+    assert.strictEqual(L.isEnterprise(l, NOW), false);
+  });
+  test("o licență non-Enterprise nu devine Enterprise printr-o stare din memorie", () => {
+    L.entSet(st());
+    assert.strictEqual(L.isEnterprise(lic({ plan: "monthly", entTicket: "T1" }), NOW), false);
+    L.entSet(null);
+  });
+});

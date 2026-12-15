@@ -2996,6 +2996,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
     <summary><span data-i="proStatus">Abbonamento</span></summary>
     <div class="grp-body">
   <p class="mini" id="proStateLine" style="margin:-2px 0 8px;line-height:1.45"></p>
+  <p class="mini" id="entLine" style="margin:-2px 0 8px;line-height:1.45" hidden></p>
   <button class="btn red" id="btnGoPro" style="display:none"><span data-i="proTitle">Ebanist Pro</span></button>
   <button class="btn" id="btnLicCheck" style="display:none;margin-top:8px"><span data-i="proRestore">Ricontrolla</span></button>
   <button class="btn" id="btnLicCode" style="display:none;margin-top:8px"><span data-i="proCodeCopy">Copia il codice</span></button>
@@ -3478,6 +3479,7 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-store.js"></script>
 <script src="./config/billing.js"></script>
 <script src="./ebanist-license.js"></script>
+<script src="./ebanist-ticket.js"></script>
 <script src="./ebanist-funnel.js"></script>
 <script src="./ebanist-review.js"></script>
 <script src="./ebanist-backup.js"></script>
@@ -5787,6 +5789,7 @@ function licWrite(lic){
   try{ lic?localStorage.setItem(LIC_KEY,JSON.stringify(lic)):localStorage.removeItem(LIC_KEY); }catch(e){}
   try{ EBStore.set("license",lic||null).catch(()=>{}); }catch(e){}
   refreshPro();
+  try{ entKick(); }catch(e){}
 }
 function refreshPro(){
   const st=EBLicense.proFrom(LIC);
@@ -5909,7 +5912,84 @@ async function stripeReturn(){
    Ogni 7 giorni, e SOLO se c'e rete. Un errore di rete non toglie niente
    a nessuno: si riprova la volta dopo. Solo una risposta chiara del
    server («questa chiave e scaduta / revocata») cambia lo stato. */
+/* ---- Enterprise cu posturi (E2, D-224) ----
+   Un cod `ent_` poate avea contract (n posturi, bilet semnat, lease de 30 de zile) sau nu (codul din D-212, ca până acum).
+   Biletul se verifică LOCAL (ebanist-ticket.js); starea verificată stă numai în memorie. Offline nu se schimbă nimic:
+   lease-ul expirat oprește numai modulele Enterprise, proiectele și Pro rămân. */
+let ENT_BUSY=false, ENT_NOTE="";
+function entCode(){ return (LIC&&LIC.kind==="stripe"&&/^ent_[A-Za-z0-9]{24,64}$/.test(LIC.key||""))?LIC.key:""; }
+async function entApply(){                         /* verifică biletul din LIC și pune starea în memorie */
+  const before=EBLicense.isEnterprise(LIC);
+  let r=null;
+  if(LIC&&LIC.entTicket){ try{ r=await EBTicket.verify(LIC.entTicket,{deviceId:EBTicket.deviceId()}); }catch(e){ r=null; } }
+  EBLicense.entSet(r);
+  ENT_NOTE=(r&&!r.ok)?(r.reason==="lease"?"entLease":r.reason==="contract"?"entContract":""):"";
+  if(before!==EBLicense.isEnterprise(LIC)){ try{ render(); }catch(e){} }
+  try{ if($("shPro")&&$("shPro").classList.contains("on")) renderProSettings(); }catch(e){}
+  return r;
+}
+async function entSync(force){
+  const code=entCode(); if(!code||ENT_BUSY) return;
+  ENT_BUSY=true;
+  try{
+    let r=null;
+    if(LIC.entTicket) r=await entApply();
+    const low=!r||!r.ok||r.leaseDaysLeft<=7;
+    const fresh=!LIC.entTicket&&!LIC.entLegacy;            /* cod ent_ încă neîntrebat la server */
+    if(!force&&!low&&!fresh) return;
+    if(LIC.entLegacy&&!force) return;
+    if(navigator.onLine===false) return;
+    let j;
+    try{
+      const res=await fetch("/api/ent",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({action:"activate",code,deviceId:EBTicket.deviceId(),deviceName:deviceName()})});
+      j=await res.json();
+    }catch(e){ return; }                              /* rețea sau server mut: nu se schimbă nimic */
+    if(!j) return;
+    if(j.ok&&j.ticket){
+      const n=Object.assign({},LIC,{entTicket:j.ticket,entOrg:j.org||"",entSeats:j.seats||null});
+      delete n.entLegacy; delete n.entFull;
+      licWrite(n);
+      await entApply();
+    }else if(j.ok&&j.legacy){
+      if(!LIC.entLegacy||LIC.entTicket){ const n=Object.assign({},LIC,{entLegacy:true}); delete n.entTicket; delete n.entOrg; delete n.entSeats; licWrite(n); }
+      EBLicense.entSet(null);
+    }else if(j.error==="no-seats"){
+      const names=(j.devices||[]).map(d=>d.name||"?").join(", ");
+      const mx=(j.seats&&j.seats.max)||0;
+      licWrite(Object.assign({},LIC,{entFull:{max:mx,names}}));
+      toast(EBTicket.tx("entNoSeats",{max:mx,names},state.lang));
+    }else if(j.error==="contract-expired"||j.error==="disabled"){
+      ENT_NOTE=j.error==="disabled"?"entOff":"entContract";
+      EBLicense.entSet(null);                           /* bilet fără stare verificată = Enterprise oprit; proiectele rămân */
+      try{ renderProSettings(); render(); }catch(e){}
+    }
+  }finally{ ENT_BUSY=false; }
+}
+function entKick(){                                  /* după orice schimbare a licenței: un cod ent_ încă neîntrebat */
+  if(!entCode()||ENT_BUSY||LIC.entLegacy||LIC.entFull||LIC.entTicket) return;
+  entSync(true).catch(()=>{});
+}
+async function entReleaseSeat(){                     /* la „Scollega”: postul se eliberează pe server (dacă e rețea) */
+  const code=entCode(); if(!code||!LIC.entTicket||navigator.onLine===false) return;
+  try{ await fetch("/api/ent",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({action:"release",code,deviceId:EBTicket.deviceId()})}); }catch(e){}
+  EBLicense.entSet(null);
+}
+function entLineText(){
+  if(!LIC||(!LIC.entTicket&&!LIC.entFull)) return "";
+  const lang=state.lang;
+  if(LIC.entFull&&!LIC.entTicket) return EBTicket.tx("entNoSeats",{max:LIC.entFull.max,names:LIC.entFull.names},lang);
+  const st=EBLicense.entLast();
+  if(ENT_NOTE) return EBTicket.tx(ENT_NOTE,null,lang);
+  if(!st) return "";
+  const d=new Date(st.leaseUntil).toISOString().slice(0,10);
+  const u=LIC.entSeats||{used:"?",max:st.seats};
+  return EBTicket.tx("entHead",{org:st.org},lang)+" · "+EBTicket.tx("entSeat",{used:u.used,max:u.max,date:d},lang);
+}
+
 async function licRecheck(force){
+  entSync(false).catch(()=>{});
   if(LIC&&LIC.kind==="stripe") return stripeRecheck(force);
   if(!LIC||LIC.kind!=="ls"||!LIC.key) return;
   if(!force&&!EBLicense.needsRecheck(LIC)) return;
@@ -7390,6 +7470,8 @@ $("btnSettings").addEventListener("click",()=>{
 function renderProSettings(){
   const line=$("stStateLine"), pl=$("proStateLine");
   const pro=isPro();
+  const el=$("entLine"), et=pro?entLineText():"";
+  if(el){ el.textContent=et; el.hidden=!et; }
 
   if(!pro){
     pl.textContent=t("proStateFree").replace("{n}",FREE_PROJECTS);
@@ -7466,6 +7548,7 @@ $("btnPlayManage").addEventListener("click",()=>{ try{ EbanistAndroid.billingMan
 $("btnRate").addEventListener("click",()=>{ try{ EBFunnel.send("rv_btn"); }catch(e){} try{ EbanistAndroid.rateStore(); }catch(e){} });
 $("btnLicOff").addEventListener("click",async()=>{
   if(!await confirmDlg(t("proDeactivateAsk"))) return;
+  await entReleaseSeat();
   await proDeactivate();
   renderProSettings(); render(); toast(t("proDeactivated"));
 });
@@ -21794,6 +21877,7 @@ try{
    risposto, e stampare la filigrana addosso a chi ha pagato e peggio che
    non stamparla a chi non ha pagato. */
 licLoadSync();
+try{ entApply(); }catch(e){}
 /* Pe Android: ce abonament Play e activ acum. Răspunsul vine asincron,
    prin __ebPlay, și poate da sau lua Pro-ul. */
 playBoot();
@@ -21966,12 +22050,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.146.0"; /* APP_VER-MARKER */
+const APP_VER="5.147.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v342";
+const SW_CACHE="ebanist-v343";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

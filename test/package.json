@@ -6,7 +6,7 @@
     "test": "node run.js",
     "test:geom": "node --test geom.test.js",
     "test:geom:v1": "EBANIST_ENGINE=legacy node --test geom.test.js",
-    "test:license": "node --test license.test.js pro-fn.test.mjs pro-restore.test.mjs",
+    "test:license": "node --test license.test.js ent.test.mjs pro-fn.test.mjs pro-restore.test.mjs",
     "test:price": "node --test price.test.js",
     "test:rail": "node rail.js",
     "test:thickness": "node --test thickness.test.js",

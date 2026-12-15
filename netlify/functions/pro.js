@@ -27,6 +27,8 @@
    ===================================================================== */
 
 import { createHash, timingSafeEqual } from "node:crypto";
+import { supabaseStore } from "./_ent_store.js";
+import { codeHash } from "./_ent.js";
 
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
@@ -178,9 +180,17 @@ export default async (req) => {
   }
 
   if (ENT.test(subId)) {
-    return entKnown(subId)
-      ? reply({ ok: true, sub: subId, status: "active", periodEnd: null, plan: "enterprise" })
-      : reply({ ok: false, error: "not-found" }, 404);
+    if (entKnown(subId)) return reply({ ok: true, sub: subId, status: "active", periodEnd: null, plan: "enterprise" });
+    /* E2 (D-224): un cod cu contract în ent_licenses e și el cunoscut; contractul expirat sau dezactivat = „expired” */
+    try {
+      const st = supabaseStore();
+      const lic = st ? await st.getLicense(codeHash(subId)) : null;
+      if (lic) {
+        const live = !lic.disabled && Date.parse(lic.valid_until) > Date.now();
+        return reply({ ok: true, sub: subId, status: live ? "active" : "expired", periodEnd: null, plan: "enterprise" });
+      }
+    } catch (e) { return reply({ ok: false, error: "unreachable" }, 504); }
+    return reply({ ok: false, error: "not-found" }, 404);
   }
 
   const key = process.env.STRIPE_SECRET_KEY;
