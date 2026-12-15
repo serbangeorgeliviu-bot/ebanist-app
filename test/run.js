@@ -7105,6 +7105,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     const fp = await fctx.newPage(); const ferr = []; fp.on("pageerror", e => ferr.push(String(e)));
     await fp.goto(URL); await fp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
     await fp.waitForTimeout(3300); await fp.evaluate(() => { closeSheets(); setView("summary"); });
+    const flOpenClick = async () => { await fp.evaluate(() => setView("summary")); await fp.waitForSelector("#flOpen", { state: "visible", timeout: 4000 }); await fp.click("#flOpen"); };
     const o = {};
     o.kind = await fp.evaluate(() => EBFilesUI.kind);
     o.card = await fp.evaluate(() => !!document.getElementById("flCard") && !document.getElementById("flCard").hidden);
@@ -7134,22 +7135,26 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     o.stopHidden1 = await fp.evaluate(() => document.getElementById("flStop").hidden);
     /* deschidere: proiect nou (alt id) din fișier .ebanist */
     const n0 = await fp.evaluate(() => state.projects.length);
+    /* limita gratuită (1 proiect) o aplică `gateNewProject`, ca la importul JSON; aici e ocolită ca să se probeze fișierul, nu paywall-ul */
+    await fp.evaluate(() => { window.gateNewProject = () => true; });
     await fp.evaluate(() => { const p = JSON.parse(JSON.stringify(proj())); p.id = "e1-file-new"; p.name = "Din fișier"; window.__openText = EBProjectFile.build(p, { appVer: APP_VER }); });
-    await fp.click("#flOpen"); await fp.waitForTimeout(500);
+    await flOpenClick(); await fp.waitForTimeout(500);
     o.n1 = await fp.evaluate(() => state.projects.length) - n0;
     o.active = await fp.evaluate(() => state.activeId === "e1-file-new" && proj().name === "Din fișier");
     o.linked2 = await fp.evaluate(() => !!EBFilesUI.links["e1-file-new"]);
-    /* același id: cere confirmare; refuz = neschimbat, accept = înlocuit */
-    await fp.evaluate(() => { const p = JSON.parse(JSON.stringify(proj())); p.name = "Înlocuit din fișier"; window.__openText = EBProjectFile.build(p, { appVer: APP_VER }); window.__asked = 0; window.confirmDlg = () => { window.__asked++; return Promise.resolve(false); }; });
-    await fp.click("#flOpen"); await fp.waitForTimeout(400);
-    o.refused = await fp.evaluate(() => window.__asked === 1 && proj().name === "Din fișier");
-    await fp.evaluate(() => { window.confirmDlg = () => Promise.resolve(true); });
-    await fp.click("#flOpen"); await fp.waitForTimeout(400);
+    /* același id: cere confirmare (dialogul real al aplicației); „Nu” = neschimbat, „Da” = înlocuit */
+    await fp.evaluate(() => { const p = JSON.parse(JSON.stringify(proj())); p.name = "Înlocuit din fișier"; window.__openText = EBProjectFile.build(p, { appVer: APP_VER }); });
+    await flOpenClick(); await fp.waitForSelector("#dlgOverlay.on", { timeout: 4000 });
+    o.asked = await fp.evaluate(() => document.getElementById("dlgBody").textContent.length > 10);
+    await fp.click("#dlgNo"); await fp.waitForTimeout(300);
+    o.refused = await fp.evaluate(() => proj().name === "Din fișier");
+    await flOpenClick(); await fp.waitForSelector("#dlgOverlay.on", { timeout: 4000 });
+    await fp.click("#dlgYes"); await fp.waitForTimeout(400);
     o.replaced = await fp.evaluate(() => proj().name === "Înlocuit din fișier");
     o.nSame = await fp.evaluate(() => state.projects.filter(x => x.id === "e1-file-new").length);
     /* export JSON vechi (fără antet): se deschide, dar NU se leagă */
     await fp.evaluate(() => { const p = JSON.parse(JSON.stringify(proj())); p.id = "e1-legacy"; p.name = "Vechi JSON"; window.__openText = JSON.stringify(p); });
-    await fp.click("#flOpen"); await fp.waitForTimeout(400);
+    await flOpenClick(); await fp.waitForTimeout(400);
     o.legacyOpened = await fp.evaluate(() => state.activeId === "e1-legacy");
     o.legacyUnlinked = await fp.evaluate(() => !EBFilesUI.links["e1-legacy"]);
     /* fișiere refuzate: nu se adaugă nimic și apare un mesaj, nu o excepție */
@@ -7157,7 +7162,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     const bads = {};
     for (const [k, txt] of [["backup", JSON.stringify({ ebanist_backup: 1, state: { projects: [] } })], ["json", "{rupt"], ["newer", JSON.stringify({ format: "ebanist-project", schema: 99, project: { name: "x", pieces: [] } })], ["empty", ""], ["alt", JSON.stringify({ a: 1 })]]) {
       await fp.evaluate((t) => { window.__openText = t; }, txt);
-      await fp.click("#flOpen"); await fp.waitForTimeout(250);
+      await flOpenClick(); await fp.waitForTimeout(250);
       bads[k] = await fp.evaluate(() => document.getElementById("toast").textContent);
     }
     o.badToasts = Object.values(bads).every(x => x && x.length > 5) && new Set(Object.values(bads)).size === 5;
@@ -7169,7 +7174,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Fișiere: «Salvează în fișier» scrie `.ebanist` valid (antet schema 1, id, versiune, aceleași piese), cu nume sigur, și leagă proiectul", o.w1 === 1 && /\.ebanist$/.test(o.name1) && o.parse1 && o.linked && o.saved, JSON.stringify(o));
     ok("Fișiere: autosalvarea scrie după ~2 s (nu imediat), cu textul nou; fără modificare nu rescrie", o.w1b === 1 && o.w2 === 2 && o.name2 === "Nume schimbat E1" && o.w2b === 2, JSON.stringify(o));
     ok("Fișiere: după «Oprește autosalvarea» nu se mai scrie nimic și butonul dispare", o.w3 === 2 && o.stopHidden1, JSON.stringify(o));
-    ok("Fișiere: «Deschide» aduce proiectul (id păstrat, activ, legat); același id cere confirmare: refuz = neschimbat, accept = înlocuit, fără duplicat", o.n1 === 1 && o.active && o.linked2 && o.refused && o.replaced && o.nSame === 1, JSON.stringify(o));
+    ok("Fișiere: «Deschide» aduce proiectul (id păstrat, activ, legat); același id cere confirmare: refuz = neschimbat, accept = înlocuit, fără duplicat", o.n1 === 1 && o.active && o.linked2 && o.asked && o.refused && o.replaced && o.nSame === 1, JSON.stringify(o));
     ok("Fișiere: exportul JSON vechi se deschide dar nu se leagă (autosalvarea nu-i rescrie formatul)", o.legacyOpened && o.legacyUnlinked, JSON.stringify(o));
     ok("Fișiere: backup complet, JSON rupt, schemă mai nouă, fișier gol și fișier străin sunt refuzate cu mesaje diferite, fără proiect adăugat", o.badToasts && o.nBad === 0, JSON.stringify([o.badToasts, o.nBad, bads]));
     ok("Fișiere: textele sunt în toate cele 7 limbi, cu aceleași substituții", o.i18n, JSON.stringify(o.i18n));
