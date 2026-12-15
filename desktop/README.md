@@ -23,7 +23,7 @@ Instalează `…_0.0.1_x64-setup.exe` din artefact (per-user, nesemnat: SmartScr
 4. **Open/Save** `.ebanist`; repornește și vezi că dialogul ține ultimul director; dublu-clic pe un `.ebanist` cu aplicația deschisă → trebuie să apară în panou „single-instance”.
 5. **Save** de 4–5 ori (apar `.bak1..3`); **20 MB** într-un director OneDrive; închide forțat în timpul scrierii și verifică că fișierul bun e intact.
 6. Login Supabase (email/parolă) în aplicație; sync; lasă 10 min minimizat și verifică Realtime. Verifică și `/api/pro` (CORS pentru `http://tauri.localhost`).
-7. **Update**: serverul de test trebuie să fie `https`; pune `latest.json` + `…_0.0.2_x64-setup.exe(.sig)` din artefact pe un host https și schimbă `endpoints` din config. Apasă **Update** în panou.
+7. **Update**: serverul de test trebuie să fie `https`; pune `latest.json` (din `0.0.2/`, cu URL-ul `HOST-HTTPS-DE-TEST` înlocuit) + `…_0.0.2_x64-setup.exe` pe un host https și schimbă `endpoints` din config. Apasă **Update** în panou.
 8. Instalare per-user fără drepturi de admin; apoi, după ce există semnătura (Azure Artifact Signing), aceeași instalare semnată.
 Dacă 1–5 pică din cauza WebView2 → aceeași probă pe Electron (D-221).
 
@@ -32,3 +32,8 @@ Dacă 1–5 pică din cauza WebView2 → aceeași probă pe Electron (D-221).
 - Aplicația apelează `/api/…` relativ: în shell trebuie rescris spre `https://ebanist.com` (făcut în `init.js`), iar funcțiile Netlify trebuie să accepte originea `http://tauri.localhost` (CORS) — de verificat.
 - Aplicația își înregistrează `sw.js` pentru că `http:` e protocolul pe Windows; lipsa fișierului din `dist/` îl face inofensiv.
 - `read_text`/`write_atomic` acceptă orice cale — numai pentru spike; în E1 se restrâng la căile alese prin dialog.
+
+## Mac
+Job `macos` în CI → artefactul `ebanist-desktop-e0-macos` (`.dmg` universal, nesemnat, ne-notarizat). Prima pornire: click-dreapta → Open, sau `xattr -cr /Applications/Ebanist.app`. Motorul e WKWebView (Safari), nu WebView2: rezultatele nu înlocuiesc proba pe Windows. Updater-ul pe Mac nu a fost configurat în spike (nu există `latest.json` pentru `darwin-*`).
+## Simulare în container (Linux, Xvfb + WebKitGTK)
+Binarul de debug pornește și aplicația se încarcă (ecran de bun venit). Proba `single-instance` nu se poate face acolo: pluginul cere D-Bus, absent în container.

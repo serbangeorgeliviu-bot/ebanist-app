@@ -69,9 +69,17 @@ jobs:
         working-directory: desktop
         run: |
           export TAURI_SIGNING_PRIVATE_KEY="$(cat "$RUNNER_TEMP/e0.key")"
+          rm -rf src-tauri/target/release/bundle/nsis
           npx tauri build --config '{"version":"0.0.2"}'
           mkdir -p "$RUNNER_TEMP/out/0.0.2"
           cp -r src-tauri/target/release/bundle/nsis/* "$RUNNER_TEMP/out/0.0.2/"
+          # latest.json pentru proba de update; URL-ul se inlocuieste cu hostul https ales
+          node -e "
+            const fs=require('fs'),d=process.env.RUNNER_TEMP+'/out/0.0.2/';
+            const exe='Ebanist_0.0.2_x64-setup.exe';
+            fs.writeFileSync(d+'latest.json',JSON.stringify({version:'0.0.2',notes:'spike E0',pub_date:new Date().toISOString(),
+              platforms:{'windows-x86_64':{signature:fs.readFileSync(d+exe+'.sig','utf8').trim(),url:'https://HOST-HTTPS-DE-TEST/'+exe}}},null,2));
+          "
           ls -la "$RUNNER_TEMP/out/0.0.1" "$RUNNER_TEMP/out/0.0.2"
       - uses: actions/upload-artifact@v4
         with:
