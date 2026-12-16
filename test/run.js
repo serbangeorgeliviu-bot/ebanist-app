@@ -7175,6 +7175,54 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await F.c.close();
   }
 
+  /* ---------- Producție cu durate, numai Enterprise (M2, D-231, 5.151.0) ---------- */
+  {
+    const ENT = "ent_" + "Z9y8X7w6V5u4T3s2R1q0P9o8", LICJ = JSON.stringify({ kind: "stripe", key: ENT, status: "active", plan: "enterprise", activated: true, checkedAt: Date.now(), expiresAt: null });
+    const mk = async (lic) => {
+      const c = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      if (lic) await c.addInitScript(j => { try { localStorage.setItem("ebanist_lic", j); } catch (e) {} }, LICJ);
+      const pg = await c.newPage(); const er = []; pg.on("pageerror", e => er.push(String(e)));
+      await pg.route("**/api/pro", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, sub: ENT, status: "active", periodEnd: null, plan: "enterprise" }) }));
+      await pg.goto(URL); await pg.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 }); await pg.waitForTimeout(2500);
+      return { c, pg, er };
+    };
+    const E = await mk(true), pg = E.pg;
+    const r = await pg.evaluate(async () => {
+      const w = ms => new Promise(x => setTimeout(x, ms)), o = {};
+      closeSheets(); const p = proj(); p.pieces = []; p.configs = {}; delete p.prod; delete p.actualMin;
+      generateInto(p, { ...PRESETS.armadio, name: "Z" });
+      state.settings.costProfile = { norms: { sawPanel: 5, sawCut: 1, edgeM: 2, asmPiece: 3, drillPc: 2 }, rates: {} }; persist();
+      setView("summary"); await w(300); renderSummary(); await w(100);
+      o.btn = !!document.getElementById("pdOpenBtn");
+      const it = EBProdUI.items(p); o.items = it.length; o.routed = it.filter(x => x.route.length).length;
+      document.getElementById("pdOpenBtn").click(); await w(250);
+      const sh = document.getElementById("shProd"); o.open = !!sh && sh.classList.contains("on");
+      o.cards = sh.querySelectorAll("[data-st]").length; o.hasSaw = !!sh.querySelector('[data-st="sezionatrice"]');
+      o.needDates = /./.test(sh.querySelector(".mini + .f2 + p, .f2 + p") ? sh.querySelector(".f2 + p").textContent : "");
+      const s = document.getElementById("pdStart"); s.value = "2026-12-21"; s.dispatchEvent(new Event("change")); await w(150);
+      const h = document.getElementById("pdHpd"); h.value = "8"; h.dispatchEvent(new Event("change")); await w(150);
+      o.saved = p.prod && p.prod.start === "2026-12-21" && p.prod.hpd === 8;
+      o.range = /2026-12-2\d/.test(document.getElementById("shProd").textContent);
+      const c0 = document.querySelector('input[data-pd="sezionatrice"]'); c0.checked = true; c0.dispatchEvent(new Event("change")); await w(150);
+      o.done1 = !!(p.prod.done.sezionatrice && Object.keys(p.prod.done.sezionatrice).length === 1);
+      document.querySelector('button[data-pdall="sezionatrice"]').click(); await w(150);
+      o.all = EBProd.progress(EBProdUI.items(p), "sezionatrice", p.prod, {}).complete;
+      o.html = !!document.querySelector('input[data-pd="sezionatrice"]:checked');
+      closeSheets(); renderSummary(); await w(100);
+      o.overall = /\d+\/\d+/.test(document.getElementById("prodExtra").textContent);
+      licWrite(null); await w(200); renderSummary(); o.gone = !document.getElementById("prodExtra");
+      p.pieces = []; p.configs = {}; delete p.prod; state.settings.costProfile = null; persist(); setView("projects");
+      return o;
+    });
+    ok("producție M2: butonul apare cu Enterprise; piesele au traseu pe stații", r.btn && r.items > 5 && r.routed > 0, JSON.stringify(r));
+    ok("producție M2: foaia are câte un card pe stație, cu piese de bifat", r.open && r.cards >= 3 && r.hasSaw, JSON.stringify(r));
+    ok("producție M2: data și orele pe zi se salvează în proiect; zilele apar", r.saved && r.range, JSON.stringify(r));
+    ok("producție M2: bifa se salvează; „Bifează tot” completează stația; progresul apare în rezumat", r.done1 && r.all && r.html && r.overall, JSON.stringify(r));
+    ok("producție M2: fără Enterprise zona dispare", r.gone, JSON.stringify(r));
+    ok("producție M2: fără erori JS", E.er.length === 0, E.er.join(" | "));
+    await E.c.close();
+  }
+
   /* ---------- Simulator CNC, numai Enterprise (D-212, 5.134.0) ---------- */
   {
     const ENT = "ent_" + "Z9y8X7w6V5u4T3s2R1q0P9o8", LICJ = JSON.stringify({ kind: "stripe", key: ENT, status: "active", plan: "enterprise", activated: true, checkedAt: Date.now(), expiresAt: null });

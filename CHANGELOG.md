@@ -5,6 +5,16 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.151.0 — 16 decembrie 2026
+
+**Producție cu durate pe stații, numai Enterprise (M2, D-231).**
+- Buton „Producție” în rezumat: pentru fiecare stație (debitare, freză, cantuire, găurire, asamblare; vopsire și montaj când există) — ce piese trec (traseul e cel de pe eticheta de hârtie), cât durează (minutele din profilul de costuri M4), în ce zile lucrătoare cade, pe loturi de material.
+- Plan **în ordine strictă**, o stație după alta, fără suprapuneri, fără sâmbăta și duminica; data de început și orele pe zi le pui tu. Nu e un termen promis. Fără profil M4: doar ce trece pe unde și ce e bifat.
+- Bife pe piese (sau pe stație întreagă), progres în rezumat, fișă de producție tipărită cu căsuțe (trece prin `proGateSample("doc")`). Starea e în `p.prod`; nu atinge distinta, geometria sau devizul; „Duplică” nu o copiază. Minutele reale rămân în M4.
+- **Nu e făcut:** urmărire pe mai mulți oameni sau scanare (cere server, D-187), mai multe lucrări în același calendar, suprapunerea stațiilor, capacități pe stație.
+
+---
+
 ## 5.150.0 — 16 decembrie 2026
 
 **DXF pe lucrare: planul de tăiere, numai Enterprise (M3, D-230).**
