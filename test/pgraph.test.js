@@ -288,3 +288,38 @@ test("panou oblic (frame): cotele de tăiat, grosimea, ocuparea spațiului și v
   assert.ok(Math.abs(G.satGap(G.shape({ box: { x: [0, 1], y: [0, 1], z: [0, 1] } }), G.shape({ box: { x: [3, 4], y: [0, 1], z: [0, 1] } })) - 2) < 1e-9);
   const dd = m(30); dd.joints = [{ type: "dado", through: "wall", stopped: "ramp", depth: "5" }]; assert.ok(G.evaluate(dd, {}).errors.some(e => e.code === "frame_unsupported"));
 });
+
+/* ---- uși și sertare ca panouri ale motorului: paritate cu `buildModule` (cutii) și cu `deriveCarcass` (cote de tăiat) ---- */
+function oldBody(cfg, t) { const o = old(cfg, t); return o; }
+const eqBox = (m, ob) => ["x", "y", "z"].every((a, i) => near(m.box[a][0], ob[a + "0"]) && near(m.box[a][1], ob[a + "1"]));
+function baseParams(cfg, t, Gd) { return { W: cfg.L, H: cfg.H, D: cfg.P, t_fianco: t, t_back: 3, h_zoccolo: cfg.plinth, n_ripiani: cfg.shelves, setback_ripiano: Gd.in.setback_ripiano, clearance_ripiano: Gd.in.clearance_ripiano, setback_zoccolo: Gd.in.setback_zoccolo, nut_d: Gd.in.nut_d, nut_off: Gd.in.nut_off }; }
+test("uși: lățime, înălțime, număr și grosime ca în deriveCarcass; rândul de distintă = «Anta»", () => {
+  for (const [L, H, t, n] of [[1000, 2200, 18, 2], [800, 2000, 19, 2], [450, 1500, 16, 1], [1200, 2100, 18, 3]]) {
+    const cfg = { ...CAVA, L, H, doors: n, shelves: 2 }, o = old(cfg, t), Gd = o.G;
+    const out = G.evaluate(PR.withDoors(PR.cabinet_in_cava()), { ...baseParams(cfg, t, Gd), n_ante: n, reveal: Gd.reveal, gap_ante: Gd.in.gap_ante, gap_inf: Gd.in.gap_inf, gap_sup: Gd.in.gap_sup });
+    assert.deepEqual(out.errors, [], JSON.stringify(out.errors));
+    const doors = out.rows.filter(r => /^door_/.test(r.id)); assert.equal(doors.length, n);
+    const oldRow = o.ops.pieces.length && null, P = S.buildModule({ name: "M", matBody: "__b", matFront: "__b", matBack: "__k", ...cfg }).pieces.find(p => /^Anta/.test(p.elemento));
+    assert.equal(P.pz, n);
+    doors.forEach(d => { assert.ok(Math.abs(d.lung - P.lung) < 0.6 && Math.abs(d.larg - P.larg) < 0.6, "anta " + d.lung + "x" + d.larg + " vs " + P.lung + "x" + P.larg); assert.equal(d.spessore, t); });
+    assert.ok(near(doors[0].lung, Gd.anta_H) && near(doors[0].larg, Gd.anta_W), JSON.stringify([doors[0], Gd.anta_H, Gd.anta_W, L, n]));
+    assert.ok(near(out.result.panels.find(p => p.id === "door_1").box.y[0], Gd.anta_y0));
+  }
+});
+test("sertare (cassa din lemn): fronturi, fianchi, față/spate, fund = cutiile motorului vechi", () => {
+  let cnt = 0;
+  for (const [L, P, t, nd, fh] of [[1000, 600, 18, 3, 0], [800, 600, 19, 4, 0], [600, 500, 16, 2, 0], [1200, 600, 18, 3, 150], [1000, 600, 18, 2, 300]]) {
+    const cfg = { ...CAVA, L, P, doors: 0, drawers: nd, drawerFH: fh || undefined, shelves: 0 }, o = old(cfg, t), Gd = o.G;
+    const bx = S.buildModule({ name: "M", matBody: "__b", matFront: "__b", matBack: "__k", ...cfg }).boxes.filter(b => /^cassetto_/.test(b.role));
+    const side = bx.find(b => b.role === "cassetto_fianco" && near(b.x1 - b.x0, t)), nl = side.z1 - side.z0, rear = P - side.z1;
+    const front = bx.filter(b => b.role === "cassetto_frontale").sort((a, b) => a.y0 - b.y0), h = front[0].y1 - front[0].y0, gap = front.length > 1 ? front[1].y0 - front[0].y1 : 3;
+    const ded = (Gd.W ? 0 : 0) || (L - 2 * t) - (side.x1 - side.x0 + (bx.find(b => b.role === "cassetto_fianco").x0 - t) * 0) - 0;
+    const bsides = bx.filter(b => b.role === "cassetto_fianco" && near(b.x1 - b.x0, t)).sort((a, b) => a.x0 - b.x0), boxW = Math.max(...bsides.map(b => b.x1)) - Math.min(...bsides.map(b => b.x0));
+    const out = G.evaluate(PR.withDrawers(PR.cabinet_in_cava()), { ...baseParams(cfg, t, Gd), n_cass: nd, drw_h: h, drw_gap: gap, drw_nl: nl, drw_rear: rear, drw_ded: (L - 2 * t) - boxW, drw_lift: bx.find(b => b.role === "cassetto_fondo").y0 - front[0].y0, drw_bot: bx.find(b => b.role === "cassetto_fondo").y1 - bx.find(b => b.role === "cassetto_fondo").y0, reveal: front[0].x0 });
+    assert.deepEqual(out.errors, [], JSON.stringify(out.errors));
+    const mine = out.result.panels.filter(p => /^d(front|side|box|bottom)/.test(p.id));
+    assert.equal(mine.length, bx.length, "număr de panouri de sertar");
+    for (const ob of bx) { assert.ok(mine.some(m => m.role === ob.role && eqBox(m, ob)), "lipsește " + ob.role + " " + [ob.x0, ob.x1, ob.y0, ob.y1, ob.z0, ob.z1]); cnt++; }
+  }
+  assert.ok(cnt > 50);
+});

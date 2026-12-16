@@ -95,7 +95,7 @@ function expandDistribute(spec, env) {
   /* panouri cu id determinist `<id>_1…n`; poziția pe axa `axis` din golurile egale / pasul egal. `between` poate cita fețe de panouri deja plasate. */
   var n = Math.round(parse(spec.count).run(env)), lo = parse(spec.between[0]).run(env), hi = parse(spec.between[1]).run(env), t = parse(spec.thickness).run(env), out = [];
   for (var i = 1; i <= n; i++) {
-    var start = spec.mode === "equal_pitch" ? lo + (hi - lo) * (i / (n + 1)) - t / 2 : lo + ((hi - lo - n * t) / (n + 1)) * i + t * (i - 1);   /* equal_pitch = pas egal între AXE (centre), ca în motorul vechi */
+    var start = spec.mode === "fixed_gap" ? lo + (i - 1) * (spec.pitch != null ? parse(String(spec.pitch)).run(env) : t + parse(spec.gap).run(env)) : spec.mode === "equal_pitch" ? lo + (hi - lo) * (i / (n + 1)) - t / 2 : lo + ((hi - lo - n * t) / (n + 1)) * i + t * (i - 1);   /* equal_pitch = pas egal între AXE (centre), ca în motorul vechi */
     var pn = JSON.parse(JSON.stringify(spec.template)); pn.id = spec.id + "_" + i; pn.role = spec.role || pn.role;
     pn[spec.axis] = { lo: String(start), len: String(t) };
     out.push(pn);
@@ -123,7 +123,7 @@ function build(model, overrides) {
   });
   var done = {}, mark = {}, env = Object.assign({}, env0), dims = { x: W, y: H, z: D }, geo = {}, panelSpec = {};
   function faceDeps(p) {
-    if (p.group) { var t = p.spec.template, ex = [p.spec.between[0], p.spec.between[1], p.spec.thickness]; AX.forEach(function (a) { var s = t[a]; if (s) ex.push(s.lo, s.hi, s.len); }); return exprDeps(ex); }
+    if (p.group) { var t = p.spec.template, ex = [p.spec.between[0], p.spec.between[1], p.spec.thickness, p.spec.gap, p.spec.pitch]; AX.forEach(function (a) { var s = t[a]; if (s) ex.push(s.lo, s.hi, s.len); }); return exprDeps(ex); }
     if (p.mirror_of) return [p.mirror_of];
     if (p.frame) return exprDeps([].concat(p.frame.o, p.frame.u, p.frame.v, [p.thickness], outlineExprs(p.outline), p.miter ? [p.miter.u0, p.miter.u1] : []));
     var ds = exprDeps(outlineExprs(p.outline)); AX.forEach(function (a) { var e = axisExprs(p, a); [e.lo, e.hi, e.len].forEach(function (q) { if (q) q.deps.forEach(function (d) { var m = /^([A-Za-z_][A-Za-z_0-9]*)\.(x|y|z)([01])$/.exec(d); if (m) ds.push(m[1]); }); }); });
@@ -300,7 +300,14 @@ function validate(res, joints, tol) {
   }
   return errs;
 }
-function activeJoints(model, res) { return (model.joints || []).filter(function (j) { return j.when == null || parse(String(j.when)).run(res.params); }); }
+function activeJoints(model, res) {
+  /* `each: true` — îmbinarea se repetă pentru fiecare pereche `<through>_i` ↔ `<stopped>_i` a două grupuri `distribute` (sertarul i cu fundul i) */
+  var out = []; (model.joints || []).forEach(function (j) {
+    if (j.when != null && !parse(String(j.when)).run(res.params)) return;
+    if (!j.each) { out.push(j); return; }
+    res.panels.forEach(function (g) { var m = new RegExp("^" + j.through + "_(\\d+)$").exec(g.id); if (m) { var q = {}; for (var k in j) q[k] = j[k]; q.each = false; q.through = g.id; q.stopped = j.stopped + "_" + m[1]; out.push(q); } });
+  }); return out;
+}
 /* ---- îmbinări cu feronerie (spec § 3.1: dowel / confirmat / lamello / minifix) ----
    O îmbinare `butt` cu `fix` declară ce prinde: panoul `stopped` (E) vine cu muchia pe fața panoului `through` (F).
    Axele, muchia, intervalul și pozițiile se derivă din geometrie, la fel ca în `joint()` din ebanist-ops.js (aceleași cote, aceleași reguli);

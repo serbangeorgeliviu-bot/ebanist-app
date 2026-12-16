@@ -88,6 +88,39 @@ function slopeX() {
   m.joints = m.joints.filter(function (j) { return !(j.type === "butt" && j.stopped === "top"); });
   return m;
 }
-var API = { EBPGraphPresets: { withFix: withFix, cabinet_slope_x: slopeX, cabinet_in_cava: inCava,  cabinet_incassato: function () { return basic("incassato"); }, cabinet_applicato: function () { return basic("applicato"); } } };
+/* uși pe corp (deriveCarcass, D-37): lățimea = (W − 2·reveal − (n−1)·gap_ante)/n, înălțimea = H − h_zoccolo − gap_inf − gap_sup; în planul din față (z de la D) */
+function withDoors(m) {
+  var P = m.parameters;
+  P.n_ante = { value: 2, integer: true, min: 1, max: 6 }; P.reveal = { value: 3, min: 0, max: 20 }; P.gap_ante = { value: 4, min: 0, max: 20 };
+  P.gap_inf = { value: 3, min: 0, max: 30 }; P.gap_sup = { value: 3, min: 0, max: 30 }; P.t_front = { expr: "t_fianco" };
+  /* deriveCarcass rotunjește ușa la 1 mm (mm()), iar distinta veche poartă valoarea rotunjită: paritatea cere aceeași rotunjire */
+  P.anta_W = { expr: "round((W - 2 * reveal - (n_ante - 1) * gap_ante) / n_ante)" }; P.anta_H = { expr: "round(H - h_zoccolo - gap_inf - gap_sup)" };
+  m.features.push({ type: "distribute", id: "door", role: "frontale", count: "n_ante", axis: "x", mode: "fixed_gap", gap: "gap_ante", between: ["reveal", "W - reveal"], thickness: "anta_W",
+    template: { normal: "z", u: "y", v: "x", y: { lo: "h_zoccolo + gap_inf", len: "anta_H" }, z: { lo: "D", len: "t_front" } } });
+  return m;
+}
+/* sertare cu cassa din lemn: fronturi egale puse unul peste altul (rost drw_gap), cassa la drw_lift de marginea de jos a frontului, fundul din drw_bot;
+   NL (lungimea glisierei) și spațiul din spate vin din catalogul de glisiere, deci sunt parametri, nu formule */
+function withDrawers(m) {
+  var P = m.parameters;
+  P.n_cass = { value: 3, integer: true, min: 1, max: 8 }; P.drw_h = { value: 200, min: 60, max: 3000 }; P.drw_gap = { value: 3, min: 0, max: 20 }; P.drw_lift = { value: 22, min: 0, max: 60 };
+  P.drw_ded = { value: 42, min: 0, max: 400 }; P.drw_nl = { value: 550, min: 100, max: 1200 }; P.drw_rear = { value: 20, min: 0, max: 100 }; P.drw_bot = { value: 5, min: 2, max: 20 };
+  P.reveal = P.reveal || { value: 2, min: 0, max: 20 }; P.t_front = P.t_front || { expr: "t_fianco" };
+  P.drw_y0 = { expr: "h_zoccolo + 2" }; P.drw_side_h = { expr: "max(70, round(drw_h - 45))" }; P.drw_z1 = { expr: "D - drw_rear" };
+  P.drw_bx0 = { expr: "t_fianco + drw_ded / 2" }; P.drw_bx1 = { expr: "W - t_fianco - drw_ded / 2" };
+  var stack = function (id, role, tpl, t0, th) { return { type: "distribute", id: id, role: role, count: "n_cass", axis: "y", mode: "fixed_gap", gap: "drw_gap", pitch: "drw_h + drw_gap", between: [t0, "H"], thickness: th, template: tpl }; };
+  var by0 = "drw_y0 + drw_lift";
+  m.features.push(
+    stack("dfront", "cassetto_frontale", { normal: "z", u: "x", v: "y", x: { lo: "reveal", hi: "W - reveal" }, z: { lo: "D", len: "t_front" } }, "drw_y0", "drw_h"),
+    stack("dside_l", "cassetto_fianco", { normal: "x", u: "z", v: "y", x: { lo: "drw_bx0", len: "t_fianco" }, z: { lo: "drw_z1 - drw_nl", hi: "drw_z1" } }, by0, "drw_side_h"),
+    stack("dside_r", "cassetto_fianco", { normal: "x", u: "z", v: "y", x: { hi: "drw_bx1", len: "t_fianco" }, z: { lo: "drw_z1 - drw_nl", hi: "drw_z1" } }, by0, "drw_side_h"),
+    stack("dbox_f", "cassetto_fianco", { normal: "z", u: "x", v: "y", x: { lo: "drw_bx0 + t_fianco", hi: "drw_bx1 - t_fianco" }, z: { hi: "drw_z1", len: "t_fianco" } }, by0, "drw_side_h"),
+    stack("dbox_b", "cassetto_fianco", { normal: "z", u: "x", v: "y", x: { lo: "drw_bx0 + t_fianco", hi: "drw_bx1 - t_fianco" }, z: { lo: "drw_z1 - drw_nl", len: "t_fianco" } }, by0, "drw_side_h"),
+    stack("dbottom", "cassetto_fondo", { normal: "y", u: "x", v: "z", x: { lo: "drw_bx0 + t_fianco", hi: "drw_bx1 - t_fianco" }, z: { lo: "drw_z1 - drw_nl + 10", len: "drw_nl - 20" } }, by0, "drw_bot"));
+  /* fundul intră în canalul feței și al spatelui casetei */
+  (m.joints = m.joints || []).push({ type: "embed", each: true, through: "dbox_f", stopped: "dbottom" }, { type: "embed", each: true, through: "dbox_b", stopped: "dbottom" });
+  return m;
+}
+var API = { EBPGraphPresets: { withFix: withFix, withDoors: withDoors, withDrawers: withDrawers, cabinet_slope_x: slopeX, cabinet_in_cava: inCava,  cabinet_incassato: function () { return basic("incassato"); }, cabinet_applicato: function () { return basic("applicato"); } } };
 for (var k in API) root[k] = API[k];
 })(typeof globalThis !== "undefined" ? globalThis : this);
