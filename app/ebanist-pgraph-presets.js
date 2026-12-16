@@ -52,6 +52,15 @@ function inCava() {
   ["side_l", "side_r", "bottom", "top"].forEach(function (id) { m.joints.push({ type: "dado", through: id, stopped: "back", depth: "nut_d" }); });
   return m;
 }
-var API = { EBPGraphPresets: { cabinet_in_cava: inCava,  cabinet_incassato: function () { return basic("incassato"); }, cabinet_applicato: function () { return basic("applicato"); } } };
+/* prinde bază și tavan de laterale cu feroneria aleasă (`fix`: confirmat | dowel | lamello | minifix); ca în motorul vechi, soclul nu se prinde cu feronerie,
+   excentricul stă pe fața ascunsă (bază dedesubt, tavan deasupra) */
+function withFix(m, fix, data) {
+  m.joints.forEach(function (j) {
+    if (j.type !== "butt" || (j.stopped !== "bottom" && j.stopped !== "top")) return;
+    j.fix = fix; j.camSide = j.stopped === "top" ? 1 : -1; if (data) j.data = data;
+  });
+  return m;
+}
+var API = { EBPGraphPresets: { withFix: withFix, cabinet_in_cava: inCava,  cabinet_incassato: function () { return basic("incassato"); }, cabinet_applicato: function () { return basic("applicato"); } } };
 for (var k in API) root[k] = API[k];
 })(typeof globalThis !== "undefined" ? globalThis : this);

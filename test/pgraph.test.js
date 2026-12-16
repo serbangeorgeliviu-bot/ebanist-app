@@ -166,3 +166,69 @@ test("dado: adâncimea declarată trebuie să se potrivească; canalul nu străp
 test("dado: schimbi grosimea laterală și canalul urmează singur (spatele rămâne la nut_d în fiecare)", () => {
   for (const t of [16, 19, 25]) { const o = G.evaluate(PR.cabinet_in_cava(), { t_fianco: t }); assert.deepEqual(o.errors, []); assert.ok(o.ops.every(x => near(x.depth, 8))); }
 });
+
+/* ---- îmbinări cu feronerie: paritate cu `joint()` din ebanist-ops.js (poziții în lume, diametre, adâncimi) ---- */
+function oldHoles(cfg, t, conn) {
+  const o = old({ ...cfg, hwSel: { conn } }, t), out = [];
+  const JT = new Set(["confirmat", "tassello", "minifix", "biscuit"]), isJ = {}; o.ops.hw.forEach(h => { if (JT.has(h.type)) isJ[h.id] = 1; });
+  o.ops.pieces.forEach(p => p.operations.forEach(x => { if (x.hw && isJ[x.hw] && x._w && (x.type === "drill" || x.type === "slot")) out.push({ role: p.role, type: x.type, w: x._w, ax: x._ax, side: x._side, dia: x.dia, depth: x.depth, note: x.note, hw: x.hw }); }));
+  return { out, hw: o.ops.hw };
+}
+const sig = (r, w, ax, side, dia, depth, note) => [r, w.map(v => Math.round(v * 10)).join(","), ax, side, Math.round((dia || 0) * 10), Math.round((depth || 0) * 10), note].join("|");
+function fixParity(cfg, t, fix, conn, data) {
+  const o = oldHoles(cfg, t, conn), Gd = old(cfg, t).G;
+  const params = { W: cfg.L, H: cfg.H, D: cfg.P, t_fianco: t, t_back: 3, h_zoccolo: cfg.plinth, n_ripiani: cfg.shelves, setback_ripiano: Gd.in.setback_ripiano, clearance_ripiano: Gd.in.clearance_ripiano, setback_zoccolo: Gd.in.setback_zoccolo, nut_d: Gd.in.nut_d, nut_off: Gd.in.nut_off };
+  const out = G.evaluate(PR.withFix(PR.cabinet_in_cava(), fix, data), params);
+  assert.deepEqual(out.errors, [], JSON.stringify(out.errors));
+  const role = {}; out.result.panels.forEach(p => role[p.id] = p.role === "fianco" ? "fianco" : p.role);
+  const mine = out.ops.filter(x => x.type === "drill" || x.type === "slot").map(x => sig(role[x.piece], x.w, x.ax, x.side, x.type === "drill" ? x.dia : x.thk, x.type === "drill" ? x.depth : x.depth, x.note));
+  const theirs = o.out.map(x => sig(x.role, x.w, x.ax, x.side, x.type === "drill" ? x.dia : x.thk, x.depth, x.note));
+  return { mine: mine.sort(), theirs: theirs.sort(), out, o };
+}
+test("confirmat: aceleași găuri ca în motorul vechi (poziții, diametre, adâncimi), pe o grilă de configurații", () => {
+  let n = 0;
+  for (const L of [450, 800, 1200]) for (const t of [16, 18, 25]) for (const P of [350, 600]) {
+    const r = fixParity({ ...CAVA, L, P, shelves: n % 3 }, t, "confirmat", "gen_confirmat"); n++;
+    assert.ok(r.theirs.length > 0, "motorul vechi nu a produs găuri");
+    assert.deepEqual(r.mine, r.theirs);
+  }
+});
+test("dowel/tassello: aceleași găuri ca în motorul vechi", () => {
+  for (const L of [450, 1000]) for (const t of [18, 19]) for (const P of [150, 350, 600]) {
+    const r = fixParity({ ...CAVA, L, P }, t, "dowel", "gen_dowel"); assert.deepEqual(r.mine, r.theirs); assert.ok(r.theirs.length > 0);
+  }
+});
+test("minifix: pivot, tijă, excentric și tasel ca în motorul vechi (inclusiv traversa îngustă)", () => {
+  for (const L of [450, 1000]) for (const t of [16, 19]) for (const P of [120, 200, 600, 900]) {
+    const r = fixParity({ ...CAVA, L, P }, t, "minifix", "haf_minifix"); assert.deepEqual(r.mine, r.theirs); assert.ok(r.theirs.length > 0);
+  }
+});
+test("lamello: canalele (lungime, grosime, adâncime, număr) și pozițiile instanțelor ca în motorul vechi", () => {
+  for (const L of [450, 1000]) for (const P of [200, 600]) {
+    const cfg = { ...CAVA, L, P }, o = old({ ...cfg, hwSel: { conn: "gen_biscuit" } }, 18), Gd = o.G;
+    const params = { W: L, H: cfg.H, D: P, t_fianco: 18, t_back: 3, h_zoccolo: cfg.plinth, n_ripiani: cfg.shelves, setback_ripiano: Gd.in.setback_ripiano, clearance_ripiano: Gd.in.clearance_ripiano, setback_zoccolo: Gd.in.setback_zoccolo, nut_d: Gd.in.nut_d, nut_off: Gd.in.nut_off };
+    const out = G.evaluate(PR.withFix(PR.cabinet_in_cava(), "lamello"), params); assert.deepEqual(out.errors, []);
+    const role = {}; out.result.panels.forEach(p => role[p.id] = p.role);
+    const oldSlots = [], oldHw = o.ops.hw.filter(h => h.type === "biscuit").map(h => h.w.map(v => Math.round(v * 10)).join(",")).sort();
+    o.ops.pieces.forEach(p => p.operations.filter(x => x.type === "slot").forEach(x => oldSlots.push([p.role, x.len, x.thk, x.depth, x.note].join("|"))));
+    const mine = out.ops.filter(x => x.type === "slot").map(x => [role[x.piece], x.len, x.thk, x.depth, x.note].join("|")).sort();
+    assert.ok(oldSlots.length > 0); assert.deepEqual(mine, oldSlots.sort());
+    assert.deepEqual(out.hw.filter(h => h.type === "biscuit").map(h => h.w.map(v => Math.round(v * 10)).join(",")).sort(), oldHw);
+  }
+});
+test("cotele îmbinărilor din motorul nou = HW_DRILL.joints din cel vechi (nu pot diverge)", () => {
+  const H = S.HW_DRILL || (S.eval && S.eval("HW_DRILL")); assert.ok(H, "HW_DRILL");
+  const D = G.JOINT_DATA;
+  for (const k of ["through_dia", "pilot_dia", "pilot_depth", "end", "mid_over"]) assert.equal(D.confirmat[k], H.joints.confirmat[k], k);
+  for (const k of ["dia", "len", "face_depth", "end", "pitch"]) assert.equal(D.dowel[k], H.joints.dowel[k], k);
+  for (const k of ["len", "thk", "depth", "depth_face", "end", "pitch"]) assert.equal(D.biscuit[k], H.joints.biscuit[k], k);
+  for (const k of ["cam_dia", "cam_depth_16", "cam_depth_19", "cam_dist", "bolt_dia", "bolt_depth", "shank_dia", "end_dist", "mid_over"]) assert.equal(D.minifix[k], H.minifix[k], k);
+  assert.equal(D.minifix.dowel_offset, H.dowel.offset);
+});
+test("îmbinări: erori pentru fix necunoscut, panouri paralele și îmbinare fără contact", () => {
+  const m = PR.withFix(PR.cabinet_in_cava(), "nu_exista"); assert.ok(G.evaluate(m, {}).errors.some(e => e.code === "fix_unknown"));
+  const m2 = PR.cabinet_in_cava(); m2.joints.push({ type: "butt", through: "bottom", stopped: "top", fix: "dowel" });
+  assert.ok(G.evaluate(m2, {}).errors.some(e => e.code === "fix_axes"));
+  const m3 = PR.cabinet_in_cava(); m3.joints.push({ type: "butt", through: "side_l", stopped: "side_r", fix: "dowel" });
+  assert.ok(G.evaluate(m3, {}).errors.some(e => e.code === "fix_axes" || e.code === "joint_gap"));
+});

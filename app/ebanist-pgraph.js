@@ -206,11 +206,93 @@ function validate(res, joints, tol) {
   return errs;
 }
 function activeJoints(model, res) { return (model.joints || []).filter(function (j) { return j.when == null || parse(String(j.when)).run(res.params); }); }
+/* ---- îmbinări cu feronerie (spec § 3.1: dowel / confirmat / lamello / minifix) ----
+   O îmbinare `butt` cu `fix` declară ce prinde: panoul `stopped` (E) vine cu muchia pe fața panoului `through` (F).
+   Axele, muchia, intervalul și pozițiile se derivă din geometrie, la fel ca în `joint()` din ebanist-ops.js (aceleași cote, aceleași reguli);
+   cotele de mai jos sunt cele din HW_DRILL.joints (generice, `verificat:false` în general; testul de paritate le ține identice cu cele vechi). */
+var JOINT_DATA = {
+  confirmat: { through_dia: 7, pilot_dia: 5, pilot_depth: 50, end: 50, mid_over: 700 },
+  dowel: { dia: 8, len: 35, face_depth: 12, end: 50, pitch: 128 },
+  biscuit: { len: 56, thk: 4, depth: 12.5, depth_face: 12.5, end: 60, pitch: 200 },
+  minifix: { cam_dia: 15, cam_depth_19: 13.5, cam_depth_16: 12.5, cam_dist: 34, bolt_dia: 5, bolt_depth: 11, shank_dia: 8, end_dist: 50, mid_over: 700, dowel_dia: 8, dowel_len: 35, dowel_face: 12, dowel_offset: 32 } };
+var FIX_ALIAS = { lamello: "biscuit", lamella: "biscuit", tassello: "dowel", dorn: "dowel" };
+function evenPos(a, b, end, pitch, minSpan) {
+  var span = b - a; if (span < 2 * end + (minSpan || 30)) return [(a + b) / 2];
+  var n = Math.max(2, Math.ceil((span - 2 * end) / pitch) + 1), o = [];
+  for (var i = 0; i < n; i++) o.push(a + end + (span - 2 * end) * i / (n - 1)); return o;
+}
+function endPos(a, b, end, over) { var span = b - a; if (span < 2 * end + 30) return [(a + b) / 2]; var o = [b - end]; if (span > over) o.push((a + b) / 2); o.push(a + end); return o; }
+function fastenerOps(res, joints) {
+  var by = {}, ops = [], hw = [], errs = []; res.panels.forEach(function (g) { by[g.id] = g; });
+  (joints || []).forEach(function (j, n) {
+    if (j.type !== "butt" || !j.fix) return;
+    var kind = FIX_ALIAS[j.fix] || j.fix;
+    if (!JOINT_DATA[kind]) { errs.push({ code: "fix_unknown", fix: j.fix }); return; }
+    var F = by[j.through], E = by[j.stopped]; if (!F || !E) { errs.push({ code: "joint_unknown", joint: j }); return; }
+    var fa = AX.indexOf(F.normal), ca = AX.indexOf(E.normal), eAx = fa, camAx = ca;
+    if (ca === fa) { errs.push({ code: "fix_axes", through: j.through, stopped: j.stopped }); return; }
+    var sAx = 3 - fa - ca, a = AX[eAx], eSide = 0;
+    if (Math.abs(E.box[a][1] - F.box[a][0]) <= 0.6) eSide = 1; else if (Math.abs(E.box[a][0] - F.box[a][1]) <= 0.6) eSide = -1;
+    if (!eSide) { errs.push({ code: "joint_gap", through: j.through, stopped: j.stopped }); return; }
+    var sa = AX[sAx], lo = Math.max(E.box[sa][0], F.box[sa][0]), hi = Math.min(E.box[sa][1], F.box[sa][1]);
+    if (hi - lo < 20) { errs.push({ code: "fix_span", through: j.through, stopped: j.stopped, span: hi - lo }); return; }
+    var J = Object.assign({}, JOINT_DATA[kind], j.data || {}), edge = eSide > 0 ? E.box[a][1] : E.box[a][0];
+    var ca2 = AX[camAx], mid = (E.box[ca2][0] + E.box[ca2][1]) / 2, T = E.box[ca2][1] - E.box[ca2][0], Fext = F.box[a][1] - F.box[a][0];
+    var camSide = j.camSide != null ? j.camSide : -1;
+    var P = function (s) { var p = [0, 0, 0]; p[eAx] = edge; p[camAx] = mid; p[sAx] = s; return p; };
+    var drill = function (piece, ax, side, w, dia, depth, id, note, through) { ops.push({ n: n, type: "drill", piece: piece, ax: ax, side: side, w: w.slice(), dia: dia, depth: through ? Fext : depth, through: !!through, hw: id, note: note }); };
+    var slot = function (piece, ax, side, w, len, thk, depth, id, note) { ops.push({ n: n, type: "slot", piece: piece, ax: ax, side: side, w: w.slice(), la: sAx, len: len, thk: thk, depth: depth, hw: id, note: note }); };
+    var inst = function (id, type, note, w, extra) { var o = { id: id, type: type, piece: E.id, against: F.id, w: w, eAx: eAx, eSide: eSide, sAx: sAx, camAx: camAx, note: note }; for (var k in (extra || {})) o[k] = extra[k]; hw.push(o); };
+    if (kind === "confirmat") {
+      endPos(lo, hi, J.end, J.mid_over).forEach(function (s) {
+        var id = "hw_" + hw.length, p = P(s);
+        drill(F.id, eAx, eSide, p, J.through_dia, 0, id, "confirmat", true);
+        drill(E.id, eAx, eSide, p, J.pilot_dia, J.pilot_depth, id, "pilot confirmat");
+        inst(id, "confirmat", "Confirmat 7×50", p);
+      });
+    } else if (kind === "dowel") {
+      evenPos(lo, hi, J.end, J.pitch, 30).forEach(function (s) {
+        var id = "hw_" + hw.length, p = P(s);
+        drill(F.id, eAx, -eSide, p, J.dia, J.face_depth, id, "tassello");
+        drill(E.id, eAx, eSide, p, J.dia, J.len - J.face_depth, id, "tassello");
+        inst(id, "tassello", "Tassello Ø8×35", p);
+      });
+    } else if (kind === "biscuit") {
+      evenPos(lo, hi, J.end, J.pitch, Math.max(J.len, J.len_face || 0)).forEach(function (s) {
+        var id = "hw_" + hw.length, p = P(s);
+        slot(F.id, eAx, -eSide, p, J.len_face || J.len, J.thk, J.depth_face, id, "canal lamella");
+        slot(E.id, eAx, eSide, p, J.len, J.thk, J.depth, id, "canal lamella");
+        inst(id, "biscuit", "Lamello #20", p);
+      });
+    } else {   /* minifix: pivot în fața lui F, tijă în muchia lui E, excentric pe fața lui E, tasel spre centrul îmbinării */
+      var camD = T >= 19 ? J.cam_depth_19 : J.cam_depth_16, span = hi - lo, pos;
+      if (span < 2 * J.end_dist + 30) pos = [(lo + hi) / 2]; else { pos = [hi - J.end_dist]; if (span > J.mid_over) pos.push((lo + hi) / 2); pos.push(lo + J.end_dist); }
+      var c = (lo + hi) / 2, dAt = [];
+      pos.forEach(function (s) {
+        var id = "hw_" + hw.length, p = P(s);
+        drill(F.id, eAx, -eSide, p, J.bolt_dia, J.bolt_depth, id, "perno minifix");
+        drill(E.id, eAx, eSide, p, J.shank_dia, J.cam_dist, id, "gambo minifix");
+        var cam = p.slice(); cam[eAx] = edge - eSide * J.cam_dist; cam[camAx] = camSide > 0 ? E.box[ca2][1] : E.box[ca2][0];
+        drill(E.id, camAx, camSide, cam, J.cam_dia, camD, id, "eccentrico minifix");
+        inst(id, "minifix", "Minifix 15 + perno", cam, { camSide: camSide });
+        var sd = s + (s > c ? -J.dowel_offset : J.dowel_offset);
+        if (sd <= lo + 8 || sd >= hi - 8) return;
+        if (dAt.some(function (z) { return Math.abs(z - sd) < J.dowel_dia + 2; })) return;
+        dAt.push(sd);
+        var did = "hw_" + hw.length, q = P(sd);
+        drill(F.id, eAx, -eSide, q, J.dowel_dia, J.dowel_face, did, "tassello");
+        drill(E.id, eAx, eSide, q, J.dowel_dia, J.dowel_len - J.dowel_face, did, "tassello");
+        inst(did, "tassello", "Tassello Ø8×35", q);
+      });
+    }
+  });
+  return { ops: ops, hw: hw, errors: errs };
+}
 function evaluate(model, overrides) {
-  var res = build(model, overrides), J = activeJoints(model, res), d = dadoOps(res, J);
-  return { result: res, rows: rows(res), ops: d.ops, errors: validate(res, J).concat(d.errors) };
+  var res = build(model, overrides), J = activeJoints(model, res), d = dadoOps(res, J), f = fastenerOps(res, J);
+  return { result: res, rows: rows(res), ops: d.ops.concat(f.ops), hw: f.hw, errors: validate(res, J).concat(d.errors, f.errors) };
 }
 
-var API = { EBPGraph: { parse: parse, resolveParams: resolveParams, build: build, rows: rows, validate: validate, dadoOps: dadoOps, evaluate: evaluate } };
+var API = { EBPGraph: { parse: parse, resolveParams: resolveParams, build: build, rows: rows, validate: validate, dadoOps: dadoOps, fastenerOps: fastenerOps, JOINT_DATA: JOINT_DATA, evaluate: evaluate } };
 for (var k in API) root[k] = API[k];
 })(typeof globalThis !== "undefined" ? globalThis : this);
