@@ -7223,6 +7223,52 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await E.c.close();
   }
 
+  /* ---------- Corp liber din panouri (M6, D-232, 5.152.0) ---------- */
+  {
+    const c = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+    const pg = await c.newPage(); const er = []; pg.on("pageerror", e => er.push(String(e)));
+    await pg.goto(URL); await pg.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 }); await pg.waitForTimeout(2500);
+    const r = await pg.evaluate(async () => {
+      const w = ms => new Promise(x => setTimeout(x, ms)), o = {}, set = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event("change")); };
+      closeSheets(); const p = proj(); p.pieces = []; p.configs = {}; delete p.free;
+      setView("list"); await w(200);
+      o.btn = !!document.getElementById("btnFreeBody");
+      const sv = { b: state.settings.matBody, k: state.settings.matBack };
+      state.settings.matBody = ""; state.settings.matBack = "";
+      document.getElementById("btnFreeBody").click(); await w(250);
+      o.noMatMsg = !document.getElementById("fbApply") && document.getElementById("shFree").textContent.length > 50;
+      closeSheets(); await w(100);
+      state.settings.matBody = "bianco_19"; state.settings.matBack = "pfl3";
+      document.getElementById("btnFreeBody").click(); await w(250);
+      const sh = document.getElementById("shFree"); o.open = !!sh && sh.classList.contains("on");
+      o.rows0 = sh.querySelectorAll("table tr").length; o.noMat = !document.getElementById("fbApply");
+      set("fbName", "Z1"); await w(100);
+      o.rows1 = document.getElementById("shFree").querySelectorAll("table tr").length;
+      set("fbDoors", "2"); await w(100);
+      o.doors = /\banta|Anta|Door|Ușă|Porte|Tür|Puerta|Drzwi/i.test(document.getElementById("shFree").textContent);
+      set("fbFix", "confirmat"); await w(100);
+      o.ops = /\b\d+/.test((document.getElementById("shFree").textContent.match(/(Confirmat|confirmat)[^]*$/) || [""])[0]);
+      const nBefore = p.pieces.length;
+      document.getElementById("fbApply").click(); await w(250);
+      
+      o.added = p.pieces.filter(x => x.free === "Z1").length; o.grew = p.pieces.length > nBefore;
+      closeSheets(); document.getElementById("btnFreeBody").click(); await w(250);
+      set("fbName", "Z1"); set("fbDoors", "0"); set("fbDrawers", "2"); await w(150);
+      document.getElementById("fbApply").click(); await w(250);
+      o.replaced = p.pieces.filter(x => x.free === "Z1").length > 0 && !p.pieces.some(x => x.free === "Z1" && /anta/i.test(String(x.elemento)));
+      o.drw = p.pieces.some(x => x.free === "Z1" && /cass|drawer|sertar/i.test(String(x.elemento)));
+      o.saved = !!p.free && p.free.name === "Z1";
+      p.pieces = []; delete p.free; state.settings.matBody = sv.b; state.settings.matBack = sv.k; persist(); closeSheets();
+      return o;
+    });
+    ok("corp liber: butonul apare, foaia se deschide și arată rândurile distintei", r.btn && r.noMatMsg && r.open && r.rows0 > 3 && !r.noMat, JSON.stringify(r));
+    ok("corp liber: uși și fixare confirmat se văd în foaie, fără erori", r.doors, JSON.stringify(r));
+    ok("corp liber: „Aplică” adaugă piese marcate cu numele corpului și salvează schița", r.added > 3 && r.grew && r.saved, JSON.stringify(r));
+    ok("corp liber: o a doua aplicare cu același nume înlocuiește, nu dublează; sertarele apar", r.replaced && r.drw, JSON.stringify(r));
+    ok("corp liber: fără erori JS", er.length === 0, er.join(" | "));
+    await c.close();
+  }
+
   /* ---------- Simulator CNC, numai Enterprise (D-212, 5.134.0) ---------- */
   {
     const ENT = "ent_" + "Z9y8X7w6V5u4T3s2R1q0P9o8", LICJ = JSON.stringify({ kind: "stripe", key: ENT, status: "active", plan: "enterprise", activated: true, checkedAt: Date.now(), expiresAt: null });

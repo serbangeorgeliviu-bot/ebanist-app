@@ -15,7 +15,8 @@ function ensureSheet(id) {
 }
 function mats() {
   var S = (state && state.settings) || {}, mB = S.matBody ? matById(S.matBody) : null, mK = S.matBack ? matById(S.matBack) : null, mF = S.matFront ? matById(S.matFront) : null;
-  return { body: mB, back: mK, front: mF, t: mB && +mB.spessore > 0 ? +mB.spessore : 0, b: mK && +mK.spessore > 0 ? +mK.spessore : 0 };
+  var th = function (m) { var v = m ? +(m.th > 0 ? m.th : m.spessore) : 0; return v > 0 ? v : 0; };   /* matById dă `th`; `spessore` e numai în JSON */
+  return { body: mB, back: mK, front: mF, t: th(mB), b: th(mK) };
 }
 var DEF = { name: "Corp liber", preset: "in_cava", W: 800, H: 2000, D: 500, h_zoccolo: 80, n_ripiani: 2, H0: 1800, H1: 2200, doors: 0, drawers: 0, fix: "" };
 function draft(p) { var d = Object.assign({}, DEF, p.free || {}); return d; }
