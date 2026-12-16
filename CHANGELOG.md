@@ -5,6 +5,17 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.149.0 — 16 decembrie 2026
+
+**Costuri reale pe stații, numai Enterprise (M4, D-229).**
+- În rezumatul de costuri, manopera se desparte în șapte stații (sezionatoare, bordatoare, freză, găurire, asamblare, vopsitorie, montaj), din cantitățile lucrării: coli, tăieturi, ml de cant, piese frezate/găurite, balamale, corpuri, m² de vopsit.
+- **Normele de timp și tarifele le introduce omul.** Nu există valori implicite (nu avem sursă oficială); „Completează cu valori de exemplu” pune estimări marcate `est`, numai la apăsare și cu confirmare.
+- Regie (maxim 500 %) și **marjă pe lucrare** (`p.marginPct`); fără Enterprise rămâne marja generală.
+- **Timpi reali** pe stație după lucrare → variație față de estimare; după 3 lucrări cu timpi reali, „Calibrează” propune factori pe stație (cu confirmare).
+- Fără profil de costuri sau fără Enterprise: devizul e cel de dinainte. Compararea furnizorilor nu e făcută încă.
+
+---
+
 ## 5.148.0 — 15 decembrie 2026
 
 **Stoc de plăci și resturi (M1, D-228).**

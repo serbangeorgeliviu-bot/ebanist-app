@@ -3472,6 +3472,8 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-survey.js"></script>
 <script src="./ebanist-nest.js"></script>
 <script src="./ebanist-stock.js"></script>
+<script src="./ebanist-costing.js"></script>
+<script src="./ebanist-costing-i18n.js"></script>
 <script src="./ebanist-sheet.js"></script>
 <script src="./ebanist-elab.js"></script>
 <script src="./ebanist-asm.js"></script>
@@ -4921,6 +4923,7 @@ function ts(key){ const v=(SURVEY_I18N[state.lang]||SURVEY_I18N.it)[key]; if(v!=
   /* bucătăria (D-143) își ține textele în `ebanist-kitchen-i18n.js` */
   const K=(typeof KITCHEN_I18N!=="undefined")?(KITCHEN_I18N[state.lang]||KITCHEN_I18N.it||{}):{}; if(K[key]) return K[key];
   const Vn=(typeof VANITY_I18N!=="undefined")?(VANITY_I18N[state.lang]||VANITY_I18N.it||{}):{}; if(Vn[key]) return Vn[key];
+  const Co=(typeof COST_I18N!=="undefined")?(COST_I18N[state.lang]||COST_I18N.it||{}):{}; if(Co[key]) return Co[key];
   const Cn=(typeof CNC_I18N!=="undefined")?(CNC_I18N[state.lang]||CNC_I18N.it||{}):{}; if(Cn[key]) return Cn[key];
   const Pr=(typeof PRESENT_I18N!=="undefined")?(PRESENT_I18N[state.lang]||PRESENT_I18N.it||{}):{}; return Pr[key]||key; }
 
@@ -6803,7 +6806,7 @@ document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",(
    nessuna parte si lascia il testo gia scritto nell'HTML, che e sempre meglio
    del nome della chiave davanti al cliente. */
 function tAny(k){
-  for(const D of [I18N,SURVEY_I18N,AUTH_I18N,AI_I18N,(typeof KITCHEN_I18N!=="undefined"?KITCHEN_I18N:{}),(typeof VANITY_I18N!=="undefined"?VANITY_I18N:{}),(typeof CNC_I18N!=="undefined"?CNC_I18N:{}),(typeof PRESENT_I18N!=="undefined"?PRESENT_I18N:{})]){
+  for(const D of [I18N,SURVEY_I18N,AUTH_I18N,AI_I18N,(typeof KITCHEN_I18N!=="undefined"?KITCHEN_I18N:{}),(typeof VANITY_I18N!=="undefined"?VANITY_I18N:{}),(typeof COST_I18N!=="undefined"?COST_I18N:{}),(typeof CNC_I18N!=="undefined"?CNC_I18N:{}),(typeof PRESENT_I18N!=="undefined"?PRESENT_I18N:{})]){
     const v=(D[state.lang]||{})[k]; if(v!==undefined) return v;
     const f=(D.it||{})[k];          if(f!==undefined) return f;
   }
@@ -7255,8 +7258,10 @@ function renderSummary(){
     ${!C.byPanel&&C.panelsNew>0?`<tr><td class="mini" style="padding-left:10px;color:var(--faint)">${esc(t("cBuyNote").replace("{n}",C.panelsNew))}</td><td class="n mini" style="color:var(--faint)">€ ${fmt(C.cWhole)}</td></tr>`:""}
     <tr><td>${esc(t("cEdge"))} — ${fmt(tot.edge,1)} ml × €${fmt(S.priceMl)}</td><td class="n">€ ${fmt(C.cEdge)}</td></tr>
     <tr><td>${esc(t("hardware"))}</td><td class="n">€ ${fmt(C.hwTot)}</td></tr>
-    ${C.cLabor>0?`<tr><td>${esc(t("cLabor"))}${C.hours>0?` ${fmt(C.hours,1)}h × €${fmt(C.hourly)}`:""}${S.labor>0?` + ${S.labor}%`:""}</td><td class="n">€ ${fmt(C.cLabor)}</td></tr>`:""}
+    ${C.cLaborBase>0?`<tr><td>${esc(t("cLabor"))}${C.hours>0?` ${fmt(C.hours,1)}h × €${fmt(C.hourly)}`:""}${S.labor>0?` + ${S.labor}%`:""}</td><td class="n">€ ${fmt(C.cLaborBase)}</td></tr>`:""}
+    ${(window.EBCostUI&&C.est)?EBCostUI.rows(C):""}
     <tr><td><b>${esc(t("cTotal"))}</b></td><td class="n"><b>€ ${fmt(C.netto)}</b></td></tr>`;
+  try{ if(window.EBCostUI) EBCostUI.after(p,C); }catch(e){}
 }
 
 /* ================= PIECE EDITOR ================= */
@@ -17680,6 +17685,35 @@ function panelUsage(p){
   }
   return (_puCache={k:key,v:out}).v;
 }
+/* cantitățile din lucrare pentru normele de timp (M4): coli și tăieturi din planul de tăiere (pe stocul de dinainte de înregistrare),
+   ml de cant, piese frezate/găurite din operații, balamale, corpuri, feronerie, m² de vopsit. Cache pe aceeași cheie ca `panelUsage`. */
+let _cqCache={k:"",v:null};
+function costQuantities(p){
+  const S=state.settings;
+  const key=JSON.stringify([p.id,p.pieces.map(x=>[x.lung,x.larg,x.pz,x.materiale,x.grain||0,x.bordo||"",x.modulo||"",x.elemento||"",scList(x).length,x.role||""]),
+                            S.kerf,S.panelL,S.panelW,stockBase(p),S.matOvr||{},S.matAdd||[],!!p.configs]);
+  if(_cqCache.k===key) return _cqCache.v;
+  const tot=computeTotals(p), q={panels:0,cuts:0,edgeMl:tot.edge,edgeMats:0,routePcs:0,drillPcs:0,hinges:0,pieces:0,modules:0,hwUnits:0,paintM2:0};
+  for(const k of Object.keys(tot.mats)){
+    const m=tot.mats[k]; if(/^accessorio/i.test(m.label)) continue;
+    const PN=panelFor(m.label), res=nest(m.pieces,PN.L,PN.W,S.kerf,stockFor(p,m.label));
+    q.panels+=res.panels.length; for(const pan of res.panels) q.cuts+=(pan.cuts||[]).length;
+  }
+  const mods=new Set(); let parts=null;
+  try{ parts=atSnapParts(p); }catch(e){}
+  for(const x of p.pieces){
+    if(isAccPiece(x)) continue;
+    const pz=+x.pz||1; q.pieces+=pz; mods.add(String(x.modulo||"").replace(/ [AB]$/,""));
+    const hi=hingeInfo(x); if(hi) q.hinges+=hi.n*pz;
+    const pc=parts&&parts.get(x);
+    if(scList(x).length||(pc&&fsHasRouter(pc))) q.routePcs+=pz;
+    if(hi||(pc&&fsHasHoles(pc))) q.drillPcs+=pz;
+  }
+  q.modules=mods.size;
+  try{ q.hwUnits=computeHardware(p,S).reduce((s2,i2)=>s2+(+i2.qty||0),0); }catch(e){}
+  try{ const hp=atDocHelpers(); q.edgeMats=EBAtelier.edgeGroups(p.pieces,hp).length; q.paintM2=EBAtelier.paintGroups(p.pieces,hp).reduce((s2,g)=>s2+g.area,0); }catch(e){}
+  return (_cqCache={k:key,v:q}).v;
+}
 function projectCosts(p){
   const S=state.settings, tot=computeTotals(p);
   const hw=computeHardware(p,S), hwTot=hw.reduce((s,i)=>s+i.tot,0);
@@ -17713,9 +17747,14 @@ function projectCosts(p){
   }
   const cEdge=tot.edge*S.priceMl;
   const hours=p.hours||0, hourly=S.hourly!=null?S.hourly:35;
-  const sub=cPanels+cEdge+hwTot, cLabor=sub*S.labor/100+hours*hourly, netto=sub+cLabor;
-  const prezzo=netto*(1+(S.margin||0)/100), ivaAmt=prezzo*(S.iva||0)/100;
-  return {tot,hw,hwTot,areaWaste,cPanels,cEdge,cLabor,hours,hourly,netto,prezzo,ivaAmt,
+  /* M4 (D-229): costuri reale, numai în planul Enterprise și numai cu un profil de norme completat; altfel costul e cel de dinainte */
+  const ent=entOn(), prof=ent?S.costProfile:null;
+  const est=(ent&&window.EBCost&&EBCost.isActive(prof))?EBCost.estimate(costQuantities(p),prof,hourly):null;
+  const cStations=est?est.total:0;
+  const sub=cPanels+cEdge+hwTot, cLaborBase=sub*S.labor/100+hours*hourly, cLabor=cLaborBase+cStations, netto=sub+cLabor;
+  const marginPct=(ent&&p.marginPct!=null&&p.marginPct!=="")?+p.marginPct:(S.margin||0);
+  const prezzo=netto*(1+marginPct/100), ivaAmt=prezzo*(S.iva||0)/100;
+  return {tot,hw,hwTot,areaWaste,cPanels,cEdge,cLabor,cLaborBase,cStations,est,marginPct,hours,hourly,netto,prezzo,ivaAmt,
           rows,byPanel,panelsNew,panelsStock,oversize,cWhole,missing};
 }
 function buildCsv(p){
@@ -17805,7 +17844,7 @@ $("btnProjectDup").addEventListener("click",()=>{
      aggirava aprendo un progetto e premendo «Duplica». */
   if(!gateNewProject()) return;
   const c=JSON.parse(JSON.stringify(src));
-  delete c.demo; delete c.showcase; delete c.site; delete c.stockBooked;   /* înregistrarea în stoc e a lucrării de origine (D-228) */
+  delete c.demo; delete c.showcase; delete c.site; delete c.stockBooked; delete c.actualMin;   /* înregistrarea în stoc e a lucrării de origine (D-228) */
      /* montajul și recepția semnată sunt ale șantierului de origine (D-192) */
   c.id=uid(); c.name=src.name+" "+t("copySuffix"); c.date=new Date().toISOString().slice(0,10);
   c.pieces.forEach(x=>{x.id=uid();x.done=0;});
@@ -22143,12 +22182,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.148.0"; /* APP_VER-MARKER */
+const APP_VER="5.149.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v344";
+const SW_CACHE="ebanist-v345";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
@@ -22332,6 +22371,7 @@ document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==
 <script src="./ebanist-site.js"></script>
 <script src="./ebanist-kitchen-ui.js"></script>
 <script src="./ebanist-vanity-ui.js"></script>
+<script src="./ebanist-costing-ui.js"></script>
 <script src="./ebanist-site-ui.js"></script>
 <script src="./ebanist-files-ui.js"></script>
 <script src="./ebanist-corner-ui.js"></script>

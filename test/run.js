@@ -7090,6 +7090,60 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await lctx.close();
   }
 
+  /* ---------- Costuri reale, numai Enterprise (M4, D-229, 5.149.0) ---------- */
+  {
+    const ENT = "ent_" + "Z9y8X7w6V5u4T3s2R1q0P9o8", LICJ = JSON.stringify({ kind: "stripe", key: ENT, status: "active", plan: "enterprise", activated: true, checkedAt: Date.now(), expiresAt: null });
+    const mk = async (lic) => {
+      const c = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      if (lic) await c.addInitScript(j => { try { localStorage.setItem("ebanist_lic", j); } catch (e) {} }, LICJ);
+      const pg = await c.newPage(); const er = []; pg.on("pageerror", e => er.push(String(e)));
+      await pg.route("**/api/pro", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, sub: ENT, status: "active", periodEnd: null, plan: "enterprise" }) }));
+      await pg.goto(URL); await pg.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 }); await pg.waitForTimeout(2500);
+      return { c, pg, er };
+    };
+    const E = await mk(true), pg = E.pg, o = {};
+    const r = await pg.evaluate(async () => {
+      const w = ms => new Promise(x => setTimeout(x, ms)), o = {};
+      closeSheets(); const p = proj(); p.pieces = []; p.configs = {}; delete p.marginPct; delete p.actualMin;
+      generateInto(p, { ...PRESETS.armadio, name: "Z" });
+      o.ent = entOn();
+      state.settings.costProfile = null; const C0 = projectCosts(p);
+      o.noProfile = C0.est === null && C0.cStations === 0;
+      state.settings.costProfile = { norms: { sawPanel: 5, sawCut: 1, edgeM: 2, asmPiece: 3, drillPc: 2 }, rates: { bordatrice: 60 } }; persist();
+      const C1 = projectCosts(p), q = costQuantities(p);
+      o.active = !!C1.est && C1.est.active; o.q = q;
+      o.sum = Math.abs((C1.netto - C0.netto) - C1.cStations) < 0.01 && C1.cStations > 0;
+      o.det = JSON.stringify(projectCosts(p).est) === JSON.stringify(C1.est);
+      o.edgeRate = (C1.est.stations.find(s => s.id === "bordatrice") || {}).rate === 60;
+      setView("summary"); await w(300); renderSummary();
+      o.extra = !!document.getElementById("costExtra") && !!document.getElementById("ccOpenBtn") && !!document.getElementById("ccActBtn");
+      o.rows = [...document.querySelectorAll("#costTable td")].some(td => /Bordatrice|Edge banding|Cantuire|Plaqueuse|Kantenanleimer|Okleiniarka|Canteadora/i.test(td.textContent));
+      const m = document.getElementById("ccMarginIn"); m.value = "50"; m.dispatchEvent(new Event("change")); await w(200);
+      const C2 = projectCosts(p); o.margin = p.marginPct === 50 && Math.abs(C2.prezzo - C2.netto * 1.5) < 0.01;
+      document.getElementById("ccOpenBtn").click(); await w(200);
+      o.sheet = !!document.getElementById("shCost") && document.getElementById("shCost").classList.contains("on") && document.querySelectorAll("#shCost input[id^=cc_n_]").length === 12;
+      document.getElementById("cc_n_sawCut").value = "2,5"; document.getElementById("cc_over").value = "10"; document.getElementById("ccSave").click(); await w(200);
+      const P = state.settings.costProfile; o.saved = P.norms.sawCut === 2.5 && P.norms.sawPanel === 5 && P.overhead === 10 && P.rates.bordatrice === 60;
+      p.actualMin = { sezionatrice: 120 }; renderSummary(); await w(100);
+      o.var = /120/.test(document.getElementById("costExtra").textContent);
+      o.over = projectCosts(p).est.overhead > 0;
+      /* fără Enterprise: costul de dinainte, marja generală */
+      licWrite(null); await w(200);
+      const C3 = projectCosts(p); o.down = C3.est === null && C3.cStations === 0 && C3.marginPct === (state.settings.margin || 0);
+      renderSummary(); o.gone = !document.getElementById("costExtra");
+      p.pieces = []; p.configs = {}; delete p.marginPct; delete p.actualMin; state.settings.costProfile = null; persist(); setView("projects");
+      return o;
+    });
+    ok("costuri M4: fără profil = costul de dinainte; cu profil se adaugă manopera pe stații (exact diferența)", r.ent && r.noProfile && r.active && r.sum && r.det, JSON.stringify(r));
+    ok("costuri M4: cantitățile vin din lucrare (coli, tăieturi, ml, piese, corpuri)", r.q.panels > 0 && r.q.cuts > 0 && r.q.pieces > 0 && r.q.modules >= 1 && r.q.edgeMl > 0);
+    ok("costuri M4: tariful propriu al stației se aplică; regia se adaugă", r.edgeRate && r.over);
+    ok("costuri M4: deviz cu rânduri pe stații, marjă pe lucrare, butoane", r.extra && r.rows && r.margin);
+    ok("costuri M4: ecranul de profil (12 norme) salvează cu virgulă zecimală; timpii reali apar ca variație", r.sheet && r.saved && r.var);
+    ok("costuri M4: fără Enterprise costul revine la cel de dinainte și ecranul dispare", r.down && r.gone);
+    ok("costuri M4: fără erori JS", E.er.length === 0, E.er.join(" | "));
+    await E.c.close();
+  }
+
   /* ---------- Simulator CNC, numai Enterprise (D-212, 5.134.0) ---------- */
   {
     const ENT = "ent_" + "Z9y8X7w6V5u4T3s2R1q0P9o8", LICJ = JSON.stringify({ kind: "stripe", key: ENT, status: "active", plan: "enterprise", activated: true, checkedAt: Date.now(), expiresAt: null });
