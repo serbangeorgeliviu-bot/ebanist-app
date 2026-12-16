@@ -111,7 +111,7 @@ function withDrawers(m) {
   var stack = function (id, role, tpl, t0, th) { return { type: "distribute", id: id, role: role, count: "n_cass", axis: "y", mode: "fixed_gap", gap: "drw_gap", pitch: "drw_h + drw_gap", between: [t0, "H"], thickness: th, template: tpl }; };
   var by0 = "drw_y0 + drw_lift";
   m.features.push(
-    stack("dfront", "cassetto_frontale", { normal: "z", u: "x", v: "y", x: { lo: "reveal", hi: "W - reveal" }, z: { lo: "D", len: "t_front" } }, "drw_y0", "drw_h"),
+    stack("dfront", "cassetto_frontale", { normal: "z", u: "y", v: "x", x: { lo: "reveal", hi: "W - reveal" }, z: { lo: "D", len: "t_front" } }, "drw_y0", "drw_h"),
     stack("dside_l", "cassetto_fianco", { normal: "x", u: "z", v: "y", x: { lo: "drw_bx0", len: "t_fianco" }, z: { lo: "drw_z1 - drw_nl", hi: "drw_z1" } }, by0, "drw_side_h"),
     stack("dside_r", "cassetto_fianco", { normal: "x", u: "z", v: "y", x: { hi: "drw_bx1", len: "t_fianco" }, z: { lo: "drw_z1 - drw_nl", hi: "drw_z1" } }, by0, "drw_side_h"),
     stack("dbox_f", "cassetto_fianco", { normal: "z", u: "x", v: "y", x: { lo: "drw_bx0 + t_fianco", hi: "drw_bx1 - t_fianco" }, z: { hi: "drw_z1", len: "t_fianco" } }, by0, "drw_side_h"),
