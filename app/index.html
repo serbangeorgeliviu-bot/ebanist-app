@@ -2459,6 +2459,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
       <span>—</span>
     </button>
     <button class="btn sm" id="btnRestLbl" style="display:none;margin:0 0 10px 6px" data-i="stkLabels">Etichete resturi</button>
+    <button class="btn sm" id="btnNestDxf" style="display:none;margin:0 0 10px 6px" data-i="nestDxf">DXF plan de tăiere</button>
     <div id="nestOut"></div>
   </section>
 
@@ -3474,6 +3475,7 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-stock.js"></script>
 <script src="./ebanist-costing.js"></script>
 <script src="./ebanist-costing-i18n.js"></script>
+<script src="./ebanist-jobdxf.js"></script>
 <script src="./ebanist-sheet.js"></script>
 <script src="./ebanist-elab.js"></script>
 <script src="./ebanist-asm.js"></script>
@@ -4484,6 +4486,13 @@ Object.assign(I18N.fr,{"bkKeysAsk": "Inclure aussi vos clés (assistant IA et Pr
 Object.assign(I18N.de,{"bkKeysAsk": "Sollen Ihre Schlüssel (KI-Assistent und Pro) in die Sicherung aufgenommen werden? Sie werden verschlüsselt gespeichert, mit einem Passwort, das Sie jetzt wählen. Ohne das Passwort lassen sich die Schlüssel nicht mehr lesen.", "bkKeysYes": "Ja, mit Passwort", "bkKeysNo": "Nein, ohne Schlüssel", "bkPwNew": "Wählen Sie ein Passwort für die Schlüssel (mindestens 6 Zeichen). Merken Sie es sich: Es lässt sich nicht wiederherstellen.", "bkPwAsk": "Diese Sicherung enthält verschlüsselte Schlüssel. Geben Sie das Passwort ein, um sie wiederherzustellen.", "bkPw1": "Passwort", "bkPw2": "Passwort wiederholen", "bkPwShort": "Das Passwort hat weniger als 6 Zeichen. Die Sicherung wird ohne Schlüssel erstellt.", "bkPwDiff": "Die Passwörter stimmen nicht überein. Die Sicherung wird ohne Schlüssel erstellt.", "bkPwBad": "Falsches Passwort.", "bkKeysFail": "Die Schlüssel konnten nicht verschlüsselt oder gelesen werden. Ihre Projekte sind nicht betroffen.", "bkKeysSkipped": "Die Schlüssel wurden nicht wiederhergestellt. Ihre Projekte wurden wiederhergestellt.", "bkKeysDone": "Schlüssel wiederhergestellt: {n}.", "bkKeysNone": "Die Schlüssel waren bereits auf diesem Gerät.", "bkLicFail": "Der Pro-Code konnte jetzt nicht aktiviert werden (kein Netz?). Sie können ihn unter Pro → Code aktivieren."});
 Object.assign(I18N.pl,{"bkKeysAsk": "Dołączyć do kopii zapasowej także klucze (asystent AI i Pro)? Zapisują się zaszyfrowane, hasłem, które wybierzesz teraz. Bez hasła kluczy nie da się już odczytać.", "bkKeysYes": "Tak, z hasłem", "bkKeysNo": "Nie, bez kluczy", "bkPwNew": "Wybierz hasło do kluczy (co najmniej 6 znaków). Zapamiętaj je: nie da się go odzyskać.", "bkPwAsk": "Ta kopia zawiera zaszyfrowane klucze. Wpisz hasło, aby je przywrócić.", "bkPw1": "Hasło", "bkPw2": "Powtórz hasło", "bkPwShort": "Hasło ma mniej niż 6 znaków. Kopia powstanie bez kluczy.", "bkPwDiff": "Hasła nie są takie same. Kopia powstanie bez kluczy.", "bkPwBad": "Nieprawidłowe hasło.", "bkKeysFail": "Nie udało się zaszyfrować ani odczytać kluczy. Projekty nie zostały naruszone.", "bkKeysSkipped": "Klucze nie zostały przywrócone. Projekty zostały przywrócone.", "bkKeysDone": "Przywrócone klucze: {n}.", "bkKeysNone": "Klucze były już na tym urządzeniu.", "bkLicFail": "Nie udało się teraz aktywować kodu Pro (brak sieci?). Możesz go aktywować w Pro → kod."});
 Object.assign(I18N.es,{"bkKeysAsk": "¿Incluir también las claves (asistente de IA y Pro) en la copia? Se guardan cifradas, con una contraseña que eliges ahora. Sin la contraseña, las claves ya no se pueden leer.", "bkKeysYes": "Sí, con contraseña", "bkKeysNo": "No, sin claves", "bkPwNew": "Elige una contraseña para las claves (mínimo 6 caracteres). Recuérdala: no se puede recuperar.", "bkPwAsk": "Esta copia contiene claves cifradas. Escribe la contraseña para restaurarlas.", "bkPw1": "Contraseña", "bkPw2": "Repite la contraseña", "bkPwShort": "La contraseña tiene menos de 6 caracteres. La copia se hace sin claves.", "bkPwDiff": "Las contraseñas no coinciden. La copia se hace sin claves.", "bkPwBad": "Contraseña incorrecta.", "bkKeysFail": "No se pudieron cifrar ni leer las claves. Tus proyectos no se ven afectados.", "bkKeysSkipped": "No se restauraron las claves. Tus proyectos se restauraron.", "bkKeysDone": "Claves restauradas: {n}.", "bkKeysNone": "Las claves ya estaban en este dispositivo.", "bkLicFail": "No se pudo activar ahora el código Pro (¿sin red?). Puedes activarlo en Pro → código."});
+Object.assign(I18N.it,{nestDxf:"DXF piano di taglio"});
+Object.assign(I18N.ro,{nestDxf:"DXF plan de tăiere"});
+Object.assign(I18N.en,{nestDxf:"Cutting plan DXF"});
+Object.assign(I18N.fr,{nestDxf:"DXF plan de débit"});
+Object.assign(I18N.de,{nestDxf:"DXF Zuschnittplan"});
+Object.assign(I18N.pl,{nestDxf:"DXF planu rozkroju"});
+Object.assign(I18N.es,{nestDxf:"DXF plan de corte"});
 Object.assign(I18N.it,{partDxf:"DXF a layer"});
 Object.assign(I18N.ro,{partDxf:"DXF pe straturi"});
 Object.assign(I18N.en,{partDxf:"Layered DXF"});
@@ -7154,7 +7163,7 @@ function renderNest(){
     out.appendChild(w);
     w.querySelector("#btnNestPro").onclick=()=>openPro("nest");
   }
-  nestLeftovers=leftovers;
+  nestLeftovers=leftovers; nestRunsLast=nestRuns;
   stockRefresh(p,nestRuns);
 }
 /* butonul „Închide lucrarea": trei stări — de înregistrat, înregistrat (apasă = anulează), lucrare schimbată (actualizează) */
@@ -7169,8 +7178,9 @@ function stockRefresh(p,runs){
   bl.classList.toggle("on",same);
   bl.querySelector("span").textContent=t(key).replace("{u}",u).replace("{n}",n);
   if(rl){ rl.style.display=(isPro()&&b&&(b.put||[]).length)?"":"none"; }
+  const dx=$("btnNestDxf"); if(dx) dx.style.display=(entOn()&&isPro()&&runs.some(r=>(r.panels||[]).length))?"":"none";
 }
-let nestLeftovers=[];
+let nestLeftovers=[], nestRunsLast=[];
 /* Il resto che vale la pena tenere (lato corto >= stockMin, la stessa soglia
    di «Aggiungi ritagli»): contornato in verde con la misura, non nella
    stessa campitura dello sfrido. */
@@ -16407,6 +16417,16 @@ $("btnLeft").addEventListener("click",()=>{
   persist(); renderStock(); renderNest();
   toast(t("stkDone").replace("{u}",u).replace("{n}",n)+(r.missing?" · "+t("stkMissing").replace("{n}",r.missing):""));
 });
+/* D-230 (M3): planul de tăiere al lucrării ca DXF — numai Enterprise; aceleași porți ca DXF-ul piesei */
+$("btnNestDxf").addEventListener("click",()=>{
+  const p=proj(); if(!p||!entOn()||!proGate("doc")) return;
+  if(typeof exportAllowed==="function"&&!exportAllowed()) return;
+  const txt=EBJobDxf.build(nestRunsLast,{lang:state.lang,ver:APP_VER,name:p.name||"",kerf:state.settings.kerf,stockMin:state.settings.stockMin,
+    label:r=>{const c=cutLW(r.ref); return `${fmtMm(c.L)}x${fmtMm(c.W)} ${elName(r.ref.elemento||"")}`;}});
+  if(!txt){ toast(t("noPieces")); return; }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([txt],{type:"application/dxf"}));
+  a.download=((p.name||"progetto")+"-taglio.dxf").replace(/[^\w.\-]+/g,"_"); a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+});
 $("btnRestLbl").addEventListener("click",()=>{
   const p=proj(); if(!p||!p.stockBooked) return;
   const items=(p.stockBooked.put||[]).map(a=>{
@@ -22182,12 +22202,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.149.0"; /* APP_VER-MARKER */
+const APP_VER="5.150.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v345";
+const SW_CACHE="ebanist-v346";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

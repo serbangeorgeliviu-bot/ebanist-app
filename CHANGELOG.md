@@ -5,6 +5,15 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.150.0 — 16 decembrie 2026
+
+**DXF pe lucrare: planul de tăiere, numai Enterprise (M3, D-230).**
+- În „Taglio”, butonul „DXF plan de tăiere” scoate un fișier DXF cu toată lucrarea: fiecare coală (`FOGLIO`) cu piesele (`PEZZI`) și etichetele lor (`TESTO`), resturile de păstrat (`RESTI`) și liniile de tăiere (`TAGLI`), un material pe rând, o coală pe poziție.
+- Cotele sunt cele ale planului de tăiere, nu se recalculează (cota de tăiat cu compensarea de cant, dacă opțiunea e activă). Mai trece prin aceleași porți ca DXF-ul piesei: Pro și controlul de export.
+- Logo-ul pe PDF-uri exista deja; șabloane de raport editabile și DXF cu elevații **nu sunt făcute**.
+
+---
+
 ## 5.149.0 — 16 decembrie 2026
 
 **Costuri reale pe stații, numai Enterprise (M4, D-229).**

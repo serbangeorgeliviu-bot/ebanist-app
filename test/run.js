@@ -7144,6 +7144,37 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await E.c.close();
   }
 
+  /* ---------- DXF pe lucrare, numai Enterprise (M3, D-230, 5.150.0) ---------- */
+  {
+    const ENT = "ent_" + "Z9y8X7w6V5u4T3s2R1q0P9o8", LICJ = JSON.stringify({ kind: "stripe", key: ENT, status: "active", plan: "enterprise", activated: true, checkedAt: Date.now(), expiresAt: null });
+    const mk = async (lic) => {
+      const c = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+      if (lic) await c.addInitScript(j => { try { localStorage.setItem("ebanist_lic", j); } catch (e) {} }, LICJ);
+      const pg = await c.newPage(); const er = []; pg.on("pageerror", e => er.push(String(e)));
+      await pg.route("**/api/pro", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, sub: ENT, status: "active", periodEnd: null, plan: "enterprise" }) }));
+      await pg.goto(URL); await pg.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 }); await pg.waitForTimeout(2500);
+      return { c, pg, er };
+    };
+    const prep = pg => pg.evaluate(async () => {
+      const w = ms => new Promise(x => setTimeout(x, ms)); closeSheets();
+      const p = proj(); p.pieces = []; p.configs = {}; generateInto(p, { ...PRESETS.armadio, name: "Z" });
+      setView("nest"); await w(300); renderNest(); await w(200);
+      return { vis: getComputedStyle(document.getElementById("btnNestDxf")).display !== "none", rects: nestRunsLast.reduce((n, r) => n + r.panels.reduce((m, q) => m + q.rects.length, 0), 0), sheets: nestRunsLast.reduce((n, r) => n + r.panels.length, 0) };
+    });
+    const E = await mk(true), o = await prep(E.pg);
+    const dl = E.pg.waitForEvent("download", { timeout: 8000 });
+    await E.pg.evaluate(() => document.getElementById("btnNestDxf").click());
+    const d = await dl, txt = fs.readFileSync(await d.path(), "utf8");
+    const pz = (txt.match(/POLYLINE\n8\nPEZZI\n/g) || []).length, fo = (txt.match(/POLYLINE\n8\nFOGLIO\n/g) || []).length;
+    ok("DXF lucrare M3: butonul apare cu Enterprise; fișierul are cât piese și cât coli are planul", o.vis && o.rects > 0 && pz === o.rects && fo === o.sheets && /\.dxf$/.test(d.suggestedFilename()), JSON.stringify([o, pz, fo, d.suggestedFilename()]));
+    ok("DXF lucrare: ASCII, se încheie cu EOF, are antetul și straturile", /^[\x00-\x7e\n]*$/.test(txt) && /EOF\n$/.test(txt) && /999\nEbanist /.test(txt) && /\nRESTI|\nTAGLI|\nTESTO/.test(txt), txt.slice(0, 120));
+    ok("DXF lucrare: fără erori JS", E.er.length === 0, E.er.join(" | "));
+    await E.c.close();
+    const F = await mk(false), of = await prep(F.pg);
+    ok("DXF lucrare: fără Enterprise butonul rămâne ascuns", of.vis === false, JSON.stringify(of));
+    await F.c.close();
+  }
+
   /* ---------- Simulator CNC, numai Enterprise (D-212, 5.134.0) ---------- */
   {
     const ENT = "ent_" + "Z9y8X7w6V5u4T3s2R1q0P9o8", LICJ = JSON.stringify({ kind: "stripe", key: ENT, status: "active", plan: "enterprise", activated: true, checkedAt: Date.now(), expiresAt: null });
