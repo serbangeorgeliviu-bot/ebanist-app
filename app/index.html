@@ -7672,7 +7672,12 @@ function paPrompt(){
   return EBPhotoAI.buildPrompt({kind:PA.kind,W:PA.W,H:PA.H,D:PA.D,place:PA.place,notes:PA.notes,
     langName:LANG_NAMES[state.lang]||"English",
     mats:matVisible().map(m=>{ const e=matById(m.id)||{}; return {id:m.id,label:(e.label||"")+" ("+e.th+" mm)"}; }),
+    wmats:paWorktopMats(),
     fields:paFields()});
+}
+/* materialele de blat din catalog (cele care nu sunt ascunse), pentru cererea AI și pentru verificare */
+function paWorktopMats(){
+  return matVisible().filter(m=>/^blat_/.test(m.id)).map(m=>{ const e=matById(m.id)||{}; return {id:m.id,label:(e.label||"")+" ("+e.th+" mm)"}; });
 }
 function paCopy(text){
   return (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text):Promise.reject()).catch(()=>{
@@ -7730,7 +7735,7 @@ function paCheck(){
   if(!PA.text.trim()){ toast(t("paEmpty")); return; }
   const x=EBPhotoAI.extractJson(PA.text);
   if(!x.ok) PA.parseErr=x;
-  else PA.res=EBPhotoAI.checkSpec(x.obj,{normCfg:(raw,warn)=>aiNormCfg(raw,warn),defaultWall:+PA.W||null});
+  else PA.res=EBPhotoAI.checkSpec(x.obj,{normCfg:(raw,warn)=>aiNormCfg(raw,warn),defaultWall:+PA.W||null,worktopIds:paWorktopMats().map(m=>m.id)});
   paOut();
 }
 async function paBuild(){
@@ -7763,6 +7768,17 @@ async function paBuild(){
       if(!nc) break;
       generateInto(p,Object.assign({},nc,{name:nm})); fixed++;
     }
+  }
+  /* blatul: același calcul ca în Cameră (wtCompute/wtApply): lungime din corpurile de pe perete, adâncime din cel mai ieșit front */
+  if(R.worktop){
+    try{
+      wtAdd();
+      const wt=(p.worktops||[]).slice(-1)[0];
+      if(wt){ wt.mat=R.worktop.mat;
+        /* blatul stă numai pe corpurile joase (sub 1100 mm); coloanele înalte nu-l poartă */
+        const low=wt.mods.filter(nm=>{ const c=p.configs[nm], l=layout()[nm]; return c&&l&&(+l.lift||0)+(+c.H||0)<=1100; }); if(low.length) wt.mods=low;
+        if(!wtApply(p,wt)){ errs.push((wt.err||[]).join(" ")||"worktop"); p.worktops.pop(); } }
+    }catch(e){ errs.push(String(e&&e.message||e)); }
   }
   persist(); closeSheets(); setView("list");
   toast(errs.length?errs[0]:t(fixed?"paBuiltFix":"paBuilt").replace("{n}",Object.keys(p.configs).length).replace("{p}",p.pieces.length).replace("{f}",fixed));
@@ -9753,10 +9769,12 @@ function buildCore(cfg){
             if(dHinge(cfg,i)) boxes[boxes.length-1].hinge=dHinge(cfg,i);
             bxRole="vetro"; bx(x+fr,x+aW-fr,aY0+fr,aY0+aH-fr,P+2,P+tA-2,"g"); }
         }else if(frameOk){
-          const tp=Math.min(+G.sp.schienale||8,tA-6), gv=2*SHAKER_GROOVE;
+          /* corp fără spate (back:0): G.sp.schienale e 0, dar panoul ușii își ia grosimea din materialul spatelui, nu din corp */
+          const pmat=matById(roleMatId(cfg,"schienale")), ptk=(+G.sp.schienale>0)?+G.sp.schienale:((pmat&&+pmat.th>0)?+pmat.th:8);
+          const tp=Math.min(ptk,tA-6), gv=2*SHAKER_GROOVE;
           add("Montante anta shaker"+hsfx,aH,fr,2*cfg.doors,"2L+2C",null,{role:"frontale"});
           add("Traversa anta shaker",aW-2*fr,fr,2*cfg.doors,"2C",null,{role:"traversa"});
-          add("Pannello anta shaker",aH-2*fr+gv,aW-2*fr+gv,cfg.doors,"",null,{role:"pannello_anta"});
+          add("Pannello anta shaker",aH-2*fr+gv,aW-2*fr+gv,cfg.doors,"",(+G.sp.schienale>0||!pmat)?null:pmat.label,{role:"pannello_anta"});
           for(let i=0;i<cfg.doors;i++){ const x=dX0+2+i*(aW+3), zc=P+tA/2;
             bxRole="frontale"; bx(x,x+aW,aY0,aY0+aH,P,P+tA,"f",0,0,"door");
             if(dHinge(cfg,i)) boxes[boxes.length-1].hinge=dHinge(cfg,i);
@@ -22328,12 +22346,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.146.1"; /* APP_VER-MARKER */
+const APP_VER="5.147.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v343";
+const SW_CACHE="ebanist-v344";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

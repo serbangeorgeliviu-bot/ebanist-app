@@ -60,3 +60,12 @@ test("corp mai adânc decât lat și înalt = eroare cu soluție (A9 al aplicaț
   const p = P.buildPrompt({ kind: "wardrobe", W: 3600, H: 2600, D: 600 });
   assert.ok(/never be deeper than it is wide AND tall/.test(p));
 });
+test("blat: cerere cu lista de blaturi, câmp worktop acceptat sau avertisment", () => {
+  const p = P.buildPrompt({ kind: "kitchen", W: 4200, H: 2700, D: 600, wmats: [{ id: "blat_lam_38", label: "Blat 38" }] });
+  assert.ok(/blat_lam_38 = Blat 38/.test(p) && /"worktop"/.test(p) && /ceiling height/.test(p));
+  assert.ok(!/"worktop"/.test(P.buildPrompt({ kind: "kitchen", W: 4200, H: 2700, D: 600 })));
+  const a = P.checkSpec({ worktop: { mat: "blat_lam_38" }, bodies: [body("B1", 600, 0)] }, Object.assign({ worktopIds: ["blat_lam_38"] }, ctx));
+  assert.deepEqual(a.worktop, { mat: "blat_lam_38" });
+  const b = P.checkSpec({ worktop: { mat: "x" }, bodies: [body("B1", 600, 0)] }, Object.assign({ worktopIds: ["blat_lam_38"] }, ctx));
+  assert.equal(b.worktop, null); assert.ok(b.warnings.some(w => /worktop/.test(w)));
+});

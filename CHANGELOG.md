@@ -3,6 +3,11 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.147.0 — 16 decembrie 2026
+
+**«Dintr-o poză»: blatul și coloanele la tavan.** Câmp opțional `worktop` (`mat` din lista de materiale de blat din cerere): după corpuri, aplicația calculează blatul cu același `wtCompute`/`wtApply` ca în Cameră, numai peste corpurile joase (sub 1100 mm); un id necunoscut = avertisment, fără blat. Cererea cere coloanelor înalte înălțimea de tavan.
+**Reparat:** ușa Shaker pe un corp fără spate lua grosimea 0 și pica auditul I10 (D-210); panoul își ia acum materialul și grosimea lui din materialul spatelui.
+
 ## 5.146.1 — 16 decembrie 2026
 
 **«Dintr-o poză»: o regulă în plus, prinsă înainte de export.** Un corp „standard" mai adânc decât lat și decât înalt (de ex. dulap superior 514 × 520 × 600) e respins de auditul A9. Verificarea din «Dintr-o poză» îl prinde acum în pasul gratuit, cu soluția în textul pentru AI (se unesc vecinii într-un corp mai lat), iar cererea spune regula de la început. Găsit la proba cu o poză de șifonier.

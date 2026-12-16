@@ -39,6 +39,7 @@
     o = o || {};
     var kind = KINDS[o.kind] ? o.kind : "other";
     var mats = (o.mats || []).map(function (m) { return "  " + m.id + " = " + m.label; }).join("\n");
+    var wmats = (o.wmats || []).map(function (m) { return "  " + m.id + " = " + m.label; }).join("\n");
     var P = [];
     P.push(
       "You are the design translator for Ebanist, a cabinetmaking app used in real production. " +
@@ -65,7 +66,9 @@
       "6. Materials: use ONLY these ids, copied exactly, for matBody / matFront / matBack. Pick the one closest to the colours in the photo:\n" + mats + "\n" +
       "7. A body must never be deeper than it is wide AND tall (for example 500 wide, 500 tall, 600 deep is rejected): for shallow loft cabinets over a 600 deep wardrobe, merge neighbours into wider bodies (e.g. 1000+ wide) instead of many narrow ones.\n" +
       "8. If a measurement I need is missing or something is impossible, do NOT guess it: put a short question in \"questions\" and build the rest.\n" +
-      "9. Answer with the JSON object only, in one code block, no text before or after it."
+      "9. Tall units (columns, wardrobes) that in the photo reach the ceiling use my ceiling height: H = ceiling height minus the lift of the body. Do not stop them short.\n" +
+      (wmats ? "10. Kitchens and vanities: if the photo shows a worktop over the base units, add \"worktop\" with one of these ids (the app calculates the slab, the overhang and the corner joints itself, so do not make a body for it):\n" + wmats + "\n" : "") +
+      (wmats ? "11" : "10") + ". Answer with the JSON object only, in one code block, no text before or after it."
     );
     P.push(
       "OUTPUT FORMAT\n" +
@@ -77,6 +80,7 @@
       "    { \"cfg\": { \"name\": \"B1 Base drawers\", \"type\": \"standard\", \"L\": 800, \"H\": 720, \"P\": 560, \"drawers\": 3, \"matBody\": \"<id>\", \"matFront\": \"<id>\" },\n" +
       "      \"at\": { \"wall\": \"w1\", \"from\": 0, \"off\": 0, \"lift\": 0 } }\n" +
       "  ],\n" +
+      (wmats ? "  \"worktop\": { \"mat\": \"<worktop id>\" },   (optional, only if the photo shows one)\n" : "") +
       "  \"notes\": \"one sentence\",\n" +
       "  \"questions\": []\n" +
       "}\n" +
@@ -123,6 +127,12 @@
       var dw = int(ctx.defaultWall, 300, 20000);
       if (dw == null || isNaN(dw)) R.errors.push("No wall width: give room.walls[0].len.");
       else walls.push({ id: "w1", len: dw, angle: 90, bow: null });
+    }
+    R.worktop = null;
+    if (obj.worktop && typeof obj.worktop === "object") {
+      var wm = String(obj.worktop.mat || "");
+      if (ctx.worktopIds && ctx.worktopIds.indexOf(wm) >= 0) R.worktop = { mat: wm };
+      else R.warnings.push("worktop.mat \"" + wm.slice(0, 40) + "\" is not one of the listed worktop ids: no worktop was added.");
     }
     var rh = int(obj.room && obj.room.height, 1500, 4500);
     R.room = { walls: walls, height: (rh == null || isNaN(rh)) ? null : rh };
