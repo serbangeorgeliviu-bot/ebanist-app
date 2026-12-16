@@ -232,3 +232,59 @@ test("îmbinări: erori pentru fix necunoscut, panouri paralele și îmbinare f�
   const m3 = PR.cabinet_in_cava(); m3.joints.push({ type: "butt", through: "side_l", stopped: "side_r", fix: "dowel" });
   assert.ok(G.evaluate(m3, {}).errors.some(e => e.code === "fix_axes" || e.code === "joint_gap"));
 });
+
+/* ---- contur poligonal, cadru oblic, capete tăiate; paritate cu tavanul înclinat al motorului vechi (D-86) ---- */
+const vmx = require("vm"), fsx = require("fs");
+{ const c = vmx.createContext({}); vmx.runInContext(fsx.readFileSync(path.join(__dirname, "..", "app", "ebanist-contour.js"), "utf8"), c); globalThis.EBContour = c.EBContour; }
+function oldSlope(t) {
+  S.handleIsProfile = () => false;
+  S.state.settings = { panelL: 2800, panelW: 2070, kerf: 4, matBody: "__b", matFront: "__b", matBack: "__k", matOvr: {}, matAdd: [MM("__b", t), MM("__k", 3)], hwProd: { guida: "blum_tandem" } };
+  return S.buildModule({ name: "M", matBody: "__b", matFront: "__b", matBack: "__k", ...arguments[1] });
+}
+test("tavan înclinat: laterale, tavan oblic cu capete tăiate și spate poligonal = motorul vechi (cutii, poligon, lungimea de tăiat)", () => {
+  for (const [L, H0, H1, P, t] of [[1000, 1800, 2200, 600, 18], [900, 1500, 2100, 400, 16], [1400, 2000, 2300, 580, 19]]) {
+    const cfg = { ...CAVA, L, H: Math.max(H0, H1), P, shelves: 2, topProfile: { axis: "x", h0: H0, h1: H1 } };
+    const ob = oldSlope(t, cfg), Gd = S.deriveCarcass(S.carcassParams({ name: "M", matBody: "__b", matFront: "__b", matBack: "__k", ...cfg }, {}));
+    const out = G.evaluate(PR.cabinet_slope_x(), { W: L, H0, H1, D: P, t_fianco: t, t_back: 3, h_zoccolo: 80, n_ripiani: 2, setback_ripiano: Gd.in.setback_ripiano, clearance_ripiano: Gd.in.clearance_ripiano, setback_zoccolo: Gd.in.setback_zoccolo, nut_d: Gd.in.nut_d, nut_off: Gd.in.nut_off });
+    assert.deepEqual(out.errors, [], JSON.stringify(out.errors));
+    const mine = out.result.panels, rowOf = id => out.rows.find(r => r.id === id);
+    const cielo = ob.boxes.find(b => b.role === "cielo"), mt = mine.find(p => p.id === "top");
+    for (const [k, a] of [["x0", "x"], ["y0", "y"], ["z0", "z"]]) assert.ok(near(mt.box[a][0], cielo[k]), "cielo " + k + " " + mt.box[a][0] + " vs " + cielo[k]);
+    for (const [k, a] of [["x1", "x"], ["y1", "y"], ["z1", "z"]]) assert.ok(near(mt.box[a][1], cielo[k]), "cielo " + k);
+    const oldTop = ob.pieces.find(p => /Cielo/.test(p.elemento));
+    assert.ok(Math.abs(rowOf("top").lung - oldTop.lung) < 0.6, "lungime de tăiat " + rowOf("top").lung + " vs " + oldTop.lung);
+    const bk = ob.boxes.find(b => b.role === "schienale"), mb = mine.find(p => p.id === "back");
+    assert.ok(near(mb.box.x[0], bk.x0) && near(mb.box.x[1], bk.x1) && near(mb.box.y[0], bk.y0) && near(mb.box.y[1], bk.y1), "spate AABB");
+    const ptsOld = bk.vp.pts, ptsMine = mb.outline.map(q => [q[1] + mb.box.x[0], q[0] + mb.box.y[0]]);
+    ptsOld.forEach((q, i) => { assert.ok(Math.abs(ptsMine[i][0] - q[0]) < 0.06 && Math.abs(ptsMine[i][1] - q[1]) < 0.06, "poligon spate " + i + " " + ptsMine[i] + " vs " + q); });
+    for (const side of ob.boxes.filter(b => b.role === "fianco")) assert.ok(mine.some(p => p.role === "fianco" && near(p.box.x[0], side.x0) && near(p.box.y[1], side.y1)), "lateral");
+    const bs = ob.boxes.find(b => b.role === "base"), mbs = mine.find(p => p.id === "bottom"); assert.ok(near(mbs.box.y[0], bs.y0) && near(mbs.box.x[0], bs.x0));
+    ob.boxes.filter(b => b.role === "ripiano").forEach(sh => assert.ok(mine.some(p => p.role === "ripiano" && near(p.box.y[0], sh.y0) && near(p.box.x[0], sh.x0)), "raft " + sh.y0));
+  }
+});
+test("contur poligonal: aria, perimetrul, sensul și erorile (autointersecție, în afara cutiei, deschis)", () => {
+  const mk = pts => ({ parameters: { W: { value: 1000 } }, body: { x: "W", y: "W", z: "W" }, features: [{ id: "p", role: "fianco", normal: "z", u: "x", v: "y", x: { lo: "0", len: "500" }, y: { lo: "0", len: "400" }, z: { lo: "0", len: "18" }, outline: { type: "poly", points: pts } }] });
+  const ok = G.evaluate(mk([["0", "0"], ["500", "0"], ["500", "200"], ["0", "400"]]), {});
+  assert.deepEqual(ok.errors, []); assert.ok(near(ok.rows[0].arie, 500 * 300), JSON.stringify(ok.rows[0])); assert.ok(near(ok.rows[0].perimetru, 500 + 200 + Math.hypot(500, 200) + 400));
+  assert.ok(ok.rows[0].contur && ok.ops.some(o => o.type === "contour" && o.piece === "p" && o.face === 5));
+  const cw = G.evaluate(mk([["0", "0"], ["0", "400"], ["500", "200"], ["500", "0"]]), {}), c0 = cw.ops.find(o => o.type === "contour");
+  const sg = c0.pts.reduce((a, q, i) => { const w = c0.pts[(i + 1) % c0.pts.length]; return a + q[0] * w[1] - w[0] * q[1]; }, 0); assert.ok(sg > 0, "adus la antiorar");
+  assert.ok(G.evaluate(mk([["0", "0"], ["500", "400"], ["500", "0"], ["0", "400"]]), {}).errors.some(e => e.code === "outline_self"));
+  assert.ok(G.evaluate(mk([["0", "0"], ["600", "0"], ["500", "400"]]), {}).errors.some(e => e.code === "outline_out"));
+  assert.ok(G.evaluate(mk([["0", "0"], ["500", "0"]]), {}).errors.some(e => e.code === "outline_open"));
+  const arc = G.evaluate(mk([["0", "0"], ["400", "0", 1], ["0", "0"].map(String).length ? ["400", "400"] : null, ["0", "400"]].filter(Boolean)), {}); assert.ok(arc.rows[0].arie > 0);
+});
+test("panou oblic (frame): cotele de tăiat, grosimea, ocuparea spațiului și verificarea suprapunerii (SAT)", () => {
+  const m = ang => ({ parameters: { W: { value: 1000 }, a: { value: ang } }, body: { x: "W", y: "W", z: "W" }, features: [
+    { id: "wall", role: "fianco", normal: "x", u: "y", v: "z", x: { lo: "500", len: "18" }, y: { lo: "0", len: "1000" }, z: { lo: "0", len: "400" } },
+    { id: "ramp", role: "ripiano", frame: { o: ["0", "100", "0"], u: ["cos(a)", "sin(a)", "0"], v: ["0", "0", "1"] }, thickness: "18", outline: { type: "rect", w: "400", h: "400" } }] });
+  const r = G.evaluate(m(30), {}); assert.deepEqual(r.errors, []);
+  const ramp = r.rows.find(x => x.id === "ramp"); assert.deepEqual([ramp.lung, ramp.larg, ramp.spessore, ramp.oblic], [400, 400, 18, true]);
+  const g = r.result.panels.find(p => p.id === "ramp"); assert.ok(near(g.box.x[1] - g.box.x[0], 400 * Math.cos(Math.PI / 6) + 18 * Math.sin(Math.PI / 6)), "AABB");
+  /* rampa de 30° de la x=0 până la 346+9 mm: nu atinge peretele de la 500; la 60° tot nu; lungită la 700 mm îl străpunge */
+  assert.deepEqual(G.evaluate(m(60), {}).errors, []);
+  const long = m(30); long.features[1].outline.w = "700"; assert.ok(G.evaluate(long, {}).errors.some(e => e.code === "overlap"));
+  const bad = m(30); bad.features[1].frame.v = ["1", "0", "0"]; assert.throws(() => G.evaluate(bad, {}), /perpendiculare/);
+  assert.ok(Math.abs(G.satGap(G.shape({ box: { x: [0, 1], y: [0, 1], z: [0, 1] } }), G.shape({ box: { x: [3, 4], y: [0, 1], z: [0, 1] } })) - 2) < 1e-9);
+  const dd = m(30); dd.joints = [{ type: "dado", through: "wall", stopped: "ramp", depth: "5" }]; assert.ok(G.evaluate(dd, {}).errors.some(e => e.code === "frame_unsupported"));
+});

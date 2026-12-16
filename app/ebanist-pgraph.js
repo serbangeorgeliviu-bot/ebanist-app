@@ -10,7 +10,10 @@
 
 /* ---- expresii ----------------------------------------------------------- */
 var FUNCS = { min: Math.min, max: Math.max, floor: Math.floor, ceil: Math.ceil, abs: Math.abs,
-  round: function (x, step) { step = step == null ? 1 : step; return Math.round(x / step) * step; } };
+  round: function (x, step) { step = step == null ? 1 : step; return Math.round(x / step) * step; },
+  /* trigonometrie în grade (unghiurile unei mansarde, ale unui perete oblic); sqrt pentru diagonale */
+  sin: function (a) { return Math.sin(a * Math.PI / 180); }, cos: function (a) { return Math.cos(a * Math.PI / 180); }, tan: function (a) { return Math.tan(a * Math.PI / 180); },
+  atan: function (x) { return Math.atan(x) * 180 / Math.PI; }, atan2: function (y, x) { return Math.atan2(y, x) * 180 / Math.PI; }, sqrt: function (x) { if (x < 0) throw new Error("sqrt de număr negativ"); return Math.sqrt(x); } };
 function tokenize(src) {
   var t = [], i = 0, s = String(src);
   while (i < s.length) {
@@ -100,6 +103,11 @@ function expandDistribute(spec, env) {
   return out;
 }
 function exprDeps(list) { var ds = []; list.forEach(function (q) { if (q != null) parse(String(q)).deps.forEach(function (d) { var m = /^([A-Za-z_][A-Za-z_0-9]*)\.(x|y|z)([01])$/.exec(d); if (m) ds.push(m[1]); }); }); return ds; }
+/* contur poligonal: puncte [u, v, bulge?] în coordonatele locale ale panoului (u, v de la colțul minim); sensul se aduce la antiorar la emitere */
+function outlineExprs(ol) { var o = []; if (!ol) return o; if (ol.type === "rect") o.push(ol.w, ol.h); if (ol.type === "poly") (ol.points || []).forEach(function (q) { o.push(q[0], q[1]); }); return o; }
+function evalPoly(ol, env) { return (ol.points || []).map(function (q) { return [parse(String(q[0])).run(env), parse(String(q[1])).run(env), q[2] ? +q[2] : 0]; }); }
+function polyBBox(pts) { var C = root.EBContour; if (C && C.bbox) { var b = C.bbox(pts); return [b.x0 != null ? b.x0 : b.minX, b.y0 != null ? b.y0 : b.minY, b.x1 != null ? b.x1 : b.maxX, b.y1 != null ? b.y1 : b.maxY]; }
+  var a = [Infinity, Infinity, -Infinity, -Infinity]; pts.forEach(function (q) { a[0] = Math.min(a[0], q[0]); a[1] = Math.min(a[1], q[1]); a[2] = Math.max(a[2], q[0]); a[3] = Math.max(a[3], q[1]); }); return a; }
 function build(model, overrides) {
   var env0 = resolveParams(model.parameters, overrides), body = model.body || {}, W = env0[body.x || "W"], H = env0[body.y || "H"], D = env0[body.z || "D"];
   var specs = [], byId = {}, groups = {};
@@ -117,7 +125,8 @@ function build(model, overrides) {
   function faceDeps(p) {
     if (p.group) { var t = p.spec.template, ex = [p.spec.between[0], p.spec.between[1], p.spec.thickness]; AX.forEach(function (a) { var s = t[a]; if (s) ex.push(s.lo, s.hi, s.len); }); return exprDeps(ex); }
     if (p.mirror_of) return [p.mirror_of];
-    var ds = []; AX.forEach(function (a) { var e = axisExprs(p, a); [e.lo, e.hi, e.len].forEach(function (q) { if (q) q.deps.forEach(function (d) { var m = /^([A-Za-z_][A-Za-z_0-9]*)\.(x|y|z)([01])$/.exec(d); if (m) ds.push(m[1]); }); }); });
+    if (p.frame) return exprDeps([].concat(p.frame.o, p.frame.u, p.frame.v, [p.thickness], outlineExprs(p.outline), p.miter ? [p.miter.u0, p.miter.u1] : []));
+    var ds = exprDeps(outlineExprs(p.outline)); AX.forEach(function (a) { var e = axisExprs(p, a); [e.lo, e.hi, e.len].forEach(function (q) { if (q) q.deps.forEach(function (d) { var m = /^([A-Za-z_][A-Za-z_0-9]*)\.(x|y|z)([01])$/.exec(d); if (m) ds.push(m[1]); }); }); });
     return ds;
   }
   function visit(id, path) {
@@ -128,9 +137,34 @@ function build(model, overrides) {
     if (p.group) expandDistribute(p.spec, env).forEach(function (q) { panelSpec[q.id] = q; place(q); }); else { panelSpec[p.id] = p; place(p); }
     mark[key] = 0; done[key] = 1;
   }
+  function placeFrame(p) {
+    var ev = function (q) { return parse(String(q)).run(env); };
+    var o = p.frame.o.map(ev), u = p.frame.u.map(ev), v = p.frame.v.map(ev), t = ev(p.thickness);
+    var nu = Math.hypot(u[0], u[1], u[2]), nv = Math.hypot(v[0], v[1], v[2]);
+    if (nu < 1e-9 || nv < 1e-9) throw new Error("panoul «" + p.id + "»: vector de cadru nul");
+    u = u.map(function (c) { return c / nu; }); v = v.map(function (c) { return c / nv; });
+    if (Math.abs(u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) > 1e-6) throw new Error("panoul «" + p.id + "»: u și v nu sunt perpendiculare");
+    if (!(t > 0)) throw new Error("panoul «" + p.id + "»: grosime " + t);
+    var n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    var ol = p.outline || {}, pts, w, h, u0 = 0, v0 = 0;
+    if (ol.type === "poly") { pts = evalPoly(ol, env); var bb = polyBBox(pts); u0 = bb[0]; v0 = bb[1]; w = bb[2] - bb[0]; h = bb[3] - bb[1]; }
+    else if (ol.type === "rect") { w = ev(ol.w); h = ev(ol.h); }
+    else throw new Error("panoul «" + p.id + "»: cadrul cere outline rect sau poly");
+    if (!(w > 0 && h > 0)) throw new Error("panoul «" + p.id + "»: contur " + w + "×" + h);
+    /* capete tăiate oblic (în planul u–n): fața de dedesubt (n = t) se retrage cu t·tan(unghi) față de fața de sus; ex. un tavan înclinat între două laterale verticale */
+    var m0 = p.miter && p.miter.u0 != null ? ev(p.miter.u0) : 0, m1 = p.miter && p.miter.u1 != null ? ev(p.miter.u1) : 0;
+    var sh0 = -t * Math.tan(m0 * Math.PI / 180), sh1 = -t * Math.tan(m1 * Math.PI / 180);
+    var cs = [], box = { x: [Infinity, -Infinity], y: [Infinity, -Infinity], z: [Infinity, -Infinity] };
+    [v0, v0 + h].forEach(function (b) { [[u0, 0], [u0 + w, 0], [u0 + w + sh1, t], [u0 + sh0, t]].forEach(function (ac) {
+      var q = [0, 1, 2].map(function (i) { return o[i] + ac[0] * u[i] + b * v[i] + ac[1] * n[i]; }); cs.push(q);
+      AX.forEach(function (ax, i) { box[ax][0] = Math.min(box[ax][0], q[i]); box[ax][1] = Math.max(box[ax][1], q[i]); }); }); });
+    var g = { id: p.id, role: p.role || "", grain: p.grain || null, box: box, frame: { o: o, u: u, v: v, n: n, t: t, w: w, h: h, u0: u0, v0: v0, sh0: sh0, sh1: sh1 }, corners: cs };
+    if (pts) g.outline = pts; return g;
+  }
   function setFaces(id, box) { AX.forEach(function (a) { env[id + "." + a + "0"] = box[a][0]; env[id + "." + a + "1"] = box[a][1]; }); }
   function place(p) {
     var box = {};
+    if (p.frame) { geo[p.id] = placeFrame(p); setFaces(p.id, geo[p.id].box); return; }
     if (p.mirror_of) {
       var src = geo[p.mirror_of], a = p.axis;
       AX.forEach(function (b) { box[b] = b === a ? [dims[b] - src.box[b][1], dims[b] - src.box[b][0]] : src.box[b].slice(); });
@@ -145,6 +179,7 @@ function build(model, overrides) {
       if (AX.indexOf(p.normal) < 0 || AX.indexOf(p.u) < 0 || AX.indexOf(p.v) < 0 || new Set([p.normal, p.u, p.v]).size !== 3)
         throw new Error("panoul «" + p.id + "»: normal/u/v trebuie să fie cele trei axe distincte");
       geo[p.id] = { id: p.id, role: p.role || "", normal: p.normal, u: p.u, v: p.v, grain: p.grain || null, box: box };
+      if (p.outline && p.outline.type === "poly") geo[p.id].outline = evalPoly(p.outline, env);
     }
     setFaces(p.id, geo[p.id].box);
   }
@@ -157,9 +192,43 @@ function build(model, overrides) {
 function r1(v) { return Math.round(v * 10) / 10; }
 function rows(res) {
   return res.panels.map(function (g) {
-    var d = function (a) { return g.box[a][1] - g.box[a][0]; };
-    return { id: g.id, role: g.role, lung: r1(d(g.u)), larg: r1(d(g.v)), spessore: r1(d(g.normal)), pz: 1, grain: g.grain };
+    var d = function (a) { return g.box[a][1] - g.box[a][0]; }, r;
+    if (g.frame) r = { id: g.id, role: g.role, lung: r1(g.frame.w), larg: r1(g.frame.h), spessore: r1(g.frame.t), pz: 1, grain: g.grain, oblic: true };
+    else r = { id: g.id, role: g.role, lung: r1(d(g.u)), larg: r1(d(g.v)), spessore: r1(d(g.normal)), pz: 1, grain: g.grain };
+    if (g.outline) { var m = polyMetrics(g.outline); r.contur = true; r.arie = r1(m.area); r.perimetru = r1(m.perim); }
+    return r;
   });
+}
+/* aria și perimetrul unui contur [u, v, bulge]; folosește EBContour (arce exacte) când e încărcat, altfel segmente drepte */
+function polyMetrics(pts) {
+  var C = root.EBContour; if (C && C.area && C.perimeter) return { area: Math.abs(C.area(pts)), perim: C.perimeter(pts) };
+  var a = 0, p = 0; pts.forEach(function (q, i) { var w = pts[(i + 1) % pts.length]; a += q[0] * w[1] - w[0] * q[1]; p += Math.hypot(w[0] - q[0], w[1] - q[1]); }); return { area: Math.abs(a) / 2, perim: p };
+}
+function polySimple(pts) {
+  var C = root.EBContour; if (C && C.isSimple && C.flatten) return C.isSimple(C.flatten(pts, 0.1));
+  for (var i = 0; i < pts.length; i++) for (var k = i + 2; k < pts.length; k++) {
+    if (i === 0 && k === pts.length - 1) continue;
+    var a = pts[i], b = pts[(i + 1) % pts.length], c = pts[k], d = pts[(k + 1) % pts.length];
+    var o = function (p, q, r) { return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); };
+    if (o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0) return false;
+  } return true;
+}
+/* contururile poligonale ca operații `contour` (fața 5, închis, sens antiorar), în formatul din ebanist-ops.js (D-101) + erorile lor */
+function contourOps(res) {
+  var ops = [], errs = [];
+  res.panels.forEach(function (g) {
+    if (!g.outline) return;
+    var pts = g.outline.map(function (q) { return [q[0], q[1], q[2] || 0]; });
+    if (pts.length < 3) { errs.push({ code: "outline_open", piece: g.id }); return; }
+    if (!polySimple(pts)) { errs.push({ code: "outline_self", piece: g.id }); return; }
+    var bb = polyBBox(pts), ext = g.frame ? [g.frame.u0, g.frame.v0, g.frame.u0 + g.frame.w, g.frame.v0 + g.frame.h] : [0, 0, g.box[g.u][1] - g.box[g.u][0], g.box[g.v][1] - g.box[g.v][0]];
+    if (bb[0] < ext[0] - 0.05 || bb[1] < ext[1] - 0.05 || bb[2] > ext[2] + 0.05 || bb[3] > ext[3] + 0.05) { errs.push({ code: "outline_out", piece: g.id, bbox: bb, box: ext }); return; }
+    var sg = 0; pts.forEach(function (q, i) { var w = pts[(i + 1) % pts.length]; sg += q[0] * w[1] - w[0] * q[1]; });
+    if (sg < 0) { var C = root.EBContour; pts = C && C.reverse ? C.reverse(pts) : pts.slice().reverse(); }
+    var m = polyMetrics(pts);
+    ops.push({ type: "contour", piece: g.id, face: 5, closed: true, pts: pts.map(function (q) { return [r1(q[0]), r1(q[1]), q[2] || 0]; }), perim: r1(m.perim), area: r1(m.area), note: "contur poligonal" });
+  });
+  return { ops: ops, errors: errs };
 }
 /* intersecția a două panouri (cutie) sau null */
 function inter(p, q) {
@@ -174,6 +243,7 @@ function dadoOps(res, joints) {
   (joints || []).forEach(function (j, n) {
     if (j.type !== "dado") return;
     var t = by[j.through], s = by[j.stopped]; if (!t || !s) { errs.push({ code: "joint_unknown", joint: j }); return; }
+    if (t.frame || s.frame) { errs.push({ code: "frame_unsupported", joint: j }); return; }
     var O = inter(t, s); if (!O) { errs.push({ code: "dado_miss", through: j.through, stopped: j.stopped }); return; }
     var tn = AX.indexOf(t.normal), sn = AX.indexOf(s.normal);
     var depth = O.hi[tn] - O.lo[tn], width = O.hi[sn] - O.lo[sn], sThick = s.box[s.normal][1] - s.box[s.normal][0];
@@ -185,13 +255,37 @@ function dadoOps(res, joints) {
   });
   return { ops: out, errors: errs };
 }
+/* panourile oblice (cu `frame`) se compară ca poliedre convexe (SAT: normalele fețelor + produsele vectoriale ale muchiilor); conturul poligonal se ia prin dreptunghiul-înfășurătoare, deci prudent */
+function shape(g) {
+  var V, N, Ed;
+  if (g.frame) {
+    V = g.corners; var f = g.frame; N = [f.v, f.n, f.u]; Ed = [f.u, f.v, f.n];
+    var e0 = [0, 1, 2].map(function (i) { return V[3][i] - V[0][i]; }), e1 = [0, 1, 2].map(function (i) { return V[2][i] - V[1][i]; });
+    [e0, e1].forEach(function (e) { var c = [f.v[1] * e[2] - f.v[2] * e[1], f.v[2] * e[0] - f.v[0] * e[2], f.v[0] * e[1] - f.v[1] * e[0]], nn = Math.hypot(c[0], c[1], c[2]); if (nn > 1e-9) { N.push(c.map(function (q) { return q / nn; })); Ed.push(e.map(function (q) { return q / (Math.hypot(e[0], e[1], e[2]) || 1); })); } });
+  } else {
+    V = []; [0, 1].forEach(function (a) { [0, 1].forEach(function (b) { [0, 1].forEach(function (c) { V.push([g.box.x[a], g.box.y[b], g.box.z[c]]); }); }); });
+    N = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]; Ed = N;
+  }
+  return { v: V, n: N, e: Ed };
+}
+/* separarea maximă pe axele SAT: > 0 = distanță (cel puțin), ≤ 0 = pătrundere pe toate axele (cu adâncimea minimă) */
+function satGap(A, B) {
+  var best = -Infinity, axes = A.n.concat(B.n);
+  A.e.forEach(function (x) { B.e.forEach(function (y) { var c = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]], nn = Math.hypot(c[0], c[1], c[2]); if (nn > 1e-9) axes.push(c.map(function (q) { return q / nn; })); }); });
+  axes.forEach(function (L) {
+    var pr = function (S) { var lo = Infinity, hi = -Infinity; S.v.forEach(function (q) { var d = q[0] * L[0] + q[1] * L[1] + q[2] * L[2]; lo = Math.min(lo, d); hi = Math.max(hi, d); }); return [lo, hi]; };
+    var a = pr(A), b = pr(B); best = Math.max(best, Math.max(b[0] - a[1], a[0] - b[1]));
+  });
+  return best;
+}
 /* validare: îmbinările declarate se ating (la `tol` mm) pe fața cerută; un `dado` e verificat de `dadoOps`; nicio pereche de panouri nu se intersectează în volum, în afară de cele legate printr-un `dado` */
 function validate(res, joints, tol) {
   tol = tol == null ? 0.05 : tol; var errs = [], by = {}, dadoPair = {}; res.panels.forEach(function (g) { by[g.id] = g; });
   (joints || []).forEach(function (j) {
-    if (j.type === "dado") { dadoPair[j.through + "|" + j.stopped] = dadoPair[j.stopped + "|" + j.through] = 1; return; }
+    if (j.type === "dado" || j.type === "embed") { dadoPair[j.through + "|" + j.stopped] = dadoPair[j.stopped + "|" + j.through] = 1; return; }
     var a = by[j.through], b = by[j.stopped]; if (!a || !b) { errs.push({ code: "joint_unknown", joint: j }); return; }
     var touch = false;
+    if (a.frame || b.frame) { var sg = satGap(shape(a), shape(b)); if (sg <= tol + (j.gap || 0) && sg >= -tol) touch = true; if (!touch) errs.push({ code: "joint_gap", through: j.through, stopped: j.stopped }); return; }
     AX.forEach(function (ax) { [[0, 1], [1, 0]].forEach(function (pr) {
       if (Math.abs(a.box[ax][pr[0]] - b.box[ax][pr[1]]) <= tol + (j.gap || 0)) {
         var ok = AX.every(function (o) { return o === ax || (Math.min(a.box[o][1], b.box[o][1]) - Math.max(a.box[o][0], b.box[o][0]) > tol); });
@@ -201,6 +295,7 @@ function validate(res, joints, tol) {
   for (var i = 0; i < res.panels.length; i++) for (var k = i + 1; k < res.panels.length; k++) {
     var p = res.panels[i], q = res.panels[k];
     if (dadoPair[p.id + "|" + q.id]) continue;
+    if (p.frame || q.frame) { if (satGap(shape(p), shape(q)) < -tol) errs.push({ code: "overlap", a: p.id, b: q.id }); continue; }
     if (AX.every(function (a) { return Math.min(p.box[a][1], q.box[a][1]) - Math.max(p.box[a][0], q.box[a][0]) > tol; })) errs.push({ code: "overlap", a: p.id, b: q.id });
   }
   return errs;
@@ -229,6 +324,7 @@ function fastenerOps(res, joints) {
     var kind = FIX_ALIAS[j.fix] || j.fix;
     if (!JOINT_DATA[kind]) { errs.push({ code: "fix_unknown", fix: j.fix }); return; }
     var F = by[j.through], E = by[j.stopped]; if (!F || !E) { errs.push({ code: "joint_unknown", joint: j }); return; }
+    if (F.frame || E.frame) { errs.push({ code: "frame_unsupported", joint: j }); return; }
     var fa = AX.indexOf(F.normal), ca = AX.indexOf(E.normal), eAx = fa, camAx = ca;
     if (ca === fa) { errs.push({ code: "fix_axes", through: j.through, stopped: j.stopped }); return; }
     var sAx = 3 - fa - ca, a = AX[eAx], eSide = 0;
@@ -289,10 +385,10 @@ function fastenerOps(res, joints) {
   return { ops: ops, hw: hw, errors: errs };
 }
 function evaluate(model, overrides) {
-  var res = build(model, overrides), J = activeJoints(model, res), d = dadoOps(res, J), f = fastenerOps(res, J);
-  return { result: res, rows: rows(res), ops: d.ops.concat(f.ops), hw: f.hw, errors: validate(res, J).concat(d.errors, f.errors) };
+  var res = build(model, overrides), J = activeJoints(model, res), d = dadoOps(res, J), f = fastenerOps(res, J), c = contourOps(res);
+  return { result: res, rows: rows(res), ops: d.ops.concat(f.ops, c.ops), hw: f.hw, errors: validate(res, J).concat(d.errors, f.errors, c.errors) };
 }
 
-var API = { EBPGraph: { parse: parse, resolveParams: resolveParams, build: build, rows: rows, validate: validate, dadoOps: dadoOps, fastenerOps: fastenerOps, JOINT_DATA: JOINT_DATA, evaluate: evaluate } };
+var API = { EBPGraph: { parse: parse, resolveParams: resolveParams, build: build, rows: rows, validate: validate, dadoOps: dadoOps, fastenerOps: fastenerOps, contourOps: contourOps, satGap: satGap, shape: shape, JOINT_DATA: JOINT_DATA, evaluate: evaluate } };
 for (var k in API) root[k] = API[k];
 })(typeof globalThis !== "undefined" ? globalThis : this);

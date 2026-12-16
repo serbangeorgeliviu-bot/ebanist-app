@@ -61,6 +61,33 @@ function withFix(m, fix, data) {
   });
   return m;
 }
-var API = { EBPGraphPresets: { withFix: withFix, cabinet_in_cava: inCava,  cabinet_incassato: function () { return basic("incassato"); }, cabinet_applicato: function () { return basic("applicato"); } } };
+/* corp cu tavan înclinat pe lățime (cielo inclinato, D-86), spate în cavă: laterale de înălțimi diferite, tavan oblic cu capetele tăiate vertical
+   (panou cu `frame` + `miter`), spate poligonal sub linia de dedesubt a tavanului + nut_d. Spatele pătrunde în tavan (`embed`: canalul din panou oblic nu se derivă încă). */
+function slopeX() {
+  var m = inCava();
+  m.parameters.H0 = { value: 1800, min: 100, max: 3000 }; m.parameters.H1 = { value: 2200, min: 100, max: 3000 };
+  m.parameters.H = { expr: "max(H0, H1)" };
+  m.parameters.t_top = { expr: "t_fianco" };
+  m.parameters.span = { expr: "W - 2 * t_fianco" };
+  m.parameters.ang = { expr: "atan((H1 - H0) / span)" };
+  /* tavanul: linia de sus de la (t, H0) la (W - t, H1); dedesubt, vertical, cu t_top / cos(ang) mai jos */
+  m.parameters.yu0 = { expr: "H0 - t_top / cos(ang)" };
+  var F = m.features, id = function (x) { return F.findIndex(function (f) { return f.id === x; }); };
+  F.splice(id("side_r"), 1, { id: "side_r", role: "fianco", normal: "x", u: "z", v: "y", x: { hi: "W", len: "t_fianco" }, y: { lo: "0", hi: "H1" }, z: { lo: "0", hi: "D" } });
+  F.find(function (f) { return f.id === "side_l"; }).y = { lo: "0", hi: "H0" };
+  F.splice(id("top"), 1, { id: "top", role: "cielo", frame: { o: ["side_l.x1", "H0", "0"], u: ["cos(ang)", "sin(ang)", "0"], v: ["0", "0", "1"] }, thickness: "t_top",
+    outline: { type: "rect", w: "sqrt(span * span + (H1 - H0) * (H1 - H0))", h: "D" }, miter: { u0: "ang", u1: "ang" } });
+  var b = F.find(function (f) { return f.id === "back"; });
+  /* marginea de sus a spatelui: linia de dedesubt a tavanului (la x - t_fianco de la fața laterală) + nut_d, pe verticală */
+  var yb = "(bottom.y1 - nut_d)", yr = "yu0 + (span + nut_d) * tan(ang) + nut_d", yl = "yu0 - nut_d * tan(ang) + nut_d";
+  b.y = { lo: "bottom.y1 - nut_d", hi: yr };
+  /* spatele are u = y, v = x: punctele sunt [y, x] de la colțul minim */
+  b.outline = { type: "poly", points: [["0", "0"], ["0", "span + 2 * nut_d"], [yr + " - " + yb, "span + 2 * nut_d"], [yl + " - " + yb, "0"]] };
+  m.joints = m.joints.filter(function (j) { return !(j.type === "dado" && (j.through === "top")); });
+  m.joints.push({ type: "embed", through: "top", stopped: "back" });
+  m.joints = m.joints.filter(function (j) { return !(j.type === "butt" && j.stopped === "top"); });
+  return m;
+}
+var API = { EBPGraphPresets: { withFix: withFix, cabinet_slope_x: slopeX, cabinet_in_cava: inCava,  cabinet_incassato: function () { return basic("incassato"); }, cabinet_applicato: function () { return basic("applicato"); } } };
 for (var k in API) root[k] = API[k];
 })(typeof globalThis !== "undefined" ? globalThis : this);
