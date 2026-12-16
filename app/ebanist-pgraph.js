@@ -92,7 +92,7 @@ function expandDistribute(spec, env) {
   /* panouri cu id determinist `<id>_1…n`; poziția pe axa `axis` din golurile egale / pasul egal. `between` poate cita fețe de panouri deja plasate. */
   var n = Math.round(parse(spec.count).run(env)), lo = parse(spec.between[0]).run(env), hi = parse(spec.between[1]).run(env), t = parse(spec.thickness).run(env), out = [];
   for (var i = 1; i <= n; i++) {
-    var start = spec.mode === "equal_pitch" ? lo + (hi - lo - t) * (i / (n + 1)) : lo + ((hi - lo - n * t) / (n + 1)) * i + t * (i - 1);
+    var start = spec.mode === "equal_pitch" ? lo + (hi - lo) * (i / (n + 1)) - t / 2 : lo + ((hi - lo - n * t) / (n + 1)) * i + t * (i - 1);   /* equal_pitch = pas egal între AXE (centre), ca în motorul vechi */
     var pn = JSON.parse(JSON.stringify(spec.template)); pn.id = spec.id + "_" + i; pn.role = spec.role || pn.role;
     pn[spec.axis] = { lo: String(start), len: String(t) };
     out.push(pn);
@@ -104,6 +104,7 @@ function build(model, overrides) {
   var env0 = resolveParams(model.parameters, overrides), body = model.body || {}, W = env0[body.x || "W"], H = env0[body.y || "H"], D = env0[body.z || "D"];
   var specs = [], byId = {}, groups = {};
   (model.features || []).forEach(function (f) {
+    if (f.when != null && !parse(String(f.when)).run(env0)) return;      /* `when`: panou opțional, decis numai de parametri */
     if (f.type === "distribute") {
       var g = { id: f.id, group: true, spec: f, ids: distIds(f, env0) }; groups[f.id] = g;
       g.ids.forEach(function (id) { if (byId[id]) throw new Error("id dublat: «" + id + "»"); byId[id] = g; });
@@ -160,10 +161,35 @@ function rows(res) {
     return { id: g.id, role: g.role, lung: r1(d(g.u)), larg: r1(d(g.v)), spessore: r1(d(g.normal)), pz: 1, grain: g.grain };
   });
 }
-/* validare: îmbinările declarate se ating (la `tol` mm) pe fața cerută și nicio pereche de panouri nu se intersectează în volum */
+/* intersecția a două panouri (cutie) sau null */
+function inter(p, q) {
+  var lo = [], hi = [];
+  for (var i = 0; i < 3; i++) { var a = AX[i], l = Math.max(p.box[a][0], q.box[a][0]), h = Math.min(p.box[a][1], q.box[a][1]); if (h - l <= 0.05) return null; lo.push(l); hi.push(h); }
+  return { lo: lo, hi: hi };
+}
+/* `dado` (spec § 3.1): panoul `stopped` intră cu `depth` mm în panoul `through`; intersecția celor două cutii E canalul.
+   Operația nu se scrie: se derivă din geometrie, deci retezarea și canalul nu pot ieși desincronizate. */
+function dadoOps(res, joints) {
+  var by = {}, out = [], errs = []; res.panels.forEach(function (g) { by[g.id] = g; });
+  (joints || []).forEach(function (j, n) {
+    if (j.type !== "dado") return;
+    var t = by[j.through], s = by[j.stopped]; if (!t || !s) { errs.push({ code: "joint_unknown", joint: j }); return; }
+    var O = inter(t, s); if (!O) { errs.push({ code: "dado_miss", through: j.through, stopped: j.stopped }); return; }
+    var tn = AX.indexOf(t.normal), sn = AX.indexOf(s.normal);
+    var depth = O.hi[tn] - O.lo[tn], width = O.hi[sn] - O.lo[sn], sThick = s.box[s.normal][1] - s.box[s.normal][0];
+    if (j.depth != null) { var want = parse(String(j.depth)).run(res.params); if (Math.abs(depth - want) > 0.05) errs.push({ code: "dado_depth", through: j.through, stopped: j.stopped, got: depth, want: want }); }
+    if (Math.abs(width - sThick) > 0.05) errs.push({ code: "dado_width", through: j.through, stopped: j.stopped, got: width, want: sThick });
+    /* canalul nu poate trece prin panoul străbătut: rămâne cel puțin 1 mm de material pe fața opusă */
+    var tThick = t.box[t.normal][1] - t.box[t.normal][0]; if (depth > tThick - 1) errs.push({ code: "dado_through", through: j.through, stopped: j.stopped, depth: depth, thickness: tThick });
+    out.push({ n: n, piece: j.through, stopped: j.stopped, type: "groove", lo: O.lo.slice(), hi: O.hi.slice(), depth: depth, width: width, note: "dado " + j.stopped });
+  });
+  return { ops: out, errors: errs };
+}
+/* validare: îmbinările declarate se ating (la `tol` mm) pe fața cerută; un `dado` e verificat de `dadoOps`; nicio pereche de panouri nu se intersectează în volum, în afară de cele legate printr-un `dado` */
 function validate(res, joints, tol) {
-  tol = tol == null ? 0.05 : tol; var errs = [], by = {}; res.panels.forEach(function (g) { by[g.id] = g; });
+  tol = tol == null ? 0.05 : tol; var errs = [], by = {}, dadoPair = {}; res.panels.forEach(function (g) { by[g.id] = g; });
   (joints || []).forEach(function (j) {
+    if (j.type === "dado") { dadoPair[j.through + "|" + j.stopped] = dadoPair[j.stopped + "|" + j.through] = 1; return; }
     var a = by[j.through], b = by[j.stopped]; if (!a || !b) { errs.push({ code: "joint_unknown", joint: j }); return; }
     var touch = false;
     AX.forEach(function (ax) { [[0, 1], [1, 0]].forEach(function (pr) {
@@ -174,14 +200,17 @@ function validate(res, joints, tol) {
   });
   for (var i = 0; i < res.panels.length; i++) for (var k = i + 1; k < res.panels.length; k++) {
     var p = res.panels[i], q = res.panels[k];
+    if (dadoPair[p.id + "|" + q.id]) continue;
     if (AX.every(function (a) { return Math.min(p.box[a][1], q.box[a][1]) - Math.max(p.box[a][0], q.box[a][0]) > tol; })) errs.push({ code: "overlap", a: p.id, b: q.id });
   }
   return errs;
 }
+function activeJoints(model, res) { return (model.joints || []).filter(function (j) { return j.when == null || parse(String(j.when)).run(res.params); }); }
 function evaluate(model, overrides) {
-  var res = build(model, overrides); return { result: res, rows: rows(res), errors: validate(res, model.joints) };
+  var res = build(model, overrides), J = activeJoints(model, res), d = dadoOps(res, J);
+  return { result: res, rows: rows(res), ops: d.ops, errors: validate(res, J).concat(d.errors) };
 }
 
-var API = { EBPGraph: { parse: parse, resolveParams: resolveParams, build: build, rows: rows, validate: validate, evaluate: evaluate } };
+var API = { EBPGraph: { parse: parse, resolveParams: resolveParams, build: build, rows: rows, validate: validate, dadoOps: dadoOps, evaluate: evaluate } };
 for (var k in API) root[k] = API[k];
 })(typeof globalThis !== "undefined" ? globalThis : this);

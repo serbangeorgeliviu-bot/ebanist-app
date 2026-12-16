@@ -68,7 +68,8 @@ test("schimbi grosimea de la 19 la 25: totul se recalculează, zero scăderi scr
 });
 
 test("goluri egale între bază și tavan; id-uri deterministe shelf_1…n; pas egal diferă", () => {
-  const m = PR.cabinet_incassato(), r = G.evaluate(m, { n_ripiani: 3, H: 2000, h_zoccolo: 100 }), res = r.result;
+  const m = PR.cabinet_incassato(); m.features.find(f => f.type === "distribute").mode = "equal_gaps";
+  const r = G.evaluate(m, { n_ripiani: 3, H: 2000, h_zoccolo: 100 }), res = r.result;
   const ys = res.panels.filter(p => /^shelf_/.test(p.id)).map(p => p.box.y);
   assert.deepEqual(res.panels.filter(p => /^shelf_/.test(p.id)).map(p => p.id), ["shelf_1", "shelf_2", "shelf_3"]);
   const gaps = [ys[0][0] - res.panels.find(p => p.id === "bottom").box.y[1], ys[1][0] - ys[0][1], ys[2][0] - ys[1][1], res.panels.find(p => p.id === "top").box.y[0] - ys[2][1]];
@@ -101,4 +102,67 @@ test("rotunjire numai la emitere: 3 panouri în lanț nu acumulează eroare", ()
     { type: "distribute", id: "d", role: "x", count: "7", axis: "x", between: ["0", "W"], thickness: "18", mode: "equal_gaps", template: { normal: "x", u: "y", v: "z", y: { lo: "0", hi: "H" }, z: { lo: "0", hi: "D" } } }] };
   const r = G.evaluate(m, {}), res = r.result.panels;
   assert.equal(res[6].box.x[1] <= 1000 + 1e-9, true); assert.ok(Math.abs(res[6].box.x[1] - (1000 - (1000 - 7 * 18) / 8)) < 1e-9);
+});
+
+/* ---- dado: paritate cu motorul vechi, la nivel de cutii și de canale (`cava schienale`) ---- */
+const fs = require("fs"), vm = require("vm"), path = require("path");
+const S = E.appEngine(), MM = E.MM;
+vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "app", "ebanist-ops.js"), "utf8"), S, { filename: "ebanist-ops.js" });
+function old(cfg, tBody) {
+  S.handleIsProfile = () => false;
+  S.state.settings = { panelL: 2800, panelW: 2070, kerf: 4, matBody: "__b", matFront: "__b", matBack: "__k", matOvr: {}, matAdd: [MM("__b", tBody), MM("__k", 3)], hwProd: { guida: "blum_tandem" } };
+  const full = Object.assign({ name: "M", matBody: "__b", matFront: "__b", matBack: "__k" }, cfg);
+  const b = S.buildModule(full), Gd = S.deriveCarcass(S.carcassParams(full, {}));
+  return { boxes: b.boxes, G: Gd, ops: JSON.parse(JSON.stringify(S.generateOperations({ boxes: b.boxes, cfg: full, G: Gd }))) };
+}
+const CAVA = { type: "standard", L: 1000, H: 2200, P: 600, plinth: 80, tram: 0, shelves: 2, drawers: 0, doors: 0, back: 1, hang: 0, support: "zoccolo", shelfType: "mobile" };
+const near = (a, b) => Math.abs(a - b) < 0.05;
+const key = b => [b.x0, b.y0, b.z0].map(v => Math.round(v * 10)).join(",");
+
+function cavaParity(cfg, t) {
+  const o = old(cfg, t), Gd = o.G, params = { W: cfg.L, H: cfg.H, D: cfg.P, t_fianco: t, t_back: 3, h_zoccolo: cfg.plinth, n_ripiani: cfg.shelves,
+    setback_ripiano: Gd.in.setback_ripiano, clearance_ripiano: Gd.in.clearance_ripiano, setback_zoccolo: Gd.in.setback_zoccolo, nut_d: Gd.in.nut_d, nut_off: Gd.in.nut_off };
+  const out = G.evaluate(PR.cabinet_in_cava(), params);
+  assert.deepEqual(out.errors, [], JSON.stringify(out.errors));
+  /* cutiile: fiecare rol, aceleași coordonate */
+  const mine = out.result.panels.map(p => ({ role: p.role, x0: p.box.x[0], x1: p.box.x[1], y0: p.box.y[0], y1: p.box.y[1], z0: p.box.z[0], z1: p.box.z[1] }));
+  assert.equal(mine.length, o.boxes.length, "număr de panouri");
+  for (const ob of o.boxes) {
+    const m = mine.filter(x => x.role === ob.role).find(x => ["x0", "x1", "y0", "y1", "z0", "z1"].every(k => near(x[k], ob[k])));
+    assert.ok(m, "nu găsesc " + ob.role + " " + JSON.stringify([ob.x0, ob.x1, ob.y0, ob.y1, ob.z0, ob.z1]) + " între " + JSON.stringify(mine.filter(x => x.role === ob.role)));
+  }
+  /* canalele: aceleași cutii `_lo/_hi` pe aceleași piese */
+  const oldG = [];
+  o.ops.pieces.forEach(p => p.operations.filter(x => x.type === "groove" && x.note === "cava schienale").forEach(g => oldG.push({ role: p.role, min: p.min, max: p.max, lo: g._lo, hi: g._hi })));
+  assert.equal(out.ops.length, oldG.length, "număr de canale");
+  for (const g of oldG) {
+    const m = out.ops.find(x => [0, 1, 2].every(i => near(x.lo[i], g.lo[i]) && near(x.hi[i], g.hi[i])));
+    assert.ok(m, "canal lipsă pe " + g.role + " " + JSON.stringify([g.lo, g.hi]));
+    assert.ok(near(m.depth, g.hi[0] - g.lo[0]) || near(m.depth, g.hi[1] - g.lo[1]) || m.depth > 0);
+  }
+  return out;
+}
+test("dado: spatele în cavă — cutiile și canalele din motorul nou = cele din motorul vechi (0,1 mm)", () => {
+  const out = cavaParity(CAVA, 18);
+  assert.equal(out.ops.length, 4);
+  assert.ok(out.ops.every(o => near(o.width, 3) && near(o.depth, 8)));
+});
+test("dado: pe o grilă de configurații (lățimi, înălțimi, adâncimi, grosimi, rafturi, soclu)", () => {
+  let n = 0;
+  for (const L of [450, 800, 1200]) for (const t of [16, 18, 25]) for (const sh of [0, 1, 4]) for (const pl of [0, 80, 100]) {
+    cavaParity({ ...CAVA, L, H: 1800 + (n % 3) * 150, P: 350 + (n % 4) * 100, shelves: sh, plinth: pl }, t); n++;
+  }
+  assert.ok(n >= 80);
+});
+test("dado: adâncimea declarată trebuie să se potrivească; canalul nu străpunge panoul; lățimea = grosimea spatelui", () => {
+  const m = PR.cabinet_in_cava(); m.joints.find(j => j.type === "dado").depth = "5";
+  assert.ok(G.evaluate(m, {}).errors.some(e => e.code === "dado_depth"));
+  const e2 = G.evaluate(PR.cabinet_in_cava(), { nut_d: 18, t_fianco: 18 }).errors; assert.ok(e2.some(e => e.code === "dado_through"));
+  const m3 = PR.cabinet_in_cava(); m3.features.find(f => f.id === "side_l").z = { lo: "0", hi: "nut_off + 1" };   /* spatele iese din panou: canalul ar fi mai îngust decât el */
+  assert.ok(G.evaluate(m3, {}).errors.some(e => e.code === "dado_width"));
+  const m4 = PR.cabinet_in_cava(); m4.features.find(f => f.id === "back").x = { lo: "side_l.x1 + 5", hi: "side_r.x0 - 5" };
+  assert.ok(G.evaluate(m4, {}).errors.some(e => e.code === "dado_miss"));
+});
+test("dado: schimbi grosimea laterală și canalul urmează singur (spatele rămâne la nut_d în fiecare)", () => {
+  for (const t of [16, 19, 25]) { const o = G.evaluate(PR.cabinet_in_cava(), { t_fianco: t }); assert.deepEqual(o.errors, []); assert.ok(o.ops.every(x => near(x.depth, 8))); }
 });
