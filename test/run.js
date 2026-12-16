@@ -4294,6 +4294,32 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["slBtn", "slTitle", "slApply", "slErrFlat", "snTitle", "snRow", "snOpen"].every(k => I18N[l][k]));
       closeSheets(); return o; });
     ok("Pante și previzualizare rost (D-224/D-225): calculatorul se deschide, «Aplică» completează Constructorul, sumarul arată rostul, texte în 7 limbi", slv.open && slv.angle && slv.applied && slv.cfg && slv.pieces && slv.sn && slv.i18n, JSON.stringify(slv));
+    /* D-226 — „Din poză, cu AI-ul tău”: promptul, verificarea răspunsului, poarta Pro, construirea */
+    const pai = await pg.evaluate(() => {
+      const o = {}; const GR = "egger_u961_st7_18";
+      const mk = (name, L, H, P, from, lift, ex) => ({ cfg: Object.assign({ name, type: "standard", L, H, P, matBody: GR, matFront: GR, back: 1 }, ex), at: { wall: "w1", from, off: 0, lift } });
+      const spec = { ebanist_spec: 1, name: "PA test", room: { walls: [{ len: 2400 }], height: 2600 }, bodies: [mk("PA1", 800, 720, 560, 0, 0, { drawers: 3 }), mk("PA2", 800, 720, 560, 800, 0, { doors: 2 }), mk("PA3", 800, 720, 560, 1600, 0, { doors: 2 }), mk("PW1", 1200, 700, 320, 0, 1450, { doors: 2, front: "shaker" })] };
+      closeSheets(); setView("projects"); document.getElementById("btnPhotoAI").click();
+      o.open = document.getElementById("shPhotoAI").classList.contains("on");
+      PA.W = "2400"; PA.H = "2600"; PA.D = "560"; PA.kind = "kitchen";
+      const pr = paPrompt(); o.prompt = /2400/.test(pr) && /ebanist_spec/.test(pr) && /egger_u961_st7_18/.test(pr) && /- front: one of: piena/.test(pr) && pr.length > 6000 && pr.length < 60000;
+      paRender(); document.getElementById("paText").value = "ok:\n```json\n" + JSON.stringify(spec) + "\n```"; paCheck();
+      o.check = !!(PA.res && PA.res.ok && PA.res.bodies.length === 4);
+      const bad = JSON.parse(JSON.stringify(spec)); bad.bodies[0].cfg.L = 2600; document.getElementById("paText").value = JSON.stringify(bad); paCheck();
+      o.fit = !!(PA.res && !PA.res.ok && PA.res.errors.some(e => /ends at/.test(e))) && !!document.getElementById("paErrBtn");
+      document.getElementById("paText").value = "nu e json"; paCheck(); o.parse = !!PA.parseErr && !!document.getElementById("paErrBtn");
+      document.getElementById("paText").value = JSON.stringify(spec); paCheck();
+      const wasPro = isPro; isPro = () => false; const n0 = state.projects.length; document.getElementById("paBuildBtn").click();
+      o.gate = state.projects.length === n0 && document.getElementById("shPro").classList.contains("on");
+      isPro = () => true; paSheet(); document.getElementById("paText").value = JSON.stringify(spec); paCheck(); document.getElementById("paBuildBtn").click();
+      const p = state.projects.find(q => q.name === "PA test");
+      o.built = !!p && Object.keys(p.configs).length === 4 && p.pieces.length > 0 && p.layout.PW1.lift === 1450 && p.survey.walls[0].len === 2400;
+      o.audit = !!p && blocking(auditProject(p)).length === 0;
+      if (p) { state.projects = state.projects.filter(q => q !== p); state.activeId = (state.projects[0] || {}).id; persist(); }
+      isPro = wasPro;
+      o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["paBtn", "paTitle", "paSub", "paCopy", "paCheck", "paBuild", "paOk", "paErrTitle", "paCopyErr"].every(k => I18N[l][k]));
+      closeSheets(); return o; });
+    ok("Din poză, cu AI-ul tău (D-226): promptul cu cotele și schema, răspunsul trece prin poarta AI, nu încape = eroare, construirea cere Pro, proiectul iese fără controale blocante, texte în 7 limbi", pai.open && pai.prompt && pai.check && pai.fit && pai.parse && pai.gate && pai.built && pai.audit && pai.i18n, JSON.stringify(pai));
     /* D-89 — tipuri de gola: L+C în corp, J pe fiecare front, frezată în front */
     const gl = await pg.evaluate(() => {
       const o = {};

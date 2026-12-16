@@ -1,0 +1,54 @@
+/* D-226: „Din poză, cu AI-ul tău” — modulul pur (prompt, extragerea JSON-ului, verificarea spec-ului). */
+const test = require("node:test"), assert = require("node:assert");
+const fs = require("fs"), vm = require("vm"), path = require("path");
+const ctx0 = vm.createContext({});
+vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "app", "ebanist-photoai.js"), "utf8"), ctx0, { filename: "ebanist-photoai.js" });
+const P = ctx0.EBPhotoAI;
+const norm = (raw, warn) => { const o = {}; ["name","type","L","H","P","drawers","doors","matBody"].forEach(k => { if (raw[k] != null) o[k] = raw[k]; }); if (raw.bogus) warn.push('bogus: "x" ?'); return o; };
+const ctx = { normCfg: norm, defaultWall: 3000 };
+const body = (n, L, from, extra) => ({ cfg: Object.assign({ name: n, type: "standard", L, H: 720, P: 560 }, extra && extra.cfg), at: Object.assign({ wall: "w1", from }, extra && extra.at) });
+
+test("prompt: cotele omului, materialele din catalog, formatul", () => {
+  const s = P.buildPrompt({ kind: "kitchen", W: 3600, H: 2600, D: 600, place: "L along two walls", langName: "Romanian", mats: [{ id: "egger_u961_st7_18", label: "Grafit" }], fields: "L: int 100-6000" });
+  for (const x of ["3600", "2600", "600", "egger_u961_st7_18", "ebanist_spec", "Romanian", "fitted kitchen", "L: int 100-6000", "within 0 mm"]) assert.ok(s.includes(x), x);
+});
+test("extractJson: bloc de cod, ghilimele tipografice, virgulă în plus, text în jur", () => {
+  const a = P.extractJson("Sure!\n```json\n{\"a\": 1,}\n```\nDone");
+  assert.ok(a.ok && a.obj.a === 1);
+  const b = P.extractJson("{ “name”: “x” }");
+  assert.ok(b.ok && b.obj.name === "x");
+  assert.equal(P.extractJson("niciun json").err, "nojson");
+  assert.equal(P.extractJson("{ nu e json }").err, "parse");
+});
+test("spec valid: 4 corpuri pe un perete de 3000, perete implicit din formular", () => {
+  const R = P.checkSpec({ ebanist_spec: 1, name: "Bucătărie", bodies: [body("A", 800, 0), body("B", 600, 800), body("C", 800, 1400), body("D", 800, 2200)] }, ctx);
+  assert.ok(R.ok, JSON.stringify(R.errors)); assert.equal(R.room.walls[0].len, 3000); assert.equal(R.bodies.length, 4);
+});
+test("nu încape pe perete = eroare, nu piesă mutată", () => {
+  const R = P.checkSpec({ bodies: [body("A", 1800, 0), body("B", 1300, 1800)] }, ctx);
+  assert.ok(!R.ok); assert.ok(R.errors.some(e => /ends at 3100/.test(e)));
+});
+test("suprapunere: două baze în același loc; corp suspendat peste bază nu e suprapunere", () => {
+  const R = P.checkSpec({ bodies: [body("A", 800, 0), body("B", 800, 400)] }, ctx);
+  assert.ok(R.errors.some(e => /overlap/.test(e)));
+  const R2 = P.checkSpec({ bodies: [body("A", 800, 0), body("W", 800, 0, { cfg: { H: 700, P: 320 }, at: { lift: 1400 } })] }, ctx);
+  assert.ok(R2.ok, JSON.stringify(R2.errors));
+});
+test("tavan, perete inexistent, nume duplicate, câmp scos", () => {
+  const R = P.checkSpec({ room: { walls: [{ len: 3000 }], height: 2400 }, bodies: [body("A", 800, 0, { cfg: { H: 2500 } }), body("A", 800, 800, { at: { wall: "w9" } }), body("A", 600, 1600, { cfg: { bogus: 1 } })] }, ctx);
+  assert.ok(R.errors.some(e => /above the ceiling/.test(e)));
+  assert.ok(R.errors.some(e => /wall "w9"/.test(e)));
+  assert.ok(R.warnings.some(w => /bogus/.test(w)));
+  assert.equal(new Set(R.bodies.map(b => b.cfg.name)).size, R.bodies.length);
+});
+test("errorText: numerotat, în engleză, gata de lipit; parse error separat", () => {
+  const R = P.checkSpec({ bodies: [body("A", 4000, 0)] }, ctx);
+  const t = P.errorText(R);
+  assert.match(t, /^Ebanist checked your JSON/); assert.match(t, /1\. A: ends at 4000/);
+  assert.match(P.errorText(null, { err: "nojson" }), /no JSON object found/);
+});
+test("goale și greșite: fără corpuri, fără perete, nu obiect", () => {
+  assert.ok(!P.checkSpec({}, { normCfg: norm }).ok);
+  assert.ok(!P.checkSpec([], ctx).ok);
+  assert.ok(P.checkSpec({ bodies: [] }, ctx).errors.some(e => /empty/.test(e)));
+});

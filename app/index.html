@@ -1850,6 +1850,10 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M10 7h4M10 17h4"/></svg>
         <span data-i="dcBtn">Calcolatore cassetti</span>
       </button>
+      <button class="btn" id="btnPhotoAI">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
+        <span data-i="paBtn">Da una foto</span>
+      </button>
       <button class="btn" id="btnImport">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
         <span data-i="import">Importa</span>
@@ -2853,6 +2857,15 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   <div class="btnrow" style="margin-top:12px"><button class="btn" id="dcClose" data-i="cancel">Annulla</button><button class="btn" id="dcCsv" data-i="dcCsv">CSV</button><button class="btn red" id="dcAdd" data-i="dcAdd">Aggiungi</button></div>
 </div>
 
+<!-- D-226: „Din poză, cu AI-ul tău” (ebanist-photoai.js, pur). Promptul se scrie aici, răspunsul AI-ului trece prin aceeași poartă ca Asistentul AI (aiNormCfg); construirea în proiect e Pro. -->
+<div class="sheet" id="shPhotoAI">
+  <div class="sheet-grip"></div>
+  <h3 data-i="paTitle">Da una foto, con la tua AI</h3>
+  <p class="vsub" data-i="paSub"></p>
+  <div id="paBody"></div>
+  <div class="btnrow" style="margin-top:12px"><button class="btn" id="paClose" data-i="cancel">Annulla</button></div>
+</div>
+
 <!-- Raft peste balama: cota veche, cota nouă, confirmare. Scrie numai după backup. -->
 <div class="sheet" id="shfSheet">
   <div class="sheet-grip"></div>
@@ -3443,6 +3456,8 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-hwfit-i18n.js"></script>
 <script src="./ebanist-demo-i18n.js"></script>
 <script src="./ebanist-drawcalc-i18n.js"></script>
+<script src="./ebanist-photoai-i18n.js"></script>
+<script src="./ebanist-photoai.js"></script>
 <script src="./ebanist-drawcalc.js"></script>
 <script src="./ebanist-slope-i18n.js"></script>
 <script src="./ebanist-slope.js"></script>
@@ -4897,6 +4912,7 @@ if(typeof HWFIT_I18N!=="undefined") for(const L of Object.keys(HWFIT_I18N)) Obje
 if(typeof HWUI_I18N!=="undefined") for(const L of Object.keys(HWUI_I18N)) Object.assign(I18N[L],HWUI_I18N[L]);
 if(typeof DEMO_I18N!=="undefined") for(const L of Object.keys(DEMO_I18N)) Object.assign(I18N[L],DEMO_I18N[L]);   // FAZA T: «Proiecte demo»
 if(typeof DRAWCALC_I18N!=="undefined") for(const L of Object.keys(DRAWCALC_I18N)) Object.assign(I18N[L],DRAWCALC_I18N[L]);   // D-222: calculator de sertare
+if(typeof PHOTOAI_I18N!=="undefined") for(const L of Object.keys(PHOTOAI_I18N)) Object.assign(I18N[L],PHOTOAI_I18N[L]);   // D-226: din poză, cu AI-ul tău
 if(typeof SLOPE_I18N!=="undefined") for(const L of Object.keys(SLOPE_I18N)) Object.assign(I18N[L],SLOPE_I18N[L]);   // D-224: calculator de pante
 /* U.17 — textele unităților de colț / scoase / mecanisme: în ebanist-corner-i18n.js (7 limbi), aici doar se adaugă în I18N */
 if(typeof CORNER_I18N==="object") Object.keys(I18N).forEach(l=>Object.assign(I18N[l],CORNER_I18N[l]||CORNER_I18N.it));
@@ -7628,6 +7644,145 @@ async function demoLoad(id){
   state.activeId=p.id; persist(); closeSheets(); setView("build"); toast(t("demoDone").replace("{n}",p.name));
 }
 $("btnDemo").addEventListener("click",demoSheet);
+/* ===== DIN POZĂ, CU AI-UL TĂU (D-226, ebanist-photoai.js): promptul îl scrie aplicația, răspunsul trece prin aiNormCfg, construirea e Pro ===== */
+const PA_KEY="ebanist_photoai";
+let PA=null;
+function paLoad(){
+  if(PA) return;
+  try{ PA=JSON.parse(localStorage.getItem(PA_KEY)||"null"); }catch(e){ PA=null; }
+  if(!PA||typeof PA!=="object") PA={kind:"kitchen",W:"",H:"",D:"600",place:"",notes:""};
+  PA.text=""; PA.res=null; PA.parseErr=null;
+}
+function paSave(){ try{ localStorage.setItem(PA_KEY,JSON.stringify({kind:PA.kind,W:PA.W,H:PA.H,D:PA.D,place:PA.place,notes:PA.notes})); }catch(e){} }
+/* referința câmpurilor vine din aceeași schemă ca Asistentul AI: o singură listă, nicio copie */
+function paFields(){
+  const props=((aiSchema("genera").properties||{}).config||{}).properties||{}, L=[];
+  Object.keys(props).forEach(k=>{
+    const d=props[k]; let ty=d.type||"";
+    if(k==="matBody"||k==="matFront"||k==="matBack") ty="string, one of the material ids listed above";
+    else if(d.enum) ty="one of: "+d.enum.join(" | ");
+    else if(d.minimum!=null&&d.maximum!=null) ty=(d.type==="number"?"number ":"int ")+d.minimum+"–"+d.maximum;
+    const desc=(d.description||"").replace(/\s+/g," ").slice(0,170);
+    L.push("- "+k+": "+ty+(desc?" — "+desc:""));
+  });
+  return L.join("\n");
+}
+function paPrompt(){
+  const S=state.settings;
+  return EBPhotoAI.buildPrompt({kind:PA.kind,W:PA.W,H:PA.H,D:PA.D,place:PA.place,notes:PA.notes,
+    langName:LANG_NAMES[state.lang]||"English",
+    mats:matVisible().map(m=>{ const e=matById(m.id)||{}; return {id:m.id,label:(e.label||"")+" ("+e.th+" mm)"}; }),
+    fields:paFields()});
+}
+function paCopy(text){
+  return (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text):Promise.reject()).catch(()=>{
+    const ta=document.createElement("textarea"); ta.value=text; ta.style.cssText="position:fixed;opacity:0"; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(e){} ta.remove();
+  });
+}
+function paRender(){
+  paLoad();
+  const k=PA.kind, R=PA.res;
+  const kinds=[["kitchen","paKindK"],["wardrobe","paKindW"],["other","paKindO"]];
+  let h=`<div class="card"><b>${esc(t("paS1"))}</b>
+    <label class="mini" style="display:block">${esc(t("paKind"))}<select data-pa="kind">${kinds.map(x=>`<option value="${x[0]}"${x[0]===k?" selected":""}>${esc(t(x[1]))}</option>`).join("")}</select></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px">
+      <label class="mini" style="display:block">${esc(t("paW"))}<input type="number" inputmode="numeric" data-pa="W" value="${esc(String(PA.W))}" min="300" max="20000"></label>
+      <label class="mini" style="display:block">${esc(t("paH"))}<input type="number" inputmode="numeric" data-pa="H" value="${esc(String(PA.H))}" min="300" max="4500"></label>
+      <label class="mini" style="display:block">${esc(t("paD"))}<input type="number" inputmode="numeric" data-pa="D" value="${esc(String(PA.D))}" min="100" max="1200"></label></div>
+    <label class="mini" style="display:block;margin-top:6px">${esc(t("paPlace"))}<input type="text" data-pa="place" value="${esc(PA.place)}" placeholder="${esc(t("paPlacePh"))}" maxlength="120"></label>
+    <label class="mini" style="display:block;margin-top:6px">${esc(t("paNotes"))}<input type="text" data-pa="notes" value="${esc(PA.notes)}" placeholder="${esc(t("paNotesPh"))}" maxlength="240"></label></div>
+  <div class="card"><b>${esc(t("paS2"))}</b>
+    <button class="btn red" id="paCopyBtn" style="margin-top:6px;width:100%">${esc(t("paCopy"))}</button>
+    <p class="mini" style="margin:8px 0 6px">${esc(t("paHow"))}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <a class="btn sm" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>
+      <a class="btn sm" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+      <a class="btn sm" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>
+    <p class="mini" style="margin-top:8px;opacity:.75">${esc(t("paPrivacy"))}</p></div>
+  <div class="card"><b>${esc(t("paS3"))}</b>
+    <textarea id="paText" rows="6" style="width:100%;margin-top:6px;font-family:monospace;font-size:12px" placeholder="${esc(t("paPaste"))}">${esc(PA.text)}</textarea>
+    <button class="btn" id="paCheckBtn" style="margin-top:6px;width:100%">${esc(t("paCheck"))}</button><div id="paOut"></div></div>`;
+  $("paBody").innerHTML=h;
+  paOut();
+}
+function paOut(){
+  const R=PA.res, el=$("paOut"); if(!el) return;
+  let h="";
+  if(PA.parseErr){
+    h=`<p class="mini" style="color:#c02f2f;margin-top:8px">${esc(t("paNoJson"))}</p><button class="btn sm" id="paErrBtn">${esc(t("paCopyErr"))}</button>`;
+  }else if(R){
+    if(R.questions.length) h+=`<p class="mini" style="margin-top:8px"><b>${esc(t("paQuestions"))}</b></p><ul class="mini">${R.questions.map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`;
+    if(R.errors.length) h+=`<p class="mini" style="color:#c02f2f;margin-top:8px"><b>${esc(t("paErrTitle").replace("{n}",R.errors.length))}</b></p><ul class="mini">${R.errors.map(q=>`<li>${esc(q)}</li>`).join("")}</ul><button class="btn sm" id="paErrBtn">${esc(t("paCopyErr"))}</button>`;
+    if(R.warnings.length) h+=`<p class="mini" style="margin-top:8px"><b>${esc(t("paWarnTitle"))}</b></p><ul class="mini" style="opacity:.8">${R.warnings.slice(0,8).map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`;
+    if(R.ok){
+      const run=R.bodies.filter(b=>!b.at.lift&&!b.at.rot).reduce((a,b)=>a+b.cfg.L,0)||R.bodies.reduce((a,b)=>a+b.cfg.L,0);
+      h=`<p class="mini" style="margin-top:8px;color:#2f8f4e"><b>${esc(t("paOk").replace("{n}",R.bodies.length).replace("{m}",(run/1000).toFixed(1)))}</b></p>`+h;
+      h+=`<table class="t" style="margin-top:8px"><tr><th>${esc(t("paBody"))}</th><th class="n">L×H×P</th><th class="n">x · y</th></tr>`+R.bodies.map(b=>`<tr><td>${esc(b.cfg.name)}</td><td class="n">${b.cfg.L}×${b.cfg.H}×${b.cfg.P}</td><td class="n">${b.at.from} · ${b.at.lift}</td></tr>`).join("")+`</table>`;
+      h+=`<button class="btn red" id="paBuildBtn" style="margin-top:8px;width:100%">${esc(t("paBuild"))} · Pro</button>`;
+    }
+  }
+  el.innerHTML=h;
+}
+function paSheet(){ paLoad(); paRender(); closeSheets(); openSheet("shPhotoAI"); }
+function paCheck(){
+  paLoad(); PA.text=$("paText").value; PA.res=null; PA.parseErr=null;
+  if(!PA.text.trim()){ toast(t("paEmpty")); return; }
+  const x=EBPhotoAI.extractJson(PA.text);
+  if(!x.ok) PA.parseErr=x;
+  else PA.res=EBPhotoAI.checkSpec(x.obj,{normCfg:(raw,warn)=>aiNormCfg(raw,warn),defaultWall:+PA.W||null});
+  paOut();
+}
+async function paBuild(){
+  if(!proGate("photo")) return;
+  const R=PA.res; if(!R||!R.ok) return;
+  snapUndo();
+  const S=state.settings, h=R.room.height||(+PA.H)||2600;
+  const p={id:uid(),name:"",client:"",date:new Date().toISOString().slice(0,10),pieces:[],configs:{},layout:{},geomVersion:GEOM_VERSION,
+    survey:{walls:R.room.walls.map(w=>Object.assign({},w)),wallH:h,heights:[h,h,h],obstacles:[]}};
+  let name=R.name||t("paDefName"), n=2; const names=state.projects.map(q=>q.name), base=name;
+  while(names.indexOf(name)>=0) name=base+" "+(n++);
+  p.name=name;
+  state.projects.unshift(p); state.activeId=p.id;
+  const errs=[];
+  for(const b of R.bodies){
+    const cfg=Object.assign({back:1,matBody:S.matBody,matFront:S.matFront||S.matBody,matBack:S.matBack},b.cfg);   /* spate implicit, ca în Constructor; fără el ușa Shaker ar lua grosimea 0 */
+    try{ generateInto(p,cfg); layout()[cfg.name]=Object.assign({wall:"w1",from:0,off:0,lift:0,rot:0},b.at); }
+    catch(e){ errs.push(t("paBuildFail").replace("{n}",cfg.name).replace("{e}",String(e&&e.message||e))); }
+  }
+  /* un raft care lovește o balama (H-SHELF) se mută la cota cea mai apropiată, exact ca în foaia „Mută raftul”; se numără și se spune */
+  let fixed=0;
+  for(const nm of Object.keys(p.configs)){
+    for(let k=0;k<6;k++){
+      const cfg=p.configs[nm];
+      const pcs=p.pieces.filter(x=>x.gen===nm||x.modulo===nm||x.modulo===nm+" A"||x.modulo===nm+" B");
+      const fx=auditModule(cfg,pcs).find(a=>a.shelfFix); if(!fx) break;
+      const sf=fx.shelfFix, opts=shelfFixOptions(cfg,sf); let nc=null;
+      if(opts.length){ const o=opts.slice().sort((a,b)=>Math.abs(a.y-sf.y)-Math.abs(b.y-sf.y))[0]; nc=shelfFixCfg(cfg,sf,o.y); }
+      else nc=shelvesAbsCfg(cfg);
+      if(!nc) break;
+      generateInto(p,Object.assign({},nc,{name:nm})); fixed++;
+    }
+  }
+  persist(); closeSheets(); setView("list");
+  toast(errs.length?errs[0]:t(fixed?"paBuiltFix":"paBuilt").replace("{n}",Object.keys(p.configs).length).replace("{p}",p.pieces.length).replace("{f}",fixed));
+}
+$("btnPhotoAI").addEventListener("click",paSheet);
+$("paClose").addEventListener("click",closeSheets);
+$("paBody").addEventListener("change",e=>{ const f=e.target.dataset&&e.target.dataset.pa; if(!f) return; PA[f]=e.target.value; paSave(); });
+$("paBody").addEventListener("input",e=>{ if(e.target.id==="paText") PA.text=e.target.value; });
+$("paBody").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.id==="paCopyBtn"){
+    ["W","H","D"].forEach(k=>{ const el=document.querySelector('[data-pa="'+k+'"]'); if(el) PA[k]=el.value; });
+    ["place","notes"].forEach(k=>{ const el=document.querySelector('[data-pa="'+k+'"]'); if(el) PA[k]=el.value; });
+    paSave();
+    if(!(+PA.W>0&&+PA.H>0)){ toast(t("paNeedDims")); return; }
+    paCopy(paPrompt()).then(()=>toast(t("paCopied")));
+  }else if(b.id==="paCheckBtn") paCheck();
+  else if(b.id==="paErrBtn") paCopy(PA.parseErr?EBPhotoAI.errorText(null,PA.parseErr):EBPhotoAI.errorText(PA.res)).then(()=>toast(t("paErrCopied")));
+  else if(b.id==="paBuildBtn") paBuild();
+});
 /* ===== CALCULATOR DE PANTE (D-224, ebanist-slope.js): unghi și înălțimi; „Aplică” pune valorile în Constructor ===== */
 function slRead(){ return {axis:$("slAxis").value,L:+$("slL").value,D:+$("slD").value,h0:+$("slH0").value,h1:+$("slH1").value,t:19}; }
 function slRender(){
@@ -22173,12 +22328,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.145.0"; /* APP_VER-MARKER */
+const APP_VER="5.146.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v341";
+const SW_CACHE="ebanist-v342";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

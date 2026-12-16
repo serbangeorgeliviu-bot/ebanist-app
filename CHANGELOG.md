@@ -3,6 +3,17 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.146.0 — 16 decembrie 2026
+
+**„Din poză, cu AI-ul tău” (D-226).** Idee a lui Liviu: cine are deja ChatGPT, Claude sau Gemini nu are nevoie de cheia noastră.
+- Buton nou «Dintr-o poză» pe ecranul Proiecte. Omul pune lățimea, înălțimea și adâncimea; aplicația scrie cererea (schema Constructorului, idurile materialelor din catalogul lui, regulile de plasare) și o copiază. El o dă AI-ului lui împreună cu poza și lipește răspunsul înapoi.
+- Răspunsul trece prin **aceeași poartă ca Asistentul AI** (`aiNormCfg`): câmp necunoscut, enum greșit sau număr în afara intervalului = scos, cu avertisment. Nu există o a doua validare. În plus: corpurile trebuie să încapă pe perete și sub tavan, două corpuri nu au voie să ocupe același volum (eroare, nu piesă mutată).
+- Erorile se pot copia ca text gata de lipit în chatul AI-ului („Copiază erorile pentru AI”), ca să trimită varianta corectată. Verificarea e gratuită; **«Construiește în proiect» e Pro** (`proGate("photo")`) și creează un proiect cu corpurile generate prin `generateInto` și plasate pe perete.
+- Poza nu trece pe la noi; nu există apel către server și nici cost. Nu depinde de licența Play: merge la fel pe Android.
+- Textele în 7 limbi (`ebanist-photoai-i18n.js`); pâlnia de conversie are motivul nou `photo` (`WHY`, în aplicație și pe server).
+- **Nu se schimbă:** niciun proiect existent; Asistentul AI cu cheie proprie rămâne cum era.
+- **Test:** `cd test && node --test photoai.test.js` + blocul e2e „Din poză”.
+
 ---
 
 ## 5.145.0 — 15 decembrie 2026
