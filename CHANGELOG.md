@@ -5,6 +5,16 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.152.0 — 16 decembrie 2026
+
+**Corp liber din panouri (M6, D-232).**
+- Buton „Corp liber” lângă „Piesă singulară”: construcția (spate în cavă, între laterale, aplicat, tavan înclinat pe lățime), cotele, uși sau sertare și feroneria îmbinărilor (confirmat, tasel, Lamello, Minifix). Distinta și găurile ies din motorul de panouri (`ebanist-pgraph*.js`), cu aceleași cote de tăiat ca `buildModule`: verificat rând cu rând pe sute de configurații și pe comanda Jacquin Monaco (corpurile 1000 și 800, Rev. C).
+- Cote derivate din geometrie: canalul (dado) al spatelui, găurile îmbinărilor (aceleași reguli ca `joint()` din `ebanist-ops.js`), contur poligonal, panou oblic cu capete tăiate (tavanul înclinat, D-86). Ce nu are loc e eroare, nu piesă mutată.
+- Se vede gratuit; „Aplică” (piese manuale `free:<nume>`, înlocuite la o nouă aplicare) și CSV sunt Pro. Generatorul celor 22 de tipuri nu se schimbă; un tip se mută pe motorul nou numai după distincta identică la 0,1 mm.
+- **Limite:** uși și sertare în același plan nu se combină; piesele oblice/cu contur apar cu dreptunghiul înfășurător; găurile sunt cele generice (`verificat:false`); canalul în panou oblic nu se derivă încă.
+
+---
+
 ## 5.151.0 — 16 decembrie 2026
 
 **Producție cu durate pe stații, numai Enterprise (M2, D-231).**

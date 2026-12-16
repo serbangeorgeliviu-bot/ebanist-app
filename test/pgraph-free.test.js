@@ -66,3 +66,13 @@ test("tavan înclinat prin EBFree: distinta are cotele de tăiat ale tavanului o
   const bk = r.out.rows.find(x => x.id === "back"); assert.ok(bk.contur && bk.arie > 0);
   const rows = F.pieces(r, { name: "M", mat: "x" }); assert.ok(rows.find(x => x.elemento === "Cielo").oblic === 1);
 });
+test("texte: 7 limbi, aceleași substituenți, nicio cheie goală; cheile folosite de ecran există", () => {
+  require("../app/ebanist-pgraph-i18n.js"); const T = globalThis.FREE_I18N_RAW, ph = s => (s.match(/\{[a-z]+\}/g) || []).sort().join();
+  for (const k of Object.keys(T)) { assert.equal(T[k].length, 7, k); T[k].forEach((x, i) => { assert.ok(x && x.trim(), k + " " + i); assert.equal(ph(x), ph(T[k][0]), "substituenți " + k + " " + i); }); }
+  const ui = fs.readFileSync(path.join(__dirname, "..", "app", "ebanist-pgraph-ui.js"), "utf8");
+  const used = new Set([...ui.matchAll(/tx\("(fb[A-Za-z_0-9]+)"/g)].map(m => m[1]));
+  ["fbP_", "fbFix_"].forEach(pre => { for (const m of ui.matchAll(new RegExp('"' + pre + '"', "g"))) used.add(pre + "x"); });
+  used.forEach(k => { if (/_x$|_$/.test(k)) return; assert.ok(T[k], "lipsește cheia " + k); });
+  for (const k of ["in_cava", "incassato", "applicato", "slope_x"]) assert.ok(T["fbP_" + k]); for (const k of ["none", "confirmat", "dowel", "lamello", "minifix"]) assert.ok(T["fbFix_" + k]);
+  for (const c of ["doors_and_drawers", "drawer_depth", "overlap", "joint_gap", "fix_span", "generic", "build"]) assert.ok(T["fbE_" + c], c);
+});
