@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.146.1 — 16 decembrie 2026
+
+**«Dintr-o poză»: o regulă în plus, prinsă înainte de export.** Un corp „standard" mai adânc decât lat și decât înalt (de ex. dulap superior 514 × 520 × 600) e respins de auditul A9. Verificarea din «Dintr-o poză» îl prinde acum în pasul gratuit, cu soluția în textul pentru AI (se unesc vecinii într-un corp mai lat), iar cererea spune regula de la început. Găsit la proba cu o poză de șifonier.
+
 ## 5.146.0 — 16 decembrie 2026
 
 **„Din poză, cu AI-ul tău” (D-226).** Idee a lui Liviu: cine are deja ChatGPT, Claude sau Gemini nu are nevoie de cheia noastră.

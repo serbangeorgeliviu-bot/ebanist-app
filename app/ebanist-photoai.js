@@ -63,8 +63,9 @@
       "4. The widths of the bodies on a wall MUST add up to the wall width, within 0 mm (leave gaps only if I asked for fillers or gaps). Check the sum before answering.\n" +
       "5. Use ONLY the field names and values listed in FIELDS. Never invent a field or an id. If something in the photo has no field (a special profile, a custom shape), leave it out and add a line to \"questions\".\n" +
       "6. Materials: use ONLY these ids, copied exactly, for matBody / matFront / matBack. Pick the one closest to the colours in the photo:\n" + mats + "\n" +
-      "7. If a measurement I need is missing or something is impossible, do NOT guess it: put a short question in \"questions\" and build the rest.\n" +
-      "8. Answer with the JSON object only, in one code block, no text before or after it."
+      "7. A body must never be deeper than it is wide AND tall (for example 500 wide, 500 tall, 600 deep is rejected): for shallow loft cabinets over a 600 deep wardrobe, merge neighbours into wider bodies (e.g. 1000+ wide) instead of many narrow ones.\n" +
+      "8. If a measurement I need is missing or something is impossible, do NOT guess it: put a short question in \"questions\" and build the rest.\n" +
+      "9. Answer with the JSON object only, in one code block, no text before or after it."
     );
     P.push(
       "OUTPUT FORMAT\n" +
@@ -140,6 +141,9 @@
       var drop = Object.keys(b.cfg).filter(function (k) { return !(k in cfg) && !/^(matBody|matFront|matBack)$/.test(k) && warn.join("|").indexOf(k + ":") < 0; });
       if (drop.length) R.warnings.push(tag + " (" + (b.cfg.name || "?") + "): unknown or unsupported field(s) ignored: " + drop.slice(0, 8).join(", "));
       ["L", "H", "P"].forEach(function (k) { if (!(cfg[k] > 0)) R.errors.push(tag + ": \"" + k + "\" (mm) is missing or out of range."); });
+      /* auditul aplicației (A9) blochează exportul unui corp „standard” mai adânc decât lat și decât înalt: se prinde aici, cu soluția în text */
+      if ((!cfg.type || cfg.type === "standard") && cfg.P > Math.max(cfg.L, cfg.H))
+        R.errors.push(tag + " (" + (cfg.name || b.cfg.name || "?") + "): depth P=" + cfg.P + " is larger than both width L=" + cfg.L + " and height H=" + cfg.H + ", which Ebanist rejects. Make the body wider (merge it with its neighbours into one wider body) or taller, or make it less deep.");
       var nm = String(cfg.name || "Body " + (i + 1)).slice(0, 52), base = nm, n = 2;
       while (used[nm]) nm = base + " " + (n++);
       used[nm] = 1; cfg.name = nm;

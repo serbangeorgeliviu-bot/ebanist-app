@@ -52,3 +52,11 @@ test("goale și greșite: fără corpuri, fără perete, nu obiect", () => {
   assert.ok(!P.checkSpec([], ctx).ok);
   assert.ok(P.checkSpec({ bodies: [] }, ctx).errors.some(e => /empty/.test(e)));
 });
+test("corp mai adânc decât lat și înalt = eroare cu soluție (A9 al aplicației)", () => {
+  const R = P.checkSpec({ bodies: [body("S1", 514, 0, { cfg: { H: 520, P: 600 } })] }, ctx);
+  assert.ok(R.errors.some(e => /deeper|larger than both/.test(e) && /merge/.test(e)));
+  const ok = P.checkSpec({ bodies: [body("S1", 1028, 0, { cfg: { H: 520, P: 600 } })] }, ctx);
+  assert.ok(ok.ok, JSON.stringify(ok.errors));
+  const p = P.buildPrompt({ kind: "wardrobe", W: 3600, H: 2600, D: 600 });
+  assert.ok(/never be deeper than it is wide AND tall/.test(p));
+});
