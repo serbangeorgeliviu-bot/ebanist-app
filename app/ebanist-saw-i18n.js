@@ -1,4 +1,4 @@
-/* Ebanist — «La circular» (D-231): textele ecranului, 7 limbi, aceleași chei. */
+/* Ebanist — «La circular» (D-232): textele ecranului, 7 limbi, aceleași chei. */
 var SAW_I18N = {
  "it": {
   "sawBtn": "Alla sezionatrice",

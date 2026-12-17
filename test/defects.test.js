@@ -1,4 +1,4 @@
-/* Zone de defect pe coală (D-232): ebanist-nest.js (defecte ca regiuni ocupate) + ebanist-defects.js (lista de pe proiect)
+/* Zone de defect pe coală (D-233): ebanist-nest.js (defecte ca regiuni ocupate) + ebanist-defects.js (lista de pe proiect)
    Rulează: node --test defects.test.js */
 const test = require("node:test"), assert = require("node:assert"), fs = require("fs"), path = require("path");
 const load = f => fs.readFileSync(path.join(__dirname, "../app", f), "utf8");

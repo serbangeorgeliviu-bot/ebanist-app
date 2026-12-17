@@ -5,7 +5,7 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ## 5.153.0 — 17 decembrie 2026
 
-**Import rapid CSV/TSV cu mapare de coloane (D-233).** «Importă» acceptă acum și `.tsv`/`.txt`; fișierul nu mai creează direct un proiect, ci deschide o foaie de verificare.
+**Import rapid CSV/TSV cu mapare de coloane (D-234).** «Importă» acceptă acum și `.tsv`/`.txt`; fișierul nu mai creează direct un proiect, ci deschide o foaie de verificare.
 - **Parser robust** (`app/ebanist-csv.js`, pur): delimitator `,` `;` sau tab (detectat; se poate forța), ghilimele, `""`, rând nou în câmp citat, CRLF, BOM, spații; cote cu punct sau virgulă zecimală («700,5», «1 200,5», «1.200,5», «600mm») la precizie completă, fără rotunjire; limite 2 MB / 5000 de rânduri.
 - **Mapare:** antetul se recunoaște în 7 limbi (Lungime/Length/Länge/Longueur/…); fără antet se ghicesc cele două formate vechi. Poți schimba fiecare coloană (Corp, Piesă, Lungime, Lățime, Cantitate, Cant, Material) și bifa «Primul rând este antetul».
 - **Validare înainte de aplicare:** lungime și lățime > 0, cantitate număr întreg ≥ 1; rândurile respinse apar cu numărul rândului și motivul; avertismente (nu blocaje) pentru material necunoscut (se folosește cel implicit), cant neobișnuit, cotă ambiguă tip «1.200». Textul din fișier se curăță (fără `<>`, control, lungimi limitate) și se afișează numai prin `textContent`.
@@ -15,7 +15,7 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ## 5.152.0 — 17 decembrie 2026
 
-**Zone de defect pe coală (D-232): zonele proaste ale plăcii nu mai primesc piese.** În Debitare, butonul nou «Zone de defect» (Pro) deschide editorul: alegi materialul și coala (toate sau numai coala n), desenezi dreptunghiul cu degetul pe schema colii sau scrii x, y, lățime, înălțime (virgulă sau punct), cu o notă scurtă.
+**Zone de defect pe coală (D-233): zonele proaste ale plăcii nu mai primesc piese.** În Debitare, butonul nou «Zone de defect» (Pro) deschide editorul: alegi materialul și coala (toate sau numai coala n), desenezi dreptunghiul cu degetul pe schema colii sau scrii x, y, lățime, înălțime (virgulă sau punct), cu o notă scurtă.
 - **Algoritmul** tratează zona ca regiune interzisă: se decupează din coală cu tăieturi muchie–muchie (lama se respectă; goluri ≤ lama se absorb), orientarea fibrei și cotele finite rămân neschimbate. Fără defecte planul e identic bit cu bit cu cel de dinainte (verificat pe 400 de cazuri aleatoare).
 - **Avertismente clare** în Debitare: piese care nu mai încap din cauza defectului (separate de cele prea mari pentru coală), foi noi în plus față de planul fără defecte, coli nefolosite. Zona apare hașurată pe schema de tăiere și pe harta din «La circular».
 - **Date:** `p.defects=[{id,mat,sheet,x,y,w,h,note}]` pe proiect; nu atinge piesele, distinta sau `deriveCarcass()`; «Duplică» nu le copiază; textul e curățat, maximum 200 de zone. Fără UI pentru resturile din stoc (modulul pur le acceptă).
@@ -23,7 +23,7 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ## 5.151.0 — 17 decembrie 2026
 
-**«La circular» (D-231): tăierea pe rând, fără să atingi ecranul cu mâinile pline de rumeguș.** În Debitare, butonul nou «La circular» (Pro) deschide un ecran întreg, negru, cu cota uriașă a piesei curente.
+**«La circular» (D-232): tăierea pe rând, fără să atingi ecranul cu mâinile pline de rumeguș.** În Debitare, butonul nou «La circular» (Pro) deschide un ecran întreg, negru, cu cota uriașă a piesei curente.
 - **Ordinea tăierilor:** piesele vin una după alta, în ordinea în care le eliberează tăierile din planul de debitare (același plan ca în Debitare: aceeași lamă, aceleași resturi din stoc). Pe ecran: «Piesa 8 din 24 · Panou 2 din 5», materialul, elementul, cota de tăiat (cu cota finită alături când compensarea de cant o schimbă), cantul, fibra, «rotită în panou» și o hartă mică a panoului cu piesa curentă.
 - **Butoane mari (≥ 84 px):** «Înapoi», «Marcat tăiat» (marchează și trece la următoarea netăiată; a doua atingere anulează) și «Următoarea piesă». Progres clar: «X / Y piese tăiate». Tastele ← → și Enter merg la fel; ecranul rămâne aprins cât e deschis.
 - **Starea stă pe proiect** (`p.saw`: ce e tăiat + piesa curentă): rămâne după închidere și repornire; nu atinge piesele, cotele sau `deriveCarcass()`. O piesă ștearsă sau cu altă cotă pierde marcajul; «Reia de la capăt» șterge marcajele (cu confirmare). «Duplică» nu o copiază.

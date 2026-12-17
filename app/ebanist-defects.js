@@ -1,4 +1,4 @@
-/* ebanist-defects.js — zone de defect pe coală (D-232): lista de pe proiect, validare, parsare (pur, fără DOM).
+/* ebanist-defects.js — zone de defect pe coală (D-233): lista de pe proiect, validare, parsare (pur, fără DOM).
    ---------------------------------------------------------------------
    Modelul, pe proiect: `p.defects = [{ id, mat, sheet, x, y, w, h, note }]`, în mm.
      mat    = materialul (eticheta din rândurile pieselor; se compară fără majuscule și cu spații strânse)

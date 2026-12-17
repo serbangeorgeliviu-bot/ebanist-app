@@ -7223,7 +7223,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await lctx.close();
   }
 
-  /* ---------- «La circular» (D-231, 5.151.0) ---------- */
+  /* ---------- «La circular» (D-232, 5.151.0) ---------- */
   {
     const lctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
     const lp = await lctx.newPage(); const lerr = []; lp.on("pageerror", e => lerr.push(String(e)));
@@ -7305,7 +7305,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await lctx.close();
   }
 
-  /* ---------- Zone de defect pe coală (D-232, 5.152.0) ---------- */
+  /* ---------- Zone de defect pe coală (D-233, 5.152.0) ---------- */
   {
     const dctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
     const dp = await dctx.newPage(); const derr = []; dp.on("pageerror", e => derr.push(String(e)));
@@ -7358,7 +7358,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await dctx.close();
   }
 
-  /* ---------- Import CSV/TSV cu mapare (D-233, 5.153.0) ---------- */
+  /* ---------- Import CSV/TSV cu mapare (D-234, 5.153.0) ---------- */
   {
     const cctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
     const cp = await cctx.newPage(); const cerr = []; cp.on("pageerror", e => cerr.push(String(e)));

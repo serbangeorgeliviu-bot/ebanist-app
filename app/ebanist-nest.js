@@ -1,7 +1,7 @@
 /* ebanist-nest.js — optimizarea tăierii (guillotine, pur, fără DOM).
    Mutat din index.html (5.79.0): aceeași logică, ca să o poată folosi și site-ul și testele.
    nest(piese, L, l, lamă, stoc, cutLW, defecte): `cutLW(piesă)` dă cota de tăiat {L,W} (opțional; fără ea, cota finită).
-   `defecte` (D-232, opțional) = zone neutilizabile pe coală: [{id, sheet, x, y, w, h}], mm, originea în colțul stânga-sus al colii
+   `defecte` (D-233, opțional) = zone neutilizabile pe coală: [{id, sheet, x, y, w, h}], mm, originea în colțul stânga-sus al colii
    (x pe lungimea L, y pe lățimea l); `sheet` 0 = fiecare coală întreagă, n ≥ 1 = a n-a coală întreagă folosită în plan.
    Fiecare coală cu defecte pornește cu zonele TĂIATE din arbore (aceleași tăieri de ghilotină, cu lama): frunza zonei e ocupată,
    deci nicio piesă nu o atinge și nicio tăiere nu e inventată de dragul ei. Fără defecte, rezultatul e cel de dinainte. */
@@ -260,7 +260,7 @@ function gCuts(root){
 
 /* ordinea pieselor pe panou = ordinea în care le eliberează tăierile (arborele, în adâncime, `a` înainte de `b`):
    aceeași ordine ca în gCuts. Fiecare frunză cu piesă poartă exact dreptunghiul din `rects` (x, y, w, h, ref).
-   «La circular» (D-231) merge pe ea: o piesă după alta, fără să sară prin panou. */
+   «La circular» (D-232) merge pe ea: o piesă după alta, fără să sară prin panou. */
 function gSeq(root){
   const out=[];
   (function walk(n){

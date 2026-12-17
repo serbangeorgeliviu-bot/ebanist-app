@@ -1,4 +1,4 @@
-/* «La circular» (D-231): app/ebanist-saw.js peste ordinea pieselor din app/ebanist-nest.js
+/* «La circular» (D-232): app/ebanist-saw.js peste ordinea pieselor din app/ebanist-nest.js
    Rulează: node --test saw.test.js */
 const test = require("node:test"), assert = require("node:assert"), fs = require("fs"), path = require("path");
 const load = f => fs.readFileSync(path.join(__dirname, "../app", f), "utf8");

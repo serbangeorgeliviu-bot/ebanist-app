@@ -1,4 +1,4 @@
-/* Ebanist — Zone de defect pe coală (D-232): textele ecranului, 7 limbi, aceleași chei. */
+/* Ebanist — Zone de defect pe coală (D-233): textele ecranului, 7 limbi, aceleași chei. */
 var DEFECTS_I18N = {
  "it": {
   "defBtn": "Zone difettose",

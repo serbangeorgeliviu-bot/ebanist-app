@@ -462,7 +462,7 @@ body.kb-open .sheet.on{bottom:var(--kb,0px);max-height:calc(100vh - var(--kb,0px
 
 /* ordine dei tagli sopra lo schema, a richiesta */
 .cutlay{display:none}
-/* D-231 «La circular»: ecran întreg, negru, cota uriașă; butoane de cel puțin 72 px */
+/* D-232 «La circular»: ecran întreg, negru, cota uriașă; butoane de cel puțin 72 px */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #shSaw{top:0;max-height:none;height:100%;border:none;border-radius:0;padding:0;background:#000;color:#fff;display:flex;flex-direction:column;overflow:hidden}
 #shSaw .sheet-xrow{display:none}
@@ -494,13 +494,13 @@ body.kb-open .sheet.on{bottom:var(--kb,0px);max-height:calc(100vh - var(--kb,0px
 .saw-foot{text-align:center;padding:0 12px calc(8px + env(safe-area-inset-bottom))}
 .saw-reset{background:none;border:none;color:#bbb;text-decoration:underline;font-size:15px;padding:10px;cursor:pointer}
 .saw-empty{padding:40px 20px;text-align:center;font-size:20px}
-/* D-232 zone de defect */
+/* D-233 zone de defect */
 .def-svg{width:100%;height:auto;display:block;touch-action:none;background:var(--field);border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:crosshair}
 .def-row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .def-row button.pick{flex:1;text-align:left;background:none;border:none;color:inherit;font:inherit;padding:6px 0;cursor:pointer}
 .def-row .def-note{display:block;color:var(--muted);font-size:13px}
 .def-err{color:#c02f2f;font-size:14px;margin:6px 0}
-/* D-233 import CSV */
+/* D-234 import CSV */
 .csv-prev{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}
 .csv-prev th,.csv-prev td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis}
 .csv-prev tr.bad td{background:rgba(192,47,47,.12)}
@@ -2886,13 +2886,13 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   <div class="btnrow" style="margin-top:12px"><button class="btn" id="demoClose" data-i="cancel">Annulla</button></div>
 </div>
 
-<!-- D-231: «La circular» (ebanist-saw.js, pur): ecran întreg, contrast mare, o piesă după alta în ordinea tăierilor. Starea (ce s-a tăiat) stă pe proiect, în p.saw; nu atinge piesele. -->
+<!-- D-232: «La circular» (ebanist-saw.js, pur): ecran întreg, contrast mare, o piesă după alta în ordinea tăierilor. Starea (ce s-a tăiat) stă pe proiect, în p.saw; nu atinge piesele. -->
 <div class="sheet" id="shSaw" role="dialog" aria-modal="true" aria-labelledby="sawTitleH">
   <h3 id="sawTitleH" class="sr-only" data-i="sawTitle">La circular</h3>
   <div id="sawBody"></div>
 </div>
 
-<!-- D-233: import CSV/TSV cu mapare de coloane (ebanist-csv.js, pur). Textul din fișier ajunge pe ecran numai prin textContent. -->
+<!-- D-234: import CSV/TSV cu mapare de coloane (ebanist-csv.js, pur). Textul din fișier ajunge pe ecran numai prin textContent. -->
 <div class="sheet" id="shCsv">
   <div class="sheet-grip"></div>
   <h3 data-i="csvTitle">Import din CSV / TSV</h3>
@@ -2901,7 +2901,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   <div class="btnrow" style="margin-top:12px"><button class="btn" id="csvCancel" data-i="cancel">Anulează</button><button class="btn red" id="csvApply"></button></div>
 </div>
 
-<!-- D-232: zone de defect pe coală (ebanist-defects.js, pur; algoritmul în ebanist-nest.js). Lista stă pe proiect, în p.defects; nu atinge piesele. -->
+<!-- D-233: zone de defect pe coală (ebanist-defects.js, pur; algoritmul în ebanist-nest.js). Lista stă pe proiect, în p.defects; nu atinge piesele. -->
 <div class="sheet" id="shDef">
   <div class="sheet-grip"></div>
   <h3 data-i="defTitle">Zone de defect pe coală</h3>
@@ -5002,9 +5002,9 @@ if(typeof DEMO_I18N!=="undefined") for(const L of Object.keys(DEMO_I18N)) Object
 if(typeof DRAWCALC_I18N!=="undefined") for(const L of Object.keys(DRAWCALC_I18N)) Object.assign(I18N[L],DRAWCALC_I18N[L]);   // D-222: calculator de sertare
 if(typeof PHOTOAI_I18N!=="undefined") for(const L of Object.keys(PHOTOAI_I18N)) Object.assign(I18N[L],PHOTOAI_I18N[L]);   // D-226: din poză, cu AI-ul tău
 if(typeof SLOPE_I18N!=="undefined") for(const L of Object.keys(SLOPE_I18N)) Object.assign(I18N[L],SLOPE_I18N[L]);   // D-224: calculator de pante
-if(typeof SAW_I18N!=="undefined") for(const L of Object.keys(SAW_I18N)) Object.assign(I18N[L],SAW_I18N[L]);   // D-231: «La circular»
-if(typeof DEFECTS_I18N!=="undefined") for(const L of Object.keys(DEFECTS_I18N)) Object.assign(I18N[L],DEFECTS_I18N[L]);   // D-232: zone de defect pe coală
-if(typeof CSV_I18N!=="undefined") for(const L of Object.keys(CSV_I18N)) Object.assign(I18N[L],CSV_I18N[L]);   // D-233: import CSV/TSV
+if(typeof SAW_I18N!=="undefined") for(const L of Object.keys(SAW_I18N)) Object.assign(I18N[L],SAW_I18N[L]);   // D-232: «La circular»
+if(typeof DEFECTS_I18N!=="undefined") for(const L of Object.keys(DEFECTS_I18N)) Object.assign(I18N[L],DEFECTS_I18N[L]);   // D-233: zone de defect pe coală
+if(typeof CSV_I18N!=="undefined") for(const L of Object.keys(CSV_I18N)) Object.assign(I18N[L],CSV_I18N[L]);   // D-234: import CSV/TSV
 /* U.17 — textele unităților de colț / scoase / mecanisme: în ebanist-corner-i18n.js (7 limbi), aici doar se adaugă în I18N */
 if(typeof CORNER_I18N==="object") Object.keys(I18N).forEach(l=>Object.assign(I18N[l],CORNER_I18N[l]||CORNER_I18N.it));
 /* balamale Hettich / Salice / Grass / Häfele / Blum 105°: textele (avertismente, fișă, cuvintele din nume) vin din ebanist-hinges-more-i18n.js */
@@ -6434,7 +6434,7 @@ function computeTotals(p){
    migliore: prima meno pannelli, poi ritaglio finale piu grande possibile
    (cosi l'avanzo resta un pezzo solo, riutilizzabile). */
 
-/* `defects` (D-232): zonele de defect ale materialului, `EBDefects.forMat(p.defects,eticheta)`; fără ele planul e cel de dinainte */
+/* `defects` (D-233): zonele de defect ale materialului, `EBDefects.forMat(p.defects,eticheta)`; fără ele planul e cel de dinainte */
 const nest=(p,PL,PW,kerf,stock,defects)=>EBNest.nest(p,PL,PW,kerf,stock,cutLW,defects);
 
 /* ================= UI HELPERS ================= */
@@ -7251,7 +7251,7 @@ function panelSvg(pan,PL,PW,kerf,stockMin,codeOf){
       <circle cx="${bx}" cy="${by}" r="34" fill="#c02f2f"/>
       <text x="${bx}" y="${by}" font-size="42" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed,Arial" font-weight="700">${i+1}</text>`;
   }).join("");
-  /* D-232: zonele de defect, hașurate roșu, cu cota lor reală (nu cu lama); piesele nu se așază peste ele */
+  /* D-233: zonele de defect, hașurate roșu, cu cota lor reală (nu cu lama); piesele nu se așază peste ele */
   const dfx=(pan.defects||[]).map(d=>{
     const fs=Math.min(70,d.h*0.34,d.w/5);
     return `<rect class="defz" x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" fill="url(#dfp)" stroke="#c02f2f" stroke-width="7"/>
@@ -8134,7 +8134,7 @@ $("fileInput").addEventListener("change",e=>{
   };
   rd.readAsText(f,"utf-8");
 });
-/* ===== IMPORT CSV/TSV (D-233): parser și validare în ebanist-csv.js; aici doar foaia de mapare și aplicarea ===== */
+/* ===== IMPORT CSV/TSV (D-234): parser și validare în ebanist-csv.js; aici doar foaia de mapare și aplicarea ===== */
 const CSVI={name:"",text:"",delim:"auto",rows:[],header:false,map:{},target:"new",newName:"",err:"",built:null};
 function csvNewAllowed(){ return isPro()||ownProjects()<FREE_PROJECTS; }
 function csvMatResolve(label){
@@ -17020,7 +17020,7 @@ $("btnLeft").addEventListener("click",()=>{
   for(const f of nestLeftovers) stockAdd(f.mat,f.L,f.W,1);
   persist(); renderStock(); renderNest(); toast(t("stockSaved"));
 });
-/* ===== LA CIRCULAR (D-231, ebanist-saw.js): piesele una câte una, în ordinea tăierilor; starea stă în p.saw ===== */
+/* ===== LA CIRCULAR (D-232, ebanist-saw.js): piesele una câte una, în ordinea tăierilor; starea stă în p.saw ===== */
 const SAW_LANG={ro:"ro-RO",it:"it-IT",fr:"fr-FR",en:"en-US",de:"de-DE",es:"es-ES",pl:"pl-PL"};
 let SAWU=[], SAWSKIP=0, SAWWAKE=null;
 /* aceleași planuri ca în Rost (renderNest): ce vezi tăiat acolo, aia vine și aici */
@@ -17134,7 +17134,7 @@ function sawAct(a){
   persist(); sawRender(); sawSayCur();
   const b=document.querySelector('#sawBody [data-saw="'+a+'"]'); if(b&&!b.disabled) b.focus({preventScroll:true});
 }
-/* ===== ZONE DE DEFECT (D-232, ebanist-defects.js + ebanist-nest.js): p.defects; zona e regiune ocupată în planul de debitare ===== */
+/* ===== ZONE DE DEFECT (D-233, ebanist-defects.js + ebanist-nest.js): p.defects; zona e regiune ocupată în planul de debitare ===== */
 const DEF={mat:"",sheet:0,x:"",y:"",w:"",h:"",note:"",err:""};
 function defMats(p){
   const tot=computeTotals(p);
@@ -18650,7 +18650,7 @@ $("btnProjectDup").addEventListener("click",()=>{
      aggirava aprendo un progetto e premendo «Duplica». */
   if(!gateNewProject()) return;
   const c=JSON.parse(JSON.stringify(src));
-  delete c.demo; delete c.showcase; delete c.site; delete c.saw; delete c.defects;   /* colile cu defecte sunt ale lucrării de origine (D-232) */   /* montajul și recepția semnată sunt ale șantierului de origine (D-192) */
+  delete c.demo; delete c.showcase; delete c.site; delete c.saw; delete c.defects;   /* colile cu defecte sunt ale lucrării de origine (D-233) */   /* montajul și recepția semnată sunt ale șantierului de origine (D-192) */
   c.id=uid(); c.name=src.name+" "+t("copySuffix"); c.date=new Date().toISOString().slice(0,10);
   c.pieces.forEach(x=>{x.id=uid();x.done=0;});
   state.projects.unshift(c); state.activeId=c.id;
@@ -22595,7 +22595,7 @@ async function orBuildPackage(customer){
      cotă, iar aplicația năștea un v2 pentru o apăsare în plus. Atelierul
      ar fi primit versiuni fantomă ale unei comenzi neschimbate. */
   const cleanProject=JSON.parse(JSON.stringify(p));
-  delete cleanProject.lastOrder; delete cleanProject.orSeeded; delete cleanProject.demo; delete cleanProject.saw;   /* ce s-a tăiat (D-231) nu schimbă comanda */
+  delete cleanProject.lastOrder; delete cleanProject.orSeeded; delete cleanProject.demo; delete cleanProject.saw;   /* ce s-a tăiat (D-232) nu schimbă comanda */
   const snapshot={project:cleanProject,settings:{panelL:state.settings.panelL,panelW:state.settings.panelW,
     kerf:state.settings.kerf,edgeTh:state.settings.edgeTh},
     appVer:APP_VER,geomVersion:GEOM_VERSION};

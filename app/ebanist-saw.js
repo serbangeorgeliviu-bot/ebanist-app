@@ -1,4 +1,4 @@
-/* ebanist-saw.js — «La circular» (D-231): execuția tăierii, o piesă după alta (pur, fără DOM).
+/* ebanist-saw.js — «La circular» (D-232): execuția tăierii, o piesă după alta (pur, fără DOM).
    ---------------------------------------------------------------------
    Pornește din planurile de debitare pe care le face deja aplicația (`nest()` → panouri, fiecare cu `seq` =
    piesele în ordinea în care le eliberează tăierile) și le face o listă plată de UNITĂȚI: o bucată de tăiat.

@@ -1,4 +1,4 @@
-/* Import rapid CSV/TSV cu mapare de coloane (D-233, 5.153.0). Modul PUR: fără DOM, fără stare.
+/* Import rapid CSV/TSV cu mapare de coloane (D-234, 5.153.0). Modul PUR: fără DOM, fără stare.
    parse(text,delim?) → {rows,delim} | {error}; autoMap; build → rânduri validate + piese.
    Cotele rămân în mm la precizie completă (fără rotunjire); fără eval, fără innerHTML. */
 (function(root){
