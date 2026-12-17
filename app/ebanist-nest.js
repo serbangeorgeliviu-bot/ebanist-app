@@ -1,9 +1,78 @@
 /* ebanist-nest.js — optimizarea tăierii (guillotine, pur, fără DOM).
    Mutat din index.html (5.79.0): aceeași logică, ca să o poată folosi și site-ul și testele.
-   nest(piese, L, l, lamă, stoc, cutLW): `cutLW(piesă)` dă cota de tăiat {L,W} (opțional; fără ea, cota finită). */
+   nest(piese, L, l, lamă, stoc, cutLW, defecte): `cutLW(piesă)` dă cota de tăiat {L,W} (opțional; fără ea, cota finită).
+   `defecte` (D-233, opțional) = zone neutilizabile pe coală: [{id, sheet, x, y, w, h}], mm, originea în colțul stânga-sus al colii
+   (x pe lungimea L, y pe lățimea l); `sheet` 0 = fiecare coală întreagă, n ≥ 1 = a n-a coală întreagă folosită în plan.
+   Fiecare coală cu defecte pornește cu zonele TĂIATE din arbore (aceleași tăieri de ghilotină, cu lama): frunza zonei e ocupată,
+   deci nicio piesă nu o atinge și nicio tăiere nu e inventată de dragul ei. Fără defecte, rezultatul e cel de dinainte. */
 (function (root) {
 "use strict";
 function gNode(x,y,w,h){ return {x,y,w,h,ref:null,dir:null,at:0,a:null,b:null}; }
+
+/* frunza ocupată de o zonă de defect: nu e piesă (nu intră în seq, în rects, în `used`), dar nu e nici liberă */
+const G_DEFECT={defect:true};
+const G_EPS=1e-6;
+
+/* taie din frunza liberă `n` dreptunghiul [x1,x2]×[y1,y2] (inclus în n) cu tăieri de la un cant la altul, ca orice altă tăiere.
+   Un rest mai îngust decât lama nu se mai taie: se lipește de zonă (acel fir e oricum pierdut în tăiere). */
+function gCarve(n,x1,y1,x2,y2,kerf){
+  if(y1-n.y<=kerf+G_EPS) y1=n.y;
+  if(n.y+n.h-y2<=kerf+G_EPS) y2=n.y+n.h;
+  if(x1-n.x<=kerf+G_EPS) x1=n.x;
+  if(n.x+n.w-x2<=kerf+G_EPS) x2=n.x+n.w;
+  let cur=n;
+  if(y1>n.y){
+    cur.dir="h"; cur.at=y1;
+    cur.a=gNode(n.x,n.y,n.w,y1-kerf-n.y);
+    cur.b=gNode(n.x,y1,n.w,n.y+n.h-y1);
+    cur=cur.b;
+  }
+  if(y2<cur.y+cur.h-G_EPS){
+    const ye=cur.y+cur.h;
+    cur.dir="h"; cur.at=y2+kerf;
+    cur.a=gNode(cur.x,cur.y,cur.w,y2-cur.y);
+    cur.b=gNode(cur.x,y2+kerf,cur.w,ye-y2-kerf);
+    cur=cur.a;
+  }
+  if(x1>cur.x){
+    cur.dir="v"; cur.at=x1;
+    cur.a=gNode(cur.x,cur.y,x1-kerf-cur.x,cur.h);
+    cur.b=gNode(x1,cur.y,cur.x+cur.w-x1,cur.h);
+    cur=cur.b;
+  }
+  if(x2<cur.x+cur.w-G_EPS){
+    const xe=cur.x+cur.w;
+    cur.dir="v"; cur.at=x2+kerf;
+    cur.a=gNode(cur.x,cur.y,x2-cur.x,cur.h);
+    cur.b=gNode(x2+kerf,cur.y,xe-x2-kerf,cur.h);
+    cur=cur.a;
+  }
+  cur.ref=G_DEFECT;
+}
+
+/* zona, tăiată la marginile colii; null dacă nu rămâne nimic în coală sau datele sunt nefinite */
+function gClip(d,L,W){
+  const x=+d.x, y=+d.y, w=+d.w, h=+d.h;
+  if(!isFinite(x)||!isFinite(y)||!isFinite(w)||!isFinite(h)||w<=0||h<=0) return null;
+  const x1=Math.max(0,x), y1=Math.max(0,y), x2=Math.min(L,x+w), y2=Math.min(W,y+h);
+  if(x2-x1<=G_EPS||y2-y1<=G_EPS) return null;
+  return {id:d.id,x:x1,y:y1,w:x2-x1,h:y2-y1};
+}
+
+/* o coală (întreagă sau rest) cu zonele ei deja tăiate din arbore */
+function gBoard(L,W,defs,kerf,stock){
+  const bd={root:gNode(0,0,L,W),rects:[],used:0,L:L,W:W,stock:stock||null,defects:[],hasDef:false};
+  const list=(defs||[]).map(d=>gClip(d,L,W)).filter(Boolean)
+    .sort((a,b)=>a.y-b.y||a.x-b.x||(a.id>b.id?1:a.id<b.id?-1:0));
+  for(const d of list){
+    bd.defects.push(d); bd.hasDef=true;
+    for(const n of gLeaves(bd.root,[])){
+      const x1=Math.max(n.x,d.x), y1=Math.max(n.y,d.y), x2=Math.min(n.x+n.w,d.x+d.w), y2=Math.min(n.y+n.h,d.y+d.h);
+      if(x2-x1>G_EPS&&y2-y1>G_EPS) gCarve(n,x1,y1,x2,y2,kerf);
+    }
+  }
+  return bd;
+}
 
 function gLeaves(n,out){ if(n.a&&n.b){gLeaves(n.a,out);gLeaves(n.b,out);} else if(!n.ref) out.push(n); return out; }
 
@@ -68,29 +137,42 @@ function gPlace(bd,it,kerf,rule,pick){
   return true;
 }
 
-function gPack(items,PL,PW,kerf,rule,pick,stock){
+function gPack(items,PL,PW,kerf,rule,pick,stock,defs){
   const boards=[];
   // i ritagli si provano dal piu piccolo: si consuma il magazzino e si
   // tengono interi i pannelli nuovi
   const pool=(stock||[]).slice().sort((a,b)=>a.L*a.W-b.L*b.W);
   const taken=new Set();
+  const dfs=defs||[];
+  let newNo=0;
   for(const it of items){
     let done=false;
     for(const bd of boards){ if(gPlace(bd,it,kerf,rule,pick)){done=true;break;} }
     if(done) continue;
-    let bd=null;
-    for(let i=0;i<pool.length;i++){
+    for(let i=0;i<pool.length&&!done;i++){
       if(taken.has(i)) continue;
       const s=pool[i];
       const fits=it.norot?(it.w<=s.L&&it.h<=s.W)
                          :((it.w<=s.L&&it.h<=s.W)||(it.h<=s.L&&it.w<=s.W));
-      if(fits){ taken.add(i); bd={root:gNode(0,0,s.L,s.W),rects:[],used:0,L:s.L,W:s.W,stock:s}; break; }
+      if(!fits) continue;
+      const bd=gBoard(s.L,s.W,s.defects,kerf,s);
+      if(gPlace(bd,it,kerf,rule,pick)){ taken.add(i); boards.push(bd); done=true; }
     }
-    if(!bd) bd={root:gNode(0,0,PL,PW),rects:[],used:0,L:PL,W:PW,stock:null};
-    boards.push(bd);
-    if(!gPlace(bd,it,kerf,rule,pick)) return null;
+    if(done) continue;
+    /* coală nouă. Una cu defecte care nu primește piesa rămâne în listă (poate o ia o piesă mai mică) și se trece la următoarea;
+       dacă la sfârșit a rămas goală, nu se folosește deloc. */
+    for(;;){
+      if(++newNo>400) return null;
+      const bd=gBoard(PL,PW,dfs.filter(d=>!d.sheet||d.sheet===newNo),kerf,null);
+      bd.sheetNo=newNo;
+      boards.push(bd);
+      if(gPlace(bd,it,kerf,rule,pick)) break;
+      if(!bd.hasDef) return null;
+    }
   }
-  return boards;
+  const used=boards.filter(b=>b.rects.length);
+  used.lost=boards.filter(b=>!b.rects.length).map(b=>b.sheetNo);
+  return used;
 }
 
 /* il ritaglio piu grande rimasto sull'ultimo pannello: e quello che
@@ -108,48 +190,85 @@ const G_ORDERS=[
   (a,b)=>b.w-a.w || b.h-a.h,
 ];
 
-function nest(piecesIn,PL,PW,kerf,stock,cutLW){
+function nest(piecesIn,PL,PW,kerf,stock,cutLW,defects){
   const items=[];
   for(const x of piecesIn){ const c=cutLW?cutLW(x):{L:x.lung,W:x.larg}; for(let i=0;i<x.pz;i++) items.push({w:c.L,h:c.W,ref:x,norot:!!x.grain}); }
   const fitsAny=(w,h)=>(w<=PL&&h<=PW)||(h<=PL&&w<=PW);
+  const defs=(defects||[]).map(d=>({id:d.id,sheet:Math.max(0,d.sheet|0),x:+d.x,y:+d.y,w:+d.w,h:+d.h}))
+    .filter(d=>gClip(d,PL,PW));
+  const stockDef=(stock||[]).some(s=>s.defects&&s.defects.length);
+  const hasDefects=defs.length>0||stockDef;
+  const allDefs=defs.filter(d=>!d.sheet);
+  const fitsStock=it=>(stock||[]).some(s=>it.norot?(it.w<=s.L&&it.h<=s.W):((it.w<=s.L&&it.h<=s.W)||(it.h<=s.L&&it.w<=s.W)));
   const todo=[],skipped=[];
   for(const it of items){
     const fits=it.norot?(it.w<=PL&&it.h<=PW):fitsAny(it.w,it.h);
-    (fits?todo:skipped).push(it);
+    if(!fits){ skipped.push(it); continue; }
+    /* o piesă care încape pe coală curată, dar nu pe una cu zonele care se repetă pe fiecare coală: nu se pune nicăieri */
+    if(allDefs.length&&!fitsStock(it)&&!gPlace(gBoard(PL,PW,allDefs,kerf,null),it,kerf,"short","short")){
+      it.defect=true; skipped.push(it); continue;
+    }
+    todo.push(it);
   }
   // conta i pannelli NUOVI, non i ritagli: quelli sono gia pagati
   const rank=r=>({neu:r.filter(b=>!b.stock).length, st:r.filter(b=>b.stock).length,
                   free:r.length?gBiggestFree(r[r.length-1]):0});
-  let best=null,bestR=null;
-  for(const ord of G_ORDERS) for(const rule of ["short","long"]) for(const pick of ["short","area"]){
-    const r=gPack(todo.slice().sort(ord),PL,PW,kerf,rule,pick,stock);
-    if(!r) continue;
-    const s=rank(r);
-    if(!bestR || s.neu<bestR.neu || (s.neu===bestR.neu && s.st<bestR.st) ||
-       (s.neu===bestR.neu && s.st===bestR.st && s.free>bestR.free)){ best=r; bestR=s; }
+  const solve=(dd,stk)=>{
+    let best=null,bestR=null;
+    for(const ord of G_ORDERS) for(const rule of ["short","long"]) for(const pick of ["short","area"]){
+      const r=gPack(todo.slice().sort(ord),PL,PW,kerf,rule,pick,stk,dd);
+      if(!r) continue;
+      const s=rank(r);
+      if(!bestR || s.neu<bestR.neu || (s.neu===bestR.neu && s.st<bestR.st) ||
+         (s.neu===bestR.neu && s.st===bestR.st && s.free>bestR.free)){ best=r; bestR=s; }
+    }
+    return {best,bestR};
+  };
+  const run=solve(defs,stock), best=run.best;
+  const info={extra:0,lost:(best&&best.lost)||[],blocked:skipped.filter(x=>x.defect).length};
+  if(hasDefects&&run.bestR){
+    /* cât costă zonele: aceleași piese pe coli fără defecte (panouri noi în plus) */
+    const clean=solve([],(stock||[]).map(s=>({L:s.L,W:s.W,id:s.id})));
+    if(clean.bestR) info.extra=Math.max(0,run.bestR.neu-clean.bestR.neu);
   }
   const panels=(best||[]).map(bd=>{
     bd.eff=bd.used/(bd.L*bd.W)*100;
     bd.cuts=gCuts(bd.root);
+    bd.seq=gSeq(bd.root);
     bd.free=gLeaves(bd.root,[]).map(n=>({x:Math.round(n.x),y:Math.round(n.y),w:Math.round(n.w),h:Math.round(n.h)}));
+    bd.sheetNo=bd.stock?0:bd.sheetNo;
     return bd;
   });
-  return {panels,skipped};
+  return {panels,skipped,defectInfo:info};
 }
 
 /* sequenza dei tagli, in profondita: stacchi una striscia e la finisci
    subito, poi passi al resto. Per livelli l'ordine sarebbe equivalente
    sulla carta, ma ti farebbe posare e riprendere lo stesso pezzo dieci volte. */
+function gHas(n){ return n.a&&n.b ? (gHas(n.a)||gHas(n.b)) : !!(n.ref&&n.ref!==G_DEFECT); }
 function gCuts(root){
   const out=[];
   (function walk(n){
     if(!(n.a&&n.b)) return;
-    if(n.dir) out.push({dir:n.dir,at:n.at,x:Math.round(n.x),y:Math.round(n.y),
+    /* o tăiere care desparte doar rest de rest sau de zona de defect nu se face */
+    if(n.dir&&(gHas(n.a)||gHas(n.b))) out.push({dir:n.dir,at:n.at,x:Math.round(n.x),y:Math.round(n.y),
                         w:Math.round(n.w),h:Math.round(n.h)});
     walk(n.a); walk(n.b);
   })(root);
   return out;
 }
 
-root.EBNest = { nest: nest, gCuts: gCuts, gLeaves: gLeaves };
+/* ordinea pieselor pe panou = ordinea în care le eliberează tăierile (arborele, în adâncime, `a` înainte de `b`):
+   aceeași ordine ca în gCuts. Fiecare frunză cu piesă poartă exact dreptunghiul din `rects` (x, y, w, h, ref).
+   «La circular» (D-232) merge pe ea: o piesă după alta, fără să sară prin panou. */
+function gSeq(root){
+  const out=[];
+  (function walk(n){
+    if(n.a&&n.b){ walk(n.a); walk(n.b); }
+    else if(n.ref&&n.ref!==G_DEFECT) out.push({x:n.x,y:n.y,w:n.w,h:n.h,ref:n.ref});
+  })(root);
+  return out;
+}
+
+root.EBNest = { nest: nest, gCuts: gCuts, gLeaves: gLeaves, gSeq: gSeq };
 })(typeof globalThis !== "undefined" ? globalThis : this);

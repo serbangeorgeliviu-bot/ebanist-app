@@ -7223,6 +7223,205 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await lctx.close();
   }
 
+  /* ---------- «La circular» (D-232, 5.151.0) ---------- */
+  {
+    const lctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
+    const lp = await lctx.newPage(); const lerr = []; lp.on("pageerror", e => lerr.push(String(e)));
+    await lp.addInitScript(() => { window.__said = []; });
+    await lp.goto(URL); await lp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
+    await lp.waitForTimeout(3300);
+    await lp.evaluate(() => closeSheets());
+    const o = {};
+    await lp.evaluate(() => {
+      const p = proj(), m = defaultMatLabel();
+      p.pieces = [
+        { id: "s1", modulo: "M", elemento: "Fianco", lung: 800, larg: 400, pz: 3, bordo: "2L", materiale: m },
+        { id: "s2", modulo: "M", elemento: "Ripiano", lung: 720, larg: 560, pz: 2, bordo: "", materiale: m, grain: 1 },
+        { id: "s3", modulo: "M", elemento: "Base", lung: 1200, larg: 500, pz: 1, bordo: "", materiale: m }];
+      p.configs = {}; delete p.saw; persist(); setView("nest"); PRO = false;
+    });
+    o.btn = await lp.evaluate(() => !!document.getElementById("btnSaw"));
+    await lp.click("#btnSaw"); await lp.waitForTimeout(250);
+    o.free = await lp.evaluate(() => ({ saw: document.getElementById("shSaw").classList.contains("on"), pro: document.getElementById("shPro").classList.contains("on") }));
+    await lp.evaluate(() => { closeSheets(); PRO = true; });
+    const before = await lp.evaluate(() => JSON.stringify(proj().pieces));
+    await lp.click("#btnSaw"); await lp.waitForTimeout(250);
+    o.open = await lp.evaluate(() => document.getElementById("shSaw").classList.contains("on"));
+    o.prog0 = await lp.evaluate(() => document.querySelector("#sawBody .saw-prog b").textContent);
+    o.full = await lp.evaluate(() => { const r = document.getElementById("shSaw").getBoundingClientRect(); return r.width >= innerWidth - 1 && r.height >= innerHeight - 1; });
+    o.dimFont = await lp.evaluate(() => parseFloat(getComputedStyle(document.querySelector("#sawBody .saw-dim")).fontSize));
+    o.dim0 = await lp.evaluate(() => document.querySelector("#sawBody .saw-meta").textContent);
+    o.btnH = await lp.evaluate(() => Math.min(...[...document.querySelectorAll("#sawBody .saw-nav button")].map(b => b.getBoundingClientRect().height)));
+    o.contrast = await lp.evaluate(() => getComputedStyle(document.getElementById("shSaw")).backgroundColor);
+    await lp.click('[data-saw="mark"]'); await lp.waitForTimeout(150);
+    o.prog1 = await lp.evaluate(() => document.querySelector("#sawBody .saw-prog b").textContent);
+    o.done1 = await lp.evaluate(() => Object.keys(proj().saw.done).length);
+    o.dim1 = await lp.evaluate(() => document.querySelector("#sawBody .saw-meta").textContent);
+    await lp.click('[data-saw="next"]'); await lp.click('[data-saw="prev"]'); await lp.waitForTimeout(100);
+    o.dimBack = await lp.evaluate(() => document.querySelector("#sawBody .saw-meta").textContent);
+    o.untouched = await lp.evaluate(b => JSON.stringify(proj().pieces) === b, before);
+    /* se închide și se redeschide: ce s-a tăiat rămâne, în aplicație și după reîncărcare din stocare */
+    await lp.evaluate(() => closeSheets()); await lp.waitForTimeout(150);
+    await lp.click("#btnSaw"); await lp.waitForTimeout(200);
+    o.prog1b = await lp.evaluate(() => document.querySelector("#sawBody .saw-prog b").textContent);
+    o.persisted = await lp.evaluate(() => JSON.parse(localStorage.getItem("tagliapro")).projects.find(q => q.id === proj().id).saw.done);
+    o.persistedN = Object.keys(o.persisted).length;
+    /* a doua apăsare pe „tăiat” îl readuce; toate tăiate → mesajul final */
+    await lp.evaluate(() => { const u = SAWU; u.forEach(x => { if (!EBSaw.isDone(proj().saw, x)) EBSaw.toggle(proj().saw, x); }); persist(); sawRender(); });
+    o.all = await lp.evaluate(() => !!document.querySelector("#sawBody .saw-note[role=status]") && document.querySelector("#sawBody .saw-prog b").textContent);
+    await lp.evaluate(() => { sawAct("reset"); }); await lp.waitForSelector("#dlgYes", { timeout: 3000 }); await lp.click("#dlgYes"); await lp.waitForTimeout(200);
+    o.reset = await lp.evaluate(() => Object.keys(proj().saw.done).length);
+    /* voce: cu TTS (simulat) citește cota; fără TTS butonul e dezactivat și nimic nu aruncă */
+    await lp.evaluate(() => {
+      window.__said = [];
+      Object.defineProperty(window, "speechSynthesis", { configurable: true, value: { cancel() {}, speak(u) { window.__said.push(u.text + "|" + u.lang); } } });
+      window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+      state.settings.sawVoice = false; sawRender();
+    });
+    await lp.click('[data-saw="voice"]'); await lp.waitForTimeout(100);
+    o.voiceOn = await lp.evaluate(() => ({ on: state.settings.sawVoice === true, said: window.__said.slice() }));
+    await lp.click('[data-saw="mark"]'); await lp.waitForTimeout(100);
+    o.voiceNext = await lp.evaluate(() => window.__said.length);
+    await lp.click('[data-saw="voice"]'); await lp.waitForTimeout(100);
+    o.voiceOff = await lp.evaluate(() => { const n = window.__said.length; sawAct("next"); return state.settings.sawVoice === false && window.__said.length === n; });
+    o.noTts = await lp.evaluate(() => {
+      Object.defineProperty(window, "speechSynthesis", { configurable: true, value: undefined });
+      let thrown = false; try { sawRender(); sawAct("mark"); sawSayCur(); } catch (e) { thrown = true; }
+      return { thrown, disabled: document.querySelector('#sawBody [data-saw="voice"]').disabled };
+    });
+    /* proiect fără piese de panou */
+    await lp.evaluate(() => { closeSheets(); proj().pieces = []; persist(); });
+    await lp.evaluate(() => sawOpen()); await lp.waitForTimeout(150);
+    o.empty = await lp.evaluate(() => !!document.querySelector("#sawBody .saw-empty"));
+    o.i18n = await lp.evaluate(() => ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["sawBtn", "sawTitle", "sawProg", "sawPrev", "sawNext", "sawMark", "sawUnmark", "sawSay", "proSubSaw"].every(k => I18N[l][k])));
+    ok("La circular: butonul e în Debitare; fără Pro deschide ecranul Pro, nu modul", o.btn && o.free.pro && !o.free.saw, JSON.stringify(o.free));
+    ok("La circular: ecran întreg, fundal negru, cota ≥ 60 px, butoane ≥ 72 px, progres «0 / 6»", o.open && o.full && o.dimFont >= 60 && o.btnH >= 72 && /0 \/ 6/.test(o.prog0) && /0, 0, 0/.test(o.contrast), JSON.stringify(o));
+    ok("La circular: «Marcat tăiat» ține progresul (1 / 6), avansează la următoarea; Înapoi o readuce", /1 \/ 6/.test(o.prog1) && o.done1 === 1 && o.dim1 !== o.dim0 && o.dimBack === o.dim1, JSON.stringify(o));
+    ok("La circular: starea e pe proiect (p.saw), rămâne după închidere și în stocare; cotele pieselor nu se ating", /1 \/ 6/.test(o.prog1b) && o.persistedN === 1 && o.untouched, JSON.stringify(o));
+    ok("La circular: toate tăiate → mesaj final; «Reia de la capăt» cere confirmare și șterge marcajele", /6 \/ 6/.test(o.all) && o.reset === 0, JSON.stringify(o));
+    ok("La circular: voce On/Off — citește cota la pornire și la fiecare piesă, Off tace", o.voiceOn.on && o.voiceOn.said.length === 1 && /\d+ pe \d+ milimetri|\d+ by \d+ millimetres|\d+ per \d+ millimetri/.test(o.voiceOn.said[0]) && o.voiceNext === 2 && o.voiceOff, JSON.stringify(o));
+    ok("La circular: fără TTS (sau pe mut) nu aruncă nimic, butonul de voce e dezactivat; listă fără piese → mesaj", !o.noTts.thrown && o.noTts.disabled && o.empty && o.i18n, JSON.stringify(o));
+    ok("La circular: fără erori JS", lerr.length === 0, lerr.join(" | ").slice(0, 200));
+    await lctx.close();
+  }
+
+  /* ---------- Zone de defect pe coală (D-233, 5.152.0) ---------- */
+  {
+    const dctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
+    const dp = await dctx.newPage(); const derr = []; dp.on("pageerror", e => derr.push(String(e)));
+    await dp.goto(URL); await dp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
+    await dp.waitForTimeout(3300);
+    await dp.evaluate(() => closeSheets());
+    const o = {};
+    await dp.evaluate(() => {
+      const p = proj(), m = defaultMatLabel();
+      p.pieces = [{ id: "d1", modulo: "M", elemento: "Fianco", lung: 1000, larg: 500, pz: 4, bordo: "", materiale: m }];
+      p.configs = {}; delete p.defects; persist(); setView("nest"); PRO = false;
+    });
+    o.btn = await dp.evaluate(() => !!document.getElementById("btnDef"));
+    await dp.click("#btnDef"); await dp.waitForTimeout(250);
+    o.free = await dp.evaluate(() => ({ def: document.getElementById("shDef").classList.contains("on"), pro: document.getElementById("shPro").classList.contains("on") }));
+    await dp.evaluate(() => { closeSheets(); PRO = true; });
+    o.panels0 = await dp.evaluate(() => document.querySelectorAll("#nestBody svg").length);
+    await dp.click("#btnDef"); await dp.waitForTimeout(250);
+    o.open = await dp.evaluate(() => document.getElementById("shDef").classList.contains("on"));
+    /* valori invalide: mesaj, nimic salvat */
+    await dp.fill("#defX", "abc"); await dp.fill("#defY", "0"); await dp.fill("#defW", "100"); await dp.fill("#defH", "100");
+    await dp.click("#defAdd"); await dp.waitForTimeout(100);
+    o.badErr = await dp.evaluate(() => document.getElementById("defErr").textContent.length > 0 && (proj().defects || []).length === 0);
+    /* zonă validă cu virgulă zecimală */
+    await dp.fill("#defX", "0"); await dp.fill("#defY", "0"); await dp.fill("#defW", "1000,5"); await dp.fill("#defH", "300");
+    await dp.click("#defAdd"); await dp.waitForTimeout(150);
+    o.saved = await dp.evaluate(() => (proj().defects || []).map(d => [d.x, d.y, d.w, d.h]));
+    o.listRow = await dp.evaluate(() => document.querySelectorAll("#defBody [data-defdel]").length);
+    o.warnOrChip = await dp.evaluate(() => /1/.test(document.getElementById("btnDef").textContent));
+    o.defDrawn = await dp.evaluate(() => { closeSheets(); return document.querySelectorAll("#nestBody rect[fill*='dfp'], #nestBody pattern#dfp, #nestBody [data-def]").length; });
+    o.piecesUntouched = await dp.evaluate(() => JSON.stringify(proj().pieces.map(x => [x.lung, x.larg, x.pz])));
+    /* ștergere cu undo */
+    await dp.click("#btnDef"); await dp.waitForTimeout(200);
+    await dp.click("[data-defdel]"); await dp.waitForTimeout(150);
+    o.deleted = await dp.evaluate(() => (proj().defects || []).length);
+    /* desenat cu degetul */
+    await dp.evaluate(() => defRender());
+    const box = await dp.evaluate(() => { const r = document.getElementById("defSvg").getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; });
+    await dp.mouse.move(box.x + box.w * 0.2, box.y + box.h * 0.2); await dp.mouse.down();
+    await dp.mouse.move(box.x + box.w * 0.5, box.y + box.h * 0.6, { steps: 4 }); await dp.mouse.up();
+    o.drag = await dp.evaluate(() => ({ w: +document.getElementById("defW").value, h: +document.getElementById("defH").value }));
+    o.err = derr;
+    ok("Defecte: butonul e în Debitare; fără Pro se deschide ecranul Pro, nu editorul", o.btn && o.free.pro && !o.free.def, JSON.stringify(o.free));
+    ok("Defecte: valori invalide dau mesaj și nu salvează nimic", o.open && o.badErr, JSON.stringify(o));
+    ok("Defecte: zona cu virgulă zecimală se salvează în mm (1000,5), apare în listă și în chip", o.saved.length === 1 && o.saved[0][2] === 1000.5 && o.listRow === 1 && o.warnOrChip, JSON.stringify(o));
+    ok("Defecte: cotele pieselor nu se ating", o.piecesUntouched === "[[1000,500,4]]", o.piecesUntouched);
+    ok("Defecte: ștergerea scoate zona", o.deleted === 0, String(o.deleted));
+    ok("Defecte: desenul cu degetul completează lățimea și înălțimea (>0)", o.drag.w > 0 && o.drag.h > 0, JSON.stringify(o.drag));
+    ok("Defecte: fără erori JS", o.err.length === 0, o.err.join(" | "));
+    await dctx.close();
+  }
+
+  /* ---------- Import CSV/TSV cu mapare (D-234, 5.153.0) ---------- */
+  {
+    const cctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
+    const cp = await cctx.newPage(); const cerr = []; cp.on("pageerror", e => cerr.push(String(e)));
+    await cp.goto(URL); await cp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
+    await cp.waitForTimeout(3300);
+    await cp.evaluate(() => closeSheets());
+    const o = {};
+    const csv = "Piesa;Lungime;Lățime;Buc;Cant;Material\n" +
+      "Fianco;700,5;500;2;2L;\n" +
+      "Ripiano;600;400;1;;\n" +
+      "<img src=x onerror=alert(1)>;800;300;1;;\n" +
+      "Rotto;0;300;1;;\n" +
+      "Qty rea;100;100;1,5;;\n";
+    await cp.evaluate(() => { PRO = false; while (ownProjects() < 1) { state.projects.push({ id: uid(), name: "X", client: "", date: "2026-01-01", pieces: [] }); } persist(); render(); });
+    o.limitOn = await cp.evaluate(() => !csvNewAllowed());
+    const before = await cp.evaluate(() => ({ n: state.projects.length, pcs: proj().pieces.length }));
+    await cp.setInputFiles("#fileInput", { name: "tăieri test.csv", mimeType: "text/csv", buffer: Buffer.from(csv, "utf-8") });
+    await cp.waitForFunction(() => document.getElementById("shCsv").classList.contains("on"), null, { timeout: 4000 });
+    o.stat = await cp.evaluate(() => document.querySelector("[data-csvstat]").textContent);
+    o.map = await cp.evaluate(() => ["elemento", "lung", "larg", "pz", "bordo", "materiale", "modulo"].map(f => document.getElementById("csvMap_" + f).value).join(","));
+    o.defTarget = await cp.evaluate(() => document.querySelector("input[name=csvTarget]:checked").value);
+    o.noHtml = await cp.evaluate(() => { const b = document.getElementById("csvBody"), tb = b.querySelector(".csv-prev"); return !b.querySelector("img, script") && tb && !/[<>]/.test(tb.textContent) && /onerror/.test(tb.textContent) ? "ok" : "fail"; });
+    /* proiect nou blocat de limita gratuită: mesaj clar, buton oprit, nimic creat */
+    await cp.click("#csvT_new");
+    o.limitMsg = await cp.evaluate(() => ({ msg: !!document.querySelector("[data-csvlimit]"), dis: document.getElementById("csvApply").disabled }));
+    await cp.evaluate(() => csvApplyDo()); await cp.waitForTimeout(100);
+    o.noNew = await cp.evaluate(() => state.projects.length);
+    /* în proiectul curent */
+    await cp.click("#csvT_cur");
+    await cp.click("#csvApply"); await cp.waitForTimeout(200);
+    o.cur = await cp.evaluate(() => { const p = proj(); return { n: p.pieces.length, last: p.pieces.slice(-3).map(x => [x.elemento, x.lung, x.larg, x.pz, x.bordo]) }; });
+    o.closed = await cp.evaluate(() => !document.getElementById("shCsv").classList.contains("on"));
+    /* Pro: proiect nou din TSV, fără antet, cu coloane remapate manual */
+    await cp.evaluate(() => { PRO = true; });
+    await cp.setInputFiles("#fileInput", { name: "lista.tsv", mimeType: "text/tab-separated-values", buffer: Buffer.from("500\t300\t3\n400,25\t200\t1\n", "utf-8") });
+    await cp.waitForFunction(() => document.getElementById("shCsv").classList.contains("on"), null, { timeout: 4000 });
+    o.tsv = await cp.evaluate(() => ({ delim: CSVI.delim, header: CSVI.header, stat: document.querySelector("[data-csvstat]").textContent, tgt: document.querySelector("input[name=csvTarget]:checked").value }));
+    await cp.fill("#csvNewName", "Din TSV");
+    await cp.click("#csvApply"); await cp.waitForTimeout(250);
+    o.newP = await cp.evaluate(() => { const p = state.projects.find(x => x.name === "Din TSV"); return p && { n: p.pieces.length, l: p.pieces.map(x => x.lung), active: state.activeId === p.id, mat: p.pieces[0].materiale === defaultMatLabel() }; });
+    /* mapare invalidă (aceeași coloană la lungime și lățime) → mesaj, buton oprit */
+    await cp.setInputFiles("#fileInput", { name: "x.csv", mimeType: "text/csv", buffer: Buffer.from("700;500;1\n", "utf-8") });
+    await cp.waitForFunction(() => document.getElementById("shCsv").classList.contains("on"), null, { timeout: 4000 });
+    await cp.selectOption("#csvMap_larg", "0");
+    o.badMap = await cp.evaluate(() => ({ dis: document.getElementById("csvApply").disabled, alert: !!document.querySelector("#csvBody .csv-err[role=alert]") }));
+    await cp.evaluate(() => closeSheets());
+    /* fișier gol / JSON rămâne pe calea veche */
+    await cp.setInputFiles("#fileInput", { name: "gol.csv", mimeType: "text/csv", buffer: Buffer.from("   \n", "utf-8") });
+    await cp.waitForTimeout(300);
+    o.empty = await cp.evaluate(() => !document.getElementById("shCsv").classList.contains("on"));
+    o.i18n = await cp.evaluate(() => ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["csvTitle", "csvApply", "csvLimit", "csvE_lung", "csvF_larg", "csvStat", "csvDone"].every(k => I18N[l][k])));
+    ok("CSV: fișierul cu ; și virgulă zecimală se mapează automat după antet (7 limbi de sinonime)", o.map === "0,1,2,3,4,5,-1" && o.limitOn, JSON.stringify(o));
+    ok("CSV: previzualizarea numără rândurile valide/respinse (2 valide + <img> = 3, 2 respinse)", /3 .*2/.test(o.stat), o.stat);
+    ok("CSV: textul din fișier apare doar ca text (fără <img> activ, fără < > în previzualizare)", o.noHtml === "ok", o.noHtml);
+    ok("CSV: plan gratuit la limită → destinația implicită e proiectul curent, «Proiect nou» arată mesajul și oprește butonul", o.defTarget === "cur" && o.limitMsg.msg && o.limitMsg.dis && o.noNew === before.n, JSON.stringify([o.defTarget, o.limitMsg, o.noNew, before.n]));
+    ok("CSV: import în proiectul curent adaugă piesele valide la precizie completă (700,5), închide foaia", o.cur.n === before.pcs + 3 && o.cur.last.some(x => x[1] === 700.5 && x[4] === "2L") && o.closed, JSON.stringify(o.cur));
+    ok("CSV: TSV fără antet, 3+2 coloane; Pro → proiect nou cu numele ales, activ, material implicit", o.tsv.delim === "auto" && !o.tsv.header && o.newP && o.newP.n === 2 && o.newP.l[1] === 400.25 && o.newP.active && o.newP.mat, JSON.stringify([o.tsv, o.newP]));
+    ok("CSV: aceeași coloană la lungime și lățime → mesaj și buton oprit", o.badMap.dis && o.badMap.alert, JSON.stringify(o.badMap));
+    ok("CSV: fișier gol nu deschide foaia; textele există în 7 limbi", o.empty && o.i18n, JSON.stringify([o.empty, o.i18n]));
+    ok("CSV: fără erori JS", cerr.length === 0, cerr.join(" | "));
+    await cctx.close();
+  }
+
   /* ---------- Simulator CNC, numai Enterprise (D-212, 5.134.0) ---------- */
   {
     const ENT = "ent_" + "Z9y8X7w6V5u4T3s2R1q0P9o8", LICJ = JSON.stringify({ kind: "stripe", key: ENT, status: "active", plan: "enterprise", activated: true, checkedAt: Date.now(), expiresAt: null });

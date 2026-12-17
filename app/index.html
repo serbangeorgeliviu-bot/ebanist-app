@@ -462,6 +462,52 @@ body.kb-open .sheet.on{bottom:var(--kb,0px);max-height:calc(100vh - var(--kb,0px
 
 /* ordine dei tagli sopra lo schema, a richiesta */
 .cutlay{display:none}
+/* D-232 «La circular»: ecran întreg, negru, cota uriașă; butoane de cel puțin 72 px */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#shSaw{top:0;max-height:none;height:100%;border:none;border-radius:0;padding:0;background:#000;color:#fff;display:flex;flex-direction:column;overflow:hidden}
+#shSaw .sheet-xrow{display:none}
+#shSaw #sawBody{display:flex;flex-direction:column;height:100%;min-height:0}
+.saw-top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px}
+.saw-ic{flex:none;width:56px;height:56px;border-radius:14px;border:2px solid #fff;background:#000;color:#fff;font-size:26px;font-weight:700;cursor:pointer}
+.saw-ic[aria-pressed="true"]{background:#ffe14a;color:#000;border-color:#ffe14a}
+.saw-ic:disabled{opacity:.35}
+.saw-prog{flex:1;min-width:0}
+.saw-prog b{display:block;font-family:var(--font-disp);font-size:22px;letter-spacing:.4px}
+.saw-bar{height:12px;border-radius:6px;background:#333;margin-top:4px;overflow:hidden}
+.saw-bar i{display:block;height:100%;background:#3cff8a}
+.saw-main{flex:1;min-height:0;overflow-y:auto;padding:4px 14px 8px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.saw-meta{font-family:var(--font-disp);font-size:clamp(18px,4.4vw,28px);color:#fff;letter-spacing:.4px}
+.saw-dim{font-family:var(--font-disp);font-weight:700;line-height:.95;color:#ffe14a;font-variant-numeric:tabular-nums;margin:6px 0 2px;font-size:min(27vw,19vh)}
+.saw-dim .x{display:block;font-size:.4em;color:#fff;line-height:.8}
+.saw-dim.sawdone{color:#3cff8a}
+.saw-el{font-family:var(--font-disp);font-size:clamp(24px,6vw,36px);font-weight:700;color:#fff}
+.saw-tags{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:6px 0;font-size:clamp(16px,3.8vw,22px);color:#e8e8e8}
+.saw-tags span{border:1px solid #888;border-radius:8px;padding:2px 10px}
+.saw-note{margin:8px 0;padding:8px 12px;border:2px solid #ffb020;border-radius:10px;color:#ffd27a;font-size:16px}
+.saw-svg{width:100%;max-width:560px;max-height:20vh;margin-top:6px}
+.saw-nav{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:10px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+.saw-nav button{min-height:84px;border-radius:16px;border:3px solid #fff;background:#000;color:#fff;font-family:var(--font-disp);font-size:clamp(18px,5vw,28px);font-weight:700;line-height:1.1;cursor:pointer;padding:6px}
+.saw-nav button.mark{background:#3cff8a;border-color:#3cff8a;color:#000}
+.saw-nav button.mark.on{background:#000;color:#3cff8a}
+.saw-nav button:disabled{opacity:.35}
+.saw-nav button:focus-visible,.saw-ic:focus-visible,.saw-reset:focus-visible{outline:4px solid #ffe14a;outline-offset:2px}
+.saw-foot{text-align:center;padding:0 12px calc(8px + env(safe-area-inset-bottom))}
+.saw-reset{background:none;border:none;color:#bbb;text-decoration:underline;font-size:15px;padding:10px;cursor:pointer}
+.saw-empty{padding:40px 20px;text-align:center;font-size:20px}
+/* D-233 zone de defect */
+.def-svg{width:100%;height:auto;display:block;touch-action:none;background:var(--field);border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:crosshair}
+.def-row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.def-row button.pick{flex:1;text-align:left;background:none;border:none;color:inherit;font:inherit;padding:6px 0;cursor:pointer}
+.def-row .def-note{display:block;color:var(--muted);font-size:13px}
+.def-err{color:#c02f2f;font-size:14px;margin:6px 0}
+/* D-234 import CSV */
+.csv-prev{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}
+.csv-prev th,.csv-prev td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.csv-prev tr.bad td{background:rgba(192,47,47,.12)}
+.csv-wrap{overflow-x:auto}
+.csv-err{color:#c02f2f;font-size:13.5px;margin:2px 0}
+.csv-warn{color:#8a6100;font-size:13px;margin:2px 0}
+.csv-radio{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:14px}
 #nestOut.showcuts .cutlay{display:block}
 .cutseq{display:none;flex-wrap:wrap;gap:5px;margin-top:8px}
 #nestOut.showcuts .cutseq{display:flex}
@@ -1862,7 +1908,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
         <span data-i="import">Importa</span>
       </button>
     </div>
-    <input type="file" id="fileInput" accept=".csv,.json,text/csv,application/json" style="display:none">
+    <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.json,text/csv,text/tab-separated-values,text/plain,application/json" style="display:none">
     <div id="projectList"></div>
   </section>
 
@@ -2464,6 +2510,8 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
     <div class="chips" style="margin:2px 0 10px">
       <button class="chip" id="btnCuts" data-i="cutsBtn">Ordinea tăierilor</button>
       <button class="chip" id="btnStock" data-i="stockBtn">Resturi în stoc</button>
+      <button class="chip" id="btnSaw" data-i="sawBtn">La circular</button>
+      <button class="chip" id="btnDef" data-i="defBtn">Zone de defect</button>
     </div>
     <button class="btn sm" id="btnLeft" style="display:none;margin-bottom:10px">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg>
@@ -2836,6 +2884,30 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   <div id="demoBody"></div>
   <p class="mini" style="margin-top:10px" data-i="demoNote"></p>
   <div class="btnrow" style="margin-top:12px"><button class="btn" id="demoClose" data-i="cancel">Annulla</button></div>
+</div>
+
+<!-- D-232: «La circular» (ebanist-saw.js, pur): ecran întreg, contrast mare, o piesă după alta în ordinea tăierilor. Starea (ce s-a tăiat) stă pe proiect, în p.saw; nu atinge piesele. -->
+<div class="sheet" id="shSaw" role="dialog" aria-modal="true" aria-labelledby="sawTitleH">
+  <h3 id="sawTitleH" class="sr-only" data-i="sawTitle">La circular</h3>
+  <div id="sawBody"></div>
+</div>
+
+<!-- D-234: import CSV/TSV cu mapare de coloane (ebanist-csv.js, pur). Textul din fișier ajunge pe ecran numai prin textContent. -->
+<div class="sheet" id="shCsv">
+  <div class="sheet-grip"></div>
+  <h3 data-i="csvTitle">Import din CSV / TSV</h3>
+  <p class="vsub" data-i="csvSub"></p>
+  <div id="csvBody"></div>
+  <div class="btnrow" style="margin-top:12px"><button class="btn" id="csvCancel" data-i="cancel">Anulează</button><button class="btn red" id="csvApply"></button></div>
+</div>
+
+<!-- D-233: zone de defect pe coală (ebanist-defects.js, pur; algoritmul în ebanist-nest.js). Lista stă pe proiect, în p.defects; nu atinge piesele. -->
+<div class="sheet" id="shDef">
+  <div class="sheet-grip"></div>
+  <h3 data-i="defTitle">Zone de defect pe coală</h3>
+  <p class="vsub" data-i="defSub"></p>
+  <div id="defBody"></div>
+  <div class="btnrow" style="margin-top:12px"><button class="btn" id="defClose" data-i="sawClose">Închide</button></div>
 </div>
 
 <!-- D-224: calculator de pante (ebanist-slope.js, pur). Nu scrie piese: pune valorile în Constructor. -->
@@ -3520,6 +3592,12 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-present-i18n.js"></script>
 <script src="./ebanist-survey.js"></script>
 <script src="./ebanist-nest.js"></script>
+<script src="./ebanist-saw-i18n.js"></script>
+<script src="./ebanist-saw.js"></script>
+<script src="./ebanist-defects-i18n.js"></script>
+<script src="./ebanist-defects.js"></script>
+<script src="./ebanist-csv-i18n.js"></script>
+<script src="./ebanist-csv.js"></script>
 <script src="./ebanist-sheet.js"></script>
 <script src="./ebanist-elab.js"></script>
 <script src="./ebanist-asm.js"></script>
@@ -4924,6 +5002,9 @@ if(typeof DEMO_I18N!=="undefined") for(const L of Object.keys(DEMO_I18N)) Object
 if(typeof DRAWCALC_I18N!=="undefined") for(const L of Object.keys(DRAWCALC_I18N)) Object.assign(I18N[L],DRAWCALC_I18N[L]);   // D-222: calculator de sertare
 if(typeof PHOTOAI_I18N!=="undefined") for(const L of Object.keys(PHOTOAI_I18N)) Object.assign(I18N[L],PHOTOAI_I18N[L]);   // D-226: din poză, cu AI-ul tău
 if(typeof SLOPE_I18N!=="undefined") for(const L of Object.keys(SLOPE_I18N)) Object.assign(I18N[L],SLOPE_I18N[L]);   // D-224: calculator de pante
+if(typeof SAW_I18N!=="undefined") for(const L of Object.keys(SAW_I18N)) Object.assign(I18N[L],SAW_I18N[L]);   // D-232: «La circular»
+if(typeof DEFECTS_I18N!=="undefined") for(const L of Object.keys(DEFECTS_I18N)) Object.assign(I18N[L],DEFECTS_I18N[L]);   // D-233: zone de defect pe coală
+if(typeof CSV_I18N!=="undefined") for(const L of Object.keys(CSV_I18N)) Object.assign(I18N[L],CSV_I18N[L]);   // D-234: import CSV/TSV
 /* U.17 — textele unităților de colț / scoase / mecanisme: în ebanist-corner-i18n.js (7 limbi), aici doar se adaugă în I18N */
 if(typeof CORNER_I18N==="object") Object.keys(I18N).forEach(l=>Object.assign(I18N[l],CORNER_I18N[l]||CORNER_I18N.it));
 /* balamale Hettich / Salice / Grass / Häfele / Blum 105°: textele (avertismente, fișă, cuvintele din nume) vin din ebanist-hinges-more-i18n.js */
@@ -6353,7 +6434,8 @@ function computeTotals(p){
    migliore: prima meno pannelli, poi ritaglio finale piu grande possibile
    (cosi l'avanzo resta un pezzo solo, riutilizzabile). */
 
-const nest=(p,PL,PW,kerf,stock)=>EBNest.nest(p,PL,PW,kerf,stock,cutLW);
+/* `defects` (D-233): zonele de defect ale materialului, `EBDefects.forMat(p.defects,eticheta)`; fără ele planul e cel de dinainte */
+const nest=(p,PL,PW,kerf,stock,defects)=>EBNest.nest(p,PL,PW,kerf,stock,cutLW,defects);
 
 /* ================= UI HELPERS ================= */
 const $ = id => document.getElementById(id);
@@ -6452,7 +6534,7 @@ async function promptDlg(text,value){
    Non un avviso: una pagina che dice cosa si sblocca, quanto costa e
    come si attiva una chiave gia comprata. Il motivo per cui l'utente e
    finito qui sta in cima, perche e la sola cosa che gli interessa. */
-const PRO_WHY={projects:"proSubProjects",pdf:"proSubPdf",lab:"proSubLab",jpg:"proSubJpg",doc:"proSubDoc",offer:"proSubOffer",client:"proSubClient",part:"proSubPart",nest:"proSubNest",export:"proSubExport",room:"proSubRoom"};
+const PRO_WHY={projects:"proSubProjects",pdf:"proSubPdf",lab:"proSubLab",jpg:"proSubJpg",doc:"proSubDoc",offer:"proSubOffer",client:"proSubClient",part:"proSubPart",nest:"proSubNest",saw:"proSubSaw",export:"proSubExport",room:"proSubRoom"};
 function openPro(why){
   /* Ecranul Pro s-a văzut: se măsoară (D-nn) și, pentru restul sesiunii,
      nu mai cerem recenzie — nu cerem stele cuiva pe care tocmai l-am oprit. */
@@ -7057,7 +7139,7 @@ function renderNest(){
   const tot=computeTotals(p);
   let panelCount=0, effSum=0, effN=0, stockUsed=0;
   const leftovers=[];
-  const oversize=[];
+  const oversize=[], defWarn=[];
   const frag=document.createDocumentFragment();
   for(const k of Object.keys(tot.mats)){
     const m=tot.mats[k];
@@ -7065,8 +7147,13 @@ function renderNest(){
     const PN=panelFor(m.label);
     const stk=(state.stock||[]).filter(r=>r.mat===m.label)
       .flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
-    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk);
-    res.skipped.forEach(it=>oversize.push(`${elName(it.ref.elemento)} ${it.ref.lung}×${it.ref.larg} — ${m.label} (${PN.L}×${PN.W})`));
+    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label));
+    const defHit=[];
+    res.skipped.forEach(it=>(it.defect?defHit:oversize).push(`${elName(it.ref.elemento)} ${it.ref.lung}×${it.ref.larg} — ${m.label} (${PN.L}×${PN.W})`));
+    const di=res.defectInfo||{};
+    if(di.extra>0) defWarn.push({t:t("defWarnExtra").replace("{n}",di.extra).replace("{mat}",matLabelUI(m.label))});
+    (di.lost||[]).forEach(n=>defWarn.push({t:t("defWarnLost").replace("{n}",n).replace("{mat}",matLabelUI(m.label))}));
+    if(defHit.length) defWarn.push({t:t("defWarnBlock").replace("{n}",defHit.length),list:defHit});
     panelCount+=res.panels.filter(x=>!x.stock).length;
     stockUsed+=res.panels.filter(x=>x.stock).length;
     for(const pan of res.panels) for(const f of pan.free)
@@ -7098,6 +7185,12 @@ function renderNest(){
       <ul>${oversize.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
     out.appendChild(w);
   }
+  if(defWarn.length){
+    const w=document.createElement("div"); w.className="nestwarn"; w.id="nestDefWarn";
+    w.innerHTML=defWarn.map(x=>`<b>${esc(x.t)}</b>${x.list?`<ul>${x.list.map(y=>`<li>${esc(y)}</li>`).join("")}</ul>`:""}`).join("<br>");
+    out.appendChild(w);
+  }
+  const bd=$("btnDef"); if(bd){ const n=EBDefects.list(p).length; bd.textContent=t("defBtn")+(n?" ("+n+")":""); bd.classList.toggle("on",n>0); }
   /* gratuit: cifrele (câte panouri, cât rest) se văd; planurile de tăiere,
      ordinea tăierilor și resturile în stoc sunt Pro (D-55) */
   const pro=isPro();
@@ -7158,11 +7251,19 @@ function panelSvg(pan,PL,PW,kerf,stockMin,codeOf){
       <circle cx="${bx}" cy="${by}" r="34" fill="#c02f2f"/>
       <text x="${bx}" y="${by}" font-size="42" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed,Arial" font-weight="700">${i+1}</text>`;
   }).join("");
+  /* D-233: zonele de defect, hașurate roșu, cu cota lor reală (nu cu lama); piesele nu se așază peste ele */
+  const dfx=(pan.defects||[]).map(d=>{
+    const fs=Math.min(70,d.h*0.34,d.w/5);
+    return `<rect class="defz" x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" fill="url(#dfp)" stroke="#c02f2f" stroke-width="7"/>
+      ${fs>22?`<text x="${d.x+d.w/2}" y="${d.y+d.h/2}" font-size="${fs}" fill="#8c1d1d" text-anchor="middle" dominant-baseline="middle" font-family="Barlow Condensed,Arial" font-weight="700">✕ ${esc(t("defLabel"))}</text>`:""}`;
+  }).join("");
   return `<svg viewBox="-12 -12 ${PL+24} ${PW+24}" xmlns="http://www.w3.org/2000/svg">
     <defs><pattern id="wst" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <rect width="46" height="46" fill="#eceee8"/><line x1="0" y1="0" x2="0" y2="46" stroke="#c9cfc2" stroke-width="14"/>
+    </pattern><pattern id="dfp" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="40" height="40" fill="#fde8e8"/><line x1="0" y1="0" x2="0" y2="40" stroke="#e06a6a" stroke-width="12"/>
     </pattern></defs>
-    <rect x="0" y="0" width="${PL}" height="${PW}" fill="url(#wst)" stroke="#0E3B2A" stroke-width="8"/>${keep}${rects}
+    <rect x="0" y="0" width="${PL}" height="${PW}" fill="url(#wst)" stroke="#0E3B2A" stroke-width="8"/>${keep}${rects}${dfx}
     <g class="cutlay">${cuts}</g></svg>`;
 }
 
@@ -7174,7 +7275,7 @@ function renderSumNest(p){
   let h="", sheets=0, effS=0, effN=0, skipped=0;
   for(const k of Object.keys(tot.mats)){
     const m=tot.mats[k]; if(/^accessorio/i.test(m.label)) continue;
-    const PN=panelFor(m.label), res=nest(m.pieces,PN.L,PN.W,S.kerf,[]);
+    const PN=panelFor(m.label), res=nest(m.pieces,PN.L,PN.W,S.kerf,[],EBDefects.forMat(p.defects,m.label));
     skipped+=res.skipped.length;
     const eff=res.panels.length?res.panels.reduce((a,x)=>a+x.eff,0)/res.panels.length:0;
     sheets+=res.panels.length; res.panels.forEach(x=>{effS+=x.eff;effN++;});
@@ -8033,32 +8134,133 @@ $("fileInput").addEventListener("change",e=>{
   };
   rd.readAsText(f,"utf-8");
 });
-function importCsv(txt,fname){
-  const lines=txt.split(/\r?\n/).filter(l=>l.trim());
-  if(lines.length<2) throw 0;
-  const sep=lines[0].includes(";")?";":lines[0].includes("\t")?"\t":",";
-  const pieces=[];
-  for(let i=0;i<lines.length;i++){
-    const c=lines[i].split(sep).map(s=>s.trim());
-    let modulo,elemento,lung,larg,pz,bordo,materiale;
-    if(c.length>=5&&parseFloat(c[2])>0&&parseFloat(c[3])>0){
-      modulo=c[0];elemento=c[1];lung=parseFloat(c[2]);larg=parseFloat(c[3]);
-      pz=parseInt(c[4],10)||1;bordo=c[5]||"";materiale=c[6]||"";
-    } else if(c.length>=3&&parseFloat(c[0])>0&&parseFloat(c[1])>0){
-      lung=parseFloat(c[0]);larg=parseFloat(c[1]);pz=parseInt(c[2],10)||1;
-      modulo="Import";elemento="Pezzo";bordo=c[3]||"";materiale=c[4]||"";
-    } else continue;
-    pieces.push({id:uid(),modulo,elemento,lung:Math.round(lung),larg:Math.round(larg),pz,bordo,materiale:materiale||matById(state.settings.matBody||"pal18_alb").label});
-  }
-  if(!pieces.length) throw 0;
-  /* Anche un CSV crea un progetto. Il controllo va qui e non solo sul
-     bottone: «Importa» era la terza porta sul retro. */
-  if(!gateNewProject()) return;
-  const name=fname.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim();
-  const p={id:uid(),name,client:"",date:new Date().toISOString().slice(0,10),pieces};
-  state.projects.unshift(p); state.activeId=p.id;
-  persist(); setView("list"); toast(`${t("imported")}: ${pieces.length} ${t("importedRows")}`);
+/* ===== IMPORT CSV/TSV (D-234): parser și validare în ebanist-csv.js; aici doar foaia de mapare și aplicarea ===== */
+const CSVI={name:"",text:"",delim:"auto",rows:[],header:false,map:{},target:"new",newName:"",err:"",built:null};
+function csvNewAllowed(){ return isPro()||ownProjects()<FREE_PROJECTS; }
+function csvMatResolve(label){
+  const k=normMat(label), mm=matAll().find(m=>normMat(m.label)===k||m.id===label);
+  if(mm) return mm.label;
+  const p=proj(); const hit=p&&p.pieces.find(x=>normMat(x.materiale)===k);
+  return hit?hit.materiale:null;
 }
+function csvBuild(){
+  CSVI.built=EBCsv.build(CSVI.rows,CSVI.map,{header:CSVI.header,defMat:defaultMatLabel(),matResolve:csvMatResolve,defModulo:"Import",defElemento:"Pezzo"});
+  return CSVI.built;
+}
+/* intrarea: textul fișierului; creează foaia, nu proiectul. Numele vechi rămâne, ca să nu existe o a doua cale de import. */
+function importCsv(txt,fname){
+  const r=EBCsv.parse(txt);
+  if(r.error){ toast(r.error==="rows"?t("csvErrRows").replace("{n}",EBCsv.MAX_ROWS):r.error==="big"?t("csvErrBig"):t("csvErrEmpty")); return; }
+  CSVI.name=fname||"import.csv"; CSVI.text=String(txt).replace(/^\uFEFF/,""); CSVI.delim="auto"; csvReparse(r);
+  CSVI.target=(csvNewAllowed()||!proj())?"new":"cur";
+  CSVI.newName=CSVI.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim()||"Import";
+  CSVI.err="";
+  csvRender(); openSheet("shCsv");
+}
+function csvReparse(r){
+  r=r||EBCsv.parse(CSVI.text,CSVI.delim==="auto"?undefined:CSVI.delim);
+  if(r.error){ CSVI.rows=[]; CSVI.err=t(r.error==="rows"?"csvErrRows":r.error==="big"?"csvErrBig":"csvErrEmpty").replace("{n}",EBCsv.MAX_ROWS); return; }
+  CSVI.rows=r.rows; CSVI.header=EBCsv.hasHeader(r.rows); CSVI.map=EBCsv.autoMap(r.rows,CSVI.header); CSVI.err="";
+}
+function csvEl(tag,text,cls,attrs){
+  const e=document.createElement(tag); if(text!=null) e.textContent=text; if(cls) e.className=cls;
+  if(attrs) for(const k in attrs) e.setAttribute(k,attrs[k]); return e;
+}
+function csvRender(){
+  const box=$("csvBody"); if(!box) return;
+  box.replaceChildren();
+  const ncol=CSVI.rows.reduce((a,r)=>Math.max(a,r.length),0), f=document.createDocumentFragment();
+  f.appendChild(csvEl("p",t("csvFile").replace("{name}",CSVI.name),"mini"));
+  /* delimitator + antet */
+  const r1=csvEl("div",null,"f2"), fd=csvEl("div",null,"f");
+  fd.appendChild(csvEl("label",t("csvDelim"),null,{for:"csvDelim"}));
+  const sd=csvEl("select",null,null,{id:"csvDelim"});
+  [["auto",t("csvDelimAuto")],[",",","],[";",";"],["\t",t("csvDelimTab")]].forEach(o=>{ const op=csvEl("option",o[1],null,{value:o[0]}); if(CSVI.delim===o[0]) op.selected=true; sd.appendChild(op); });
+  fd.appendChild(sd); r1.appendChild(fd);
+  const fh=csvEl("div",null,"f csv-radio"), ch=csvEl("input",null,null,{type:"checkbox",id:"csvHeader"}); ch.checked=CSVI.header;
+  fh.appendChild(ch); fh.appendChild(csvEl("label",t("csvHeader"),null,{for:"csvHeader"})); r1.appendChild(fh); f.appendChild(r1);
+  /* mapare */
+  f.appendChild(csvEl("h4",t("csvMap")));
+  const grid=csvEl("div",null,"f2");
+  EBCsv.FIELDS.forEach(fld=>{
+    const w=csvEl("div",null,"f"); w.appendChild(csvEl("label",t("csvF_"+fld),null,{for:"csvMap_"+fld}));
+    const sel=csvEl("select",null,null,{id:"csvMap_"+fld,"data-csvmap":fld});
+    const o0=csvEl("option",t("csvColNone"),null,{value:"-1"}); sel.appendChild(o0);
+    for(let i=0;i<ncol;i++){
+      const head=CSVI.rows[0]?CSVI.rows[0][i]:"";
+      const lbl=t("csvCol").replace("{n}",i+1)+(head?" · "+String(head).slice(0,24):"");
+      const op=csvEl("option",lbl,null,{value:String(i)}); if(CSVI.map[fld]===i) op.selected=true; sel.appendChild(op);
+    }
+    if(CSVI.map[fld]<0) o0.selected=true;
+    w.appendChild(sel); grid.appendChild(w);
+  });
+  f.appendChild(grid);
+  /* validare + previzualizare */
+  const mapOk=EBCsv.mapOk(CSVI.map); let b=null;
+  if(mapOk&&CSVI.rows.length){ b=csvBuild(); }
+  else { CSVI.built=null; if(CSVI.rows.length) f.appendChild(csvEl("p",t("csvNeedMap"),"csv-err",{role:"alert"})); }
+  if(b){
+    f.appendChild(csvEl("h4",t("csvPreview")));
+    f.appendChild(csvEl("p",t("csvStat").replace("{ok}",b.okCount).replace("{bad}",b.badCount),"mini",{"data-csvstat":""}));
+    const wrap=csvEl("div",null,"csv-wrap"), tb=csvEl("table",null,"csv-prev"), hd=csvEl("tr");
+    ["#",t("csvF_elemento"),t("csvF_lung").replace(" *",""),t("csvF_larg").replace(" *",""),t("csvF_pz"),t("csvF_bordo"),t("csvF_materiale")].forEach(h=>hd.appendChild(csvEl("th",h)));
+    tb.appendChild(hd);
+    b.items.slice(0,8).forEach(it=>{
+      const tr=csvEl("tr",null,it.ok?"":"bad"), c=it.cells, m=CSVI.map, g=k=>m[k]>=0&&m[k]<c.length?c[m[k]]:"";
+      [it.line,it.ok?it.piece.elemento:g("elemento"),g("lung"),g("larg"),g("pz"),g("bordo"),it.ok?it.piece.materiale:g("materiale")].forEach(v=>tr.appendChild(csvEl("td",String(v).slice(0,40))));
+      tb.appendChild(tr);
+    });
+    wrap.appendChild(tb); f.appendChild(wrap);
+    const bad=b.items.filter(i=>!i.ok), warn=b.items.filter(i=>i.ok&&i.warnings.length);
+    bad.slice(0,10).forEach(i=>f.appendChild(csvEl("div",t("csvLine").replace("{n}",i.line)+": "+i.errors.map(e=>t("csvE_"+e)).join("; "),"csv-err")));
+    if(bad.length>10) f.appendChild(csvEl("div",t("csvMore").replace("{n}",bad.length-10),"csv-err"));
+    warn.slice(0,5).forEach(i=>f.appendChild(csvEl("div",t("csvLine").replace("{n}",i.line)+": "+i.warnings.map(e=>t("csvW_"+e)).join("; "),"csv-warn")));
+    if(warn.length>5) f.appendChild(csvEl("div",t("csvMore").replace("{n}",warn.length-5),"csv-warn"));
+  }
+  /* destinația */
+  f.appendChild(csvEl("h4",t("csvTarget")));
+  const p=proj(), mk=(val,label,dis)=>{
+    const row=csvEl("div",null,"csv-radio"), r=csvEl("input",null,null,{type:"radio",name:"csvTarget",id:"csvT_"+val,value:val}); r.checked=CSVI.target===val; if(dis) r.disabled=true;
+    row.appendChild(r); row.appendChild(csvEl("label",label,null,{for:"csvT_"+val})); return row; };
+  f.appendChild(mk("cur",t("csvCurrent").replace("{name}",p?p.name:"—"),!p));
+  f.appendChild(mk("new",t("csvNew")));
+  if(CSVI.target==="new"){
+    const nf=csvEl("div",null,"f"); nf.appendChild(csvEl("label",t("csvNewName"),null,{for:"csvNewName"}));
+    const ni=csvEl("input",null,null,{id:"csvNewName",type:"text",maxlength:"80"}); ni.value=CSVI.newName; nf.appendChild(ni); f.appendChild(nf);
+    if(!csvNewAllowed()) f.appendChild(csvEl("p",t("csvLimit"),"csv-err",{role:"alert","data-csvlimit":""}));
+  }
+  if(CSVI.err) f.appendChild(csvEl("p",CSVI.err,"csv-err",{role:"alert"}));
+  box.appendChild(f);
+  const n=b?b.okCount:0, ap=$("csvApply"); ap.textContent=t("csvApply").replace("{n}",n);
+  ap.disabled=!b||!b.okCount||(CSVI.target==="new"&&!csvNewAllowed());
+}
+function csvApplyDo(){
+  if(!EBCsv.mapOk(CSVI.map)){ toast(t("csvNeedMap")); return; }
+  const b=csvBuild(); if(!b.okCount){ toast(t("csvNoValid")); return; }
+  const pcs=b.items.filter(i=>i.ok).map(i=>Object.assign({id:uid()},i.piece));
+  if(CSVI.target==="cur"){
+    const p=proj(); if(!p){ CSVI.target="new"; csvRender(); return; }
+    snapUndo(); pcs.forEach(x=>p.pieces.push(x));
+    persist(); closeSheets(); render(); toast(t("csvDone").replace("{n}",pcs.length)); return;
+  }
+  /* proiect nou: limita planului gratuit se verifică aici, nu doar pe buton (a treia ușă, ca la importul vechi) */
+  if(!csvNewAllowed()){ CSVI.err=t("csvLimit"); csvRender(); return; }
+  if(!gateNewProject()) return;
+  const name=EBCsv.clean(CSVI.newName,80)||"Import";
+  const p={id:uid(),name,client:"",date:new Date().toISOString().slice(0,10),pieces:pcs};
+  state.projects.unshift(p); state.activeId=p.id;
+  persist(); closeSheets(); setView("list"); toast(t("csvDone").replace("{n}",pcs.length));
+}
+$("csvCancel").addEventListener("click",closeSheets);
+$("csvApply").addEventListener("click",csvApplyDo);
+$("csvBody").addEventListener("change",e=>{
+  const tg=e.target;
+  if(tg.id==="csvDelim"){ CSVI.delim=tg.value; csvReparse(); csvRender(); }
+  else if(tg.id==="csvHeader"){ CSVI.header=tg.checked; CSVI.map=EBCsv.autoMap(CSVI.rows,CSVI.header); csvRender(); }
+  else if(tg.dataset&&tg.dataset.csvmap){ CSVI.map[tg.dataset.csvmap]=parseInt(tg.value,10); csvRender(); }
+  else if(tg.name==="csvTarget"){ CSVI.target=tg.value; CSVI.err=""; csvRender(); }
+});
+$("csvBody").addEventListener("input",e=>{ if(e.target.id==="csvNewName") CSVI.newName=e.target.value; });
 /* Il ripristino vero e proprio, staccato dalla domanda: lo chiamano sia
    l'import di un file di backup sia il recupero della copia automatica
    dentro IndexedDB. Una strada sola, cosi non ci sono due modi diversi di
@@ -16737,7 +16939,7 @@ function orderRows(p,opts){
     const PN=panelFor(m.label);
     const stk=(opts&&opts.noStock)?[]:(state.stock||[]).filter(r=>r.mat===m.label)
       .flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W})));
-    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk);
+    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label));
     const neu=res.panels.filter(x=>!x.stock).length;
     const fromStock=res.panels.filter(x=>x.stock).length;
     const dec=matDecorByLabel(m.label);
@@ -16818,6 +17020,240 @@ $("btnLeft").addEventListener("click",()=>{
   for(const f of nestLeftovers) stockAdd(f.mat,f.L,f.W,1);
   persist(); renderStock(); renderNest(); toast(t("stockSaved"));
 });
+/* ===== LA CIRCULAR (D-232, ebanist-saw.js): piesele una câte una, în ordinea tăierilor; starea stă în p.saw ===== */
+const SAW_LANG={ro:"ro-RO",it:"it-IT",fr:"fr-FR",en:"en-US",de:"de-DE",es:"es-ES",pl:"pl-PL"};
+let SAWU=[], SAWSKIP=0, SAWWAKE=null;
+/* aceleași planuri ca în Rost (renderNest): ce vezi tăiat acolo, aia vine și aici */
+function sawPlans(p){
+  const S=state.settings, tot=computeTotals(p), plans=[]; let skipped=0;
+  for(const k of Object.keys(tot.mats)){
+    const m=tot.mats[k];
+    if(/^accessorio/i.test(m.label)) continue;
+    const PN=panelFor(m.label);
+    const stk=(state.stock||[]).filter(r=>r.mat===m.label)
+      .flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
+    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label));
+    skipped+=res.skipped.length;
+    plans.push({label:matLabelUI(m.label),panels:res.panels});
+  }
+  return {plans,skipped};
+}
+function sawCanSpeak(){ try{ return typeof window.speechSynthesis!=="undefined"&&typeof window.SpeechSynthesisUtterance!=="undefined"; }catch(e){ return false; } }
+/* fără voce, fără erori: dacă dispozitivul nu are TTS sau e pe mut, ecranul merge la fel, în tăcere */
+function sawSpeak(text){
+  if(!state.settings.sawVoice||!sawCanSpeak()||!text) return;
+  try{
+    window.speechSynthesis.cancel();
+    const u=new window.SpeechSynthesisUtterance(text); u.lang=SAW_LANG[state.lang]||"en-US";
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function sawSayCur(){
+  const p=proj(); if(!p||!SAWU.length) return;
+  const pr=EBSaw.progress(p.saw,SAWU);
+  if(pr.all){ sawSpeak(t("sawSayDone")); return; }
+  const i=EBSaw.cur(p.saw,SAWU), dec=(state.lang==="en")?".":",";
+  sawSpeak(EBSaw.speech(SAWU[i],t("sawSay"),{total:SAWU.length,dec}));
+}
+function sawMini(u){
+  const same=SAWU.filter(x=>x.mat===u.mat&&x.panel===u.panel), p=proj(), L=u.sheetL, W=u.sheetW, sw=Math.max(4,L/260);
+  const rects=same.map(x=>{
+    const cur=x.key===u.key, dn=EBSaw.isDone(p.saw,x);
+    return `<rect x="${x.x}" y="${x.y}" width="${x.w}" height="${x.h}" fill="${cur?"#ffe14a":dn?"#1f8f4e":"#555"}" stroke="${cur?"#fff":"#000"}" stroke-width="${cur?sw*1.6:sw/2}"/>`;
+  }).join("");
+  const df=(u.defects||[]).map(d=>`<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" fill="rgba(255,80,80,.55)" stroke="#ff5050" stroke-width="${sw/2}" stroke-dasharray="${sw*3} ${sw*2}"/>`).join("");
+  return `<svg class="saw-svg" viewBox="-${sw} -${sw} ${L+2*sw} ${W+2*sw}" role="img" aria-label="${esc(t("sawMap"))}"><rect x="0" y="0" width="${L}" height="${W}" fill="#161616" stroke="#fff" stroke-width="${sw}"/>${rects}${df}</svg>`;
+}
+function sawRender(){
+  const p=proj(), box=$("sawBody"); if(!p||!box) return;
+  p.saw=EBSaw.norm(p.saw);
+  const top=(pr)=>`<div class="saw-top"><button class="saw-ic" data-saw="x" aria-label="${esc(t("sawClose"))}">✕</button>
+    <div class="saw-prog"><b>${esc(t("sawProg").replace("{d}",pr.done).replace("{n}",pr.total))}</b><div class="saw-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${pr.total}" aria-valuenow="${pr.done}"><i style="width:${pr.pct}%"></i></div></div>
+    <button class="saw-ic" data-saw="voice" aria-pressed="${state.settings.sawVoice&&sawCanSpeak()?"true":"false"}" ${sawCanSpeak()?"":"disabled"} aria-label="${esc(t(state.settings.sawVoice&&sawCanSpeak()?"sawVoiceOn":"sawVoiceOff"))}" title="${esc(sawCanSpeak()?t(state.settings.sawVoice?"sawVoiceOn":"sawVoiceOff"):t("sawVoiceNA"))}">${state.settings.sawVoice&&sawCanSpeak()?"🔊":"🔇"}</button></div>`;
+  if(!SAWU.length){
+    box.innerHTML=top({done:0,total:0,pct:0})+`<div class="saw-empty">${esc(t("sawNone"))}</div>`;
+    return;
+  }
+  const pr=EBSaw.progress(p.saw,SAWU), i=EBSaw.cur(p.saw,SAWU), u=SAWU[i], dn=EBSaw.isDone(p.saw,u);
+  const tags=[];
+  if(u.fin.L!==u.L||u.fin.W!==u.W) tags.push(t("sawFinal").replace("{a}",fmtMm(u.fin.L)).replace("{b}",fmtMm(u.fin.W)));
+  if(u.ref.bordo) tags.push(t("sawEdge").replace("{b}",String(u.ref.bordo)));
+  if(u.ref.grain) tags.push("↕ "+t("sawGrain"));
+  if(u.rotated) tags.push(t("sawOnPanel").replace("{a}",fmtMm(u.w)).replace("{b}",fmtMm(u.h)));
+  if(u.stock) tags.push(t("sawFromStock"));
+  box.innerHTML=top(pr)+`<div class="saw-main" aria-live="polite">
+      <div class="saw-meta">${esc(t("sawPiece").replace("{i}",i+1).replace("{n}",SAWU.length))} · ${esc(t("sawPanel").replace("{p}",u.panel).replace("{m}",u.panels))}</div>
+      <div class="saw-meta" style="opacity:.8">${esc(u.mat)}</div>
+      <div class="saw-dim${dn?" sawdone":""}" aria-label="${esc(fmtMm(u.L)+" × "+fmtMm(u.W)+" mm")}">${esc(fmtMm(u.L))}<span class="x">×</span>${esc(fmtMm(u.W))}</div>
+      <div class="saw-el">${esc(elName(u.ref.elemento||""))}${dn?" ✓ "+esc(t("sawCutDone")):""}</div>
+      <div class="saw-tags">${tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+      ${pr.all?`<div class="saw-note" role="status">${esc(t("sawAllDone"))}</div>`:""}
+      ${SAWSKIP?`<div class="saw-note">${esc(t("sawSkip").replace("{n}",SAWSKIP))}</div>`:""}
+      ${sawMini(u)}
+    </div>
+    <div class="saw-nav">
+      <button data-saw="prev" ${i<=0?"disabled":""}>← ${esc(t("sawPrev"))}</button>
+      <button data-saw="mark" class="mark${dn?" on":""}" aria-pressed="${dn?"true":"false"}">${esc(t(dn?"sawUnmark":"sawMark"))}</button>
+      <button data-saw="next" ${i>=SAWU.length-1?"disabled":""}>${esc(t("sawNext"))} →</button>
+    </div>
+    <div class="saw-foot"><button class="saw-reset" data-saw="reset">${esc(t("sawReset"))}</button></div>`;
+}
+async function sawOpen(){
+  if(!proGate("saw")) return;
+  const p=proj(); if(!p){ toast(t("selectProject")); return; }
+  const r=sawPlans(p); SAWU=EBSaw.buildSeq(r.plans,cutLW); SAWSKIP=r.skipped;
+  p.saw=EBSaw.norm(p.saw);
+  if(EBSaw.prune(p.saw,SAWU)) persist();
+  sawRender(); openSheet("shSaw");
+  try{ if(navigator.wakeLock&&navigator.wakeLock.request) navigator.wakeLock.request("screen").then(w=>{ SAWWAKE=w; },()=>{}); }catch(e){}
+  sawSayCur();
+  const b=document.querySelector('#sawBody [data-saw="mark"]'); if(b) b.focus({preventScroll:true});
+}
+function sawClosed(){
+  try{ if(sawCanSpeak()) window.speechSynthesis.cancel(); }catch(e){}
+  try{ if(SAWWAKE){ SAWWAKE.release(); SAWWAKE=null; } }catch(e){}
+}
+function sawAct(a){
+  const p=proj(); if(!p) return;
+  p.saw=EBSaw.norm(p.saw);
+  if(a==="x"){ closeSheets(); return; }
+  if(a==="voice"){
+    if(!sawCanSpeak()) return;
+    state.settings.sawVoice=!state.settings.sawVoice; persist(); sawRender();
+    if(state.settings.sawVoice) sawSayCur(); else { try{ window.speechSynthesis.cancel(); }catch(e){} }
+    return;
+  }
+  if(a==="reset"){
+    confirmDlg(t("sawResetAsk")).then(ok=>{ if(!ok) return; p.saw={done:{},cur:""}; persist(); sawRender(); sawSayCur(); });
+    return;
+  }
+  if(!SAWU.length) return;
+  if(a==="prev") EBSaw.step(p.saw,SAWU,-1);
+  else if(a==="next") EBSaw.step(p.saw,SAWU,1);
+  else if(a==="mark") EBSaw.markCur(p.saw,SAWU);
+  persist(); sawRender(); sawSayCur();
+  const b=document.querySelector('#sawBody [data-saw="'+a+'"]'); if(b&&!b.disabled) b.focus({preventScroll:true});
+}
+/* ===== ZONE DE DEFECT (D-233, ebanist-defects.js + ebanist-nest.js): p.defects; zona e regiune ocupată în planul de debitare ===== */
+const DEF={mat:"",sheet:0,x:"",y:"",w:"",h:"",note:"",err:""};
+function defMats(p){
+  const tot=computeTotals(p);
+  return Object.keys(tot.mats).map(k=>tot.mats[k]).filter(m=>!/^accessorio/i.test(m.label));
+}
+function defDraft(){ return {x:EBDefects.num(DEF.x),y:EBDefects.num(DEF.y),w:EBDefects.num(DEF.w),h:EBDefects.num(DEF.h)}; }
+function defRender(){
+  const p=proj(), box=$("defBody"); if(!p||!box) return;
+  const mats=defMats(p), S=state.settings;
+  if(!mats.length){ box.innerHTML=`<p class="mini">${esc(t("defNoMat"))}</p>`; return; }
+  if(!mats.some(m=>EBDefects.normMat(m.label)===EBDefects.normMat(DEF.mat))) DEF.mat=mats[0].label;
+  const cur=mats.find(m=>EBDefects.normMat(m.label)===EBDefects.normMat(DEF.mat)), PN=panelFor(cur.label);
+  const mine=EBDefects.forMat(p.defects,cur.label);
+  const stk=(state.stock||[]).filter(r=>r.mat===cur.label).flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
+  const res=nest(cur.pieces,PN.L,PN.W,S.kerf,stk,mine);
+  const nSheets=Math.max(1,mine.reduce((n,d)=>Math.max(n,d.sheet),0),res.panels.reduce((n,x)=>Math.max(n,x.sheetNo||0),0));
+  if(DEF.sheet>nSheets) DEF.sheet=0;
+  const shown=mine.filter(d=>!d.sheet||d.sheet===DEF.sheet||!DEF.sheet);
+  const sw=Math.max(4,PN.L/300);
+  const rects=shown.map(d=>`<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" fill="rgba(192,47,47,.35)" stroke="#c02f2f" stroke-width="${sw}"/>`).join("");
+  const dr=defDraft(), okd=[dr.x,dr.y,dr.w,dr.h].every(isFinite)&&dr.w>0&&dr.h>0;
+  const sheetOpts=`<option value="0"${DEF.sheet===0?" selected":""}>${esc(t("defAll"))}</option>`+
+    Array.from({length:nSheets},(_,i)=>`<option value="${i+1}"${DEF.sheet===i+1?" selected":""}>${esc(t("defSheetN").replace("{n}",i+1))}</option>`).join("");
+  const rows=EBDefects.list(p).map(d=>{
+    const sheetTxt=d.sheet?t("defSheetN").replace("{n}",d.sheet):t("defAll");
+    return `<div class="def-row"><button class="pick" data-defpick="${esc(d.id)}">${esc(t("defItem").replace("{mat}",matLabelUI(d.mat)).replace("{sheet}",sheetTxt).replace("{x}",fmtMm(d.x)).replace("{y}",fmtMm(d.y)).replace("{w}",fmtMm(d.w)).replace("{h}",fmtMm(d.h)))}${d.note?`<span class="def-note">${esc(d.note)}</span>`:""}</button>
+      <button class="btn sm" data-defdel="${esc(d.id)}" aria-label="${esc(t("defDel"))}" title="${esc(t("defDel"))}">×</button></div>`;
+  }).join("");
+  box.innerHTML=`<p class="mini">${esc(t("defHint"))}</p>
+    <div class="f2"><div class="f"><label for="defMat">${esc(t("defMat"))}</label><select id="defMat">${mats.map(m=>`<option value="${esc(m.label)}"${m===cur?" selected":""}>${esc(matLabelUI(m.label))}</option>`).join("")}</select></div>
+      <div class="f"><label for="defSheet">${esc(t("defSheet"))}</label><select id="defSheet">${sheetOpts}</select></div></div>
+    <p class="mini">${esc(t("defSize").replace("{L}",fmtMm(PN.L)).replace("{W}",fmtMm(PN.W)))}</p>
+    <svg id="defSvg" class="def-svg" viewBox="-${sw} -${sw} ${PN.L+2*sw} ${PN.W+2*sw}" role="img" aria-label="${esc(t("defPreviewAria"))}">
+      <rect x="0" y="0" width="${PN.L}" height="${PN.W}" fill="#eceee8" stroke="#0E3B2A" stroke-width="${sw}"/>${rects}
+      <rect id="defDraft" x="${okd?dr.x:0}" y="${okd?dr.y:0}" width="${okd?dr.w:0}" height="${okd?dr.h:0}" fill="rgba(30,100,220,.25)" stroke="#1e64dc" stroke-width="${sw}" stroke-dasharray="${sw*3} ${sw*2}" ${okd?"":'style="display:none"'}/></svg>
+    <div class="f2"><div class="f"><label for="defX">${esc(t("defX"))}</label><input id="defX" type="text" inputmode="decimal" autocomplete="off" value="${esc(DEF.x)}"></div>
+      <div class="f"><label for="defY">${esc(t("defY"))}</label><input id="defY" type="text" inputmode="decimal" autocomplete="off" value="${esc(DEF.y)}"></div></div>
+    <div class="f2"><div class="f"><label for="defW">${esc(t("defW"))}</label><input id="defW" type="text" inputmode="decimal" autocomplete="off" value="${esc(DEF.w)}"></div>
+      <div class="f"><label for="defH">${esc(t("defH"))}</label><input id="defH" type="text" inputmode="decimal" autocomplete="off" value="${esc(DEF.h)}"></div></div>
+    <div class="f"><label for="defNote">${esc(t("defNote"))}</label><input id="defNote" type="text" maxlength="80" placeholder="${esc(t("defNotePh"))}" value="${esc(DEF.note)}"></div>
+    <div class="def-err" id="defErr" role="alert">${esc(DEF.err)}</div>
+    <button class="btn red" id="defAdd" style="margin-top:4px">${esc(t("defAdd"))}</button>
+    <div style="margin-top:12px">${rows||`<p class="mini">${esc(t("defNone"))}</p>`}</div>`;
+}
+function defOpen(){
+  if(!proGate("nest")) return;
+  if(!proj()){ toast(t("selectProject")); return; }
+  DEF.err=""; defRender(); openSheet("shDef");
+}
+function defDraftSync(){
+  const d=defDraft(), r=$("defDraft"); if(!r) return;
+  const ok=[d.x,d.y,d.w,d.h].every(isFinite)&&d.w>0&&d.h>0;
+  r.style.display=ok?"":"none";
+  if(ok){ r.setAttribute("x",d.x); r.setAttribute("y",d.y); r.setAttribute("width",d.w); r.setAttribute("height",d.h); }
+}
+function defAdd(){
+  const p=proj(); if(!p) return;
+  const cur=defMats(p).find(m=>EBDefects.normMat(m.label)===EBDefects.normMat(DEF.mat)); if(!cur){ DEF.err=t("defErrMat"); defRender(); return; }
+  const PN=panelFor(cur.label);
+  snapUndo();
+  const r=EBDefects.add(p,{mat:cur.label,sheet:DEF.sheet,x:DEF.x,y:DEF.y,w:DEF.w,h:DEF.h,note:DEF.note},uid(),PN.L,PN.W);
+  if(!r.ok){
+    DEF.err={num:t("defErrNum"),size:t("defErrSize"),out:t("defErrOut").replace("{L}",fmtMm(PN.L)).replace("{W}",fmtMm(PN.W)),max:t("defErrMax").replace("{n}",EBDefects.MAX),mat:t("defErrMat")}[r.error]||t("defErrNum");
+    defRender(); return;
+  }
+  DEF.err=""; DEF.x=DEF.y=DEF.w=DEF.h=DEF.note="";
+  persist(); renderNest(); defRender(); toast(t("defAdded"));
+}
+$("btnDef").addEventListener("click",defOpen);
+$("defClose").addEventListener("click",closeSheets);
+$("defBody").addEventListener("input",e=>{
+  const id=e.target.id, m={defX:"x",defY:"y",defW:"w",defH:"h",defNote:"note"}[id]; if(!m) return;
+  DEF[m]=e.target.value; DEF.err=""; const er=$("defErr"); if(er) er.textContent=""; defDraftSync();
+});
+$("defBody").addEventListener("change",e=>{
+  if(e.target.id==="defMat"){ DEF.mat=e.target.value; DEF.sheet=0; DEF.err=""; defRender(); }
+  else if(e.target.id==="defSheet"){ DEF.sheet=parseInt(e.target.value,10)||0; DEF.err=""; defRender(); }
+});
+$("defBody").addEventListener("click",e=>{
+  const p=proj(); if(!p) return;
+  if(e.target.closest("#defAdd")){ defAdd(); return; }
+  const dl=e.target.closest("[data-defdel]");
+  if(dl){ snapUndo(); EBDefects.remove(p,dl.dataset.defdel); persist(); renderNest(); defRender(); undoToast(t("defRemoved")); return; }
+  const pk=e.target.closest("[data-defpick]");
+  if(pk){ const d=EBDefects.list(p).find(x=>x.id===pk.dataset.defpick); if(d){ DEF.mat=d.mat; DEF.sheet=d.sheet; DEF.err=""; defRender(); } }
+});
+/* desenat cu degetul pe schemă: coordonatele în mm din colțul stânga-sus al colii, rotunjite la 1 mm (cu cifrele de sus se afinează) */
+let defDrag=null;
+function defPt(svg,e){ const m=svg.getScreenCTM(); if(!m) return null; const q=svg.createSVGPoint(); q.x=e.clientX; q.y=e.clientY; const r=q.matrixTransform(m.inverse()); return {x:r.x,y:r.y}; }
+$("defBody").addEventListener("pointerdown",e=>{
+  const svg=e.target.closest("#defSvg"); if(!svg) return;
+  const pt=defPt(svg,e); if(!pt) return;
+  const vb=svg.viewBox.baseVal, sw=-vb.x, L=vb.width-2*sw, W=vb.height-2*sw;
+  defDrag={svg,x0:Math.min(L,Math.max(0,pt.x)),y0:Math.min(W,Math.max(0,pt.y)),L,W};
+  try{ svg.setPointerCapture(e.pointerId); }catch(err){}
+  e.preventDefault();
+});
+$("defBody").addEventListener("pointermove",e=>{
+  if(!defDrag) return;
+  const pt=defPt(defDrag.svg,e); if(!pt) return;
+  const x1=Math.min(defDrag.L,Math.max(0,pt.x)), y1=Math.min(defDrag.W,Math.max(0,pt.y));
+  DEF.x=String(Math.round(Math.min(defDrag.x0,x1))); DEF.y=String(Math.round(Math.min(defDrag.y0,y1)));
+  DEF.w=String(Math.round(Math.abs(x1-defDrag.x0))); DEF.h=String(Math.round(Math.abs(y1-defDrag.y0)));
+  ["X","Y","W","H"].forEach(k=>{ const i=$("def"+k); if(i) i.value=DEF[k.toLowerCase()]; });
+  defDraftSync();
+});
+const defDragEnd=()=>{ defDrag=null; };
+$("defBody").addEventListener("pointerup",defDragEnd);
+$("defBody").addEventListener("pointercancel",defDragEnd);
+$("btnSaw").addEventListener("click",sawOpen);
+$("sawBody").addEventListener("click",e=>{ const b=e.target.closest("[data-saw]"); if(b&&!b.disabled) sawAct(b.dataset.saw); });
+document.addEventListener("keydown",e=>{
+  if(!$("shSaw").classList.contains("on")||e.ctrlKey||e.metaKey||e.altKey) return;
+  const onBtn=!!(e.target.closest&&e.target.closest("button"));
+  if(e.key==="ArrowRight"){ e.preventDefault(); sawAct("next"); }
+  else if(e.key==="ArrowLeft"){ e.preventDefault(); sawAct("prev"); }
+  else if((e.key==="Enter"||e.key===" ")&&!onBtn){ e.preventDefault(); sawAct("mark"); }
+});
+new MutationObserver(()=>{ if(!$("shSaw").classList.contains("on")) sawClosed(); }).observe($("shSaw"),{attributes:true,attributeFilter:["class"]});
 $("btnCuts").addEventListener("click",()=>{
   const on=$("nestOut").classList.toggle("showcuts");
   $("btnCuts").classList.toggle("on",on);
@@ -18072,7 +18508,7 @@ function panelUsage(p){
      cambia il numero di pannelli. Senza, il Riepilogo restava sul conto vecchio
      — in silenzio — finche non si toccava un pezzo. */
   const key=JSON.stringify([p.id,p.pieces.map(x=>[x.lung,x.larg,x.pz,x.materiale,x.grain||0]),
-                            S.kerf,S.panelL,S.panelW,state.stock||[],S.matOvr||{},S.matAdd||[],
+                            S.kerf,S.panelL,S.panelW,state.stock||[],p.defects||[],S.matOvr||{},S.matAdd||[],
                             edgeComp()?[edgeTh(),p.pieces.map(x=>x.bordo||"")]:0]);
   if(_puCache.k===key) return _puCache.v;
   const tot=computeTotals(p), out={};
@@ -18082,7 +18518,7 @@ function panelUsage(p){
     const PN=panelFor(m.label);
     const stk=(state.stock||[]).filter(r=>r.mat===m.label)
       .flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
-    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk);
+    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label));
     out[k]={acc:0,neu:res.panels.filter(x=>!x.stock).length,
             stock:res.panels.filter(x=>x.stock).length,
             skipped:res.skipped.length,PN,area:m.area};
@@ -18214,7 +18650,7 @@ $("btnProjectDup").addEventListener("click",()=>{
      aggirava aprendo un progetto e premendo «Duplica». */
   if(!gateNewProject()) return;
   const c=JSON.parse(JSON.stringify(src));
-  delete c.demo; delete c.showcase; delete c.site;   /* montajul și recepția semnată sunt ale șantierului de origine (D-192) */
+  delete c.demo; delete c.showcase; delete c.site; delete c.saw; delete c.defects;   /* colile cu defecte sunt ale lucrării de origine (D-233) */   /* montajul și recepția semnată sunt ale șantierului de origine (D-192) */
   c.id=uid(); c.name=src.name+" "+t("copySuffix"); c.date=new Date().toISOString().slice(0,10);
   c.pieces.forEach(x=>{x.id=uid();x.done=0;});
   state.projects.unshift(c); state.activeId=c.id;
@@ -20347,7 +20783,7 @@ function atDocSaw(p){
     if(/^accessorio/i.test(m.label)) continue;
     const PN=panelFor(m.label);
     const stk=(state.stock||[]).filter(r=>r.mat===m.label).flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
-    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk);
+    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label));
     res.panels.forEach((pan,i)=>{
       n++;
       h+=`<div style="page-break-inside:avoid;margin:0 0 6mm"><h2>${esc(matLabelUI(m.label))} — ${esc(tat("docSawPanel"))} ${i+1}/${res.panels.length} · ${pan.L}×${pan.W} mm${pan.stock?` · ${esc(t("fromStock"))}`:""} · ${esc(fmt(pan.eff,1))}%</h2>
@@ -22159,7 +22595,7 @@ async function orBuildPackage(customer){
      cotă, iar aplicația năștea un v2 pentru o apăsare în plus. Atelierul
      ar fi primit versiuni fantomă ale unei comenzi neschimbate. */
   const cleanProject=JSON.parse(JSON.stringify(p));
-  delete cleanProject.lastOrder; delete cleanProject.orSeeded; delete cleanProject.demo;
+  delete cleanProject.lastOrder; delete cleanProject.orSeeded; delete cleanProject.demo; delete cleanProject.saw;   /* ce s-a tăiat (D-232) nu schimbă comanda */
   const snapshot={project:cleanProject,settings:{panelL:state.settings.panelL,panelW:state.settings.panelW,
     kerf:state.settings.kerf,edgeTh:state.settings.edgeTh},
     appVer:APP_VER,geomVersion:GEOM_VERSION};
@@ -22556,12 +22992,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.150.0"; /* APP_VER-MARKER */
+const APP_VER="5.153.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v349";
+const SW_CACHE="ebanist-v352";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
