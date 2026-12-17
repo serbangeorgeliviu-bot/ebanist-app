@@ -3592,6 +3592,7 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-present-i18n.js"></script>
 <script src="./ebanist-survey.js"></script>
 <script src="./ebanist-nest.js"></script>
+<script src="./ebanist-import.js"></script>
 <script src="./ebanist-saw-i18n.js"></script>
 <script src="./ebanist-saw.js"></script>
 <script src="./ebanist-defects-i18n.js"></script>
@@ -8276,7 +8277,7 @@ function doRestore(o){
   persist(); setView("list"); render(); undoToast(t("restored"));
 }
 function importJson(txt){
-  const o=JSON.parse(txt);
+  let o=JSON.parse(txt);
   if(o&&o.ebanist_backup&&o.state&&Array.isArray(o.state.projects)){
     /* Il ripristino di un PROPRIO backup non passa dal cancello: sono
        progetti gia pagati o gia fatti, e rifiutarli vorrebbe dire tenere
@@ -8287,6 +8288,9 @@ function importJson(txt){
     return;
   }
   if(o&&Array.isArray(o.pieces)&&o.name){
+    /* 5.154.0: proiect din afară curățat înainte de state (chei de prototip, cote nenumerice, câmpuri-șir lipsă) */
+    const sr=EBImport.sanitizeProject(o); if(!sr.ok) throw 0;
+    o=sr.project;
     if(!gateNewProject()) return;
     o.id=uid(); o.pieces.forEach(x=>x.id=uid()); delete o.demo;
     svPhRestore(o.svPhotos); delete o.svPhotos;
@@ -22992,12 +22996,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.153.0"; /* APP_VER-MARKER */
+const APP_VER="5.154.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v352";
+const SW_CACHE="ebanist-v353";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
@@ -23182,6 +23186,18 @@ document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==
 <script src="./ebanist-kitchen-ui.js"></script>
 <script src="./ebanist-vanity-ui.js"></script>
 <script src="./ebanist-site-ui.js"></script>
+<script src="./ebanist-offline.js"></script>
+<script>
+/* 5.154.0: indicator «fără semnal» — starea reală a salvării locale și a sincronizării */
+EBOffline.init({
+  lang:()=>state.lang||"en",
+  loggedIn:()=>!!(typeof acctSession!=="undefined"&&acctSession),
+  pending:()=>{ try{ if(typeof acctSession==="undefined"||!acctSession) return 0; return state.projects.filter(p=>!p.demo&&((syncMeta[p.id]||{}).lastSyncedSnapshot!==JSON.stringify(p))).length; }catch(e){ return null; } },
+  storageOk:()=>{ try{ return !!(lsOk||idbOk); }catch(e){ return true; } },
+  backup:()=>{ const b=document.getElementById("btnJson"); if(b&&proj()) b.click(); },
+  toast:m=>{ try{ toast(m); }catch(e){} }
+});
+</script>
 <script src="./ebanist-corner-ui.js"></script>
 <script type="module" src="./viewer3d.js"></script>
 </body>
