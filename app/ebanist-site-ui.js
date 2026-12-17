@@ -57,7 +57,7 @@ var S18 = {
 };
 
 function st(k, v) {
-  var o = S18[k] || {}, s = o[(window.state && state.lang) || "en"];
+  var o = S18[k] || {}, s = o[(typeof state !== "undefined" && state && state.lang) || "en"];
   if (s == null) s = o.en;
   if (s == null) s = k;
   if (v) for (var x in v) s = s.split("{" + x + "}").join(v[x]);
@@ -294,6 +294,7 @@ function paintLabels() {
 /* limba se schimbă din Setări: eticheta cardului și ecranul deschis o urmează */
 document.addEventListener("click", function () { setTimeout(function () { paintLabels(); var r = document.getElementById("siteMode"); if (r && !r.hidden && page !== "receipt") render(); }, 60); }, true);
 
-window.EBSiteUI = { open: open, close: close, pvHtml: pvHtml, S18: S18, st: st };
+window.addEventListener("load", function () { paintLabels(); setTimeout(paintLabels, 400); });
+window.EBSiteUI = { paint: paintLabels, open: open, close: close, pvHtml: pvHtml, S18: S18, st: st };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

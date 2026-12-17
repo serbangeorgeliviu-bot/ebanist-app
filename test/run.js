@@ -4364,6 +4364,20 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       state.projects = state.projects.filter(x => x !== q); state.activeId = (state.projects[0] || {}).id; persist();
       closeSheets(); return o; });
     ok("Din poză (D-227): corpuri de aparate din modulul Bucătărie, rigat, oglindă, LED și blat în aceeași cerere; Shaker fără spate fără controale blocante", Object.values(pa2).every(v => v === true), JSON.stringify(pa2));
+    /* D-230 — traduceri coerente cu limba aleasă: tooltip-urile barei 3D, cardul Șantier, numele pieselor din exemplu, filele demo */
+    const tr = await pg.evaluate(() => {
+      const o = { ti: true, site: true, el: true, demo: true }; const L = ["ro", "en", "fr", "de", "pl", "es"], bad = [];
+      const prev = state.lang;
+      for (const l of L) {
+        state.lang = l; applyLang();
+        ["btnExplode", "btnOpen3d", "btnAR", "cmExit"].forEach(id => { const e = document.getElementById(id); const w = (e.getAttribute("title") || e.getAttribute("aria-label") || ""); if (/^(Vista esplosa|Ante aperte|Realta aumentata|Realtà aumentata|Esci)$/.test(w)) { o.ti = false; bad.push(l + ":" + id); } });
+        document.querySelectorAll("[data-view3d]").forEach(e => { if (/^(Fronte|Lato|Alto)$/.test(e.title) && l !== "it") { o.ti = false; bad.push(l + ":v3d"); } });
+        if (l !== "en" && document.getElementById("btnSiteModeS").textContent === "Survey, photos, fitting, handover") { o.site = false; bad.push(l + ":site"); }
+        if (elName("Pannello Top/Mensola") === "Pannello Top/Mensola" || elName("Cassettiera Scrivania") === "Cassettiera Scrivania" || elName("Libreria") === "Libreria") { o.el = false; bad.push(l + ":el"); }
+        if (l !== "en" && demoFeat("Lift-up bed") === "Lift-up bed") { o.demo = false; bad.push(l + ":demo"); }
+      }
+      state.lang = prev; applyLang(); o.bad = bad.join(","); return o; });
+    ok("Traduceri (D-230): tooltip-urile din 3D, cardul Șantier, piesele exemplului și filele demo urmează limba aleasă", tr.ti && tr.site && tr.el && tr.demo, JSON.stringify(tr));
     /* D-89 — tipuri de gola: L+C în corp, J pe fiecare front, frezată în front */
     const gl = await pg.evaluate(() => {
       const o = {};

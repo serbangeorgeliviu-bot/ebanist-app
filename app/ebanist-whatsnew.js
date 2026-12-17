@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.150.0", date: "2026-12-17", t: {
+      en: { title: "Every screen in your language", items: ["Checked all screens in 7 languages: Site mode, the 3D toolbar tooltips, the example desk/bookcase parts and the demo tags now follow the language you picked."] },
+      ro: { title: "Fiecare ecran în limba ta", items: ["Am verificat toate ecranele în 7 limbi: modul Șantier, tooltip-urile din 3D, piesele exemplului și etichetele demo urmează acum limba aleasă."] },
+      it: { title: "Ogni schermata nella tua lingua", items: ["Controllate tutte le schermate in 7 lingue: la modalità Cantiere, i suggerimenti del 3D, i pezzi dell'esempio e le etichette demo seguono ora la lingua scelta."] },
+      fr: { title: "Chaque écran dans votre langue", items: ["Tous les écrans vérifiés en 7 langues : le mode Chantier, les infobulles de la 3D, les pièces de l'exemple et les étiquettes démo suivent maintenant la langue choisie."] },
+      de: { title: "Jeder Bildschirm in Ihrer Sprache", items: ["Alle Bildschirme in 7 Sprachen geprüft: Baustellenmodus, 3D-Tooltips, die Teile des Beispiels und die Demo-Etiketten folgen jetzt der gewählten Sprache."] },
+      pl: { title: "Każdy ekran w Twoim języku", items: ["Sprawdzono wszystkie ekrany w 7 językach: tryb Budowa, podpowiedzi w 3D, części przykładu i etykiety demo działają teraz w wybranym języku."] },
+      es: { title: "Cada pantalla en tu idioma", items: ["Revisadas todas las pantallas en 7 idiomas: el modo Obra, las ayudas del 3D, las piezas del ejemplo y las etiquetas demo siguen ahora el idioma elegido."] }
+    } },
     { v: "5.149.0", date: "2026-12-17", t: {
       en: { title: "From a photo: answers you can tap", items: ["The AI's questions now come with answers you can tap (plain doors, fluted, mirror, with or without a worktop…). Tap one and it is applied to the project right away; tap again to undo."] },
       ro: { title: "Dintr-o poză: răspunsuri pe care le atingi", items: ["Întrebările AI-ului vin acum cu răspunsuri pe care le atingi (uși netede, rigate, oglindă, cu sau fără blat…). Atingi unul și se aplică imediat în proiect; atingi din nou ca să-l anulezi."] },
