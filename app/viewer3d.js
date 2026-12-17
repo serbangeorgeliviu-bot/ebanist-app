@@ -25,7 +25,7 @@
 
 /* Percorsi diretti, NIENTE importmap: gli importmap arrivano solo con
    iOS 16.4 / Chrome 89. */
-import { THREE, MM, pcOf, isRectPC, buildPrism, buildWall, buildVPrism, buildPrism3, boundsOf, matKeyOf, explodeBoxes } from "./geo3d.js";
+import { THREE, MM, pcOf, isRectPC, buildPrism, buildWall, buildVPrism, buildPrism3, buildArchFrame, buildArchPanel, boundsOf, matKeyOf, explodeBoxes } from "./geo3d.js";
 import { RoomEnvironment } from "./vendor/RoomEnvironment.js";
 import { rboxGeom, latheGeom, cylGeom } from "./hwmesh.js";
 
@@ -656,7 +656,13 @@ function wallInfo(b) {
 function makeMesh(b, cfg) {
   const key = keyOf(b, cfg);
   let mesh;
-  if (b.prism3) {
+  if (b.archFrame || b.archPanel) {
+    /* D-230: ușa cu câmp rotund sus, desenată ca ramă cu decupaj + falț și panou arcuit (cutiile rămân gabaritul) */
+    const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2, cz = (b.z0 + b.z1) / 2;
+    mesh = new THREE.Mesh(b.archFrame ? buildArchFrame(b) : buildArchPanel(b), perMesh(materialFor(key)));
+    mesh.position.set(cx * MM, cy * MM, cz * MM); mesh.updateMatrix();
+    mesh.userData.prism = true;
+  } else if (b.prism3) {
     /* panou pe pantă în camera 3D: prismă între două poligoane deja în coordonatele camerei */
     const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2, cz = (b.z0 + b.z1) / 2;
     const sh = q => q.map(([x, y, z]) => [x - cx, y - cy, z - cz]);
@@ -774,6 +780,11 @@ function expandGlassFrames(boxes) {
   boxes.forEach(b => {
     if (b.kind === "f" && b.sub === "door" && isRectPC(b.pc) && !b.frameOf) {
       const gs = glass.filter(g => inside(g, b));
+      if (gs.length === 1 && b.rebate && b.rebate.cx != null) {
+        /* D-230: ușa cu câmp rotund sus nu se taie în fâșii: rama e o singură piesă cu decupaj (geo3d.buildArchFrame) */
+        used.add(gs[0]); out.push(Object.assign({}, b, { archFrame: true, frameOf: true }));
+        return;
+      }
       if (gs.length === 1) {
         const g = gs[0]; used.add(g);
         const mk = (x0, x1, y0, y1) => { const o = Object.assign({}, b, { x0, x1, y0, y1, frameOf: true }); delete o.pc; if (b.pc) o.pc = [[x0, b.z0], [x1, b.z0], [x1, b.z1], [x0, b.z1]]; return o; };
@@ -783,7 +794,7 @@ function expandGlassFrames(boxes) {
     }
     out.push(b);
   });
-  return out.map(g => used.has(g) ? Object.assign({}, g, { glassOf: true }) : g);
+  return out.map(g => used.has(g) ? Object.assign({}, g, { glassOf: true }, g.rebate ? { archPanel: true } : {}) : g);
 }
 function setModel(boxes, cfg) {
   /* le cutie spinte senza `pk` (tipologie speciali, fațete de ușă curbă)

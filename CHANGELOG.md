@@ -11,7 +11,7 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 - Distinta dă rama, panoul și un rând de **adeziv MS** cu lungimea cordonului; fișa piesei și planul de CNC arată decupajul trecut (rotunjit numai sus), falțul și conturul panoului.
 - Dacă falțul nu încape (rama rămasă sub 15 mm, câmp prea scund pentru arc, panou prea gros), ușa rămâne plină, cu avertisment.
 - Operațiile de tip freză au acum **raze diferite pe colțuri** (`rc`), în planificatorul CNC, în planul de tăiere și în desenul foii.
-- **Neverificat în atelier:** lățimea, adâncimea și jocul falțului sunt valori generice (`REBATE.verificat:false`); 3D-ul arată ușa plină, ca la Shaker (D-210). Fără opțiune, distinta e cea de dinainte.
+- **Neverificat în atelier:** lățimea, adâncimea și jocul falțului sunt valori generice (`REBATE.verificat:false`); 3D-ul desenează rama cu decupajul rotund și falțul de pe spate și panoul arcuit, separat (`buildArchFrame`/`buildArchPanel` în `geo3d.js`; cutiile rămân gabaritul, deci pivotul, coliziunile și deschiderea ușii nu se schimbă). Fără opțiune, distinta e cea de dinainte.
 
 ## 5.148.1 — 17 decembrie 2026
 

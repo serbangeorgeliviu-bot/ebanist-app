@@ -155,6 +155,61 @@ export function buildPrism3(A, B) {
   return g;
 }
 
+
+/* Ușa cu câmp rotund sus (D-230): rama dintr-o piesă, cu decupajul trecut (față) și falțul (spate), și panoul arcuit lipit pe falț.
+   Doar desen: cutiile din buildModule rămân dreptunghiurile de gabarit (pivotul, bounds și coliziunile nu se schimbă).
+   Coordonate locale față de centrul cutiei, în metri. Arcul e un semicerc sus; jos drept (panoul cu colțuri R `cr`). */
+function archPath(sh, cx, cy, hw, hh, cr) {
+  const M = MM, a = (x, y) => [x * M, y * M];
+  const p = sh;
+  const r = Math.min(cr || 0, hw, hh);
+  if (r > 0) {
+    p.moveTo(...a(cx - hw + r, cy - hh)); p.lineTo(...a(cx + hw - r, cy - hh));
+    p.absarc((cx + hw - r) * M, (cy - hh + r) * M, r * M, -Math.PI / 2, 0, false);
+  } else { p.moveTo(...a(cx - hw, cy - hh)); p.lineTo(...a(cx + hw, cy - hh)); }
+  p.lineTo(...a(cx + hw, cy + hh - hw));
+  p.absarc(cx * M, (cy + hh - hw) * M, hw * M, 0, Math.PI, false);
+  if (r > 0) {
+    p.lineTo(...a(cx - hw, cy - hh + r));
+    p.absarc((cx - hw + r) * M, (cy - hh + r) * M, r * M, Math.PI, 1.5 * Math.PI, false);
+  } else p.lineTo(...a(cx - hw, cy - hh));
+  return p;
+}
+function extrudeZ(shape, z0, z1) {
+  const g = new THREE.ExtrudeGeometry(shape, { depth: (z1 - z0) * MM, bevelEnabled: false, curveSegments: 24 });
+  g.translate(0, 0, z0 * MM);
+  return g.index ? g.toNonIndexed() : g;
+}
+function mergeGeos(list) {
+  const n = list.reduce((s, g) => s + g.attributes.position.count, 0);
+  const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2);
+  let o = 0;
+  for (const g of list) {
+    pos.set(g.attributes.position.array, o * 3); nor.set(g.attributes.normal.array, o * 3); o += g.attributes.position.count;
+  }
+  for (let i = 0, k = 0; i < n * 3; i += 3, k += 2) { uv[k] = pos[i] * 2; uv[k + 1] = pos[i + 1] * 2; }
+  const r = new THREE.BufferGeometry();
+  r.setAttribute("position", new THREE.BufferAttribute(pos, 3)); r.setAttribute("normal", new THREE.BufferAttribute(nor, 3)); r.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  r.computeBoundingSphere();
+  return r;
+}
+export function buildArchFrame(b) {
+  const R = b.rebate, cx0 = (b.x0 + b.x1) / 2, cy0 = (b.y0 + b.y1) / 2, cz0 = (b.z0 + b.z1) / 2;
+  const fx = R.cx - cx0, fy = R.cy - cy0, hw = R.fw / 2, hh = R.fh / 2;
+  const z0 = b.z0 - cz0, z1 = b.z1 - cz0, zm = Math.min(z1 - 2, z0 + R.d);
+  const outer = () => { const s = new THREE.Shape(); const W = (b.x1 - b.x0) / 2, H = (b.y1 - b.y0) / 2;
+    s.moveTo(-W * MM, -H * MM); s.lineTo(W * MM, -H * MM); s.lineTo(W * MM, H * MM); s.lineTo(-W * MM, H * MM); s.lineTo(-W * MM, -H * MM); return s; };
+  const front = outer(), back = outer();
+  front.holes.push(archPath(new THREE.Path(), fx, fy, hw, hh, 0));
+  back.holes.push(archPath(new THREE.Path(), fx, fy, hw + R.w, hh + R.w, 0));
+  return mergeGeos([extrudeZ(front, zm, z1), extrudeZ(back, z0, zm)]);
+}
+export function buildArchPanel(b, cr) {
+  const cx0 = (b.x0 + b.x1) / 2, cy0 = (b.y0 + b.y1) / 2, cz0 = (b.z0 + b.z1) / 2;
+  const s = archPath(new THREE.Shape(), 0, 0, (b.x1 - b.x0) / 2, (b.y1 - b.y0) / 2, cr == null ? 6 : cr);
+  return mergeGeos([extrudeZ(s, b.z0 - cz0, b.z1 - cz0)]);
+}
+
 export function boundsOf(boxes, withWalls) {
   let X0 = 1e9, X1 = -1e9, Y0 = 1e9, Y1 = -1e9, Z0 = 1e9, Z1 = -1e9, any = false;
   for (const b of boxes) {
