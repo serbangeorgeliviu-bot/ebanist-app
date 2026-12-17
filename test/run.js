@@ -7358,6 +7358,70 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await dctx.close();
   }
 
+  /* ---------- Import CSV/TSV cu mapare (D-233, 5.153.0) ---------- */
+  {
+    const cctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
+    const cp = await cctx.newPage(); const cerr = []; cp.on("pageerror", e => cerr.push(String(e)));
+    await cp.goto(URL); await cp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
+    await cp.waitForTimeout(3300);
+    await cp.evaluate(() => closeSheets());
+    const o = {};
+    const csv = "Piesa;Lungime;Lățime;Buc;Cant;Material\n" +
+      "Fianco;700,5;500;2;2L;\n" +
+      "Ripiano;600;400;1;;\n" +
+      "<img src=x onerror=alert(1)>;800;300;1;;\n" +
+      "Rotto;0;300;1;;\n" +
+      "Qty rea;100;100;1,5;;\n";
+    await cp.evaluate(() => { PRO = false; while (ownProjects() < 1) { state.projects.push({ id: uid(), name: "X", client: "", date: "2026-01-01", pieces: [] }); } persist(); render(); });
+    o.limitOn = await cp.evaluate(() => !csvNewAllowed());
+    const before = await cp.evaluate(() => ({ n: state.projects.length, pcs: proj().pieces.length }));
+    await cp.setInputFiles("#fileInput", { name: "tăieri test.csv", mimeType: "text/csv", buffer: Buffer.from(csv, "utf-8") });
+    await cp.waitForFunction(() => document.getElementById("shCsv").classList.contains("on"), null, { timeout: 4000 });
+    o.stat = await cp.evaluate(() => document.querySelector("[data-csvstat]").textContent);
+    o.map = await cp.evaluate(() => ["elemento", "lung", "larg", "pz", "bordo", "materiale", "modulo"].map(f => document.getElementById("csvMap_" + f).value).join(","));
+    o.defTarget = await cp.evaluate(() => document.querySelector("input[name=csvTarget]:checked").value);
+    o.noHtml = await cp.evaluate(() => { const b = document.getElementById("csvBody"), tb = b.querySelector(".csv-prev"); return !b.querySelector("img, script") && tb && !/[<>]/.test(tb.textContent) && /onerror/.test(tb.textContent) ? "ok" : "fail"; });
+    /* proiect nou blocat de limita gratuită: mesaj clar, buton oprit, nimic creat */
+    await cp.click("#csvT_new");
+    o.limitMsg = await cp.evaluate(() => ({ msg: !!document.querySelector("[data-csvlimit]"), dis: document.getElementById("csvApply").disabled }));
+    await cp.evaluate(() => csvApplyDo()); await cp.waitForTimeout(100);
+    o.noNew = await cp.evaluate(() => state.projects.length);
+    /* în proiectul curent */
+    await cp.click("#csvT_cur");
+    await cp.click("#csvApply"); await cp.waitForTimeout(200);
+    o.cur = await cp.evaluate(() => { const p = proj(); return { n: p.pieces.length, last: p.pieces.slice(-3).map(x => [x.elemento, x.lung, x.larg, x.pz, x.bordo]) }; });
+    o.closed = await cp.evaluate(() => !document.getElementById("shCsv").classList.contains("on"));
+    /* Pro: proiect nou din TSV, fără antet, cu coloane remapate manual */
+    await cp.evaluate(() => { PRO = true; });
+    await cp.setInputFiles("#fileInput", { name: "lista.tsv", mimeType: "text/tab-separated-values", buffer: Buffer.from("500\t300\t3\n400,25\t200\t1\n", "utf-8") });
+    await cp.waitForFunction(() => document.getElementById("shCsv").classList.contains("on"), null, { timeout: 4000 });
+    o.tsv = await cp.evaluate(() => ({ delim: CSVI.delim, header: CSVI.header, stat: document.querySelector("[data-csvstat]").textContent, tgt: document.querySelector("input[name=csvTarget]:checked").value }));
+    await cp.fill("#csvNewName", "Din TSV");
+    await cp.click("#csvApply"); await cp.waitForTimeout(250);
+    o.newP = await cp.evaluate(() => { const p = state.projects.find(x => x.name === "Din TSV"); return p && { n: p.pieces.length, l: p.pieces.map(x => x.lung), active: state.activeId === p.id, mat: p.pieces[0].materiale === defaultMatLabel() }; });
+    /* mapare invalidă (aceeași coloană la lungime și lățime) → mesaj, buton oprit */
+    await cp.setInputFiles("#fileInput", { name: "x.csv", mimeType: "text/csv", buffer: Buffer.from("700;500;1\n", "utf-8") });
+    await cp.waitForFunction(() => document.getElementById("shCsv").classList.contains("on"), null, { timeout: 4000 });
+    await cp.selectOption("#csvMap_larg", "0");
+    o.badMap = await cp.evaluate(() => ({ dis: document.getElementById("csvApply").disabled, alert: !!document.querySelector("#csvBody .csv-err[role=alert]") }));
+    await cp.evaluate(() => closeSheets());
+    /* fișier gol / JSON rămâne pe calea veche */
+    await cp.setInputFiles("#fileInput", { name: "gol.csv", mimeType: "text/csv", buffer: Buffer.from("   \n", "utf-8") });
+    await cp.waitForTimeout(300);
+    o.empty = await cp.evaluate(() => !document.getElementById("shCsv").classList.contains("on"));
+    o.i18n = await cp.evaluate(() => ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["csvTitle", "csvApply", "csvLimit", "csvE_lung", "csvF_larg", "csvStat", "csvDone"].every(k => I18N[l][k])));
+    ok("CSV: fișierul cu ; și virgulă zecimală se mapează automat după antet (7 limbi de sinonime)", o.map === "0,1,2,3,4,5,-1" && o.limitOn, JSON.stringify(o));
+    ok("CSV: previzualizarea numără rândurile valide/respinse (2 valide + <img> = 3, 2 respinse)", /3 .*2/.test(o.stat), o.stat);
+    ok("CSV: textul din fișier apare doar ca text (fără <img> activ, fără < > în previzualizare)", o.noHtml === "ok", o.noHtml);
+    ok("CSV: plan gratuit la limită → destinația implicită e proiectul curent, «Proiect nou» arată mesajul și oprește butonul", o.defTarget === "cur" && o.limitMsg.msg && o.limitMsg.dis && o.noNew === before.n, JSON.stringify([o.defTarget, o.limitMsg, o.noNew, before.n]));
+    ok("CSV: import în proiectul curent adaugă piesele valide la precizie completă (700,5), închide foaia", o.cur.n === before.pcs + 3 && o.cur.last.some(x => x[1] === 700.5 && x[4] === "2L") && o.closed, JSON.stringify(o.cur));
+    ok("CSV: TSV fără antet, 3+2 coloane; Pro → proiect nou cu numele ales, activ, material implicit", o.tsv.delim === "auto" && !o.tsv.header && o.newP && o.newP.n === 2 && o.newP.l[1] === 400.25 && o.newP.active && o.newP.mat, JSON.stringify([o.tsv, o.newP]));
+    ok("CSV: aceeași coloană la lungime și lățime → mesaj și buton oprit", o.badMap.dis && o.badMap.alert, JSON.stringify(o.badMap));
+    ok("CSV: fișier gol nu deschide foaia; textele există în 7 limbi", o.empty && o.i18n, JSON.stringify([o.empty, o.i18n]));
+    ok("CSV: fără erori JS", cerr.length === 0, cerr.join(" | "));
+    await cctx.close();
+  }
+
   /* ---------- Simulator CNC, numai Enterprise (D-212, 5.134.0) ---------- */
   {
     const ENT = "ent_" + "Z9y8X7w6V5u4T3s2R1q0P9o8", LICJ = JSON.stringify({ kind: "stripe", key: ENT, status: "active", plan: "enterprise", activated: true, checkedAt: Date.now(), expiresAt: null });

@@ -3,6 +3,16 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.153.0 — 17 decembrie 2026
+
+**Import rapid CSV/TSV cu mapare de coloane (D-233).** «Importă» acceptă acum și `.tsv`/`.txt`; fișierul nu mai creează direct un proiect, ci deschide o foaie de verificare.
+- **Parser robust** (`app/ebanist-csv.js`, pur): delimitator `,` `;` sau tab (detectat; se poate forța), ghilimele, `""`, rând nou în câmp citat, CRLF, BOM, spații; cote cu punct sau virgulă zecimală («700,5», «1 200,5», «1.200,5», «600mm») la precizie completă, fără rotunjire; limite 2 MB / 5000 de rânduri.
+- **Mapare:** antetul se recunoaște în 7 limbi (Lungime/Length/Länge/Longueur/…); fără antet se ghicesc cele două formate vechi. Poți schimba fiecare coloană (Corp, Piesă, Lungime, Lățime, Cantitate, Cant, Material) și bifa «Primul rând este antetul».
+- **Validare înainte de aplicare:** lungime și lățime > 0, cantitate număr întreg ≥ 1; rândurile respinse apar cu numărul rândului și motivul; avertismente (nu blocaje) pentru material necunoscut (se folosește cel implicit), cant neobișnuit, cotă ambiguă tip «1.200». Textul din fișier se curăță (fără `<>`, control, lungimi limitate) și se afișează numai prin `textContent`.
+- **Destinație:** proiectul curent (cu undo) sau proiect nou. Proiectul nou respectă limita planului gratuit (1 proiect): mesaj clar, butonul oprit, nimic creat; implicit se alege proiectul curent când limita e atinsă.
+- Teste: `cd test && node --test csv.test.js` + blocul e2e «Import CSV/TSV».
+- Intern: motivul `saw` («La circular», 5.151.0) lipsea din lista închisă a pâlniei (`WHY`, client și server); adăugat în `ebanist-funnel.js` și `netlify/functions/_funnel.js` (`funnel.test.mjs` a prins-o la rularea completă).
+
 ## 5.152.0 — 17 decembrie 2026
 
 **Zone de defect pe coală (D-232): zonele proaste ale plăcii nu mai primesc piese.** În Debitare, butonul nou «Zone de defect» (Pro) deschide editorul: alegi materialul și coala (toate sau numai coala n), desenezi dreptunghiul cu degetul pe schema colii sau scrii x, y, lățime, înălțime (virgulă sau punct), cu o notă scurtă.

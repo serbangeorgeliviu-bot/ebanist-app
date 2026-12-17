@@ -500,6 +500,14 @@ body.kb-open .sheet.on{bottom:var(--kb,0px);max-height:calc(100vh - var(--kb,0px
 .def-row button.pick{flex:1;text-align:left;background:none;border:none;color:inherit;font:inherit;padding:6px 0;cursor:pointer}
 .def-row .def-note{display:block;color:var(--muted);font-size:13px}
 .def-err{color:#c02f2f;font-size:14px;margin:6px 0}
+/* D-233 import CSV */
+.csv-prev{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}
+.csv-prev th,.csv-prev td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.csv-prev tr.bad td{background:rgba(192,47,47,.12)}
+.csv-wrap{overflow-x:auto}
+.csv-err{color:#c02f2f;font-size:13.5px;margin:2px 0}
+.csv-warn{color:#8a6100;font-size:13px;margin:2px 0}
+.csv-radio{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:14px}
 #nestOut.showcuts .cutlay{display:block}
 .cutseq{display:none;flex-wrap:wrap;gap:5px;margin-top:8px}
 #nestOut.showcuts .cutseq{display:flex}
@@ -1900,7 +1908,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
         <span data-i="import">Importa</span>
       </button>
     </div>
-    <input type="file" id="fileInput" accept=".csv,.json,text/csv,application/json" style="display:none">
+    <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.json,text/csv,text/tab-separated-values,text/plain,application/json" style="display:none">
     <div id="projectList"></div>
   </section>
 
@@ -2884,6 +2892,15 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   <div id="sawBody"></div>
 </div>
 
+<!-- D-233: import CSV/TSV cu mapare de coloane (ebanist-csv.js, pur). Textul din fișier ajunge pe ecran numai prin textContent. -->
+<div class="sheet" id="shCsv">
+  <div class="sheet-grip"></div>
+  <h3 data-i="csvTitle">Import din CSV / TSV</h3>
+  <p class="vsub" data-i="csvSub"></p>
+  <div id="csvBody"></div>
+  <div class="btnrow" style="margin-top:12px"><button class="btn" id="csvCancel" data-i="cancel">Anulează</button><button class="btn red" id="csvApply"></button></div>
+</div>
+
 <!-- D-232: zone de defect pe coală (ebanist-defects.js, pur; algoritmul în ebanist-nest.js). Lista stă pe proiect, în p.defects; nu atinge piesele. -->
 <div class="sheet" id="shDef">
   <div class="sheet-grip"></div>
@@ -3579,6 +3596,8 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-saw.js"></script>
 <script src="./ebanist-defects-i18n.js"></script>
 <script src="./ebanist-defects.js"></script>
+<script src="./ebanist-csv-i18n.js"></script>
+<script src="./ebanist-csv.js"></script>
 <script src="./ebanist-sheet.js"></script>
 <script src="./ebanist-elab.js"></script>
 <script src="./ebanist-asm.js"></script>
@@ -4985,6 +5004,7 @@ if(typeof PHOTOAI_I18N!=="undefined") for(const L of Object.keys(PHOTOAI_I18N)) 
 if(typeof SLOPE_I18N!=="undefined") for(const L of Object.keys(SLOPE_I18N)) Object.assign(I18N[L],SLOPE_I18N[L]);   // D-224: calculator de pante
 if(typeof SAW_I18N!=="undefined") for(const L of Object.keys(SAW_I18N)) Object.assign(I18N[L],SAW_I18N[L]);   // D-231: «La circular»
 if(typeof DEFECTS_I18N!=="undefined") for(const L of Object.keys(DEFECTS_I18N)) Object.assign(I18N[L],DEFECTS_I18N[L]);   // D-232: zone de defect pe coală
+if(typeof CSV_I18N!=="undefined") for(const L of Object.keys(CSV_I18N)) Object.assign(I18N[L],CSV_I18N[L]);   // D-233: import CSV/TSV
 /* U.17 — textele unităților de colț / scoase / mecanisme: în ebanist-corner-i18n.js (7 limbi), aici doar se adaugă în I18N */
 if(typeof CORNER_I18N==="object") Object.keys(I18N).forEach(l=>Object.assign(I18N[l],CORNER_I18N[l]||CORNER_I18N.it));
 /* balamale Hettich / Salice / Grass / Häfele / Blum 105°: textele (avertismente, fișă, cuvintele din nume) vin din ebanist-hinges-more-i18n.js */
@@ -8114,32 +8134,133 @@ $("fileInput").addEventListener("change",e=>{
   };
   rd.readAsText(f,"utf-8");
 });
-function importCsv(txt,fname){
-  const lines=txt.split(/\r?\n/).filter(l=>l.trim());
-  if(lines.length<2) throw 0;
-  const sep=lines[0].includes(";")?";":lines[0].includes("\t")?"\t":",";
-  const pieces=[];
-  for(let i=0;i<lines.length;i++){
-    const c=lines[i].split(sep).map(s=>s.trim());
-    let modulo,elemento,lung,larg,pz,bordo,materiale;
-    if(c.length>=5&&parseFloat(c[2])>0&&parseFloat(c[3])>0){
-      modulo=c[0];elemento=c[1];lung=parseFloat(c[2]);larg=parseFloat(c[3]);
-      pz=parseInt(c[4],10)||1;bordo=c[5]||"";materiale=c[6]||"";
-    } else if(c.length>=3&&parseFloat(c[0])>0&&parseFloat(c[1])>0){
-      lung=parseFloat(c[0]);larg=parseFloat(c[1]);pz=parseInt(c[2],10)||1;
-      modulo="Import";elemento="Pezzo";bordo=c[3]||"";materiale=c[4]||"";
-    } else continue;
-    pieces.push({id:uid(),modulo,elemento,lung:Math.round(lung),larg:Math.round(larg),pz,bordo,materiale:materiale||matById(state.settings.matBody||"pal18_alb").label});
-  }
-  if(!pieces.length) throw 0;
-  /* Anche un CSV crea un progetto. Il controllo va qui e non solo sul
-     bottone: «Importa» era la terza porta sul retro. */
-  if(!gateNewProject()) return;
-  const name=fname.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim();
-  const p={id:uid(),name,client:"",date:new Date().toISOString().slice(0,10),pieces};
-  state.projects.unshift(p); state.activeId=p.id;
-  persist(); setView("list"); toast(`${t("imported")}: ${pieces.length} ${t("importedRows")}`);
+/* ===== IMPORT CSV/TSV (D-233): parser și validare în ebanist-csv.js; aici doar foaia de mapare și aplicarea ===== */
+const CSVI={name:"",text:"",delim:"auto",rows:[],header:false,map:{},target:"new",newName:"",err:"",built:null};
+function csvNewAllowed(){ return isPro()||ownProjects()<FREE_PROJECTS; }
+function csvMatResolve(label){
+  const k=normMat(label), mm=matAll().find(m=>normMat(m.label)===k||m.id===label);
+  if(mm) return mm.label;
+  const p=proj(); const hit=p&&p.pieces.find(x=>normMat(x.materiale)===k);
+  return hit?hit.materiale:null;
 }
+function csvBuild(){
+  CSVI.built=EBCsv.build(CSVI.rows,CSVI.map,{header:CSVI.header,defMat:defaultMatLabel(),matResolve:csvMatResolve,defModulo:"Import",defElemento:"Pezzo"});
+  return CSVI.built;
+}
+/* intrarea: textul fișierului; creează foaia, nu proiectul. Numele vechi rămâne, ca să nu existe o a doua cale de import. */
+function importCsv(txt,fname){
+  const r=EBCsv.parse(txt);
+  if(r.error){ toast(r.error==="rows"?t("csvErrRows").replace("{n}",EBCsv.MAX_ROWS):r.error==="big"?t("csvErrBig"):t("csvErrEmpty")); return; }
+  CSVI.name=fname||"import.csv"; CSVI.text=String(txt).replace(/^\uFEFF/,""); CSVI.delim="auto"; csvReparse(r);
+  CSVI.target=(csvNewAllowed()||!proj())?"new":"cur";
+  CSVI.newName=CSVI.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim()||"Import";
+  CSVI.err="";
+  csvRender(); openSheet("shCsv");
+}
+function csvReparse(r){
+  r=r||EBCsv.parse(CSVI.text,CSVI.delim==="auto"?undefined:CSVI.delim);
+  if(r.error){ CSVI.rows=[]; CSVI.err=t(r.error==="rows"?"csvErrRows":r.error==="big"?"csvErrBig":"csvErrEmpty").replace("{n}",EBCsv.MAX_ROWS); return; }
+  CSVI.rows=r.rows; CSVI.header=EBCsv.hasHeader(r.rows); CSVI.map=EBCsv.autoMap(r.rows,CSVI.header); CSVI.err="";
+}
+function csvEl(tag,text,cls,attrs){
+  const e=document.createElement(tag); if(text!=null) e.textContent=text; if(cls) e.className=cls;
+  if(attrs) for(const k in attrs) e.setAttribute(k,attrs[k]); return e;
+}
+function csvRender(){
+  const box=$("csvBody"); if(!box) return;
+  box.replaceChildren();
+  const ncol=CSVI.rows.reduce((a,r)=>Math.max(a,r.length),0), f=document.createDocumentFragment();
+  f.appendChild(csvEl("p",t("csvFile").replace("{name}",CSVI.name),"mini"));
+  /* delimitator + antet */
+  const r1=csvEl("div",null,"f2"), fd=csvEl("div",null,"f");
+  fd.appendChild(csvEl("label",t("csvDelim"),null,{for:"csvDelim"}));
+  const sd=csvEl("select",null,null,{id:"csvDelim"});
+  [["auto",t("csvDelimAuto")],[",",","],[";",";"],["\t",t("csvDelimTab")]].forEach(o=>{ const op=csvEl("option",o[1],null,{value:o[0]}); if(CSVI.delim===o[0]) op.selected=true; sd.appendChild(op); });
+  fd.appendChild(sd); r1.appendChild(fd);
+  const fh=csvEl("div",null,"f csv-radio"), ch=csvEl("input",null,null,{type:"checkbox",id:"csvHeader"}); ch.checked=CSVI.header;
+  fh.appendChild(ch); fh.appendChild(csvEl("label",t("csvHeader"),null,{for:"csvHeader"})); r1.appendChild(fh); f.appendChild(r1);
+  /* mapare */
+  f.appendChild(csvEl("h4",t("csvMap")));
+  const grid=csvEl("div",null,"f2");
+  EBCsv.FIELDS.forEach(fld=>{
+    const w=csvEl("div",null,"f"); w.appendChild(csvEl("label",t("csvF_"+fld),null,{for:"csvMap_"+fld}));
+    const sel=csvEl("select",null,null,{id:"csvMap_"+fld,"data-csvmap":fld});
+    const o0=csvEl("option",t("csvColNone"),null,{value:"-1"}); sel.appendChild(o0);
+    for(let i=0;i<ncol;i++){
+      const head=CSVI.rows[0]?CSVI.rows[0][i]:"";
+      const lbl=t("csvCol").replace("{n}",i+1)+(head?" · "+String(head).slice(0,24):"");
+      const op=csvEl("option",lbl,null,{value:String(i)}); if(CSVI.map[fld]===i) op.selected=true; sel.appendChild(op);
+    }
+    if(CSVI.map[fld]<0) o0.selected=true;
+    w.appendChild(sel); grid.appendChild(w);
+  });
+  f.appendChild(grid);
+  /* validare + previzualizare */
+  const mapOk=EBCsv.mapOk(CSVI.map); let b=null;
+  if(mapOk&&CSVI.rows.length){ b=csvBuild(); }
+  else { CSVI.built=null; if(CSVI.rows.length) f.appendChild(csvEl("p",t("csvNeedMap"),"csv-err",{role:"alert"})); }
+  if(b){
+    f.appendChild(csvEl("h4",t("csvPreview")));
+    f.appendChild(csvEl("p",t("csvStat").replace("{ok}",b.okCount).replace("{bad}",b.badCount),"mini",{"data-csvstat":""}));
+    const wrap=csvEl("div",null,"csv-wrap"), tb=csvEl("table",null,"csv-prev"), hd=csvEl("tr");
+    ["#",t("csvF_elemento"),t("csvF_lung").replace(" *",""),t("csvF_larg").replace(" *",""),t("csvF_pz"),t("csvF_bordo"),t("csvF_materiale")].forEach(h=>hd.appendChild(csvEl("th",h)));
+    tb.appendChild(hd);
+    b.items.slice(0,8).forEach(it=>{
+      const tr=csvEl("tr",null,it.ok?"":"bad"), c=it.cells, m=CSVI.map, g=k=>m[k]>=0&&m[k]<c.length?c[m[k]]:"";
+      [it.line,it.ok?it.piece.elemento:g("elemento"),g("lung"),g("larg"),g("pz"),g("bordo"),it.ok?it.piece.materiale:g("materiale")].forEach(v=>tr.appendChild(csvEl("td",String(v).slice(0,40))));
+      tb.appendChild(tr);
+    });
+    wrap.appendChild(tb); f.appendChild(wrap);
+    const bad=b.items.filter(i=>!i.ok), warn=b.items.filter(i=>i.ok&&i.warnings.length);
+    bad.slice(0,10).forEach(i=>f.appendChild(csvEl("div",t("csvLine").replace("{n}",i.line)+": "+i.errors.map(e=>t("csvE_"+e)).join("; "),"csv-err")));
+    if(bad.length>10) f.appendChild(csvEl("div",t("csvMore").replace("{n}",bad.length-10),"csv-err"));
+    warn.slice(0,5).forEach(i=>f.appendChild(csvEl("div",t("csvLine").replace("{n}",i.line)+": "+i.warnings.map(e=>t("csvW_"+e)).join("; "),"csv-warn")));
+    if(warn.length>5) f.appendChild(csvEl("div",t("csvMore").replace("{n}",warn.length-5),"csv-warn"));
+  }
+  /* destinația */
+  f.appendChild(csvEl("h4",t("csvTarget")));
+  const p=proj(), mk=(val,label,dis)=>{
+    const row=csvEl("div",null,"csv-radio"), r=csvEl("input",null,null,{type:"radio",name:"csvTarget",id:"csvT_"+val,value:val}); r.checked=CSVI.target===val; if(dis) r.disabled=true;
+    row.appendChild(r); row.appendChild(csvEl("label",label,null,{for:"csvT_"+val})); return row; };
+  f.appendChild(mk("cur",t("csvCurrent").replace("{name}",p?p.name:"—"),!p));
+  f.appendChild(mk("new",t("csvNew")));
+  if(CSVI.target==="new"){
+    const nf=csvEl("div",null,"f"); nf.appendChild(csvEl("label",t("csvNewName"),null,{for:"csvNewName"}));
+    const ni=csvEl("input",null,null,{id:"csvNewName",type:"text",maxlength:"80"}); ni.value=CSVI.newName; nf.appendChild(ni); f.appendChild(nf);
+    if(!csvNewAllowed()) f.appendChild(csvEl("p",t("csvLimit"),"csv-err",{role:"alert","data-csvlimit":""}));
+  }
+  if(CSVI.err) f.appendChild(csvEl("p",CSVI.err,"csv-err",{role:"alert"}));
+  box.appendChild(f);
+  const n=b?b.okCount:0, ap=$("csvApply"); ap.textContent=t("csvApply").replace("{n}",n);
+  ap.disabled=!b||!b.okCount||(CSVI.target==="new"&&!csvNewAllowed());
+}
+function csvApplyDo(){
+  if(!EBCsv.mapOk(CSVI.map)){ toast(t("csvNeedMap")); return; }
+  const b=csvBuild(); if(!b.okCount){ toast(t("csvNoValid")); return; }
+  const pcs=b.items.filter(i=>i.ok).map(i=>Object.assign({id:uid()},i.piece));
+  if(CSVI.target==="cur"){
+    const p=proj(); if(!p){ CSVI.target="new"; csvRender(); return; }
+    snapUndo(); pcs.forEach(x=>p.pieces.push(x));
+    persist(); closeSheets(); render(); toast(t("csvDone").replace("{n}",pcs.length)); return;
+  }
+  /* proiect nou: limita planului gratuit se verifică aici, nu doar pe buton (a treia ușă, ca la importul vechi) */
+  if(!csvNewAllowed()){ CSVI.err=t("csvLimit"); csvRender(); return; }
+  if(!gateNewProject()) return;
+  const name=EBCsv.clean(CSVI.newName,80)||"Import";
+  const p={id:uid(),name,client:"",date:new Date().toISOString().slice(0,10),pieces:pcs};
+  state.projects.unshift(p); state.activeId=p.id;
+  persist(); closeSheets(); setView("list"); toast(t("csvDone").replace("{n}",pcs.length));
+}
+$("csvCancel").addEventListener("click",closeSheets);
+$("csvApply").addEventListener("click",csvApplyDo);
+$("csvBody").addEventListener("change",e=>{
+  const tg=e.target;
+  if(tg.id==="csvDelim"){ CSVI.delim=tg.value; csvReparse(); csvRender(); }
+  else if(tg.id==="csvHeader"){ CSVI.header=tg.checked; CSVI.map=EBCsv.autoMap(CSVI.rows,CSVI.header); csvRender(); }
+  else if(tg.dataset&&tg.dataset.csvmap){ CSVI.map[tg.dataset.csvmap]=parseInt(tg.value,10); csvRender(); }
+  else if(tg.name==="csvTarget"){ CSVI.target=tg.value; CSVI.err=""; csvRender(); }
+});
+$("csvBody").addEventListener("input",e=>{ if(e.target.id==="csvNewName") CSVI.newName=e.target.value; });
 /* Il ripristino vero e proprio, staccato dalla domanda: lo chiamano sia
    l'import di un file di backup sia il recupero della copia automatica
    dentro IndexedDB. Una strada sola, cosi non ci sono due modi diversi di
@@ -22871,12 +22992,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.152.0"; /* APP_VER-MARKER */
+const APP_VER="5.153.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v351";
+const SW_CACHE="ebanist-v352";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
