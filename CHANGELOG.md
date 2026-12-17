@@ -7,9 +7,9 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 **Ușa cu câmp rotund sus, panou lipit pe falț (D-230).** Cerut de un utilizator care avea ramă și panou deja vopsite și voia să le îmbine fără să se vadă îmbinarea; câmpul e rotunjit numai sus, jos rămâne drept.
 - La «Ramă + panou (Shaker)» apare **Forma câmpului**: Dreptunghiular (ca înainte) sau **Arcuit sus** (semicerc sus, jos drept) și **Lățimea falțului** (6–20 mm, implicit 10).
-- Rama e **o singură piesă** (aH × aW) cu câmpul decupat la freză; pe spate se frezează un **falț** în jurul câmpului, adânc cât grosimea panoului, iar panoul (câmp + falț pe fiecare latură − 1 mm joc, colțurile de jos cu raza 6 mm) se lipește numai pe falț. Din față nu se vede nicio îmbinare.
-- Distinta dă rama, panoul și un rând de **adeziv MS** cu lungimea cordonului; fișa piesei și planul de CNC arată decupajul trecut (rotunjit numai sus), falțul și conturul panoului.
-- Dacă falțul nu încape (rama rămasă sub 15 mm, câmp prea scund pentru arc, panou prea gros), ușa rămâne plină, cu avertisment.
+- Rama e **o singură piesă** (aH × aW) cu câmpul decupat la freză; pe spate se frezează un **falț** în jurul câmpului, adânc cât **jumătate din grosimea ușii**; panoul are **aceeași grosime cu rama** (se taie din materialul frontului) și i se frezează pe față, pe tot conturul, un falț de aceeași lățime, ca o semi-îmbinare: limba din spate intră în falțul ramei, centrul întreg umple câmpul la nivelul feței. Panoul (câmp + falț pe fiecare latură − 1 mm joc, colțurile de jos cu raza 6 mm) se lipește numai pe falț.
+- Distinta dă rama, panoul și un rând de **adeziv MS** cu lungimea cordonului; fișa piesei și planul de CNC arată decupajul trecut (rotunjit numai sus), falțul ramei, falțul de pe fața panoului (numai banda de pe contur) și conturul panoului.
+- Dacă falțul nu încape (rama rămasă sub 15 mm, câmp prea scund pentru arc, ușă prea subțire pentru un falț de jumătate din grosime), ușa rămâne plină, cu avertisment.
 - Operațiile de tip freză au acum **raze diferite pe colțuri** (`rc`), în planificatorul CNC, în planul de tăiere și în desenul foii.
 - **Neverificat în atelier:** lățimea, adâncimea și jocul falțului sunt valori generice (`REBATE.verificat:false`); 3D-ul desenează rama cu decupajul rotund și falțul de pe spate și panoul arcuit, separat (`buildArchFrame`/`buildArchPanel` în `geo3d.js`; cutiile rămân gabaritul, deci pivotul, coliziunile și deschiderea ușii nu se schimbă). Fără opțiune, distinta e cea de dinainte.
 

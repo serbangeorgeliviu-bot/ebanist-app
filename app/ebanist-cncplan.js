@@ -220,9 +220,20 @@ function plan(piece, profile, opts) {
       jobs.push({ op: idx, o: o, kind: "route", setup: setup, tool: tool3, width: wdt, depth: o.depth, strokes: strokes, label: gola ? "gola" : "groove", face: face, levels: true });
     } else if (ty === "mill" && o.shape === "rect" && isFinite(o.w) && isFinite(o.d) && isFinite(o.depth)) {
       var rr = o.r || 0, rco = (o.rc && o.rc.length === 4) ? o.rc : null, rmn = rco ? Math.min.apply(null, rco) : rr, wantD = rmn > 0 ? 2 * rmn : 12;
+      if (o.ring > 0) wantD = Math.min(wantD, o.ring);                  /* falț pe contur: scula nu depășește lățimea lui */
       var tool4 = rt.filter(function (q) { return q.dia <= wantD + 0.05; }).sort(function (a, c) { return c.dia - a.dia; })[0];
       if (!tool4) { tool4 = rt.slice().sort(function (a, c) { return a.dia - c.dia; })[0] || miss("router", wantD); warn("millBig", [rr]); }
       var cxx = o.x, cyy = Y(o.y), hw = o.w / 2, hh = o.d / 2, rd = tool4.dia / 2, loops = [], so = tool4.dia * P.route.stepOver, k = 0;
+      if (o.ring > 0) {
+        /* D-230: numai banda de lățime `ring` de la contur spre interior; ultima trecere ajunge exact la marginea interioară a benzii */
+        var ins = [rd], lim = o.ring - rd;
+        while (ins[ins.length - 1] + so < lim - 0.05) ins.push(ins[ins.length - 1] + so);
+        if (lim > rd + 0.05) ins.push(lim);
+        ins.forEach(function (sh) {
+          var rcq = rco ? (setup === 2 ? [rco[0], rco[3], rco[2], rco[1]] : [rco[3], rco[0], rco[1], rco[2]]).map(function (v) { return Math.max(0, v - sh); }) : null;
+          loops.push(rrLoop(cxx, cyy, hw - sh, hh - sh, Math.max(0, rr - sh), rcq));
+        });
+      } else
       for (;; k++) {
         var ihw = hw - rd - k * so, ihh = hh - rd - k * so; if (ihw < 0.05 || ihh < 0.05) { if (k === 0) { loops.push([[cxx - Math.max(0, ihw), cyy], [cxx + Math.max(0, ihw), cyy]]); } else if (ihw < 0.05 && ihh >= 0.05 || ihh < 0.05 && ihw >= 0.05) { loops.push([[cxx - Math.max(0, ihw), cyy - Math.max(0, ihh)], [cxx + Math.max(0, ihw), cyy + Math.max(0, ihh)]]); } break; }
         var shr = rd + k * so, rcp = rco ? (setup === 2 ? [rco[0], rco[3], rco[2], rco[1]] : [rco[3], rco[0], rco[1], rco[2]]).map(function (v) { return Math.max(0, v - shr); }) : null;

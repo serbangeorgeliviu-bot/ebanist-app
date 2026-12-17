@@ -4,9 +4,9 @@
  *
  * Ce trebuie să rămână adevărat:
  *  - rândurile: o ramă (aH × aW) și un panou = câmpul + falțul pe fiecare latură − jocul; un rând de adeziv;
- *  - panoul are grosimea materialului spatelui (D-41), nu un număr din cod;
+ *  - panoul are ACEEAȘI grosime cu rama (se taie din materialul frontului), nu a spatelui; falțul e numai frezat: jumătate în ramă (spate), jumătate în panou (față);
  *  - ramă fără câmp mai înalt decât lat, sau cu falț care nu încape → ușă plină + avertisment `rebateBad`;
- *  - operații: decupaj trecut (rază = jumătate din lățimea câmpului) + falț pe spate, adânc cât panoul;
+ *  - operații: decupaj trecut (rază = jumătate din lățimea câmpului) + falț pe spate (jumătate din grosime) + falț pe fața panoului;
  *  - fără `fieldShape` distinta Shaker e cea de dinainte (D-39);
  *  - închiderea și invarianții trec.
  */
@@ -48,8 +48,16 @@ describe("ușa cu câmp arcuit sus și falț", () => {
     assert.equal(fr.rebate.fw, fw); assert.equal(fr.rebate.fh, fh);
     assert.equal(pn.larg, Math.round(fw + 2 * w - 1)); assert.equal(pn.lung, Math.round(fh + 2 * w - 1));
   });
-  test("grosimea panoului = materialul spatelui (8), falțul adânc cât panoul", () => {
-    assert.equal(pn.sp, 8); assert.equal(fr.rebate.d, 8);
+  test("panoul are grosimea ramei (19), nu a spatelui (8); falțul din ramă = jumătate din grosime", () => {
+    assert.equal(pn.sp, 19); assert.equal(fr.sp, 19); assert.equal(fr.rebate.d, 9.5);
+  });
+  test("panoul primește pe față un falț pe contur (lățime w, adâncime = grosime − falțul ramei)", () => {
+    const pan = r.ops.pieces.find(p => p.role === "pannello_anta");
+    const m = pan.operations.find(o => o.type === "mill" && !o.through);
+    assert.ok(m, "falț pe panou");
+    assert.equal(m.ring, fr.rebate.w); assert.equal(m.depth, 19 - fr.rebate.d);
+    const rs = m.rc.slice().sort((a, b) => a - b); assert.deepEqual(rs.slice(0, 2), [6, 6], "jos colțuri mici R6");
+    assert.ok(Math.abs(Math.max(...m.rc) - pn.larg / 2) < 0.2, "capătul de sus rotunjit cu raza = jumătate din lățimea panoului");
   });
   test("operații: decupaj trecut rotunjit numai sus, falț pe spate", () => {
     const door = r.ops.pieces.find(p => p.role === "frontale" && p.operations.some(o => o.type === "mill"));
@@ -63,7 +71,7 @@ describe("ușa cu câmp arcuit sus și falț", () => {
     /* rotunjit doar la un capăt: două colțuri cu raza = jumătate din lățime, două drepte */
     assert.deepEqual(cut.rc.slice().sort((a, b) => a - b), [0, 0, fr.rebate.fw / 2, fr.rebate.fw / 2]);
     assert.deepEqual(reb.rc.slice().sort((a, b) => a - b), [0, 0, fr.rebate.fw / 2 + fr.rebate.w, fr.rebate.fw / 2 + fr.rebate.w]);
-    assert.deepEqual(pair(reb), [fr.rebate.fw + 2 * fr.rebate.w, fr.rebate.fh + 2 * fr.rebate.w]); assert.equal(reb.depth, 8);
+    assert.deepEqual(pair(reb), [fr.rebate.fw + 2 * fr.rebate.w, fr.rebate.fh + 2 * fr.rebate.w]); assert.equal(reb.depth, 9.5);
     assert.equal(reb.r, fr.rebate.fw / 2 + fr.rebate.w);
     assert.equal(cut.face, reb.face, "ambele se frezează de pe spatele ușii (fața 5 a piesei)");
   });

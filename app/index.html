@@ -9825,11 +9825,12 @@ function buildCore(cfg){
         const stad=front==="shaker"&&cfg.fieldShape==="arch";
         let rb=null;
         if(stad&&frameOk){
-          const pm0=matById(roleMatId(cfg,"schienale")), pt0=(+G.sp.schienale>0)?+G.sp.schienale:((pm0&&+pm0.th>0)?+pm0.th:8);
+          /* panoul are ACEEAȘI grosime cu rama (tA): falțul e numai frezat, jumătate în ramă (pe spate) și jumătate în panou (pe față), ca o semi-îmbinare */
+          const dep0=Math.round(tA/2*10)/10;
           const rw=Math.min(Math.max(REBATE.min,Math.min(REBATE.max,+cfg.rebateW||REBATE.w)),fr-REBATE.keep);
           const fW=aW-2*fr, fH=aH-2*fr;
-          /* capătul de sus semicircular cere câmpul mai înalt decât jumătate din lățime, cu un tronson drept; panoul stă în falț, deci grosimea lui + ramă rămasă în față ≤ grosimea ușii */
-          if(rw>=REBATE.min&&fH>=fW/2+20&&pt0+REBATE.ledge<=tA) rb={w:rw,d:pt0,fw:fW,fh:fH,pt:pt0};
+          /* capătul de sus semicircular cere câmpul mai înalt decât jumătate din lățime, cu un tronson drept; falțul are adâncimea jumătate din grosimea ușii, iar ce rămâne în față trebuie să fie cel puțin REBATE.ledge */
+          if(rw>=REBATE.min&&fH>=fW/2+20&&dep0>=REBATE.ledge&&tA-dep0>=REBATE.ledge) rb={w:rw,d:dep0,fw:fW,fh:fH,pt:tA};
           else { frameOk=false; rebateBad=1; }
         }
         if(isFrameFront&&!frameOk&&!rebateBad) frameNarrow=1;
@@ -9844,19 +9845,20 @@ function buildCore(cfg){
         }else if(frameOk&&rb){
           /* D-228: o ramă (aH × aW) cu câmpul decupat la freză, panou arcuit lipit pe falț. Cotele rândurilor sunt ale dreptunghiurilor de gabarit;
              decupajul, falțul și conturul panoului sunt operații (ebanist-ops.js). Panoul = câmpul + falțul pe fiecare latură − jocul. */
-          const pmat=matById(roleMatId(cfg,"schienale"));
+          const pmat=matById(roleMatId(cfg,"frontale"));   // panoul se taie din materialul frontului, aceeași grosime cu rama
           const pW=rb.fw+2*rb.w-2*REBATE.gap, pH=rb.fh+2*rb.w-2*REBATE.gap;
           add("Cornice anta arco"+hsfx,aH,aW,cfg.doors,"2L+2C",null,{role:"frontale",rebate:{w:rb.w,d:rb.d,fw:rb.fw,fh:rb.fh}});
-          add("Pannello anta arco",pH,pW,cfg.doors,"",(+G.sp.schienale>0||!pmat)?null:pmat.label,{role:"pannello_anta",rebate:{w:rb.w,d:rb.d,fw:rb.fw,fh:rb.fh}});
+          add("Pannello anta arco",pH,pW,cfg.doors,"",pmat?pmat.label:null,{role:"pannello_anta",sp:tA,rebate:{w:rb.w,d:rb.d,fw:rb.fw,fh:rb.fh}});
           /* adezivul: lungimea cordonului = perimetrul falțului la mijlocul lui (jos, două laturi, un semicerc sus), lățime nominală 10 mm */
           add("Colla MS falț",Math.round(2*(rb.fh+rb.w)+Math.PI*(rb.fw+rb.w)/2),10,cfg.doors,"",MAT_COLLA,{role:"accessorio"});
           for(let i=0;i<cfg.doors;i++){ const x=dX0+2+i*(aW+3), cx=x+aW/2, cy=aY0+aH/2;
             bxRole="frontale"; bx(x,x+aW,aY0,aY0+aH,P,P+tA,"f",0,0,"door");
             if(dHinge(cfg,i)) boxes[boxes.length-1].hinge=dHinge(cfg,i);
             boxes[boxes.length-1].rebate={w:rb.w,d:rb.d,fw:rb.fw,fh:rb.fh,cx,cy};
-            bxRole="pannello_anta"; bx(cx-pW/2,cx+pW/2,cy-pH/2,cy+pH/2,P+0.5,P+rb.pt,"p");
+            bxRole="pannello_anta"; bx(cx-pW/2,cx+pW/2,cy-pH/2,cy+pH/2,P,P+tA,"p");
+            boxes[boxes.length-1].rebate={w:rb.w,d:rb.d,fw:rb.fw,fh:rb.fh,cx,cy,tA,panel:1};
             /* conturul panoului (sus semicerc, jos drept cu colțuri mici rotunjite) pe cutia lui: mașina primește arcele exacte */
-            const r0=pW/2, x0=cx-pW/2, y0=cy-pH/2, zc=P+rb.pt/2, cr=REBATE.corner, tb=Math.tan(Math.PI/8);
+            const r0=pW/2, x0=cx-pW/2, y0=cy-pH/2, zc=P+tA/2, cr=REBATE.corner, tb=Math.tan(Math.PI/8);
             boxes[boxes.length-1].cont={pts:[[x0+cr,y0,zc,0],[x0+pW-cr,y0,zc,tb],[x0+pW,y0+cr,zc,0],[x0+pW,y0+pH-r0,zc,1],[x0,y0+pH-r0,zc,0],[x0,y0+cr,zc,tb]],ccw:true,holes:[],grooves:[],note:"panou arcuit sus"}; }
         }else if(frameOk){
           /* corp fără spate (back:0): G.sp.schienale e 0, dar panoul ușii își ia grosimea din materialul spatelui, nu din corp */
@@ -12101,7 +12103,10 @@ function partSVG(pc,face){
       const rcp=(x0,y0,w,h,rc,flipX,yUp)=>{ const ix=(sx,sy)=>sx>0?(sy>0?0:3):(sy>0?1:2), L=flipX?1:-1, T=yUp?1:-1, m=Math.min(w,h)/2, c=v=>Math.max(0,Math.min(v,m));
         const tl=c(rc[ix(L,T)]), tr=c(rc[ix(-L,T)]), br=c(rc[ix(-L,-T)]), bl=c(rc[ix(L,-T)]), a=(r,x,y)=>r>0?` A${r},${r} 0 0 1 ${x},${y}`:"";
         return `M${x0+tl},${y0} H${x0+w-tr}${a(tr,x0+w,y0+tr)} V${y0+h-br}${a(br,x0+w-br,y0+h)} H${x0+bl}${a(bl,x0,y0+h-bl)} V${y0+tl}${a(tl,x0+tl,y0)} Z`; };
-      s+=`<path d="${rcp(X(o.x)-o.w/2,Y(o.y)-o.d/2,o.w,o.d,o.rc,X(1)<X(0),Y(1)<Y(0))}" fill="#6b4f9a" fill-opacity=".3" stroke="#6b4f9a" stroke-width="${rmin*.35}"/>`;
+      const rg=(o.ring>0&&o.w>2*o.ring&&o.d>2*o.ring)?o.ring:0;   /* D-230: falț numai pe contur (banda), centrul rămâne întreg */
+      const dOut=rcp(X(o.x)-o.w/2,Y(o.y)-o.d/2,o.w,o.d,o.rc,X(1)<X(0),Y(1)<Y(0));
+      const dIn=rg?" "+rcp(X(o.x)-o.w/2+rg,Y(o.y)-o.d/2+rg,o.w-2*rg,o.d-2*rg,o.rc.map(v=>Math.max(0,v-rg)),X(1)<X(0),Y(1)<Y(0)):"";
+      s+=`<path d="${dOut}${dIn}" fill-rule="evenodd" fill="#6b4f9a" fill-opacity=".3" stroke="#6b4f9a" stroke-width="${rmin*.35}"/>`;
       return;
     }
     s+=`<rect x="${X(o.x)-o.w/2}" y="${Y(o.y)-o.d/2}" width="${o.w}" height="${o.d}" rx="${r}" fill="#6b4f9a" fill-opacity=".3" stroke="#6b4f9a" stroke-width="${rmin*.35}"/>`;

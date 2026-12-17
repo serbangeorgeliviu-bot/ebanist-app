@@ -205,9 +205,13 @@ export function buildArchFrame(b) {
   return mergeGeos([extrudeZ(front, zm, z1), extrudeZ(back, z0, zm)]);
 }
 export function buildArchPanel(b, cr) {
-  const cx0 = (b.x0 + b.x1) / 2, cy0 = (b.y0 + b.y1) / 2, cz0 = (b.z0 + b.z1) / 2;
-  const s = archPath(new THREE.Shape(), 0, 0, (b.x1 - b.x0) / 2, (b.y1 - b.y0) / 2, cr == null ? 6 : cr);
-  return mergeGeos([extrudeZ(s, b.z0 - cz0, b.z1 - cz0)]);
+  /* panoul are aceeași grosime cu rama: limba (spate, adâncimea falțului ramei) are conturul întreg, centrul (față) e mai mic cu falțul `w` pe fiecare latură */
+  const cz0 = (b.z0 + b.z1) / 2, R = b.rebate || {}, W = (b.x1 - b.x0) / 2, H = (b.y1 - b.y0) / 2;
+  const z0 = b.z0 - cz0, z1 = b.z1 - cz0, zm = R.d > 0 && R.w > 0 ? Math.min(z1 - 1, z0 + R.d) : z1;
+  const tongue = archPath(new THREE.Shape(), 0, 0, W, H, cr == null ? 6 : cr);
+  if (zm >= z1 - 0.01) return mergeGeos([extrudeZ(tongue, z0, z1)]);
+  const mid = archPath(new THREE.Shape(), 0, 0, W - R.w, H - R.w, 0);
+  return mergeGeos([extrudeZ(tongue, z0, zm), extrudeZ(mid, zm, z1)]);
 }
 
 export function boundsOf(boxes, withWalls) {

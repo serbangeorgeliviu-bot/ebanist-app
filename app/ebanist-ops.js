@@ -1212,7 +1212,15 @@ function generate1(input) {
          latură, adânc cât grosimea panoului), pe care se lipește panoul deja vopsit. Ambele sunt dreptunghiuri rotunjite numai sus (raza = jumătate din lățime), jos drepte.
          Cotele falțului sunt ipoteze de atelier (`REBATE.verificat:false`). */
   pcs.forEach(function (q) {
-    var rb = q.rebate; if (!rb || q.role !== "frontale" || rb.cx == null) return;
+    var rb = q.rebate;
+    /* panoul are aceeași grosime cu rama: pe FAȚĂ i se frezează, pe tot conturul, un falț de lățime `w` și adâncime (grosime − adâncimea falțului din ramă);
+       ce rămâne pe spate e limba care intră în falțul ramei, iar centrul întreg umple câmpul la nivelul feței ușii */
+    if (rb && q.role === "pannello_anta" && rb.cx != null && rb.tA > rb.d) {
+      var pw = q.max[0] - q.min[0], ph = q.max[1] - q.min[1];
+      q.mills.push({ ax: 2, side: 1, uAx: 0, c: [(q.min[0] + q.max[0]) / 2, (q.min[1] + q.max[1]) / 2, q.max[2]], du: pw, dv: ph, r: pw / 2, rTop: pw / 2, rBot: 6, through: false, depth: rb.tA - rb.d, ring: rb.w, note: "falț pe panou (față)" });
+      return;
+    }
+    if (!rb || q.role !== "frontale" || rb.cx == null) return;
     q.mills.push({ ax: 2, side: 1, uAx: 0, c: [rb.cx, rb.cy, q.max[2]], du: rb.fw, dv: rb.fh, r: rb.fw / 2, rTop: rb.fw / 2, rBot: 0, through: true, depth: q.T, note: "decupaj câmp (arcuit sus)" });
     q.mills.push({ ax: 2, side: -1, uAx: 0, c: [rb.cx, rb.cy, q.min[2]], du: rb.fw + 2 * rb.w, dv: rb.fh + 2 * rb.w, r: rb.fw / 2 + rb.w, rTop: rb.fw / 2 + rb.w, rBot: 0, through: false, depth: rb.d, note: "falț pe spate" });
   });
@@ -1740,6 +1748,7 @@ function localize(p) {
       var rH = topHi ? m.rTop : m.rBot, rL = topHi ? m.rBot : m.rTop;
       mo.rc = [R1(rH), R1(rL), R1(rL), R1(rH)];
     }
+    if (m.ring > 0) mo.ring = R1(m.ring);   // D-230: falț numai pe contur (lățime), nu golire de buzunar
     if (m.hw) mo.hw = m.hw;          // D-221: locașul profilului în cant poartă mânerul lui, ca să urmeze „neverificat”
     push(mo);
   });

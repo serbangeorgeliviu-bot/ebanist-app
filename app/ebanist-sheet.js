@@ -239,7 +239,10 @@
       faceOps.filter(function (x) { return x.type === "mill"; }).forEach(function (x) {
         var mShape = x.rc ? rcPath(PX(x.x) - x.w * s / 2, PY(x.y) - x.d * s / 2, x.w * s, x.d * s, x.rc.map(function (v) { return v * s; }), PX(1) < PX(0), PY(1) < PY(0))
           : '<rect x="' + r1(PX(x.x) - x.w * s / 2) + '" y="' + r1(PY(x.y) - x.d * s / 2) + '" width="' + r1(x.w * s) + '" height="' + r1(x.d * s) + '" rx="' + r1((x.r || 0) * s) + '"';
-        svg += mShape + ' fill="#fff" stroke="' + INK + '" stroke-width="0.35" stroke-dasharray="' + (x.through ? "0" : "1.2 0.8") + '"/>';
+        svg += mShape + ' fill="' + (x.ring > 0 ? "#e9e2d2" : "#fff") + '" stroke="' + INK + '" stroke-width="0.35" stroke-dasharray="' + (x.through ? "0" : "1.2 0.8") + '"/>';
+        if (x.ring > 0 && x.rc && x.w > 2 * x.ring && x.d > 2 * x.ring)   /* falț pe contur (D-230): banda umbrită, centrul rămâne întreg */
+          svg += rcPath(PX(x.x) - (x.w - 2 * x.ring) * s / 2, PY(x.y) - (x.d - 2 * x.ring) * s / 2, (x.w - 2 * x.ring) * s, (x.d - 2 * x.ring) * s,
+            x.rc.map(function (v) { return Math.max(0, v - x.ring) * s; }), PX(1) < PX(0), PY(1) < PY(0)) + ' fill="#fff" stroke="' + INK + '" stroke-width="0.25"/>';
         svg += ln(PX(x.x) - 2, PY(x.y), PX(x.x) + 2, PY(x.y), 0.15) + ln(PX(x.x), PY(x.y) - 2, PX(x.x), PY(x.y) + 2, 0.15);
         svg += tx(PX(x.x) + 2.4, PY(x.y) - 1.4, tagOf[x.id] || "", 2.8, { bold: true });
       });
