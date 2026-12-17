@@ -246,6 +246,7 @@ var AX = ["x", "y", "z"];
    parti metalliche del cassetto e la ferramenta non si forano qui. */
 var PANEL_ROLES = { fianco: 1, base: 1, cielo: 1, base_cielo: 1, traversa_cielo: 1, blat: 1, schienale: 1, ripiano: 1,
   frontale: 1, divisorio: 1, zoccolo: 1, traversa: 1, cassetto_frontale: 1,
+  pannello_anta: 1,   /* D-228: panoul ușii cu câmp arcuit sus are contur (capăt de sus semicircular) */
   cassetto_fianco: 1, cassetto_fondo: 1,
   /* boiserie cu rame (D-97, D-100): ramele sunt panouri, panoul din câmp intră în canal */
   rama_montant: 1, rama_traversa: 1, rama_camp: 1,
@@ -275,6 +276,7 @@ function physicalPieces(boxes) {
     if (b.vp) { map[k].sloped = true; if (b.dim) map[k].dim = b.dim; if (!map[k].vpPts) map[k].vpPts = b.vp.pts; }
     if (b.edgeH) map[k].edgeH = b.edgeH;
     if (b.cont) map[k].cont = b.cont;
+    if (b.rebate) map[k].rebate = b.rebate;   /* D-228: ușa cu câmp arcuit sus: decupajul și falțul sunt freze pe piesă */
     if (b.kb) map[k].kb = b.kb;
     if (b.tbl) map[k].tbl = b.tbl;
     if (b.lift) map[k].lift = b.lift;
@@ -1206,6 +1208,14 @@ function generate1(input) {
     D.mills.push({ ax: 2, side: 1, uAx: 0, c: [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, D.max[2]], du: b.x1 - b.x0, dv: b.y1 - b.y0,
                    r: 0, through: true, depth: D.T, note: "grilă de aerisire" });
   });
+  /* --- 6d. ușa cu câmp arcuit sus (D-228): câmpul se decupează trecut prin ramă, iar pe spate se frezează falțul (mai larg cu `w` pe fiecare
+         latură, adânc cât grosimea panoului), pe care se lipește panoul deja vopsit. Ambele sunt dreptunghiuri rotunjite numai sus (raza = jumătate din lățime), jos drepte.
+         Cotele falțului sunt ipoteze de atelier (`REBATE.verificat:false`). */
+  pcs.forEach(function (q) {
+    var rb = q.rebate; if (!rb || q.role !== "frontale" || rb.cx == null) return;
+    q.mills.push({ ax: 2, side: 1, uAx: 0, c: [rb.cx, rb.cy, q.max[2]], du: rb.fw, dv: rb.fh, r: rb.fw / 2, rTop: rb.fw / 2, rBot: 0, through: true, depth: q.T, note: "decupaj câmp (arcuit sus)" });
+    q.mills.push({ ax: 2, side: -1, uAx: 0, c: [rb.cx, rb.cy, q.min[2]], du: rb.fw + 2 * rb.w, dv: rb.fh + 2 * rb.w, r: rb.fw / 2 + rb.w, rTop: rb.fw / 2 + rb.w, rBot: 0, through: false, depth: rb.d, note: "falț pe spate" });
+  });
   (cfg.backCutouts || []).forEach(function (c) {
     if (!c || !(c.w > 0 && c.h > 0)) return;
     var cx = +c.x + c.w / 2, cy = +c.y + c.h / 2, B = null;
@@ -1724,6 +1734,12 @@ function localize(p) {
     var mo = { type: "mill", shape: "rect", face: m.through ? 5 : (m.side === s5 ? 5 : 6),
            x: R1(X(m.c)), y: R1(Y(m.c)), w: R1(wX), d: R1(dY), r: R1(m.r), depth: R1(m.depth),
            through: !!m.through, note: m.note };
+    /* capete cu raze diferite (D-228): rotunjit doar la capătul de sus al ușii. rc = razele colțurilor în ordinea (+x,+y), (−x,+y), (−x,−y), (+x,−y) ale feței */
+    if (m.rTop != null && m.dv > 0) {
+      var topHi = X([m.c[0], m.c[1] + m.dv / 2, m.c[2]]) > X([m.c[0], m.c[1] - m.dv / 2, m.c[2]]);
+      var rH = topHi ? m.rTop : m.rBot, rL = topHi ? m.rBot : m.rTop;
+      mo.rc = [R1(rH), R1(rL), R1(rL), R1(rH)];
+    }
     if (m.hw) mo.hw = m.hw;          // D-221: locașul profilului în cant poartă mânerul lui, ca să urmeze „neverificat”
     push(mo);
   });

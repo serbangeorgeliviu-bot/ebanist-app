@@ -28,6 +28,15 @@
   var INK = "#111", THIN = "#777";
 
   function r1(v) { return Math.round(v * 10) / 10; }
+  function rcPath(x0, y0, w, h, rc, flipX, yUp) {
+    /* dreptunghi cu raze diferite pe colțuri (D-228). rc: razele în ordinea (+x,+y), (−x,+y), (−x,−y), (+x,−y) ale feței; flipX / yUp spun cum stau axele pe desen */
+    var ix = function (sx, sy) { return sx > 0 ? (sy > 0 ? 0 : 3) : (sy > 0 ? 1 : 2); };
+    var L = flipX ? 1 : -1, T = yUp ? 1 : -1, m = Math.min(w, h) / 2, c = function (v) { return Math.max(0, Math.min(v, m)); };
+    var tl = c(rc[ix(L, T)]), tr = c(rc[ix(-L, T)]), br = c(rc[ix(-L, -T)]), bl = c(rc[ix(L, -T)]);
+    var a = function (r, x, y) { return r > 0 ? " A" + r1(r) + "," + r1(r) + " 0 0 1 " + r1(x) + "," + r1(y) : ""; };
+    return '<path d="M' + r1(x0 + tl) + "," + r1(y0) + " H" + r1(x0 + w - tr) + a(tr, x0 + w, y0 + tr) + " V" + r1(y0 + h - br) + a(br, x0 + w - br, y0 + h) +
+      " H" + r1(x0 + bl) + a(bl, x0, y0 + h - bl) + " V" + r1(y0 + tl) + a(tl, x0 + tl, y0) + ' Z"';
+  }
   function f(v) { return String(r1(v)).replace(/\.0$/, ""); }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -228,8 +237,9 @@
       });
       /* decupaje */
       faceOps.filter(function (x) { return x.type === "mill"; }).forEach(function (x) {
-        svg += '<rect x="' + r1(PX(x.x) - x.w * s / 2) + '" y="' + r1(PY(x.y) - x.d * s / 2) + '" width="' + r1(x.w * s) + '" height="' + r1(x.d * s) +
-          '" rx="' + r1((x.r || 0) * s) + '" fill="#fff" stroke="' + INK + '" stroke-width="0.35" stroke-dasharray="' + (x.through ? "0" : "1.2 0.8") + '"/>';
+        var mShape = x.rc ? rcPath(PX(x.x) - x.w * s / 2, PY(x.y) - x.d * s / 2, x.w * s, x.d * s, x.rc.map(function (v) { return v * s; }), PX(1) < PX(0), PY(1) < PY(0))
+          : '<rect x="' + r1(PX(x.x) - x.w * s / 2) + '" y="' + r1(PY(x.y) - x.d * s / 2) + '" width="' + r1(x.w * s) + '" height="' + r1(x.d * s) + '" rx="' + r1((x.r || 0) * s) + '"';
+        svg += mShape + ' fill="#fff" stroke="' + INK + '" stroke-width="0.35" stroke-dasharray="' + (x.through ? "0" : "1.2 0.8") + '"/>';
         svg += ln(PX(x.x) - 2, PY(x.y), PX(x.x) + 2, PY(x.y), 0.15) + ln(PX(x.x), PY(x.y) - 2, PX(x.x), PY(x.y) + 2, 0.15);
         svg += tx(PX(x.x) + 2.4, PY(x.y) - 1.4, tagOf[x.id] || "", 2.8, { bold: true });
       });

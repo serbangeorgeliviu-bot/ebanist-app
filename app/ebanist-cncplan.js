@@ -89,7 +89,18 @@ function enabled(P, kind) { return P.tools.filter(function (t) { return t.on !==
 function byDia(list, dia) { var e = list.filter(function (t) { return Math.abs(t.dia - dia) < 0.05; }); return e.length ? e[0] : null; }
 
 /* ---------- geometrie 2D ---------- */
-function rrLoop(cx, cy, hw, hh, rr) {
+function rrLoop(cx, cy, hw, hh, rr, rc) {
+  /* rc = razele celor 4 colțuri, în ordinea (+x,−y), (+x,+y), (−x,+y), (−x,−y); fără rc, aceeași rază peste tot (D-228: câmp rotunjit doar la un capăt) */
+  if (rc) {
+    var mm = Math.min(hw, hh), nn = 6, pp = [];
+    [[1, -1, -Math.PI / 2], [1, 1, 0], [-1, 1, Math.PI / 2], [-1, -1, Math.PI]].forEach(function (c, i) {
+      var r = Math.max(0, Math.min(rc[i], mm));
+      if (r <= 0) { pp.push([cx + c[0] * hw, cy + c[1] * hh]); return; }
+      var ox = cx + c[0] * (hw - r), oy = cy + c[1] * (hh - r);
+      for (var j = 0; j <= nn; j++) { var a = c[2] + (Math.PI / 2) * j / nn; pp.push([ox + r * Math.cos(a), oy + r * Math.sin(a)]); }
+    });
+    pp.push(pp[0].slice()); return pp;
+  }
   rr = Math.max(0, Math.min(rr, hw, hh)); var pts = [];
   if (rr <= 0) { pts = [[cx + hw, cy - hh], [cx + hw, cy + hh], [cx - hw, cy + hh], [cx - hw, cy - hh]]; }
   else {
@@ -208,13 +219,14 @@ function plan(piece, profile, opts) {
       for (var j = 0; j < n; j++) { var off = n === 1 ? 0 : -span / 2 + span * j / (n - 1); strokes.push({ pts: [[A[0] + nx * off, A[1] + ny * off], [B[0] + nx * off, B[1] + ny * off]] }); }
       jobs.push({ op: idx, o: o, kind: "route", setup: setup, tool: tool3, width: wdt, depth: o.depth, strokes: strokes, label: gola ? "gola" : "groove", face: face, levels: true });
     } else if (ty === "mill" && o.shape === "rect" && isFinite(o.w) && isFinite(o.d) && isFinite(o.depth)) {
-      var rr = o.r || 0, wantD = rr > 0 ? 2 * rr : 12;
+      var rr = o.r || 0, rco = (o.rc && o.rc.length === 4) ? o.rc : null, rmn = rco ? Math.min.apply(null, rco) : rr, wantD = rmn > 0 ? 2 * rmn : 12;
       var tool4 = rt.filter(function (q) { return q.dia <= wantD + 0.05; }).sort(function (a, c) { return c.dia - a.dia; })[0];
       if (!tool4) { tool4 = rt.slice().sort(function (a, c) { return a.dia - c.dia; })[0] || miss("router", wantD); warn("millBig", [rr]); }
       var cxx = o.x, cyy = Y(o.y), hw = o.w / 2, hh = o.d / 2, rd = tool4.dia / 2, loops = [], so = tool4.dia * P.route.stepOver, k = 0;
       for (;; k++) {
         var ihw = hw - rd - k * so, ihh = hh - rd - k * so; if (ihw < 0.05 || ihh < 0.05) { if (k === 0) { loops.push([[cxx - Math.max(0, ihw), cyy], [cxx + Math.max(0, ihw), cyy]]); } else if (ihw < 0.05 && ihh >= 0.05 || ihh < 0.05 && ihw >= 0.05) { loops.push([[cxx - Math.max(0, ihw), cyy - Math.max(0, ihh)], [cxx + Math.max(0, ihw), cyy + Math.max(0, ihh)]]); } break; }
-        loops.push(rrLoop(cxx, cyy, ihw, ihh, Math.max(0, rr - rd - k * so))); if (k > 60) break;
+        var shr = rd + k * so, rcp = rco ? (setup === 2 ? [rco[0], rco[3], rco[2], rco[1]] : [rco[3], rco[0], rco[1], rco[2]]).map(function (v) { return Math.max(0, v - shr); }) : null;
+        loops.push(rrLoop(cxx, cyy, ihw, ihh, Math.max(0, rr - shr), rcp)); if (k > 60) break;
       }
       loops.reverse();                                                   /* interior → contur; conturul final la urmă */
       jobs.push({ op: idx, o: o, kind: "route", setup: setup, tool: tool4, width: tool4.dia, depth: o.through ? T + 0.8 : o.depth, strokes: loops.map(function (p) { return { pts: p }; }), label: "cutout", face: face, levels: true, alt: true, through: !!o.through });

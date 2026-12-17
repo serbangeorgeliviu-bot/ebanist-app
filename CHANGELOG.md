@@ -3,6 +3,16 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.150.0 — 17 decembrie 2026
+
+**Ușa cu câmp rotund sus, panou lipit pe falț (D-230).** Cerut de un utilizator care avea ramă și panou deja vopsite și voia să le îmbine fără să se vadă îmbinarea; câmpul e rotunjit numai sus, jos rămâne drept.
+- La «Ramă + panou (Shaker)» apare **Forma câmpului**: Dreptunghiular (ca înainte) sau **Arcuit sus** (semicerc sus, jos drept) și **Lățimea falțului** (6–20 mm, implicit 10).
+- Rama e **o singură piesă** (aH × aW) cu câmpul decupat la freză; pe spate se frezează un **falț** în jurul câmpului, adânc cât grosimea panoului, iar panoul (câmp + falț pe fiecare latură − 1 mm joc, colțurile de jos cu raza 6 mm) se lipește numai pe falț. Din față nu se vede nicio îmbinare.
+- Distinta dă rama, panoul și un rând de **adeziv MS** cu lungimea cordonului; fișa piesei și planul de CNC arată decupajul trecut (rotunjit numai sus), falțul și conturul panoului.
+- Dacă falțul nu încape (rama rămasă sub 15 mm, câmp prea scund pentru arc, panou prea gros), ușa rămâne plină, cu avertisment.
+- Operațiile de tip freză au acum **raze diferite pe colțuri** (`rc`), în planificatorul CNC, în planul de tăiere și în desenul foii.
+- **Neverificat în atelier:** lățimea, adâncimea și jocul falțului sunt valori generice (`REBATE.verificat:false`); 3D-ul arată ușa plină, ca la Shaker (D-210). Fără opțiune, distinta e cea de dinainte.
+
 ## 5.148.1 — 17 decembrie 2026
 
 **Sfaturile tehnice au acum două butoane directe (D-229).** În foaia «Consigli tecnici», fiecare sfat se poate închide pe loc:

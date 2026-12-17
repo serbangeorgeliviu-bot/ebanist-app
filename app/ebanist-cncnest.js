@@ -108,7 +108,7 @@ function sheetPiece(sheet, o) {
       if (q.face !== 5) { skipped++; return; }
       if (ty === "drill") { var c = xf(pl, q.x, q.y); r = Object.assign({}, q, { x: c[0], y: c[1] }); }
       else if (ty === "slot") { var c2 = xf(pl, q.x, q.y); r = Object.assign({}, q, { x: c2[0], y: c2[1], ori: pl.rot ? (q.ori === "X" ? "Y" : "X") : q.ori }); }
-      else if (ty === "mill" && q.shape === "rect") { var c3 = xf(pl, q.x, q.y); r = Object.assign({}, q, { x: c3[0], y: c3[1], w: pl.rot ? q.d : q.w, d: pl.rot ? q.w : q.d }); }
+      else if (ty === "mill" && q.shape === "rect") { var c3 = xf(pl, q.x, q.y); r = Object.assign({}, q, { x: c3[0], y: c3[1], w: pl.rot ? q.d : q.w, d: pl.rot ? q.w : q.d, rc: (pl.rot && q.rc) ? [q.rc[3], q.rc[0], q.rc[1], q.rc[2]] : q.rc }); }
       else if (ty === "groove" && q.from && q.to) {
         var a = xf(pl, q.from.x, q.from.y), b = xf(pl, q.to.x, q.to.y), L2 = pl.w, W2 = pl.h, ext = 12;
         /* capăt deschis spre marginea piesei: se prelungește în rostul dintre piese, ca freza să iasă prin cant (planificatorul ar scurta capătul) */
