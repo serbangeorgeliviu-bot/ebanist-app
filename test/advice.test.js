@@ -75,3 +75,28 @@ test("textele noi au toate cheile în 7 limbi și se completează", () => {
   assert.ok(w.length >= 2);
   for (const l of Object.keys(A.TXT)) for (const x of w) assert.ok(!/\{\w+\}/.test(A.text(l, x)), l + x.id);
 });
+
+test("ușa înaltă nu mai dă sfat când corpul are deja profilul anti-curbare (rândul «Profilo anticurvatura»)", () => {
+  const door = row({ gen: "C1", role: "frontale", elemento: "Anta", lung: 2000, larg: 500 });
+  const aw = row({ gen: "C1", role: "accessorio", elemento: "Profilo anticurvatura", lung: 1960, larg: 20 });
+  assert.equal(A.advise([door], { th }).filter(x => x.id === "TALL_DOOR").length, 1);
+  assert.equal(A.advise([door, aw], { th }).filter(x => x.id === "TALL_DOOR").length, 0);
+  /* profilul unui alt corp nu acoperă ușa acestuia */
+  assert.equal(A.advise([door, { ...aw, gen: "C2", modulo: "C2" }], { th }).filter(x => x.id === "TALL_DOOR").length, 1);
+});
+
+test("cheia sfatului: stabilă, cu corpul și valorile; alte măsuri = altă cheie", () => {
+  const a = A.advise([row({ gen: "C1", role: "ripiano", elemento: "Ripiano", lung: 1000, larg: 300 })], { th })[0];
+  const b = A.advise([row({ gen: "C1", role: "ripiano", elemento: "Ripiano", lung: 1000, larg: 300 })], { th })[0];
+  const c = A.advise([row({ gen: "C1", role: "ripiano", elemento: "Ripiano", lung: 1100, larg: 300 })], { th })[0];
+  assert.equal(a.gen, "C1");
+  assert.equal(A.keyOf(a), A.keyOf(b));
+  assert.notEqual(A.keyOf(a), A.keyOf(c));
+});
+
+test("butoanele și descrierile soluțiilor există în toate cele 7 limbi", () => {
+  for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"])
+    for (const k of ["keep", "apply", "kept", "undo", "applied", "noFix", "openGen", "fixTram", "fixThick", "fixAW", "fixDoors"])
+      assert.ok(A.TXT[l][k] && A.TXT[l][k].length > 2, l + "." + k);
+  assert.match(A.TXT.ro.keep, /Păstrăm/); assert.match(A.TXT.ro.apply, /Aplicăm/);
+});

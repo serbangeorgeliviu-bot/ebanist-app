@@ -243,6 +243,8 @@ h2.vtitle{font-family:var(--font-disp);font-size:15px;font-weight:700;text-trans
 .hs h4{margin:0 0 6px}.hs h5{margin:12px 0 4px}.hs-draw{display:flex;gap:12px;flex-wrap:wrap;color:var(--ink,#222)}.hs-svg{flex:1 1 240px;max-width:100%;color:var(--ink,#222)}.hs-t{border-collapse:collapse;margin:8px 0;font-size:12px;display:block;overflow-x:auto}.hs-t td,.hs-t th,.hs-t caption{border:1px solid var(--line);padding:2px 5px;text-align:center}.hs-t caption{border:none;text-align:left;font-weight:600;padding:2px 0}
 .au-why{font-size:13.5px;line-height:1.4}
 .au-meta{color:var(--faint);font-size:11.5px;margin-top:3px}
+#adviceBadge{cursor:pointer}
+.adv-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .au-row.bad{border-left:3px solid var(--danger);padding-left:9px;margin-left:-12px}
 .au-num{display:flex;align-items:baseline;gap:7px;margin-top:5px;font-size:12.5px;
   font-variant-numeric:tabular-nums;flex-wrap:wrap}
@@ -14999,26 +15001,127 @@ function auditBadge(){
   adviceBadge(p);
 }
 
-/* sfaturi de inginerie (EBAdvice): consultative, nu blochează nimic */
+/* sfaturi de inginerie (EBAdvice): consultative, nu blochează nimic.
+   Fiecare sfat are două căi directe în foaie:
+   · «Păstrăm cum e» — se reține pe proiect (`p.adviceKeep`, cheia = regulă + corp + element + valori); nu mai numără în insignă.
+     Dacă măsurile se schimbă, e altă situație și sfatul reapare.
+   · «Aplicăm sfatul» — o modificare a corpului, GENERATĂ și apoi ÎNCERCATĂ pe o copie, ca la controalele roșii (D-147):
+     se oferă numai ce scoate sfatul fără să deschidă un control roșu sau alte sfaturi. Scrie după backup, numai prin `generateInto`.
+   Un sfat fără soluție sigură (ex. blatul) are doar «Păstrăm» și trimiterea în Generator. */
 function adviceList(p){
   if(!p||!window.EBAdvice) return [];
   return EBAdvice.advise(p.pieces||[],{
     th:x=>{ const m=matByLabel(x.materiale||x.mat); return m?+m.th||0:0; },
     mat:x=>x.materiale||x.mat||"" });
 }
+function adviceIsKept(p,a){ return ((p&&p.adviceKeep)||[]).indexOf(EBAdvice.keyOf(a))>=0; }
+/* cheia corpului în `p.configs` pentru un sfat (rândurile poartă `gen`; corpurile cu aripi au modulo „X A/B”) */
+function adviceGenOf(p,a){
+  const C=(p&&p.configs)||{}, m=a.modulo||"";
+  for(const g of [a.gen,m,m.replace(/ [AB]$/,"")]) if(g&&C[g]) return g;
+  return null;
+}
+/* corpul regenerat pe un proiect gol (nu atinge nimic real): sfaturile și controalele roșii rămase */
+function adviceSim(modulo,cfg){
+  const sp={pieces:[],configs:{}};
+  try{ generateInto(sp,Object.assign({},cfg,{name:modulo})); }catch(e){ return null; }
+  try{ return {adv:adviceList(sp),blk:blocking(auditModule(sp.configs[modulo],sp.pieces)).map(x=>x.id)}; }catch(e){ return null; }
+}
+function adviceCands(cfg,a){
+  const out=[], v=a.values||{};
+  if(!cfg||(cfg.type&&CASSA_TYPES.indexOf(cfg.type)<0)) return out;
+  const add=(cid,patch,lab,par)=>out.push({id:cid,patch,lab,par:par||{}});
+  /* un montant în plus, apoi doi: la un raft foarte lung unul singur nu ajunge, iar `adviceSolve` păstrează prima soluție care chiar scoate sfatul */
+  const tram=()=>{ if(!cfg.partitions&&(cfg.tram|0)>=0) for(const n of [(cfg.tram|0)+1,(cfg.tram|0)+2]) if(n<=8) add("tram:"+n,{tram:n},"fixTram",{o:cfg.tram|0,n}); };
+  if(a.id==="SHELF_SAG"){
+    /* grosime mai mare, numai din același decor (aceeași culoare, familie și finisaj): nu se schimbă aspectul în tăcere */
+    const cur=matById(roleMatId(cfg,"ripiano"))||matById(cfg.matBody)||matById((state.settings||{}).matBody);
+    if(cur) matAll().map(m=>matById(m.id)).filter(m=>m&&!matHidden(m)&&+m.th>+cur.th&&+m.th<=40&&m.c===cur.c&&m.famiglia===cur.famiglia&&m.finitura===cur.finitura)
+      .sort((x,y)=>x.th-y.th).slice(0,2).forEach(m=>add("th:"+m.id,
+        (cfg.mat&&cfg.mat.ripiano)?{mat:Object.assign({},cfg.mat,{ripiano:m.id})}:{matRipiano:m.id},"fixThick",{m:m.label}));
+    tram();
+  }
+  if(a.id==="ROD_SPAN") tram();
+  if(a.id==="TALL_DOOR"){ const md=(+v.h>=ANTIWARP.minH)?"auto":"all"; if(awMode(cfg)!=="all"&&awMode(cfg)!==md) add("aw",{antiWarp:md},"fixAW"); }
+  if(a.id==="HEAVY_DOOR"&&cfg.doors>0) for(const n of [cfg.doors+1,cfg.doors+2]) if(n<=8) add("doors:"+n,{doors:n},"fixDoors",{o:cfg.doors,n});
+  return out.filter(c=>Object.keys(c.patch).some(k=>JSON.stringify(c.patch[k])!==JSON.stringify(cfg[k])));
+}
+/* prima soluție care chiar scoate sfatul (același element, același corp), fără controale roșii noi și fără sfaturi în plus */
+function adviceSolve(modulo,cfg,a,cache){
+  const cands=adviceCands(cfg,a); if(!cands.length) return null;
+  const bk="b|"+modulo; const base=cache[bk]||(cache[bk]=adviceSim(modulo,cfg)); if(!base) return null;
+  const others=l=>l.filter(x=>x.id!==a.id).length;
+  for(const c of cands){
+    const r=adviceSim(modulo,fixMerge(cfg,[c.patch])); if(!r) continue;
+    if(r.adv.some(x=>x.id===a.id&&x.elemento===a.elemento)) continue;
+    if(r.blk.some(i=>base.blk.indexOf(i)<0)) continue;
+    if(others(r.adv)>others(base.adv)) continue;
+    return c;
+  }
+  return null;
+}
+function adviceFixText(c){
+  let s=EBAdvice.t(state.lang,c.lab);
+  for(const k of Object.keys(c.par||{})) s=s.replace("{"+k+"}",c.par[k]);
+  return s;
+}
+let advCtx=[];
+function adviceSheet(){
+  const p=proj(); if(!p||!window.EBAdvice) return;
+  const list=adviceList(p), T=k=>EBAdvice.t(state.lang,k), cache={};
+  advCtx=[];
+  const row=(a,kept)=>{
+    const g=adviceGenOf(p,a), c=(!kept&&g)?adviceSolve(g,p.configs[g],a,cache):null, ix=advCtx.length;
+    advCtx.push({a,g,c});
+    const meta=[a.modulo,a.elemento,a.n>1?"×"+a.n:""].filter(Boolean).join(" · ");
+    const acts=kept
+      ? `<button class="btn sm" data-adv="undo" data-ix="${ix}">${esc(T("undo"))}</button>`
+      : `<button class="btn sm" data-adv="keep" data-ix="${ix}">${esc(T("keep"))}</button>`
+        +(c?`<button class="btn sm red" data-adv="apply" data-ix="${ix}">${esc(T("apply"))}</button>`
+           :(g?`<button class="btn sm" data-adv="open" data-ix="${ix}">${esc(T("openGen"))}</button>`:""));
+    return `<div class="au-row"><div class="au-why">${esc(EBAdvice.text(state.lang,a))}</div>
+      <div class="au-meta">${esc(meta)}</div>
+      ${c?`<div class="au-meta">→ ${esc(adviceFixText(c))}</div>`:""}
+      <div class="adv-act">${acts}</div></div>`;
+  };
+  const open=list.filter(a=>!adviceIsKept(p,a)), kept=list.filter(a=>adviceIsKept(p,a));
+  $("auditTitle").textContent=T("title");
+  $("auditBody").innerHTML=open.map(a=>row(a,false)).join("")
+    +(kept.length?`<h5 style="margin:14px 0 2px">${esc(T("kept"))}: ${kept.length}</h5>`+kept.map(a=>row(a,true)).join(""):"")
+    +`<div class="au-meta" style="margin-top:10px">${esc(T("note"))}</div>`;
+  $("auditBody").querySelectorAll("[data-adv]").forEach(b=>b.addEventListener("click",()=>adviceAct(b.dataset.adv,+b.dataset.ix)));
+  openSheet("auditSheet");
+}
+async function adviceAct(kind,ix){
+  const p=proj(), c=advCtx[ix]; if(!p||!c) return;
+  if(kind==="open"){ closeSheets(); openBuilder(c.g); return; }
+  if(kind==="keep"||kind==="undo"){
+    const key=EBAdvice.keyOf(c.a), live=adviceList(p).map(x=>EBAdvice.keyOf(x));
+    const cur=(p.adviceKeep||[]).filter(k=>live.indexOf(k)>=0&&k!==key);   // și curăță cheile rămase fără sfat
+    p.adviceKeep=kind==="keep"?cur.concat(key):cur;
+    if(!p.adviceKeep.length) delete p.adviceKeep;
+    persist(); auditBadge();
+    if(adviceList(p).length) adviceSheet(); else closeSheets();
+    return;
+  }
+  if(kind==="apply"){
+    const cfg=p.configs&&p.configs[c.g]; if(!cfg||!c.c) return;
+    const merged=fixMerge(cfg,[c.c.patch]);
+    try{ await fullBackup({silent:true}); }catch(e){ toast(t("gvBkFail")); return; }
+    try{ generateInto(p,Object.assign({},merged,{name:c.g})); }catch(e){ toast(auT(String(e&&e.message||e))); return; }
+    persist(); render(); auditBadge();
+    toast(EBAdvice.t(state.lang,"applied"));
+    if(adviceList(p).length) adviceSheet(); else closeSheets();
+  }
+}
 function adviceBadge(p){
   const el=$("adviceBadge"); if(!el) return;
-  const list=adviceList(p);
+  const list=adviceList(p), open=list.filter(a=>!adviceIsKept(p,a));
   el.hidden=!list.length;
   if(!list.length){ el.onclick=null; return; }
-  el.innerHTML=`<b>${esc(EBAdvice.t(state.lang,"title"))}: ${list.length}</b>`;
-  el.onclick=()=>{
-    $("auditTitle").textContent=EBAdvice.t(state.lang,"title");
-    $("auditBody").innerHTML=list.map(a=>`<div class="au-row"><div class="au-why">${esc(EBAdvice.text(state.lang,a))}</div>
-      <div class="au-meta">${esc([a.modulo,a.elemento,a.n>1?"×"+a.n:""].filter(Boolean).join(" · "))}</div></div>`).join("")
-      +`<div class="au-meta" style="margin-top:10px">${esc(EBAdvice.t(state.lang,"note"))}</div>`;
-    openSheet("auditSheet");
-  };
+  el.dataset.state=open.length?"warn":"green";
+  el.innerHTML=`<b>${esc(EBAdvice.t(state.lang,"title"))}: ${open.length}</b>`;
+  el.onclick=()=>adviceSheet();
 }
 
 /* Il messaggio all'utente e il campo `why`, non un codice: chi sta in
@@ -22406,12 +22509,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.148.0"; /* APP_VER-MARKER */
+const APP_VER="5.148.1"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v345";
+const SW_CACHE="ebanist-v346";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
