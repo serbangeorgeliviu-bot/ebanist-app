@@ -38,7 +38,7 @@ CUM MERGE O LUCRARE
 4. Trimiți lista de debitare furnizorului și tipărești etichetele și fișa de montaj pentru montator
 
 MERGE OFFLINE, DATELE RĂMÂN ALE TALE
-După prima pornire totul merge fără internet: proiectare, 3D, listă de debitare și documente. Fără cont, fără reclame, fără urmărire. Proiectele rămân pe dispozitivul tău, iar un backup complet e un singur fișier pe care îl exporți oricând, gratuit.
+După prima pornire totul merge fără internet: proiectare, 3D, listă de debitare și documente. Fără cont obligatoriu, fără reclame, fără urmărire. Proiectele rămân pe dispozitivul tău; contul cu sincronizare e opțional și îl pornești numai tu. Un backup complet e un singur fișier pe care îl exporți oricând, gratuit.
 
 GRATUIT ȘI PRO
 Gratuit, fără limită de timp: 1 proiect, toate tipologiile, 3D cu piese și găuri, lista de debitare și oferta pe ecran.

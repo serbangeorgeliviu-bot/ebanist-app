@@ -38,7 +38,7 @@ COME VA UN LAVORO
 4. Mandi la distinta al fornitore e stampi etichette e scheda di montaggio per il montatore
 
 FUNZIONA OFFLINE, I DATI RESTANO TUOI
-Dopo il primo avvio tutto funziona senza rete: progettazione, 3D, distinta e documenti. Nessun account, nessuna pubblicità, nessun tracciamento. I progetti restano sul tuo dispositivo e un backup completo è un solo file che esporti quando vuoi, gratis.
+Dopo il primo avvio tutto funziona senza rete: progettazione, 3D, distinta e documenti. Nessun account obbligatorio, nessuna pubblicità, nessun tracciamento. I progetti restano sul tuo dispositivo; l'account con sincronizzazione è facoltativo e lo attivi solo tu. Un backup completo è un solo file che esporti quando vuoi, gratis.
 
 GRATIS E PRO
 Gratis, senza limiti di tempo: 1 progetto, tutte le tipologie, il 3D con pezzi e fori, distinta e preventivo a schermo.

@@ -1,37 +1,55 @@
-Ebanist is a cabinet design and cut list app for cabinetmakers, joiners, and kitchen and wardrobe fitters. It turns your phone into a complete tool for custom furniture design and production. Built by a tradesman for tradesmen, it creates workshop-ready documents from a single model.
+Ebanist is a cabinet design and cut list app for cabinetmakers, joiners, and kitchen and wardrobe fitters. You design the unit on your phone, right on site, and get the cut list, part labels, assembly sheet and quote from the same model, the same day.
 
-Fast Furniture Design: Site to Workshop
-• Choose from 22 furniture types, including standard and corner base units, wardrobes with sliding doors, desks, tables, and beds.
-• Enter the main width, height, and depth; the app parametrically calculates every carcass, door, drawer, and shelf part for you.
-• Show clients a live 3D model with real Egger decors and get instant sign-off using Client Mode on a tablet, where they can watch the price update in real time.
-• Generate a complete workshop package from one consistent model: cut lists, part labels, cutting plans, and assembly sheets, ensuring all documents match perfectly.
-• New: drawer calculator, slopes and under-stair, cutting-layout preview, recessed edge handles
+Built in a real renovation and furniture workshop. Every rule in the app was first a mistake we had to avoid on a real job.
 
-Professional Documents, Instantly
-• Get accurate cut lists with finished sizes to 0.1 mm, edge banding details, and material specified for every part.
-• Print A4 sheets of part labels (24 per sheet), each with an edge banding diagram for clear workshop organization and error-free assembly.
-• Create assembly sheets with every dimension taken from the model for fast and accurate fitting on site, even for complex units.
-• Export cutting plans that arrange pieces on panels to reduce waste and automatically keep track of usable offcuts in your stock for future jobs.
-• Generate professional PDF quotes with your company logo and configurable pricing, ready to send to your client for approval.
+WHAT EBANIST DOES
+• 22 parametric furniture types: wardrobe, walk-in closet, base unit, drawer unit, wall unit, tall unit, bookcase, chest of drawers, corner units, sliding doors, TV unit, desk, table, bed and more
+• Type in the width, height and depth: the carcass, dividers, shelves, doors and drawers follow on their own
+• Cut list with finished sizes to 0.1 mm, edge banding and material for every part
+• Hardware from the Blum and Häfele catalogs with real article codes, counted once, so the quote and the assembly sheet always say the same thing
+• 17 board materials and Egger decors; thickness always comes from the material
+• 3D with the real colour and grain of the material, plus an exploded view
+• "In your room": place the unit over a photo of the client's room and export a JPG for WhatsApp
+• Prices set by you for material, labour and margin
+• Drilling on every part: system 32 rows and hinge cups
+• New: drawer calculator, slopes and under-stair, cutting preview, recessed edge handles
 
-Powerful Design Tools
-• Visualize your furniture design in 3D with true-to-life material colors, textures, and grain direction, including an exploded view to inspect every component.
-• Use the "In your room" feature to place a 3D model over a photo of the client's actual space and export it as a JPG, perfect for sharing over WhatsApp.
-• Select hardware from integrated Blum and Häfele catalogs with real article codes to ensure accurate ordering and quoting every time.
-• Set your own custom prices for board materials, labor, and profit margin to ensure every quote is profitable and reflects your business costs.
-• Rely on the automatic carcass check, which blocks PDF export if internal parts do not add up to the overall dimensions, preventing material waste.
+WHY IT SAVES YOU TIME
+• No more cut lists added up by hand at night
+• A carcass check before every export: if the parts don't add up to the ordered size, the PDF won't print, so a wrong depth is caught at the desk, not on site
+• One model for every document: nothing is copied twice and nothing drifts out of line
 
-Free & Pro Versions
-• Free Version: Manage one project with no time limit. Access all 22 furniture types, view the full 3D model with parts and holes, and see the cut list and quote on your screen.
-• Pro Subscription: Unlock unlimited projects (monthly or yearly through Google Play) and all document exports. Get PDF and CSV cut lists for your panel supplier, printable part labels, assembly sheets, dimensioned 2D drawings, cutting plans, and professional quotes with your logo.
-• Pro also includes Client Mode, a tablet-friendly presentation view for your furniture design projects. Let clients switch finishes, see the price update live, and provide a digital signature on the spot to close the deal faster.
+WORKSHOP DOCUMENTS (PRO)
+• Cut list as PDF and CSV, for your panel supplier or cutting centre
+• A4 part labels, 24 per sheet, with an edge banding diagram
+• Assembly sheet with every dimension taken from the model
+• Dimensioned 2D technical drawing
+• Cutting plans (nesting) that keep usable offcuts in your stock
+• Quote with your company logo and details
+• Workshop package (JSON, no prices) for the cutting centre
 
-Your Workshop, Your Data
-• Works offline after the first launch, on a job site or in the workshop.
-• No account, no ads, no tracking. Your business and client data stay yours.
-• All your project data stays securely on your device. Nothing is uploaded to the cloud, giving you full control and privacy.
-• Back up all your work to a single file and move it to a new device.
+CLIENT MODE (PRO)
+Show the unit in 3D on a tablet, switch finishes, watch the price update and get the client's signature before you leave.
 
-Available in 7 languages: EN, RO, IT, FR, DE, ES, PL.
+HOW A JOB GOES
+1. Measure on site and pick the furniture type
+2. Enter the sizes and choose doors, drawers and materials
+3. Check the 3D and the parts list
+4. Send the cut list to your supplier and print the labels and assembly sheet for the fitter
 
-Use it for kitchen cabinets, wardrobes and built-in closets, bookcases, TV units, desks, tables and beds in melamine chipboard, MDF and HDF panels (Egger decors). Built for independent cabinetmakers, small workshops, kitchen fitters and renovation contractors who want fast design and an exact cutting list without desktop CAD.
+WORKS OFFLINE, YOUR DATA STAYS YOURS
+After the first launch everything works without internet: design, 3D, cut list and documents. No account required, no ads, no tracking. Projects stay on your device; an account with sync is optional and only you turn it on. A full backup is a single file you can export any time, free.
+
+FREE AND PRO
+Free, no time limit: 1 project, every furniture type, 3D with parts and holes, the cut list and quote on screen.
+Pro (monthly or yearly subscription through Google Play): unlimited projects and all the documents and exports above. Cancel any time; your projects stay on your device.
+
+LANGUAGES
+7 languages: EN, RO, IT, FR, DE, ES, PL.
+
+WHO IT IS FOR
+Kitchens, wardrobes and built-in closets, bookcases, TV units, desks, tables and beds in melamine chipboard, MDF and HDF (Egger decors). Independent cabinetmakers, small workshops, kitchen and wardrobe fitters and renovation contractors who want fast furniture design and an exact cut list, without desktop CAD.
+
+Questions or suggestions: feedback@ebanist.com
+
+Ebanist · a Domus Renov product

@@ -38,7 +38,7 @@ JAK PRZEBIEGA ZLECENIE
 4. Wysyłasz listę formatek dostawcy i drukujesz etykiety oraz instrukcję montażu dla montera
 
 DZIAŁA OFFLINE, TWOJE DANE ZOSTAJĄ U CIEBIE
-Po pierwszym uruchomieniu wszystko działa bez sieci: projektowanie, 3D, lista formatek i dokumenty. Bez konta, bez reklam, bez śledzenia. Projekty zostają na Twoim urządzeniu, a pełna kopia zapasowa to jeden plik, który eksportujesz kiedy chcesz, za darmo.
+Po pierwszym uruchomieniu wszystko działa bez sieci: projektowanie, 3D, lista formatek i dokumenty. Konto nie jest wymagane, bez reklam, bez śledzenia. Projekty zostają na Twoim urządzeniu; konto z synchronizacją jest opcjonalne i włączasz je tylko Ty. Pełna kopia zapasowa to jeden plik, który eksportujesz kiedy chcesz, za darmo.
 
 DARMOWA WERSJA I PRO
 Za darmo, bez limitu czasu: 1 projekt, wszystkie typy mebli, 3D z elementami i otworami, lista formatek i oferta na ekranie.
