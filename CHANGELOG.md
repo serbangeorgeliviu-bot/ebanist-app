@@ -3,6 +3,13 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.148.0 — 17 decembrie 2026
+
+**«Dintr-o poză» cunoaște aparatele, ușile rigate, oglinda și LED-ul (D-227).**
+- **Corpuri de aparate:** un corp poate fi `{ "unit": "t_oven", "opts": {…}, "cfg": {nume, materiale}, "at": {…} }`. Unitățile (`t_oven`, `t_fridge`, `t_fridgefz`, `t_washer`, `n_dw`, `n_washer`, `n_cool`, `n_range`, `b_hobdr`, `b_hoboven`, `b_oven`, `b_sink`, `w_hood`, `w_hoodspace`) vin din modulul Bucătărie (D-143, `buildUnit`): nișa are mărimea reală a aparatului, cotele nu le scrie AI-ul. Cererea listează unitățile și idurile aparatelor din catalog; un id necunoscut = eroare copiabilă.
+- **Câmpuri noi în schema AI** (și pentru Asistentul AI): `mirror` (oglindă pe uși, D-202), `led`/`ledLen` (bandă LED, D-157), `flute`/`fluteW`/`fluteP` — **ușă rigată** (D-227): rând de lucrare «Rigatura anta» cu numărul de canale pe fiecare ușă plină; cota ușii nu se schimbă, rigarea se face la CNC sau la freză. Profilele de aluminiu de pe muchia sertarelor = `handles:"gola"` cu `golaType:"J"` (existent), spus acum în cerere.
+- Fără aceste câmpuri, distinta e cea de dinainte.
+
 ## 5.147.0 — 16 decembrie 2026
 
 **«Dintr-o poză»: blatul și coloanele la tavan.** Câmp opțional `worktop` (`mat` din lista de materiale de blat din cerere): după corpuri, aplicația calculează blatul cu același `wtCompute`/`wtApply` ca în Cameră, numai peste corpurile joase (sub 1100 mm); un id necunoscut = avertisment, fără blat. Cererea cere coloanelor înalte înălțimea de tavan.

@@ -69,3 +69,14 @@ test("blat: cerere cu lista de blaturi, câmp worktop acceptat sau avertisment",
   const b = P.checkSpec({ worktop: { mat: "x" }, bodies: [body("B1", 600, 0)] }, Object.assign({ worktopIds: ["blat_lam_38"] }, ctx));
   assert.equal(b.worktop, null); assert.ok(b.warnings.some(w => /worktop/.test(w)));
 });
+test("corp de aparat: cotele vin din buildUnit, cfg dă doar numele și materialele; unit necunoscut = eroare", () => {
+  const bu = (id, o, K) => id === "t_x" ? { ok: true, cfg: { type: "standard", L: 600, H: (K && K.tallH) || 2150, P: 560 }, lift: 0, warnings: ["w"] } : { ok: false, errors: ["unknown unit id"] };
+  const c2 = Object.assign({ buildUnit: bu }, ctx);
+  const a = P.checkSpec({ bodies: [{ unit: "t_x", cfg: { name: "T1" }, at: { from: 0 }, K: { tallH: 2400 } }] }, c2);
+  assert.ok(a.ok, JSON.stringify(a.errors)); assert.equal(a.bodies[0].cfg.L, 600); assert.equal(a.bodies[0].cfg.H, 2400); assert.equal(a.bodies[0].unit, "t_x");
+  assert.ok(a.warnings.some(w => /unit t_x/.test(w)));
+  const b = P.checkSpec({ bodies: [{ unit: "nu", cfg: { name: "T1" } }] }, c2);
+  assert.ok(!b.ok && b.errors.some(e => /unknown unit/.test(e)));
+  const p = P.buildPrompt({ kind: "kitchen", W: 3000, H: 2700, D: 600, units: "- t_oven (tall)" });
+  assert.ok(/APPLIANCE UNITS/.test(p) && /cfg\.flute/.test(p) && /mirror/.test(p));
+});

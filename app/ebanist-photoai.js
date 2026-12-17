@@ -39,6 +39,7 @@
     o = o || {};
     var kind = KINDS[o.kind] ? o.kind : "other";
     var mats = (o.mats || []).map(function (m) { return "  " + m.id + " = " + m.label; }).join("\n");
+    var units = o.units ? String(o.units) : "";
     var wmats = (o.wmats || []).map(function (m) { return "  " + m.id + " = " + m.label; }).join("\n");
     var P = [];
     P.push(
@@ -67,8 +68,10 @@
       "7. A body must never be deeper than it is wide AND tall (for example 500 wide, 500 tall, 600 deep is rejected): for shallow loft cabinets over a 600 deep wardrobe, merge neighbours into wider bodies (e.g. 1000+ wide) instead of many narrow ones.\n" +
       "8. If a measurement I need is missing or something is impossible, do NOT guess it: put a short question in \"questions\" and build the rest.\n" +
       "9. Tall units (columns, wardrobes) that in the photo reach the ceiling use my ceiling height: H = ceiling height minus the lift of the body. Do not stop them short.\n" +
-      (wmats ? "10. Kitchens and vanities: if the photo shows a worktop over the base units, add \"worktop\" with one of these ids (the app calculates the slab, the overhang and the corner joints itself, so do not make a body for it):\n" + wmats + "\n" : "") +
-      (wmats ? "11" : "10") + ". Answer with the JSON object only, in one code block, no text before or after it."
+      "10. Special details have real fields, use them instead of a question: LED strip = cfg.led (\"top\" inside the top of the body, or \"manual\" with ledLen in mm, e.g. the width of a wall unit for an under-cabinet strip); mirror glued on every plain door = cfg.mirror 1; fluted (ribbed) doors = cfg.flute 1 with fluteW (groove width) and fluteP (pitch) in mm; aluminium handle profiles on drawer or door edges = handles \"gola\" with golaType \"J\".\n" +
+      (units ? "11. Built-in appliances (oven, microwave, fridge, dishwasher, washer, hob, range, hood, sink) use the APPLIANCE UNITS below, not a plain cfg: the niche gets the real appliance size.\n" : "") +
+      (wmats ? (units ? "12" : "11") + ". Kitchens and vanities: if the photo shows a worktop over the base units, add \"worktop\" with one of these ids (the app calculates the slab, the overhang and the corner joints itself, so do not make a body for it):\n" + wmats + "\n" : "") +
+      String((wmats ? 1 : 0) + (units ? 1 : 0) + 11) + ". Answer with the JSON object only, in one code block, no text before or after it."
     );
     P.push(
       "OUTPUT FORMAT\n" +
@@ -81,11 +84,13 @@
       "      \"at\": { \"wall\": \"w1\", \"from\": 0, \"off\": 0, \"lift\": 0 } }\n" +
       "  ],\n" +
       (wmats ? "  \"worktop\": { \"mat\": \"<worktop id>\" },   (optional, only if the photo shows one)\n" : "") +
+      (units ? "  (an appliance body looks like { \"unit\": \"t_oven\", \"opts\": { \"oven\": \"oven60\" }, \"cfg\": { \"name\": \"T2 Oven tower\", \"matBody\": \"<id>\", \"matFront\": \"<id>\" }, \"at\": { \"wall\": \"w1\", \"from\": 650 } })\n" : "") +
       "  \"notes\": \"one sentence\",\n" +
       "  \"questions\": []\n" +
       "}\n" +
       "Each body needs a unique \"name\". L = width, H = height, P = depth (outside, mm). \"at\".off = distance from the wall (0 = against it)."
     );
+    if (units) P.push("APPLIANCE UNITS (kitchens)\n" + units);
     if (o.fields) P.push("FIELDS (body \"cfg\"; copy names and values exactly)\n" + o.fields);
     return P.join("\n\n");
   }
@@ -144,9 +149,21 @@
     var used = {};
     arr.forEach(function (b, i) {
       var tag = "bodies[" + i + "]";
-      if (!b || typeof b !== "object" || !b.cfg || typeof b.cfg !== "object") { R.errors.push(tag + ": needs a \"cfg\" object."); return; }
+      var unitId = b && typeof b.unit === "string" && b.unit ? b.unit : null;
+      if (!b || typeof b !== "object" || (!unitId && (!b.cfg || typeof b.cfg !== "object"))) { R.errors.push(tag + ": needs a \"cfg\" object (or a \"unit\")."); return; }
+      if (!b.cfg || typeof b.cfg !== "object") b.cfg = {};
       var warn = [];
       var cfg = ctx.normCfg ? ctx.normCfg(b.cfg, warn) : Object.assign({}, b.cfg);
+      var unitLift = null;
+      if (unitId) {
+        /* corp de aparat: cotele vin din modulul de bucătărie (nișa cu mărimea aparatului); din cfg se iau doar numele și materialele */
+        var ub = ctx.buildUnit ? ctx.buildUnit(unitId, b.opts && typeof b.opts === "object" ? b.opts : {}, b.K && typeof b.K === "object" ? b.K : {}) : null;
+        if (!ub || !ub.ok) { R.errors.push(tag + " (unit " + unitId.slice(0, 20) + "): " + ((ub && ub.errors && ub.errors.length) ? ub.errors.join("; ") : "this unit is not available") + "."); return; }
+        (ub.warnings || []).forEach(function (w) { R.warnings.push(tag + " (unit " + unitId.slice(0, 20) + "): " + w); });
+        var keep = {}; ["name", "matBody", "matFront", "matBack"].forEach(function (k) { if (cfg[k] != null) keep[k] = cfg[k]; });
+        cfg = Object.assign({}, ub.cfg, keep); unitLift = ub.lift || 0;
+        warn = []; b.cfg = Object.assign({}, keep);
+      }
       warn.forEach(function (w) { R.warnings.push(tag + " (" + (b.cfg.name || "?") + "): " + w + " — dropped"); });
       var drop = Object.keys(b.cfg).filter(function (k) { return !(k in cfg) && !/^(matBody|matFront|matBack)$/.test(k) && warn.join("|").indexOf(k + ":") < 0; });
       if (drop.length) R.warnings.push(tag + " (" + (b.cfg.name || "?") + "): unknown or unsupported field(s) ignored: " + drop.slice(0, 8).join(", "));
@@ -161,13 +178,13 @@
       var wallId = typeof at.wall === "string" && at.wall ? at.wall : "w1";
       var wall = walls.filter(function (w) { return w.id === wallId; })[0];
       if (!wall) { R.errors.push(tag + " (" + nm + "): wall \"" + wallId + "\" does not exist (walls: " + walls.map(function (w) { return w.id; }).join(", ") + ")."); return; }
-      var from = int(at.from == null ? 0 : at.from, 0, 20000), off = int(at.off == null ? 0 : at.off, 0, 3000), lift = int(at.lift == null ? 0 : at.lift, 0, 4000);
+      var from = int(at.from == null ? 0 : at.from, 0, 20000), off = int(at.off == null ? 0 : at.off, 0, 3000), lift = int(at.lift == null ? (unitLift || 0) : at.lift, 0, 4000);
       var rot = at.rot == null ? 0 : num(at.rot);
       if (from == null || isNaN(from)) R.errors.push(tag + " (" + nm + "): at.from must be 0–20000 mm.");
       if (isNaN(off)) R.errors.push(tag + " (" + nm + "): at.off must be 0–3000 mm.");
       if (isNaN(lift)) R.errors.push(tag + " (" + nm + "): at.lift must be 0–4000 mm.");
       if (rot == null || ROTS.indexOf(rot) < 0) { R.warnings.push(tag + " (" + nm + "): at.rot must be 0, 90, 180 or 270; using 0."); rot = 0; }
-      R.bodies.push({ cfg: cfg, at: { wall: wallId, from: from || 0, off: off || 0, lift: lift || 0, rot: rot } });
+      R.bodies.push({ cfg: cfg, unit: unitId || null, at: { wall: wallId, from: from || 0, off: off || 0, lift: lift || 0, rot: rot } });
     });
 
     /* geometrie: încape pe perete? (corpurile rotite sunt lăsate pe seama utilizatorului) */

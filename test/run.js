@@ -4320,6 +4320,42 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["paBtn", "paTitle", "paSub", "paCopy", "paCheck", "paBuild", "paOk", "paErrTitle", "paCopyErr"].every(k => I18N[l][k]));
       closeSheets(); return o; });
     ok("Din poză, cu AI-ul tău (D-226): promptul cu cotele și schema, răspunsul trece prin poarta AI, nu încape = eroare, construirea cere Pro, proiectul iese fără controale blocante, texte în 7 limbi", pai.open && pai.prompt && pai.check && pai.fit && pai.parse && pai.gate && pai.built && pai.audit && pai.i18n, JSON.stringify(pai));
+    /* D-227 — „Din poză”: corpuri de aparate, rigat, oglindă, LED; Shaker fără spate */
+    const pa2 = await pg.evaluate(() => {
+      const o = {}; const GR = "egger_u961_st7_18";
+      PA.W = "3000"; PA.H = "2700"; PA.D = "600"; PA.kind = "kitchen";
+      const pr = paPrompt(); o.prompt = /APPLIANCE UNITS/.test(pr) && /oven60/.test(pr) && /t_fridge/.test(pr) && /cfg\.flute/.test(pr) && /"unit": "t_oven"/.test(pr);
+      const mats = { matBody: GR, matFront: GR };
+      const spec = { ebanist_spec: 1, name: "PA2 test", room: { walls: [{ len: 3000 }], height: 2700 }, bodies: [
+        { unit: "t_fridge", opts: { fridge: "fridge178" }, cfg: Object.assign({ name: "T1" }, mats), at: { wall: "w1", from: 0 }, K: { tallH: 2400 } },
+        { unit: "t_oven", opts: { oven: "oven60", micro: "micro38" }, cfg: Object.assign({ name: "T2" }, mats), at: { wall: "w1", from: 600 }, K: { tallH: 2400 } },
+        { cfg: Object.assign({ name: "B1", type: "standard", L: 1000, H: 860, P: 600, doors: 2, back: 1, flute: 1, fluteW: 10, fluteP: 25, mirror: 1 }, mats), at: { wall: "w1", from: 1200 } },
+        { cfg: Object.assign({ name: "W1", type: "standard", L: 800, H: 720, P: 330, doors: 2, back: 1, led: "manual", ledLen: 760 }, mats), at: { wall: "w1", from: 1200, lift: 1500 } }],
+        worktop: { mat: "blat_lam_38" } };
+      closeSheets(); setView("projects"); paSheet(); document.getElementById("paText").value = JSON.stringify(spec); paCheck();
+      o.check = !!(PA.res && PA.res.ok && PA.res.bodies.length === 4 && PA.res.bodies[0].unit === "t_fridge" && PA.res.bodies[0].cfg.L === 600 && PA.res.bodies[1].cfg.H === 2400);
+      const bad = JSON.parse(JSON.stringify(spec)); bad.bodies[1].opts.oven = "nu_exista"; document.getElementById("paText").value = JSON.stringify(bad); paCheck();
+      o.badUnit = !!(PA.res && !PA.res.ok);
+      const bad2 = JSON.parse(JSON.stringify(spec)); bad2.bodies[0].unit = "b_nu"; document.getElementById("paText").value = JSON.stringify(bad2); paCheck();
+      o.unknown = !!(PA.res && !PA.res.ok && PA.res.errors.some(e => /unknown unit/.test(e)));
+      const wasPro = isPro; isPro = () => true; document.getElementById("paText").value = JSON.stringify(spec); paCheck(); document.getElementById("paBuildBtn").click();
+      const p = state.projects.find(q => q.name === "PA2 test");
+      const el = p ? p.pieces.map(x => x.elemento) : [];
+      o.flute = el.some(x => /^Rigatura anta \(\d+ canale × 10 mm, pas 25 mm\)/.test(x));
+      o.mirror = el.includes("Specchio anta"); o.led = el.includes("Striscia LED");
+      o.units = !!p && p.configs.T1 && p.configs.T1.kitchen === true && !!p.configs.T2.appliances;
+      o.wt = !!p && (p.worktops || []).length === 1;
+      o.audit = !!p && blocking(auditProject(p)).length === 0;
+      if (p) { state.projects = state.projects.filter(q => q !== p); state.activeId = (state.projects[0] || {}).id; persist(); }
+      isPro = wasPro;
+      /* Shaker pe un corp fără spate: panoul ia grosimea materialului lui, nu 0 (D-210) */
+      const q = { id: uid(), name: "shk", pieces: [], configs: {}, layout: {}, geomVersion: GEOM_VERSION }; state.projects.unshift(q); state.activeId = q.id;
+      generateInto(q, { name: "SH", type: "standard", L: 800, H: 700, P: 320, doors: 2, shelves: 1, front: "shaker", matBody: GR, matFront: GR, matBack: state.settings.matBack });
+      const pn = q.pieces.find(x => /Pannello anta shaker/.test(x.elemento));
+      o.shaker = !!pn && pn.sp > 0 && blocking(auditProject(q)).length === 0;
+      state.projects = state.projects.filter(x => x !== q); state.activeId = (state.projects[0] || {}).id; persist();
+      closeSheets(); return o; });
+    ok("Din poză (D-227): corpuri de aparate din modulul Bucătărie, rigat, oglindă, LED și blat în aceeași cerere; Shaker fără spate fără controale blocante", Object.values(pa2).every(v => v === true), JSON.stringify(pa2));
     /* D-89 — tipuri de gola: L+C în corp, J pe fiecare front, frezată în front */
     const gl = await pg.evaluate(() => {
       const o = {};

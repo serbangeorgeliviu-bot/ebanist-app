@@ -5593,6 +5593,7 @@ const ACC_I18N={
   "Accessorio — asta appendiabiti ovale":{ro:"Accesoriu — bară umerașe ovală",en:"Accessory — oval hanging rail",fr:"Accessoire — tringle ovale",de:"Zubehör — ovale Kleiderstange",pl:"Akcesorium — owalny drążek na ubrania",es:"Accesorio — barra de colgar ovalada"},
   "Accessorio — piedino regolabile":{ro:"Accesoriu — picior reglabil",en:"Accessory — adjustable foot",fr:"Accessoire — vérin réglable",de:"Zubehör — Stellfuß",pl:"Akcesorium — nóżka regulowana",es:"Accesorio — pata regulable"},
   "Accessorio — piedino cadru (Häfele 637.42)":{ro:"Accesoriu — picior cadru (Häfele 637.42)",en:"Accessory — frame foot (Häfele 637.42)",fr:"Accessoire — pied de cadre (Häfele 637.42)",de:"Zubehör — Rahmenfuß (Häfele 637.42)",pl:"Akcesorium — nóżka ramy (Häfele 637.42)",es:"Accesorio — pata de bastidor (Häfele 637.42)"},
+  "Lavorazione — rigatura anta (frezatura)":{ro:"Lucrare — rigare ușă (frezare)",en:"Machining — door fluting (milling)",fr:"Usinage — rainurage de la porte (fraisage)",de:"Bearbeitung — Türriffelung (Fräsen)",pl:"Obróbka — ryflowanie frontu (frezowanie)",it:"Lavorazione — rigatura anta (frezatura)",es:"Mecanizado — estriado de la puerta (fresado)"},
   "Accessorio — specchio argentato 4mm":{ro:"Accesoriu — oglindă argintată 4 mm",en:"Accessory — silvered mirror 4 mm",fr:"Accessoire — miroir argenté 4 mm",de:"Zubehör — Silberspiegel 4 mm",pl:"Akcesorium — lustro srebrzone 4 mm",es:"Accesorio — espejo plateado 4 mm"},
   "Accessorio — vetro temperato 4mm":{ro:"Accesoriu — sticlă securizată 4 mm",en:"Accessory — tempered glass 4 mm",fr:"Accessoire — verre trempé 4 mm",de:"Zubehör — Einscheibensicherheitsglas 4 mm",pl:"Akcesorium — szkło hartowane 4 mm",es:"Accesorio — vidrio templado 4 mm"},
   "Accessorio — gamba legno massello 70×70":{ro:"Accesoriu — picior lemn masiv 70×70",en:"Accessory — solid wood leg 70×70",fr:"Accessoire — pied bois massif 70×70",de:"Zubehör — Massivholzbein 70×70",pl:"Akcesorium — noga z litego drewna 70×70",es:"Accesorio — pata de madera maciza 70×70"},
@@ -7667,12 +7668,52 @@ function paFields(){
   });
   return L.join("\n");
 }
+/* corpuri de aparate (modulul de bucătărie, D-143): AI-ul numește unitatea și aparatul, aplicația construiește nișa cu mărimea reală */
+const PA_UNITS=["t_oven","t_fridge","t_fridgefz","t_washer","n_dw","n_washer","n_cool","n_range","b_hobdr","b_hoboven","b_oven","b_sink","w_hood","w_hoodspace"];
+function paUnits(){
+  if(typeof KITCHEN_UNITS==="undefined"||typeof kitchenApplList!=="function") return "";
+  const ids=(kind)=>kitchenApplList(kind).map(a=>{ const n=a.niche||a; return a.id+" ("+Math.round(n.w)+"×"+Math.round(n.h)+")"; }).join(", ");
+  const W=(u)=>{ const x=KITCHEN_UNITS[u]; return x&&x.widths?x.widths.join("/"):""; };
+  return [
+    "Each entry: { \"unit\": <id>, \"opts\": { ...as below }, \"cfg\": { \"name\", \"matBody\", \"matFront\" }, \"at\": {...} }. The unit decides width, height and depth; \"at\".from + the unit width must still add up on the wall. The width is opts.w when listed, otherwise the appliance niche width.",
+    "Optional \"K\": { \"tallH\": mm } on tall units that stop below the ceiling; \"wallH\": mm for wall units.",
+    "- t_oven (tall, w 600): oven=<oven id>, micro=<micro id, optional>, drH=<drawer height under the oven, optional>",
+    "- t_fridge (tall, w 600): fridge=<fridge id> — built-in column fridge, door in front",
+    "- t_fridgefz (tall, w 600): freezer=<freezer id>, fridge=<fridge id>",
+    "- t_washer (tall, w 640): washer=<washer id>, dryer=<dryer id, optional>",
+    "- n_dw / n_washer / n_cool (base niche, no body): appl=<dishwasher / washer / under-counter fridge id>; width = the appliance",
+    "- n_range (base niche): appl=<range id>, w 600/900/1000/1200",
+    "- b_hobdr (base, drawers under a hob): hob=<hob id>, n=<drawers>, w 600/800/900/1000",
+    "- b_hoboven (base, oven under a hob): hob=<hob id>, oven=<oven id>, w 600/800/900",
+    "- b_oven (base, oven only, w 600): oven=<oven id>",
+    "- b_sink (base, doors, no shelf): sink=<sink id>, w 800–1500",
+    "- w_hood (wall, retractable hood): hood=<hood id>, w 600/900, h 320/360/480",
+    "- w_hoodspace (wall, space for a chimney hood): hood=<hood id>, w 600/900",
+    "Ids (niche width×height mm):",
+    "  ovens: "+ids("oven"), "  microwaves: "+ids("micro"), "  hobs: "+ids("hob"), "  hoods: "+ids("hood"), "  sinks: "+ids("sink"),
+    "  dishwashers: "+ids("dw"), "  fridges: "+ids("fridge"), "  freezers: "+ids("freezer"), "  washers: "+ids("washer")+", dryers: "+ids("dryer")+", "+ids("washdry"), "  ranges: "+ids("range"),
+  ].join("\n");
+}
+/* construiește un corp de aparat pentru verificarea din „Dintr-o poză”: aceleași cote ca în modulul Bucătărie */
+function paBuildUnit(unit,opts,Kov){
+  if(PA_UNITS.indexOf(unit)<0) return {ok:false,errors:["unknown unit id (allowed: "+PA_UNITS.join(", ")+")"]};
+  const S=state.settings, th=+((matById(S.matBody)||{}).th)||19, D=+PA.D||560;
+  const K={t:th,depthBase:D,depthTall:D,ceiling:+PA.H||null};
+  ["tallH","wallH","wallBottom","workH","topT","bodyH","depthBase","depthTall","depthWall"].forEach(k=>{ const v=Math.round(+Kov[k]); if(v>=50&&v<=4500) K[k]=v; });
+  const o={}; for(const k in (opts||{})){ const v=opts[k]; o[k]=(typeof v==="number"||typeof v==="string")?v:undefined; }
+  if(o.w!=null) o.w=+o.w||undefined;
+  let r; try{ r=buildUnit(K,unit,o); }catch(e){ return {ok:false,errors:[String(e&&e.message||e)]}; }
+  const errs=(r.errors||[]).map(wtMsg);
+  if(!errs.length&&(r.gap||!r.cfg)) errs.push("this unit builds no body");
+  return {ok:!errs.length,errors:errs,warnings:(r.warnings||[]).map(wtMsg),cfg:r.cfg?JSON.parse(JSON.stringify(r.cfg)):null,lift:r.lift||0};
+}
 function paPrompt(){
   const S=state.settings;
   return EBPhotoAI.buildPrompt({kind:PA.kind,W:PA.W,H:PA.H,D:PA.D,place:PA.place,notes:PA.notes,
     langName:LANG_NAMES[state.lang]||"English",
     mats:matVisible().map(m=>{ const e=matById(m.id)||{}; return {id:m.id,label:(e.label||"")+" ("+e.th+" mm)"}; }),
     wmats:paWorktopMats(),
+    units:PA.kind==="kitchen"?paUnits():"",
     fields:paFields()});
 }
 /* materialele de blat din catalog (cele care nu sunt ascunse), pentru cererea AI și pentru verificare */
@@ -7735,7 +7776,7 @@ function paCheck(){
   if(!PA.text.trim()){ toast(t("paEmpty")); return; }
   const x=EBPhotoAI.extractJson(PA.text);
   if(!x.ok) PA.parseErr=x;
-  else PA.res=EBPhotoAI.checkSpec(x.obj,{normCfg:(raw,warn)=>aiNormCfg(raw,warn),defaultWall:+PA.W||null,worktopIds:paWorktopMats().map(m=>m.id)});
+  else PA.res=EBPhotoAI.checkSpec(x.obj,{normCfg:(raw,warn)=>aiNormCfg(raw,warn),defaultWall:+PA.W||null,worktopIds:paWorktopMats().map(m=>m.id),buildUnit:paBuildUnit});
   paOut();
 }
 async function paBuild(){
@@ -7751,7 +7792,8 @@ async function paBuild(){
   state.projects.unshift(p); state.activeId=p.id;
   const errs=[];
   for(const b of R.bodies){
-    const cfg=Object.assign({back:1,matBody:S.matBody,matFront:S.matFront||S.matBody,matBack:S.matBack},b.cfg);   /* spate implicit, ca în Constructor; fără el ușa Shaker ar lua grosimea 0 */
+    const cfg=b.unit?Object.assign({matBody:S.matBody,matFront:S.matFront||S.matBody,matBack:S.matBack||S.matBody,kitchen:true},b.cfg)
+      :Object.assign({back:1,matBody:S.matBody,matFront:S.matFront||S.matBody,matBack:S.matBack},b.cfg);   /* spate implicit, ca în Constructor; fără el ușa Shaker ar lua grosimea 0 */
     try{ generateInto(p,cfg); layout()[cfg.name]=Object.assign({wall:"w1",from:0,off:0,lift:0,rot:0},b.at); }
     catch(e){ errs.push(t("paBuildFail").replace("{n}",cfg.name).replace("{e}",String(e&&e.message||e))); }
   }
@@ -8168,6 +8210,7 @@ const SOC_FRAME={gap:8,pitch:600,verificat:false};
 const MAT_VETRO="Accessorio — vetro temperato 4mm";
 const FRAME_MIN_FIELD=60;      /* D-210: câmpul liber minim al ușii cu ramă (mm); sub el ușa rămâne plină, cu avertisment */
 const SHAKER_GROOVE=8;         /* D-210: cât intră panoul în canalul ramei, pe fiecare latură (mm) */
+const MAT_FLUTE="Lavorazione — rigatura anta (frezatura)";   // D-227: ușă rigată (fluted): canale frezate în fața ușii pline, la CNC sau la freza de atelier; nu schimbă cotele ușii
 const MAT_SPECCHIO="Accessorio — specchio argentato 4mm";   // D-202: oglinda lipită pe ușă, comandată la sticlar; mărimea = a ușii
 
 /* ================= PEZZI TRAPEZOIDALI + SPEZZATURA AUTOMATICA ================= */
@@ -10371,6 +10414,7 @@ function buildModule(cfg){
   if(cfg&&cfg.edgeSeal==="wet"&&r&&Array.isArray(r.pieces)) sealEdges(cfg,r.pieces);
   if(cfg&&cfg.edgeOv&&r&&Array.isArray(r.pieces)) applyEdgeOv(cfg,r.pieces);
   if(cfg&&cfg.mirror&&r&&Array.isArray(r.pieces)) addMirror(cfg,r.pieces);
+  if(cfg&&cfg.flute&&r&&Array.isArray(r.pieces)) addFlute(cfg,r.pieces);
   if(cfg&&cfg.type!=="nisa"&&Array.isArray(cfg.appliances)&&cfg.appliances.length&&r&&r.boxes){
     cfg.appliances.forEach((a,i)=>{ r.boxes.push({x0:a.x,x1:a.x+a.w,y0:a.y,y1:a.y+a.h,z0:a.z||0,z1:(a.z||0)+a.d,kind:"m",role:"aparat",pk:9000+i}); });
   }
@@ -10398,6 +10442,15 @@ function applyEdgeOv(cfg,pieces){
 /* OGLINDĂ PE UȘĂ (D-202, 5.126.0): `cfg.mirror` adaugă, pentru fiecare ușă plină, un rând-accesoriu «Specchio anta» de aceeași mărime cu ușa
    (oglinda argintată de 4 mm se comandă la sticlar, nu se taie din placă). Nu schimbă ușa, nici geometria, nici închiderea; cota oglinzii e a ușii finite,
    fără scădere de rost sau de cant (nu avem o cotă de la sticlar). Uși din sticlă, curbe, pliante sau glisante nu primesc oglindă. Fără `mirror` = distinta de dinainte. */
+/* UȘĂ RIGATĂ (D-227): `cfg.flute` adaugă, pentru fiecare ușă plină, un rând de lucrare «Rigatura anta» cu numărul de canale (lățime fluteW, pas fluteP).
+   Cota ușii nu se schimbă: rigarea se face în fața ei. Fără `flute` = distinta de dinainte. */
+function addFlute(cfg,pieces){
+  const f=cfg.front||"piena"; if(f!=="piena") return;
+  const w=Math.max(3,Math.min(40,+cfg.fluteW||12)), pt=Math.max(w+4,Math.min(200,+cfg.fluteP||30));
+  pieces.filter(x=>x.role==="frontale"&&/^Anta(?! (vetro|curva|pieghevole|a scomparsa))/.test(x.elemento)).forEach(x=>{
+    const wd=Math.min(x.lung,x.larg), n=Math.max(1,Math.floor((wd-pt)/pt)+1);
+    pieces.push({elemento:"Rigatura anta ("+n+" canale × "+w+" mm, pas "+pt+" mm)",lung:x.lung,larg:x.larg,pz:x.pz,bordo:"",mat:MAT_FLUTE,role:"accessorio"}); });
+}
 function addMirror(cfg,pieces){
   const f=cfg.front||"piena"; if(f!=="piena") return;
   pieces.filter(x=>x.role==="frontale"&&/^Anta(?! (vetro|curva|pieghevole|a scomparsa))/.test(x.elemento)).forEach(x=>{
@@ -12937,7 +12990,7 @@ function contSync(redraw){
   contStore(); renderContParts();
   if(redraw) drawPreview();
 }
-const CFG_CARRY=LAYOUT_KEYS.concat(FIT_KEYS,["backMode","geom","edgeSeal","mirror","edgeOv"]);
+const CFG_CARRY=LAYOUT_KEYS.concat(FIT_KEYS,["backMode","geom","edgeSeal","mirror","edgeOv","flute","fluteW","fluteP"]);
 function cfgCarry(src){
   const o={}; if(!src) return o;
   CFG_CARRY.forEach(k=>{ const v=src[k];
@@ -20842,6 +20895,7 @@ const AI_SPEECH_LANG={it:"it-IT",ro:"ro-RO",en:"en-GB",fr:"fr-FR",de:"de-DE",pl:
    entra in AI_ENUM nello stesso commit in cui entra nell'interfaccia. */
 const AI_ENUM={
   type:["standard","angolare","scorrevole","scrivania","tavolo","letto","tondo","raccordato","lambriu","boiserie","contur"], lamDir:["v","o"], cShape:["rect","round","arch","scoop"], cOri:["v","o"],
+  led:["top","manual"],
   front:["piena","vetro","shaker","curvo"], support:["zoccolo","piedini","cadru","sospeso"],
   handles:["maniglia","push","gola","raza"], razaCorner:["auto","top","bottom","both"], shelfType:["mobile","fisso"], top:["plin","traverse","none"],
   corner:["sx","dx"], cornerKind:["int","ext"],
@@ -20983,6 +21037,12 @@ function aiSchema(mode){
         drawerH:{type:"string",enum:AI_DRAWH,description:"Metal system side height code (LEGRABOX N/M/K/C/F, TANDEMBOX N/M/K/C/D, Matrix/Hettich/GRASS: the side height in mm, e.g. 101, 94, 90). Leave out to let the engine pick the tallest that the front covers."},
         angL:{type:"number",minimum:45,maximum:135,description:"Left corner angle, 90 = square."},
         angR:{type:"number",minimum:45,maximum:135,description:"Right corner angle, 90 = square."},
+        mirror:{type:"integer",minimum:0,maximum:1,description:"1 = a silvered mirror glued on every plain door (ordered from the glazier, same size as the door). Not on glass, shaker or curved doors."},
+        flute:{type:"integer",minimum:0,maximum:1,description:"1 = fluted (ribbed) plain doors: parallel grooves milled in the face. Door sizes do not change; the cut list gets a machining row. Not on glass, shaker or curved doors."},
+        fluteW:{type:"integer",minimum:3,maximum:40,description:"With flute=1: groove width in mm. Default 12."},
+        fluteP:{type:"integer",minimum:10,maximum:200,description:"With flute=1: pitch (centre to centre of two grooves) in mm. Default 30."},
+        led:{type:"string",enum:AI_ENUM.led,description:"LED strip. top = along the inner width, under the top panel. manual = a strip of ledLen mm (e.g. the width of a wall unit for an under-cabinet strip)."},
+        ledLen:{type:"integer",minimum:1,maximum:20000,description:"With led=\"manual\": strip length in mm."},
         frameW:{type:"integer",minimum:45,maximum:120,description:"Frame width (mm) for front=\"vetro\" or \"shaker\"; default 70."},
         bow:{type:"integer",minimum:0,maximum:200,description:"Curved door camber (mm), only with front=\"curvo\". The cut list gets the developed length, not the chord."},
         rcorner:{type:"integer",minimum:10,maximum:400,description:"Corner radius (mm), only with type=\"raccordato\"."},
@@ -21134,14 +21194,14 @@ async function aiCall(mode,text,imgs){
 const AI_CFG_INT={L:[100,6000],L2:[300,6000],H:[100,3500],P:[100,1200],plinth:[0,400],tram:[0,MAX_TRAM],
   shelves:[0,10],drawers:[0,8],doors:[0,MAX_DOORS],back:[0,1],hang:[0,1],boxes:[0,1],shelfEven:[0,1],
   shelfStep:[60,900],hangGap:[0,3000],drawerFH:[60,900],drawerZone:[0,3000],drawerInset:[0,200],
-  bow:[0,200],frameW:[45,120],rcorner:[10,400],rOpen:[0,800],rDoor:[0,1],liftUpper:[0,1500],rDrawers:[0,8],lamW:[10,300],lamGap:[0,200],rfW:[20,200],rfTarget:[100,1500],rfRows:[1,8],wall2:[0,1],rfInset:[0,1],cR:[0,2000],cRise:[0,2000],cPz:[1,20],cEdge:[0,1],topRailW:[30,400],golaH:[5,200],golaC:[5,200],razaR:[10,300]};
+  bow:[0,200],frameW:[45,120],mirror:[0,1],flute:[0,1],fluteW:[3,40],fluteP:[10,200],ledLen:[1,20000],rcorner:[10,400],rOpen:[0,800],rDoor:[0,1],liftUpper:[0,1500],rDrawers:[0,8],lamW:[10,300],lamGap:[0,200],rfW:[20,200],rfTarget:[100,1500],rfRows:[1,8],wall2:[0,1],rfInset:[0,1],cR:[0,2000],cRise:[0,2000],cPz:[1,20],cEdge:[0,1],topRailW:[30,400],golaH:[5,200],golaC:[5,200],razaR:[10,300]};
 function aiInt(v,lo,hi){ const n=Math.round(parseFloat(v)); return isFinite(n)?Math.max(lo,Math.min(hi,n)):null; }
 function aiNormCfg(raw,warn){
   const out={};
   if(!raw||typeof raw!=="object") return out;
   for(const k in AI_CFG_INT){ if(raw[k]==null) continue;
     const v=aiInt(raw[k],AI_CFG_INT[k][0],AI_CFG_INT[k][1]); if(v!=null) out[k]=v; }
-  for(const k of ["type","front","support","handles","razaCorner","shelfType","corner","cornerKind","drawerSys","drawerDist","drawerPos","top","lamDir","cShape","cOri"]){
+  for(const k of ["led","type","front","support","handles","razaCorner","shelfType","corner","cornerKind","drawerSys","drawerDist","drawerPos","top","lamDir","cShape","cOri"]){
     if(raw[k]==null) continue;
     if(AI_ENUM[k].indexOf(raw[k])>=0) out[k]=raw[k]; else warn.push(`${k}: "${raw[k]}" ?`); }
   if(typeof raw.cHoles==="string"){ const r=EBContour.parseHoles(raw.cHoles); if(r.ok) out.cHoles=raw.cHoles.slice(0,2000); else warn.push("cHoles: ?"); }
@@ -22346,12 +22406,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.147.0"; /* APP_VER-MARKER */
+const APP_VER="5.148.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v344";
+const SW_CACHE="ebanist-v345";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
