@@ -38,7 +38,7 @@ SO LÄUFT EIN AUFTRAG
 4. Sie schicken die Zuschnittliste an den Lieferanten und drucken Etiketten und Montageanleitung für den Monteur
 
 FUNKTIONIERT OFFLINE, IHRE DATEN BLEIBEN IHRE
-Nach dem ersten Start funktioniert alles ohne Netz: Planung, 3D, Zuschnittliste und Dokumente. Kein Konto, keine Werbung, kein Tracking. Die Projekte bleiben auf Ihrem Gerät, und ein vollständiges Backup ist eine einzige Datei, die Sie jederzeit kostenlos exportieren.
+Nach dem ersten Start funktioniert alles ohne Netz: Planung, 3D, Zuschnittliste und Dokumente. Konto mit Synchronisierung optional, keine Werbung, kein Tracking. Die Projekte bleiben auf Ihrem Gerät, und ein vollständiges Backup ist eine einzige Datei, die Sie jederzeit kostenlos exportieren.
 
 KOSTENLOS UND PRO
 Kostenlos, ohne Zeitlimit: 1 Projekt, alle Möbeltypen, 3D mit Teilen und Bohrungen, Zuschnittliste und Angebot auf dem Bildschirm.

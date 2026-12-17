@@ -1,4 +1,4 @@
-Ebanist est une application de conception de meubles sur mesure et de fiche de débit pour ébénistes, menuisiers agenceurs et poseurs de cuisines et de dressings. Vous concevez le meuble sur votre téléphone, directement sur le chantier, et vous obtenez la fiche de débit, les étiquettes des pièces, la fiche de montage et le devis à partir du même modèle, le jour même.
+Ebanist est une application de conception de meubles sur mesure et de fiche de débit pour ébénistes, menuisiers agenceurs et poseurs de cuisines et de dressings. Vous concevez le meuble sur votre téléphone, sur le chantier, et vous obtenez la fiche de débit, les étiquettes des pièces, la fiche de montage et le devis à partir du même modèle, le jour même.
 
 Née dans un vrai atelier de rénovation et d'agencement. Chaque règle de l'application a d'abord été une erreur à éviter sur un vrai chantier.
 
@@ -38,7 +38,7 @@ COMMENT SE PASSE UN CHANTIER
 4. Vous envoyez la fiche de débit au fournisseur et imprimez les étiquettes et la fiche de montage pour le poseur
 
 FONCTIONNE HORS LIGNE, VOS DONNÉES RESTENT À VOUS
-Après le premier lancement, tout marche sans réseau. Pas de compte, pas de publicité, pas de pistage. Les projets restent sur votre appareil, et une sauvegarde complète tient dans un seul fichier que vous exportez quand vous voulez, gratuitement.
+Après le premier lancement, tout marche sans réseau. Compte facultatif (synchronisation), pas de publicité, pas de pistage. Les projets restent sur votre appareil, et une sauvegarde complète tient dans un seul fichier que vous exportez quand vous voulez, gratuitement.
 
 GRATUIT ET PRO
 Gratuit, sans limite de durée : 1 projet, tous les types de meubles, la 3D avec pièces et perçages, la fiche de débit et le devis à l'écran.
