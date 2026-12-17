@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.154.0", date: "2026-12-17", t: {
+      en: { title: "Safer import, offline badge", items: ["Importing a project file is now checked first, and a file without material no longer breaks the list.", "A clear «Offline» badge shows what is saved on the device and what waits to sync, with a quick backup button."] },
+      ro: { title: "Import mai sigur, insignă offline", items: ["Fișierul de proiect importat e verificat întâi, iar un fișier fără material nu mai blochează lista.", "O insignă clară «Fără semnal» arată ce e salvat pe dispozitiv și ce așteaptă sincronizarea, cu buton de copie rapidă."] },
+      it: { title: "Import più sicuro, indicatore offline", items: ["Il file di progetto importato viene prima controllato e un file senza materiale non blocca più la lista.", "Un indicatore «Senza rete» mostra cosa è salvato sul dispositivo e cosa attende la sincronizzazione, con copia rapida."] },
+      fr: { title: "Import plus sûr, badge hors ligne", items: ["Le fichier de projet importé est d’abord vérifié, et un fichier sans matériau ne bloque plus la liste.", "Un badge «Hors ligne» indique ce qui est enregistré sur l’appareil et ce qui attend la synchronisation, avec copie rapide."] },
+      de: { title: "Sicherer Import, Offline-Abzeichen", items: ["Importierte Projektdateien werden zuerst geprüft, und eine Datei ohne Material blockiert die Liste nicht mehr.", "Ein „Offline“-Abzeichen zeigt, was auf dem Gerät gespeichert ist und was auf die Synchronisierung wartet, mit Schnell-Sicherung."] },
+      pl: { title: "Bezpieczniejszy import, plakietka offline", items: ["Importowany plik projektu jest najpierw sprawdzany, a plik bez materiału nie blokuje już listy.", "Plakietka «Brak sieci» pokazuje, co zapisano na urządzeniu i co czeka na synchronizację, z szybką kopią."] },
+      es: { title: "Importación más segura, insignia sin conexión", items: ["El archivo de proyecto importado se comprueba primero y un archivo sin material ya no bloquea la lista.", "Una insignia «Sin conexión» muestra qué está guardado y qué espera sincronizar, con copia rápida."] }
+    } },
     { v: "5.153.0", date: "2026-12-17", t: {
       en: { title: "Faster CSV / TSV import", items: ["**Import** now opens a check screen: pick which column is length, width, quantity, edge band and material, and see a preview with the rejected rows.", "Decimal comma or dot, quotes and tab or semicolon files are understood; invalid rows are listed and never imported.", "Import into the current project or a new one (the free plan still allows one project: you get a clear message)."] },
       ro: { title: "Import CSV / TSV mai rapid", items: ["**Importă** deschide acum un ecran de verificare: alegi ce coloană e lungimea, lățimea, cantitatea, cantul și materialul și vezi o previzualizare cu rândurile respinse.", "Virgula sau punctul zecimal, ghilimelele și fișierele cu tab sau punct și virgulă sunt înțelese; rândurile invalide sunt listate și nu se importă.", "Imporți în proiectul curent sau într-unul nou (planul gratuit permite în continuare un proiect: primești un mesaj clar)."] },

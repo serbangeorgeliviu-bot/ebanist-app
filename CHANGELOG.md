@@ -3,6 +3,13 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.154.0 — 17 decembrie 2026
+
+**Import JSON verificat, indicator «fără semnal» (D-235).**
+- Proiectul JSON din afară trece prin `EBImport.sanitizeProject` înainte de `state`: chei de prototip scoase, cote nenumerice/absurde refuzate, câmpuri-șir mereu prezente (un fișier fără `materiale` bloca randarea listei). Cotele valide rămân neatinse. Backup-ul propriu nu trece pe aici.
+- Chip «Fără semnal» (`ebanist-offline.js`) numai offline: ce e salvat local, câte proiecte așteaptă sincronizarea (cu cont), avertisment dacă salvarea locală cade, copie rapidă JSON.
+- **Test:** `cd test && node --test import.test.js offline.test.js`.
+
 ## 5.153.0 — 17 decembrie 2026
 
 **Import rapid CSV/TSV cu mapare de coloane (D-234).** «Importă» acceptă acum și `.tsv`/`.txt`; fișierul nu mai creează direct un proiect, ci deschide o foaie de verificare.
