@@ -32,9 +32,22 @@
   var BK = "backups";
 
   var dbp = null;          // Promise<IDBDatabase> | null
-  var broken = false;      // IndexedDB assente o rotta: si lavora senza
+  var broken = false;      // IndexedDB assente o rotta: si lavora senza (per ora)
+  var fatal = false;       // assente del tutto: inutile riprovare
+  var brokenAt = 0;        // quando e stata dichiarata rotta
   var timeouts = 0;        // aperture andate a vuoto per lentezza, non per guasto
   var MAX_TIMEOUTS = 3;
+  /* D-236: «rotta» non e per sempre. Un telefono lento, una scheda che teneva il
+     database o un'apertura caduta nel momento sbagliato non devono spegnere il
+     salvataggio durevole fino al prossimo ricaricamento: dopo RETRY_MS la prima
+     operazione riprova a riaprire. Solo l'assenza di IndexedDB e definitiva. */
+  var RETRY_MS = 30000;
+  function revive() {
+    if (!broken) return true;
+    if (fatal || Date.now() - brokenAt < RETRY_MS) return false;
+    broken = false; timeouts = 0; dbp = null;
+    return true;
+  }
 
   function open() {
     if (dbp) return dbp;
@@ -68,14 +81,15 @@
          prossima operazione. Dopo MAX_TIMEOUTS di fila si considera rotta
          (navigazione privata: open() non risponde mai). */
       if (e && e.message === "idb-timeout" && ++timeouts < MAX_TIMEOUTS) throw e;
-      broken = true;
+      broken = true; brokenAt = Date.now();
+      fatal = !!(e && e.message === "no-indexeddb");
       throw e;
     });
     return dbp;
   }
 
   function tx(store, mode, fn) {
-    if (broken) return Promise.reject(new Error("idb-unavailable"));
+    if (!revive()) return Promise.reject(new Error("idb-unavailable"));
     return open().then(function (db) {
       return new Promise(function (res, rej) {
         var t, s;
@@ -83,6 +97,7 @@
         catch (e) { rej(e); return; }
         var rq = fn(s);
         t.oncomplete = function () { res(rq ? rq.result : undefined); };
+        /* la plin (QuotaExceededError) l'errore arriva com'e: chi chiama distingue «piena» da «lenta» con isQuota */
         t.onabort = t.onerror = function () { rej(t.error || new Error("idb-tx")); };
       });
     });
@@ -95,6 +110,8 @@
       return open().then(function () { return true; }, function () { return false; });
     },
     available: function () { return !broken; },
+    /* il disco/quota e pieno: riprovare subito non serve, serve spazio o un backup */
+    isQuota: function (e) { return !!e && (e.name === "QuotaExceededError" || e.code === 22 || /quota/i.test(String(e.message || ""))); },
 
     get: function (key) { return tx(KV, "readonly", function (s) { return s.get(key); }); },
     set: function (key, val) { return tx(KV, "readwrite", function (s) { return s.put(val, key); }); },

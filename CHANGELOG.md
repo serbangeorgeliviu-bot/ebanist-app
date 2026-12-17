@@ -3,6 +3,14 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.154.1 — 17 decembrie 2026
+
+**Import mai sigur, stocare mai rezistentă, mesaje traduse (D-231).** Rezultat al unui audit tehnic și de securitate, verificat punct cu punct pe cod.
+- **Import (XSS), completează 5.154.0:** `EBImport.sanitizeProject` rămâne pe proiectul JSON; în plus `app/ebanist-sanitize.js` (pur) curăță datele externe la graniță: proiect importat, restaurare backup, proiect sau setări primite de la server. Șirurile suspecte de HTML/atribute sunt neutralizate, numerele pieselor trebuie să fie finite, imaginile (`sig`, logo, poze) numai `data:image/png|jpeg|webp|gif;base64`, cheile `__proto__`/`constructor` se elimină. Datele normale rămân identice (testat pe proiectele demo și pe un proiect real). În `index.html` au primit `esc()` valorile numerice și id-urile interpolate în atribute.
+- **Stocare:** `EBStore` nu mai rămâne «stricat» definitiv după timeout-uri IndexedDB; reîncearcă după 30 s. `EBStore.isQuota` recunoaște `QuotaExceededError`; scrierea în IndexedDB reîncearcă de 3 ori (2/5/15 s), în afară de cota plină.
+- **Traduceri:** mesajele fixe din `validateLayout`/`validateFit` (șase întregi și nouă cozi după etichetă) apar în limba aleasă. Cele cu numere în mijloc rămân în română.
+- **Teste:** `sanitize.test.js`, `store-retry.test.js`, `layout-i18n.test.js`.
+
 ## 5.154.0 — 17 decembrie 2026
 
 **Import JSON verificat, indicator «fără semnal» (D-235).**

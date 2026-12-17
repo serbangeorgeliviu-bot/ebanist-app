@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.154.1", date: "2026-12-17", t: {
+      en: { title: "Safer imports, clearer messages", items: ["Opening a project, a backup or data synced from another device now checks the file first: broken or hostile content is neutralised instead of being shown. Some layout-check messages now appear in your language."] },
+      ro: { title: "Importuri mai sigure, mesaje mai clare", items: ["La deschiderea unui proiect, a unui backup sau a datelor sincronizate de pe alt dispozitiv, fișierul e verificat întâi: conținutul stricat sau rău intenționat e neutralizat, nu afișat. Unele mesaje ale verificării de dimensiuni apar acum în limba ta."] },
+      it: { title: "Importazioni più sicure, messaggi più chiari", items: ["Aprendo un progetto, un backup o dati sincronizzati da un altro dispositivo, il file viene prima controllato: il contenuto danneggiato o ostile è neutralizzato, non mostrato. Alcuni messaggi del controllo delle quote ora appaiono nella tua lingua."] },
+      fr: { title: "Imports plus sûrs, messages plus clairs", items: ["À l'ouverture d'un projet, d'une sauvegarde ou de données synchronisées depuis un autre appareil, le fichier est d'abord vérifié : le contenu corrompu ou hostile est neutralisé au lieu d'être affiché. Certains messages du contrôle des cotes apparaissent maintenant dans votre langue."] },
+      de: { title: "Sicherere Importe, klarere Meldungen", items: ["Beim Öffnen eines Projekts, einer Sicherung oder von auf einem anderen Gerät synchronisierten Daten wird die Datei zuerst geprüft: defekter oder schädlicher Inhalt wird entschärft statt angezeigt. Einige Meldungen der Maßprüfung erscheinen jetzt in Ihrer Sprache."] },
+      pl: { title: "Bezpieczniejszy import, jaśniejsze komunikaty", items: ["Przy otwieraniu projektu, kopii zapasowej lub danych zsynchronizowanych z innego urządzenia plik jest najpierw sprawdzany: uszkodzona lub złośliwa zawartość jest neutralizowana zamiast wyświetlana. Niektóre komunikaty kontroli wymiarów pojawiają się teraz w Twoim języku."] },
+      es: { title: "Importaciones más seguras, mensajes más claros", items: ["Al abrir un proyecto, una copia de seguridad o datos sincronizados desde otro dispositivo, el archivo se comprueba primero: el contenido dañado u hostil se neutraliza en lugar de mostrarse. Algunos mensajes de la comprobación de medidas aparecen ahora en tu idioma."] }
+    } },
     { v: "5.154.0", date: "2026-12-17", t: {
       en: { title: "Safer import, offline badge", items: ["Importing a project file is now checked first, and a file without material no longer breaks the list.", "A clear «Offline» badge shows what is saved on the device and what waits to sync, with a quick backup button."] },
       ro: { title: "Import mai sigur, insignă offline", items: ["Fișierul de proiect importat e verificat întâi, iar un fișier fără material nu mai blochează lista.", "O insignă clară «Fără semnal» arată ce e salvat pe dispozitiv și ce așteaptă sincronizarea, cu buton de copie rapidă."] },

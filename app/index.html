@@ -3608,6 +3608,7 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
      script classici e SINCRONI, prima del corpo dell'app: `loadState()`
      gira alla prima riga dello script che segue e deve gia trovarli. -->
 <script src="./ebanist-store.js"></script>
+<script src="./ebanist-sanitize.js"></script>
 <script src="./config/billing.js"></script>
 <script src="./ebanist-license.js"></script>
 <script src="./ebanist-funnel.js"></script>
@@ -5810,12 +5811,16 @@ function persist(){
   scheduleAutoBackup();
   if(typeof scheduleSync==="function") scheduleSync();
 }
+var idbFails=0;
 function idbFlush(){
   idbTimer=null; idbPending=false;
   return EBStore.set("state",{savedAt:Date.now(),state:state}).then(()=>{
-    idbOk=true; storageOkAgain();
-  },()=>{
+    idbFails=0; idbOk=true; storageOkAgain();
+  },(e)=>{
     idbOk=false; storageMaybeAlarm();
+    /* D-236: un eșec trecător (telefon lent, altă filă care ține baza) nu oprește salvarea durevolă până la reîncărcare:
+       reîncercare cu pauză crescătoare. La disc plin (QuotaExceededError) n-are rost: alarma de mai sus cere spațiu sau backup. */
+    if(!EBStore.isQuota(e)&&idbFails<3&&!idbTimer) idbTimer=setTimeout(idbFlush,[2000,5000,15000][idbFails++]);
   });
 }
 function storageMaybeAlarm(){
@@ -7118,9 +7123,9 @@ function renderList(){
       const shortMat=matLabelUI(x.materiale).replace(/Truciolare Bilaminato/i,"Bilam.");
       r.innerHTML=`
         <button class="pc-check${x.done?" on":""}" data-chk role="checkbox" aria-checked="${x.done?"true":"false"}" aria-label="${esc(String(x.elemento||x.name||""))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></button>
-        <div class="pc-dim">${x.lung}<i>×</i>${x.larg}${angTag(x)}${(cd=>cd.d?`<div style="font-size:11px;font-weight:600;color:var(--red,#c33);letter-spacing:0">✂ ${fmtMm(cd.L)}×${fmtMm(cd.W)}</div>`:"")(cutLW(x))}</div>
+        <div class="pc-dim">${esc(x.lung)}<i>×</i>${esc(x.larg)}${angTag(x)}${(cd=>cd.d?`<div style="font-size:11px;font-weight:600;color:var(--red,#c33);letter-spacing:0">✂ ${fmtMm(cd.L)}×${fmtMm(cd.W)}</div>`:"")(cutLW(x))}</div>
         <div class="pc-info"><div class="pc-el">${esc(elName(x.elemento))}${scList(x).length?` <span style="color:var(--red,#c33);font-size:11px">✂ ${esc(scTxt(x))}</span>`:""}</div><div class="pc-mat">${esc(shortMat)}</div>${jointTag(x)}${curveTag(x)}</div>
-        <div class="pc-right"><div class="pc-pz">×${x.pz}</div><div class="pc-bordo">${/[12][LC]/i.test(x.bordo||"")?`<span class="pc-edge" title="${esc(x.bordo)}">${edgeSvg(x.bordo,30)}</span>`:""}${x.grain?"↕ ":""}${esc(x.bordo||"—")}</div></div>${hasCfg&&x.role&&x.role!=="accessorio"?`<button class="pc-ops" data-ops title="${esc(t("listHoles"))}" aria-label="${esc(t("listHoles"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="1.5"/><circle cx="8" cy="9" r="1.6"/><circle cx="16" cy="9" r="1.6"/><circle cx="8" cy="15" r="1.6"/><circle cx="16" cy="15" r="2.6"/></svg></button>`:""}`;
+        <div class="pc-right"><div class="pc-pz">×${esc(x.pz)}</div><div class="pc-bordo">${/[12][LC]/i.test(x.bordo||"")?`<span class="pc-edge" title="${esc(x.bordo)}">${edgeSvg(x.bordo,30)}</span>`:""}${x.grain?"↕ ":""}${esc(x.bordo||"—")}</div></div>${hasCfg&&x.role&&x.role!=="accessorio"?`<button class="pc-ops" data-ops title="${esc(t("listHoles"))}" aria-label="${esc(t("listHoles"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="1.5"/><circle cx="8" cy="9" r="1.6"/><circle cx="16" cy="9" r="1.6"/><circle cx="8" cy="15" r="1.6"/><circle cx="16" cy="15" r="2.6"/></svg></button>`:""}`;
       r.querySelector("[data-chk]").addEventListener("click",e=>{
         e.stopPropagation(); x.done=x.done?0:1; persist(); renderList();
       });
@@ -8267,6 +8272,11 @@ $("csvBody").addEventListener("input",e=>{ if(e.target.id==="csvNewName") CSVI.n
    dentro IndexedDB. Una strada sola, cosi non ci sono due modi diversi di
    sovrascrivere i progetti. */
 function doRestore(o){
+  /* D-236: un singur punct de intrare pentru orice backup (fișier sau copie automată): se igienizează înainte de a atinge starea */
+  const clean=EBSanitize.backup(o);
+  if(!clean||!clean.value){ toast(t("invalidFile")); return; }
+  if(clean.dropped) console.warn("restore: "+clean.dropped+" rânduri fără cote valide au fost omise");
+  o=clean.value;
   svPhRestore(o.photos);
   snapUndo();
   state.projects=o.state.projects;
@@ -8292,9 +8302,13 @@ function importJson(txt){
     const sr=EBImport.sanitizeProject(o); if(!sr.ok) throw 0;
     o=sr.project;
     if(!gateNewProject()) return;
-    o.id=uid(); o.pieces.forEach(x=>x.id=uid()); delete o.demo;
-    svPhRestore(o.svPhotos); delete o.svPhotos;
-    state.projects.unshift(o); state.activeId=o.id;
+    /* D-236: un fișier venit de la altcineva nu intră în stare așa cum e: cotele sunt numere, imaginile sunt imagini, textul nu poate deschide un tag */
+    const clean=EBSanitize.project(o);
+    if(!clean.value||(o.pieces.length&&!clean.value.pieces.length)) throw 0;
+    const q=clean.value;
+    q.id=uid(); q.pieces.forEach(x=>x.id=uid()); delete q.demo;
+    svPhRestore(q.svPhotos); delete q.svPhotos;
+    state.projects.unshift(q); state.activeId=q.id;
     persist(); setView("list"); toast(t("imported"));
   } else throw 0;
 }
@@ -12957,7 +12971,7 @@ function offerPrint(p,o){
     <div class="pr-sum" style="text-align:right">${esc(t("qNet"))}: <b>€ ${fmt(o.net)}</b><br>${esc(t("qVat"))} ${o.iva}%: <b>€ ${fmt(o.vat)}</b><br>
     <span style="font-size:13pt">${esc(t("qTotal"))}: <b>€ ${fmt(o.total)}</b></span></div>
     <div style="margin-top:18px;display:flex;justify-content:flex-end"><div style="text-align:center;font-size:9.5pt">
-      <img alt="" src="${o.sig}" style="height:70px;display:block;margin:0 auto 2px;border-bottom:1px solid #333">
+      <img alt="" src="${esc(o.sig)}" style="height:70px;display:block;margin:0 auto 2px;border-bottom:1px solid #333">
       ${esc(t("cmSignedBy").replace("{c}",o.client).replace("{d}",d.toLocaleString()))}</div></div>
     <div class="pr-foot"><span>${esc(t("qValidity"))}</span><span>Ebanist · ${esc(prCoName())}</span></div>`;
   printOut();
@@ -16807,7 +16821,7 @@ function renderStock(){
     for(const r of byMat[mat].sort((a,b)=>b.L*b.W-a.L*a.W)){
       const row=document.createElement("div"); row.className="strow";
       row.innerHTML=`<b>${r.L}×${r.W}</b><span>×${r.n}</span>
-        <button class="iconbtn" data-del="${r.id}" title="${esc(t("deletePiece"))}" aria-label="${esc(t("deletePiece"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>`;
+        <button class="iconbtn" data-del="${esc(r.id)}" title="${esc(t("deletePiece"))}" aria-label="${esc(t("deletePiece"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>`;
       row.querySelector("[data-del]").addEventListener("click",()=>{
         state.stock=state.stock.filter(x=>x.id!==r.id); persist(); renderStock(); renderNest();
       });
@@ -17969,7 +17983,7 @@ function prLogo(){ const S=state.settings;
      cel care primește comanda și el o dă mai departe clientului. */
   if(atelierMode()&&OrderRail.cfg&&OrderRail.cfg.logo)
     return `<img alt="" src="${esc(OrderRail.cfg.logo)}" style="height:34px;display:block;margin-left:auto;margin-bottom:4px">`;
-  return S.logo?`<img alt="" src="${S.logo}" style="height:34px;display:block;margin-left:auto;margin-bottom:4px">`:""; }
+  return S.logo?`<img alt="" src="${esc(S.logo)}" style="height:34px;display:block;margin-left:auto;margin-bottom:4px">`:""; }
 /* Numele care apare pe documente. Tot al atelierului în mod atelier. */
 function prCoName(){
   if(atelierMode()&&OrderRail.cfg&&OrderRail.cfg.name) return OrderRail.cfg.name;
@@ -18021,7 +18035,7 @@ function hwFitCtx(cfg,built0){
    poze: ale producătorilor au drepturi de autor. Poza stă în articol (settings.hwAdd / matAdd), 240 px JPEG ≈ 10 KB. */
 const CAT_PH_MAX=360;
 function catPhotoRow(kind,id,img){
-  return `<div class="cat-ph">${img?`<img src="${img}" alt="" width="56" height="56">`:""}
+  return `<div class="cat-ph">${img?`<img src="${esc(img)}" alt="" width="56" height="56">`:""}
     <label class="btn sm">${esc(t("hwOwnPhoto"))}<input type="file" accept="image/*" class="catPhIn" data-kind="${kind}" data-id="${id}" hidden></label>
     ${img?`<button class="iconbtn danger catPhDel" data-kind="${kind}" data-id="${id}" title="${esc(t("hwOwnPhotoDel"))}" aria-label="${esc(t("hwOwnPhotoDel"))}">✕</button>`:""}</div>`;
 }
@@ -18095,7 +18109,7 @@ function renderCatalog(){
     const eff=matById(m.id), hid=matHidden(m), custom=!!m.custom;
     return `<div class="cat-mat${hid?" off":""}">
       <div class="cat-mat-h">
-        ${custom?`<input class="catMatName" data-mid="${m.id}" value="${esc(eff.label)}" style="flex:1">`
+        ${custom?`<input class="catMatName" data-mid="${esc(m.id)}" value="${esc(eff.label)}" style="flex:1">`
                 :`<span style="flex:1;font-size:13.5px">${esc(eff.label)}</span>`}
         ${eff.coloreVerificato?"":`<span class="mp-unv" title="${esc(t("colUnverified"))}"></span>`}
         ${m.noEdge?`<span class="mini" style="color:#b8860b">${esc(t("noEdgeTag"))}</span>`:""}
@@ -18107,15 +18121,15 @@ function renderCatalog(){
             :'<path d="M3 3l18 18M10.6 10.6A3 3 0 0 0 12 15a3 3 0 0 0 2.4-1.2M9.9 4.24A9.1 9.1 0 0 1 12 4c6 0 10 7 10 7a17 17 0 0 1-3.1 3.9M6.6 6.6A17 17 0 0 0 2 11s4 7 10 7a9.7 9.7 0 0 0 3.4-.6"/>'}</svg></button>
       </div>
       <div class="cat-mat-r">
-        <input class="catMatCode" data-mid="${m.id}" placeholder="${esc(t("catArt"))}" value="${esc(eff.codice||"")}">
-        <input class="catMatDecor" data-mid="${m.id}" placeholder="${esc(t("decorPh"))}" value="${esc(eff.decor||"")}">
-        <input class="catMatPrice" data-mid="${m.id}" type="number" step="0.01" inputmode="decimal" value="${eff.price}" title="€/m²">
+        <input class="catMatCode" data-mid="${esc(m.id)}" placeholder="${esc(t("catArt"))}" value="${esc(eff.codice||"")}">
+        <input class="catMatDecor" data-mid="${esc(m.id)}" placeholder="${esc(t("decorPh"))}" value="${esc(eff.decor||"")}">
+        <input class="catMatPrice" data-mid="${esc(m.id)}" type="number" step="0.01" inputmode="decimal" value="${esc(eff.price)}" title="€/m²">
       </div>
       ${catPhotoRow("mat",m.id,itemPhoto("mat",m.id))}
       <div class="cat-mat-r3">
-        <input class="catMatTh" data-mid="${m.id}" type="number" inputmode="numeric" value="${eff.th}" ${custom?"":"disabled"} title="${esc(t("fThickness"))}">
-        <input class="catMatPw" data-mid="${m.id}" type="number" inputmode="numeric" value="${eff.pw||state.settings.panelL}" title="L">
-        <input class="catMatPh" data-mid="${m.id}" type="number" inputmode="numeric" value="${eff.ph||state.settings.panelW}" title="l">
+        <input class="catMatTh" data-mid="${esc(m.id)}" type="number" inputmode="numeric" value="${esc(eff.th)}" ${custom?"":"disabled"} title="${esc(t("fThickness"))}">
+        <input class="catMatPw" data-mid="${esc(m.id)}" type="number" inputmode="numeric" value="${esc(eff.pw||state.settings.panelL)}" title="L">
+        <input class="catMatPh" data-mid="${esc(m.id)}" type="number" inputmode="numeric" value="${esc(eff.ph||state.settings.panelW)}" title="l">
       </div>
     </div>`;
   }).join("")+(catShown.length<catAll.length?`<button class="btn sm" id="btnMatAll" style="margin-top:2px">${esc(t("catMatMore").replace("{n}",catAll.length))}</button> `:"")+`<button class="btn" id="btnMatAdd" style="margin-top:6px">＋ ${esc(t("matAdd"))}</button>`;
@@ -19449,7 +19463,7 @@ function renderFrames(RL){
       const first=(fr.through||[])[k]!=="second", a=j.corner.split("/");
       return `<button class="chip sm on" data-fi="${fi}" data-jt="${k}">${esc(ts("wtJoint").replace("{a}",a[0]).replace("{b}",a[1]))}: ${esc(ts("wtPasses").replace("{n}",first?a[0]:a[1]))}</button>`; }).join(""):"";
     const floor=(fr.floor||[]).map((q,qi)=>`<div class="bf-fl" data-fi="${fi}" data-qi="${qi}" style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;margin:4px 0">
-      <select data-f="wall">${walls.map((w,i)=>`<option value="${w.id}"${q.wall===w.id?" selected":""}>${esc(ts("svWall"))} ${i+1}</option>`).join("")}</select>
+      <select data-f="wall">${walls.map((w,i)=>`<option value="${esc(w.id)}"${q.wall===w.id?" selected":""}>${esc(ts("svWall"))} ${i+1}</option>`).join("")}</select>
       <input data-f="x" type="number" inputmode="numeric" placeholder="x" value="${q.x==null?"":q.x}">
       <input data-f="z" type="number" inputmode="decimal" step="0.5" placeholder="z" value="${q.z==null?"":q.z}">
       <button class="iconbtn" data-del="1" aria-label="x">✕</button></div>`).join("");
@@ -19523,7 +19537,7 @@ function renderRoomList(RL){
     h+=`<div class="rm-row" data-n="${esc(n)}">
       <div class="rm-name">${esc(n)}</div>
       <select class="rm-wall"><option value="">—</option>${
-        sv.walls.map((w,i)=>`<option value="${w.id}"${pl.wall===w.id?" selected":""}>${esc(ts("svWall"))} ${i+1}</option>`).join("")}</select>
+        sv.walls.map((w,i)=>`<option value="${esc(w.id)}"${pl.wall===w.id?" selected":""}>${esc(ts("svWall"))} ${i+1}</option>`).join("")}</select>
       <input class="rm-from" type="number" inputmode="numeric" value="${pl.wall?Math.round(+pl.from||0):""}" placeholder="mm">
     </div>`;
   });
@@ -19560,16 +19574,16 @@ function renderSurveyWalls(){
     c.className="card"; c.style.padding="10px"; c.style.marginBottom="8px";
     c.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
         <b style="font-family:var(--font-disp);letter-spacing:.5px">${ts("svWall")} ${i+1}</b>
-        <button class="iconbtn danger" data-del="${w.id}" aria-label="x">
+        <button class="iconbtn danger" data-del="${esc(w.id)}" aria-label="x">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
         </button>
       </div>
       <div class="f3">
-        <div class="f"><label for="${w.id}">${ts("svLen")}</label><input type="number" inputmode="numeric" data-k="len" data-id="${w.id}" value="${w.len!=null?w.len:""}"></div>
+        <div class="f"><label for="${esc(w.id)}">${ts("svLen")}</label><input type="number" inputmode="numeric" data-k="len" data-id="${esc(w.id)}" value="${esc(w.len!=null?w.len:"")}"></div>
         <div class="f"><label>${ts("svAngle")}</label>
-          <div style="display:flex;gap:6px"><input type="number" inputmode="decimal" step="0.5" data-k="angle" data-id="${w.id}" value="${w.angle!=null?w.angle:""}" style="min-width:0;flex:1">
+          <div style="display:flex;gap:6px"><input type="number" inputmode="decimal" step="0.5" data-k="angle" data-id="${esc(w.id)}" value="${esc(w.angle!=null?w.angle:"")}" style="min-width:0;flex:1">
           <button class="sel-btn" data-flip="${w.id}" title="${esc(ts("svFlipHint"))}" style="flex:none;width:40px">⟲</button></div></div>
-        <div class="f"><label for="${w.id}">${ts("svBow")}</label><input type="number" inputmode="numeric" data-k="bow" data-id="${w.id}" value="${w.bow!=null?w.bow:""}"></div>
+        <div class="f"><label for="${esc(w.id)}">${ts("svBow")}</label><input type="number" inputmode="numeric" data-k="bow" data-id="${esc(w.id)}" value="${esc(w.bow!=null?w.bow:"")}"></div>
       </div>${svPhWidget("wall",w.id)}`;
     box.appendChild(c);
   });
@@ -19628,24 +19642,24 @@ function renderSurveyObstacles(){
     const c=document.createElement("div");
     c.className="card"; c.style.padding="10px"; c.style.marginBottom="8px";
     c.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-        <select data-k="type" data-id="${o.id}" style="flex:1;margin-right:8px">
+        <select data-k="type" data-id="${esc(o.id)}" style="flex:1;margin-right:8px">
           ${OBST_TYPES.map(tk=>`<option value="${tk}"${o.type===tk?" selected":""}>${obstLabel(tk)}</option>`).join("")}
         </select>
-        <button class="iconbtn danger" data-del="${o.id}" aria-label="x">
+        <button class="iconbtn danger" data-del="${esc(o.id)}" aria-label="x">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
         </button>
       </div>
       <div class="f2">
-        <div class="f"><label for="${o.id}">${ts("svOnWall")}</label><select data-k="wall" data-id="${o.id}">
+        <div class="f"><label for="${esc(o.id)}">${ts("svOnWall")}</label><select data-k="wall" data-id="${esc(o.id)}">
           <option value="">—</option>
-          ${wallOpts.map(w=>`<option value="${w.id}"${o.wall===w.id?" selected":""}>${w.label}</option>`).join("")}
+          ${wallOpts.map(w=>`<option value="${esc(w.id)}"${o.wall===w.id?" selected":""}>${w.label}</option>`).join("")}
         </select></div>
-        <div class="f"><label for="${o.id}">${ts("svFromCorner")}</label><input type="number" inputmode="numeric" data-k="fromCorner" data-id="${o.id}" value="${o.fromCorner!=null?o.fromCorner:""}"></div>
+        <div class="f"><label for="${esc(o.id)}">${ts("svFromCorner")}</label><input type="number" inputmode="numeric" data-k="fromCorner" data-id="${esc(o.id)}" value="${esc(o.fromCorner!=null?o.fromCorner:"")}"></div>
       </div>
       <div class="f3">
-        <div class="f"><label for="${o.id}">${ts("svFromFloor")}</label><input type="number" inputmode="numeric" data-k="fromFloor" data-id="${o.id}" value="${o.fromFloor!=null?o.fromFloor:""}"></div>
-        <div class="f"><label for="${o.id}">${ts("svW")}</label><input type="number" inputmode="numeric" data-k="w" data-id="${o.id}" value="${o.w!=null?o.w:""}"></div>
-        <div class="f"><label for="${o.id}">${ts("svH")}</label><input type="number" inputmode="numeric" data-k="h" data-id="${o.id}" value="${o.h!=null?o.h:""}"></div>
+        <div class="f"><label for="${esc(o.id)}">${ts("svFromFloor")}</label><input type="number" inputmode="numeric" data-k="fromFloor" data-id="${esc(o.id)}" value="${esc(o.fromFloor!=null?o.fromFloor:"")}"></div>
+        <div class="f"><label for="${esc(o.id)}">${ts("svW")}</label><input type="number" inputmode="numeric" data-k="w" data-id="${esc(o.id)}" value="${esc(o.w!=null?o.w:"")}"></div>
+        <div class="f"><label for="${esc(o.id)}">${ts("svH")}</label><input type="number" inputmode="numeric" data-k="h" data-id="${esc(o.id)}" value="${esc(o.h!=null?o.h:"")}"></div>
       </div>${svPhWidget("obst",o.id)}`;
     box.appendChild(c);
   });
@@ -19771,11 +19785,11 @@ function renderSurveyDiags(){
     const r=EBSurvey.diagonal(sv.walls,d);
     const read=r?`${esc(ts("svDiagPlan").replace("{p}",Math.round(r.plan)))}${r.delta!=null?` · <b class="${Math.abs(r.delta)>10?"danger":""}">${sgn(r.delta)} mm</b>`:""}`:"—";
     const c=document.createElement("div"); c.className="card"; c.style.cssText="padding:10px;margin-bottom:8px";
-    c.innerHTML=`<div class="f3"><div class="f"><label for="${d.id}">${esc(ts("svDiagA"))}</label><select data-dk="a" data-id="${d.id}">${opts(d.a)}</select></div>
-      <div class="f"><label for="${d.id}">${esc(ts("svDiagB"))}</label><select data-dk="b" data-id="${d.id}">${opts(d.b)}</select></div>
-      <div class="f"><label for="${d.id}">${esc(ts("svDiagLen"))}</label><input type="number" inputmode="numeric" data-dk="len" data-id="${d.id}" value="${d.len!=null?d.len:""}"></div></div>
+    c.innerHTML=`<div class="f3"><div class="f"><label for="${esc(d.id)}">${esc(ts("svDiagA"))}</label><select data-dk="a" data-id="${esc(d.id)}">${opts(d.a)}</select></div>
+      <div class="f"><label for="${esc(d.id)}">${esc(ts("svDiagB"))}</label><select data-dk="b" data-id="${esc(d.id)}">${opts(d.b)}</select></div>
+      <div class="f"><label for="${esc(d.id)}">${esc(ts("svDiagLen"))}</label><input type="number" inputmode="numeric" data-dk="len" data-id="${esc(d.id)}" value="${esc(d.len!=null?d.len:"")}"></div></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px"><span class="mini" data-read>${read}</span>
-      <button class="iconbtn danger" data-ddel="${d.id}" aria-label="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button></div>`;
+      <button class="iconbtn danger" data-ddel="${esc(d.id)}" aria-label="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button></div>`;
     box.appendChild(c);
   });
   box.querySelectorAll("[data-dk]").forEach(el=>el.addEventListener(el.tagName==="SELECT"?"change":"input",()=>{
@@ -20257,7 +20271,7 @@ async function syncSettings(){
         const rs=JSON.stringify(remote.data);
         if(rs!==snap){
           if(meta.lastSyncedSnapshot&&meta.lastSyncedSnapshot!==snap) toast(ta("syncConflict"));
-          state.settings=EBSuppliers.keepPrivate(Object.assign({},defaultState().settings,remote.data.settings||{},{lang:state.lang}),state.settings);
+          state.settings=EBSuppliers.keepPrivate(Object.assign({},defaultState().settings,EBSanitize.settings(remote.data.settings||{}),{lang:state.lang}),state.settings);
           if(Array.isArray(remote.data.stock)) state.stock=remote.data.stock;
         }
         saveSetMeta({lastSyncedSnapshot:rs,updatedAt:remote.updated_at,lastRemoteUpdatedAt:remote.updated_at});
@@ -20277,6 +20291,7 @@ async function syncSettings(){
 
 function applyRemoteProject(data){
   if(!data||!data.id) return;
+  { const rc=EBSanitize.project(data); if(!rc.value) return; data=rc.value; }
   const idx=state.projects.findIndex(x=>x.id===data.id);
   if(idx>=0) state.projects[idx]=data; else state.projects.push(data);
   persist(); render();
@@ -20284,6 +20299,10 @@ function applyRemoteProject(data){
 
 /* preia un rând de pe server; dacă și local s-a modificat de la ultima sincronizare, versiunea locală rămâne ca „copie de conflict" (proiect nou, care se urcă la rândul lui) */
 function takeRemote(local,remote,conflict){
+  /* D-236: datele de pe server (inclusiv proiectele partajate, scrise de alți oameni) se igienizează la intrare */
+  const rc=remote&&remote.data?EBSanitize.project(remote.data):null;
+  if(!rc||!rc.value) return;
+  remote=Object.assign({},remote,{data:rc.value});
   if(conflict!==false&&local){
     const copy=EBSync.conflictCopy(local,uid(),ta("syncCopyWord")+" "+new Date().toTimeString().slice(0,5));
     state.projects.push(copy);
@@ -22201,7 +22220,7 @@ async function aiShrink(file){
 function aiRenderThumbs(mode){
   const box=$("aiThumbs"+mode); if(!box) return;
   box.style.display=aiImgs.length?"flex":"none";
-  box.innerHTML=aiImgs.map((im,i)=>`<img class="aithumb" src="${im.url}" data-rm="${i}" alt="">`).join("")+
+  box.innerHTML=aiImgs.map((im,i)=>`<img class="aithumb" src="${esc(im.url)}" data-rm="${i}" alt="">`).join("")+
     (aiImgs.length?`<span class="mini" style="align-self:center">${aiImgs.length}</span>`:"");
   box.querySelectorAll("[data-rm]").forEach(el=>el.addEventListener("click",()=>{
     aiImgs.splice(+el.dataset.rm,1); aiRenderThumbs(mode);
@@ -22996,12 +23015,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.154.0"; /* APP_VER-MARKER */
+const APP_VER="5.154.1"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v353";
+const SW_CACHE="ebanist-v354";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
