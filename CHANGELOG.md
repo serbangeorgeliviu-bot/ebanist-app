@@ -7,6 +7,17 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 **«Dintr-o poză»: întrebările AI-ului au răspunsuri selectabile și aplicabile.** O întrebare poate fi `{ "q", "options": [{ "label", "set": [...] }] }`; `set` = schimbările (`body` după nume cu `cfg`/`opts`/`at`/`K`, `worktop`, `room.height`). Atingi o variantă: se aplică peste răspunsul original (copie, în ordinea întrebărilor) și răspunsul trece din nou prin aceeași verificare (cote, încăpere, suprapuneri, A9); atingi din nou = anulezi. Întrebările simple rămân text. Cererea cere AI-ului variante aplicabile, prima = ce a construit deja. **Traduceri:** «Specchio anta» și «Rigatura anta (n×l/pas)» se traduc acum în cele 6 limbi, la fel «Profilo gola J» (lipsea din D-89).
 
+## 5.148.1 — 17 decembrie 2026
+
+**Sfaturile tehnice au acum două butoane directe (D-229).** În foaia «Consigli tecnici», fiecare sfat se poate închide pe loc:
+- **«Păstrăm cum e»**: aplicația reține decizia pe proiect (`adviceKeep`), sfatul nu mai numără în insignă și trece în grupul «Păstrate cum sunt», de unde îl readuci cu «Reanalizează». Dacă măsurile corpului se schimbă, e altă situație și sfatul reapare.
+- **«Aplicăm sfatul»**: o modificare concretă a corpului, scrisă sub sfat («→ Adaugă un montant: 0 → 1»). Soluția e **încercată întâi pe o copie** (ca la controalele roșii, D-147): se oferă numai dacă scoate sfatul fără să deschidă un control roșu sau alte sfaturi. Backup înainte, apoi regenerarea corpului.
+  - raft lung: grosime mai mare din același decor, ori un montant în plus; bară lungă: un montant în plus; ușă înaltă: profilul anti-curbare; ușă grea: o ușă în plus (mai ușoare).
+  - un sfat fără soluție sigură (de ex. blatul) are «Păstrăm» și «Deschide în Generator».
+- Sfatul de ușă înaltă dispare și când profilul anti-curbare e deja în corp (adăugat de mână sau din buton).
+- **Nu se schimbă:** niciun proiect existent până nu apeși «Aplicăm»; sfaturile rămân consultative, nu blochează exportul.
+- **Test:** `cd test && node --test advice.test.js` + blocul e2e «Consilier tehnic».
+
 ## 5.148.0 — 17 decembrie 2026
 
 **«Dintr-o poză» cunoaște aparatele, ușile rigate, oglinda și LED-ul (D-227).**

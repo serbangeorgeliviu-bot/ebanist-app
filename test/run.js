@@ -5837,6 +5837,68 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await pg.evaluate(() => { closeSheets(); });
   }
 
+  head("Consilier tehnic — «Păstrăm cum e» / «Aplicăm sfatul», direct din foaie");
+  {
+    const r = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const keepP = state.projects, keepA = state.activeId, keepL = state.lang;
+      state.lang = "it";
+      state.projects = [{ id: "adv9", name: "T", pieces: [], configs: {} }]; state.activeId = "adv9";
+      const P = () => proj(), body = () => document.getElementById("auditBody");
+      const btn = (kind, id) => [...body().querySelectorAll(`[data-adv="${kind}"]`)].find(b => b.closest(".au-row").textContent.includes(id));
+      generateInto(P(), { ...PRESETS.armadio, name: "B1", matBody: "pal18_alb", L: 1090, H: 2150, tram: 0, shelves: 3, hang: 1, drawers: 0, doors: 2, secMode: undefined });
+      auditBadge();
+      const ids = () => adviceList(P()).map(a => a.id);
+      o.start = ids().includes("ROD_SPAN") && ids().includes("TALL_DOOR") && ids().includes("HEAVY_DOOR");
+      const badgeN = () => +document.getElementById("adviceBadge").textContent.match(/(\d+)\s*$/)[1];
+      o.n3 = badgeN() === ids().length;
+      document.getElementById("adviceBadge").click(); await w(1200);
+      /* fiecare sfat cu soluție are ambele butoane, în limba aplicației */
+      o.butoane = body().querySelectorAll('[data-adv="keep"]').length === ids().length && body().querySelectorAll('[data-adv="apply"]').length === ids().length
+        && body().textContent.includes(EBAdvice.t("it", "keep")) && body().textContent.includes(EBAdvice.t("it", "apply"));
+      /* Păstrăm: nu mai numără, se reține pe proiect, apare în „Tenuti così”, nu schimbă piesele */
+      const nPieces = P().pieces.length, before = ids().length;
+      btn("keep", "Asta").click(); await w(900);
+      o.kept = (P().adviceKeep || []).length === 1 && badgeN() === before - 1 && P().pieces.length === nPieces
+        && body().textContent.includes(EBAdvice.t("it", "kept")) && !!body().querySelector('[data-adv="undo"]');
+      /* Riconsidera: sfatul revine */
+      body().querySelector('[data-adv="undo"]').click(); await w(900);
+      o.undo = !P().adviceKeep && badgeN() === before;
+      /* Aplicăm — ușă înaltă: profilul anti-curbare, sfatul dispare de la sine */
+      const tall = [...body().querySelectorAll('[data-adv="apply"]')].find(b => /imbarcamento/.test(b.closest(".au-row").textContent));
+      tall.click(); await w(2500);
+      o.aw = !!P().configs.B1.antiWarp && !ids().includes("TALL_DOOR") && P().pieces.some(x => /anticurvatura/i.test(x.elemento));
+      /* Aplicăm — bară lungă: un montant în plus, bara se scurtează */
+      const rod = [...body().querySelectorAll('[data-adv="apply"]')].find(b => /Asta/.test(b.closest(".au-row").textContent));
+      rod.click(); await w(2500);
+      o.rod = P().configs.B1.tram === 1 && !ids().includes("ROD_SPAN");
+      /* aplicarea face backup înainte și nu lasă un control roșu */
+      auditBadge();
+      o.nered = document.getElementById("auditBadge").dataset.state !== "red";
+      /* un raft lung și subțire: se aplică o soluție sigură și raftul nu mai dă sfat */
+      generateInto(P(), { ...PRESETS.libreria, name: "B2", matBody: "pal18_alb", L: 1400, H: 1000, P: 300, tram: 0, shelves: 3, doors: 0 });
+      auditBadge();
+      o.raft0 = ids().includes("SHELF_SAG");
+      adviceSheet(); await w(1200);
+      const sh = [...body().querySelectorAll('[data-adv="apply"]')].find(b => /B2/.test(b.closest(".au-row").textContent));
+      o.raftBtn = !!sh;
+      if (sh) { sh.click(); await w(2500); }
+      o.raft1 = !adviceList(P()).some(a => a.id === "SHELF_SAG" && a.modulo === "B2");
+      /* un sfat fără corp în proiect (piese singure): numai «Păstrăm», fără «Aplicăm» */
+      state.projects = [{ id: "adv10", name: "T", pieces: [{ id: "s1", modulo: "Strain", elemento: "Ripiano", role: "ripiano", lung: 1100, larg: 300, pz: 1, materiale: matById("pal18_alb").label }], configs: {} }]; state.activeId = "adv10";
+      auditBadge(); adviceSheet(); await w(500);
+      o.faraCfg = body().querySelectorAll('[data-adv="keep"]').length === 1 && body().querySelectorAll('[data-adv="apply"]').length === 0;
+      state.projects = keepP; state.activeId = keepA; state.lang = keepL; auditBadge();
+      return o;
+    });
+    ok("Consilier: butoanele «Păstrăm cum e» și «Aplicăm sfatul» apar la fiecare sfat cu soluție, în limba aplicației", r.start === true && r.n3 === true && r.butoane === true, JSON.stringify(r));
+    ok("Consilier: «Păstrăm cum e» se reține pe proiect, scade numărul din insignă, nu atinge piesele; «Riconsidera» îl readuce", r.kept === true && r.undo === true);
+    ok("Consilier: «Aplicăm» pe ușa înaltă pune profilul anti-curbare și sfatul dispare; pe bara lungă adaugă un montant", r.aw === true && r.rod === true);
+    ok("Consilier: aplicarea nu lasă un control roșu; raftul lung primește o soluție încercată înainte și sfatul dispare", r.nered === true && r.raft0 === true && r.raftBtn === true && r.raft1 === true);
+    ok("Consilier: un sfat fără corp în proiect are numai «Păstrăm», fără «Aplicăm»", r.faraCfg === true);
+    await pg.evaluate(() => { closeSheets(); });
+  }
+
   head("Controale de coerență: caseta cu variante (raft fix / mobil), bucătăria demo verde");
   {
     const demoTxt = fs.readFileSync(path.join(__dirname, "golden", "bucatarie-U-demo.json"), "utf8");
