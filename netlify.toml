@@ -163,9 +163,73 @@
   to = "/404.html"
   status = 404
   force = true
-# /tools/* NU se blochează: /tools/cutting-optimizer/ și /tools/cncsim/ sunt
-# pagini publice (în sitemap). Scripturile de construcție de acolo rămân
-# servite; mutarea lor din /tools e o decizie separată.
+# /tools/* întreg NU se blochează: /tools/cutting-optimizer/ și /tools/cncsim/
+# sunt pagini publice (în sitemap). Restul din /tools se blochează pe nume.
+[[redirects]]
+  from = "/tools/blum-build.mjs"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tools/blum-data/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tools/blum-slides-build.mjs"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tools/blum-slides-data/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tools/corner-build.mjs"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tools/drawers-more-build.mjs"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tools/hw-data/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tools/hw-data-build-hinges.mjs"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tools/lift-build.mjs"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tools/lift-data/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tools/showcase/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tools/showcase-build.cjs"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tools/sliding-build.mjs"
+  to = "/404.html"
+  status = 404
+  force = true
 [[redirects]]
   from = "/site-src/*"
   to = "/404.html"
