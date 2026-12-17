@@ -12,6 +12,10 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 - **Proiecte demo:** etichetele «Carousel corner», «TV lift», «Lift-up bed», «Keyboard shelf», «Ceramic 45°» sunt traduse.
 - **Test:** blocul e2e «Traduceri (D-230)».
 
+## 5.149.1 — 17 decembrie 2026
+
+**Sfaturi tehnice: butoanele pe toată lățimea, unul sub altul.** «Păstrăm cum e» și «Aplicăm sfatul» (D-229) ocupă acum tot rândul, fiecare de cel puțin 44 px înălțime: mai ușor de atins cu degetul, fără să încapă sau nu două pe linie după lățimea ecranului. Fără altă schimbare.
+
 ## 5.149.0 — 17 decembrie 2026
 
 **«Dintr-o poză»: întrebările AI-ului au răspunsuri selectabile și aplicabile.** O întrebare poate fi `{ "q", "options": [{ "label", "set": [...] }] }`; `set` = schimbările (`body` după nume cu `cfg`/`opts`/`at`/`K`, `worktop`, `room.height`). Atingi o variantă: se aplică peste răspunsul original (copie, în ordinea întrebărilor) și răspunsul trece din nou prin aceeași verificare (cote, încăpere, suprapuneri, A9); atingi din nou = anulezi. Întrebările simple rămân text. Cererea cere AI-ului variante aplicabile, prima = ce a construit deja. **Traduceri:** «Specchio anta» și «Rigatura anta (n×l/pas)» se traduc acum în cele 6 limbi, la fel «Profilo gola J» (lipsea din D-89).
