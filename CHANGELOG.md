@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.149.0 — 17 decembrie 2026
+
+**«Dintr-o poză»: întrebările AI-ului au răspunsuri selectabile și aplicabile.** O întrebare poate fi `{ "q", "options": [{ "label", "set": [...] }] }`; `set` = schimbările (`body` după nume cu `cfg`/`opts`/`at`/`K`, `worktop`, `room.height`). Atingi o variantă: se aplică peste răspunsul original (copie, în ordinea întrebărilor) și răspunsul trece din nou prin aceeași verificare (cote, încăpere, suprapuneri, A9); atingi din nou = anulezi. Întrebările simple rămân text. Cererea cere AI-ului variante aplicabile, prima = ce a construit deja. **Traduceri:** «Specchio anta» și «Rigatura anta (n×l/pas)» se traduc acum în cele 6 limbi, la fel «Profilo gola J» (lipsea din D-89).
+
 ## 5.148.0 — 17 decembrie 2026
 
 **«Dintr-o poză» cunoaște aparatele, ușile rigate, oglinda și LED-ul (D-227).**

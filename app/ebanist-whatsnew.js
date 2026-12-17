@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.149.0", date: "2026-12-17", t: {
+      en: { title: "From a photo: answers you can tap", items: ["The AI's questions now come with answers you can tap (plain doors, fluted, mirror, with or without a worktop…). Tap one and it is applied to the project right away; tap again to undo."] },
+      ro: { title: "Dintr-o poză: răspunsuri pe care le atingi", items: ["Întrebările AI-ului vin acum cu răspunsuri pe care le atingi (uși netede, rigate, oglindă, cu sau fără blat…). Atingi unul și se aplică imediat în proiect; atingi din nou ca să-l anulezi."] },
+      it: { title: "Da una foto: risposte da toccare", items: ["Le domande dell'AI arrivano ora con risposte da toccare (ante lisce, rigate, specchio, con o senza piano…). Tocchi una e si applica subito al progetto; tocca di nuovo per annullarla."] },
+      fr: { title: "D'une photo : des réponses à toucher", items: ["Les questions de l'IA viennent maintenant avec des réponses à toucher (portes lisses, rainurées, miroir, avec ou sans plan de travail…). Touchez-en une et elle s'applique tout de suite au projet ; touchez de nouveau pour l'annuler."] },
+      de: { title: "Aus einem Foto: Antworten zum Antippen", items: ["Die Fragen der KI kommen jetzt mit Antworten zum Antippen (glatte Türen, geriffelt, Spiegel, mit oder ohne Arbeitsplatte…). Antippen wendet sie sofort auf das Projekt an; erneut antippen macht sie rückgängig."] },
+      pl: { title: "Ze zdjęcia: odpowiedzi do dotknięcia", items: ["Pytania AI mają teraz odpowiedzi do dotknięcia (gładkie fronty, ryflowane, lustro, z blatem lub bez…). Dotknij jednej, a zostanie od razu zastosowana w projekcie; dotknij ponownie, aby cofnąć."] },
+      es: { title: "Desde una foto: respuestas que se tocan", items: ["Las preguntas de la IA ahora traen respuestas que se tocan (puertas lisas, estriadas, espejo, con o sin encimera…). Toca una y se aplica al proyecto al instante; toca otra vez para deshacerla."] }
+    } },
     { v: "5.148.0", date: "2026-12-17", t: {
       en: { title: "From a photo: appliances, fluted doors, mirror, LED", items: ["«From a photo» now understands built-in appliances (oven and microwave tower, fridge column, dishwasher, washer, hob, range, hood, sink): the niche gets the real appliance size. New door and body options: fluted doors, mirror on doors, LED strip (also under wall units). They also work in the AI assistant."] },
       ro: { title: "Dintr-o poză: aparate, uși rigate, oglindă, LED", items: ["«Dintr-o poză» înțelege acum aparatele încorporate (turn cu cuptor și microunde, coloană frigider, mașină de spălat vase, de rufe, plită, aragaz, hotă, chiuvetă): nișa primește mărimea reală a aparatului. Opțiuni noi: uși rigate, oglindă pe uși, bandă LED (și sub pensile). Merg și în asistentul AI."] },

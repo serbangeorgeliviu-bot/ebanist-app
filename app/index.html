@@ -7758,7 +7758,13 @@ function paOut(){
   if(PA.parseErr){
     h=`<p class="mini" style="color:#c02f2f;margin-top:8px">${esc(t("paNoJson"))}</p><button class="btn sm" id="paErrBtn">${esc(t("paCopyErr"))}</button>`;
   }else if(R){
-    if(R.questions.length) h+=`<p class="mini" style="margin-top:8px"><b>${esc(t("paQuestions"))}</b></p><ul class="mini">${R.questions.map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`;
+    if(R.questions.length){
+      const anyOpt=R.questions.some(q=>q.opts&&q.opts.length);
+      h+=`<p class="mini" style="margin-top:8px"><b>${esc(t("paQuestions"))}</b></p>`+(anyOpt?`<p class="mini" style="opacity:.8">${esc(t("paQHint"))}</p>`:"");
+      h+=R.questions.map((q,qi)=>q.opts&&q.opts.length
+        ?`<div class="mini" style="margin:8px 0 2px">${esc(q.q)}</div><div style="display:flex;flex-wrap:wrap;gap:6px">${q.opts.map((o,oi)=>`<button class="chip${PA.pick&&PA.pick[qi]===oi?" on":""}" data-paq="${qi}" data-pao="${oi}">${esc(o.label)}</button>`).join("")}</div>`
+        :`<div class="mini" style="margin:8px 0 2px">• ${esc(q.q)}</div>`).join("");
+    }
     if(R.errors.length) h+=`<p class="mini" style="color:#c02f2f;margin-top:8px"><b>${esc(t("paErrTitle").replace("{n}",R.errors.length))}</b></p><ul class="mini">${R.errors.map(q=>`<li>${esc(q)}</li>`).join("")}</ul><button class="btn sm" id="paErrBtn">${esc(t("paCopyErr"))}</button>`;
     if(R.warnings.length) h+=`<p class="mini" style="margin-top:8px"><b>${esc(t("paWarnTitle"))}</b></p><ul class="mini" style="opacity:.8">${R.warnings.slice(0,8).map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`;
     if(R.ok){
@@ -7776,7 +7782,16 @@ function paCheck(){
   if(!PA.text.trim()){ toast(t("paEmpty")); return; }
   const x=EBPhotoAI.extractJson(PA.text);
   if(!x.ok) PA.parseErr=x;
-  else PA.res=EBPhotoAI.checkSpec(x.obj,{normCfg:(raw,warn)=>aiNormCfg(raw,warn),defaultWall:+PA.W||null,worktopIds:paWorktopMats().map(m=>m.id),buildUnit:paBuildUnit});
+  else{ PA.base=x.obj; PA.pick={}; paRecheck(); return; }
+  paOut();
+}
+/* răspunsurile alese la întrebări se aplică, în ordine, peste răspunsul original al AI-ului; apoi se verifică din nou (aceeași poartă) */
+function paRecheck(){
+  const sets=[], qs=EBPhotoAI.questionsOf(PA.base);
+  Object.keys(PA.pick||{}).map(Number).sort((a,b)=>a-b).forEach(qi=>{ const o=qs[qi]&&qs[qi].opts[PA.pick[qi]]; if(o) sets.push(o.set); });
+  const ap=EBPhotoAI.applyChoices(PA.base,sets);
+  PA.res=EBPhotoAI.checkSpec(ap.obj,{normCfg:(raw,warn)=>aiNormCfg(raw,warn),defaultWall:+PA.W||null,worktopIds:paWorktopMats().map(m=>m.id),buildUnit:paBuildUnit});
+  if(ap.skipped.length) PA.res.warnings.push("Unknown body in an answer: "+ap.skipped.slice(0,4).join(", "));
   paOut();
 }
 async function paBuild(){
@@ -7831,6 +7846,7 @@ $("paBody").addEventListener("change",e=>{ const f=e.target.dataset&&e.target.da
 $("paBody").addEventListener("input",e=>{ if(e.target.id==="paText") PA.text=e.target.value; });
 $("paBody").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.paq!=null){ const qi=+b.dataset.paq, oi=+b.dataset.pao; PA.pick=PA.pick||{}; if(PA.pick[qi]===oi) delete PA.pick[qi]; else PA.pick[qi]=oi; paRecheck(); return; }
   if(b.id==="paCopyBtn"){
     ["W","H","D"].forEach(k=>{ const el=document.querySelector('[data-pa="'+k+'"]'); if(el) PA[k]=el.value; });
     ["place","notes"].forEach(k=>{ const el=document.querySelector('[data-pa="'+k+'"]'); if(el) PA[k]=el.value; });
@@ -10449,7 +10465,7 @@ function addFlute(cfg,pieces){
   const w=Math.max(3,Math.min(40,+cfg.fluteW||12)), pt=Math.max(w+4,Math.min(200,+cfg.fluteP||30));
   pieces.filter(x=>x.role==="frontale"&&/^Anta(?! (vetro|curva|pieghevole|a scomparsa))/.test(x.elemento)).forEach(x=>{
     const wd=Math.min(x.lung,x.larg), n=Math.max(1,Math.floor((wd-pt)/pt)+1);
-    pieces.push({elemento:"Rigatura anta ("+n+" canale × "+w+" mm, pas "+pt+" mm)",lung:x.lung,larg:x.larg,pz:x.pz,bordo:"",mat:MAT_FLUTE,role:"accessorio"}); });
+    pieces.push({elemento:"Rigatura anta ("+n+"×"+w+"/"+pt+")",lung:x.lung,larg:x.larg,pz:x.pz,bordo:"",mat:MAT_FLUTE,role:"accessorio"}); });
 }
 function addMirror(cfg,pieces){
   const f=cfg.front||"piena"; if(f!=="piena") return;
@@ -11786,12 +11802,25 @@ Object.assign(EL_I18N.fr,{"Striscia LED":"Ruban LED"});
 Object.assign(EL_I18N.de,{"Striscia LED":"LED-Band"});
 Object.assign(EL_I18N.pl,{"Striscia LED":"Taśma LED"});
 Object.assign(EL_I18N.es,{"Striscia LED":"Tira LED"});
+Object.assign(EL_I18N.ro,{"Profilo gola J":"Profil gola J"});
+Object.assign(EL_I18N.en,{"Profilo gola J":"Handle-less profile J"});
+Object.assign(EL_I18N.fr,{"Profilo gola J":"Profilé gorge J"});
+Object.assign(EL_I18N.de,{"Profilo gola J":"Griffleistenprofil J"});
+Object.assign(EL_I18N.pl,{"Profilo gola J":"Profil bezuchwytowy J"});
+Object.assign(EL_I18N.es,{"Profilo gola J":"Perfil sin tirador J"});
+Object.assign(EL_I18N.ro,{"Specchio anta":"Oglindă ușă","Rigatura anta":"Rigare ușă"});
+Object.assign(EL_I18N.en,{"Specchio anta":"Door mirror","Rigatura anta":"Door fluting"});
+Object.assign(EL_I18N.fr,{"Specchio anta":"Miroir de porte","Rigatura anta":"Rainurage de porte"});
+Object.assign(EL_I18N.de,{"Specchio anta":"Türspiegel","Rigatura anta":"Türriffelung"});
+Object.assign(EL_I18N.pl,{"Specchio anta":"Lustro na front","Rigatura anta":"Ryflowanie frontu"});
+Object.assign(EL_I18N.es,{"Specchio anta":"Espejo de puerta","Rigatura anta":"Estriado de puerta"});
 if(typeof CORNER_EL==="object") Object.keys(EL_I18N).forEach(l=>Object.assign(EL_I18N[l],CORNER_EL[l]||{}));   // U.17
 function elName(s){
   if(s==null) return s;
   const D=EL_I18N[state&&state.lang]; if(!D) return s;
   let m=String(s), suf="";
   const sz=m.match(/^(.*?)\s*sez\.\s*(\d+)$/i); if(sz){ m=sz[1]; suf=" "+D._sez+" "+sz[2]+suf; }
+  const fl=m.match(/^(Rigatura anta)\s*\((\d+)×(\d+)\/(\d+)\)$/); if(fl){ m=fl[1]; suf=" ("+fl[2]+" × "+fl[3]+" mm / "+fl[4]+" mm)"+suf; }
   const pt=m.match(/^(.*?)\s*(\(\d+\/\d+\))$/); if(pt){ m=pt[1]; suf=" "+pt[2]+suf; }
   let push="";
   if(D[m]===undefined&&/ (push|gola)$/i.test(m)){ push=m.slice(m.lastIndexOf(" ")); m=m.slice(0,m.lastIndexOf(" ")); }
@@ -22406,12 +22435,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.148.0"; /* APP_VER-MARKER */
+const APP_VER="5.149.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v345";
+const SW_CACHE="ebanist-v346";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

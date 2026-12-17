@@ -80,3 +80,16 @@ test("corp de aparat: cotele vin din buildUnit, cfg dă doar numele și material
   const p = P.buildPrompt({ kind: "kitchen", W: 3000, H: 2700, D: 600, units: "- t_oven (tall)" });
   assert.ok(/APPLIANCE UNITS/.test(p) && /cfg\.flute/.test(p) && /mirror/.test(p));
 });
+test("întrebări cu variante aplicabile: questionsOf normalizează, applyChoices schimbă corpul după nume, worktop și înălțimea camerei", () => {
+  const spec = { room: { walls: [{ len: 2000 }], height: 2600 }, worktop: { mat: "a" }, bodies: [body("B1", 1000, 0), body("B2", 1000, 1000)],
+    questions: ["liberă", { q: "Uși?", options: [{ label: "Netede", set: [] }, { label: "Rigate", set: [{ body: "b1", cfg: { flute: 1, fluteW: 10 } }, { body: "B2", cfg: { mirror: 1 }, at: { lift: null } }] }, { label: "Fără blat", set: [{ worktop: null }, { room: { height: 2700 } }, { body: "nu_exista", cfg: { L: 5 } }] }, { label: "", set: [] }] }] };
+  const q = P.questionsOf(spec);
+  assert.equal(q.length, 2); assert.equal(q[0].opts.length, 0); assert.equal(q[1].opts.length, 3); assert.equal(q[1].opts[1].set.length, 2);
+  const a = P.applyChoices(spec, [q[1].opts[1].set]);
+  assert.equal(a.applied, 2); assert.equal(a.obj.bodies[0].cfg.flute, 1); assert.equal(a.obj.bodies[1].cfg.mirror, 1); assert.ok(!spec.bodies[0].cfg.flute, "originalul nu se schimbă");
+  const c = P.applyChoices(spec, [q[1].opts[2].set]);
+  assert.ok(!c.obj.worktop); assert.equal(c.obj.room.height, 2700); assert.deepEqual(c.skipped, ["nu_exista"]);
+  const r = P.checkSpec(a.obj, ctx); assert.ok(r.ok, JSON.stringify(r.errors)); assert.equal(r.questions.length, 2); assert.equal(r.questions[1].opts.length, 3);
+  const p = P.buildPrompt({ kind: "kitchen", W: 3000, H: 2700, D: 600 });
+  assert.ok(/"options"/.test(p) && /APPLICABLE/.test(p));
+});

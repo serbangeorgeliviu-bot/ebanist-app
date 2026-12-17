@@ -66,7 +66,7 @@
       "5. Use ONLY the field names and values listed in FIELDS. Never invent a field or an id. If something in the photo has no field (a special profile, a custom shape), leave it out and add a line to \"questions\".\n" +
       "6. Materials: use ONLY these ids, copied exactly, for matBody / matFront / matBack. Pick the one closest to the colours in the photo:\n" + mats + "\n" +
       "7. A body must never be deeper than it is wide AND tall (for example 500 wide, 500 tall, 600 deep is rejected): for shallow loft cabinets over a 600 deep wardrobe, merge neighbours into wider bodies (e.g. 1000+ wide) instead of many narrow ones.\n" +
-      "8. If a measurement I need is missing or something is impossible, do NOT guess it: put a short question in \"questions\" and build the rest.\n" +
+      "8. If a measurement I need is missing or something is impossible, do NOT guess it: put a short question in \"questions\" and build the rest. Whenever a question has a few sensible answers, give 2–4 \"options\" and make each one APPLICABLE: its \"set\" lists the changes to your answer if I pick it (see OUTPUT FORMAT). The first option is what you already built, with an empty set. I tap an option and Ebanist applies it for me.\n" +
       "9. Tall units (columns, wardrobes) that in the photo reach the ceiling use my ceiling height: H = ceiling height minus the lift of the body. Do not stop them short.\n" +
       "10. Special details have real fields, use them instead of a question: LED strip = cfg.led (\"top\" inside the top of the body, or \"manual\" with ledLen in mm, e.g. the width of a wall unit for an under-cabinet strip); mirror glued on every plain door = cfg.mirror 1; fluted (ribbed) doors = cfg.flute 1 with fluteW (groove width) and fluteP (pitch) in mm; aluminium handle profiles on drawer or door edges = handles \"gola\" with golaType \"J\".\n" +
       (units ? "11. Built-in appliances (oven, microwave, fridge, dishwasher, washer, hob, range, hood, sink) use the APPLIANCE UNITS below, not a plain cfg: the niche gets the real appliance size.\n" : "") +
@@ -86,8 +86,15 @@
       (wmats ? "  \"worktop\": { \"mat\": \"<worktop id>\" },   (optional, only if the photo shows one)\n" : "") +
       (units ? "  (an appliance body looks like { \"unit\": \"t_oven\", \"opts\": { \"oven\": \"oven60\" }, \"cfg\": { \"name\": \"T2 Oven tower\", \"matBody\": \"<id>\", \"matFront\": \"<id>\" }, \"at\": { \"wall\": \"w1\", \"from\": 650 } })\n" : "") +
       "  \"notes\": \"one sentence\",\n" +
-      "  \"questions\": []\n" +
+      "  \"questions\": [\n" +
+      "    \"a plain question with no options (only when no answer can be applied)\",\n" +
+      "    { \"q\": \"Door style on B1?\", \"options\": [\n" +
+      "        { \"label\": \"Plain doors\", \"set\": [] },\n" +
+      "        { \"label\": \"Fluted doors\", \"set\": [ { \"body\": \"B1 Base doors\", \"cfg\": { \"flute\": 1, \"fluteW\": 12, \"fluteP\": 30 } } ] },\n" +
+      "        { \"label\": \"Mirror doors\", \"set\": [ { \"body\": \"B1 Base doors\", \"cfg\": { \"mirror\": 1 } } ] } ] }\n" +
+      "  ]\n" +
       "}\n" +
+      "A \"set\" is a list of changes: { \"body\": <name of a body>, \"cfg\": {fields to set; null removes one}, \"opts\": {unit options}, \"at\": {placement}, \"K\": {unit sizes} }, or " + (wmats ? "{ \"worktop\": { \"mat\": \"<worktop id>\" } } (null = no worktop), or " : "") + "{ \"room\": { \"height\": <mm> } }. Use only valid fields and ids, exactly as in FIELDS and the lists above.\n" +
       "Each body needs a unique \"name\". L = width, H = height, P = depth (outside, mm). \"at\".off = distance from the wall (0 = against it)."
     );
     if (units) P.push("APPLIANCE UNITS (kitchens)\n" + units);
@@ -111,6 +118,53 @@
 
   /* ---------------- verificarea spec-ului ----------------
      ctx = { normCfg(raw, warn) → cfg curat, matOk(id) → bool, defaultWall: lungimea peretelui din formular (mm) } */
+  /* întrebări: text simplu sau { q, options: [{ label, set: [...] }] }; „set” = ce se schimbă în răspunsul AI-ului dacă omul alege varianta */
+  function cleanSet(set) {
+    var out = [];
+    (Array.isArray(set) ? set : []).slice(0, 8).forEach(function (it) {
+      if (!it || typeof it !== "object") return;
+      if (it.worktop !== undefined) { out.push({ worktop: it.worktop && typeof it.worktop === "object" ? { mat: String(it.worktop.mat || "").slice(0, 60) } : null }); return; }
+      if (it.room && typeof it.room === "object") { var h = int(it.room.height, 1500, 4500); if (h != null && !isNaN(h)) out.push({ room: { height: h } }); return; }
+      if (typeof it.body === "string" && it.body) {
+        var o = { body: it.body.slice(0, 60) };
+        ["cfg", "opts", "at", "K"].forEach(function (k) { if (it[k] && typeof it[k] === "object" && !Array.isArray(it[k])) o[k] = JSON.parse(JSON.stringify(it[k])); });
+        out.push(o);
+      }
+    });
+    return out;
+  }
+  function questionsOf(obj) {
+    return (obj && Array.isArray(obj.questions) ? obj.questions : []).slice(0, 12).map(function (q) {
+      if (q && typeof q === "object") {
+        var opts = (Array.isArray(q.options) ? q.options : []).slice(0, 5).map(function (o) {
+          return o && typeof o === "object" && o.label ? { label: String(o.label).slice(0, 80), set: cleanSet(o.set) } : null;
+        }).filter(Boolean);
+        return { q: String(q.q || q.question || "").slice(0, 300), opts: opts };
+      }
+      return { q: String(q == null ? "" : q).slice(0, 300), opts: [] };
+    }).filter(function (q) { return q.q; });
+  }
+  /* aplică variantele alese peste răspunsul original (copie): corpurile se găsesc după nume */
+  function applyChoices(obj, sets) {
+    var o = JSON.parse(JSON.stringify(obj || {})), applied = 0, skipped = [];
+    (sets || []).forEach(function (set) {
+      (set || []).forEach(function (it) {
+        if (it.worktop !== undefined) { if (it.worktop && it.worktop.mat) o.worktop = it.worktop; else delete o.worktop; applied++; return; }
+        if (it.room) { o.room = Object.assign({}, o.room || {}, it.room); applied++; return; }
+        var nm = String(it.body || "").trim().toLowerCase();
+        var b = (Array.isArray(o.bodies) ? o.bodies : []).filter(function (x) { return x && x.cfg && String(x.cfg.name || "").trim().toLowerCase() === nm; })[0];
+        if (!b) { skipped.push(it.body); return; }
+        ["cfg", "opts", "at", "K"].forEach(function (k) {
+          if (!it[k]) return;
+          b[k] = b[k] && typeof b[k] === "object" ? b[k] : {};
+          Object.keys(it[k]).forEach(function (f) { if (it[k][f] === null) delete b[k][f]; else b[k][f] = it[k][f]; });
+        });
+        applied++;
+      });
+    });
+    return { obj: o, applied: applied, skipped: skipped };
+  }
+
   function checkSpec(obj, ctx) {
     ctx = ctx || {};
     var R = { ok: false, name: "", room: null, bodies: [], errors: [], warnings: [], questions: [], notes: "" };
@@ -118,7 +172,7 @@
     if (obj.ebanist_spec !== 1) R.warnings.push("Missing \"ebanist_spec\": 1 (accepted anyway).");
     R.name = String(obj.name || "").trim().slice(0, 60);
     R.notes = String(obj.notes || "").slice(0, 400);
-    R.questions = (Array.isArray(obj.questions) ? obj.questions : []).map(String).filter(Boolean).slice(0, 12);
+    R.questions = questionsOf(obj);
 
     /* camera: pereți (lungimi), înălțime */
     var walls = [];
@@ -221,7 +275,7 @@
     return L.join("\n");
   }
 
-  var api = { buildPrompt: buildPrompt, extractJson: extractJson, checkSpec: checkSpec, errorText: errorText, MAX_BODIES: MAX_BODIES };
+  var api = { buildPrompt: buildPrompt, extractJson: extractJson, checkSpec: checkSpec, questionsOf: questionsOf, applyChoices: applyChoices, errorText: errorText, MAX_BODIES: MAX_BODIES };
   root.EBPhotoAI = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof self !== "undefined" ? self : this);
