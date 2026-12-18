@@ -24,6 +24,22 @@ const Lroom = () => ({ walls: [W("a", 4000, 90), W("b", 1500, 90), W("c", 2000, 
 const open = () => ({ walls: [W("a", 3000, 90), W("b", 2400, 92), W("c", 3000, 90), W("d", 2250, 90)], heights: [null, null, null], obstacles: [] });
 
 describe("Releveu — desenul planului", () => {
+  test("poze pe plan: insigna apare numai unde sunt poze, cu număr, pe perete și pe obstacol; legenda o știe", () => {
+    const sv = V.sample(() => "x" + Math.random().toString(36).slice(2, 8));
+    const base = V.draw(sv, {});
+    assert.equal((base.svg.match(/class="sp-ph"/g) || []).length, 0);
+    assert.ok(base.legend.indexOf("ph") < 0);
+    const o0 = sv.obstacles[1].id, w0 = sv.walls[0].id;
+    const d = V.draw(sv, { photos: { wall: { [w0]: 1 }, ob: { [o0]: 3 } } });
+    assert.equal((d.svg.match(/class="sp-ph"/g) || []).length, 2);
+    assert.ok(d.svg.includes('data-ph-kind="wall" data-ph-ref="' + w0 + '"'));
+    assert.ok(d.svg.includes('data-ph-kind="obst" data-ph-ref="' + o0 + '"'));
+    assert.ok(/sp-pht[^>]*>3</.test(d.svg));
+    assert.ok(d.legend.indexOf("ph") >= 0);
+    assert.equal(d.svg, V.draw(sv, { photos: { wall: { [w0]: 1 }, ob: { [o0]: 3 } } }).svg);
+    assert.ok(V.icon("ph").includes("sp-ph"));
+  });
+
   test("determinist: aceeași intrare, același SVG", () => {
     const a = V.draw(rect(), {}).svg, b = V.draw(J(rect()), {}).svg;
     assert.equal(a, b);

@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.157.0", date: "2026-12-18", t: {
+      en: { title: "Survey photos on the plan", items: ["A small camera badge on the plan now shows which wall or obstacle has photos, with their number. Tap it to open the photo and jump to that point in the list."] },
+      ro: { title: "Pozele din releveu, pe plan", items: ["O insignă mică cu aparat foto arată pe plan ce perete sau obstacol are poze, cu numărul lor. O atingi și se deschide poza și sari la punctul din listă."] },
+      it: { title: "Le foto del rilievo, sulla pianta", items: ["Un piccolo badge con la fotocamera mostra sulla pianta quale parete o ostacolo ha foto, con il loro numero. Toccalo per aprire la foto e saltare a quel punto nell'elenco."] },
+      fr: { title: "Les photos du relevé, sur le plan", items: ["Un petit badge d'appareil photo indique sur le plan quel mur ou obstacle a des photos, avec leur nombre. Touchez-le pour ouvrir la photo et aller à ce point dans la liste."] },
+      de: { title: "Aufmaßfotos im Plan", items: ["Ein kleines Kamera-Symbol zeigt im Plan, welche Wand oder welches Hindernis Fotos hat, samt Anzahl. Tippen öffnet das Foto und springt zu dieser Stelle in der Liste."] },
+      pl: { title: "Zdjęcia z pomiaru na planie", items: ["Mała plakietka z aparatem pokazuje na planie, która ściana lub przeszkoda ma zdjęcia, wraz z ich liczbą. Dotknij jej, aby otworzyć zdjęcie i przejść do tego punktu na liście."] },
+      es: { title: "Las fotos de la medición, en el plano", items: ["Una pequeña insignia de cámara muestra en el plano qué pared u obstáculo tiene fotos, con su número. Tócala para abrir la foto e ir a ese punto en la lista."] }
+    } },
     { v: "5.156.0", date: "2026-12-18", t: {
       en: { title: "Site survey redesigned: a real drawing", items: ["The plan is now a technical drawing: walls with thickness, dimensions outside the outline, the real angle at every corner, numbered walls, a scale bar and symbols for sockets, pipes, radiators, openings and beams.", "If the outline does not close, you see where it stops and by how many millimetres. Tap a wall in the plan to jump to its row, and the other way round.", "A first screen explains the steps and can load an example room. Four steps with progress guide you: Walls, Heights, Obstacles, then Use in the project.", "Bigger fields on the phone, with the exact error next to the field. Your existing surveys open unchanged."] },
       ro: { title: "Releveu refăcut: un desen adevărat", items: ["Planul e acum un desen tehnic: pereți cu grosime, cote în afara conturului, unghiul real la fiecare colț, pereți numerotați, scară grafică și simboluri pentru prize, țevi, calorifere, goluri și grinzi.", "Dacă conturul nu se închide, vezi unde se oprește și cu câți milimetri. Atingi un perete în plan și sari la rândul lui, și invers.", "Un prim ecran explică pașii și poate încărca o cameră exemplu. Patru pași cu progres te conduc: Pereți, Înălțimi, Obstacole, apoi Din releveu în proiect.", "Câmpuri mai mari pe telefon, cu eroarea exactă lângă câmp. Releveele tale existente se deschid neschimbate."] },

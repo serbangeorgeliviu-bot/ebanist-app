@@ -3,6 +3,13 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.157.0 — 18 decembrie 2026
+
+**Pozele apar pe plan, la punctul măsurat (D-240).** Numai prezentare, ca la 5.156.0: `p.survey.photos` și pozele din IndexedDB neatinse.
+- **Insignă cu aparat și număr** lângă peretele sau obstacolul care are poze (`EBSurveyView.draw(..., {photos})`, pur). Atingi insigna → se selectează punctul în listă și se deschide prima poză.
+- Legendă: apare «Poze în acest punct» numai când există poze. Pozele de înălțime rămân pe rândul Înălțimi (nu au loc pe plan).
+- **Teste:** `survey-view.test.js` (24), e2e «Releveu redesenat».
+
 ## 5.156.0 — 18 decembrie 2026
 
 **Releveu redesenat: plan tehnic, pași cu progres, ecran gol care învață (D-239).** Numai prezentare: `p.survey`, `ebanist-survey.js`, distinta, geometria și devizul nu se ating; proiectele vechi se deschid identic.

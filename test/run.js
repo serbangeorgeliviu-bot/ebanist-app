@@ -4740,6 +4740,14 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     /* un proiect vechi se deschide la fel: datele neatinse de redesenare */
     const keep = await pg.evaluate(() => { const s = survey(); return Object.keys(s).sort().join(","); });
     ok("Releveu redesenat: schema datelor neschimbată", /^diagonals,heights,obstacles,(photos,)?slope,wallH,walls$/.test(keep), keep);
+    /* poze pe plan (D-240): insigna apare la perete/obstacol și atingerea ei selectează punctul */
+    await pg.evaluate(() => { const s = survey(); s.photos = [{ id: "e2e1", kind: "wall", ref: s.walls[1].id }, { id: "e2e2", kind: "obst", ref: s.obstacles[0].id }, { id: "e2e3", kind: "obst", ref: s.obstacles[0].id }]; persist(); renderSurvey(); });
+    const pb = await pg.evaluate(() => ({ n: document.querySelectorAll("#svgPlan .sp-ph").length, two: /sp-pht[^>]*>2</.test(document.getElementById("svgPlan").innerHTML), lg: !!document.querySelector("#svLegend .sp-ph") }));
+    ok("Releveu redesenat: poze pe plan — 2 insigne (perete, obstacol cu 2), în legendă", pb.n === 2 && pb.two && pb.lg, JSON.stringify(pb));
+    await pg.evaluate(() => { document.querySelector("#svgPlan .sp-ph[data-ph-kind=wall] .sp-hit").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, clientX: 5, clientY: 5, pointerId: 2 })); });
+    ok("Releveu redesenat: atingerea insignei selectează peretele cu poza", await pg.evaluate(() => !!document.querySelector("#svgPlan .sp-w.sel[data-w='1']")));
+    await pg.evaluate(() => { survey().photos = []; persist(); renderSurvey(); });
+    ok("Releveu redesenat: fără poze, fără insigne", await pg.evaluate(() => document.querySelectorAll("#svgPlan .sp-ph").length === 0));
     /* teme: fără erori JS, textele lungi nu rup lățimea */
     for (const th of ["dark", "light"]) for (const lg of ["de", "it"]) {
       const ov = await pg.evaluate(([th, lg]) => { document.documentElement.setAttribute("data-theme", th); state.lang = lg; applyLang(lg); renderSurvey(); return document.documentElement.scrollWidth <= window.innerWidth + 1; }, [th, lg]);
