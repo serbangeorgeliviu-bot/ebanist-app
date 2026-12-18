@@ -1,0 +1,39 @@
+# XcodeGen: `xcodegen` în acest folder creează RoomScan.xcodeproj (vezi README.md).
+name: RoomScan
+options:
+  bundleIdPrefix: ro.domusrenov
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  RoomScan:
+    type: application
+    platform: iOS
+    sources:
+      - RoomScan
+    info:
+      path: RoomScan/Info.plist
+      properties:
+        CFBundleDisplayName: RoomScan
+        NSCameraUsageDescription: "Camera și LiDAR scanează camera ca să afle pereții, ușile și ferestrele."
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIRequiredDeviceCapabilities:
+          - arkit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ro.domusrenov.roomscan
+        CODE_SIGN_STYLE: Automatic
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
