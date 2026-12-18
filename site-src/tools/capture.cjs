@@ -72,6 +72,7 @@ async function project(b, lang, vp, mobile) {
     await p.screenshot({ path: `${out}/phone-build.png` });
     for (const v of ["list", "nest", "summary", "survey"]) {
       await p.click(`[data-view="${v}"]`); await p.waitForTimeout(1100);
+      if (v === "survey") { await p.click("#btnSvSample").catch(() => {}); await p.waitForTimeout(3500); await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(300); }   /* camera-exemplu: ecranul gol nu arată planul (D-239) */
       await p.screenshot({ path: `${out}/phone-${v}.png` });
     }
     await p.context().close();
