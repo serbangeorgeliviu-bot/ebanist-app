@@ -1,0 +1,19 @@
+# Ebanist — actualizări automate (D-246): PR-uri deschise de Dependabot, săptămânal.
+# Nimic nu se îmbină singur; trece prin aceleași teste ca orice PR.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 3
+    labels: [dependencies]
+  - package-ecosystem: npm
+    directory: "/test"
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 3
+    labels: [dependencies]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 3
+    labels: [dependencies]

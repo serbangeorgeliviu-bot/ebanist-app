@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## Server — 18 decembrie 2026 (securitatea codului, fără versiune nouă de aplicație)
+
+**CodeQL, `npm audit` și Dependabot (D-246).** `codeql.yml` (JavaScript, inclusiv scripturile din `app/index.html`, plus workflow-urile; `security-extended`; la push pe `main`, la PR și luni), `audit.yml` (`npm audit --audit-level=high` pe rădăcină și pe `test/`; la schimbare de lockfile, la PR și luni), `dependabot.yml` (săptămânal, max 3 PR-uri pe ecosistem). Rădăcina are acum `package-lock.json`: fără el audit nu rula, iar Netlify instala versiuni nefixate. Audit local: 0 vulnerabilități în ambele pachete.
+
 ## Server — 18 decembrie 2026 (Supabase, fără versiune nouă de aplicație)
 
 **Performanță RLS și indexuri (D-244).** Migrația `20261218_rls_performance.sql`, aplicată în producție: `auth.uid()` evaluat o dată pe interogare, politicile numai pentru `authenticated`, 16 indexuri pe chei străine. Nimeni nu vede sau scrie altceva decât înainte; `share-rls.test.mjs` rulează și cu ea.
