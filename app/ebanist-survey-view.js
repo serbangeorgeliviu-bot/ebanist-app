@@ -154,6 +154,15 @@
   }
 
   /* desenul complet. opts: sel (index perete), selOb (id), labels {start,end}, overlay(u,m) => text SVG */
+  /* insignă „poze aici”: aparat mic + număr; centrul în (x,y), mărimea după u */
+  function photoBadge(x, y, u, kind, ref, n) {
+    var w = (n > 1 ? 7.6 : 5.4) * u, h = 4.4 * u, x0 = x - w / 2, y0 = y - h / 2, cx = x0 + 2.7 * u;
+    return '<g class="sp-ph" data-ph-kind="' + kind + '" data-ph-ref="' + esc(ref) + '"><rect x="' + r1(x0) + '" y="' + r1(y0) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="' + r1(u * 1.1) + '" stroke-width="' + r1(u * 0.3) + '"/>' +
+      '<rect class="sp-phb" x="' + r1(cx - 1.5 * u) + '" y="' + r1(y - 0.9 * u) + '" width="' + r1(3 * u) + '" height="' + r1(1.9 * u) + '" rx="' + r1(u * 0.3) + '" stroke-width="' + r1(u * 0.25) + '"/>' +
+      '<circle class="sp-phl" cx="' + r1(cx) + '" cy="' + r1(y + 0.05 * u) + '" r="' + r1(0.65 * u) + '" stroke-width="' + r1(u * 0.25) + '"/>' +
+      (n > 1 ? '<text class="sp-t sp-pht" x="' + r1(x0 + 5.6 * u) + '" y="' + r1(y) + '" font-size="' + r1(u * 2.6) + '" text-anchor="middle" dominant-baseline="central">' + n + "</text>" : "") +
+      '<circle class="sp-hit" cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r1(4 * u) + '"/></g>';
+  }
   function draw(sv, opts) {
     opts = opts || {};
     var m = model(sv, opts), u = m.u, t = m.t, n = m.n, pts = m.pts, vb = m.vb, i, o = "";
@@ -187,7 +196,7 @@
     }
 
     /* obstacolele, la poziția lor pe perete */
-    var legendTypes = {};
+    var legendTypes = {}, ph = opts.photos || {}, phHtml = "", anyPh = false;
     ob.forEach(function (b) {
       var wi = -1, k;
       for (k = 0; k < n; k++) if (sv.walls[k].id === b.wall) { wi = k; break; }
@@ -206,6 +215,8 @@
         g += '<text class="sp-t sp-small" x="' + r1(tp.x) + '" y="' + r1(tp.y) + '" font-size="' + r1(u * 2.5) + '" text-anchor="middle" dominant-baseline="middle">↑' + Math.round(+b.fromFloor) + '</text>';
       }
       o += g + "</g>";
+      var pc = ph.ob && ph.ob[b.id];
+      if (pc) { var pp = frameCenter(fr, (c0 + c1) / 2, 11.8 * u); phHtml += photoBadge(pp.x, pp.y, u, "obst", b.id, pc); anyPh = true; }
     });
 
     /* unghiurile din colțuri */
@@ -267,8 +278,11 @@
       var np = frameCenter(fr2, pick * fr2.L, 5.4 * u);
       o += '<g class="sp-num' + (sel === i ? " sel" : "") + '" data-w="' + i + '"><circle cx="' + r1(np.x) + '" cy="' + r1(np.y) + '" r="' + r1(u * 2.7) + '"/>' +
         '<text x="' + r1(np.x) + '" y="' + r1(np.y) + '" font-size="' + r1(u * 3.1) + '" text-anchor="middle" dominant-baseline="central">' + (i + 1) + '</text></g>';
+      var wc = ph.wall && ph.wall[sv.walls[i].id];
+      if (wc) { var ws = Math.max(0.08 * fr2.L, Math.min(0.92 * fr2.L, pick * fr2.L + (pick <= 0.5 ? 1 : -1) * 7.4 * u)), wp = frameCenter(fr2, ws, 5.4 * u); phHtml += photoBadge(wp.x, wp.y, u, "wall", sv.walls[i].id, wc); anyPh = true; }
     }
 
+    o += phHtml;
     /* decalajul: vectorul de la unde se oprește conturul la start */
     var gap = m.cl.gap, open = m.cl.complete && !m.cl.closed && n >= 2;
     var first = pts[0], last = pts[n];
@@ -308,6 +322,7 @@
     if (anyOff) legend.push("ang");
     if (open) legend.push("gap");
     if (anyDiag) legend.push("diag");
+    if (anyPh) legend.push("ph");
     OB_TYPES.forEach(function (k) { if (legendTypes[k]) legend.push("o_" + k); });
     return { viewBox: [r1(vb.x), r1(vb.y), r1(vb.w), r1(vb.h)].join(" "), svg: o, legend: legend, u: u, model: m };
   }
@@ -328,6 +343,7 @@
     else if (key === "dim") body = '<g class="sp-dim"><line x1="3" y1="8" x2="31" y2="8" stroke-width="0.6"/><line x1="3" y1="4.5" x2="3" y2="11.5" stroke-width="0.5"/><line x1="31" y1="4.5" x2="31" y2="11.5" stroke-width="0.5"/><line x1="1.5" y1="9.5" x2="4.5" y2="6.5" stroke-width="0.9"/><line x1="29.5" y1="9.5" x2="32.5" y2="6.5" stroke-width="0.9"/></g>';
     else if (key === "ang") body = '<path class="sp-ang off" fill="none" stroke-width="1.2" d="M10 3V13H24"/><path class="sp-ang off" fill="none" stroke-width="1.2" d="M10 8A5 5 0 0 0 15 13"/>';
     else if (key === "gap") body = '<line class="sp-gapv" stroke-width="1.4" x1="3" y1="8" x2="25" y2="8"/><polygon class="sp-gapa" points="32,8 25,4.6 25,11.4"/>';
+    else if (key === "ph") body = '<g class="sp-ph"><rect x="9" y="2.5" width="16" height="11" rx="3" stroke-width="1"/><rect class="sp-phb" x="13" y="6.5" width="8" height="5" rx="1" stroke-width="0.8"/><circle class="sp-phl" cx="17" cy="9" r="1.8" stroke-width="0.8"/></g>';
     else if (key === "diag") body = '<line class="sp-diag" stroke-width="1.2" x1="3" y1="13" x2="31" y2="3"/>';
     else if (key.indexOf("o_") === 0) {
       var tp = key.slice(2), P = symbol(tp, 14, 20, u, 3);
