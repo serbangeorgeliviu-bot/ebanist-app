@@ -4748,6 +4748,13 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Releveu redesenat: atingerea insignei selectează peretele cu poza", await pg.evaluate(() => !!document.querySelector("#svgPlan .sp-w.sel[data-w='1']")));
     await pg.evaluate(() => { survey().photos = []; persist(); renderSurvey(); });
     ok("Releveu redesenat: fără poze, fără insigne", await pg.evaluate(() => document.querySelectorAll("#svgPlan .sp-ph").length === 0));
+    /* nord pe plan (D-241): câmp opțional sv.north, săgeata apare/dispare, nimic altceva nu se schimbă */
+    const nb0 = await pg.evaluate(() => document.querySelectorAll("#svgPlan .sp-north").length);
+    await pg.fill("#svNorth", "120");
+    const nb1 = await pg.evaluate(() => ({ n: document.querySelectorAll("#svgPlan .sp-north").length, rot: /rotate\(120\)/.test(document.getElementById("svgPlan").innerHTML), v: survey().north, keys: Object.keys(survey()).sort().join() }));
+    await pg.fill("#svNorth", "");
+    const nb2 = await pg.evaluate(() => ({ n: document.querySelectorAll("#svgPlan .sp-north").length, has: "north" in survey() }));
+    ok("Releveu redesenat: nord — fără câmp nu e săgeată; cu 120° apare rotită și se salvează; golit, dispare și cheia se șterge", nb0 === 0 && nb1.n === 1 && nb1.rot && nb1.v === 120 && nb2.n === 0 && !nb2.has, JSON.stringify([nb0, nb1, nb2]));
     /* teme: fără erori JS, textele lungi nu rup lățimea */
     for (const th of ["dark", "light"]) for (const lg of ["de", "it"]) {
       const ov = await pg.evaluate(([th, lg]) => { document.documentElement.setAttribute("data-theme", th); state.lang = lg; applyLang(lg); renderSurvey(); return document.documentElement.scrollWidth <= window.innerWidth + 1; }, [th, lg]);

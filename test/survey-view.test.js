@@ -171,3 +171,13 @@ describe("Releveu — texte", () => {
     void other;
   });
 });
+
+test("nord: săgeata apare numai cu sv.north, determinist, fără câmpuri noi în rest", () => {
+  const sv = V.sample(() => "x1");
+  assert.ok(!/sp-north/.test(V.draw(sv).svg));
+  const a = V.draw(Object.assign({}, sv, { north: 90 })), b = V.draw(Object.assign({}, sv, { north: 90 }));
+  assert.ok(/sp-north[^>]*rotate\(90\)/.test(a.svg));
+  assert.equal(a.svg, b.svg);
+  assert.ok(/rotate\(350\)/.test(V.draw(Object.assign({}, sv, { north: -10 })).svg));
+  assert.ok(!/sp-north/.test(V.draw(Object.assign({}, sv, { north: "" })).svg));
+});
