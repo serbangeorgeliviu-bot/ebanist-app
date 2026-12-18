@@ -3,6 +3,14 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.159.0 — 18 decembrie 2026
+
+**Scanare de cameră cu LiDAR: aplicația iPad RoomScan și «Importă scan» în Releveu (D-242).**
+- **Ebanist:** buton nou **Importă scan** (în Releveu și pe ecranul gol). Citește fișierul `ebanist-scan` v1 și face din el pereți cu lungime și unghi interior, înălțimea camerei și uși/ferestre ca goluri («vano») pe pereți. Cere confirmare înainte să înlocuiască pereții existenți (se poate anula). Avertismente pentru contur deschis, pereți nelegați, înălțimi diferite, goluri prea departe de un perete.
+- **Modul pur** `app/ebanist-scan.js` (`EBScan`): înlănțuie segmentele de perete, intersectează dreptele vecine, orientează conturul ca la DXF, așază golurile pe cel mai apropiat perete. `p.survey` păstrează aceeași formă; `ebanist-survey.js`, distinta și devizul neatinse.
+- **Aplicația** `ios/RoomScan` (SwiftUI + Apple RoomPlan, iPad/iPhone cu LiDAR): scanezi, apeși Gata, trimiți fișierul JSON în Fișiere. Proiect XcodeGen, instrucțiuni în `ios/RoomScan/README.md`; `exemplu-camera.json` pentru încercare fără scan. **Codul Swift nu a fost compilat încă** (fără Mac în mediul de lucru).
+- **Teste:** `scan.test.js` (9, camere sintetice zgomotoase, rotite, amestecate), e2e «releveu: scanul RoomScan…».
+
 ## 5.158.0 — 18 decembrie 2026
 
 **Săgeata nordului pe planul de releveu (D-241).** Câmp opțional nou `p.survey.north` (grade, sens orar față de sus); fără el, planul e cel de dinainte.

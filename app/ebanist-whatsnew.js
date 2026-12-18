@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.159.0", date: "2026-12-18", t: {
+      en: { title: "Import a room scan", items: ["New Import scan button in the survey: walls, ceiling height, doors and windows come from a LiDAR scan made with the RoomScan app (iPad Pro / iPhone Pro). Measure the critical dimensions again with a laser meter."] },
+      ro: { title: "Importă un scan de cameră", items: ["Buton nou Importă scan în Releveu: pereții, înălțimea camerei, ușile și ferestrele vin dintr-un scan LiDAR făcut cu aplicația RoomScan (iPad Pro / iPhone Pro). Cotele critice măsoară-le din nou cu telemetrul."] },
+      it: { title: "Importa una scansione della stanza", items: ["Nuovo pulsante Importa scansione nel rilievo: pareti, altezza, porte e finestre arrivano da una scansione LiDAR fatta con l'app RoomScan (iPad Pro / iPhone Pro). Misura di nuovo le quote critiche con il metro laser."] },
+      fr: { title: "Importer un scan de pièce", items: ["Nouveau bouton Importer un scan dans le relevé : murs, hauteur, portes et fenêtres viennent d'un scan LiDAR fait avec l'app RoomScan (iPad Pro / iPhone Pro). Mesurez à nouveau les cotes critiques au télémètre laser."] },
+      de: { title: "Raumscan importieren", items: ["Neue Schaltfläche Scan importieren im Aufmaß: Wände, Raumhöhe, Türen und Fenster kommen aus einem LiDAR-Scan der App RoomScan (iPad Pro / iPhone Pro). Kritische Maße bitte mit dem Laser-Entfernungsmesser nachmessen."] },
+      pl: { title: "Import skanu pomieszczenia", items: ["Nowy przycisk Importuj skan w pomiarze: ściany, wysokość, drzwi i okna pochodzą ze skanu LiDAR z aplikacji RoomScan (iPad Pro / iPhone Pro). Krytyczne wymiary zmierz ponownie dalmierzem laserowym."] },
+      es: { title: "Importar un escaneo de la habitación", items: ["Nuevo botón Importar escaneo en la medición: paredes, altura, puertas y ventanas vienen de un escaneo LiDAR hecho con la app RoomScan (iPad Pro / iPhone Pro). Vuelve a medir con el medidor láser las cotas críticas."] }
+    } },
     { v: "5.158.0", date: "2026-12-18", t: {
       en: { title: "North arrow on the survey plan", items: ["Under the survey plan you can now enter the direction of north in degrees; an arrow is drawn on the plan. Leave it empty and nothing changes."] },
       ro: { title: "Săgeata nordului pe planul de releveu", items: ["Sub planul de releveu poți trece direcția nordului în grade, iar pe plan se desenează o săgeată. Lasă câmpul gol și nu se schimbă nimic."] },
