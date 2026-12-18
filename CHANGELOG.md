@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## Server — 18 decembrie 2026 (jeton de licență, faza a, fără versiune nouă de aplicație)
+
+**Jeton de licență semnat de server (D-248, faza a din trei).** `/api/pro` adaugă, la un răspuns „activ”, câmpul `token` (ECDSA P-256, valabil min(30 de zile, sfârșitul perioadei plătite + 14 zile); conține un hash al codului, nu codul). **Aplicația îl ignoră încă**: nimic nu se schimbă pentru utilizatori, iar fără cheia din Netlify răspunsul e exact cel de dinainte. Cheia privată: `LICENSE_SIGNING_KEY` (Netlify, secret); cea publică: `app/config/license-keys.js`. Teste: `license-token.test.mjs` (verificare cu WebCrypto, falsificare, expirare, fără jeton la stări ne-active).
+
 ## Server — 18 decembrie 2026 (monitorizare, fără versiune nouă de aplicație)
 
 **Monitorizare de disponibilitate cu alertă (D-247).** `uptime.yml` verifică din ~10 în ~10 minute site-ul, aplicația, `/sw.js`, funcțiile `/api/pro`, `/api/pro-account`, `/api/ai`, `/api/funnel`, Supabase (auth și API/bază) și certificatul TLS (alertă cu 14 zile înainte). Numai GET, numai adrese publice, fără secrete. La cădere deschide un Issue cu eticheta `uptime`; la revenire îl închide singur. Script: `tools/uptime-check.sh`.
