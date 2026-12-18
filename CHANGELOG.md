@@ -3,6 +3,13 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.158.0 — 18 decembrie 2026
+
+**Săgeata nordului pe planul de releveu (D-241).** Câmp opțional nou `p.survey.north` (grade, sens orar față de sus); fără el, planul e cel de dinainte.
+- Sub plan, câmpul «Nord»: numărul de grade desenează săgeata în colțul planului; golit, săgeata dispare și cheia se șterge.
+- Nu atinge `ebanist-survey.js`, distinta, geometria sau devizul. Proiectele existente se deschid identic.
+- **Teste:** `survey-view.test.js` (25), e2e «Releveu redesenat».
+
 ## 5.157.0 — 18 decembrie 2026
 
 **Pozele apar pe plan, la punctul măsurat (D-240).** Numai prezentare, ca la 5.156.0: `p.survey.photos` și pozele din IndexedDB neatinse.

@@ -318,6 +318,15 @@
       o += '<text class="sp-t sp-small" x="' + r1(cx - ar - u * 1.4) + '" y="' + r1(cy) + '" font-size="' + r1(u * 2.6) + '" text-anchor="end" dominant-baseline="middle">' + (n >= 3 ? "1→2→3" : "1→2") + '</text>';
     }
 
+    /* nord (opțional, `sv.north` în grade, sensul acelor de ceasornic față de sus): săgeată în colțul din dreapta-sus */
+    if (isFinite(parseFloat(sv.north)) && sv.north !== null && sv.north !== "") {
+      var nd = ((parseFloat(sv.north) % 360) + 360) % 360, ncx = vb.x + vb.w - u * 6, ncy = vb.y + u * 7;
+      o += '<g class="sp-north" transform="translate(' + r1(ncx) + ' ' + r1(ncy) + ') rotate(' + r1(nd) + ')">' +
+        '<circle class="sp-nc" r="' + r1(u * 4.2) + '" stroke-width="' + r1(u * 0.25) + '"/>' +
+        '<polygon class="sp-na" points="0,' + r1(-u * 3.6) + ' ' + r1(u * 1.5) + ',' + r1(u * 1.4) + ' 0,' + r1(u * 0.5) + ' ' + r1(-u * 1.5) + ',' + r1(u * 1.4) + '"/>' +
+        '<text class="sp-t sp-nt" x="0" y="' + r1(-u * 5.2) + '" font-size="' + r1(u * 2.6) + '" text-anchor="middle">N</text></g>';
+    }
+
     var legend = ["wall", "dim"];
     if (anyOff) legend.push("ang");
     if (open) legend.push("gap");

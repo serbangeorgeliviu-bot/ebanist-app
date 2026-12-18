@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.158.0", date: "2026-12-18", t: {
+      en: { title: "North arrow on the survey plan", items: ["Under the survey plan you can now enter the direction of north in degrees; an arrow is drawn on the plan. Leave it empty and nothing changes."] },
+      ro: { title: "Săgeata nordului pe planul de releveu", items: ["Sub planul de releveu poți trece direcția nordului în grade, iar pe plan se desenează o săgeată. Lasă câmpul gol și nu se schimbă nimic."] },
+      it: { title: "Freccia del nord sulla pianta del rilievo", items: ["Sotto la pianta del rilievo puoi indicare la direzione del nord in gradi; sulla pianta viene disegnata una freccia. Lascia vuoto e non cambia nulla."] },
+      fr: { title: "Flèche du nord sur le plan du relevé", items: ["Sous le plan du relevé, vous pouvez indiquer la direction du nord en degrés ; une flèche est dessinée sur le plan. Laissez vide et rien ne change."] },
+      de: { title: "Nordpfeil im Aufmaßplan", items: ["Unter dem Aufmaßplan kannst du die Nordrichtung in Grad eingeben; im Plan wird ein Pfeil gezeichnet. Leer lassen, dann ändert sich nichts."] },
+      pl: { title: "Strzałka północy na planie pomiaru", items: ["Pod planem pomiaru możesz wpisać kierunek północy w stopniach; na planie pojawi się strzałka. Zostaw puste, a nic się nie zmieni."] },
+      es: { title: "Flecha del norte en el plano de medición", items: ["Bajo el plano de medición puedes indicar la dirección del norte en grados; se dibuja una flecha en el plano. Déjalo vacío y no cambia nada."] }
+    } },
     { v: "5.157.0", date: "2026-12-18", t: {
       en: { title: "Survey photos on the plan", items: ["A small camera badge on the plan now shows which wall or obstacle has photos, with their number. Tap it to open the photo and jump to that point in the list."] },
       ro: { title: "Pozele din releveu, pe plan", items: ["O insignă mică cu aparat foto arată pe plan ce perete sau obstacol are poze, cu numărul lor. O atingi și se deschide poza și sari la punctul din listă."] },
