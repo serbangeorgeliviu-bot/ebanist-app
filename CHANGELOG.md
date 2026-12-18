@@ -3,6 +3,16 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.159.2 — 18 decembrie 2026
+
+**Audit 18.12.2026, Lotul 1: exporturile cu blat, dimensiunile, piesele care nu încap, limitele.**
+- **Blatul nu mai blochează distinta.** Un proiect cu blat (de exemplu demo Bucătărie) afișa în foaia de închidere «?×?×?» și nu putea exporta distinta PDF, CSV sau pachetul de laborator. Blatul apare acum ca rând propriu (L×P), fără verificarea carcasei, iar exportul trece.
+- **Fără «undefined»/«NaN» în dimensiuni.** Oferta și fișa de parcurs scriu blatul ca L×P (`cfgDimsTxt`), iar corpurile ca L×H×P, în listele de module, Sumar și devizul clientului.
+- **Planul de tăiere nu mai omite piese în tăcere.** O piesă mai mare decât placa (ex. blat de 4199 mm pe placă de 3200 mm) apare acum într-un cadru roșu din documentul tipărit, în 7 limbi, cu piesa și placa.
+- **Piesă manuală:** cantitatea trebuie să fie număr întreg ≥ 1; −2, 0 sau 1,5 nu se mai salvează.
+- **Setări în limite:** placa (100–10 000 mm), lama (0–20 mm), prețuri ≥ 0, TVA 0–100 %, adaos 0–1000 %, manoperă 0–1000 %, pierderi 0–100 %; în afara lor nu se salvează nimic și câmpul e indicat.
+- Teste: blocul e2e «Audit 18.12.2026, Lotul 1». Neatins: geometria, distinta pe corpuri, golden-urile.
+
 ## 5.159.1 — 18 decembrie 2026
 
 **Ajutor: «Importă scan» în subiectul Releveu (D-242).** Un pas nou în Ajutor și pe `/help/`, în 7 limbi: scanezi cu RoomScan, apeși **Importă scan**, apoi măsori din nou cotele critice cu telemetrul. Testul de etichete din Ajutor citește acum și textele Releveului. Fără schimbări de comportament; capturile de ecran rămân cele din 5.156.0 (planul nu s-a schimbat).

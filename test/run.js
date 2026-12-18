@@ -7574,6 +7574,69 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await tctx.close();
   }
 
+  head("Audit 18.12.2026, Lotul 1: blat în export, dimensiuni fără undefined/NaN, piese care nu încap, cantitate și setări în limite");
+  {
+    const demoTxt = fs.readFileSync(path.join(__dirname, "golden", "bucatarie-U-demo.json"), "utf8");
+    const r = await pg.evaluate(async (demoTxt) => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const keepP = state.projects, keepA = state.activeId;
+      closeSheets();
+      importJson(demoTxt); await w(500);
+      const p = proj();
+      const blats = Object.keys(p.configs).filter(n => p.configs[n].type === "blat");
+      o.nBlat = blats.length;
+      /* F-01: foaia de închidere nu mai blochează pe blat */
+      const cs = closureSummary(p);
+      o.csOk = cs.length > 0 && cs.every(x => x.ok);
+      o.blatRow = cs.filter(x => x.blat).length === blats.length && cs.filter(x => x.blat).every(x => x.errs.length === 0 && x.nom.H == null);
+      closureRender();
+      const body = document.getElementById("clBody").textContent;
+      o.noQ = !/deriveCarcass|undefined|NaN/.test(body);
+      /* F-02: dimensiunile nu mai conțin undefined/NaN */
+      const b0 = blats[0];
+      o.dims = cfgDimsTxt(p.configs[b0]) === p.configs[b0].L + "×" + p.configs[b0].P && cfgDimsTxt({ L: 600, H: 720, P: 560 }) === "600×720×560" && cfgDimsTxt({ type: "blat", L: 1000.4, P: 500 }, "×", true) === "1000×500";
+      const rd = fsRouteDoc(p);
+      o.route = !/undefined|NaN/.test(rd);
+      /* F-03: piesa mai mare decât placa e avertizată în planul de tăiere */
+      const saw = atDocSaw(p);
+      const tot = computeTotals(p); let anyOver = false;
+      for (const k of Object.keys(tot.mats)) { const m = tot.mats[k]; if (/^accessorio/i.test(m.label)) continue; const PN = panelFor(m.label); const res = nest(m.pieces, PN.L, PN.W, state.settings.kerf, [], []); if (res.skipped.some(it => !it.defect)) anyOver = true; }
+      o.over = anyOver ? saw.includes(tat("docSawOver")) : true;
+      o.overAny = anyOver;
+      o.sawClean = !/undefined|NaN/.test(saw);
+      /* G-01: cantitatea negativă/zecimală nu se salvează */
+      const n0 = p.pieces.length;
+      const tryQty = async (v) => { openPieceEditor(null); $("pModulo").value = "T"; $("pElemento").value = "Fianco"; $("pLung").value = "500"; $("pLarg").value = "300"; $("pPz").value = v; document.getElementById("btnPieceSave").click(); await w(100); const added = p.pieces.length - n0; closeSheets(); return added; };
+      o.negPz = (await tryQty("-2")) === 0;
+      o.zeroPz = (await tryQty("0")) === 0;
+      o.fracPz = (await tryQty("1.5")) === 0;
+      o.goodPz = (await tryQty("3")) === 1 && p.pieces[p.pieces.length - 1].pz === 3;
+      p.pieces.pop();
+      /* G-02: setări în afara limitelor nu se salvează */
+      const iva0 = state.settings.iva, kerf0 = state.settings.kerf;
+      document.getElementById("btnSettings").click(); await w(200);
+      document.getElementById("sIva").value = "250"; document.getElementById("btnSettingsSave").click(); await w(100);
+      o.ivaBlock = state.settings.iva === iva0;
+      document.getElementById("sIva").value = String(iva0);
+      document.getElementById("sKerf").value = "-3"; document.getElementById("btnSettingsSave").click(); await w(100);
+      o.kerfBlock = state.settings.kerf === kerf0;
+      document.getElementById("sKerf").value = String(kerf0);
+      document.getElementById("sPanelL").value = "50"; document.getElementById("btnSettingsSave").click(); await w(100);
+      o.panelBlock = state.settings.panelL !== 50;
+      closeSheets();
+      o.i18n = ["en", "ro", "it", "fr", "de", "pl", "es"].every(l => I18N[l].pieceQtyBad && I18N[l].setRange);
+      state.projects = keepP; state.activeId = keepA;
+      return o;
+    }, demoTxt);
+    ok("Blat: demo Bucătărie are blaturi, iar foaia de închidere le trece (distinta/CSV/lab nu mai sunt blocate)", r.nBlat > 0 && r.csOk && r.blatRow && r.noQ, JSON.stringify(r));
+    ok("Dimensiuni: blatul se scrie L×P, un corp L×H×P; fișa de parcurs fără undefined/NaN", r.dims && r.route);
+    ok("Plan de tăiere: o piesă mai mare decât placa e menționată în document, nu omisă în tăcere", r.over && r.sawClean, JSON.stringify({ over: r.over, anyOver: r.overAny }));
+    ok("Piesă manuală: Pz negativ, 0 sau zecimal nu se salvează; 3 se salvează", r.negPz && r.zeroPz && r.fracPz && r.goodPz, JSON.stringify(r));
+    ok("Setări: IVA 250 %, lamă negativă și placă de 50 mm nu se salvează", r.ivaBlock && r.kerfBlock && r.panelBlock, JSON.stringify(r));
+    ok("Lot 1: textele noi sunt în toate cele 7 limbi", r.i18n);
+    await pg.evaluate(() => { closeSheets(); });
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();
