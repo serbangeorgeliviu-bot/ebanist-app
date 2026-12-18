@@ -90,3 +90,38 @@ describe("/api/ai", () => {
     assert.match((await r.json()).error.message, /x-api-key/);
   });
 });
+
+describe("/api/ai — limite (D-243)", () => {
+  beforeEach(() => { calls = []; _reset(); process.env.ANTHROPIC_API_KEY = "sk-ant-test"; process.env.PRO_COMP_CODES = COMP; delete process.env.PRO_COMP_CODES_2;
+    for (const k of ["AI_PER_IP_HOUR","AI_PER_CODE_HOUR","AI_PER_CODE_DAY","AI_GLOBAL_DAY"]) delete process.env[k]; fake(); });
+
+  test("peste limita pe oră a codului → 429, Anthropic neatins după limită", async () => {
+    process.env.AI_PER_CODE_HOUR = "3";
+    const st = [];
+    for (let i = 0; i < 5; i++) st.push((await call(body())).status);
+    assert.deepStrictEqual(st, [200, 200, 200, 429, 429]);
+    assert.strictEqual(anth().length, 3);
+  });
+  test("alt cod are propria limită", async () => {
+    process.env.AI_PER_CODE_HOUR = "1";
+    process.env.PRO_COMP_CODES = COMP + "," + "comp_" + "c".repeat(24);
+    assert.strictEqual((await call(body())).status, 200);
+    assert.strictEqual((await call(body())).status, 429);
+    assert.strictEqual((await call(body(), "comp_" + "c".repeat(24))).status, 200);
+  });
+  test("limita pe IP se aplică și codurilor invalide (protejează Stripe)", async () => {
+    process.env.AI_PER_IP_HOUR = "2";
+    const ip = { "x-nf-client-connection-ip": "203.0.113.9" };
+    const bad = "comp_" + "z".repeat(24);
+    const st = [];
+    for (let i = 0; i < 4; i++) st.push((await call(body(), bad, ip)).status);
+    assert.deepStrictEqual(st, [403, 403, 429, 429]);
+  });
+  test("plafonul global închide proxy-ul (503), fără apel Anthropic", async () => {
+    process.env.AI_GLOBAL_DAY = "2";
+    const st = [];
+    for (let i = 0; i < 4; i++) st.push((await call(body())).status);
+    assert.deepStrictEqual(st, [200, 200, 503, 503]);
+    assert.strictEqual(anth().length, 2);
+  });
+});

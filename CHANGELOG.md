@@ -3,6 +3,14 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## Server — 18 decembrie 2026 (fără versiune nouă de aplicație)
+
+**Limite de cereri pe funcțiile Netlify (D-243).** Nimic nu se schimbă pentru cine folosește aplicația normal.
+- **`/api/ai`:** 120 cereri/oră pe IP (înainte de verificarea licenței, ca un cod inventat să nu poată bate Stripe), 60/oră și 300/zi pe cod Pro, plafon global 3000/zi (peste el, răspuns 503 «busy»: factura Anthropic nu mai crește). Valorile se schimbă din Netlify: `AI_PER_IP_HOUR`, `AI_PER_CODE_HOUR`, `AI_PER_CODE_DAY`, `AI_GLOBAL_DAY`.
+- **`/api/funnel` (POST):** 120 evenimente/oră pe IP (`FUNNEL_PER_IP_HOUR`). **`/ar` (upload):** 20/oră pe IP, 5000/zi în total.
+- `netlify/functions/_limit.js`: numărătoare în memoria instanței **și** în Netlify Blobs; dacă Blobs cade, rămâne cea din memorie. Cheile sunt hash-uri, nu IP-uri sau coduri în clar.
+- Teste: `limit.test.mjs` (nou) și 4 cazuri în `ai-proxy.test.mjs`.
+
 ## 5.159.1 — 18 decembrie 2026
 
 **Ajutor: «Importă scan» în subiectul Releveu (D-242).** Un pas nou în Ajutor și pe `/help/`, în 7 limbi: scanezi cu RoomScan, apeși **Importă scan**, apoi măsori din nou cotele critice cu telemetrul. Testul de etichete din Ajutor citește acum și textele Releveului. Fără schimbări de comportament; capturile de ecran rămân cele din 5.156.0 (planul nu s-a schimbat).
