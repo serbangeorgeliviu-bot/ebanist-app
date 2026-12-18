@@ -3,6 +3,16 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.155.0 — 18 decembrie 2026
+
+**Releveu redesenat: plan tehnic, pași cu progres, ecran gol care învață (D-237).** Numai prezentare: `p.survey`, `ebanist-survey.js`, distinta, geometria și devizul nu se ating; proiectele vechi se deschid identic.
+- **Plan tehnic** (`app/ebanist-survey-view.js`, pur): pereți cu grosime și hașură, cote în afara conturului cu linii de cotă, unghiul real la fiecare colț (pătrat la 90°, arc și grade evidențiate la ≠ 90°), pereți numerotați în cercuri, grilă fină, scară grafică, săgeată cu sensul măsurării, simboluri pentru priză, întrerupător, țeavă, calorifer, gol și grindă, diagonale măsurate. Contur neînchis: vectorul roșu cu valoarea în mm și legenda. Culori din variabilele temei (întunecat/luminos), contrast AA.
+- **Selecție în două sensuri:** atingi un perete sau un obstacol în plan → rândul lui se luminează și se derulează la el; focus într-un rând → se evidențiază în plan.
+- **Ecran gol care învață:** cei 5 pași, un desen-exemplu, ce obții la final, „Începe releveul”, „Încarcă o cameră exemplu”, import DXF.
+- **Pași cu progres:** Pereți, Înălțimi, Obstacole, Din releveu în proiect, fiecare cu stare (de făcut, incomplet, complet, atenție). Cardurile avansate (Mobilă în cameră, Blat, Cadru) se deblochează cu contur închis și o înălțime; ce e deja lucrat nu se ascunde niciodată. Asistentul AI e acum într-un card închis sub flux.
+- **Câmpuri de teren:** mari pe telefon, etichete cu unități, validare în loc (roșu + mesajul exact), Enter merge la câmpul următor (ca înainte).
+- **Teste:** `survey-view.test.js` (23), blocul e2e „Releveu redesenat”. Texte noi în `ebanist-survey-view-i18n.js`, 7 limbi.
+
 ## 5.154.1 — 17 decembrie 2026
 
 **Import mai sigur, stocare mai rezistentă, mesaje traduse (D-231).** Rezultat al unui audit tehnic și de securitate, verificat punct cu punct pe cod.
