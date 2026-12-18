@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## Server — 18 decembrie 2026 (Supabase, fără versiune nouă de aplicație)
+
+**Performanță RLS și indexuri (D-244).** Migrația `20261218_rls_performance.sql`, aplicată în producție: `auth.uid()` evaluat o dată pe interogare, politicile numai pentru `authenticated`, 16 indexuri pe chei străine. Nimeni nu vede sau scrie altceva decât înainte; `share-rls.test.mjs` rulează și cu ea.
+
 ## Server — 18 decembrie 2026 (fără versiune nouă de aplicație)
 
 **Limite de cereri pe funcțiile Netlify (D-243).** Nimic nu se schimbă pentru cine folosește aplicația normal.
