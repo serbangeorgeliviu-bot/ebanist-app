@@ -3,6 +3,14 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.155.0 — 18 decembrie 2026
+
+**«Trece pe ușă?» verifică tot drumul (D-237).** Ecranul de transport verifica doar golul unei uși, fără cotituri și fără lift.
+- **Traseu:** coridor sau scară în L (lățimile celor două tronsoane + înălțimea liberă) și lift (cabină + ușă), opționale, în `<details>`; fără câmpuri completate, ecranul arată ce arăta.
+- **Verdict pe corp:** trece asamblat / doar în kit plat (cea mai mare piesă din distinctă + 25 mm estimat) / nu trece și unde se oprește (ușă, cotitură, lift). Cotitura e calculată numeric, pe traseul optim al dreptunghiului în colț; o bară subțire dă formula clasică a scării.
+- **Joc de manevră:** 30 mm pe parte, estimare, editabil (0–200). Nicio cotă a corpurilor nu se schimbă; nu intră în distinctă, deviz sau 3D.
+- `app/ebanist-transport.js` (pur) + `ebanist-transport-i18n.js` (7 limbi); `cd test && node --test transport.test.js`.
+
 ## 5.154.1 — 17 decembrie 2026
 
 **Import mai sigur, stocare mai rezistentă, mesaje traduse (D-231).** Rezultat al unui audit tehnic și de securitate, verificat punct cu punct pe cod.
