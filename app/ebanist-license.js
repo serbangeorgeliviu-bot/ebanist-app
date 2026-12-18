@@ -246,8 +246,54 @@
       plan: j.plan || (prev && prev.plan) || "",
       email: j.email || (prev && prev.email) || "",
       activated: true,
-      checkedAt: Date.now()
+      checkedAt: Date.now(),
+      /* D-248 faza (b): jetonul semnat de server, doar păstrat; nu intră în decizia Pro. */
+      token: (typeof j.token === "string" && j.token) || (prev && prev.token) || undefined,
+      tok: (typeof j.token === "string" && j.token) ? undefined : (prev && prev.tok) || undefined
     };
+  }
+
+  /* D-248 faza (b): verifică un jeton de licență semnat (ES256, semnătură P1363, WebCrypto).
+     Numai ÎNREGISTREAZĂ rezultatul: nu refuză pe nimeni, proFrom() nu îl citește.
+     state: valid | expired | invalid | unknown-kid | none | nocrypto */
+  function b64uBytes(str) {
+    var b = str.replace(/-/g, "+").replace(/_/g, "/");
+    while (b.length % 4) b += "=";
+    var bin = atob(b), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  async function verifyToken(token, keys, now) {
+    var t = now == null ? Date.now() : now;
+    if (!token || typeof token !== "string") return { state: "none" };
+    var parts = token.split(".");
+    if (parts.length !== 3) return { state: "invalid" };
+    var head, pay;
+    try {
+      head = JSON.parse(new TextDecoder().decode(b64uBytes(parts[0])));
+      pay = JSON.parse(new TextDecoder().decode(b64uBytes(parts[1])));
+    } catch (e) { return { state: "invalid" }; }
+    if (!head || head.alg !== "ES256" || !pay || pay.v !== 1) return { state: "invalid" };
+    var jwk = keys && head.kid && keys[head.kid];
+    if (!jwk) return { state: "unknown-kid", kid: head.kid || "" };
+    var subtle = global.crypto && global.crypto.subtle;
+    if (!subtle) return { state: "nocrypto", kid: head.kid };
+    var ok = false;
+    try {
+      var key = await subtle.importKey("jwk", jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+      ok = await subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, b64uBytes(parts[2]),
+        new TextEncoder().encode(parts[0] + "." + parts[1]));
+    } catch (e) { return { state: "invalid", kid: head.kid }; }
+    if (!ok) return { state: "invalid", kid: head.kid };
+    var expMs = typeof pay.exp === "number" ? pay.exp * 1000 : 0;
+    return { state: expMs > t ? "valid" : "expired", kid: head.kid, exp: pay.exp, plan: pay.plan, sub: pay.sub };
+  }
+
+  /* Înregistrarea pentru o licență: {state,kid,exp,at,for}. `for` = primii 16 din jeton, ca să nu reverificăm degeaba. */
+  async function tokenRecord(lic, keys, now) {
+    if (!lic || lic.kind !== "stripe") return null;
+    var r = await verifyToken(lic.token, keys, now);
+    return { state: r.state, kid: r.kid || "", exp: r.exp || 0, at: now == null ? Date.now() : now, "for": (lic.token || "").slice(-16) };
   }
 
   /* La risposta del server, ridotta a quello che ci serve conservare.
@@ -283,6 +329,8 @@
     stripeValidate: stripeValidate,
     accountCodes: accountCodes,
     shapeFromStripe: shapeFromStripe,
+    verifyToken: verifyToken,
+    tokenRecord: tokenRecord,
     keyKind: keyKind,
     isEnterprise: isEnterprise,
     proFrom: proFrom,

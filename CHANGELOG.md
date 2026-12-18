@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.160.0 — 18 decembrie 2026 (jeton de licență, faza b)
+
+**Aplicația verifică jetonul semnat al licenței (D-248, faza b din trei).** La activare și la reverificare, licența Stripe păstrează `token` din `/api/pro`, iar aplicația îi verifică semnătura (ES256, WebCrypto, cheia publică din `config/license-keys.js`) și scrie rezultatul în `lic.tok` (`valid`/`expired`/`invalid`/`unknown-kid`/`none`). **Doar înregistrează: nimeni nu e refuzat**, `proFrom()` nu citește jetonul, nimic nu se schimbă pentru utilizatori; verificarea e asincronă și orice eroare se ignoră. Play (`kind:"play"`) rămâne neatins. Faza c (aplicarea) vine abia după ce vedem că jetoanele ajung peste tot. Teste: `license-token.test.mjs` (valid, expirat, payload falsificat, altă cheie, `kid` necunoscut, gunoi; licență cu jeton invalid rămâne Pro).
+
 ## Server — 18 decembrie 2026 (jeton de licență, faza a, fără versiune nouă de aplicație)
 
 **Jeton de licență semnat de server (D-248, faza a din trei).** `/api/pro` adaugă, la un răspuns „activ”, câmpul `token` (ECDSA P-256, valabil min(30 de zile, sfârșitul perioadei plătite + 14 zile); conține un hash al codului, nu codul). **Aplicația îl ignoră încă**: nimic nu se schimbă pentru utilizatori, iar fără cheia din Netlify răspunsul e exact cel de dinainte. Cheia privată: `LICENSE_SIGNING_KEY` (Netlify, secret); cea publică: `app/config/license-keys.js`. Teste: `license-token.test.mjs` (verificare cu WebCrypto, falsificare, expirare, fără jeton la stări ne-active).

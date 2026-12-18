@@ -120,3 +120,61 @@ describe("/api/pro emite jetonul", () => {
     assert.ok(!("token" in await r.json()));
   });
 });
+
+/* ---- D-248 faza (b): clientul verifică jetonul emis de server, fără să refuze pe nimeni ---- */
+import { createRequire as _cr } from "node:module";
+import _fs from "node:fs";
+import _path from "node:path";
+import _vm from "node:vm";
+import _crypto from "node:crypto";
+describe("client: verifyToken (faza b)", async () => {
+  const src = _fs.readFileSync(new URL("../app/ebanist-license.js", import.meta.url), "utf8");
+  const L = new Function(src + "\nreturn globalThis.EBLicense;")();
+  const { privateKey, publicKey } = _crypto.generateKeyPairSync("ec", { namedCurve: "P-256" });
+  const jwk = publicKey.export({ format: "jwk" });
+  const b64u = (b) => Buffer.from(b).toString("base64url");
+  const mk = (payload, kid = "kt", key = privateKey) => {
+    const h = b64u(JSON.stringify({ alg: "ES256", typ: "JWT", kid }));
+    const p = b64u(JSON.stringify(payload));
+    const sig = _crypto.sign("sha256", Buffer.from(h + "." + p), { key, dsaEncoding: "ieee-p1363" });
+    return h + "." + p + "." + b64u(sig);
+  };
+  const now = 1_800_000_000_000;
+  const good = { v: 1, sub: "abc", plan: "pro", status: "active", iat: now / 1000, exp: now / 1000 + 86400 };
+  const keys = { kt: jwk };
+  test("valid", async () => { assert.equal((await L.verifyToken(mk(good), keys, now)).state, "valid"); });
+  test("expired", async () => { assert.equal((await L.verifyToken(mk({ ...good, exp: now / 1000 - 5 }), keys, now)).state, "expired"); });
+  test("tampered payload", async () => {
+    const t = mk(good).split(".");
+    t[1] = b64u(JSON.stringify({ ...good, plan: "enterprise" }));
+    assert.equal((await L.verifyToken(t.join("."), keys, now)).state, "invalid");
+  });
+  test("other key", async () => {
+    const other = _crypto.generateKeyPairSync("ec", { namedCurve: "P-256" });
+    assert.equal((await L.verifyToken(mk(good, "kt", other.privateKey), keys, now)).state, "invalid");
+  });
+  test("unknown kid / none / garbage", async () => {
+    assert.equal((await L.verifyToken(mk(good, "zz"), keys, now)).state, "unknown-kid");
+    assert.equal((await L.verifyToken(undefined, keys, now)).state, "none");
+    assert.equal((await L.verifyToken("a.b", keys, now)).state, "invalid");
+    assert.equal((await L.verifyToken("x.y.z", keys, now)).state, "invalid");
+  });
+  test("shapeFromStripe păstrează jetonul, proFrom nu se schimbă", () => {
+    const j = { ok: true, sub: "sub_1", status: "active", plan: "pro", periodEnd: Date.now() + 864e5, token: mk(good) };
+    const withTok = L.shapeFromStripe(j, null);
+    const noTok = L.shapeFromStripe({ ...j, token: undefined }, null);
+    assert.equal(withTok.token, j.token);
+    assert.deepEqual(L.proFrom(withTok), L.proFrom(noTok));
+    const kept = L.shapeFromStripe({ ...j, token: undefined }, withTok);
+    assert.equal(kept.token, j.token);
+  });
+  test("licență cu jeton invalid rămâne Pro (doar se înregistrează)", async () => {
+    const lic = L.shapeFromStripe({ ok: true, sub: "sub_1", status: "active", plan: "pro", periodEnd: Date.now() + 864e5, token: "x.y.z" }, null);
+    assert.equal(L.proFrom(lic).pro, true);
+    assert.equal((await L.tokenRecord(lic, keys)).state, "invalid");
+  });
+  test("cheia reală din repo verifică un jeton al ei; jetonul de test nu", async () => {
+    const ctx = { window: {} }; _vm.runInNewContext(_fs.readFileSync(new URL("../app/config/license-keys.js", import.meta.url), "utf8"), ctx);
+    assert.equal((await L.verifyToken(mk(good, "k1"), ctx.window.EB_LICENSE_KEYS ?? ctx.EB_LICENSE_KEYS, now)).state, "invalid");
+  });
+});
