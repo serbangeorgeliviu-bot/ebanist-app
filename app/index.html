@@ -3447,6 +3447,15 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
     <div class="f"><label data-i="transpW" for="trW">Lățime gol (mm)</label><input id="trW" type="number" inputmode="numeric"></div>
     <div class="f"><label data-i="transpH" for="trH">Înălțime gol (mm)</label><input id="trH" type="number" inputmode="numeric"></div>
   </div>
+  <details id="trRoute" style="margin-top:10px"><summary data-i="trRouteT">Traseu</summary>
+    <p class="mini" style="margin:8px 0 4px"><b data-i="trTurn"></b></p>
+    <div class="f2"><div class="f"><label data-i="trTw1" for="trTw1"></label><input id="trTw1" type="number" inputmode="numeric"></div><div class="f"><label data-i="trTw2" for="trTw2"></label><input id="trTw2" type="number" inputmode="numeric"></div></div>
+    <div class="f"><label data-i="trTh" for="trTh"></label><input id="trTh" type="number" inputmode="numeric"></div>
+    <p class="mini" style="margin:8px 0 4px"><b data-i="trLiftT"></b></p>
+    <div class="f2"><div class="f"><label data-i="trLcw" for="trLcw"></label><input id="trLcw" type="number" inputmode="numeric"></div><div class="f"><label data-i="trLcd" for="trLcd"></label><input id="trLcd" type="number" inputmode="numeric"></div></div>
+    <div class="f2"><div class="f"><label data-i="trLch" for="trLch"></label><input id="trLch" type="number" inputmode="numeric"></div><div class="f"><label data-i="trMargin" for="trMg"></label><input id="trMg" type="number" inputmode="numeric"></div></div>
+    <div class="f2"><div class="f"><label data-i="trLdw" for="trLdw"></label><input id="trLdw" type="number" inputmode="numeric"></div><div class="f"><label data-i="trLdh" for="trLdh"></label><input id="trLdh" type="number" inputmode="numeric"></div></div>
+  </details>
   <div id="transpList"></div>
 </div>
 
@@ -3536,6 +3545,8 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-drawcalc.js"></script>
 <script src="./ebanist-slope-i18n.js"></script>
 <script src="./ebanist-slope.js"></script>
+<script src="./ebanist-transport-i18n.js"></script>
+<script src="./ebanist-transport.js"></script>
 <script src="./ebanist-demo.js"></script>
 <script src="./ebanist-hwui-i18n.js"></script>
 <script src="./ebanist-hwui.js"></script>
@@ -5004,6 +5015,7 @@ if(typeof DEMO_I18N!=="undefined") for(const L of Object.keys(DEMO_I18N)) Object
 if(typeof DRAWCALC_I18N!=="undefined") for(const L of Object.keys(DRAWCALC_I18N)) Object.assign(I18N[L],DRAWCALC_I18N[L]);   // D-222: calculator de sertare
 if(typeof PHOTOAI_I18N!=="undefined") for(const L of Object.keys(PHOTOAI_I18N)) Object.assign(I18N[L],PHOTOAI_I18N[L]);   // D-226: din poză, cu AI-ul tău
 if(typeof SLOPE_I18N!=="undefined") for(const L of Object.keys(SLOPE_I18N)) Object.assign(I18N[L],SLOPE_I18N[L]);   // D-224: calculator de pante
+if(typeof TRANSPORT_I18N!=="undefined") for(const L of Object.keys(TRANSPORT_I18N)) Object.assign(I18N[L],TRANSPORT_I18N[L]);   // D-237: transport și acces
 if(typeof SAW_I18N!=="undefined") for(const L of Object.keys(SAW_I18N)) Object.assign(I18N[L],SAW_I18N[L]);   // D-232: «La circular»
 if(typeof DEFECTS_I18N!=="undefined") for(const L of Object.keys(DEFECTS_I18N)) Object.assign(I18N[L],DEFECTS_I18N[L]);   // D-233: zone de defect pe coală
 if(typeof CSV_I18N!=="undefined") for(const L of Object.keys(CSV_I18N)) Object.assign(I18N[L],CSV_I18N[L]);   // D-234: import CSV/TSV
@@ -16842,7 +16854,39 @@ function stockAdd(mat,L,W,n){
 function fitsThrough(L,H,P,w,h){
   return [[L,H],[L,P],[H,P]].some(([a,b])=>(a<=w&&b<=h)||(b<=w&&a<=h));
 }
+/* D-237: traseul întreg (gol + cotitură + lift) prin EBTransport; fără câmpuri completate nu apare nimic în plus */
+let trRouteSum={ok:0,flat:0,no:0};
+function trRouteSteps(){
+  const S=state.settings, R=[{kind:"door",w:S.doorW,h:S.doorH}], T=S.trTurn||{}, Lf=S.trLift||{};
+  if(+T.w1>0&&+T.w2>0&&+T.h>0) R.push({kind:"turn",w1:+T.w1,w2:+T.w2,h:+T.h});
+  if(+Lf.cw>0&&+Lf.cd>0&&+Lf.ch>0&&+Lf.dw>0&&+Lf.dh>0) R.push({kind:"lift",cw:+Lf.cw,cd:+Lf.cd,ch:+Lf.ch,dw:+Lf.dw,dh:+Lf.dh});
+  return R;
+}
+function trRouteOn(){ return trRouteSteps().length>1; }
+function trRouteVerdict(p,nm,c,L){
+  if(!trRouteOn()||typeof EBTransport==="undefined") return null;
+  /* cea mai mare piesă a modulului din distinctă = pachetul plat */
+  let a=0,b=0; for(const x of (p.pieces||[])){ if(x.modulo!==nm||isAccPiece(x)) continue; const lo=Math.max(x.lung||0,x.larg||0), sh=Math.min(x.lung||0,x.larg||0); if(lo*sh>a*b){a=lo;b=sh;} }
+  const mg=Number.isFinite(+state.settings.trMargin)&&state.settings.trMargin!=null?+state.settings.trMargin:EBTransport.MARGIN;
+  const r=EBTransport.check(trRouteSteps(),[{id:nm,name:nm,L:L,H:c.H,P:c.P,flat:a&&b?{a:a,b:b}:null}],mg)[0];
+  const key={ok:"trVerOk",flat:"trVerFlat",blocked:"trVerBlocked",unknown:"trVerUnknown"}[r.verdict];
+  let text=t(key);
+  if(r.verdict!=="ok"){ const w=(r.flat&&!r.flat.ok?r.flat:r.assembled); if(w&&w.kind&&r.verdict==="blocked") text+=" — "+t({door:"trStopDoor",turn:"trStopTurn",lift:"trStopLift"}[w.kind]); }
+  if(r.verdict==="ok") trRouteSum.ok++; else if(r.verdict==="flat") trRouteSum.flat++; else if(r.verdict==="blocked") trRouteSum.no++;
+  return {verdict:r.verdict,text:text};
+}
+function trSaveRoute(){
+  const g=id=>{ const v=parseInt($(id).value,10); return v>0?v:0; }, S=state.settings;
+  S.trTurn={w1:g("trTw1"),w2:g("trTw2"),h:g("trTh")};
+  S.trLift={cw:g("trLcw"),cd:g("trLcd"),ch:g("trLch"),dw:g("trLdw"),dh:g("trLdh")};
+  const m=parseInt($("trMg").value,10); S.trMargin=Number.isFinite(m)&&m>=0&&m<=200?m:null;
+  persist(); renderTransp();
+}
 function renderTransp(){
+  trRouteSum={ok:0,flat:0,no:0};
+  { const S0=state.settings, T0=S0.trTurn||{}, L0=S0.trLift||{}, set=(id,v)=>{ if(document.activeElement!==$(id)) $(id).value=v>0?v:""; };
+    set("trTw1",T0.w1);set("trTw2",T0.w2);set("trTh",T0.h);set("trLcw",L0.cw);set("trLcd",L0.cd);set("trLch",L0.ch);set("trLdw",L0.dw);set("trLdh",L0.dh);
+    if(document.activeElement!==$("trMg")) $("trMg").value=S0.trMargin!=null?S0.trMargin:EBTransport.MARGIN; }
   const p=proj(), box=$("transpList"); box.innerHTML="";
   const S=state.settings;
   $("trW").value=S.doorW; $("trH").value=S.doorH;
@@ -16856,17 +16900,20 @@ function renderTransp(){
     const L=c.type==="angolare"?Math.max(c.L||0,c.L2||0):(c.L||0);
     const ok=fitsThrough(L,c.H||0,c.P||0,S.doorW,S.doorH);
     if(!ok) bad++;
+    const rt=trRouteVerdict(p,nm,c,L);
     const row=document.createElement("div"); row.className="strow";
     row.innerHTML=`<b>${esc(nm)}</b><span>${L}×${c.H}×${c.P}</span>
-      <i class="tr-tag ${ok?"ok":"no"}">${ok?"✓":"✕"}</i>`;
+      <i class="tr-tag ${ok?"ok":"no"}">${ok?"✓":"✕"}</i>${rt?`<span class="mini" style="flex-basis:100%;color:${rt.verdict==="ok"?"var(--ok)":rt.verdict==="flat"?"#b07a00":"var(--danger)"}">${esc(t("trColRoute"))}: ${esc(rt.text)}</span>`:""}`;
     box.appendChild(row);
   }
+  if(trRouteOn()){ const R=trRouteSum; const s2=document.createElement("p"); s2.className="mini"; s2.textContent=t("trSumRoute").replace("{ok}",R.ok).replace("{flat}",R.flat).replace("{no}",R.no)+" "+t("trFlatNote"); box.appendChild(s2); }
   const sum=document.createElement("p"); sum.className="mini"; sum.style.marginTop="10px";
   sum.textContent=bad?t(bad===1?"transpBad1":"transpBad").replace("{n}",bad):t("transpOk");
   sum.style.color=bad?"var(--danger)":"var(--ok)";
   box.appendChild(sum);
 }
 $("btnTransp").addEventListener("click",()=>{ renderTransp(); openSheet("shTransp"); });
+["trTw1","trTw2","trTh","trLcw","trLcd","trLch","trLdw","trLdh","trMg"].forEach(id=>$(id).addEventListener("change",trSaveRoute));
 ["trW","trH"].forEach(id=>$(id).addEventListener("change",()=>{
   state.settings.doorW=Math.max(100,parseInt($("trW").value,10)||800);
   state.settings.doorH=Math.max(100,parseInt($("trH").value,10)||2050);
@@ -23015,12 +23062,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.154.1"; /* APP_VER-MARKER */
+const APP_VER="5.155.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v354";
+const SW_CACHE="ebanist-v355";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
