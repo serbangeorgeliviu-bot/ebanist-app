@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.155.1 — 18 decembrie 2026
+
+**Reducerea abonamentului anual, spusă corect (D-238).** Eticheta butonului anual spunea «două luni gratis»; la 9 €/lună și 79 €/an reducerea e de peste trei luni (108 € → 79 €). Textul e corectat în aplicație și pe site, în toate cele 7 limbi.
+
 ## 5.155.0 — 18 decembrie 2026
 
 **«Trece pe ușă?» verifică tot drumul (D-237).** Ecranul de transport verifica doar golul unei uși, fără cotituri și fără lift.
