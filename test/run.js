@@ -4665,6 +4665,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     const c2 = await pg.evaluate(() => ({ w: survey().walls.map(w => w.len + "/" + w.angle).join(" "), gap: EBSurvey.closure(survey().walls).gap, btn: document.getElementById("btnSvClose").hidden }));
     ok("releveu: peretele de închidere apare, se adaugă și închide conturul", c1 === true && c2.w === "3200/90 2800/90 3200/90 2800/90" && c2.gap < 1 && c2.btn === true, JSON.stringify(c2));
     /* diagonală */
+    await pg.evaluate(() => { document.getElementById("sgSvDiag").open = true; });   /* diagonalele sunt într-un card opțional (D-237) */
     await pg.locator("#btnSvAddDiag").click(); await pg.locator("#svDiags [data-dk=len]").fill("4300");
     const dg = await pg.evaluate(() => document.querySelector("#svDiags [data-read]").textContent);
     ok("releveu: diagonala arată planul și diferența", /4252/.test(dg) && /\+47/.test(dg), dg);
@@ -4695,6 +4696,56 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     const dx = await pg.evaluate(() => ({ n: survey().walls.length, lens: survey().walls.map(w => w.len).sort((a, b) => a - b).join(), reflex: survey().walls.some(w => w.angle > 180), gap: EBSurvey.closure(survey().walls).gap, diag: (survey().diagonals || []).length }));
     ok("releveu: DXF-ul devine pereți (cameră în L, un colț intrând), conturul se închide", dx.n === 6 && dx.lens === "2000,2000,2500,2500,4000,5000" && dx.reflex && dx.gap < 6 && dx.diag === 0, JSON.stringify(dx));
     await pg.evaluate(() => { proj().survey = null; persist(); setView("projects"); });
+  }
+
+  /* Releveu redesenat (D-237): stare goală care învață, pași cu progres, plan tehnic, selecție în două sensuri, validare în loc */
+  {
+    await pg.evaluate(() => { closeSheets(); proj().survey = null; setView("survey"); renderSurvey(); });
+    const e0 = await pg.evaluate(() => ({ empty: !document.getElementById("svEmpty").hidden, flow: document.getElementById("svFlow").hidden, steps: document.querySelectorAll("#svEmpty .sv-em-steps li").length, hero: document.querySelectorAll("#svHeroSvg .sp-wall").length > 0 }));
+    ok("Releveu redesenat: ecran gol care învață (5 pași, desen, butoane)", e0.empty && e0.flow && e0.steps === 5 && e0.hero, JSON.stringify(e0));
+    await pg.click("#btnSvSample"); await pg.waitForTimeout(300);
+    const e1 = await pg.evaluate(() => ({ n: survey().walls.length, ob: survey().obstacles.length, flow: !document.getElementById("svFlow").hidden, plan: document.querySelectorAll("#svgPlan .sp-w").length,
+      adv: !document.getElementById("svAdvCards").hidden, ready: document.querySelectorAll("#svSteps .svst[data-st=done],#svSteps .svst[data-st=ready]").length }));
+    ok("Releveu redesenat: camera-exemplu se încarcă și deblochează «Din releveu în proiect»", e1.n === 4 && e1.ob === 4 && e1.flow && e1.plan === 4 && e1.adv && e1.ready >= 3, JSON.stringify(e1));
+    await pg.evaluate(() => { const s = survey(); s.heights = [null, null, null]; s.wallH = null; persist(); renderSurvey(); });
+    const lk = await pg.evaluate(() => ({ locked: !document.getElementById("svLocked").hidden, adv: document.getElementById("svAdvCards").hidden, apply: !document.getElementById("btnSvApply").hidden }));
+    ok("Releveu redesenat: fără înălțime, cardurile avansate sunt blocate cu motiv, dar «Compilează» rămâne", lk.locked && lk.adv && lk.apply, JSON.stringify(lk));
+    await pg.evaluate(() => { const s = survey(); s.heights = [2540, 2535, 2550]; s.wallH = 2550; persist(); renderSurvey(); });
+    /* selecție: plan → listă și listă → plan */
+    await pg.evaluate(() => { document.querySelector("#svgPlan .sp-w[data-w='1'] .sp-hit").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, clientX: 10, clientY: 10, pointerId: 1 })); });
+    const sl = await pg.evaluate(() => ({ row: document.querySelector("#svWalls .svrow.sel") && document.querySelector("#svWalls .svrow.sel").dataset.wrow, plan: !!document.querySelector("#svgPlan .sp-w.sel[data-w='1']") }));
+    ok("Releveu redesenat: atingi peretele în plan → rândul lui se selectează", sl.row === "1" && sl.plan, JSON.stringify(sl));
+    await pg.locator("#svWalls [data-wrow='2'] [data-k=len]").focus();
+    const sl2 = await pg.evaluate(() => !!document.querySelector("#svgPlan .sp-w.sel[data-w='2']") && !document.querySelector("#svgPlan .sp-w.sel[data-w='1']"));
+    ok("Releveu redesenat: focus în rândul listei → peretele se evidențiază în plan", sl2);
+    /* validare în loc */
+    await pg.locator("#svWalls [data-wrow='0'] [data-k=len]").fill("-5");
+    const v1 = await pg.evaluate(() => { const i = document.querySelector("#svWalls [data-wrow='0'] [data-k=len]"); return { bad: i.classList.contains("bad"), msg: i.closest(".f").querySelector(".svmsg").textContent, inv: i.getAttribute("aria-invalid") }; });
+    ok("Releveu redesenat: lungime negativă → câmp roșu și mesaj exact lângă el", v1.bad && v1.msg.length > 5 && v1.inv === "true", JSON.stringify(v1));
+    await pg.locator("#svWalls [data-wrow='0'] [data-k=len]").fill("4200");
+    ok("Releveu redesenat: după corectare mesajul dispare", await pg.evaluate(() => !document.querySelector("#svWalls [data-wrow='0'] [data-k=len]").classList.contains("bad")));
+    /* obstacol cu poziție în afara peretelui */
+    await pg.evaluate(() => { const s = survey(); const o = s.obstacles[0]; o.wall = s.walls[0].id; o.fromCorner = 100; persist(); renderSurveyObstacles(); });
+    await pg.locator("#svObstacles .svrow").first().locator("[data-k=fromCorner]").fill("99999");
+    const v2 = await pg.evaluate(() => document.querySelector("#svObstacles .svrow .svmsg:not(:empty)") && document.querySelector("#svObstacles .svrow .svmsg:not(:empty)").textContent);
+    ok("Releveu redesenat: obstacol dincolo de capătul peretelui → mesaj cu lungimea peretelui", /4200/.test(v2 || ""), String(v2));
+    /* contur deschis: vectorul roșu poartă valoarea; legenda și bara de decalaj */
+    await pg.evaluate(() => { const s = survey(); s.walls[3].len = 2900; persist(); renderSurvey(); });
+    const gp = await pg.evaluate(() => ({ t: (document.querySelector("#svgPlan .sp-gapt") || {}).textContent, lg: document.querySelectorAll("#svLegend .svlg").length, warn: document.querySelector("#svSteps .svst[data-step=walls]").dataset.st }));
+    ok("Releveu redesenat: contur deschis → vector cu mm în plan, legendă, pas «atenție»", /\d+ mm/.test(gp.t || "") && gp.lg >= 3 && gp.warn === "warn", JSON.stringify(gp));
+    /* stepper: clic deschide pasul */
+    await pg.evaluate(() => { document.getElementById("sgSvObst").open = false; });
+    await pg.click("#svSteps .svst[data-step=obst]"); await pg.waitForTimeout(150);
+    ok("Releveu redesenat: clic pe pas deschide cardul lui", await pg.evaluate(() => document.getElementById("sgSvObst").open === true));
+    /* un proiect vechi se deschide la fel: datele neatinse de redesenare */
+    const keep = await pg.evaluate(() => { const s = survey(); return Object.keys(s).sort().join(","); });
+    ok("Releveu redesenat: schema datelor neschimbată", /^diagonals,heights,obstacles,(photos,)?slope,wallH,walls$/.test(keep), keep);
+    /* teme: fără erori JS, textele lungi nu rup lățimea */
+    for (const th of ["dark", "light"]) for (const lg of ["de", "it"]) {
+      const ov = await pg.evaluate(([th, lg]) => { document.documentElement.setAttribute("data-theme", th); state.lang = lg; applyLang(lg); renderSurvey(); return document.documentElement.scrollWidth <= window.innerWidth + 1; }, [th, lg]);
+      ok("Releveu redesenat: " + th + "/" + lg + " fără scroll orizontal", ov);
+    }
+    await pg.evaluate(() => { document.documentElement.setAttribute("data-theme", "light"); state.lang = "en"; applyLang("en"); proj().survey = null; persist(); setView("projects"); });
   }
 
   /* Camera în 3D în WebGL: canvasul se mută în foaie, podeaua și pereții apar, la închidere totul se întoarce */
