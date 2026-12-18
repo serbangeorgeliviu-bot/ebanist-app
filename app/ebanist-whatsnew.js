@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.155.1", date: "2026-12-18", t: {
+      en: { title: "Clearer yearly price", items: ["The yearly Pro button now says what you really save: over three months free compared with paying monthly."] },
+      ro: { title: "Preț anual mai clar", items: ["Butonul Pro anual spune acum cât economisești de fapt: peste trei luni cadou față de plata lunară."] },
+      it: { title: "Prezzo annuale più chiaro", items: ["Il pulsante Pro annuale dice ora quanto risparmi davvero: oltre tre mesi in regalo rispetto al pagamento mensile."] },
+      fr: { title: "Prix annuel plus clair", items: ["Le bouton Pro annuel indique maintenant ce que vous économisez vraiment : plus de trois mois offerts par rapport au paiement mensuel."] },
+      de: { title: "Klarerer Jahrespreis", items: ["Die Schaltfläche für Pro jährlich nennt jetzt die echte Ersparnis: mehr als drei Monate gratis gegenüber monatlicher Zahlung."] },
+      pl: { title: "Jaśniejsza cena roczna", items: ["Przycisk Pro rocznie mówi teraz, ile naprawdę oszczędzasz: ponad trzy miesiące gratis w porównaniu z płatnością miesięczną."] },
+      es: { title: "Precio anual más claro", items: ["El botón Pro anual dice ahora cuánto ahorras de verdad: más de tres meses gratis frente al pago mensual."] }
+    } },
     { v: "5.155.0", date: "2026-12-18", t: {
       en: { title: "Will it fit through the corridor?", items: ["Check the way in, not just the door: “Fits through the door?” now also checks an L-shaped corridor or stair turn and a lift, and says which units go in assembled, which only as a flat-pack, and where each one gets stuck. Clearances are estimates you can change. Nothing in the cabinets changes."] },
       ro: { title: "Trece pe coridor și în lift?", items: ["Verifică tot drumul, nu doar ușa: «Trece pe ușă?» ține acum cont și de cotitura unui coridor sau a unei scări în L și de lift, și spune ce corpuri intră asamblate, care doar în kit plat și unde se blochează fiecare. Jocurile sunt estimări pe care le poți schimba. Corpurile nu se schimbă."] },
