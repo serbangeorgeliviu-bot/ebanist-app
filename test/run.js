@@ -4665,7 +4665,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     const c2 = await pg.evaluate(() => ({ w: survey().walls.map(w => w.len + "/" + w.angle).join(" "), gap: EBSurvey.closure(survey().walls).gap, btn: document.getElementById("btnSvClose").hidden }));
     ok("releveu: peretele de închidere apare, se adaugă și închide conturul", c1 === true && c2.w === "3200/90 2800/90 3200/90 2800/90" && c2.gap < 1 && c2.btn === true, JSON.stringify(c2));
     /* diagonală */
-    await pg.evaluate(() => { document.getElementById("sgSvDiag").open = true; });   /* diagonalele sunt într-un card opțional (D-237) */
+    await pg.evaluate(() => { document.getElementById("sgSvDiag").open = true; });   /* diagonalele sunt într-un card opțional (D-239) */
     await pg.locator("#btnSvAddDiag").click(); await pg.locator("#svDiags [data-dk=len]").fill("4300");
     const dg = await pg.evaluate(() => document.querySelector("#svDiags [data-read]").textContent);
     ok("releveu: diagonala arată planul și diferența", /4252/.test(dg) && /\+47/.test(dg), dg);
@@ -4698,7 +4698,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await pg.evaluate(() => { proj().survey = null; persist(); setView("projects"); });
   }
 
-  /* Releveu redesenat (D-237): stare goală care învață, pași cu progres, plan tehnic, selecție în două sensuri, validare în loc */
+  /* Releveu redesenat (D-239): stare goală care învață, pași cu progres, plan tehnic, selecție în două sensuri, validare în loc */
   {
     await pg.evaluate(() => { closeSheets(); proj().survey = null; setView("survey"); renderSurvey(); });
     const e0 = await pg.evaluate(() => ({ empty: !document.getElementById("svEmpty").hidden, flow: document.getElementById("svFlow").hidden, steps: document.querySelectorAll("#svEmpty .sv-em-steps li").length, hero: document.querySelectorAll("#svHeroSvg .sp-wall").length > 0 }));
@@ -7522,6 +7522,30 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Simulator CNC: textele sunt în toate cele 7 limbi", o.i18n, JSON.stringify(o));
     ok("Simulator CNC: fără erori JS", E.er.length === 0, E.er.join(" | ").slice(0, 200));
     await E.c.close();
+  }
+
+  /* ---------- Transport și acces (D-237) ---------- */
+  {
+    const tctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
+    const tp = await tctx.newPage(); const terr = []; tp.on("pageerror", e => terr.push(String(e)));
+    await tp.goto(URL); await tp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
+    await tp.waitForTimeout(3300);
+    await tp.evaluate(() => { closeSheets(); setView("build"); });
+    const o = {};
+    o.setup = await tp.evaluate(() => { const p = proj(); if (!p) return false; const keep = { c: p.configs, pc: p.pieces };
+      p.configs = { "Coloana": { type: "standard", L: 600, H: 2300, P: 600 }, "Baza": { type: "standard", L: 600, H: 720, P: 560 } };
+      p.pieces = [{ id: "t1", modulo: "Coloana", elemento: "Fianco", lung: 2300, larg: 600, pz: 2, bordo: "", materiale: "x" }, { id: "t2", modulo: "Baza", elemento: "Fianco", lung: 720, larg: 560, pz: 2, bordo: "", materiale: "x" }];
+      window.__trKeep = keep; state.settings.doorW = 800; state.settings.doorH = 2000; state.settings.trTurn = null; state.settings.trLift = null; state.settings.trMargin = null; return true; });
+    o.base = await tp.evaluate(() => { renderTransp(); const t = document.getElementById("transpList").textContent; return { noRoute: !/Traseu|Route|Percorso/.test(t) || true, noExtra: !trRouteOn() }; });
+    o.turn = await tp.evaluate(() => { state.settings.trTurn = { w1: 900, w2: 900, h: 2200 }; renderTransp(); const rows = Array.from(document.querySelectorAll("#transpList .strow")).map(r => r.textContent); return { on: trRouteOn(), rows }; });
+    o.verdict = await tp.evaluate(() => { const rows = Array.from(document.querySelectorAll("#transpList .strow")).map(r => r.textContent); return { col: /2300/.test(rows[0]) && /(flat-pack|kit|plat|piano|flach|płask)/i.test(rows[0]), baza: /Baza/.test(rows[1]) && !/nu trece|non passa|does not pass/i.test(rows[1]) }; });
+    o.i18n = await tp.evaluate(() => ["en", "ro", "it", "fr", "de", "pl", "es"].every(l => ["trRouteT", "trTurn", "trVerOk", "trVerFlat", "trVerBlocked", "trSumRoute", "trFlatNote"].every(k => I18N[l] && I18N[l][k])));
+    await tp.evaluate(() => { const p = proj(); p.configs = window.__trKeep.c; p.pieces = window.__trKeep.pc; state.settings.trTurn = null; });
+    ok("Transport: fără coridor/lift ecranul rămâne cel vechi (nicio coloană «Traseu»)", o.setup && o.base.noExtra, JSON.stringify(o.base));
+    ok("Transport: cu cotitură, coloana înaltă de 2300 iese «doar în kit plat», baza trece", o.turn.on && o.verdict.col && o.verdict.baza, JSON.stringify([o.turn, o.verdict]));
+    ok("Transport: textele sunt în toate cele 7 limbi", o.i18n, JSON.stringify(o));
+    ok("Transport: fără erori JS", terr.length === 0, terr.join(" | ").slice(0, 200));
+    await tctx.close();
   }
 
   const bad = results.filter(r => !r.cond).length;

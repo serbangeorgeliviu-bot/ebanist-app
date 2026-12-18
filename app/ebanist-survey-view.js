@@ -1,5 +1,5 @@
 /* =====================================================================
-   Ebanist — Releveu: desenul planului și starea pașilor (D-237)
+   Ebanist — Releveu: desenul planului și starea pașilor (D-239)
    ---------------------------------------------------------------------
    Pur: nicio dependență de pagină (global `EBSurveyView` în aplicație,
    `require` în testele Node). Nu schimbă matematica din ebanist-survey.js

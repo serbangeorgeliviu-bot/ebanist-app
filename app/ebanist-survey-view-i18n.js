@@ -1,4 +1,4 @@
-/* Ebanist — Releveu: texte pentru planul tehnic, pașii și starea goală (D-237), în cele 7 limbi.
+/* Ebanist — Releveu: texte pentru planul tehnic, pașii și starea goală (D-239), în cele 7 limbi.
    Un singur tabel: cheie → [it, ro, en, fr, de, pl, es]. Se desface în `SURVEYVIEW_I18N[lang][cheie]`;
    `ts()` și `tAny()` din index.html cad aici când cheia nu e în SURVEY_I18N.
    Testul `survey-view.test.js` păzește: fiecare cheie are toate cele 7 limbi, același set de {substituții}. */

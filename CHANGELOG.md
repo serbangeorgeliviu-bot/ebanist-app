@@ -3,15 +3,27 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
-## 5.155.0 — 18 decembrie 2026
+## 5.156.0 — 18 decembrie 2026
 
-**Releveu redesenat: plan tehnic, pași cu progres, ecran gol care învață (D-237).** Numai prezentare: `p.survey`, `ebanist-survey.js`, distinta, geometria și devizul nu se ating; proiectele vechi se deschid identic.
+**Releveu redesenat: plan tehnic, pași cu progres, ecran gol care învață (D-239).** Numai prezentare: `p.survey`, `ebanist-survey.js`, distinta, geometria și devizul nu se ating; proiectele vechi se deschid identic.
 - **Plan tehnic** (`app/ebanist-survey-view.js`, pur): pereți cu grosime și hașură, cote în afara conturului cu linii de cotă, unghiul real la fiecare colț (pătrat la 90°, arc și grade evidențiate la ≠ 90°), pereți numerotați în cercuri, grilă fină, scară grafică, săgeată cu sensul măsurării, simboluri pentru priză, întrerupător, țeavă, calorifer, gol și grindă, diagonale măsurate. Contur neînchis: vectorul roșu cu valoarea în mm și legenda. Culori din variabilele temei (întunecat/luminos), contrast AA.
 - **Selecție în două sensuri:** atingi un perete sau un obstacol în plan → rândul lui se luminează și se derulează la el; focus într-un rând → se evidențiază în plan.
 - **Ecran gol care învață:** cei 5 pași, un desen-exemplu, ce obții la final, „Începe releveul”, „Încarcă o cameră exemplu”, import DXF.
 - **Pași cu progres:** Pereți, Înălțimi, Obstacole, Din releveu în proiect, fiecare cu stare (de făcut, incomplet, complet, atenție). Cardurile avansate (Mobilă în cameră, Blat, Cadru) se deblochează cu contur închis și o înălțime; ce e deja lucrat nu se ascunde niciodată. Asistentul AI e acum într-un card închis sub flux.
 - **Câmpuri de teren:** mari pe telefon, etichete cu unități, validare în loc (roșu + mesajul exact), Enter merge la câmpul următor (ca înainte).
 - **Teste:** `survey-view.test.js` (23), blocul e2e „Releveu redesenat”. Texte noi în `ebanist-survey-view-i18n.js`, 7 limbi.
+
+## 5.155.1 — 18 decembrie 2026
+
+**Reducerea abonamentului anual, spusă corect (D-238).** Eticheta butonului anual spunea «două luni gratis»; la 9 €/lună și 79 €/an reducerea e de peste trei luni (108 € → 79 €). Textul e corectat în aplicație și pe site, în toate cele 7 limbi.
+
+## 5.155.0 — 18 decembrie 2026
+
+**«Trece pe ușă?» verifică tot drumul (D-237).** Ecranul de transport verifica doar golul unei uși, fără cotituri și fără lift.
+- **Traseu:** coridor sau scară în L (lățimile celor două tronsoane + înălțimea liberă) și lift (cabină + ușă), opționale, în `<details>`; fără câmpuri completate, ecranul arată ce arăta.
+- **Verdict pe corp:** trece asamblat / doar în kit plat (cea mai mare piesă din distinctă + 25 mm estimat) / nu trece și unde se oprește (ușă, cotitură, lift). Cotitura e calculată numeric, pe traseul optim al dreptunghiului în colț; o bară subțire dă formula clasică a scării.
+- **Joc de manevră:** 30 mm pe parte, estimare, editabil (0–200). Nicio cotă a corpurilor nu se schimbă; nu intră în distinctă, deviz sau 3D.
+- `app/ebanist-transport.js` (pur) + `ebanist-transport-i18n.js` (7 limbi); `cd test && node --test transport.test.js`.
 
 ## 5.154.1 — 17 decembrie 2026
 
