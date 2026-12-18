@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## Server — 18 decembrie 2026 (monitorizare, fără versiune nouă de aplicație)
+
+**Monitorizare de disponibilitate cu alertă (D-247).** `uptime.yml` verifică din ~10 în ~10 minute site-ul, aplicația, `/sw.js`, funcțiile `/api/pro`, `/api/pro-account`, `/api/ai`, `/api/funnel`, Supabase (auth și API/bază) și certificatul TLS (alertă cu 14 zile înainte). Numai GET, numai adrese publice, fără secrete. La cădere deschide un Issue cu eticheta `uptime`; la revenire îl închide singur. Script: `tools/uptime-check.sh`.
+
 ## Server — 18 decembrie 2026 (securitatea codului, fără versiune nouă de aplicație)
 
 **CodeQL, `npm audit` și Dependabot (D-246).** `codeql.yml` (JavaScript, inclusiv scripturile din `app/index.html`, plus workflow-urile; `security-extended`; la push pe `main`, la PR și luni), `audit.yml` (`npm audit --audit-level=high` pe rădăcină și pe `test/`; la schimbare de lockfile, la PR și luni), `dependabot.yml` (săptămânal, max 3 PR-uri pe ecosistem). Rădăcina are acum `package-lock.json`: fără el audit nu rula, iar Netlify instala versiuni nefixate. Audit local: 0 vulnerabilități în ambele pachete.
