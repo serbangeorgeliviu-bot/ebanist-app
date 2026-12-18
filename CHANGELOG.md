@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.159.1 — 18 decembrie 2026
+
+**Ajutor: «Importă scan» în subiectul Releveu (D-242).** Un pas nou în Ajutor și pe `/help/`, în 7 limbi: scanezi cu RoomScan, apeși **Importă scan**, apoi măsori din nou cotele critice cu telemetrul. Testul de etichete din Ajutor citește acum și textele Releveului. Fără schimbări de comportament; capturile de ecran rămân cele din 5.156.0 (planul nu s-a schimbat).
+
 ## 5.159.0 — 18 decembrie 2026
 
 **Scanare de cameră cu LiDAR: aplicația iPad RoomScan și «Importă scan» în Releveu (D-242).**
