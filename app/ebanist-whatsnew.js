@@ -29,7 +29,7 @@
   };
 
   var RELEASES = [
-    { v: "5.159.9", date: "2026-12-19", t: {
+    { v: "5.161.1", date: "2026-12-19", t: {
       en: { title: "Pro screen and readability on phones", items: ["On a phone the Pro screen shows the purchase buttons right after the text, without scrolling.", "Dark theme: small grey labels are brighter; warnings on a light background are readable; the «piece done» check is easier to tap."] },
       ro: { title: "Ecranul Pro și lizibilitate pe telefon", items: ["Pe telefon, ecranul Pro arată butoanele de cumpărare imediat după text, fără derulare.", "Tema întunecată: etichetele mici gri sunt mai luminoase; avertismentele pe fond deschis se citesc; bifa «piesă gata» se atinge mai ușor."] },
       it: { title: "Schermata Pro e leggibilità sul telefono", items: ["Sul telefono la schermata Pro mostra i pulsanti di acquisto subito dopo il testo, senza scorrere.", "Tema scuro: le piccole etichette grigie sono più chiare; gli avvisi su fondo chiaro si leggono; la spunta «pezzo fatto» si tocca più facilmente."] },
@@ -37,6 +37,15 @@
       de: { title: "Pro-Bildschirm und Lesbarkeit am Handy", items: ["Am Handy zeigt der Pro-Bildschirm die Kaufschaltflächen direkt nach dem Text, ohne Scrollen.", "Dunkles Design: kleine graue Beschriftungen sind heller; Warnungen auf hellem Grund sind lesbar; das Häkchen «Teil fertig» lässt sich leichter antippen."] },
       pl: { title: "Ekran Pro i czytelność na telefonie", items: ["Na telefonie ekran Pro pokazuje przyciski zakupu zaraz po tekście, bez przewijania.", "Ciemny motyw: małe szare etykiety są jaśniejsze; ostrzeżenia na jasnym tle są czytelne; znacznik «element gotowy» łatwiej trafić palcem."] },
       es: { title: "Pantalla Pro y legibilidad en el móvil", items: ["En el móvil la pantalla Pro muestra los botones de compra justo después del texto, sin desplazarse.", "Tema oscuro: las etiquetas grises pequeñas son más claras; los avisos sobre fondo claro se leen; la casilla «pieza hecha» es más fácil de tocar."] },
+    } },
+    { v: "5.161.0", date: "2026-12-19", t: {
+      en: { title: "Delete your account", items: ["New Delete account button in the Account sheet. It removes your account and your cloud data (synced projects, comments, invitations, settings) on the spot. Projects saved on this device stay. A Pro subscription is cancelled separately."] },
+      ro: { title: "Șterge-ți contul", items: ["Buton nou Șterge contul în foaia Cont. Elimină pe loc contul și datele din cloud (proiecte sincronizate, comentarii, invitații, setări). Proiectele salvate pe acest dispozitiv rămân. Abonamentul Pro se anulează separat."] },
+      it: { title: "Elimina il tuo account", items: ["Nuovo pulsante Elimina account nella scheda Account. Rimuove subito account e dati nel cloud (progetti sincronizzati, commenti, inviti, impostazioni). I progetti salvati su questo dispositivo restano. L'abbonamento Pro si annulla a parte."] },
+      fr: { title: "Supprimez votre compte", items: ["Nouveau bouton Supprimer le compte dans la fiche Compte. Il supprime aussitôt le compte et les données cloud (projets synchronisés, commentaires, invitations, réglages). Les projets enregistrés sur cet appareil restent. L'abonnement Pro s'annule à part."] },
+      de: { title: "Konto löschen", items: ["Neue Schaltfläche Konto löschen im Konto-Blatt. Sie entfernt sofort Ihr Konto und Ihre Cloud-Daten (synchronisierte Projekte, Kommentare, Einladungen, Einstellungen). Auf diesem Gerät gespeicherte Projekte bleiben. Das Pro-Abo wird separat gekündigt."] },
+      pl: { title: "Usuń konto", items: ["Nowy przycisk Usuń konto w arkuszu Konto. Od razu usuwa konto i dane w chmurze (zsynchronizowane projekty, komentarze, zaproszenia, ustawienia). Projekty zapisane na tym urządzeniu zostają. Subskrypcję Pro anuluje się osobno."] },
+      es: { title: "Elimina tu cuenta", items: ["Nuevo botón Eliminar cuenta en la hoja Cuenta. Elimina al instante tu cuenta y tus datos en la nube (proyectos sincronizados, comentarios, invitaciones, ajustes). Los proyectos guardados en este dispositivo se conservan. La suscripción Pro se cancela aparte."] }
     } },
     { v: "5.159.8", date: "2026-12-19", t: {
       en: { title: "Part sheet: notes no longer cut off", items: ["The part sheet wraps its notes onto several lines instead of cutting them with «…», and the scale sits in the view title so it no longer covers the dimensions."] },

@@ -19,6 +19,10 @@
 
 import { getStore } from "@netlify/blobs";
 import { uploadCheck, serveHeaders, isExpired } from "./_armodel.js";
+import { hit, clientIp, HOUR, DAY } from "./_limit.js";
+
+/* D-243: un upload AR e ocazional (previzualizarea „În camera ta”). */
+const AR_PER_IP_HOUR = 20, AR_GLOBAL_DAY = 5000;
 
 export const config = { path: ["/ar", "/ar/:id"] };
 
@@ -27,6 +31,9 @@ export default async (req, context) => {
   const url = new URL(req.url);
 
   if (req.method === "POST") {
+    if (!(await hit("ar-ip", clientIp(req), HOUR, AR_PER_IP_HOUR)) ||
+        !(await hit("ar-global", "all", DAY, AR_GLOBAL_DAY)))
+      return new Response("troppe richieste", { status: 429 });
     const body = new Uint8Array(await req.arrayBuffer());
     const chk = uploadCheck(req.headers.get("content-type"), req.headers.get("x-filename"), body);
     if (!chk.ok) return new Response(chk.msg, { status: chk.status });

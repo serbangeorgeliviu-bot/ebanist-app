@@ -32,6 +32,7 @@ describe("partajare: RLS și funcții, cu 4 utilizatori simulați", { skip: !BIN
     psql(path.join(here, "sql", "share-stub.sql"));
     psql(path.join(here, "..", "supabase", "migrations", "20261118_project_sharing.sql"));
     psql(path.join(here, "..", "supabase", "migrations", "20261120_project_comment_author_revoke.sql"));   // întărirea propusă: triggerul de comentarii trebuie să meargă și fără EXECUTE
+    psql(path.join(here, "..", "supabase", "migrations", "20261218_rls_performance.sql"));   // D-244: (select auth.uid()), TO authenticated, indexuri — comportamentul scenariului trebuie să rămână identic
     lines = psql(path.join(here, "sql", "share-scenario.sql")).split("\n").map(s => s.trim()).filter(Boolean).filter(s => !/^(DO|CREATE TABLE|INSERT)/.test(s));
   });
   after(() => { if (process.env.SHOW) console.log(lines.join("\n")); try { run(path.join(BIN, "pg_ctl"), ["-D", path.join(dir, "data"), "-m", "immediate", "stop"]); } catch (e) {} try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {} });
