@@ -5,7 +5,7 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ## 5.162.0 — 19 decembrie 2026
 
-**Audit traduceri: nume rămase în română în toate limbile (D-252).**
+**Audit traduceri: nume rămase în română în toate limbile (D-254).**
 - Conectorii Festool KV D8/50 și MSV D8/25 și glisiera Hettich Actro 5D aveau în nume cuvinte românești („colț, conector DOMINO”, „sertar din lemn”) în toate cele 7 limbi; acum numele urmează limba aplicației.
 - „Panou de completare” (piesă scrisă în cod, fără intrare în `EL_I18N`) e tradus în 6 limbi; cheia din proiectele existente rămâne neschimbată.
 - Numele Grass Nova Pro nu mai conține „și” românesc.
