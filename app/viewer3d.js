@@ -528,6 +528,7 @@ function keyOf(b, cfg) {
   /* doghe di faggio e gambe in massello: non sono il pannello del corpo */
   if (b.role === "doga" || b.role === "gamba") return "__beech";
   if (b.role === "asta") return "__hw";
+  if (!b.matId && !b.role && b.rmRole === "schienale" && R.st && R.st.lux) { const sib = (R.boxes || []).find(q => q.rmMod === b.rmMod && q.matId); if (sib) return sib.matId; }   // lux: spatele corpului ia materialul corpului, nu alb
   if (b.matId) return b.matId;   // material explicit al cutiei (capac lateral, corpuri cu materiale proprii în „Camera în 3D")
   try {
     if (b.role && typeof PIECE_MAT_ROLE === "object" && PIECE_MAT_ROLE[b.role] && typeof roleMatId === "function") {
@@ -1766,7 +1767,7 @@ function applyState() {
   const hwMode = st.mode === "hw";
   for (const P of R.pieces.values()) {
     const isSel = sel === P.pk;
-    const show = !(st.iso && sel && !isSel);
+    const show = !(st.iso && sel && !isSel) && !(st.lux && P.boxes && P.boxes[0] && P.boxes[0].kind === "w");   /* modul lux: fără peretele camerei, mobila pe fundal închis */
     P.g.visible = show;
     const ghost = (hwMode && !isSel) || (sel && !isSel && !st.iso);
     luxFlutes(P, !!st.lux && !ghost); luxShelfLed(P, !!st.lux && !ghost);
@@ -2313,7 +2314,7 @@ function asmTick() {
   const A = R.asm, t = nowT() - A.t0;
   for (const it of A.items) {
     const p = Math.min(1, Math.max(0, (t - it.s) / it.d)), e = 1 - Math.pow(1 - p, 3), k = (1 - e) * 1.25, P = it.P;
-    P.g.visible = p > 0;
+    P.g.visible = p > 0 && !(R.st.lux && P.boxes && P.boxes[0] && P.boxes[0].kind === "w");
     P.cur.ex = P.tgt.ex = it.off[0] * k; P.cur.ey = P.tgt.ey = it.off[1] * k; P.cur.ez = P.tgt.ez = it.off[2] * k;
   }
   if (t >= A.total + 200) finishAsm(true);
