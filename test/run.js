@@ -3008,6 +3008,22 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     }
   }
 
+  /* Traduceri: fiecare nume de piesa scris in cod (add("Nume",L,l,q,"2L","...")) are intrare in EL_I18N,
+     in toate limbile. Fara intrare, distinta apare in italiana/romana intr-o aplicatie in alta limba
+     (audit 19.12.2026: "Panou de completare"). */
+  {
+    head("Traduceri — numele pieselor din cod au traducere");
+    const r = await pg.evaluate(async () => {
+      const src = await (await fetch("index.html")).text();
+      const re = /\badd\("([A-Z][^"]*[^ :"])",\s*[^,"]+,\s*[^,"]+,\s*[^,"]+,\s*"[0-9LC+]+"/g;
+      const names = new Set(); let m; while ((m = re.exec(src))) names.add(m[1]);
+      const miss = [];
+      for (const l of ["ro", "en", "fr", "de", "pl", "es"]) for (const n of names) if (!EL_I18N[l] || EL_I18N[l][n] === undefined) miss.push(l + ":" + n);
+      return { n: names.size, miss }; });
+    ok("Traduceri: nume de piese din cod gasite (" + r.n + ")", r.n >= 30, "n=" + r.n);
+    ok("Traduceri: fiecare nume de piesa are intrare in EL_I18N in toate limbile", r.miss.length === 0, r.miss.slice(0, 8).join(", "));
+  }
+
   /* U.5 — pana la 8 usi si 8 despartitori in formular */
   {
     head("Mai mult de 4 usi — formular, 3D, fisa de montaj, modul client (U.5)");

@@ -582,7 +582,7 @@
   {
    "key": "het_actro_5d",
    "brand": "Hettich",
-   "name": "Actro 5D Silent System (sertar din lemn)",
+   "name": "Actro 5D Silent System",
    "kind": "side",
    "load": {
     "XS": 10,
@@ -1108,7 +1108,7 @@
   {
    "key": "gr_nova_pro",
    "brand": "GRASS",
-   "name": "Nova Pro Soft-close (S16/S19 și S18)",
+   "name": "Nova Pro Soft-close (S16/S19, S18)",
    "kind": "side",
    "load": {
     "40": 40,

@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.159.0", date: "2026-12-19", t: {
+      en: { title: "Hardware and part names in your language", items: ["A few hardware names (Festool DOMINO connectors, Hettich Actro 5D) and the filler panel were shown in Romanian in every language. They now follow the app language."] },
+      ro: { title: "Nume de feronerie și piese în limba ta", items: ["Câteva nume de feronerie (conectorii Festool DOMINO, Hettich Actro 5D) și panoul de completare apăreau în română în orice limbă. Acum urmează limba aplicației."] },
+      it: { title: "Nomi di ferramenta e pezzi nella tua lingua", items: ["Alcuni nomi di ferramenta (connettori Festool DOMINO, Hettich Actro 5D) e il pannello di completamento comparivano in rumeno in ogni lingua. Ora seguono la lingua dell'app."] },
+      fr: { title: "Noms de quincaillerie et de pièces dans votre langue", items: ["Quelques noms de quincaillerie (connecteurs Festool DOMINO, Hettich Actro 5D) et le panneau de remplissage s'affichaient en roumain dans toutes les langues. Ils suivent maintenant la langue de l'application."] },
+      de: { title: "Beschlag- und Teilenamen in deiner Sprache", items: ["Einige Beschlagnamen (Festool-DOMINO-Verbinder, Hettich Actro 5D) und die Blende wurden in allen Sprachen auf Rumänisch angezeigt. Jetzt folgen sie der Sprache der App."] },
+      pl: { title: "Nazwy okuć i części w Twoim języku", items: ["Kilka nazw okuć (łączniki Festool DOMINO, Hettich Actro 5D) i panel uzupełniający wyświetlały się po rumuńsku w każdym języku. Teraz zgadzają się z językiem aplikacji."] },
+      es: { title: "Nombres de herrajes y piezas en tu idioma", items: ["Algunos nombres de herrajes (conectores Festool DOMINO, Hettich Actro 5D) y el panel de relleno aparecían en rumano en todos los idiomas. Ahora siguen el idioma de la app."] }
+    } },
     { v: "5.158.0", date: "2026-12-18", t: {
       en: { title: "North arrow on the survey plan", items: ["Under the survey plan you can now enter the direction of north in degrees; an arrow is drawn on the plan. Leave it empty and nothing changes."] },
       ro: { title: "Săgeata nordului pe planul de releveu", items: ["Sub planul de releveu poți trece direcția nordului în grade, iar pe plan se desenează o săgeată. Lasă câmpul gol și nu se schimbă nimic."] },
