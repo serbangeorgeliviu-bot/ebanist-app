@@ -1,0 +1,46 @@
+# Ebanist — analiză statică CodeQL (D-246). Repo public: gratuit.
+# JavaScript/TypeScript extrage și scripturile din .html (aplicația e în app/index.html),
+# iar „actions” verifică workflow-urile înseși (injecții prin ${{ }}, permisiuni prea largi).
+# Rezultatele apar la Security → Code scanning. Nu blochează un PR: se citesc și se triază.
+
+name: codeql
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "41 4 * * 1"        # luni 04:41 UTC: reguli noi pe cod vechi
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{ matrix.language }}"

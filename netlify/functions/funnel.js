@@ -10,6 +10,7 @@
    ===================================================================== */
 
 import { timingSafeEqual } from "node:crypto";
+import { hit, clientIp, HOUR } from "./_limit.js";
 import { clean, keyOf, lastDays, summarize, MAX_BODY } from "./_funnel.js";
 
 const HEADERS = {
@@ -28,6 +29,10 @@ function sameKey(a, b) {
    de memorie în test). `env` și `now` vin de afară pentru aceeași ragiune. */
 export async function handle(req, st, env, now) {
   if (req.method === "POST") {
+    /* D-243: evenimentele sunt anonime și rare (5 tipuri); 120/oră pe IP e
+       mult peste uzul real și oprește umplerea depozitului. */
+    if (!(await hit("funnel-ip", clientIp(req), HOUR, parseInt(env.FUNNEL_PER_IP_HOUR, 10) || 120)))
+      return json({ error: "rate" }, 429);
     let text;
     try { text = await req.text(); } catch (e) { return json({ error: "bad-body" }, 400); }
     if (text.length > MAX_BODY) return json({ error: "too-big" }, 413);

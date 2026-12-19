@@ -20,6 +20,18 @@
    ===================================================================== */
 
 import handlePro from "./pro.js";
+import { hit, clientIp, HOUR, DAY, _resetLimits } from "./_limit.js";
+
+/* Limite (D-243). Plafonul global e siguranța contra unei chei Pro scăpate
+   sau a unui script: după el proxy-ul se închide până la fereastra următoare,
+   iar factura Anthropic nu mai crește. Se pot schimba din Netlify, fără release. */
+const envInt = (n, d) => { const v = parseInt(process.env[n], 10); return v > 0 ? v : d; };
+const LIM = () => ({
+  ip: envInt("AI_PER_IP_HOUR", 120),
+  codeHour: envInt("AI_PER_CODE_HOUR", 60),
+  codeDay: envInt("AI_PER_CODE_DAY", 300),
+  global: envInt("AI_GLOBAL_DAY", 3000)
+});
 
 const ENDPOINT = "https://api.anthropic.com/v1/messages";
 export const MODELS = ["claude-opus-5", "claude-sonnet-5"];
@@ -39,7 +51,7 @@ const err = (message, s, type = "ebanist_proxy") => reply({ type: "error", error
 /* Licențe verificate recent: nu întrebăm Stripe la fiecare mesaj. */
 const TTL = 10 * 60 * 1000;
 const seen = new Map();
-export function _reset() { seen.clear(); }
+export function _reset() { seen.clear(); _resetLimits(); }
 
 async function licensed(code) {
   const hit = seen.get(code);
@@ -78,8 +90,15 @@ export default async (req) => {
   for (const f of FIELDS) if (body[f] !== undefined) out[f] = body[f];
   out.max_tokens = Math.min(Math.max(parseInt(out.max_tokens, 10) || 1024, 1), MAX_TOKENS);
 
+  const L = LIM();
+  if (!(await hit("ai-ip", clientIp(req), HOUR, L.ip))) return err("rate", 429);
+
   const lic = await licensed(code);
   if (!lic.ok) return err(lic.message, lic.status);
+
+  if (!(await hit("ai-code-h", code, HOUR, L.codeHour)) ||
+      !(await hit("ai-code-d", code, DAY, L.codeDay))) return err("rate", 429);
+  if (!(await hit("ai-global", "all", DAY, L.global))) return err("busy", 503);
 
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 55000);

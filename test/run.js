@@ -4711,6 +4711,17 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await pg.waitForSelector("#dlgYes", { timeout: 3000 }); await pg.click("#dlgYes"); await pg.waitForTimeout(400);
     const dx = await pg.evaluate(() => ({ n: survey().walls.length, lens: survey().walls.map(w => w.len).sort((a, b) => a - b).join(), reflex: survey().walls.some(w => w.angle > 180), gap: EBSurvey.closure(survey().walls).gap, diag: (survey().diagonals || []).length }));
     ok("releveu: DXF-ul devine pereți (cameră în L, un colț intrând), conturul se închide", dx.n === 6 && dx.lens === "2000,2000,2500,2500,4000,5000" && dx.reflex && dx.gap < 6 && dx.diag === 0, JSON.stringify(dx));
+    /* scan RoomScan (D-242): cameră 4200×3100, înălțime 2540, o ușă pe peretele de sus */
+    const scanJ = JSON.stringify({ format: "ebanist-scan", version: 1, source: "RoomPlan", units: "mm",
+      walls: [{ cx: 2100, cz: 0, dx: 1, dz: 0, len: 4180, h: 2540, base: 0 }, { cx: 4200, cz: 1550, dx: 0, dz: -1, len: 3080, h: 2541, base: 0 }, { cx: 2100, cz: 3100, dx: -1, dz: 0, len: 4180, h: 2540, base: 0 }, { cx: 0, cz: 1550, dx: 0, dz: 1, len: 3080, h: 2539, base: 0 }],
+      openings: [{ kind: "door", cx: 1000, cz: 0, w: 900, h: 2100, base: 0 }], objects: [] });
+    await pg.setInputFiles("#svScanFile", { name: "camera.json", mimeType: "application/json", buffer: Buffer.from(scanJ) });
+    await pg.waitForSelector("#dlgYes", { timeout: 3000 }); await pg.click("#dlgYes"); await pg.waitForTimeout(400);
+    const sc = await pg.evaluate(() => { const v = survey(); return { n: v.walls.length, ang: v.walls.map(w => Math.round(w.angle)).join(), H: v.wallH, hs: v.heights.join(), ob: v.obstacles.map(o => [o.type, o.fromCorner, o.fromFloor, o.w, o.h, v.walls.findIndex(w => w.id === o.wall)].join(":")).join("|"), gap: EBSurvey.closure(v.walls).gap }; });
+    ok("releveu: scanul RoomScan devine pereți (4×90°), înălțime și ușă ca gol, conturul se închide", sc.n === 4 && sc.ang === "90,90,90,90" && sc.H === 2540 && /^vano:550:0:900:2100:\d$/.test(sc.ob) && sc.gap < 6, JSON.stringify(sc));
+    await pg.setInputFiles("#svScanFile", { name: "x.json", mimeType: "application/json", buffer: Buffer.from("{}") });
+    await pg.waitForTimeout(300);
+    ok("releveu: fișier străin la scan — nu schimbă nimic", await pg.evaluate(() => survey().walls.length === 4));
     await pg.evaluate(() => { proj().survey = null; persist(); setView("projects"); });
   }
 

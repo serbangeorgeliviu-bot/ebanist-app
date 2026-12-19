@@ -3,13 +3,61 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
-## 5.159.0 — 19 decembrie 2026
+## 5.162.0 — 19 decembrie 2026
 
-**Audit traduceri: nume rămase în română în toate limbile (D-243).**
+**Audit traduceri: nume rămase în română în toate limbile (D-252).**
 - Conectorii Festool KV D8/50 și MSV D8/25 și glisiera Hettich Actro 5D aveau în nume cuvinte românești („colț, conector DOMINO”, „sertar din lemn”) în toate cele 7 limbi; acum numele urmează limba aplicației.
 - „Panou de completare” (piesă scrisă în cod, fără intrare în `EL_I18N`) e tradus în 6 limbi; cheia din proiectele existente rămâne neschimbată.
 - Numele Grass Nova Pro nu mai conține „și” românesc.
 - **Test nou (e2e):** fiecare nume de piesă din `add("…")` are intrare în `EL_I18N` în toate limbile.
+
+## Server — 19 decembrie 2026 (scanare de secrete, fără versiune nouă de aplicație)
+
+**Scanare de secrete în tot istoricul (D-250).** `gitleaks.yml` rulează la fiecare push pe `main`, la PR și săptămânal; `.gitleaks.toml` exclude fixture-urile din `test/`, cheia publică de verificare a licenței și cheia publicabilă Supabase. Repo-ul e public, deci un secret scăpat aici ar fi public. O scanare locală a istoricului după șabloane (`sk_live_`, `whsec_`, chei private PEM, `service_role`, `AKIA…`) n-a găsit decât texte de test și placeholdere. GitHub secret scanning + push protection nu se pot porni din sesiune (setări de repo blocate de proxy): le pornește Liviu din Settings → Code security.
+
+## 5.161.0 — 19 decembrie 2026 (ștergerea contului, D-249)
+
+**Utilizatorul își poate șterge singur contul.** Buton nou „Șterge contul” în foaia Cont (7 limbi, cu confirmare). Funcția `delete_my_account()` din Supabase (SECURITY DEFINER, doar `authenticated`) șterge datele din cloud ale utilizatorului curent și contul; fără cheie de serviciu în Netlify. Înainte, ștergerea unui utilizator cu proiecte ar fi eșuat din cauza cheilor străine NO ACTION/RESTRICT, iar singura cale era un e-mail către noi. Proiectele create de el se șterg (cu membri, revizii, comentarii, invitații); atelierele lui se șterg numai dacă nu au alți membri (altfel eroarea `atelier-has-members`, nimic nu se șterge); ce a făcut în proiectele altora (comentarii, invitații) se șterge, `added_by` trece pe membrul adăugat. Datele de pe dispozitiv rămân; abonamentul Pro nu se atinge. Pagina `/stergere-cont.html` menționează calea din aplicație. Migrația `20261219_delete_my_account.sql` e aplicată în producție. Teste: `delete-account.test.mjs` (Postgres local cu aceleași chei străine ca în producție).
+
+## 5.160.0 — 18 decembrie 2026 (jeton de licență, faza b)
+
+**Aplicația verifică jetonul semnat al licenței (D-248, faza b din trei).** La activare și la reverificare, licența Stripe păstrează `token` din `/api/pro`, iar aplicația îi verifică semnătura (ES256, WebCrypto, cheia publică din `config/license-keys.js`) și scrie rezultatul în `lic.tok` (`valid`/`expired`/`invalid`/`unknown-kid`/`none`). **Doar înregistrează: nimeni nu e refuzat**, `proFrom()` nu citește jetonul, nimic nu se schimbă pentru utilizatori; verificarea e asincronă și orice eroare se ignoră. Play (`kind:"play"`) rămâne neatins. Faza c (aplicarea) vine abia după ce vedem că jetoanele ajung peste tot. Teste: `license-token.test.mjs` (valid, expirat, payload falsificat, altă cheie, `kid` necunoscut, gunoi; licență cu jeton invalid rămâne Pro).
+
+## Server — 18 decembrie 2026 (jeton de licență, faza a, fără versiune nouă de aplicație)
+
+**Jeton de licență semnat de server (D-248, faza a din trei).** `/api/pro` adaugă, la un răspuns „activ”, câmpul `token` (ECDSA P-256, valabil min(30 de zile, sfârșitul perioadei plătite + 14 zile); conține un hash al codului, nu codul). **Aplicația îl ignoră încă**: nimic nu se schimbă pentru utilizatori, iar fără cheia din Netlify răspunsul e exact cel de dinainte. Cheia privată: `LICENSE_SIGNING_KEY` (Netlify, secret); cea publică: `app/config/license-keys.js`. Teste: `license-token.test.mjs` (verificare cu WebCrypto, falsificare, expirare, fără jeton la stări ne-active).
+
+## Server — 18 decembrie 2026 (monitorizare, fără versiune nouă de aplicație)
+
+**Monitorizare de disponibilitate cu alertă (D-247).** `uptime.yml` verifică din ~10 în ~10 minute site-ul, aplicația, `/sw.js`, funcțiile `/api/pro`, `/api/pro-account`, `/api/ai`, `/api/funnel`, Supabase (auth și API/bază) și certificatul TLS (alertă cu 14 zile înainte). Numai GET, numai adrese publice, fără secrete. La cădere deschide un Issue cu eticheta `uptime`; la revenire îl închide singur. Script: `tools/uptime-check.sh`.
+
+## Server — 18 decembrie 2026 (securitatea codului, fără versiune nouă de aplicație)
+
+**CodeQL, `npm audit` și Dependabot (D-246).** `codeql.yml` (JavaScript, inclusiv scripturile din `app/index.html`, plus workflow-urile; `security-extended`; la push pe `main`, la PR și luni), `audit.yml` (`npm audit --audit-level=high` pe rădăcină și pe `test/`; la schimbare de lockfile, la PR și luni), `dependabot.yml` (săptămânal, max 3 PR-uri pe ecosistem). Rădăcina are acum `package-lock.json`: fără el audit nu rula, iar Netlify instala versiuni nefixate. Audit local: 0 vulnerabilități în ambele pachete.
+
+## Server — 18 decembrie 2026 (Supabase, fără versiune nouă de aplicație)
+
+**Performanță RLS și indexuri (D-244).** Migrația `20261218_rls_performance.sql`, aplicată în producție: `auth.uid()` evaluat o dată pe interogare, politicile numai pentru `authenticated`, 16 indexuri pe chei străine. Nimeni nu vede sau scrie altceva decât înainte; `share-rls.test.mjs` rulează și cu ea.
+
+## Server — 18 decembrie 2026 (fără versiune nouă de aplicație)
+
+**Limite de cereri pe funcțiile Netlify (D-243).** Nimic nu se schimbă pentru cine folosește aplicația normal.
+- **`/api/ai`:** 120 cereri/oră pe IP (înainte de verificarea licenței, ca un cod inventat să nu poată bate Stripe), 60/oră și 300/zi pe cod Pro, plafon global 3000/zi (peste el, răspuns 503 «busy»: factura Anthropic nu mai crește). Valorile se schimbă din Netlify: `AI_PER_IP_HOUR`, `AI_PER_CODE_HOUR`, `AI_PER_CODE_DAY`, `AI_GLOBAL_DAY`.
+- **`/api/funnel` (POST):** 120 evenimente/oră pe IP (`FUNNEL_PER_IP_HOUR`). **`/ar` (upload):** 20/oră pe IP, 5000/zi în total.
+- `netlify/functions/_limit.js`: numărătoare în memoria instanței **și** în Netlify Blobs; dacă Blobs cade, rămâne cea din memorie. Cheile sunt hash-uri, nu IP-uri sau coduri în clar.
+- Teste: `limit.test.mjs` (nou) și 4 cazuri în `ai-proxy.test.mjs`.
+
+## 5.159.1 — 18 decembrie 2026
+
+**Ajutor: «Importă scan» în subiectul Releveu (D-242).** Un pas nou în Ajutor și pe `/help/`, în 7 limbi: scanezi cu RoomScan, apeși **Importă scan**, apoi măsori din nou cotele critice cu telemetrul. Testul de etichete din Ajutor citește acum și textele Releveului. Fără schimbări de comportament; capturile de ecran rămân cele din 5.156.0 (planul nu s-a schimbat).
+
+## 5.159.0 — 18 decembrie 2026
+
+**Scanare de cameră cu LiDAR: aplicația iPad RoomScan și «Importă scan» în Releveu (D-242).**
+- **Ebanist:** buton nou **Importă scan** (în Releveu și pe ecranul gol). Citește fișierul `ebanist-scan` v1 și face din el pereți cu lungime și unghi interior, înălțimea camerei și uși/ferestre ca goluri («vano») pe pereți. Cere confirmare înainte să înlocuiască pereții existenți (se poate anula). Avertismente pentru contur deschis, pereți nelegați, înălțimi diferite, goluri prea departe de un perete.
+- **Modul pur** `app/ebanist-scan.js` (`EBScan`): înlănțuie segmentele de perete, intersectează dreptele vecine, orientează conturul ca la DXF, așază golurile pe cel mai apropiat perete. `p.survey` păstrează aceeași formă; `ebanist-survey.js`, distinta și devizul neatinse.
+- **Aplicația** `ios/RoomScan` (SwiftUI + Apple RoomPlan, iPad/iPhone cu LiDAR): scanezi, apeși Gata, trimiți fișierul JSON în Fișiere. Proiect XcodeGen, instrucțiuni în `ios/RoomScan/README.md`; `exemplu-camera.json` pentru încercare fără scan. **Codul Swift nu a fost compilat încă** (fără Mac în mediul de lucru).
+- **Teste:** `scan.test.js` (9, camere sintetice zgomotoase, rotite, amestecate), e2e «releveu: scanul RoomScan…».
 
 ## 5.158.0 — 18 decembrie 2026
 

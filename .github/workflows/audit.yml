@@ -1,0 +1,36 @@
+# Ebanist — `npm audit` pe dependențe (D-246).
+#   rădăcina  = dependențele funcțiilor Netlify (ajung în producție): oprește la „high”
+#   test/     = Playwright, numai pe CI: oprește la „high” și el
+# Pornește la orice schimbare de lockfile, la PR și săptămânal (o vulnerabilitate apare
+# și fără ca noi să schimbăm ceva). Rădăcina are acum package-lock.json: fără el audit nu
+# poate rula și Netlify instala versiuni nefixate.
+
+name: audit
+
+on:
+  push:
+    branches: [main]
+    paths: ["package.json", "package-lock.json", "test/package.json", "test/package-lock.json", ".github/workflows/audit.yml"]
+  pull_request:
+    paths: ["package.json", "package-lock.json", "test/package.json", "test/package-lock.json", ".github/workflows/audit.yml"]
+  schedule:
+    - cron: "23 5 * * 1"        # luni 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  npm-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Rădăcina (funcțiile Netlify, producție)
+        run: npm audit --omit=dev --audit-level=high
+      - name: test/ (Playwright)
+        working-directory: test
+        run: npm audit --audit-level=high

@@ -29,7 +29,7 @@
   };
 
   var RELEASES = [
-    { v: "5.159.0", date: "2026-12-19", t: {
+    { v: "5.162.0", date: "2026-12-19", t: {
       en: { title: "Hardware and part names in your language", items: ["A few hardware names (Festool DOMINO connectors, Hettich Actro 5D) and the filler panel were shown in Romanian in every language. They now follow the app language."] },
       ro: { title: "Nume de feronerie și piese în limba ta", items: ["Câteva nume de feronerie (conectorii Festool DOMINO, Hettich Actro 5D) și panoul de completare apăreau în română în orice limbă. Acum urmează limba aplicației."] },
       it: { title: "Nomi di ferramenta e pezzi nella tua lingua", items: ["Alcuni nomi di ferramenta (connettori Festool DOMINO, Hettich Actro 5D) e il pannello di completamento comparivano in rumeno in ogni lingua. Ora seguono la lingua dell'app."] },
@@ -37,6 +37,24 @@
       de: { title: "Beschlag- und Teilenamen in deiner Sprache", items: ["Einige Beschlagnamen (Festool-DOMINO-Verbinder, Hettich Actro 5D) und die Blende wurden in allen Sprachen auf Rumänisch angezeigt. Jetzt folgen sie der Sprache der App."] },
       pl: { title: "Nazwy okuć i części w Twoim języku", items: ["Kilka nazw okuć (łączniki Festool DOMINO, Hettich Actro 5D) i panel uzupełniający wyświetlały się po rumuńsku w każdym języku. Teraz zgadzają się z językiem aplikacji."] },
       es: { title: "Nombres de herrajes y piezas en tu idioma", items: ["Algunos nombres de herrajes (conectores Festool DOMINO, Hettich Actro 5D) y el panel de relleno aparecían en rumano en todos los idiomas. Ahora siguen el idioma de la app."] }
+    } },
+    { v: "5.161.0", date: "2026-12-19", t: {
+      en: { title: "Delete your account", items: ["New Delete account button in the Account sheet. It removes your account and your cloud data (synced projects, comments, invitations, settings) on the spot. Projects saved on this device stay. A Pro subscription is cancelled separately."] },
+      ro: { title: "Șterge-ți contul", items: ["Buton nou Șterge contul în foaia Cont. Elimină pe loc contul și datele din cloud (proiecte sincronizate, comentarii, invitații, setări). Proiectele salvate pe acest dispozitiv rămân. Abonamentul Pro se anulează separat."] },
+      it: { title: "Elimina il tuo account", items: ["Nuovo pulsante Elimina account nella scheda Account. Rimuove subito account e dati nel cloud (progetti sincronizzati, commenti, inviti, impostazioni). I progetti salvati su questo dispositivo restano. L'abbonamento Pro si annulla a parte."] },
+      fr: { title: "Supprimez votre compte", items: ["Nouveau bouton Supprimer le compte dans la fiche Compte. Il supprime aussitôt le compte et les données cloud (projets synchronisés, commentaires, invitations, réglages). Les projets enregistrés sur cet appareil restent. L'abonnement Pro s'annule à part."] },
+      de: { title: "Konto löschen", items: ["Neue Schaltfläche Konto löschen im Konto-Blatt. Sie entfernt sofort Ihr Konto und Ihre Cloud-Daten (synchronisierte Projekte, Kommentare, Einladungen, Einstellungen). Auf diesem Gerät gespeicherte Projekte bleiben. Das Pro-Abo wird separat gekündigt."] },
+      pl: { title: "Usuń konto", items: ["Nowy przycisk Usuń konto w arkuszu Konto. Od razu usuwa konto i dane w chmurze (zsynchronizowane projekty, komentarze, zaproszenia, ustawienia). Projekty zapisane na tym urządzeniu zostają. Subskrypcję Pro anuluje się osobno."] },
+      es: { title: "Elimina tu cuenta", items: ["Nuevo botón Eliminar cuenta en la hoja Cuenta. Elimina al instante tu cuenta y tus datos en la nube (proyectos sincronizados, comentarios, invitaciones, ajustes). Los proyectos guardados en este dispositivo se conservan. La suscripción Pro se cancela aparte."] }
+    } },
+    { v: "5.159.0", date: "2026-12-18", t: {
+      en: { title: "Import a room scan", items: ["New Import scan button in the survey: walls, ceiling height, doors and windows come from a LiDAR scan made with the RoomScan app (iPad Pro / iPhone Pro). Measure the critical dimensions again with a laser meter."] },
+      ro: { title: "Importă un scan de cameră", items: ["Buton nou Importă scan în Releveu: pereții, înălțimea camerei, ușile și ferestrele vin dintr-un scan LiDAR făcut cu aplicația RoomScan (iPad Pro / iPhone Pro). Cotele critice măsoară-le din nou cu telemetrul."] },
+      it: { title: "Importa una scansione della stanza", items: ["Nuovo pulsante Importa scansione nel rilievo: pareti, altezza, porte e finestre arrivano da una scansione LiDAR fatta con l'app RoomScan (iPad Pro / iPhone Pro). Misura di nuovo le quote critiche con il metro laser."] },
+      fr: { title: "Importer un scan de pièce", items: ["Nouveau bouton Importer un scan dans le relevé : murs, hauteur, portes et fenêtres viennent d'un scan LiDAR fait avec l'app RoomScan (iPad Pro / iPhone Pro). Mesurez à nouveau les cotes critiques au télémètre laser."] },
+      de: { title: "Raumscan importieren", items: ["Neue Schaltfläche Scan importieren im Aufmaß: Wände, Raumhöhe, Türen und Fenster kommen aus einem LiDAR-Scan der App RoomScan (iPad Pro / iPhone Pro). Kritische Maße bitte mit dem Laser-Entfernungsmesser nachmessen."] },
+      pl: { title: "Import skanu pomieszczenia", items: ["Nowy przycisk Importuj skan w pomiarze: ściany, wysokość, drzwi i okna pochodzą ze skanu LiDAR z aplikacji RoomScan (iPad Pro / iPhone Pro). Krytyczne wymiary zmierz ponownie dalmierzem laserowym."] },
+      es: { title: "Importar un escaneo de la habitación", items: ["Nuevo botón Importar escaneo en la medición: paredes, altura, puertas y ventanas vienen de un escaneo LiDAR hecho con la app RoomScan (iPad Pro / iPhone Pro). Vuelve a medir con el medidor láser las cotas críticas."] }
     } },
     { v: "5.158.0", date: "2026-12-18", t: {
       en: { title: "North arrow on the survey plan", items: ["Under the survey plan you can now enter the direction of north in degrees; an arrow is drawn on the plan. Leave it empty and nothing changes."] },
