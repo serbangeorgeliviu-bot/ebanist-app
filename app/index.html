@@ -84,7 +84,7 @@
   color-scheme:light;
   --bg:#eaeee4; --surface:#ffffff; --raised:#e2e8d8; --field:#ffffff;
   --line:#d3dbc6; --line-soft:#e6ebdd;
-  --text:#1d221b; --muted:#5c6558; --faint:#8b9486;
+  --text:#1d221b; --muted:#5c6558; --faint:#626c5c;
   /* accento = verde banconota del marchio; oro solo per evidenziare, mai per testo su bianco */
   --red:#0E3B2A; --grn:#0E3B2A; --red-soft:rgba(14,59,42,.09); --red-line:rgba(14,59,42,.32); --danger:#c02f2f;
   --on-accent:#ffffff;
@@ -491,6 +491,8 @@ text.sp-angt.off{fill:var(--sp-ang);font-weight:700}
 .pc-info{flex:1;min-width:0}
 .pc-el{font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc-mat{font-size:12px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* I-01 (audit 18.12.2026): pe telefon îngust numele piesei și materialul se rup pe două rânduri, nu se taie */
+@media (max-width:420px){.pc-dim{min-width:0;font-size:17px}.pc-el,.pc-mat{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}}
 .pc-right{flex:none;text-align:right}
 .pc-pz{font-family:var(--font-disp);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
 .pc-bordo{font-size:11px;color:var(--red);font-weight:600;letter-spacing:.5px}
@@ -5190,6 +5192,13 @@ Object.assign(I18N.fr,{"pieceQtyBad": "Quantité invalide : entrez un nombre ent
 Object.assign(I18N.de,{"pieceQtyBad": "Ungültige Menge: ganze Zahl ab 1 eingeben.", "setRange": "Wert außerhalb des Bereichs: {f}. Feld vor dem Speichern prüfen."}); /* audit 18.12.2026 G-01/G-02 */
 Object.assign(I18N.pl,{"pieceQtyBad": "Nieprawidłowa ilość: wpisz liczbę całkowitą, minimum 1.", "setRange": "Wartość poza zakresem: {f}. Sprawdź pole przed zapisem."}); /* audit 18.12.2026 G-01/G-02 */
 Object.assign(I18N.es,{"pieceQtyBad": "Cantidad no válida: introduce un número entero, 1 o más.", "setRange": "Valor fuera de rango: {f}. Revisa el campo antes de guardar."}); /* audit 18.12.2026 G-01/G-02 */
+Object.assign(I18N.it,{"delItem": "Elimina"});
+Object.assign(I18N.ro,{"delItem": "Șterge"});
+Object.assign(I18N.en,{"delItem": "Delete"});
+Object.assign(I18N.fr,{"delItem": "Supprimer"});
+Object.assign(I18N.de,{"delItem": "Löschen"});
+Object.assign(I18N.pl,{"delItem": "Usuń"});
+Object.assign(I18N.es,{"delItem": "Eliminar"});
 Object.assign(I18N.it,{"importPartial": "Importati {k} pezzi su {n}: gli altri hanno misure non valide o superano il limite."});
 Object.assign(I18N.ro,{"importPartial": "Importate {k} piese din {n}: celelalte au cote invalide sau depășesc limita."});
 Object.assign(I18N.en,{"importPartial": "Imported {k} of {n} pieces: the rest have invalid sizes or exceed the limit."});
@@ -7038,10 +7047,12 @@ function haptic(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms||12); }catc
    negli undici pannelli e non se ne dimentica uno al prossimo aggiunto. */
 function mountSheetClosers(){
   document.querySelectorAll(".sheet").forEach(sh=>{
+    /* J-01: foaia e un dialog modal pentru cititoarele de ecran */
+    sh.setAttribute("role","dialog"); sh.setAttribute("aria-modal","true");
     if(sh.querySelector(".sheet-x")) return;
     const row=document.createElement("div"); row.className="sheet-xrow";
     const b=document.createElement("button");
-    b.type="button"; b.className="sheet-x"; b.setAttribute("aria-label","Close");
+    b.type="button"; b.className="sheet-x"; b.setAttribute("aria-label",t("dlgClose"));
     b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     b.addEventListener("click",()=>{
       haptic();
@@ -7054,7 +7065,12 @@ function mountSheetClosers(){
   });
 }
 
-function openSheet(id){$("scrim").classList.add("on");$(id).classList.add("on");navSync();}
+function openSheet(id){
+  $("scrim").classList.add("on"); const sh=$(id); sh.classList.add("on"); navSync();
+  /* J-01: numele dialogului din titlu, focusul intră în foaie */
+  try{ const h=sh.querySelector("h1,h2,h3,.vtitle"); if(h&&!sh.getAttribute("aria-label")&&!sh.getAttribute("aria-labelledby")) sh.setAttribute("aria-label",h.textContent.trim().slice(0,80));
+    if(!sh.hasAttribute("tabindex")) sh.setAttribute("tabindex","-1"); sh.focus({preventScroll:true}); }catch(e){}
+}
 function closeSheets(){ if(typeof atCamStop==="function") atCamStop(); if(typeof cncStop==="function") cncStop(); if(typeof ROOM_GL!=="undefined"&&ROOM_GL) roomGLDetach(); $("scrim").classList.remove("on");document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("on"));navSync();}
 $("scrim").addEventListener("click",closeSheets);
 
@@ -7110,6 +7126,8 @@ function applyLang(){
   document.querySelectorAll("[data-ph]").forEach(el=>{
     const v=tAny(el.dataset.ph); if(v!=null) el.placeholder=v;
   });
+  document.querySelectorAll(".sheet-x").forEach(b=>b.setAttribute("aria-label",t("dlgClose")));
+  document.querySelectorAll(".sheet[aria-label]").forEach(sh=>sh.removeAttribute("aria-label"));   // se recalculează la deschidere, în limba nouă
   const navSv=$("navSurveyLbl"); if(navSv) navSv.textContent=ts("navSurvey");
   if($("passBtnLbl")&&window.EBPassport){ $("passBtnLbl").textContent=EBPassport.t(state.lang,"passBtn");
     $("sPassNoteLbl").textContent=EBPassport.t(state.lang,"passNoteLbl"); $("sPassNoteHint").textContent=EBPassport.t(state.lang,"passNoteHint"); }
@@ -14010,7 +14028,7 @@ function absRow(k,i,o){
   }
   const title=k==="partitions"?(o.type==="setto"?elName("Setto"):elName("Ripiano")):k==="fronts"?elName("Anta"):k==="drawerBlocks"?ts2("drawBlock")
     :k==="backCutouts"?ts2("absBackCut"):k==="backRails"?elName("Traversa retro"):k==="fillers"?ts2("absFiller"):ts2("absCut");
-  return `<div class="abs-row" style="border-top:1px solid var(--line,#e5e2d8);padding:6px 0"><div style="display:flex;align-items:center"><b class="mini" style="flex:1">${esc(title)} ${i+1}</b><button class="iconbtn" data-k="${k}" data-del="${i}" aria-label="x">✕</button></div><div style="display:flex;flex-wrap:wrap;gap:6px">${h}</div></div>`;
+  return `<div class="abs-row" style="border-top:1px solid var(--line,#e5e2d8);padding:6px 0"><div style="display:flex;align-items:center"><b class="mini" style="flex:1">${esc(title)} ${i+1}</b><button class="iconbtn" data-k="${k}" data-del="${i}" aria-label="${esc(t('delItem'))}">✕</button></div><div style="display:flex;flex-wrap:wrap;gap:6px">${h}</div></div>`;
 }
 function absCheck(){
   try{
@@ -19637,7 +19655,7 @@ function renderWorktops(RL){
       <select data-f="kind">${WT_KINDS.map(k=>`<option value="${k}"${c.kind===k?" selected":""}>${esc(ts("wtK_"+k))}</option>`).join("")}</select>
       <select data-f="seg">${r.segments.map(sg=>`<option value="${sg.n}"${(+c.seg||0)===sg.n?" selected":""}>${esc(wtSegName(wt,r,sg))}</option>`).join("")||`<option value="0">—</option>`}</select>
       ${[["x","wtX"],["y","wtY"],["w","wtW"],["d","wtD"],["r","wtR"]].map(([f,l])=>`<label class="mini">${esc(ts(l))}<input data-f="${f}" type="number" inputmode="numeric" value="${c[f]==null?"":c[f]}"></label>`).join("")}
-      <button class="iconbtn" data-del="1" aria-label="x">✕</button></div>`).join("");
+      <button class="iconbtn" data-del="1" aria-label="${esc(t('delItem'))}">✕</button></div>`).join("");
     const segs=r.segments.map(sg=>`<div class="mini">${esc(wtSegName(wt,r,sg))} · ${esc(ts("svWall"))} ${sg.wallIndex+1} · <b>${sg.L}×${sg.P}</b> · ${esc(ts("wtEdge"))} ${esc(sg.bordo)} · ${sg.pockets.length} ${esc(ts("wtPockets"))}${sg.cutouts.length?" · "+sg.cutouts.length+" "+esc(ts("wtCutsN")):""}</div>`).join("");
     const msgs=r.errors.map(e=>`<div class="mini" style="color:var(--danger)">⚠ ${esc(wtMsg(e))}</div>`).concat(
       r.warnings.map(e=>`<div class="mini warnline">⚠ ${esc(wtMsg(e))}</div>`),
@@ -19645,7 +19663,7 @@ function renderWorktops(RL){
       (wt.err||[]).map(x=>`<div class="mini" style="color:var(--danger)">⚠ ${esc(x)}</div>`)).join("");
     return `<div class="wt" data-wi="${wi}" style="border-top:1px solid var(--line,#e5e2d8);padding:10px 0">
       <div style="display:flex;align-items:center;gap:8px"><b style="flex:1">${esc(wt.name)}</b><span class="mini">${esc(state)}</span>
-        <button class="iconbtn" data-wdel="${wi}" aria-label="x">✕</button></div>
+        <button class="iconbtn" data-wdel="${wi}" aria-label="${esc(t('delItem'))}">✕</button></div>
       <div class="mini" style="margin:6px 0 2px">${esc(ts("wtMods"))}</div>
       <div class="chips">${el.map(m=>`<button class="chip sm${(wt.mods||[]).includes(m.name)?" on":""}" data-wi="${wi}" data-wm="${esc(m.name)}">${esc(m.name)}</button>`).join("")||`<span class="mini">${esc(ts("svNoPlaced"))}</span>`}</div>
       <div class="f2" style="margin-top:8px">
@@ -19788,7 +19806,7 @@ function renderFrames(RL){
       <select data-f="wall">${walls.map((w,i)=>`<option value="${esc(w.id)}"${q.wall===w.id?" selected":""}>${esc(ts("svWall"))} ${i+1}</option>`).join("")}</select>
       <input data-f="x" type="number" inputmode="numeric" placeholder="x" value="${q.x==null?"":q.x}">
       <input data-f="z" type="number" inputmode="decimal" step="0.5" placeholder="z" value="${q.z==null?"":q.z}">
-      <button class="iconbtn" data-del="1" aria-label="x">✕</button></div>`).join("");
+      <button class="iconbtn" data-del="1" aria-label="${esc(t('delItem'))}">✕</button></div>`).join("");
     const segs=r.segments.map(sg=>`<div class="mini">${esc(bfSegName(fr,r,sg))} · ${esc(ts("svWall"))} ${sg.wallIndex+1} · <b>${sg.L}×${sg.P}</b> · ${esc(ts("bfSegInfo").replace("{c}",sg.cross).replace("{f}",sg.feet))}</div>`).join("");
     const info=r.errors.length?"":`<div class="mini">${esc(ts("bfFloorInfo").replace("{z}",r.floorSpan).replace("{h}",r.h))}</div>`;
     const msgs=r.errors.map(e=>`<div class="mini" style="color:var(--danger)">⚠ ${esc(bfMsg(e))}</div>`).concat(
@@ -19796,14 +19814,14 @@ function renderFrames(RL){
       (fr.err||[]).map(x=>`<div class="mini" style="color:var(--danger)">⚠ ${esc(x)}</div>`)).join("");
     return `<div class="bf" data-fi="${fi}" style="border-top:1px solid var(--line,#e5e2d8);padding:10px 0">
       <div style="display:flex;align-items:center;gap:8px"><b style="flex:1">${esc(fr.name)}</b><span class="mini">${esc(state)}</span>
-        <button class="iconbtn" data-fdel="${fi}" aria-label="x">✕</button></div>
+        <button class="iconbtn" data-fdel="${fi}" aria-label="${esc(t('delItem'))}">✕</button></div>
       <div class="mini" style="margin:6px 0 2px">${esc(ts("bfMods"))}</div>
       <div class="chips">${el.map(m=>`<button class="chip sm${(fr.mods||[]).includes(m.name)?" on":""}" data-fi="${fi}" data-fm="${esc(m.name)}">${esc(m.name)}</button>`).join("")||`<span class="mini">${esc(ts("svNoPlaced"))}</span>`}</div>
       <div class="f2" style="margin-top:8px">
         <div class="f"><label>${esc(ts("bfMat"))}</label><button type="button" class="matpick" data-fi="${fi}" data-fpick="1">${fr.mat&&matById(fr.mat)?esc(matById(fr.mat).label):esc(ts("bfPick"))}</button></div>
         <div class="f"><label>${esc(ts("bfH"))}</label><input data-fi="${fi}" data-ff="h" type="number" inputmode="numeric" value="${fr.h==null?"":fr.h}"></div>
       </div>
-      <div class="f"><label>${esc(ts("bfMatCross"))}</label><div style="display:flex;gap:6px"><button type="button" class="matpick" style="flex:1" data-fi="${fi}" data-fpick="matCross">${fr.matCross&&matById(fr.matCross)?esc(matById(fr.matCross).label):esc(ts("bfCrossSame"))}</button>${fr.matCross?`<button class="iconbtn" data-fi="${fi}" data-fcx="1" aria-label="x">✕</button>`:""}</div></div>
+      <div class="f"><label>${esc(ts("bfMatCross"))}</label><div style="display:flex;gap:6px"><button type="button" class="matpick" style="flex:1" data-fi="${fi}" data-fpick="matCross">${fr.matCross&&matById(fr.matCross)?esc(matById(fr.matCross).label):esc(ts("bfCrossSame"))}</button>${fr.matCross?`<button class="iconbtn" data-fi="${fi}" data-fcx="1" aria-label="${esc(t('delItem'))}">✕</button>`:""}</div></div>
       <div class="f"><label>${esc(ts("bfFoot"))}</label><select data-fi="${fi}" data-ff="footId">${bfFootList().map(x=>`<option value="${esc(x.id)}"${(fr.footId||BF_FOOT_DEFAULT)===x.id?" selected":""}>${esc(x.art)} · ${esc(x.n[state.lang]||x.n.it)}</option>`).join("")}</select></div>
       <div class="f2"><div class="f"><label>${esc(ts("bfSetback"))}</label><input data-fi="${fi}" data-ff="setback" type="number" inputmode="numeric" value="${fr.setback==null?"":fr.setback}"></div>
         <div class="f"><label>${esc(ts("bfGap"))}</label><input data-fi="${fi}" data-ff="wallGap" type="number" inputmode="numeric" value="${fr.wallGap==null?"":fr.wallGap}"></div></div>
@@ -20157,7 +20175,7 @@ function renderSurveyDiags(){
       <div class="f"><label for="${esc(d.id)}">${esc(ts("svDiagB"))}</label><select data-dk="b" data-id="${esc(d.id)}">${opts(d.b)}</select></div>
       <div class="f"><label for="${esc(d.id)}">${esc(ts("svDiagLen"))}</label><input type="number" inputmode="numeric" data-dk="len" data-id="${esc(d.id)}" value="${esc(d.len!=null?d.len:"")}"></div></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px"><span class="mini" data-read>${read}</span>
-      <button class="iconbtn danger" data-ddel="${esc(d.id)}" aria-label="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button></div>`;
+      <button class="iconbtn danger" data-ddel="${esc(d.id)}" aria-label="${esc(t('delItem'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button></div>`;
     box.appendChild(c);
   });
   box.querySelectorAll("[data-dk]").forEach(el=>el.addEventListener(el.tagName==="SELECT"?"change":"input",()=>{
@@ -23555,12 +23573,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.159.3"; /* APP_VER-MARKER */
+const APP_VER="5.159.4"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v363";
+const SW_CACHE="ebanist-v364";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

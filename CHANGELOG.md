@@ -3,6 +3,15 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.159.4 — 19 decembrie 2026
+
+**Audit 18.12.2026, Lotul 3 (parțial): citibilitate pe telefon și accesibilitate.**
+- **Lista de debitare la 360 px** (I-01): numele piesei și materialul se rup pe maximum două rânduri, nu se mai taie.
+- **Contrast** (C-01): `--faint` pe tema deschisă de la 2,7–3,1:1 la ≥ 4,4:1.
+- **Foile sunt dialoguri** (J-01): `role="dialog"`, `aria-modal`, nume din titlu, focusul intră în foaie la deschidere.
+- **Butoane ✕** (B-02): cele 7 cu `aria-label="x"` au nume tradus («Șterge»), iar «Close» nu mai e fix în engleză.
+- Rămân pentru un lot următor, fiind sensibile la aspect: I-02, A-01/A-02, B-01, C-02/C-03.
+
 ## 5.159.3 — 19 decembrie 2026
 
 **Audit 18.12.2026, Lotul 2: date și traduceri.**
