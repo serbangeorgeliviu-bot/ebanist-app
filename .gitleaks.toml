@@ -1,0 +1,16 @@
+# D-250: scanare de secrete. Ce e public prin construcție sau fixture de test nu se raportează.
+title = "ebanist"
+[extend]
+useDefault = true
+[allowlist]
+description = "chei publice și fixture-uri"
+paths = [
+  '''^test/''',
+  '''^app/config/license-keys\.js$''',
+  '''^package-lock\.json$''',
+  '''^test/package-lock\.json$''',
+]
+regexes = [
+  '''sb_publishable_[A-Za-z0-9_-]+''',
+  '''sk-ant-(test|x|…)''',
+]
