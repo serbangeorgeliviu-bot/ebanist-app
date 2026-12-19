@@ -5192,6 +5192,13 @@ Object.assign(I18N.fr,{"pieceQtyBad": "Quantité invalide : entrez un nombre ent
 Object.assign(I18N.de,{"pieceQtyBad": "Ungültige Menge: ganze Zahl ab 1 eingeben.", "setRange": "Wert außerhalb des Bereichs: {f}. Feld vor dem Speichern prüfen."}); /* audit 18.12.2026 G-01/G-02 */
 Object.assign(I18N.pl,{"pieceQtyBad": "Nieprawidłowa ilość: wpisz liczbę całkowitą, minimum 1.", "setRange": "Wartość poza zakresem: {f}. Sprawdź pole przed zapisem."}); /* audit 18.12.2026 G-01/G-02 */
 Object.assign(I18N.es,{"pieceQtyBad": "Cantidad no válida: introduce un número entero, 1 o más.", "setRange": "Valor fuera de rango: {f}. Revisa el campo antes de guardar."}); /* audit 18.12.2026 G-01/G-02 */
+Object.assign(I18N.it,{"lblNone": "Nessun pezzo da etichettare: gli accessori non hanno etichetta."});
+Object.assign(I18N.ro,{"lblNone": "Nicio piesă de etichetat: accesoriile nu primesc etichetă."});
+Object.assign(I18N.en,{"lblNone": "No pieces to label: accessories do not get a label."});
+Object.assign(I18N.fr,{"lblNone": "Aucune pièce à étiqueter : les accessoires n'ont pas d'étiquette."});
+Object.assign(I18N.de,{"lblNone": "Keine Teile zu etikettieren: Zubehör erhält kein Etikett."});
+Object.assign(I18N.pl,{"lblNone": "Brak elementów do etykiet: akcesoria nie mają etykiet."});
+Object.assign(I18N.es,{"lblNone": "No hay piezas que etiquetar: los accesorios no llevan etiqueta."});
 Object.assign(I18N.it,{"delItem": "Elimina"});
 Object.assign(I18N.ro,{"delItem": "Șterge"});
 Object.assign(I18N.en,{"delItem": "Delete"});
@@ -17605,13 +17612,19 @@ $("btnCuts").addEventListener("click",()=>{
   const on=$("nestOut").classList.toggle("showcuts");
   $("btnCuts").classList.toggle("on",on);
 });
+/* o etichetă per piesă fizică tăiată din placă: numărul din «#009/103» = «piese» din distinta și pașaport */
+function labelRows(p){
+  const rows=[];
+  p.pieces.forEach((x,ri)=>{ if(isAccPiece(x)) return; for(let i=1;i<=x.pz;i++) rows.push({...x,nOf:i,nTot:x.pz,_ri:ri}); });
+  return rows;
+}
 $("btnLabels").addEventListener("click",()=>{
   const p=proj(); if(!p){toast(t("selectProject"));return;}
   if(!proGateSample("doc")) return;
   // ordina come la distinta e espandi pz → un'etichetta per pezzo fisico
-  const rows=[];
-  p.pieces.forEach((x,ri)=>{ for(let i=1;i<=x.pz;i++) rows.push({...x,nOf:i,nTot:x.pz,_ri:ri}); });
+  const rows=labelRows(p);   // D-244 (F-10): accesoriile (asta, LED, sticlă…) nu primesc etichetă
   const N=rows.length;
+  if(!N){ toast(t("lblNone")); return; }
   const lq=atLabelQr(p); /* Atelier E2: cod QR pe etichetă, numai dacă proiectul are o comandă neschimbată */
   const parts=(typeof atSnapParts==="function")?atSnapParts(p):new Map();
   const pq=piecesQr(p,parts);   /* 5.85.0: altfel, codul piesei (cote, găuri) scris în link, fără comandă și fără cont */
@@ -23575,12 +23588,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.159.5"; /* APP_VER-MARKER */
+const APP_VER="5.159.6"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v365";
+const SW_CACHE="ebanist-v366";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

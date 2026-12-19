@@ -7701,6 +7701,19 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("F-07: cotele din mesaje se rotunjesc la 0,1 mm", r.round && r.dc, JSON.stringify(r));
   }
 
+  head("Audit 18.12.2026, F-10: accesoriile nu primesc etichetă (D-244)");
+  {
+    const r = await pg.evaluate(() => {
+      const p = { pieces: [
+        { modulo: "A", elemento: "Fianco", lung: 700, larg: 300, pz: 2, materiale: "Bianco", bordo: "" },
+        { modulo: "A", elemento: "Asta", lung: 600, larg: 30, pz: 1, materiale: "Accessorio — asta", role: "accessorio" },
+        { modulo: "A", elemento: "LED", lung: 500, larg: 10, pz: 3, materiale: "Accessorio — LED" }] };
+      const rows = labelRows(p);
+      return { n: rows.length, ris: rows.map(x => x._ri), key: I18N.ro.lblNone && I18N.es.lblNone };
+    });
+    ok("F-10: 2 etichete (doar piesele din placă), accesoriile sărite, numerotarea rămâne la zi", r.n === 2 && r.ris.every(i => i === 0) && !!r.key, JSON.stringify(r));
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.159.6", date: "2026-12-19", t: {
+      en: { title: "Labels only for cut pieces", items: ["Accessories (rails, LED strips, glass) no longer get a label: the label count matches the pieces in the cutting list."] },
+      ro: { title: "Etichete numai pentru piesele tăiate", items: ["Accesoriile (bară, bandă LED, sticlă) nu mai primesc etichetă: numărul de etichete = piesele din distinta."] },
+      it: { title: "Etichette solo per i pezzi tagliati", items: ["Gli accessori (asta, LED, vetro) non hanno più etichetta: il numero di etichette corrisponde ai pezzi della distinta."] },
+      fr: { title: "Étiquettes seulement pour les pièces coupées", items: ["Les accessoires (tringle, LED, verre) n'ont plus d'étiquette : le nombre d'étiquettes correspond aux pièces de la liste de débit."] },
+      de: { title: "Etiketten nur für zugeschnittene Teile", items: ["Zubehör (Stange, LED, Glas) erhält kein Etikett mehr: die Zahl der Etiketten entspricht den Teilen der Stückliste."] },
+      pl: { title: "Etykiety tylko dla ciętych elementów", items: ["Akcesoria (drążek, LED, szkło) nie mają już etykiet: liczba etykiet odpowiada elementom listy cięcia."] },
+      es: { title: "Etiquetas solo para piezas cortadas", items: ["Los accesorios (barra, LED, vidrio) ya no llevan etiqueta: el número de etiquetas coincide con las piezas de la lista de corte."] },
+    } },
     { v: "5.159.5", date: "2026-12-19", t: {
       en: { title: "Cleaner check messages", items: ["Dimensions in warnings (e.g. shelf vs. hinges) now show to 0.1 mm instead of long decimals."] },
       ro: { title: "Mesaje de control mai curate", items: ["Cotele din avertismente (ex. raft și balamale) se afișează la 0,1 mm, nu cu zecimale lungi."] },
