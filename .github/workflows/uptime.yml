@@ -1,0 +1,64 @@
+# Ebanist — monitorizare de disponibilitate (D-247).
+#
+# La fiecare ~10 minute verifică site-ul, aplicația, funcțiile Netlify (/api/pro, /api/pro-account,
+# /api/ai, /api/funnel), Supabase (auth + API/bază) și certificatul TLS (alertă cu 14 zile înainte).
+# Numai GET și numai adrese publice: nu are secrete și nu produce efecte secundare.
+# Fiecare verificare are 3 încercări la 15 s; abia după ele e „căzut”.
+#
+# ALERTA: când ceva cade se deschide UN Issue cu eticheta `uptime` (cu raportul în corp) și rularea
+# devine roșie (e-mail de la GitHub). Cât timp Issue-ul e deschis nu se mai deschid altele. Când
+# totul revine, Issue-ul se închide singur, cu un comentariu. Notificare pe telefon: aplicația
+# GitHub (Settings → Notifications → Push) + „Watch → Issues” pe acest repo.
+# Limite: cron-ul GitHub poate întârzia câteva minute la încărcare mare; nu e un SLA. Dacă vrei
+# alertă și când GitHub însuși cade, adaugă un monitor extern gratuit (vezi D-247).
+
+name: uptime
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificări
+        id: run
+        continue-on-error: true
+        run: ./tools/uptime-check.sh
+      - name: Issue la cădere / închidere la revenire
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.run.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create uptime --color B60205 --description "Alertă de disponibilitate" --force >/dev/null 2>&1 || true
+          open=$(gh issue list --label uptime --state open --json number --jq '.[0].number // empty')
+          if [ "$RESULT" = "failure" ]; then
+            {
+              echo "Ceva e căzut pe ebanist.com. Raportul verificării (UTC $(date -u '+%Y-%m-%d %H:%M')):"
+              echo; echo '```'; cat uptime-report.txt; echo '```'
+              echo; echo "Rularea: $RUN_URL"
+            } > issue.md
+            if [ -z "$open" ]; then
+              gh issue create --label uptime --title "ebanist.com: CĂZUT ($(grep -c '^CĂZUT' uptime-report.txt) verificări)" --body-file issue.md
+            else
+              echo "Issue #$open e deja deschis; nu mai deschid altul."
+            fi
+            exit 1
+          else
+            if [ -n "$open" ]; then
+              gh issue close "$open" --comment "Revenit la normal ($(date -u '+%Y-%m-%d %H:%M') UTC). $RUN_URL"
+            fi
+          fi

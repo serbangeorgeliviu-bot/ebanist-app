@@ -27,6 +27,7 @@
    ===================================================================== */
 
 import { createHash, timingSafeEqual } from "node:crypto";
+import { issue } from "./_token.js";
 
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
@@ -34,7 +35,12 @@ const JSON_HEADERS = {
   "X-Robots-Tag": "noindex"
 };
 
-const reply = (b, s = 200) => new Response(JSON.stringify(b), { status: s, headers: JSON_HEADERS });
+/* D-248 (faza a): la un răspuns „activ” se adaugă un jeton semnat, dacă serverul are cheia.
+   Clientul îl ignoră încă; fără cheie răspunsul e exact cel de dinainte. */
+const reply = (b, s = 200) => {
+  const t = s === 200 ? issue(b) : null;
+  return new Response(JSON.stringify(t ? { ...b, token: t } : b), { status: s, headers: JSON_HEADERS });
+};
 
 /* Numai prețurile lui Ebanist Pro deblochează Ebanist: pe același cont
    Stripe pot apărea mâine și alte produse (Plaquist, Voltist). Cheia de

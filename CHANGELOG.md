@@ -3,6 +3,26 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## Server — 19 decembrie 2026 (scanare de secrete, fără versiune nouă de aplicație)
+
+**Scanare de secrete în tot istoricul (D-250).** `gitleaks.yml` rulează la fiecare push pe `main`, la PR și săptămânal; `.gitleaks.toml` exclude fixture-urile din `test/`, cheia publică de verificare a licenței și cheia publicabilă Supabase. Repo-ul e public, deci un secret scăpat aici ar fi public. O scanare locală a istoricului după șabloane (`sk_live_`, `whsec_`, chei private PEM, `service_role`, `AKIA…`) n-a găsit decât texte de test și placeholdere. GitHub secret scanning + push protection nu se pot porni din sesiune (setări de repo blocate de proxy): le pornește Liviu din Settings → Code security.
+
+## 5.161.0 — 19 decembrie 2026 (ștergerea contului, D-249)
+
+**Utilizatorul își poate șterge singur contul.** Buton nou „Șterge contul” în foaia Cont (7 limbi, cu confirmare). Funcția `delete_my_account()` din Supabase (SECURITY DEFINER, doar `authenticated`) șterge datele din cloud ale utilizatorului curent și contul; fără cheie de serviciu în Netlify. Înainte, ștergerea unui utilizator cu proiecte ar fi eșuat din cauza cheilor străine NO ACTION/RESTRICT, iar singura cale era un e-mail către noi. Proiectele create de el se șterg (cu membri, revizii, comentarii, invitații); atelierele lui se șterg numai dacă nu au alți membri (altfel eroarea `atelier-has-members`, nimic nu se șterge); ce a făcut în proiectele altora (comentarii, invitații) se șterge, `added_by` trece pe membrul adăugat. Datele de pe dispozitiv rămân; abonamentul Pro nu se atinge. Pagina `/stergere-cont.html` menționează calea din aplicație. Migrația `20261219_delete_my_account.sql` e aplicată în producție. Teste: `delete-account.test.mjs` (Postgres local cu aceleași chei străine ca în producție).
+
+## 5.160.0 — 18 decembrie 2026 (jeton de licență, faza b)
+
+**Aplicația verifică jetonul semnat al licenței (D-248, faza b din trei).** La activare și la reverificare, licența Stripe păstrează `token` din `/api/pro`, iar aplicația îi verifică semnătura (ES256, WebCrypto, cheia publică din `config/license-keys.js`) și scrie rezultatul în `lic.tok` (`valid`/`expired`/`invalid`/`unknown-kid`/`none`). **Doar înregistrează: nimeni nu e refuzat**, `proFrom()` nu citește jetonul, nimic nu se schimbă pentru utilizatori; verificarea e asincronă și orice eroare se ignoră. Play (`kind:"play"`) rămâne neatins. Faza c (aplicarea) vine abia după ce vedem că jetoanele ajung peste tot. Teste: `license-token.test.mjs` (valid, expirat, payload falsificat, altă cheie, `kid` necunoscut, gunoi; licență cu jeton invalid rămâne Pro).
+
+## Server — 18 decembrie 2026 (jeton de licență, faza a, fără versiune nouă de aplicație)
+
+**Jeton de licență semnat de server (D-248, faza a din trei).** `/api/pro` adaugă, la un răspuns „activ”, câmpul `token` (ECDSA P-256, valabil min(30 de zile, sfârșitul perioadei plătite + 14 zile); conține un hash al codului, nu codul). **Aplicația îl ignoră încă**: nimic nu se schimbă pentru utilizatori, iar fără cheia din Netlify răspunsul e exact cel de dinainte. Cheia privată: `LICENSE_SIGNING_KEY` (Netlify, secret); cea publică: `app/config/license-keys.js`. Teste: `license-token.test.mjs` (verificare cu WebCrypto, falsificare, expirare, fără jeton la stări ne-active).
+
+## Server — 18 decembrie 2026 (monitorizare, fără versiune nouă de aplicație)
+
+**Monitorizare de disponibilitate cu alertă (D-247).** `uptime.yml` verifică din ~10 în ~10 minute site-ul, aplicația, `/sw.js`, funcțiile `/api/pro`, `/api/pro-account`, `/api/ai`, `/api/funnel`, Supabase (auth și API/bază) și certificatul TLS (alertă cu 14 zile înainte). Numai GET, numai adrese publice, fără secrete. La cădere deschide un Issue cu eticheta `uptime`; la revenire îl închide singur. Script: `tools/uptime-check.sh`.
+
 ## Server — 18 decembrie 2026 (securitatea codului, fără versiune nouă de aplicație)
 
 **CodeQL, `npm audit` și Dependabot (D-246).** `codeql.yml` (JavaScript, inclusiv scripturile din `app/index.html`, plus workflow-urile; `security-extended`; la push pe `main`, la PR și luni), `audit.yml` (`npm audit --audit-level=high` pe rădăcină și pe `test/`; la schimbare de lockfile, la PR și luni), `dependabot.yml` (săptămânal, max 3 PR-uri pe ecosistem). Rădăcina are acum `package-lock.json`: fără el audit nu rula, iar Netlify instala versiuni nefixate. Audit local: 0 vulnerabilități în ambele pachete.
