@@ -962,6 +962,12 @@ hr.sep{border:none;border-top:1px solid var(--line);margin:16px 0}
   #printArea h2{font-family:'Barlow Condensed',Arial;font-size:13pt;text-transform:uppercase;letter-spacing:.5px;
     margin:14px 0 6px;padding:4px 8px;background:#f2f2f2;border-left:4px solid #0E3B2A}
   #printArea table{width:100%;border-collapse:collapse;font-size:9.5pt}
+  /* F-08: titlul de corp nu rămâne singur la sfârșit de pagină; tabelele distintei au aceleași lățimi de coloane în toate corpurile */
+  #printArea h2{break-after:avoid;page-break-after:avoid}
+  #printArea table.dt-cut{table-layout:fixed}
+  #printArea table.dt-cut tr:first-child,#printArea table.dt-cut tr:nth-child(2){break-after:avoid;page-break-after:avoid}
+  /* F-08: «pagina x / y» în marginea de jos (Chrome 131+; unde nu e suportat, nu apare nimic) */
+  @page{@bottom-right{content:counter(page) " / " counter(pages);font-size:8pt;color:#666}}
   #printArea th{background:#1c211b;color:#fff;text-align:left;padding:5px 7px;font-size:8.5pt;text-transform:uppercase;letter-spacing:.5px}
   #printArea td{border:1px solid #ccc;padding:5px 7px}
   #printArea td.n{text-align:right;font-variant-numeric:tabular-nums}
@@ -5192,6 +5198,13 @@ Object.assign(I18N.fr,{"pieceQtyBad": "Quantité invalide : entrez un nombre ent
 Object.assign(I18N.de,{"pieceQtyBad": "Ungültige Menge: ganze Zahl ab 1 eingeben.", "setRange": "Wert außerhalb des Bereichs: {f}. Feld vor dem Speichern prüfen."}); /* audit 18.12.2026 G-01/G-02 */
 Object.assign(I18N.pl,{"pieceQtyBad": "Nieprawidłowa ilość: wpisz liczbę całkowitą, minimum 1.", "setRange": "Wartość poza zakresem: {f}. Sprawdź pole przed zapisem."}); /* audit 18.12.2026 G-01/G-02 */
 Object.assign(I18N.es,{"pieceQtyBad": "Cantidad no válida: introduce un número entero, 1 o más.", "setRange": "Valor fuera de rango: {f}. Revisa el campo antes de guardar."}); /* audit 18.12.2026 G-01/G-02 */
+Object.assign(I18N.it,{"lblNoCol": "Etich."});
+Object.assign(I18N.ro,{"lblNoCol": "Etich."});
+Object.assign(I18N.en,{"lblNoCol": "Label"});
+Object.assign(I18N.fr,{"lblNoCol": "Étiq."});
+Object.assign(I18N.de,{"lblNoCol": "Etikett"});
+Object.assign(I18N.pl,{"lblNoCol": "Etyk."});
+Object.assign(I18N.es,{"lblNoCol": "Etiq."});
 Object.assign(I18N.it,{"lblNone": "Nessun pezzo da etichettare: gli accessori non hanno etichetta."});
 Object.assign(I18N.ro,{"lblNone": "Nicio piesă de etichetat: accesoriile nu primesc etichetă."});
 Object.assign(I18N.en,{"lblNone": "No pieces to label: accessories do not get a label."});
@@ -8636,7 +8649,7 @@ $("btnPdf").addEventListener("click",()=>{
       ${prTrace(p)}</div>
     <div class="co">${prLogo()}<b>${esc(prCoName())}</b><br>${esc(prCoInfo())}</div></div>`;
   for(const [mod,items] of groups){
-    html+=`<h2>${esc(mod)}</h2><table><tr>
+    html+=`<h2>${esc(mod)}</h2><table class="dt-cut">${comp?`<colgroup><col style="width:30%"><col style="width:9%"><col style="width:9%"><col style="width:11%"><col style="width:6%"><col style="width:11%"><col></colgroup>`:`<colgroup><col style="width:33%"><col style="width:10%"><col style="width:10%"><col style="width:6%"><col style="width:12%"><col></colgroup>`}<tr>
       <th>${esc(t("fElement"))}</th><th style="text-align:right">${esc(t("fLength"))}</th>
       <th style="text-align:right">${esc(t("fWidth"))}</th>${comp?`<th style="text-align:right">✂ ${esc(t("cutDim"))}</th>`:""}<th style="text-align:right">${esc(t("fQty"))}</th>
       <th>${esc(t("fBanding"))}</th><th>${esc(t("fMaterial"))}</th></tr>`;
@@ -16998,6 +17011,7 @@ function montFlatHtml(M,items){
   return h;
 }
 function montDoc(p){
+  const LBLNOS=labelNosOf(p);
   const S=state.settings;
   const {mods}=computeHardware(p,S,true);
   const sum=(name)=>{ const o={}; for(const k of Object.keys(mods)) if(k===name||k===name+" A"||k===name+" B")
@@ -17037,7 +17051,7 @@ function montDoc(p){
     if(shots) html+=`<div class="m-cover">${mImg(shots.a,t("mImgAsm"))}${mImg(shots.x,t("mImgExpl"),true)}${mImg(shots.h,t("mImgHw"))}</div>`;
     /* elenco pezzi, numerati come nell'esploso */
     if(M.ops){
-      html+=`<h3>${esc(t("mParts"))}</h3><table class="m-t"><tr><th>#</th><th>${esc(t("fElement"))}</th><th class="n">L</th><th class="n">${esc(t("partW"))}</th><th class="n">${esc(t("partT"))}</th><th>${esc(t("partEdge"))}</th><th class="n">${esc(t("vtHoles"))}</th><th>✓</th></tr>`+
+      html+=`<h3>${esc(t("mParts"))}</h3><table class="m-t"><tr><th>#</th><th>${esc(t("fElement"))}</th><th class="n">L</th><th class="n">${esc(t("partW"))}</th><th class="n">${esc(t("partT"))}</th><th>${esc(t("partEdge"))}</th><th class="n">${esc(t("vtHoles"))}</th><th>${esc(t("lblNoCol"))}</th><th>✓</th></tr>`+
         M.ops.pieces.map(pc=>{ const mt=M.meta[pc.pk]||{}, r=mt.row||{}, nd=pc.operations.filter(o=>o.type==="drill").length;
           /* LA COTA E QUELLA DELLA DISTINTA: il montatore confronta la fisa con
              l'etichetta attaccata al pezzo, e i due fogli devono dire lo stesso
@@ -17046,7 +17060,7 @@ function montDoc(p){
              o un pezzo sagomato resta con le cote del pezzo intero. */
           const [cL,cW]=(mt.exact&&!r.seg&&+r.lung>0&&+r.larg>0)?[+r.lung,+r.larg].sort((a,b)=>b-a):[pc.length,pc.width];
           const nm=r.elemento?elName(String(r.elemento).replace(/\s*sez\.\s*\d+$/i,"")):t("role_"+pc.role);
-          return `<tr><td class="n"><b>${pc.n}</b></td><td>${esc(nm)}</td><td class="n">${fmtMM(cL)}</td><td class="n">${fmtMM(cW)}</td><td class="n">${fmtMM(pc.thickness)}</td><td>${esc(r.bordo||"—")}</td><td class="n">${nd||"—"}</td><td class="m-box"></td></tr>`; }).join("")+`</table>`;
+          return `<tr><td class="n"><b>${pc.n}</b></td><td>${esc(nm)}</td><td class="n">${fmtMM(cL)}</td><td class="n">${fmtMM(cW)}</td><td class="n">${fmtMM(pc.thickness)}</td><td>${esc(r.bordo||"—")}</td><td class="n">${nd||"—"}</td><td>${esc(LBLNOS.get(r)||(r.id&&LBLNOS.get("id:"+r.id))||"—")}</td><td class="m-box"></td></tr>`; }).join("")+`</table>`;
     }
     html+=mHwTable(M,hw,cfg);
     if(hw.hwFill>0){
@@ -17613,6 +17627,14 @@ $("btnCuts").addEventListener("click",()=>{
   $("btnCuts").classList.toggle("on",on);
 });
 /* o etichetă per piesă fizică tăiată din placă: numărul din «#009/103» = «piese» din distinta și pașaport */
+/* F-04: numărul/numerele etichetei fiecărui rând din distinta («#012», «#010–011»), ca montatorul să lege «Piese 9» de eticheta lipită pe piesă */
+function labelNosOf(p){
+  const rows=labelRows(p), N=rows.length, per=new Map();
+  rows.forEach((x,i)=>{ const a=per.get(x._ri)||[]; a.push(i+1); per.set(x._ri,a); });
+  const pad=n=>String(n).padStart(3,"0"), out=new Map();
+  per.forEach((a,ri)=>{ const piece=p.pieces[ri]; const txt="#"+pad(a[0])+(a.length>1?"–"+pad(a[a.length-1]):""); out.set(piece,txt); if(piece&&piece.id) out.set("id:"+piece.id,txt); });
+  return out;
+}
 function labelRows(p){
   const rows=[];
   p.pieces.forEach((x,ri)=>{ if(isAccPiece(x)) return; for(let i=1;i<=x.pz;i++) rows.push({...x,nOf:i,nTot:x.pz,_ri:ri}); });
@@ -23588,12 +23610,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.159.6"; /* APP_VER-MARKER */
+const APP_VER="5.159.7"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v366";
+const SW_CACHE="ebanist-v367";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

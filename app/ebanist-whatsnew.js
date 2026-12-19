@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.159.7", date: "2026-12-19", t: {
+      en: { title: "Assembly sheet shows the label number", items: ["Each part in the assembly sheet now shows the number of its label (#012), so the part in your hand matches the sheet.", "Cutting list: module titles no longer sit alone at the bottom of a page, columns have the same widths in every module, and pages show «page x / y»."] },
+      ro: { title: "Fișa de montaj arată numărul etichetei", items: ["Fiecare piesă din fișa de montaj arată acum numărul etichetei (#012): piesa din mână se potrivește cu fișa.", "Distinta: titlul corpului nu mai rămâne singur la sfârșitul paginii, coloanele au aceleași lățimi în toate corpurile, iar paginile arată «pagina x / y»."] },
+      it: { title: "La scheda di montaggio mostra il numero dell'etichetta", items: ["Ogni pezzo della scheda di montaggio mostra ora il numero della sua etichetta (#012): il pezzo in mano corrisponde alla scheda.", "Distinta: il titolo del corpo non resta più solo a fondo pagina, le colonne hanno le stesse larghezze in tutti i corpi e le pagine mostrano «pagina x / y»."] },
+      fr: { title: "La fiche de montage affiche le numéro d'étiquette", items: ["Chaque pièce de la fiche de montage affiche maintenant le numéro de son étiquette (#012) : la pièce en main correspond à la fiche.", "Liste de débit : le titre du corps ne reste plus seul en bas de page, les colonnes ont les mêmes largeurs dans tous les corps et les pages affichent « page x / y »."] },
+      de: { title: "Montageblatt zeigt die Etikettennummer", items: ["Jedes Teil im Montageblatt zeigt jetzt die Nummer seines Etiketts (#012): das Teil in der Hand passt zum Blatt.", "Stückliste: Korpus-Überschriften stehen nicht mehr allein am Seitenende, Spalten haben in allen Korpussen gleiche Breiten, Seiten zeigen «Seite x / y»."] },
+      pl: { title: "Instrukcja montażu pokazuje numer etykiety", items: ["Każdy element w instrukcji montażu pokazuje teraz numer swojej etykiety (#012): element w ręku pasuje do instrukcji.", "Lista cięcia: tytuł korpusu nie zostaje sam na dole strony, kolumny mają te same szerokości we wszystkich korpusach, a strony pokazują «strona x / y»."] },
+      es: { title: "La hoja de montaje muestra el número de etiqueta", items: ["Cada pieza de la hoja de montaje muestra ahora el número de su etiqueta (#012): la pieza en la mano coincide con la hoja.", "Lista de corte: el título del módulo ya no queda solo al final de la página, las columnas tienen los mismos anchos en todos los módulos y las páginas muestran «página x / y»."] },
+    } },
     { v: "5.159.6", date: "2026-12-19", t: {
       en: { title: "Labels only for cut pieces", items: ["Accessories (rails, LED strips, glass) no longer get a label: the label count matches the pieces in the cutting list."] },
       ro: { title: "Etichete numai pentru piesele tăiate", items: ["Accesoriile (bară, bandă LED, sticlă) nu mai primesc etichetă: numărul de etichete = piesele din distinta."] },

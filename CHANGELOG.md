@@ -3,6 +3,13 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.159.7 — 19 decembrie 2026
+
+**Audit F-04 și F-08: numerotare și paginare.**
+- **Fișa de montaj** are o coloană «Etich.» cu numărul etichetei fiecărei piese (`#012`, sau `#010–011` pentru mai multe bucăți), calculat din aceeași listă ca etichetele (`labelRows`). Numărul de montaj («Piese 9») rămâne; cele două se leagă acum.
+- **Distinta tipărită:** titlul corpului nu mai rămâne singur la sfârșit de pagină (`break-after:avoid`), coloanele au lățimi fixe identice în toate corpurile, pagina arată «x / y» (Chrome 131+).
+- **Neschimbat, de decis:** F-05 (uși cu vitrină: montajul arată ușa întreagă, distinta cadrul și sticla) și L×l inversat în montaj (montajul sortează cotele descrescător, intenționat) rămân deschise.
+
 ## 5.159.6 — 19 decembrie 2026
 
 **Etichete numai pentru piesele tăiate din placă (D-244, audit F-10).** Accesoriile (bară, bandă LED, sticlă) nu mai primesc etichetă; numărul din «#009/103» coincide cu «piese» din distinta și pașaport. CSV neschimbat (are propria opțiune «fără accesorii»). Teste: bloc e2e «F-10».

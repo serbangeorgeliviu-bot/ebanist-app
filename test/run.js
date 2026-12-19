@@ -7714,6 +7714,26 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("F-10: 2 etichete (doar piesele din placă), accesoriile sărite, numerotarea rămâne la zi", r.n === 2 && r.ris.every(i => i === 0) && !!r.key, JSON.stringify(r));
   }
 
+  head("Audit 18.12.2026, F-04/F-08: numărul etichetei în fișa de montaj, tabele distinta cu coloane fixe");
+  {
+    const demoTxt = fs.readFileSync(path.join(__dirname, "golden", "bucatarie-U-demo.json"), "utf8");
+    const r = await pg.evaluate(async (demoTxt) => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const keepP = state.projects, keepA = state.activeId;
+      closeSheets(); importJson(demoTxt); await w(500);
+      const p = proj();
+      const m = labelNosOf(p);
+      o.map = m.size > 0 && [...m.values()].every(v => /^#\d{3}(–\d{3})?$/.test(v));
+      const N = labelRows(p).length;
+      o.max = Math.max(...[...m.values()].map(v => +v.slice(-3))) === N;
+      const html = montDoc(p);
+      o.col = html.includes("<th>" + t("lblNoCol") + "</th>") && /<td>#\d{3}/.test(html);
+      state.projects = keepP; state.activeId = keepA;
+      return o;
+    }, demoTxt);
+    ok("F-04: fiecare piesă din fișa de montaj poartă numărul etichetei; ultimul = numărul total", r.map && r.max && r.col, JSON.stringify(r));
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();
