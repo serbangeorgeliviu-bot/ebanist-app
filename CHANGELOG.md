@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.159.9 — 19 decembrie 2026
+
+**Audit A-01, B-01 (bifa), C-02, C-03.** Pe ecran îngust (≤ 600 px) foaia Pro pune butoanele de cumpărare imediat după text (era la ~2,2 ecrane sub margine; acum la ~410 px pe 360×640). Tema întunecată: `--faint` #7b8573 → #8d9784 (≥ 4,5:1). Textele de avertisment folosesc `--warn-t` (#8a5a00 pe light, auriul pe dark; era 2,0:1 pe alb). Bifa piesei făcute are zonă de atingere de 44 px (ținta vizuală rămâne 26 px).
+
 ## 5.159.8 — 19 decembrie 2026
 
 **Audit F-06: foaia piesei A4/A3.** Notele de jos (verificare găurire, dimensiuni) se rup pe rânduri în loc să fie tăiate cu «…»; scara stă în titlul vederii («Față 5 · 1:15»), nu peste lanțul de cote; numele operațiilor au mai mult loc. `audit-a3`: 1506 foi, 0 abateri.

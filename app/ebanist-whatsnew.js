@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.159.9", date: "2026-12-19", t: {
+      en: { title: "Pro screen and readability on phones", items: ["On a phone the Pro screen shows the purchase buttons right after the text, without scrolling.", "Dark theme: small grey labels are brighter; warnings on a light background are readable; the «piece done» check is easier to tap."] },
+      ro: { title: "Ecranul Pro și lizibilitate pe telefon", items: ["Pe telefon, ecranul Pro arată butoanele de cumpărare imediat după text, fără derulare.", "Tema întunecată: etichetele mici gri sunt mai luminoase; avertismentele pe fond deschis se citesc; bifa «piesă gata» se atinge mai ușor."] },
+      it: { title: "Schermata Pro e leggibilità sul telefono", items: ["Sul telefono la schermata Pro mostra i pulsanti di acquisto subito dopo il testo, senza scorrere.", "Tema scuro: le piccole etichette grigie sono più chiare; gli avvisi su fondo chiaro si leggono; la spunta «pezzo fatto» si tocca più facilmente."] },
+      fr: { title: "Écran Pro et lisibilité sur téléphone", items: ["Sur téléphone, l'écran Pro affiche les boutons d'achat juste après le texte, sans défiler.", "Thème sombre : les petites étiquettes grises sont plus claires ; les avertissements sur fond clair sont lisibles ; la case « pièce faite » se touche plus facilement."] },
+      de: { title: "Pro-Bildschirm und Lesbarkeit am Handy", items: ["Am Handy zeigt der Pro-Bildschirm die Kaufschaltflächen direkt nach dem Text, ohne Scrollen.", "Dunkles Design: kleine graue Beschriftungen sind heller; Warnungen auf hellem Grund sind lesbar; das Häkchen «Teil fertig» lässt sich leichter antippen."] },
+      pl: { title: "Ekran Pro i czytelność na telefonie", items: ["Na telefonie ekran Pro pokazuje przyciski zakupu zaraz po tekście, bez przewijania.", "Ciemny motyw: małe szare etykiety są jaśniejsze; ostrzeżenia na jasnym tle są czytelne; znacznik «element gotowy» łatwiej trafić palcem."] },
+      es: { title: "Pantalla Pro y legibilidad en el móvil", items: ["En el móvil la pantalla Pro muestra los botones de compra justo después del texto, sin desplazarse.", "Tema oscuro: las etiquetas grises pequeñas son más claras; los avisos sobre fondo claro se leen; la casilla «pieza hecha» es más fácil de tocar."] },
+    } },
     { v: "5.159.8", date: "2026-12-19", t: {
       en: { title: "Part sheet: notes no longer cut off", items: ["The part sheet wraps its notes onto several lines instead of cutting them with «…», and the scale sits in the view title so it no longer covers the dimensions."] },
       ro: { title: "Foaia piesei: notele nu mai sunt tăiate", items: ["Foaia piesei rupe notele pe mai multe rânduri în loc să le taie cu «…», iar scara e în titlul vederii și nu mai acoperă cotele."] },
