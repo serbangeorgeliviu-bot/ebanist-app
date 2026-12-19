@@ -140,6 +140,9 @@ describe("punctele de intrare din aplicație chiar o apelează", () => {
   test("sinkurile de atribut cu date de import trec prin esc()", () => {
     for (const s of ['src="${esc(o.sig)}"', 'src="${esc(S.logo)}"', 'src="${esc(img)}"', 'src="${esc(im.url)}"', '${esc(x.lung)}<i>×</i>${esc(x.larg)}'])
       assert.ok(HTML.includes(s), "lipsește: " + s);
-    assert.ok(!/(data-id|data-del|data-ddel|data-mid)="\$\{[a-z]\.id\}"/.test(HTML), "un id de releveu/material ajunge neescapat într-un atribut");
+    /* Un selector pentru querySelector nu e un sink HTML (cel mult aruncă o
+       eroare de selector), deci liniile cu querySelector nu se numără. */
+    const sinks = HTML.split("\n").filter(l => !/querySelector/.test(l)).join("\n");
+    assert.ok(!/(data-id|data-del|data-ddel|data-mid)="\$\{[a-z]\.id\}"/.test(sinks), "un id de releveu/material ajunge neescapat într-un atribut");
   });
 });
