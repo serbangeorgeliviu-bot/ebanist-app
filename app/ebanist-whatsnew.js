@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.159.5", date: "2026-12-19", t: {
+      en: { title: "Cleaner check messages", items: ["Dimensions in warnings (e.g. shelf vs. hinges) now show to 0.1 mm instead of long decimals."] },
+      ro: { title: "Mesaje de control mai curate", items: ["Cotele din avertismente (ex. raft și balamale) se afișează la 0,1 mm, nu cu zecimale lungi."] },
+      it: { title: "Messaggi di controllo più puliti", items: ["Le quote negli avvisi (es. ripiano e cerniere) sono mostrate a 0,1 mm, senza lunghi decimali."] },
+      fr: { title: "Messages de contrôle plus propres", items: ["Les cotes dans les avertissements (ex. étagère et charnières) s'affichent à 0,1 mm, sans longues décimales."] },
+      de: { title: "Sauberere Prüfmeldungen", items: ["Maße in Warnungen (z. B. Fachboden und Scharniere) werden auf 0,1 mm angezeigt, ohne lange Dezimalstellen."] },
+      pl: { title: "Czystsze komunikaty kontroli", items: ["Wymiary w ostrzeżeniach (np. półka i zawiasy) są pokazywane z dokładnością 0,1 mm, bez długich ułamków."] },
+      es: { title: "Mensajes de control más limpios", items: ["Las medidas en los avisos (p. ej. balda y bisagras) se muestran a 0,1 mm, sin decimales largos."] },
+    } },
     { v: "5.159.4", date: "2026-12-19", t: {
       en: { title: "Easier to read on a phone", items: ["Piece names and materials in the cutting list wrap onto two lines instead of being cut off.", "Secondary text is darker, so it reads better in daylight.", "Panels are announced as dialogs by screen readers, and delete buttons have a proper name."] },
       ro: { title: "Mai ușor de citit pe telefon", items: ["Numele pieselor și materialele din distinta de debitare se rup pe două rânduri, nu mai sunt tăiate.", "Textul secundar e mai închis, deci se citește mai bine la lumina zilei.", "Foile sunt anunțate ca dialoguri de cititoarele de ecran, iar butoanele de ștergere au nume corect."] },

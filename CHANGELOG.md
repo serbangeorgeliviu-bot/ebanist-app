@@ -3,6 +3,13 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.159.5 — 19 decembrie 2026
+
+**Audit 18.12.2026, Lotul 4 (parțial): documente și mesaje.**
+- **Cote rotunjite în mesaje** (F-07): «Raftul de la 1395.8333333333333 mm lovește balamalele…» devine «1395.8 mm»; orice număr din avertismentele de găurire și foaia de închidere se afișează la 0,1 mm. Valorile din model rămân neschimbate.
+- Rămân (cer decizie sau tâmplar): F-09 (furnizorul «Centro Legno» din catalog e fixat de un test de regresie; se schimbă numai la decizia lui Liviu), F-04/F-05 (numerotarea pieselor între etichetă/montaj/plan), F-06, F-08, F-10, G-03, G-06, G-07.
+- Teste: blocul e2e «Audit 18.12.2026, Lotul 4».
+
 ## 5.159.4 — 19 decembrie 2026
 
 **Audit 18.12.2026, Lotul 3 (parțial): citibilitate pe telefon și accesibilitate.**

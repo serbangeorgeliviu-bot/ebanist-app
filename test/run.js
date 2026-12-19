@@ -7690,6 +7690,17 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await pg.evaluate(() => { closeSheets(); });
   }
 
+  head("Audit 18.12.2026, Lotul 4: cote rotunjite în mesaje (F-07)");
+  {
+    const r = await pg.evaluate(() => {
+      const o = {};
+      o.round = mm1(1395.8333333333333) === 1395.8 && mm1(742.1666666666666) === 742.2 && mm1("x") === "x";
+      o.dc = !/\d+\.\d{3,}/.test(dcWarn({ k: "opsShelfVsHinge", y: 1395.8333333333333, tb: 742.1666666666666 }));
+      return o;
+    });
+    ok("F-07: cotele din mesaje se rotunjesc la 0,1 mm", r.round && r.dc, JSON.stringify(r));
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

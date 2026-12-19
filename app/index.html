@@ -8287,7 +8287,7 @@ function dcCtx(){
   return {build:c=>buildModule(Object.assign({matBody:S.matBody,matFront:S.matFront||S.matBody,matBack:S.matBack},c)),
     drawSys, ids:DRAWSYS_IDS, t:19};
 }
-const dcWarn=w=>String(t(w.k)).replace(/\{(\w+)\}/g,(m,k)=>w[k]!=null?w[k]:m);
+const dcWarn=w=>String(t(w.k)).replace(/\{(\w+)\}/g,(m,k)=>w[k]!=null?(typeof w[k]==="number"?mm1(w[k]):w[k]):m);
 function dcSetHtml(si,row,set,sysList){
   const sy=sysList.find(x=>x.id===row.sys);
   const hCtl=(sy&&sy.metal)
@@ -14352,7 +14352,7 @@ function drawPreview(){
      impossibile finiva in distinta senza dire niente. */
   (wn.drawWarn||[]).forEach(w=>{
     let s=t(w.k);
-    for(const k in w) if(k!=="k") s=s.replace("{"+k+"}",w[k]);
+    for(const k in w) if(k!=="k") s=s.replace("{"+k+"}",typeof w[k]==="number"?mm1(w[k]):w[k]);
     notes.push("⚠︎ "+s);
   });
   if(split.length){
@@ -15159,13 +15159,15 @@ function opsAllOf(cfg){
   if(shfCache.size>60) shfCache.clear();
   shfCache.set(key,r); return r;
 }
+/* F-07: cote afișate la 0,1 mm (regula «rotunjire la emitere»); valorile din model rămân întregi */
+function mm1(v){ const n=Number(v); return Number.isFinite(n)?Math.round(n*10)/10:v; }
 function shelfHingeOf(cfg){ return opsAllOf(cfg).filter(w=>w.k==="opsShelfVsHinge"&&w.blocking); }
 /* restul avertismentelor motorului de găurire (neblocante): fiecare cheie o dată, cu text în limba aplicației */
 const OPS_NOTES=["opsKekuNarrow","opsDrawMoreNoHoles","opsBedFit","opsBandSeg","opsHingeNoGeom","opsNoHingePanel","opsPinMoved","opsSlope","opsCurved","opsAwThin","opsHingeTB","opsKekuNoPanel","opsNoRailPanel","opsHandleFit","opsRazaSmall","opsRazaBig","opsRazaGrip"];
 if(window.EBOpen) EBOpen.OPS_NOTES.forEach(k=>OPS_NOTES.push(k));
 if(typeof HINGES_MORE_OPS_KEYS!=="undefined") OPS_NOTES.push(...HINGES_MORE_OPS_KEYS);
 /* textul unui avertisment al găuririi, cu {tb} și valorile verificărilor balamalelor ({v} {lo} {hi} {n}) */
-const opsMsg=w=>["tb","v","lo","hi","n","g"].reduce((m,k)=>m.split("{"+k+"}").join(w[k]==null?"":w[k]),t(w.k));
+const opsMsg=w=>["tb","v","lo","hi","n","g"].reduce((m,k)=>m.split("{"+k+"}").join(w[k]==null?"":(typeof w[k]==="number"?mm1(w[k]):w[k])),t(w.k));
 function opsNotesOf(cfg){ const seen=new Set(); return opsAllOf(cfg).filter(w=>OPS_NOTES.includes(w.k)&&!seen.has(w.k)&&seen.add(w.k)); }
 /* cota propusă numai dacă motorul o primește (corpul o ține) și raftul iese din banda balamalei */
 function shelfFixCfg(cfg,sf,y){
@@ -15202,8 +15204,8 @@ function shelfFixSheet(modulo,sf){
   shfCtx={modulo,sf,opts,pick:null};
   const near=opts.slice().sort((a,b)=>Math.abs(a.y-sf.y)-Math.abs(b.y-sf.y))[0];
   shfCtx.pick=near?near.kind:null;
-  const row=(lbl,val)=>`<div class="au-num"><span>${esc(lbl)}</span><b>${esc(String(val))} mm</b></div>`;
-  let h=`<div class="au-row"><div class="au-why">${esc(t("shfWhy").replace("{y}",sf.y).replace("{h}",[...new Set(sf.hy)].join(" · ")))}</div>${row(t("shfOld"),sf.y)}</div>`;
+  const row=(lbl,val)=>`<div class="au-num"><span>${esc(lbl)}</span><b>${esc(String(mm1(val)))} mm</b></div>`;
+  let h=`<div class="au-row"><div class="au-why">${esc(t("shfWhy").replace("{y}",mm1(sf.y)).replace("{h}",[...new Set(sf.hy.map(mm1))].join(" · ")))}</div>${row(t("shfOld"),sf.y)}</div>`;
   const conv=!opts.length&&!!shelvesAbsCfg(cfg);
   if(conv) h+=`<div class="au-row"><div class="au-why">${esc(t("shfConvNote"))}</div></div>`;
   else if(!opts.length) h+=`<div class="au-row"><div class="au-why">${esc(t("shfNone"))}</div></div>`;
@@ -15224,7 +15226,7 @@ async function shelfFixApply(){
   const nc=shelfFixCfg(p.configs[c.modulo],c.sf,o.y); if(!nc) return;
   try{ generateInto(p,Object.assign({},nc,{name:c.modulo})); }catch(e){ toast(auT(String(e&&e.message||e))); return; }
   persist(); closeSheets(); render();
-  toast(t("shfDone").replace("{y}",o.y));
+  toast(t("shfDone").replace("{y}",mm1(o.y)));
   shelfFixNext(c.modulo);
 }
 /* după fiecare cotă aplicată: încă un raft de corectat → încă o căsuță; alte blocaje → lista; altfel verde */
@@ -15462,7 +15464,7 @@ function auditModule(cfg,pieces){
     }
     for(const w of shelfHingeOf(cfg)){
       failed.unshift({id:"H-SHELF",severity:"blocking",confidence:"alta",
-        why:t("shfWhy").replace("{y}",w.y).replace("{h}",[...new Set(w.hy)].join(" · ")),
+        why:t("shfWhy").replace("{y}",mm1(w.y)).replace("{h}",[...new Set(w.hy.map(mm1))].join(" · ")),
         source:t("shfSrc"),shelfFix:{y:w.y,t:w.t,up:w.up,down:w.down,hy:w.hy}});
     }
     for(const w of opsNotesOf(cfg))
@@ -23573,12 +23575,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.159.4"; /* APP_VER-MARKER */
+const APP_VER="5.159.5"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v364";
+const SW_CACHE="ebanist-v365";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
