@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.161.0", date: "2026-12-19", t: {
+      en: { title: "Delete your account", items: ["New Delete account button in the Account sheet. It removes your account and your cloud data (synced projects, comments, invitations, settings) on the spot. Projects saved on this device stay. A Pro subscription is cancelled separately."] },
+      ro: { title: "Șterge-ți contul", items: ["Buton nou Șterge contul în foaia Cont. Elimină pe loc contul și datele din cloud (proiecte sincronizate, comentarii, invitații, setări). Proiectele salvate pe acest dispozitiv rămân. Abonamentul Pro se anulează separat."] },
+      it: { title: "Elimina il tuo account", items: ["Nuovo pulsante Elimina account nella scheda Account. Rimuove subito account e dati nel cloud (progetti sincronizzati, commenti, inviti, impostazioni). I progetti salvati su questo dispositivo restano. L'abbonamento Pro si annulla a parte."] },
+      fr: { title: "Supprimez votre compte", items: ["Nouveau bouton Supprimer le compte dans la fiche Compte. Il supprime aussitôt le compte et les données cloud (projets synchronisés, commentaires, invitations, réglages). Les projets enregistrés sur cet appareil restent. L'abonnement Pro s'annule à part."] },
+      de: { title: "Konto löschen", items: ["Neue Schaltfläche Konto löschen im Konto-Blatt. Sie entfernt sofort Ihr Konto und Ihre Cloud-Daten (synchronisierte Projekte, Kommentare, Einladungen, Einstellungen). Auf diesem Gerät gespeicherte Projekte bleiben. Das Pro-Abo wird separat gekündigt."] },
+      pl: { title: "Usuń konto", items: ["Nowy przycisk Usuń konto w arkuszu Konto. Od razu usuwa konto i dane w chmurze (zsynchronizowane projekty, komentarze, zaproszenia, ustawienia). Projekty zapisane na tym urządzeniu zostają. Subskrypcję Pro anuluje się osobno."] },
+      es: { title: "Elimina tu cuenta", items: ["Nuevo botón Eliminar cuenta en la hoja Cuenta. Elimina al instante tu cuenta y tus datos en la nube (proyectos sincronizados, comentarios, invitaciones, ajustes). Los proyectos guardados en este dispositivo se conservan. La suscripción Pro se cancela aparte."] }
+    } },
     { v: "5.159.0", date: "2026-12-18", t: {
       en: { title: "Import a room scan", items: ["New Import scan button in the survey: walls, ceiling height, doors and windows come from a LiDAR scan made with the RoomScan app (iPad Pro / iPhone Pro). Measure the critical dimensions again with a laser meter."] },
       ro: { title: "Importă un scan de cameră", items: ["Buton nou Importă scan în Releveu: pereții, înălțimea camerei, ușile și ferestrele vin dintr-un scan LiDAR făcut cu aplicația RoomScan (iPad Pro / iPhone Pro). Cotele critice măsoară-le din nou cu telemetrul."] },
