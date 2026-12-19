@@ -598,7 +598,7 @@
         lead: "Gratis: un progetto e tutto ciò che si vede a schermo. Pro: progetti illimitati e ogni documento ed esportazione.",
         steps: ["Tocca un pulsante bloccato: si apre la schermata Pro e mostra cosa sblocca.",
           "Scegli un piano: mensile, annuale o, sul web, Founders (un solo pagamento, Pro a vita).",
-          "Hai già un codice? Tocca **Ho gia una chiave**, incolla il codice ricevuto con l'acquisto e tocca **Attiva**.",
+          "Hai già un codice? Tocca **Ho già una chiave**, incolla il codice ricevuto con l'acquisto e tocca **Attiva**.",
           "Lo stesso codice funziona sugli altri tuoi dispositivi."],
         tip: "Se un abbonamento finisce, i progetti non vengono mai cancellati. Pro non si perde se sei offline." },
       fr: { title: "Gratuit, Pro et activation",

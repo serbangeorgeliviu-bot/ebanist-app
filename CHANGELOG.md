@@ -11,6 +11,10 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 - Numele Grass Nova Pro nu mai conține „și” românesc.
 - **Test nou (e2e):** fiecare nume de piesă din `add("…")` are intrare în `EL_I18N` în toate limbile.
 
+## 5.161.1 — 19 decembrie 2026 (include 5.159.2–5.159.9, audit UI/UX)
+
+**Audit A-01, B-01 (bifa), C-02, C-03.** Pe ecran îngust (≤ 600 px) foaia Pro pune butoanele de cumpărare imediat după text (era la ~2,2 ecrane sub margine; acum la ~410 px pe 360×640). Tema întunecată: `--faint` #7b8573 → #8d9784 (≥ 4,5:1). Textele de avertisment folosesc `--warn-t` (#8a5a00 pe light, auriul pe dark; era 2,0:1 pe alb). Bifa piesei făcute are zonă de atingere de 44 px (ținta vizuală rămâne 26 px).
+
 ## Server — 19 decembrie 2026 (scanare de secrete, fără versiune nouă de aplicație)
 
 **Scanare de secrete în tot istoricul (D-250).** `gitleaks.yml` rulează la fiecare push pe `main`, la PR și săptămânal; `.gitleaks.toml` exclude fixture-urile din `test/`, cheia publică de verificare a licenței și cheia publicabilă Supabase. Repo-ul e public, deci un secret scăpat aici ar fi public. O scanare locală a istoricului după șabloane (`sk_live_`, `whsec_`, chei private PEM, `service_role`, `AKIA…`) n-a găsit decât texte de test și placeholdere. GitHub secret scanning + push protection nu se pot porni din sesiune (setări de repo blocate de proxy): le pornește Liviu din Settings → Code security.
@@ -46,6 +50,60 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 - **`/api/funnel` (POST):** 120 evenimente/oră pe IP (`FUNNEL_PER_IP_HOUR`). **`/ar` (upload):** 20/oră pe IP, 5000/zi în total.
 - `netlify/functions/_limit.js`: numărătoare în memoria instanței **și** în Netlify Blobs; dacă Blobs cade, rămâne cea din memorie. Cheile sunt hash-uri, nu IP-uri sau coduri în clar.
 - Teste: `limit.test.mjs` (nou) și 4 cazuri în `ai-proxy.test.mjs`.
+
+## 5.159.8 — 19 decembrie 2026
+
+**Audit F-06: foaia piesei A4/A3.** Notele de jos (verificare găurire, dimensiuni) se rup pe rânduri în loc să fie tăiate cu «…»; scara stă în titlul vederii («Față 5 · 1:15»), nu peste lanțul de cote; numele operațiilor au mai mult loc. `audit-a3`: 1506 foi, 0 abateri.
+
+## 5.159.7 — 19 decembrie 2026
+
+**Audit F-04 și F-08: numerotare și paginare.**
+- **Fișa de montaj** are o coloană «Etich.» cu numărul etichetei fiecărei piese (`#012`, sau `#010–011` pentru mai multe bucăți), calculat din aceeași listă ca etichetele (`labelRows`). Numărul de montaj («Piese 9») rămâne; cele două se leagă acum.
+- **Distinta tipărită:** titlul corpului nu mai rămâne singur la sfârșit de pagină (`break-after:avoid`), coloanele au lățimi fixe identice în toate corpurile, pagina arată «x / y» (Chrome 131+).
+- **Neschimbat, de decis:** F-05 (uși cu vitrină: montajul arată ușa întreagă, distinta cadrul și sticla) și L×l inversat în montaj (montajul sortează cotele descrescător, intenționat) rămân deschise.
+
+## 5.159.6 — 19 decembrie 2026
+
+**Etichete numai pentru piesele tăiate din placă (D-253, audit F-10).** Accesoriile (bară, bandă LED, sticlă) nu mai primesc etichetă; numărul din «#009/103» coincide cu «piese» din distinta și pașaport. CSV neschimbat (are propria opțiune «fără accesorii»). Teste: bloc e2e «F-10».
+
+## 5.159.5 — 19 decembrie 2026
+
+**Audit 18.12.2026, Lotul 4 (parțial): documente și mesaje.**
+- **Cote rotunjite în mesaje** (F-07): «Raftul de la 1395.8333333333333 mm lovește balamalele…» devine «1395.8 mm»; orice număr din avertismentele de găurire și foaia de închidere se afișează la 0,1 mm. Valorile din model rămân neschimbate.
+- Rămân (cer decizie sau tâmplar): F-09 (furnizorul «Centro Legno» din catalog e fixat de un test de regresie; se schimbă numai la decizia lui Liviu), F-04/F-05 (numerotarea pieselor între etichetă/montaj/plan), F-06, F-08, F-10, G-03, G-06, G-07.
+- Teste: blocul e2e «Audit 18.12.2026, Lotul 4».
+
+## 5.159.4 — 19 decembrie 2026
+
+**Audit 18.12.2026, Lotul 3 (parțial): citibilitate pe telefon și accesibilitate.**
+- **Lista de debitare la 360 px** (I-01): numele piesei și materialul se rup pe maximum două rânduri, nu se mai taie.
+- **Contrast** (C-01): `--faint` pe tema deschisă de la 2,7–3,1:1 la ≥ 4,4:1.
+- **Foile sunt dialoguri** (J-01): `role="dialog"`, `aria-modal`, nume din titlu, focusul intră în foaie la deschidere.
+- **Butoane ✕** (B-02): cele 7 cu `aria-label="x"` au nume tradus («Șterge»), iar «Close» nu mai e fix în engleză.
+- Rămân pentru un lot următor, fiind sensibile la aspect: I-02, A-01/A-02, B-01, C-02/C-03.
+
+## 5.159.3 — 19 decembrie 2026
+
+**Audit 18.12.2026, Lotul 2: date și traduceri.**
+- **Backup-ul cu proiecte invalide nu mai golește aplicația** (H-01): dacă toate proiectele dintr-un fișier cad la igienizare, restaurarea se oprește cu «Fișier invalid», fără să atingă starea.
+- **Importul spune ce a omis** (H-02): un proiect cu piese toate invalide e respins; dacă o parte intră, mesajul arată «k din n piese» (cote invalide sau peste 5000).
+- **Starea coruptă se repară la pornire** (H-03): proiect `null`, `pieces` șir sau piesă `null` nu mai lasă aplicația albă.
+- **Mesajele din generator** (Birou, Masă, Pat, Cadru, Nișă, corpuri rotunde/racordate, front în două piese) se traduc în toate limbile prin tipare (E-01).
+- **Nume de elemente**: «Blat», «Anta curva (rotund)», «Anta (racordato)» au traduceri în toate limbile (E-02).
+- **Italiană cu diacritice** în 19 texte (è, più, già, può, finché) și «Ritaglio» în loc de «Decupaj» (E-03).
+- **Butonul de limbă** e tradus (E-06); **data și ora** din backup și oferte urmează limba aplicației (E-07).
+- **Selectoare sigure** (`CSS.escape`) pentru id-urile din releveu (J-07); testul `sanitize.test.js` nu mai dă fals pozitiv.
+- Teste: blocul e2e «Audit 18.12.2026, Lotul 2». Neatins: geometria, distinta, golden-urile.
+
+## 5.159.2 — 18 decembrie 2026
+
+**Audit 18.12.2026, Lotul 1: exporturile cu blat, dimensiunile, piesele care nu încap, limitele.**
+- **Blatul nu mai blochează distinta.** Un proiect cu blat (de exemplu demo Bucătărie) afișa în foaia de închidere «?×?×?» și nu putea exporta distinta PDF, CSV sau pachetul de laborator. Blatul apare acum ca rând propriu (L×P), fără verificarea carcasei, iar exportul trece.
+- **Fără «undefined»/«NaN» în dimensiuni.** Oferta și fișa de parcurs scriu blatul ca L×P (`cfgDimsTxt`), iar corpurile ca L×H×P, în listele de module, Sumar și devizul clientului.
+- **Planul de tăiere nu mai omite piese în tăcere.** O piesă mai mare decât placa (ex. blat de 4199 mm pe placă de 3200 mm) apare acum într-un cadru roșu din documentul tipărit, în 7 limbi, cu piesa și placa.
+- **Piesă manuală:** cantitatea trebuie să fie număr întreg ≥ 1; −2, 0 sau 1,5 nu se mai salvează.
+- **Setări în limite:** placa (100–10 000 mm), lama (0–20 mm), prețuri ≥ 0, TVA 0–100 %, adaos 0–1000 %, manoperă 0–1000 %, pierderi 0–100 %; în afara lor nu se salvează nimic și câmpul e indicat.
+- Teste: blocul e2e «Audit 18.12.2026, Lotul 1». Neatins: geometria, distinta pe corpuri, golden-urile.
 
 ## 5.159.1 — 18 decembrie 2026
 

@@ -14,15 +14,16 @@
 (function (root) {
   "use strict";
 
+  function wrapTxt(str, n) { var w = String(str).split(/\s+/), out = [], cur = ""; w.forEach(function (x) { if (cur && (cur + " " + x).length > n) { out.push(cur); cur = x; } else cur = cur ? cur + " " + x : x; }); if (cur) out.push(cur); return out.length ? out : [""]; }
   var PW = 420, PH = 297, M = 10;                  /* foaia și chenarul, mm */
   var TB_H = 30, TB_Y = PH - M - TB_H;              /* cartușul */
   var COL_X = 304;                                   /* coloana tabelului */
   /* geometria foii piesei: A4 landscape (implicit, cum se tipărește în atelier) sau A3 (dosarul tehnic A3) */
   var GEO = {
-    A3: { PW: 420, PH: 297, M: 10, TB_H: 30, COL_X: 304, padL: 30, padT: 24, fs: 3.2, cols: [0, 7, 38, 52, 66, 80], nm: 20, line: 60,
-          row1: [70, 100, 80, 150], row2: [90, 30, 30, 50, 30, 40, 30, 100], cfs: 4.2, pfs: 5.2, note: 70 },
-    A4: { PW: 297, PH: 210, M: 7, TB_H: 22, COL_X: 213, padL: 24, padT: 20, fs: 2.8, cols: [0, 6, 31, 43, 53, 63], nm: 15, line: 42,
-          row1: [50, 70, 53, 110], row2: [58, 20, 18, 32, 20, 28, 18, 89], cfs: 3.6, pfs: 4.2, note: 50 }
+    A3: { PW: 420, PH: 297, M: 10, TB_H: 30, COL_X: 304, padL: 30, padT: 24, fs: 3.2, cols: [0, 7, 38, 52, 66, 80], nm: 22, line: 60,
+          row1: [70, 100, 80, 150], row2: [90, 30, 30, 50, 30, 40, 30, 100], cfs: 4.2, pfs: 5.2, note: 84 },
+    A4: { PW: 297, PH: 210, M: 7, TB_H: 22, COL_X: 213, padL: 24, padT: 20, fs: 2.8, cols: [0, 6, 31, 43, 53, 63], nm: 17, line: 42,
+          row1: [50, 70, 53, 110], row2: [58, 20, 18, 32, 20, 28, 18, 89], cfs: 3.6, pfs: 4.2, note: 62 }
   };
   var SCALES = [1, 2, 2.5, 4, 5, 8, 10, 15, 20, 25, 30, 40, 50, 75, 100];
   var INK = "#111", THIN = "#777";
@@ -261,8 +262,7 @@
       /* origine + titlul vederii */
       svg += '<circle cx="' + r1(mir ? ox + L * s : ox) + '" cy="' + r1(oy + W * s) + '" r="1.1" fill="#c0392b"/>' +
         tx(mir ? ox + L * s - 2 : ox + 2, oy + W * s + 5, "0,0", 2.8, { fill: "#c0392b", anchor: mir ? "end" : "start" });
-      svg += tx(M + 8, oy - padT + 7, tr("partFace") + " " + vf, 4.6, { bold: true });
-      svg += tx(M + 8 + 36, oy - padT + 7, "1:" + den, 3.4, { fill: "#444" });
+      svg += tx(M + 4, oy - padT + 7, tr("partFace") + " " + vf + "  ·  1:" + den, 3.8, { bold: true });   /* F-06: scara în titlu, nu peste lanțul de cote */
     });
 
 
@@ -335,7 +335,7 @@
       var x = g.o, dia = x.type === "drill" ? "Ø" + f(x.dia) : x.type === "groove" ? f(x.width) : x.type === "slot" ? f(x.len) + "×" + f(x.thk) : f(x.w) + "×" + f(x.d);
       svg += '<rect x="' + COL_X + '" y="' + ty + '" width="' + (PW - M - 3 - COL_X) + '" height="' + rowH + '" fill="none" stroke="' + INK + '" stroke-width="0.15"/>';
       svg += tx(COL_X + 1, ty + 3.7, g.tag, 3, { bold: true });
-      var nm = g.name; if (nm.length > gm.nm) nm = nm.slice(0, gm.nm - 1) + "…";
+      var nm = g.name; if (nm.length > gm.nm) nm = nm.slice(0, gm.nm - 1) + "…";   /* gm.nm: ce încape în coloană la 2,6 mm */
       svg += tx(COL_X + cols[1] + 1, ty + 3.6, nm, 2.6);
       svg += tx(COL_X + cols[2] + 1, ty + 3.6, dia, 2.6);
       svg += tx(COL_X + cols[3] + 1, ty + 3.6, x.through ? tr("partThrough") : f(x.depth), 2.6);
@@ -366,15 +366,18 @@
       ty += 3; svg += tx(COL_X, ty + 3, tr("shEdgeHoles"), 3, { bold: true }); ty += 5;
       var shownE = 0;
       edgeOps.forEach(function (x) {
-        if (ty > TB_Y - 18 || shownE > 9) return; shownE++;
+        if (ty > TB_Y - 24 || shownE > 9) return; shownE++;
         svg += tx(COL_X + 1, ty + 3, (tagOf[x.id] || "") + "  " + tr("shEdgeN").replace("{n}", x.face) + "  u " + f(x.u) + "  z " + f(x.z) + "  " + (x.type === "slot" ? f(x.len) + "×" + f(x.thk) : "Ø" + f(x.dia)) + "×" + f(x.depth), 2.6);
         ty += 4.2;
       });
     }
     /* note */
     var ny = TB_Y - 14;
-    svg += tx(COL_X, ny, tr("shNote1").length > gm.note ? tr("shNote1").slice(0, gm.note - 1) + "…" : tr("shNote1"), 2.5, { fill: "#333" });
-    svg += tx(COL_X, ny + 3.6, tr("hwVerify").length > gm.note ? tr("hwVerify").slice(0, gm.note - 1) + "…" : tr("hwVerify"), 2.2, { fill: "#a33" });
+    /* F-06: notele se rup pe rânduri, nu se taie cu «…» (mesajul de verificare e cel care nu trebuie pierdut) */
+    var nl1 = wrapTxt(tr("shNote1"), gm.note), nl2 = wrapTxt(tr("hwVerify"), gm.note);
+    var ny2 = ny - 3.4 * (nl1.length + nl2.length - 2);
+    nl1.forEach(function (ln, i) { svg += tx(COL_X, ny2 + 3.4 * i, ln, 2.5, { fill: "#333" }); });
+    nl2.forEach(function (ln, i) { svg += tx(COL_X, ny2 + 3.4 * nl1.length + 3.4 * i, ln, 2.4, { fill: "#a33" }); });
 
     /* cartuș */
     var X0 = M, Y0 = TB_Y, h = TB_H / 2;
