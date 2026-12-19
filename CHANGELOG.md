@@ -3,6 +3,14 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.162.0 — 19 decembrie 2026
+
+**Audit traduceri: nume rămase în română în toate limbile (D-252).**
+- Conectorii Festool KV D8/50 și MSV D8/25 și glisiera Hettich Actro 5D aveau în nume cuvinte românești („colț, conector DOMINO”, „sertar din lemn”) în toate cele 7 limbi; acum numele urmează limba aplicației.
+- „Panou de completare” (piesă scrisă în cod, fără intrare în `EL_I18N`) e tradus în 6 limbi; cheia din proiectele existente rămâne neschimbată.
+- Numele Grass Nova Pro nu mai conține „și” românesc.
+- **Test nou (e2e):** fiecare nume de piesă din `add("…")` are intrare în `EL_I18N` în toate limbile.
+
 ## 5.161.1 — 19 decembrie 2026 (include 5.159.2–5.159.9, audit UI/UX)
 
 **Audit A-01, B-01 (bifa), C-02, C-03.** Pe ecran îngust (≤ 600 px) foaia Pro pune butoanele de cumpărare imediat după text (era la ~2,2 ecrane sub margine; acum la ~410 px pe 360×640). Tema întunecată: `--faint` #7b8573 → #8d9784 (≥ 4,5:1). Textele de avertisment folosesc `--warn-t` (#8a5a00 pe light, auriul pe dark; era 2,0:1 pe alb). Bifa piesei făcute are zonă de atingere de 44 px (ținta vizuală rămâne 26 px).
