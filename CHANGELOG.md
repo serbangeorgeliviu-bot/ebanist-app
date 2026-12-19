@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.159.8 — 19 decembrie 2026
+
+**Audit F-06: foaia piesei A4/A3.** Notele de jos (verificare găurire, dimensiuni) se rup pe rânduri în loc să fie tăiate cu «…»; scara stă în titlul vederii («Față 5 · 1:15»), nu peste lanțul de cote; numele operațiilor au mai mult loc. `audit-a3`: 1506 foi, 0 abateri.
+
 ## 5.159.7 — 19 decembrie 2026
 
 **Audit F-04 și F-08: numerotare și paginare.**

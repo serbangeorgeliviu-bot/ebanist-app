@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.159.8", date: "2026-12-19", t: {
+      en: { title: "Part sheet: notes no longer cut off", items: ["The part sheet wraps its notes onto several lines instead of cutting them with «…», and the scale sits in the view title so it no longer covers the dimensions."] },
+      ro: { title: "Foaia piesei: notele nu mai sunt tăiate", items: ["Foaia piesei rupe notele pe mai multe rânduri în loc să le taie cu «…», iar scara e în titlul vederii și nu mai acoperă cotele."] },
+      it: { title: "Scheda pezzo: note non più tagliate", items: ["La scheda del pezzo manda a capo le note invece di tagliarle con «…», e la scala è nel titolo della vista: non copre più le quote."] },
+      fr: { title: "Fiche pièce : notes plus tronquées", items: ["La fiche de la pièce coupe les notes sur plusieurs lignes au lieu de les tronquer avec « … », et l'échelle est dans le titre de la vue : elle ne cache plus les cotes."] },
+      de: { title: "Teileblatt: Hinweise nicht mehr abgeschnitten", items: ["Das Teileblatt bricht Hinweise auf mehrere Zeilen um statt sie mit «…» abzuschneiden, und der Maßstab steht im Ansichtstitel: er verdeckt die Maße nicht mehr."] },
+      pl: { title: "Karta elementu: notatki nie są już ucinane", items: ["Karta elementu zawija notatki na kilka linii zamiast ucinać je znakiem «…», a skala jest w tytule widoku: nie zasłania już wymiarów."] },
+      es: { title: "Hoja de pieza: notas ya no cortadas", items: ["La hoja de la pieza reparte las notas en varias líneas en vez de cortarlas con «…», y la escala va en el título de la vista: ya no tapa las cotas."] },
+    } },
     { v: "5.159.7", date: "2026-12-19", t: {
       en: { title: "Assembly sheet shows the label number", items: ["Each part in the assembly sheet now shows the number of its label (#012), so the part in your hand matches the sheet.", "Cutting list: module titles no longer sit alone at the bottom of a page, columns have the same widths in every module, and pages show «page x / y»."] },
       ro: { title: "Fișa de montaj arată numărul etichetei", items: ["Fiecare piesă din fișa de montaj arată acum numărul etichetei (#012): piesa din mână se potrivește cu fișa.", "Distinta: titlul corpului nu mai rămâne singur la sfârșitul paginii, coloanele au aceleași lățimi în toate corpurile, iar paginile arată «pagina x / y»."] },
