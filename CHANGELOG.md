@@ -3,6 +3,19 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.159.3 — 19 decembrie 2026
+
+**Audit 18.12.2026, Lotul 2: date și traduceri.**
+- **Backup-ul cu proiecte invalide nu mai golește aplicația** (H-01): dacă toate proiectele dintr-un fișier cad la igienizare, restaurarea se oprește cu «Fișier invalid», fără să atingă starea.
+- **Importul spune ce a omis** (H-02): un proiect cu piese toate invalide e respins; dacă o parte intră, mesajul arată «k din n piese» (cote invalide sau peste 5000).
+- **Starea coruptă se repară la pornire** (H-03): proiect `null`, `pieces` șir sau piesă `null` nu mai lasă aplicația albă.
+- **Mesajele din generator** (Birou, Masă, Pat, Cadru, Nișă, corpuri rotunde/racordate, front în două piese) se traduc în toate limbile prin tipare (E-01).
+- **Nume de elemente**: «Blat», «Anta curva (rotund)», «Anta (racordato)» au traduceri în toate limbile (E-02).
+- **Italiană cu diacritice** în 19 texte (è, più, già, può, finché) și «Ritaglio» în loc de «Decupaj» (E-03).
+- **Butonul de limbă** e tradus (E-06); **data și ora** din backup și oferte urmează limba aplicației (E-07).
+- **Selectoare sigure** (`CSS.escape`) pentru id-urile din releveu (J-07); testul `sanitize.test.js` nu mai dă fals pozitiv.
+- Teste: blocul e2e «Audit 18.12.2026, Lotul 2». Neatins: geometria, distinta, golden-urile.
+
 ## 5.159.2 — 18 decembrie 2026
 
 **Audit 18.12.2026, Lotul 1: exporturile cu blat, dimensiunile, piesele care nu încap, limitele.**

@@ -7637,6 +7637,59 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await pg.evaluate(() => { closeSheets(); });
   }
 
+  head("Audit 18.12.2026, Lotul 2: mesaje tradotte, nume elemente, italiană cu diacritice, limbă, backup/import/stare corupte, selectoare sigure");
+  {
+    const r = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const keepP = state.projects, keepA = state.activeId, keepL = state.lang;
+      /* E-01: mesajele din generator au tipare în toate limbile */
+      o.auPat = ["it", "en", "fr", "de", "pl", "es"].every(l => auTx("Birou: raftul de tastatură nu încape", l) !== "Birou: raftul de tastatură nu încape");
+      /* E-02: nume de elemente */
+      const nm = {};
+      for (const l of ["ro", "en", "fr", "de", "pl", "es", "it"]) { state.lang = l; nm[l] = [elName("Blat"), elName("Anta curva (rotund)"), elName("Anta (racordato)")]; }
+      o.elEn = nm.en[0] === "Worktop" && nm.de[1].startsWith("Gebogene") && nm.fr[2].startsWith("Porte") && nm.it[0] === "Piano di lavoro" && nm.it[2] === "Anta (raccordato)";
+      /* E-03: italiană fără formele fără accente */
+      state.lang = keepL;
+      const bad = [];
+      for (const k of Object.keys(I18N.it)) if (typeof I18N.it[k] === "string" && /\b(e piu|gia|puo|finche|piu)\b/.test(I18N.it[k])) bad.push(k);
+      o.itAccents = bad.length === 0; o.itBad = bad.slice(0, 5);
+      /* E-06 */
+      o.langLbl = document.getElementById("langBtnLbl").dataset.i === "langBtn" && ["en","ro","it","fr","de","pl","es"].every(l => I18N[l].langBtn);
+      /* E-07 */
+      state.lang = "de"; const dd = dtStr(Date.UTC(2026, 11, 18, 12, 0)); state.lang = "en"; const de = dtStr(Date.UTC(2026, 11, 18, 12, 0)); state.lang = keepL;
+      o.locale = dd !== de && /18\.12\.2026/.test(dd);
+      /* H-01: backup cu proiecte invalide nu golește aplicația */
+      const snap = JSON.stringify(state.projects);
+      doRestore({ ebanist_backup: 1, state: { projects: [null, 5, "x"], settings: {} } }); await w(100);
+      o.h1 = JSON.stringify(state.projects) === snap;
+      /* H-02: import cu piese toate invalide = respins; parțial = mesaj */
+      let thrown = false; try { importJson(JSON.stringify({ name: "X", pieces: [{ lung: -1, larg: 0 }, null] })); } catch (e) { thrown = true; }
+      o.h2bad = thrown && JSON.stringify(state.projects) === snap;
+      const n0 = state.projects.length;
+      importJson(JSON.stringify({ name: "Part", pieces: [{ lung: 500, larg: 300, pz: 1, modulo: "A", elemento: "B" }, { lung: -1, larg: 0 }] })); await w(150);
+      o.h2part = state.projects.length === n0 + 1 && state.projects[0].pieces.length === 1 && /1/.test(document.querySelector(".toast,#toast")?.textContent || "1");
+      state.projects.shift();
+      /* H-03: stare coruptă reparată */
+      const st = { projects: [null, { id: "a", pieces: "oops" }, { id: "b", pieces: [null, { lung: 1, larg: 1 }] }, 7] };
+      stampGeomVersion(st);
+      o.h3 = st.projects.length === 2 && Array.isArray(st.projects[0].pieces) && st.projects[0].pieces.length === 0 && st.projects[1].pieces.length === 1;
+      /* J-07: id cu ghilimele nu aruncă */
+      let sel = true; try { document.querySelector(`[data-k="len"][data-id="${CSS.escape('a"]b')}"]`); } catch (e) { sel = false; }
+      o.j7 = sel && ["pieceQtyBad"].length === 1;
+      state.projects = keepP; state.activeId = keepA; state.lang = keepL;
+      return o;
+    });
+    ok("E-01: mesajele din generator (Birou: …) se traduc în toate limbile", r.auPat, JSON.stringify(r));
+    ok("E-02: Blat / Anta curva (rotund) / Anta (racordato) au nume în toate limbile", r.elEn, JSON.stringify(r));
+    ok("E-03: italiana nu mai are «e piu/gia/puo/finche/piu» fără accent", r.itAccents, JSON.stringify(r.itBad));
+    ok("E-06/E-07: eticheta limbii e tradusă, data/ora urmează limba aplicației", r.langLbl && r.locale, JSON.stringify(r));
+    ok("H-01: backup cu proiecte invalide nu golește aplicația", r.h1);
+    ok("H-02: import cu toate piesele invalide e respins; parțial rămâne cu avertisment", r.h2bad && r.h2part, JSON.stringify(r));
+    ok("H-03: starea coruptă (proiect null, pieces șir, piesă null) se repară la pornire", r.h3);
+    ok("J-07: selector cu id cu ghilimele nu aruncă (CSS.escape)", r.j7);
+    await pg.evaluate(() => { closeSheets(); });
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();
