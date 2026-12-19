@@ -7701,7 +7701,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("F-07: cotele din mesaje se rotunjesc la 0,1 mm", r.round && r.dc, JSON.stringify(r));
   }
 
-  head("Audit 18.12.2026, F-10: accesoriile nu primesc etichetă (D-244)");
+  head("Audit 18.12.2026, F-10: accesoriile nu primesc etichetă (D-253)");
   {
     const r = await pg.evaluate(() => {
       const p = { pieces: [

@@ -17673,7 +17673,7 @@ $("btnLabels").addEventListener("click",()=>{
   const p=proj(); if(!p){toast(t("selectProject"));return;}
   if(!proGateSample("doc")) return;
   // ordina come la distinta e espandi pz → un'etichetta per pezzo fisico
-  const rows=labelRows(p);   // D-244 (F-10): accesoriile (asta, LED, sticlă…) nu primesc etichetă
+  const rows=labelRows(p);   // D-253 (F-10): accesoriile (asta, LED, sticlă…) nu primesc etichetă
   const N=rows.length;
   if(!N){ toast(t("lblNone")); return; }
   const lq=atLabelQr(p); /* Atelier E2: cod QR pe etichetă, numai dacă proiectul are o comandă neschimbată */

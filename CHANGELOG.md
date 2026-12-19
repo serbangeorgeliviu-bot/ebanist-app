@@ -56,7 +56,7 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ## 5.159.6 — 19 decembrie 2026
 
-**Etichete numai pentru piesele tăiate din placă (D-244, audit F-10).** Accesoriile (bară, bandă LED, sticlă) nu mai primesc etichetă; numărul din «#009/103» coincide cu «piese» din distinta și pașaport. CSV neschimbat (are propria opțiune «fără accesorii»). Teste: bloc e2e «F-10».
+**Etichete numai pentru piesele tăiate din placă (D-253, audit F-10).** Accesoriile (bară, bandă LED, sticlă) nu mai primesc etichetă; numărul din «#009/103» coincide cu «piese» din distinta și pașaport. CSV neschimbat (are propria opțiune «fără accesorii»). Teste: bloc e2e «F-10».
 
 ## 5.159.5 — 19 decembrie 2026
 
