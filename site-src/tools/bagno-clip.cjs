@@ -18,7 +18,7 @@ const sm=k=>k*k*(3-2*k),L=(a,b,k)=>a+(b-a)*k;
 const MAT_FRONT="blue_avio_23196mn_19",MAT_BODY="rovere_wood_lime_classic_k2414ah_19";
 /* scene 3D: ph = faze după fracțiunea k din scenă; fiecare fază poate schimba open/mode/hw/holes/led */
 const SEGS=[
- {name:"vanity",front:"piena",btn:"#btnVanity",sec:6.2,yaw:[.6,-.5],pitch:[.25,.2],zoom:[.95,1.25],
+ {name:"vanity",front:"piena",flute:1,n2:1,btn:"#btnVanity",sec:6.2,yaw:[.6,-.5],pitch:[.25,.2],zoom:[.95,1.25],
   ph:[{to:.22,open:false,mode:"real"},{to:.55,open:true,mode:"real"},{to:1,open:true,mode:"hw",hw:true,holes:true}]},
  {name:"mirror",front:"shaker",btn:"#btnMirror",sec:3.4,yaw:[.35,-.3],pitch:[.1,.12],zoom:[.95,1.2],ph:[{to:1,open:true,mode:"real",led:true,warm:true}]}];
 const T={ c1:["Dal progetto al mobile","chiuso, aperto, in trasparenza"],c2:["Base sotto lavabo","cassetto sotto il sifone, foro per lo scarico"],c3:["Specchio con LED","luce integrata, ripiani a misura"],c4:["Colonna bagno","ripiani e ante calcolati"],
@@ -31,7 +31,7 @@ fs.mkdirSync(OUT,{recursive:true});
 if(MODE==="mux"){
  const total=+(process.env.TOTAL||0)||0;
  const part=(n)=>path.join(OUT,"part-"+n+".mp4");
- const ai=path.join(OUT,"ai","bagno-ai.mp4"); if(!fs.existsSync(ai)) throw new Error("lipsește "+ai);
+ const ai=path.join(OUT,"ai","bagno-ai3.mp4"); if(!fs.existsSync(ai)) throw new Error("lipsește "+ai);
  const enc=["-r",String(FPS),"-c:v","libx264","-crf","20","-preset","medium","-pix_fmt","yuv420p","-g",String(FPS*2)];
  const fit=["scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1"];
  /* 1. baia AI: 10 s, ușor mai caldă, cu vignetă */
@@ -86,11 +86,11 @@ srv.listen(8821,async()=>{
   if(!(await pg.evaluate(()=>!document.getElementById("dlgOverlay").classList.contains("on")))){console.log(s.name,"dialog rămas deschis");continue}
   if(MODE==="app"){
    if(process.env.GEN&&!process.env.GEN.split(",").includes(s.name))continue;
-   console.log("generate",s.name,s.front);pg.on("console",m=>{if(m.text().startsWith("K "))console.log(m.text())});await pg.evaluate(([f,bd,fr])=>{const e=$("bFront");if(e){e.value=fr;e.dispatchEvent(new Event("change"))}const c=cfgFromForm();console.log("K",Object.keys(c).filter(k=>/^(partitions|depthProfile|fronts|customCuts|drawerBlocks|backCols|backRails|fillers)$/.test(k)).join(","));c.matFront=f;c.matBody=bd;c.front=fr;const q=proj();if(!window.__bt){q.pieces=[];q.configs={};q.layout={};q.name="Bagno";window.__bt=1}generateInto(q,c);persist()},[MAT_FRONT,MAT_BODY,s.front]);
+   console.log("generate",s.name,s.front);pg.on("console",m=>{if(m.text().startsWith("K "))console.log(m.text())});await pg.evaluate(([f,bd,fr,fx])=>{const e=$("bFront");if(e){e.value=fr;e.dispatchEvent(new Event("change"))}const c=cfgFromForm();console.log("K",Object.keys(c).filter(k=>/^(partitions|depthProfile|fronts|customCuts|drawerBlocks|backCols|backRails|fillers)$/.test(k)).join(","));c.matFront=f;c.matBody=bd;c.front=fr;if(fx.flute){c.flute=1;c.fluteW=10;c.fluteP=24}if(fx.n2&&c.drawerBlocks&&c.drawerBlocks[0])c.drawerBlocks[0].n=2;const q=proj();if(!window.__bt){q.pieces=[];q.configs={};q.layout={};q.name="Bagno";window.__bt=1}generateInto(q,c);persist()},[MAT_FRONT,MAT_BODY,s.front,{flute:s.flute,n2:s.n2}]);
    await pg.waitForTimeout(600);continue}
   await pg.evaluate(fr=>{const e=$("bFront");if(e){e.value=fr;e.dispatchEvent(new Event("change"))}},s.front);
   s.cfg=await pg.evaluate(()=>JSON.parse(JSON.stringify(cfgFromForm())));
-  s.cfg.matFront=MAT_FRONT;s.cfg.matBody=MAT_BODY;s.cfg.front=s.front;
+  s.cfg.matFront=MAT_FRONT;s.cfg.matBody=MAT_BODY;s.cfg.front=s.front;if(s.flute){s.cfg.flute=1;s.cfg.fluteW=10;s.cfg.fluteP=24}if(s.n2&&s.cfg.drawerBlocks&&s.cfg.drawerBlocks[0])s.cfg.drawerBlocks[0].n=2;
   fs.mkdirSync(path.join(OUT,"seq",s.name),{recursive:true});
   await pg.evaluate(()=>{setView("build");document.body.classList.add("vp-full");$("bldView").classList.add("full");GL3D.resize()});
   await pg.waitForTimeout(800);

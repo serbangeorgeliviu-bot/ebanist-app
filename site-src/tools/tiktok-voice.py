@@ -4,10 +4,13 @@ Intrare: JSON [{start, avail, text}] (secunde); fiecare replică se încadrează
 (se accelerează până la 0,82, apoi se avertizează). Rulare: v/bin/python tiktok-voice.py cues.json out.wav total_sec voice.onnx"""
 import sys, json, wave, io
 import numpy as np
-from piper import PiperVoice
 try:
-    from piper import SynthesisConfig
+    from piper import PiperVoice, SynthesisConfig
 except Exception:
+    try:
+        from piper import PiperVoice
+    except Exception:
+        PiperVoice = None
     SynthesisConfig = None
 cues = json.load(open(sys.argv[1])); out = sys.argv[2]; total = float(sys.argv[3]); spec = sys.argv[4]
 KOKORO = spec.startswith("kokoro:")
