@@ -7750,6 +7750,22 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("F-04: fiecare piesă din fișa de montaj poartă numărul etichetei; ultimul = numărul total", r.map && r.max && r.col, JSON.stringify(r));
   }
 
+  head("Cameră de plimbare (D-262): GL3D.capture cu cam, orbita neschimbată");
+  {
+    const r = await pg.evaluate(async () => {
+      closeSheets(); const q = proj(); q.pieces = []; q.configs = {}; q.layout = {};
+      const cfg = { ...PRESETS[Object.keys(PRESETS)[0]], name: "T", L: 900, H: 1800, doors: 2 };
+      generateInto(q, cfg); GL3D.render(cfg, { explode: 0 });
+      await new Promise(r => setTimeout(r, 800));
+      const o = { w: 320, h: 240 }, cam = { eye: [2500, 1400, 2800], target: [450, 900, 300], fov: 60 };
+      const a = GL3D.capture(cfg, o).img, w1 = GL3D.capture(cfg, Object.assign({ cam }, o)).img, w2 = GL3D.capture(cfg, Object.assign({ cam }, o)).img, b = GL3D.capture(cfg, o).img;
+      let bad = ""; try { GL3D.capture(cfg, Object.assign({ cam: { eye: [0, 0, 0], target: [0, 0, 0] } }, o)); } catch (e) { bad = String(e.message); }
+      const c = GL3D.capture(cfg, o).img;
+      return { same: a === b && b === c, det: w1 === w2, diff: w1 !== a, bad, mod: typeof EBWalkCam === "object" };
+    });
+    ok("walkcam: capture fără cam e identic înainte/după; cu cam e determinist și diferit; cam invalid = eroare", r.same && r.det && r.diff && /invalid/.test(r.bad) && r.mod, JSON.stringify(r));
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

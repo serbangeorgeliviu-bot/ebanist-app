@@ -3,6 +3,15 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.169.0 — 20 decembrie 2026
+
+**Cameră de plimbare în vizualizatorul 3D, D-262.** Pentru vizita ghidată a casei: `GL3D.capture(cfg, {cam:{eye:[x,y,z], target:[x,y,z], fov}})` (mm) și `GL3D.setCam(cam | null)` pun camera într-un punct, cu ținta și câmpul vizual date, în loc de orbită. Nu se schimbă nimic din ce vede utilizatorul: fără `cam` orbita e cea de dinainte (aceeași imagine, pixel cu pixel, verificată pe 5.168.0).
+- `ebanist-walkcam.js` (pur, `EBWalkCam`): `validate` (taste `{t, eye, target, fov}` strict crescătoare în `t`, fov 20–110, `eye` ≠ `target` cu cel puțin 1 mm, fără NaN), `sample(keys, t)` (traseu Catmull-Rom cu tangente pentru pași inegali, sau `smoothstep` / `linear`, pe segment prin `ease` sau global; fov cu smoothstep), `frames(keys, fps)`, `matView` / `matProj` / `project` (coloană-major), `toViewer(cam)` (fără `cam` → `null` = orbita; `cam` invalid → eroare, nu cădere tăcută pe orbită). Determinist, fără `eval`, fără timp real.
+- `viewer3d.js`: `stepCamera` are o singură ramură nouă, `if (R.walk) return stepWalk()`; formula orbitei e neatinsă. `capture()` fără `cam` rămâne pe orbită (chiar dacă `setCam` e activ) și reface starea și fov-ul de bază (34°) la sfârșit. Planurile de tăiere ale camerei de plimbare: 30 mm … 200 m (convenție).
+- Fără text nou în interfață, deci fără chei I18N și fără intrare în Noutăți. Teste: `cd test && node --test walkcam.test.js` + blocul e2e «Cameră de plimbare».
+
+---
+
 ## 5.168.0 — 20 decembrie 2026
 
 **Pernă tapițată pe bancă, D-261.** `cfg.cushion` = 1 pe un corp `standard` jos (≤ 600 mm, pe pardoseală, fără pantă): rând-accesoriu «Cuscino imbottito» (L × 70 × P, bouclé, `est`) și o cutie 3D așezată pe corp. Pentru Setul 6 (bancă tapițată).

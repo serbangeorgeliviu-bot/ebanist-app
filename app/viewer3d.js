@@ -2197,7 +2197,28 @@ function measurePad() {
   const pad = bar.getBoundingClientRect().bottom - cv.getBoundingClientRect().top + 6;
   if (pad > 0) R.padTop = pad;
 }
+/* CAMERĂ DE PLIMBARE (D-262): poziție + țintă + fov în mm (ebanist-walkcam.js), în loc de orbită. Fără R.walk, stepCamera urmează orbita ca înainte. */
+const BASE_FOV = 34;
+function walkNorm(cam) {
+  if (cam == null) return null;
+  const W = (typeof globalThis === "object" && globalThis.EBWalkCam) || null;
+  if (W) return W.toViewer(cam);
+  const ok = (a) => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite);
+  if (!cam || !ok(cam.eye) || !ok(cam.target)) throw new Error("walkcam: cameră invalidă");
+  return { eye: cam.eye.slice(), target: cam.target.slice(), fov: Number.isFinite(cam.fov) ? cam.fov : 60, near: cam.near > 0 ? cam.near : 30, far: cam.far > 0 ? cam.far : 200000 };
+}
+function stepWalk() {
+  const w = R.walk, cam = R.camera;
+  if (cam.view && cam.view.enabled) cam.clearViewOffset();
+  cam.fov = w.fov; cam.near = w.near * MM; cam.far = w.far * MM;
+  cam.position.set(w.eye[0] * MM, w.eye[1] * MM, w.eye[2] * MM);
+  cam.lookAt(w.target[0] * MM, w.target[1] * MM, w.target[2] * MM);
+  cam.updateProjectionMatrix();
+  if (R.room) fadeWalls();
+  return false;
+}
 function stepCamera(live) {
+  if (R.walk) return stepWalk();
   const V = (typeof VIEW === "object" && VIEW) || { yaw: .46, pitch: .3, zoom: 1 };
   const c = R.cam;
   const ty = V.yaw;
@@ -2595,7 +2616,9 @@ const GL3D = {
     const prev = Object.assign({}, R.st), V = (typeof VIEW === "object") ? VIEW : null;
     const pv = V ? { yaw: V.yaw, pitch: V.pitch, zoom: V.zoom } : null;
     const spin = R.spin; R.spin = false;
+    const walk0 = R.walk, fov0 = R.camera.fov, near0 = R.camera.near, far0 = R.camera.far;
     try {
+      const walk = walkNorm(o.cam);   /* o.cam: {eye,target,fov} în mm; fără el, orbita ca înainte */
       this.render(cfg, { explode: o.explode || 0 });
       Object.assign(R.st, { mode: o.mode || "real", hw: !!o.hw, holes: !!o.holes, open: !!o.open,
         sel: null, iso: false, dims: false, warm: !!o.warm, edges: o.edges !== false, explode: o.explode || 0 });
@@ -2617,6 +2640,8 @@ const GL3D = {
       /* o.target [x,y,z] mm + o.rad mm: un punct anume (de ex. o balama), pentru fotografii de detaliu */
       if (o.target) Object.assign(R.cam, { cx: o.target[0] * MM, cy: o.target[1] * MM, cz: o.target[2] * MM, rad: (o.rad || 80) * MM });
       if (V) Object.assign(R.cam, { yaw: V.yaw, pitch: V.pitch, zoom: V.zoom });
+      R.walk = walk;   /* fără o.cam, capture() e pe orbită chiar dacă setCam() e activ */
+      if (!walk && walk0) { R.camera.fov = BASE_FOV; R.camera.updateProjectionMatrix(); }
       step(); stepCamera();
       R.scene.updateMatrixWorld(true);
       renderScene();
@@ -2633,8 +2658,17 @@ const GL3D = {
     } finally {
       Object.assign(R.st, prev); R.spin = spin; applyMood();
       if (V && pv) Object.assign(V, pv);
+      R.walk = walk0; if (o.cam != null || walk0) { R.camera.fov = fov0; R.camera.near = near0; R.camera.far = far0; R.camera.updateProjectionMatrix(); }
       resize();
     }
+  },
+  /* cameră de plimbare în randarea normală (nu doar în capture): setCam({eye,target,fov}) mm; setCam(null) revine la orbită (fov-ul de bază). */
+  setCam(cam) {
+    if (!this.ok) return;
+    const w = walkNorm(cam);
+    R.walk = w;
+    if (!w) { R.camera.fov = BASE_FOV; R.camera.updateProjectionMatrix(); }
+    R.need = true; kick();
   },
   /* apropie camera de o piesă: pk, raza vizată (mm) și o deplasare (mm) față de centrul piesei;
      focusOn(null) revine la corpul întreg. Folosit la capturi și la filme. */
