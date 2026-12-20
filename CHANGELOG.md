@@ -3,6 +3,19 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.164.0 — 20 decembrie 2026
+
+**Portsticlă / rastel de vin, D-257.** În dialogul corpului, «Portsticlă: coloane» și «Portsticlă: rânduri» (câmpuri `cfg.wineCols`, `cfg.wineRows`; ambele > 0): jos în interior, pe toată lățimea secțiunii, o grilă de celule pentru sticle culcate; rafturile `cfg.shelves` stau deasupra ei. Pentru Setul 5 (sufragerie), corpul B04.
+- `app/ebanist-wine.js` (pur): celulă = diametrul sticlei 80 mm + joc 4 mm (**estimări**, `BOTTLE_D`, `JOC`), separator orizontal deasupra fiecărui rând, `(cols − 1) · rows` despărțitoare verticale; pozițiile sunt relative (de la baza interioară și fața stângă), grosimea e a materialului rafturilor (D-41).
+- Distinta: rânduri «Separatore portabottiglie» (rol nou `portabottiglie_o`) și «Divisorio portabottiglie» (`portabottiglie_v`), panouri cu cant pe muchia din față (`1L`); intră în numărul de piese. Fără `wineCols`/`wineRows` distinta e identică cu cea de dinainte (hash pe cinci configurații).
+- O grilă care nu încape (lățime, înălțime sau adâncime sub 250 mm, **estimare**) = **eroare** cu cotele necesare, nu piesă mutată. Alt tip decât `standard`, pereți înclinați, bară de umerașe, cote absolute, tavan înclinat, mai multe secțiuni sau sertare în corp: avertisment `wineRackUnsupported`, portsticla se ignoră.
+- 3D: o cutie pe piesă (pk propriu), cotele cutiilor = ale rândurilor.
+- Găurire: **nu se generează** (îmbinarea nu e verificată); avertisment `opsWineNoDrill`, piesele rămân în listă.
+- `CFG_CARRY`, schema AI, `EL_I18N` (6 limbi), 7 limbi în `I18N`, mesajele de eroare în `AU_PATS`; `ebanist-wine.js` în `sw.js`.
+- Test: `node --test wine.test.js`.
+
+---
+
 ## 5.163.0 — 20 decembrie 2026
 
 **Raft înclinat (scarpieră), D-256.** În dialogul corpului, «Raft înclinat (°)» (0 = rafturi drepte, 5–30°) și «Opritor (mm)» (0–60, implicit 25): marginea din față a rafturilor e mai joasă, cu un opritor în față.

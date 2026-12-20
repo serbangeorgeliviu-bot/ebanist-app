@@ -235,7 +235,7 @@ function jointId(input) {
 }
 function jointKind(input) { return JOINT_OF_ID[jointId(input)] || "minifix"; }
 
-var ORDER = ["fianco", "divisorio", "base", "cielo", "base_cielo", "traversa_cielo", "blat", "ripiano", "raft_tast", "raft_sub", "somiera_pan", "somiera_lat", "somiera_cap", "cutie_fond", "cutie_front", "cutie_lat", "schienale", "zoccolo", "traversa", "traversa_spate",
+var ORDER = ["fianco", "divisorio", "base", "cielo", "base_cielo", "traversa_cielo", "blat", "ripiano", "portabottiglie_o", "portabottiglie_v", "raft_tast", "raft_sub", "somiera_pan", "somiera_lat", "somiera_cap", "cutie_fond", "cutie_front", "cutie_lat", "schienale", "zoccolo", "traversa", "traversa_spate",
   "frontale", "cassetto_frontale", "cassetto_fianco", "cassetto_fondo", "rama_montant", "rama_traversa", "rama_camp", "contur", "filler"];
 var R1 = function (v) { return Math.round(v * 10) / 10; };   // 0,1 mm, UNA volta, in uscita
 var AX = ["x", "y", "z"];
@@ -244,7 +244,7 @@ var AX = ["x", "y", "z"];
 /* I PEZZI FISICI: le scatole con lo stesso `pk` sono un pezzo solo (un fianco
    intagliato a L sono due scatole). Si tengono solo i pannelli: il vetro, le
    parti metalliche del cassetto e la ferramenta non si forano qui. */
-var PANEL_ROLES = { fianco: 1, base: 1, cielo: 1, base_cielo: 1, traversa_cielo: 1, blat: 1, schienale: 1, ripiano: 1,
+var PANEL_ROLES = { fianco: 1, base: 1, cielo: 1, base_cielo: 1, traversa_cielo: 1, blat: 1, schienale: 1, ripiano: 1, portabottiglie_o: 1, portabottiglie_v: 1,
   frontale: 1, divisorio: 1, zoccolo: 1, traversa: 1, cassetto_frontale: 1,
   cassetto_fianco: 1, cassetto_fondo: 1,
   /* boiserie cu rame (D-97, D-100): ramele sunt panouri, panoul din câmp intră în canal */
@@ -715,6 +715,12 @@ function generate1(input) {
   if (tiltPcs.length) {
     pcs = pcs.filter(function (p) { return !p.tilt; });
     tiltPcs.forEach(function (p) { out.warnings.push({ piece: p.pk, k: "opsTiltNoDrill" }); });
+  }
+  /* D-257: portsticla — separatoarele și despărțitoarele nu se găuresc (îmbinarea e de stabilit pe piesa reală): ies din `pcs` cât se găurește, apoi se pun la loc */
+  var winePcs = pcs.filter(function (p) { return p.role === "portabottiglie_o" || p.role === "portabottiglie_v"; });
+  if (winePcs.length) {
+    pcs = pcs.filter(function (p) { return p.role !== "portabottiglie_o" && p.role !== "portabottiglie_v"; });
+    out.warnings.push({ piece: winePcs[0].pk, k: "opsWineNoDrill" });
   }
   var byRole = function (r) { return pcs.filter(function (p) { return p.role === r; }); };
   var H = HW_DRILL;
@@ -1581,7 +1587,7 @@ function generate1(input) {
   /* l'ordine del foglio: prima la cassa, poi l'interno, poi i frontali —
      lo stesso ordine in cui si monta. Il numero del pezzo e la sua
      posizione qui: uguale nel 3D, nell'elenco e sulla scheda. */
-  out.pieces = pcs.concat(tiltPcs).map(function (p) { return localize(p); }).sort(function (a, b) {
+  out.pieces = pcs.concat(tiltPcs, winePcs).map(function (p) { return localize(p); }).sort(function (a, b) {
     var ka = typeof a.pk === "number" ? a.pk : 1e9, kb = typeof b.pk === "number" ? b.pk : 1e9;
     return (ORDER.indexOf(a.role) - ORDER.indexOf(b.role)) || (ka - kb) || (String(a.pk) < String(b.pk) ? -1 : 1);
   });
