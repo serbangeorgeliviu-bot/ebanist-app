@@ -18,7 +18,7 @@ const sm=k=>k*k*(3-2*k),L=(a,b,k)=>a+(b-a)*k;
 const MAT_FRONT="blue_avio_23196mn_19",MAT_BODY="rovere_wood_lime_classic_k2414ah_19";
 /* scene 3D: ph = faze după fracțiunea k din scenă; fiecare fază poate schimba open/mode/hw/holes/led */
 const SEGS=[
- {name:"vanity",front:"piena",flute:1,n2:1,btn:"#btnVanity",sec:6.2,yaw:[.6,-.5],pitch:[.25,.2],zoom:[.95,1.25],
+ {name:"vanity",front:"piena",n2:1,btn:"#btnVanity",sec:6.2,yaw:[.6,-.5],pitch:[.25,.2],zoom:[.95,1.25],
   ph:[{to:.22,open:false,mode:"real"},{to:.55,open:true,mode:"real"},{to:1,open:true,mode:"hw",hw:true,holes:true}]},
  {name:"mirror",front:"shaker",btn:"#btnMirror",sec:3.4,yaw:[.35,-.3],pitch:[.1,.12],zoom:[.95,1.2],ph:[{to:1,open:true,mode:"real",led:true,warm:true}]}];
 const T={ c1:["Dal progetto al mobile","chiuso, aperto, in trasparenza"],c2:["Base sotto lavabo","cassetto sotto il sifone, foro per lo scarico"],c3:["Specchio con LED","luce integrata, ripiani a misura"],c4:["Colonna bagno","ripiani e ante calcolati"],
@@ -75,15 +75,18 @@ srv.listen(8821,async()=>{
  await pg.goto("http://localhost:8821/app/index.html?lang=it");await pg.waitForFunction(()=>window.MAT_LOADED===true);await pg.waitForTimeout(3000);
  await pg.locator('#btnIntroGo').click({timeout:1500}).catch(()=>{});
  const shots=path.join(OUT,"app");fs.mkdirSync(shots,{recursive:true});
+ if(MODE==="app"){await pg.evaluate(()=>{const q=proj();q.pieces=[];q.configs={};q.layout={};q.name="Bagno";window.__bt=1;persist();setView("build")});await pg.waitForTimeout(800)}
  for(const s of SEGS){
   await pg.evaluate(()=>{closeSheets();setView("build")});await pg.waitForTimeout(300);
   await pg.evaluate(([f,bd])=>{state.settings.matFront=f;state.settings.matBody=bd},[MAT_FRONT,MAT_BODY]);
   await pg.evaluate(()=>{try{LAYOUT_KEYS.concat(FIT_KEYS||[]).forEach(k=>{delete buildCfg[k]})}catch(e){console.log("reset",e)}});
   await pg.click(s.btn);await pg.waitForTimeout(500);
-  if(s.name==="vanity")await pg.selectOption("#vn_layout","drawer");
+  if(s.name==="vanity"){await pg.selectOption("#vn_layout","drawer");await pg.selectOption("#vn_upper","door")}
   if(MODE==="app"&&s.name==="vanity"){await pg.screenshot({path:path.join(shots,"a1.png")})}
   await pg.click("#dlgYes");await pg.waitForTimeout(900);
   if(!(await pg.evaluate(()=>!document.getElementById("dlgOverlay").classList.contains("on")))){console.log(s.name,"dialog rămas deschis");continue}
+  if(MODE==="app"&&s.name==="vanity"){await pg.evaluate(([f,bd])=>{$("bMatBody").value=bd;$("bMatFront").value=f;const e=$("bFront");if(e){e.value="piena";e.dispatchEvent(new Event("change"))};try{if(buildCfg.drawerBlocks&&buildCfg.drawerBlocks[0])buildCfg.drawerBlocks[0].n=2}catch(x){}
+   ["bMatBody","bMatFront"].forEach(i=>$(i).dispatchEvent(new Event("change")))},[MAT_FRONT,MAT_BODY]);await pg.waitForTimeout(2500);await pg.screenshot({path:path.join(shots,"a2.png")})}
   if(MODE==="app"){
    if(process.env.GEN&&!process.env.GEN.split(",").includes(s.name))continue;
    console.log("generate",s.name,s.front);pg.on("console",m=>{if(m.text().startsWith("K "))console.log(m.text())});await pg.evaluate(([f,bd,fr,fx])=>{const e=$("bFront");if(e){e.value=fr;e.dispatchEvent(new Event("change"))}const c=cfgFromForm();console.log("K",Object.keys(c).filter(k=>/^(partitions|depthProfile|fronts|customCuts|drawerBlocks|backCols|backRails|fillers)$/.test(k)).join(","));c.matFront=f;c.matBody=bd;c.front=fr;if(fx.flute){c.flute=1;c.fluteW=10;c.fluteP=24}if(fx.n2&&c.drawerBlocks&&c.drawerBlocks[0])c.drawerBlocks[0].n=2;const q=proj();if(!window.__bt){q.pieces=[];q.configs={};q.layout={};q.name="Bagno";window.__bt=1}generateInto(q,c);persist()},[MAT_FRONT,MAT_BODY,s.front,{flute:s.flute,n2:s.n2}]);
@@ -111,7 +114,7 @@ srv.listen(8821,async()=>{
  }
  if(MODE==="app"){
   const shots2=path.join(OUT,"app");
-  await pg.evaluate(()=>setView("build"));await pg.waitForTimeout(1500);await pg.screenshot({path:path.join(shots2,"a2.png")});
+  await pg.evaluate(()=>setView("build"));await pg.waitForTimeout(1500);
   await pg.evaluate(()=>setView("list"));await pg.waitForTimeout(1500);await pg.screenshot({path:path.join(shots2,"a3.png")});
   /* texte suprapuse (PNG transparent), pe pagina golită */
   fs.mkdirSync(path.join(OUT,"ov"),{recursive:true});
