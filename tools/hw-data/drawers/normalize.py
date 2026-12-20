@@ -120,7 +120,7 @@ runners.append({
 a = SYS["hettich-actro-5d"]
 need("(LB - 42)", "NL - 10")
 runners.append({
-    "key": "het_actro_5d", "brand": "Hettich", "name": "Actro 5D Silent System (sertar din lemn)", "kind": "side",
+    "key": "het_actro_5d", "brand": "Hettich", "name": "Actro 5D Silent System", "kind": "side",
     "load": {"XS": 10, "L": 40, "XL": 70, "std": a["load_kg"]["std"]},
     "classes": ints(a["nl_by_class"]), "nl": a["nl"],
     "rear": 3, "rearRule": "LT = NL + 3",
@@ -151,7 +151,7 @@ runners.append({
 a = SYS["grass-nova-pro-scala"]
 need("MET = NL + 3")
 runners.append({
-    "key": "gr_nova_pro", "brand": "GRASS", "name": "Nova Pro Soft-close (S16/S19 și S18)", "kind": "side",
+    "key": "gr_nova_pro", "brand": "GRASS", "name": "Nova Pro Soft-close (S16/S19, S18)", "kind": "side",
     "load": {"40": 40, "70": 70, "30": 30},
     "classes": {"40": sorted(int(k) for k in a["drilling"]["runner_rear_hole_mm_from_front_edge"]["40kg_S16/19/18"]),
                 "70": sorted(int(k) for k in a["drilling"]["runner_rear_hole_mm_from_front_edge"]["70kg"])},

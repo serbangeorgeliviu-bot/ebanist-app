@@ -36,7 +36,7 @@ jobs:
     name: motore geometrico e casi golden
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # `fetch-depth: 0` non e prudenza generica: il banco di prova legge
           # il motore 4.23 con `git show 20357ab:index.html` per confrontare
@@ -44,7 +44,7 @@ jobs:
           # e `npm run test:geom:v1` muore invece di misurare.
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
 
@@ -62,11 +62,11 @@ jobs:
     name: applicazione nel browser
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
 

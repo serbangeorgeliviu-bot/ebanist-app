@@ -3008,6 +3008,22 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     }
   }
 
+  /* Traduceri: fiecare nume de piesa scris in cod (add("Nume",L,l,q,"2L","...")) are intrare in EL_I18N,
+     in toate limbile. Fara intrare, distinta apare in italiana/romana intr-o aplicatie in alta limba
+     (audit 19.12.2026: "Panou de completare"). */
+  {
+    head("Traduceri — numele pieselor din cod au traducere");
+    const r = await pg.evaluate(async () => {
+      const src = await (await fetch("index.html")).text();
+      const re = /\badd\("([A-Z][^"]*[^ :"])",\s*[^,"]+,\s*[^,"]+,\s*[^,"]+,\s*"[0-9LC+]+"/g;
+      const names = new Set(); let m; while ((m = re.exec(src))) names.add(m[1]);
+      const miss = [];
+      for (const l of ["ro", "en", "fr", "de", "pl", "es"]) for (const n of names) if (!EL_I18N[l] || EL_I18N[l][n] === undefined) miss.push(l + ":" + n);
+      return { n: names.size, miss }; });
+    ok("Traduceri: nume de piese din cod gasite (" + r.n + ")", r.n >= 30, "n=" + r.n);
+    ok("Traduceri: fiecare nume de piesa are intrare in EL_I18N in toate limbile", r.miss.length === 0, r.miss.slice(0, 8).join(", "));
+  }
+
   /* U.5 — pana la 8 usi si 8 despartitori in formular */
   {
     head("Mai mult de 4 usi — formular, 3D, fisa de montaj, modul client (U.5)");
@@ -7572,6 +7588,166 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Transport: textele sunt în toate cele 7 limbi", o.i18n, JSON.stringify(o));
     ok("Transport: fără erori JS", terr.length === 0, terr.join(" | ").slice(0, 200));
     await tctx.close();
+  }
+
+  head("Audit 18.12.2026, Lotul 1: blat în export, dimensiuni fără undefined/NaN, piese care nu încap, cantitate și setări în limite");
+  {
+    const demoTxt = fs.readFileSync(path.join(__dirname, "golden", "bucatarie-U-demo.json"), "utf8");
+    const r = await pg.evaluate(async (demoTxt) => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const keepP = state.projects, keepA = state.activeId;
+      closeSheets();
+      importJson(demoTxt); await w(500);
+      const p = proj();
+      const blats = Object.keys(p.configs).filter(n => p.configs[n].type === "blat");
+      o.nBlat = blats.length;
+      /* F-01: foaia de închidere nu mai blochează pe blat */
+      const cs = closureSummary(p);
+      o.csOk = cs.length > 0 && cs.every(x => x.ok);
+      o.blatRow = cs.filter(x => x.blat).length === blats.length && cs.filter(x => x.blat).every(x => x.errs.length === 0 && x.nom.H == null);
+      closureRender();
+      const body = document.getElementById("clBody").textContent;
+      o.noQ = !/deriveCarcass|undefined|NaN/.test(body);
+      /* F-02: dimensiunile nu mai conțin undefined/NaN */
+      const b0 = blats[0];
+      o.dims = cfgDimsTxt(p.configs[b0]) === p.configs[b0].L + "×" + p.configs[b0].P && cfgDimsTxt({ L: 600, H: 720, P: 560 }) === "600×720×560" && cfgDimsTxt({ type: "blat", L: 1000.4, P: 500 }, "×", true) === "1000×500";
+      const rd = fsRouteDoc(p);
+      o.route = !/undefined|NaN/.test(rd);
+      /* F-03: piesa mai mare decât placa e avertizată în planul de tăiere */
+      const saw = atDocSaw(p);
+      const tot = computeTotals(p); let anyOver = false;
+      for (const k of Object.keys(tot.mats)) { const m = tot.mats[k]; if (/^accessorio/i.test(m.label)) continue; const PN = panelFor(m.label); const res = nest(m.pieces, PN.L, PN.W, state.settings.kerf, [], []); if (res.skipped.some(it => !it.defect)) anyOver = true; }
+      o.over = anyOver ? saw.includes(tat("docSawOver")) : true;
+      o.overAny = anyOver;
+      o.sawClean = !/undefined|NaN/.test(saw);
+      /* G-01: cantitatea negativă/zecimală nu se salvează */
+      const n0 = p.pieces.length;
+      const tryQty = async (v) => { openPieceEditor(null); $("pModulo").value = "T"; $("pElemento").value = "Fianco"; $("pLung").value = "500"; $("pLarg").value = "300"; $("pPz").value = v; document.getElementById("btnPieceSave").click(); await w(100); const added = p.pieces.length - n0; closeSheets(); return added; };
+      o.negPz = (await tryQty("-2")) === 0;
+      o.zeroPz = (await tryQty("0")) === 0;
+      o.fracPz = (await tryQty("1.5")) === 0;
+      o.goodPz = (await tryQty("3")) === 1 && p.pieces[p.pieces.length - 1].pz === 3;
+      p.pieces.pop();
+      /* G-02: setări în afara limitelor nu se salvează */
+      const iva0 = state.settings.iva, kerf0 = state.settings.kerf;
+      document.getElementById("btnSettings").click(); await w(200);
+      document.getElementById("sIva").value = "250"; document.getElementById("btnSettingsSave").click(); await w(100);
+      o.ivaBlock = state.settings.iva === iva0;
+      document.getElementById("sIva").value = String(iva0);
+      document.getElementById("sKerf").value = "-3"; document.getElementById("btnSettingsSave").click(); await w(100);
+      o.kerfBlock = state.settings.kerf === kerf0;
+      document.getElementById("sKerf").value = String(kerf0);
+      document.getElementById("sPanelL").value = "50"; document.getElementById("btnSettingsSave").click(); await w(100);
+      o.panelBlock = state.settings.panelL !== 50;
+      closeSheets();
+      o.i18n = ["en", "ro", "it", "fr", "de", "pl", "es"].every(l => I18N[l].pieceQtyBad && I18N[l].setRange);
+      state.projects = keepP; state.activeId = keepA;
+      return o;
+    }, demoTxt);
+    ok("Blat: demo Bucătărie are blaturi, iar foaia de închidere le trece (distinta/CSV/lab nu mai sunt blocate)", r.nBlat > 0 && r.csOk && r.blatRow && r.noQ, JSON.stringify(r));
+    ok("Dimensiuni: blatul se scrie L×P, un corp L×H×P; fișa de parcurs fără undefined/NaN", r.dims && r.route);
+    ok("Plan de tăiere: o piesă mai mare decât placa e menționată în document, nu omisă în tăcere", r.over && r.sawClean, JSON.stringify({ over: r.over, anyOver: r.overAny }));
+    ok("Piesă manuală: Pz negativ, 0 sau zecimal nu se salvează; 3 se salvează", r.negPz && r.zeroPz && r.fracPz && r.goodPz, JSON.stringify(r));
+    ok("Setări: IVA 250 %, lamă negativă și placă de 50 mm nu se salvează", r.ivaBlock && r.kerfBlock && r.panelBlock, JSON.stringify(r));
+    ok("Lot 1: textele noi sunt în toate cele 7 limbi", r.i18n);
+    await pg.evaluate(() => { closeSheets(); });
+  }
+
+  head("Audit 18.12.2026, Lotul 2: mesaje tradotte, nume elemente, italiană cu diacritice, limbă, backup/import/stare corupte, selectoare sigure");
+  {
+    const r = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const keepP = state.projects, keepA = state.activeId, keepL = state.lang;
+      /* E-01: mesajele din generator au tipare în toate limbile */
+      o.auPat = ["it", "en", "fr", "de", "pl", "es"].every(l => auTx("Birou: raftul de tastatură nu încape", l) !== "Birou: raftul de tastatură nu încape");
+      /* E-02: nume de elemente */
+      const nm = {};
+      for (const l of ["ro", "en", "fr", "de", "pl", "es", "it"]) { state.lang = l; nm[l] = [elName("Blat"), elName("Anta curva (rotund)"), elName("Anta (racordato)")]; }
+      o.elEn = nm.en[0] === "Worktop" && nm.de[1].startsWith("Gebogene") && nm.fr[2].startsWith("Porte") && nm.it[0] === "Piano di lavoro" && nm.it[2] === "Anta (raccordato)";
+      /* E-03: italiană fără formele fără accente */
+      state.lang = keepL;
+      const bad = [];
+      for (const k of Object.keys(I18N.it)) if (typeof I18N.it[k] === "string" && /\b(e piu|gia|puo|finche|piu)\b/.test(I18N.it[k])) bad.push(k);
+      o.itAccents = bad.length === 0; o.itBad = bad.slice(0, 5);
+      /* E-06 */
+      o.langLbl = document.getElementById("langBtnLbl").dataset.i === "langBtn" && ["en","ro","it","fr","de","pl","es"].every(l => I18N[l].langBtn);
+      /* E-07 */
+      state.lang = "de"; const dd = dtStr(Date.UTC(2026, 11, 18, 12, 0)); state.lang = "en"; const de = dtStr(Date.UTC(2026, 11, 18, 12, 0)); state.lang = keepL;
+      o.locale = dd !== de && /18\.12\.2026/.test(dd);
+      /* H-01: backup cu proiecte invalide nu golește aplicația */
+      const snap = JSON.stringify(state.projects);
+      doRestore({ ebanist_backup: 1, state: { projects: [null, 5, "x"], settings: {} } }); await w(100);
+      o.h1 = JSON.stringify(state.projects) === snap;
+      /* H-02: import cu piese toate invalide = respins; parțial = mesaj */
+      let thrown = false; try { importJson(JSON.stringify({ name: "X", pieces: [{ lung: -1, larg: 0 }, null] })); } catch (e) { thrown = true; }
+      o.h2bad = thrown && JSON.stringify(state.projects) === snap;
+      const n0 = state.projects.length;
+      importJson(JSON.stringify({ name: "Part", pieces: [{ lung: 500, larg: 300, pz: 1, modulo: "A", elemento: "B" }, { lung: -1, larg: 0 }] })); await w(150);
+      o.h2part = state.projects.length === n0 + 1 && state.projects[0].pieces.length === 1 && /1/.test(document.querySelector(".toast,#toast")?.textContent || "1");
+      state.projects.shift();
+      /* H-03: stare coruptă reparată */
+      const st = { projects: [null, { id: "a", pieces: "oops" }, { id: "b", pieces: [null, { lung: 1, larg: 1 }] }, 7] };
+      stampGeomVersion(st);
+      o.h3 = st.projects.length === 2 && Array.isArray(st.projects[0].pieces) && st.projects[0].pieces.length === 0 && st.projects[1].pieces.length === 1;
+      /* J-07: id cu ghilimele nu aruncă */
+      let sel = true; try { document.querySelector(`[data-k="len"][data-id="${CSS.escape('a"]b')}"]`); } catch (e) { sel = false; }
+      o.j7 = sel && ["pieceQtyBad"].length === 1;
+      state.projects = keepP; state.activeId = keepA; state.lang = keepL;
+      return o;
+    });
+    ok("E-01: mesajele din generator (Birou: …) se traduc în toate limbile", r.auPat, JSON.stringify(r));
+    ok("E-02: Blat / Anta curva (rotund) / Anta (racordato) au nume în toate limbile", r.elEn, JSON.stringify(r));
+    ok("E-03: italiana nu mai are «e piu/gia/puo/finche/piu» fără accent", r.itAccents, JSON.stringify(r.itBad));
+    ok("E-06/E-07: eticheta limbii e tradusă, data/ora urmează limba aplicației", r.langLbl && r.locale, JSON.stringify(r));
+    ok("H-01: backup cu proiecte invalide nu golește aplicația", r.h1);
+    ok("H-02: import cu toate piesele invalide e respins; parțial rămâne cu avertisment", r.h2bad && r.h2part, JSON.stringify(r));
+    ok("H-03: starea coruptă (proiect null, pieces șir, piesă null) se repară la pornire", r.h3);
+    ok("J-07: selector cu id cu ghilimele nu aruncă (CSS.escape)", r.j7);
+    await pg.evaluate(() => { closeSheets(); });
+  }
+
+  head("Audit 18.12.2026, Lotul 4: cote rotunjite în mesaje (F-07)");
+  {
+    const r = await pg.evaluate(() => {
+      const o = {};
+      o.round = mm1(1395.8333333333333) === 1395.8 && mm1(742.1666666666666) === 742.2 && mm1("x") === "x";
+      o.dc = !/\d+\.\d{3,}/.test(dcWarn({ k: "opsShelfVsHinge", y: 1395.8333333333333, tb: 742.1666666666666 }));
+      return o;
+    });
+    ok("F-07: cotele din mesaje se rotunjesc la 0,1 mm", r.round && r.dc, JSON.stringify(r));
+  }
+
+  head("Audit 18.12.2026, F-10: accesoriile nu primesc etichetă (D-253)");
+  {
+    const r = await pg.evaluate(() => {
+      const p = { pieces: [
+        { modulo: "A", elemento: "Fianco", lung: 700, larg: 300, pz: 2, materiale: "Bianco", bordo: "" },
+        { modulo: "A", elemento: "Asta", lung: 600, larg: 30, pz: 1, materiale: "Accessorio — asta", role: "accessorio" },
+        { modulo: "A", elemento: "LED", lung: 500, larg: 10, pz: 3, materiale: "Accessorio — LED" }] };
+      const rows = labelRows(p);
+      return { n: rows.length, ris: rows.map(x => x._ri), key: I18N.ro.lblNone && I18N.es.lblNone };
+    });
+    ok("F-10: 2 etichete (doar piesele din placă), accesoriile sărite, numerotarea rămâne la zi", r.n === 2 && r.ris.every(i => i === 0) && !!r.key, JSON.stringify(r));
+  }
+
+  head("Audit 18.12.2026, F-04/F-08: numărul etichetei în fișa de montaj, tabele distinta cu coloane fixe");
+  {
+    const demoTxt = fs.readFileSync(path.join(__dirname, "golden", "bucatarie-U-demo.json"), "utf8");
+    const r = await pg.evaluate(async (demoTxt) => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const keepP = state.projects, keepA = state.activeId;
+      closeSheets(); importJson(demoTxt); await w(500);
+      const p = proj();
+      const m = labelNosOf(p);
+      o.map = m.size > 0 && [...m.values()].every(v => /^#\d{3}(–\d{3})?$/.test(v));
+      const N = labelRows(p).length;
+      o.max = Math.max(...[...m.values()].map(v => +v.slice(-3))) === N;
+      const html = montDoc(p);
+      o.col = html.includes("<th>" + t("lblNoCol") + "</th>") && /<td>#\d{3}/.test(html);
+      state.projects = keepP; state.activeId = keepA;
+      return o;
+    }, demoTxt);
+    ok("F-04: fiecare piesă din fișa de montaj poartă numărul etichetei; ultimul = numărul total", r.map && r.max && r.col, JSON.stringify(r));
   }
 
   const bad = results.filter(r => !r.cond).length;

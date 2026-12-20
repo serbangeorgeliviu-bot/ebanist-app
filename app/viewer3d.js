@@ -564,10 +564,11 @@ const SNAP = 0.00025;
 
 let R = null;
 
-function gradientBg(dark) {
+function gradientBg(dark, lux) {
   const cv = document.createElement("canvas"); cv.width = 4; cv.height = 256;
   const g = cv.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, 256);
-  if (dark) { gr.addColorStop(0, "#1f4535"); gr.addColorStop(.62, "#10281d"); gr.addColorStop(1, "#08150f"); }
+  if (lux) { gr.addColorStop(0, "#2b2622"); gr.addColorStop(.55, "#15120f"); gr.addColorStop(1, "#060505"); }
+  else if (dark) { gr.addColorStop(0, "#1f4535"); gr.addColorStop(.62, "#10281d"); gr.addColorStop(1, "#08150f"); }
   else { gr.addColorStop(0, "#f4f5f1"); gr.addColorStop(.62, "#e6e8e1"); gr.addColorStop(1, "#d6d9cf"); }
   g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
@@ -920,7 +921,7 @@ function drawHandle(P, h, tag) {
   const w = h.w, mid = hwId("man");
   const m = h.hm || (h.knob ? { t: "knob", d: 30, fin: mid === "haf_bar128" ? "__inox" : "__blackmetal" }
                             : { t: "bar", ia: h.ia || 128, fin: mid === "haf_bar128" ? "__inox" : "__blackmetal" });
-  const F = m.fin || "__blackmetal", ia = m.ia || 0, ax = h.vertical ? 1 : 0;
+  const F = (R.st.lux ? "__brass" : m.fin) || "__blackmetal", ia = m.ia || 0, ax = h.vertical ? 1 : 0;
   const at = (u, d) => { const p = w.slice(); p[ax] += u; p[2] += d; return p; };
   const add = o => P.hw.add(tag(o, true));
   const L = m.L || ia + 44;
@@ -1687,15 +1688,77 @@ function isFlagged(P) {
 /* Atmosfera caldă (LED / seară): numai culoarea și forța luminilor, nimic din
    piese. Documentele (capture) o opresc ca să rămână neutre. */
 const MOOD = { cool: { key: [0xfff1e0, 2.9], hemi: [0xf6f3ec, 0.34], fill: [0xd6e4f2, 0.28], exp: 0.92, env: 0.58 },
-               warm: { key: [0xffbf80, 2.3], hemi: [0xffd9a8, 0.30], fill: [0xff9d5c, 0.34], exp: 0.86, env: 0.40 } };
+               warm: { key: [0xffbf80, 2.3], hemi: [0xffd9a8, 0.30], fill: [0xff9d5c, 0.34], exp: 0.86, env: 0.40 },
+               /* modul lux (D-242): seară, lumina de lucru joasă, LED-ul poartă imaginea */
+               lux: { key: [0xffd8aa, 3.4], hemi: [0xffe6c8, 0.34], fill: [0xd9955f, 0.42], exp: 1.02, env: 0.50 } };
 function applyMood() {
-  const m = MOOD[R.st.warm ? "warm" : "cool"];
+  const m = MOOD[R.st.lux ? "lux" : R.st.warm ? "warm" : "cool"];
   R.key.color.setHex(m.key[0]); R.key.intensity = m.key[1];
   R.hemi.color.setHex(m.hemi[0]); R.hemi.intensity = m.hemi[1];
   R.fill.color.setHex(m.fill[0]); R.fill.intensity = m.fill[1];
   R.renderer.toneMappingExposure = m.exp;
   if ("environmentIntensity" in R.scene) R.scene.environmentIntensity = m.env;
   R.need = true;
+}
+/* Modul lux (D-242): lamele (fluted) pe fronturile de ușă. Numai la desen: șase-douăzeci de semi-cilindri pe fața ușii, în același material;
+   piesa, cotele, distinta și găurile rămân cele ale plăcii. Se construiesc la prima cerere și se ascund când modul se stinge. */
+const FLUTE_PITCH = 22, FLUTE_R = 11, FLUTE_UP = 2.6;
+let FLUTE_GEO = null;
+function luxFlutes(P, on) {
+  if (!on) { if (P.lux) P.lux.visible = false; return; }
+  if (!P.lux) {
+    const b = P.boxes && P.boxes[0], base = P.meshes[0] && P.meshes[0].userData.base;
+    const rl = b ? (b.role || b.rmRole) : null, gl = !!(b && b.kind === "g" && rl === "vetro");
+    const ok = b && base && (gl || (b.kind === "f" && rl === "frontale" && (b.sub === "door" || !b.sub))) && isRectPC(b.pc) && !b.vp && !b.prism3 && (b.x1 - b.x0) > 120 && (b.y1 - b.y0) > 200 && (b.z1 - b.z0) < 40;
+    P.lux = new THREE.Group(); P.lux.userData.luxOk = !!ok; P.lux.userData.glass = gl;
+    if (ok) {
+      if (!FLUTE_GEO) FLUTE_GEO = new THREE.CylinderGeometry(FLUTE_R * MM, FLUTE_R * MM, 1, 14, 1, false);
+      const w = b.x1 - b.x0, n = Math.max(1, Math.floor(w / FLUTE_PITCH)), pad = (w - n * FLUTE_PITCH) / 2, H = b.y1 - b.y0 - 6;
+      for (let i = 0; i < n; i++) {
+        const m = new THREE.Mesh(FLUTE_GEO, gl ? luxGlassMat() : base);
+        m.scale.set(1, H * MM, 1);
+        m.position.set((b.x0 + pad + (i + .5) * FLUTE_PITCH) * MM, ((b.y0 + b.y1) / 2) * MM, (b.z1 - FLUTE_R + FLUTE_UP) * MM);
+        m.castShadow = false; m.receiveShadow = false; m.raycast = () => {}; P.lux.add(m);
+      }
+      P.g.add(P.lux);
+    }
+  }
+  P.lux.visible = !!P.lux.userData.luxOk;
+  if (P.lux.visible && !P.lux.userData.glass) P.lux.children.forEach(m => { m.material = P.meshes[0].material; });
+}
+/* sticlă striată (reeded): semi-cilindri translucizi, mat, cu o ușoară nuanță caldă; lumina din spate trece prin ei */
+let LUX_GLASS = null;
+function luxGlassMat() {
+  if (!LUX_GLASS) LUX_GLASS = new THREE.MeshPhysicalMaterial({ color: 0xd9e4e0, roughness: .42, metalness: 0, transmission: .72, thickness: .01, ior: 1.45, transparent: true, opacity: .62, envMapIntensity: .9, side: THREE.FrontSide });
+  return LUX_GLASS;
+}
+/* LED sub rafturile nișelor deschise (corpuri fără ușă): bandă emisivă la marginea din față + halou pe fața de dedesubt. Numai la desen. */
+function luxShelfLed(P, on) {
+  if (!on) { if (P.luxLed) P.luxLed.visible = false; return; }
+  if (!P.luxLed) {
+    const b = P.boxes && P.boxes[0];
+    const open = b && (b.role || b.rmRole) === "ripiano" && isRectPC(b.pc) && !b.vp && !b.prism3 && (b.x1 - b.x0) > 150 && luxOpenBody(b);
+    P.luxLed = new THREE.Group(); P.luxLed.userData.ok = !!open;
+    if (open) {
+      const w = b.x1 - b.x0 - 20, cx = (b.x0 + b.x1) / 2, zf = b.z1;
+      const bead = new THREE.Mesh(new THREE.BoxGeometry(w * MM, 3 * MM, 8 * MM), materialFor("__ledon"));
+      bead.position.set(cx * MM, (b.y0 - 1.5) * MM, (zf - 24) * MM); bead.castShadow = false; bead.raycast = () => {};
+      const glow = new THREE.Mesh(new THREE.PlaneGeometry(w * MM, 110 * MM), new THREE.MeshBasicMaterial({ map: glowTexture(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .95 }));
+      glow.material.userData.own = true; glow.rotation.x = Math.PI / 2; glow.renderOrder = 4; glow.raycast = () => {};
+      glow.position.set(cx * MM, (b.y0 - 1.2) * MM, (zf - 24 - 55 + 4) * MM);
+      P.luxLed.add(bead, glow); P.g.add(P.luxLed);
+    }
+  }
+  P.luxLed.visible = !!P.luxLed.userData.ok;
+}
+/* un corp e „deschis" dacă nu are nicio ușă sau sticlă (același rmMod; în afara camerei, toate cutiile sunt un singur corp) */
+function luxOpenBody(b) {
+  if (!R.luxOpen) { const doors = new Set(); (R.boxes || []).forEach(q => { if ((q.kind === "f" && (q.role || q.rmRole) === "frontale" && (q.sub === "door" || !q.sub)) || (q.kind === "g")) doors.add(String(q.rmMod || "")); }); R.luxOpen = doors; }
+  return !R.luxOpen.has(String(b.rmMod || ""));
+}
+function luxBg() {
+  R.scene.background = gradientBg(R.dark, !!R.st.lux);
+  R.ground.material.opacity = R.st.lux ? .5 : (R.dark ? .34 : .16); R.contact.material.opacity = R.st.lux ? .9 : (R.dark ? .8 : .5); R.need = true;
 }
 function applyState() {
   applyMood();
@@ -1706,10 +1769,12 @@ function applyState() {
     const show = !(st.iso && sel && !isSel);
     P.g.visible = show;
     const ghost = (hwMode && !isSel) || (sel && !isSel && !st.iso);
+    luxFlutes(P, !!st.lux && !ghost); luxShelfLed(P, !!st.lux && !ghost);
     const flagged = !ghost && isFlagged(P);
     P.meshes.forEach(m => {
       const glass = m.userData.key === "__glass";
       m.material = ghost ? (glass ? GHOST() : GHOST()) : flagged && !glass ? FLAG() : m.userData.base;
+      if (st.lux && !ghost && !flagged && (P.role || (P.boxes[0] && P.boxes[0].rmRole)) === "maniglia") m.material = materialFor("__brass");
       m.castShadow = !ghost && !glass && !m.userData.wall;
       const ln = m.userData.lines;
       if (ln) {
@@ -2338,7 +2403,7 @@ const GL3D = {
         buildDims(R.model);
         if (R.st.sel != null && !R.pieces.has(String(R.st.sel))) { R.st.sel = null; R.st.iso = false; }
       }
-      R.boxes = boxes;
+      R.boxes = boxes; R.luxOpen = null;
       setRoomLeds(opts.room ? opts.leds : null);
       updateBoundsAndLights(boxes);
       setTargets(boxes);
@@ -2350,8 +2415,10 @@ const GL3D = {
   set(p) {
     if (!this.ok) return;
     if (R.asm && !(p && Object.keys(p).every(k => k === "warm"))) finishAsm(false);
+    const lux0 = !!R.st.lux;
     Object.assign(R.st, p || {});
     if (R.boxes) setTargets(R.boxes);
+    if (!!R.st.lux !== lux0) { luxBg(); if (R.model) buildHardware(R.model); }
     applyState();
   },
   get state() { return R ? Object.assign({}, R.st) : {}; },
@@ -2432,7 +2499,7 @@ const GL3D = {
     const W = o.w || 720, H = o.h || 1280;
     /* fundal de studio (deschis) sau întunecat doar pe durata video-ului; apoi se revine la tema aplicației */
     if (o.bg === "light" || o.bg === "dark") {
-      R.dark = o.bg === "dark"; R.scene.background = gradientBg(R.dark);
+      R.dark = o.bg === "dark"; R.scene.background = gradientBg(R.dark, !!R.st.lux);
       R.ground.material.opacity = R.dark ? .34 : .16; R.contact.material.opacity = R.dark ? .8 : .5; R.need = true;
     }
     R.renderer.setPixelRatio(1); R.renderer.setSize(W, H, false);
@@ -2472,7 +2539,7 @@ const GL3D = {
     R.manual = true; R.vt = 0; R.off = { W, H, o, fps: o.fps || 30, n: 0 };
     R.renderer.setPixelRatio(1); R.renderer.setSize(W, H, false);
     R.camera.aspect = W / H; R.camera.updateProjectionMatrix();
-    if (o.bg === "light" || o.bg === "dark") { R.dark = o.bg === "dark"; R.scene.background = gradientBg(R.dark);
+    if (o.bg === "light" || o.bg === "dark") { R.dark = o.bg === "dark"; R.scene.background = gradientBg(R.dark, !!R.st.lux);
       R.ground.material.opacity = R.dark ? .34 : .16; R.contact.material.opacity = R.dark ? .8 : .5; }
     if (typeof VIEW === "object") { R.off.yaw0 = VIEW.yaw; VIEW.yaw = o.yaw != null ? o.yaw : -0.3; }
     R.off.out = document.createElement("canvas"); R.off.out.width = W; R.off.out.height = H;
@@ -2512,7 +2579,7 @@ const GL3D = {
   moodInfo() { return R ? { warm: !!R.st.warm, key: R.key.color.getHex(), exposure: R.renderer.toneMappingExposure } : null; },
   dimsInfo() { return R && R.dims ? { visible: R.dims.visible, labels: R.dims.children.filter(c => c.isSprite).length, spec: R.dimSpec } : null; },
   snapshot() { if (!this.ok) return null; renderScene(); return R.canvas.toDataURL("image/png"); },
-  theme() { if (!this.ok) return; R.dark = isDark(); R.scene.background = gradientBg(R.dark);
+  theme() { if (!this.ok) return; R.dark = isDark(); R.scene.background = gradientBg(R.dark, !!R.st.lux);
     R.ground.material.opacity = R.dark ? .34 : .16; R.contact.material.opacity = R.dark ? .8 : .5; applyState(); },
   spin(on) { if (!this.ok) return; R.spin = !!on; kick(); },
   /* Una fotografia del mobile per un documento: stato dato, animazioni

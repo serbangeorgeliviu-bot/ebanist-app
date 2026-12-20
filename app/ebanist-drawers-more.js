@@ -39,7 +39,10 @@
   function sideSet(key) { var a = D().sides; for (var i = 0; i < a.length; i++) if (a[i].key === key) return a[i]; return null; }
   function r1(x) { return Math.round(x * 10) / 10; }
   function uniq(a) { return a.filter(function (v, i) { return a.indexOf(v) === i; }); }
+  var WOODBOX = { it: "cassetto in legno", ro: "sertar din lemn", en: "wooden drawer", fr: "tiroir en bois", de: "Holzschubkasten", pl: "szuflada drewniana", es: "cajón de madera" };
   function names(s) { var o = {}; LANGS.forEach(function (l) { o[l] = s; }); return o; }
+  /* numele din sursă e neutru; „cassetto in legno” se adaugă în limba utilizatorului (nu o copie românească în toate limbile) */
+  function nameL(r, l) { return r.name + (r.key === "het_actro_5d" ? " (" + WOODBOX[l] + ")" : ""); }
   function loadText(r) {
     var v = Object.keys(r.load || {}).filter(function (k) { return typeof r.load[k] === "number"; }).map(function (k) { return r.load[k]; });
     v = uniq(v).sort(function (a, b) { return a - b; });
@@ -53,7 +56,7 @@
     all = uniq(all).sort(function (a, c) { return a - c; });
     var th = b.vis && b.vis.sideTh != null ? b.vis.sideTh : PLACE.sideTh;
     return { id: b.key, metal: 1, more: 1, brand: b.brand, guida: b.runner, lat: b.side,
-      n: names(b.brand + " " + b.name),
+      n: (function () { var o = {}; LANGS.forEach(function (l) { o[l] = b.brand + " " + nameL(b, l); }); return o; })(),
       hs: Object.assign({}, b.hs), backHs: Object.assign({}, b.backHs), nlBy: b.nlBy, nl: all,
       baseW: 0, baseL: 0, backW: 0, sideTh: th, sideThSchematic: !(b.vis && b.vis.sideTh != null),
       rear: b.rear, lift: PLACE.lift, headroom: PLACE.headroom, chk: 1 };
@@ -105,7 +108,7 @@
   function guidaEntries(known) {
     var seen = {}; (known || []).forEach(function (i) { seen[i] = 1; });
     return runners().filter(function (r) { return !seen[r.key]; }).map(function (r) {
-      var n = {}; LANGS.forEach(function (l) { n[l] = r.name + (loadText(r) ? " · " + loadText(r) : "") + (r.nl.length ? " · " + range(r.nl) : "") + " (" + PAIR[l] + ")"; });
+      var n = {}; LANGS.forEach(function (l) { n[l] = nameL(r, l) + (loadText(r) ? " · " + loadText(r) : "") + (r.nl.length ? " · " + range(r.nl) : "") + " (" + PAIR[l] + ")"; });
       return { id: r.key, brand: r.brand, n: n, art: r.art || "—", price: 0, chk: 1, more: 1 };
     });
   }
