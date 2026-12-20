@@ -77,6 +77,8 @@ function appEngine() {
   { const tf = path.join(APP, "ebanist-tilt.js"); if (fs.existsSync(tf)) vm.runInContext(fs.readFileSync(tf, "utf8"), s, { filename: "ebanist-tilt.js" }); }
   { const gf = path.join(APP, "ebanist-glassshelf.js"); if (fs.existsSync(gf)) vm.runInContext(fs.readFileSync(gf, "utf8"), s, { filename: "ebanist-glassshelf.js" }); }
   { const wf = path.join(APP, "ebanist-wine.js"); if (fs.existsSync(wf)) vm.runInContext(fs.readFileSync(wf, "utf8"), s, { filename: "ebanist-wine.js" }); }
+  { const tb = path.join(APP, "ebanist-table.js"); if (fs.existsSync(tb)) vm.runInContext(fs.readFileSync(tb, "utf8"), s, { filename: "ebanist-table.js" }); }
+  { const cu = path.join(APP, "ebanist-cushion.js"); if (fs.existsSync(cu)) vm.runInContext(fs.readFileSync(cu, "utf8"), s, { filename: "ebanist-cushion.js" }); }
   vm.runInContext(geometryOf(fs.readFileSync(path.join(APP, "index.html"), "utf8")), s, { filename: "app/index.html" });
   return (_app = s);
 }

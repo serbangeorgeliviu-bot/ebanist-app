@@ -37,7 +37,9 @@ const srv = http.createServer((q, r) => { let f = path.join(root, decodeURICompo
   let variants=[{},{doors:2,drawers:3},{L:600,H:1000,P:450,doors:1},{L:1400,doors:4,drawers:2},{L:900,H:2200,doors:2,drawers:0,hang:0},
     /* D-256: raft înclinat (scarpieră), fără și cu uși */ {L:600,H:2200,P:420,shelves:6,doors:0,drawers:0,hang:0,shelfTilt:15},{L:600,H:2200,P:420,shelves:6,doors:2,drawers:0,hang:0,shelfTilt:15},
     /* D-257: portsticlă (B04), cu uși și fără */ {L:800,H:650,P:520,shelves:2,doors:1,drawers:0,hang:0,wineCols:5,wineRows:3},{L:800,H:1800,P:450,shelves:2,doors:0,drawers:0,hang:0,wineCols:6,wineRows:4},
-    /* D-258: rafturi de sticlă în vitrină */ {L:900,H:1800,P:400,shelves:3,doors:2,drawers:0,hang:0,front:"vetro",shelfMat:"vetro_chiaro_8"}];
+    /* D-258: rafturi de sticlă în vitrină */ {L:900,H:1800,P:400,shelves:3,doors:2,drawers:0,hang:0,front:"vetro",shelfMat:"vetro_chiaro_8"},
+    /* D-260: masă cu colțuri rotunjite și picioare cilindrice (apar doar la tavolo) */ {L:2600,H:750,P:1100,tableR:150,legShape:"fluted",legD:90},{L:1600,H:750,P:900,tableR:80,legShape:"round"},
+    /* D-261: pernă tapițată pe bancă (corp standard jos; pe celelalte tipuri e ignorată) */ {L:1200,H:450,P:420,shelves:1,doors:2,drawers:0,hang:0,cushion:1}];
   if(RAND){ let sd=SEED*2654435761%4294967296; const rnd=()=>{sd=(sd*1664525+1013904223)%4294967296;return sd/4294967296}; const pick=(a)=>a[Math.floor(rnd()*a.length)]; const ri=(a,b)=>Math.round(a+rnd()*(b-a));
     variants=[]; for(let i=0;i<RAND;i++) variants.push({L:ri(400,1900),H:ri(500,2400),P:ri(300,700),doors:ri(0,8),drawers:ri(0,6),shelves:ri(0,6),hang:pick([0,1]),tram:pick([0,1]),drawerSys:pick(DSYS),handles:pick(["maniglie","push","gola"])}); }
   if(VAR) variants=JSON.parse(VAR);   /* variante date explicit (JSON), ex. sistemele glisante U.17: node audit3d.cjs base 0 1 '[{"slide":"blum_revego_uno",...}]' */

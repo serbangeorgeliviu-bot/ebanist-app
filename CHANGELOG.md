@@ -3,6 +3,42 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.168.0 — 20 decembrie 2026
+
+**Pernă tapițată pe bancă, D-261.** `cfg.cushion` = 1 pe un corp `standard` jos (≤ 600 mm, pe pardoseală, fără pantă): rând-accesoriu «Cuscino imbottito» (L × 70 × P, bouclé, `est`) și o cutie 3D așezată pe corp. Pentru Setul 6 (bancă tapițată).
+- `ebanist-cushion.js` (pur, `EBCushion`): `check` (motivul pentru care perna nu se pune: `type` | `hang` | `slope` | `high`), `row`, `box`. `addCushion` în `buildModule` (index.html).
+- Perna **nu se taie din placă**, nu are cant, nu are preț în catalog (se comandă la tapițer) și **nu atinge** piesele corpului, închiderea, găurirea, devizul. În 3D e o cutie fără rând de piesă (`kind:"m"`, rol `cuscino`, pk 9100, ca aparatele din nișe), de la H la H + 70, deci nu se suprapune cu nimic; viewerul o desenează cu material de țesătură (`__fabric`). Ops o ignoră (nu e rol de panou).
+- Un corp nepotrivit (alt tip decât `standard`, suspendat, cu pantă, mai înalt de 600 mm) **nu primește pernă**: avertisment `cushionUnsupported`, nicio cotă mutată. Cele 70 mm și limita de 600 mm sunt convenții (`est`), nu din sursă.
+- Fără `cushion` distinta e cea de dinainte (hash pe cinci configurații, calculat pe 5.167.0).
+- Texte în 7 limbi (`I18N`, `EL_I18N`, `ACC_I18N`, schema AI, Noutăți). Test: `node --test cushion.test.js`.
+
+---
+
+## 5.167.0 — 20 decembrie 2026
+
+**Masă cu colțuri rotunjite și picioare cilindrice, D-260.** Pe `type:"tavolo"` (D-52/D-119): `cfg.tableR` (rază colțuri, mm, 0 … jumătatea laturii mici) și `cfg.legShape` = `round` | `fluted` cu `cfg.legD` (Ø picior, 40–120, implicit 70). Pentru Setul 5 (masă 2600×1100×750, r = 150).
+- `ebanist-table.js` (pur, `EBTable`): `fit` (raza maximă = min(L, P)/2; cu picioarele la 60 mm de margine, picioarele trebuie să rămână în blat), `topPoly` (contur cu arce, 10 segmente/colț), `legPoly` (cerc, 24 de laturi; riflat 96 cu caneluri, număr și adâncime = **estimări de vizualizare**, `est`).
+- **Distinta nu se schimbă:** blatul rămâne piesa dreptunghiulară L×P (planul de tăiere folosește dreptunghiul circumscris), raza e un rând-accesoriu «Raggio angoli» (R×R, 4 buc.) ca notă; rotunjirea se face după tăiere. Piciorul cilindric = rând-accesoriu «Gamba cilindrica» / «Gamba cilindrica riflata» (lemn masiv, înălțime = H − grosimea blatului, Ø); poziția picioarelor (60 mm de margine) neschimbată; scaunul de feronerie al picioarelor pătrate nu e remodelat pentru picior rotund.
+- 3D: cutia blatului primește contur poligonal (`pc`) cu `rr`, picioarele contur circular; viewerul le desenează ca prisme. În `ebanist-ops.js` `rr` ține piesa **dreaptă** (nu `curved`) și ridică nota `opsTableRoundNote` (nicio operație).
+- Raza prea mare sau picioare care ies din blat = **eroare** cu maximul (nu piesă mutată), tradusă prin `AU_PATS`. Cu `tableExt` raza se ignoră cu avertisment `wTableRoundUnsup_ext` (blatul în două jumătăți rămâne drept).
+- Fără câmpurile noi distinta e cea de dinainte (hash pe patru configurații, calculat pe 5.166.0).
+- Texte în 7 limbi (`I18N`, `EL_I18N`, `ACC_I18N`, schema AI, Noutăți). Test: `node --test table.test.js`.
+
+---
+
+## 5.166.0 — 20 decembrie 2026
+
+**Blat cu laterale în cascadă (waterfall) și surplus pentru scaune, D-259.** În cardul «Blat» din Releveu: «Cascadă (laterale verticale)» (`wt.waterfall` = `sx` | `dx` | `both`) și «Surplus pentru scaune (mm)» (`wt.overhang`, latura `wt.overhangSide` = `back` implicit | `front`). Pentru Setul 4 (bucătărie cu insulă, blat de travertin).
+- `ebanist-worktop.js` (pur): la capătul liber al lanțului de blat (`sx` = începutul primului segment, `dx` = sfârșitul ultimului) un panou vertical de aceeași grosime, mitrat la 45° cu placa, de la pardoseală. Panoul stă **în afara corpului**: placa se lungește cu grosimea lui (fața exterioară a panoului în plan cu capătul plăcii); nu are loc pe perete = **eroare** cu cotele, nu piesă mutată. Capătul cu cascadă nu are cant.
+- Surplusul: în spate mută începutul plăcii spre perete și adâncește placa (nu are loc = eroare), în față adâncește placa; peste `WORKTOP_DEFAULTS.overhang.max` = 300 mm (**estimare**, `verificat:false`) = avertisment «fără console». Cu oricare din ele blatul ține cont de distanța corpului față de perete (insulă): segmentul poartă `off`, adâncimea nu mai include acea distanță.
+- Distinta: panoul = rând «Blat cascadă» (rol `blat`, lungime = înălțimea corpului + grosimea plăcii, adică muchia lungă a mitrei, adâncimea plăcii, `bevel:{top:45}`), placa își poartă `bevel:{start|end:45}` ca date, fără să-și schimbe cotele. Grosimea vine din materialul blatului (D-41).
+- 3D: panoul = o cutie de la pardoseală până sub placă, grosimea pe x (mitra nu se desenează). Găurire: **nu se generează**; avertisment `opsWaterfallNoDrill`.
+- Fără `waterfall`/`overhang` rezultatul funcției și piesele blatului sunt cele de dinainte (hash pe șase intrări, calculat pe 5.165.0); blatul existent rămâne «la zi» (amprenta nu se schimbă).
+- Texte în 7 limbi (`ebanist-kitchen-i18n.js`, `I18N`, `EL_I18N`, Noutăți).
+- Test: `node --test waterfall.test.js`.
+
+---
+
 ## 5.165.0 — 20 decembrie 2026
 
 **Rafturi de sticlă în vitrine, D-258.** În dialogul corpului, la ușile ramă + sticlă (`front:"vetro"`), «Rafturi din sticlă» (`cfg.shelfMat` = `vetro_chiaro_8` | `vetro_fume_8`): aceleași rafturi, la **aceleași înălțimi**, devin sticlă pe pini.
