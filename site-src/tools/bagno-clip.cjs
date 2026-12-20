@@ -1,5 +1,5 @@
 /* Clip „Il Bagno” (9:16, voce italiană Kokoro). Structura (cerută de Liviu, 20.12.2026):
-   1) baia filmată lent (clip AI, vid-bagno/ai/bagno-ai.mp4, marcat ca AI în postare)
+   1) scena 3D a bazei sub lavabo (aplicația reală, fără AI)
    2) piesele izolate în 3D din aplicația reală: închis → deschis → transparent cu găuri
    3) ecrane reale din aplicație
    4) bannerul „Ora su Google Play” din site/promo
@@ -21,7 +21,7 @@ const SEGS=[
  {name:"vanity",front:"piena",n2:1,btn:"#btnVanity",sec:6.2,yaw:[.6,-.5],pitch:[.25,.2],zoom:[.95,1.25],
   ph:[{to:.22,open:false,mode:"real"},{to:.55,open:true,mode:"real"},{to:1,open:true,mode:"hw",hw:true,holes:true}]},
  {name:"mirror",front:"shaker",btn:"#btnMirror",sec:3.4,yaw:[.35,-.3],pitch:[.1,.12],zoom:[.95,1.2],ph:[{to:1,open:true,mode:"real",led:true,warm:true}]}];
-const T={ c1:["Dal progetto al mobile","chiuso, aperto, in trasparenza"],c2:["Base sotto lavabo","cassetto sotto il sifone, foro per lo scarico"],c3:["Specchio con LED","luce integrata, ripiani a misura"],c4:["Colonna bagno","ripiani e ante calcolati"],
+const T={ c1:["Dal progetto al mobile","chiuso, aperto, in trasparenza"],c2:["Base sotto lavabo","2 cassetti e ante sopra, foro per lo scarico"],c3:["Specchio con LED","luce integrata, ripiani a misura"],c4:["Colonna bagno","ripiani e ante calcolati"],
  a1:["Scegli la soluzione","misure del lavabo e del sifone"],a2:["Il mobile è pronto","pezzi, fori e ferramenta"],a3:["Distinta di taglio","tutto calcolato dalle tue misure"]};
 const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.url.split("?")[0]));if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,"index.html");
  if(!fs.existsSync(f)){r.statusCode=404;return r.end()}const ext=path.extname(f);r.setHeader("content-type",{".html":"text/html",".js":"text/javascript",".json":"application/json",".css":"text/css",".svg":"image/svg+xml",".woff2":"font/woff2",".webp":"image/webp",".png":"image/png"}[ext]||"application/octet-stream");r.end(fs.readFileSync(f))});
@@ -31,11 +31,8 @@ fs.mkdirSync(OUT,{recursive:true});
 if(MODE==="mux"){
  const total=+(process.env.TOTAL||0)||0;
  const part=(n)=>path.join(OUT,"part-"+n+".mp4");
- const ai=path.join(OUT,"ai","bagno-ai3.mp4"); if(!fs.existsSync(ai)) throw new Error("lipsește "+ai);
  const enc=["-r",String(FPS),"-c:v","libx264","-crf","20","-preset","medium","-pix_fmt","yuv420p","-g",String(FPS*2)];
  const fit=["scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1"];
- /* 1. baia AI: 10 s, ușor mai caldă, cu vignetă */
- sh("ffmpeg",["-loglevel","error","-y","-i",ai,"-vf",fit[0]+",vignette=PI/5,eq=contrast=1.04:saturation=1.05,fps="+FPS,"-an",...enc,part(1)]);
  /* 2. scenele 3D, cu titlu */
  const parts3=[];
  SEGS.forEach((s,i)=>{const n=Math.round(s.sec*FPS),d=n/FPS,f=path.join(OUT,"part-3d"+i+".mp4"),ov=path.join(OUT,"ov","cap-"+s.name+".png");
@@ -50,20 +47,17 @@ if(MODE==="mux"){
  const nb=Math.round(3.2*FPS);
  sh("ffmpeg",["-loglevel","error","-y","-loop","1","-framerate",String(FPS),"-i",path.join(root,"site/promo/ebanist-story-google-play-it.jpg"),
   "-vf","scale=2160:3840,zoompan=z='1+0.04*on/"+nb+"':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps="+FPS+",fade=t=in:st=0:d=0.5","-frames:v",String(nb),...enc,part(4)]);
- const all=[part(1),...parts3,...partsA,part(4)];
+ const all=[...parts3,...partsA,part(4)];
  const lst=path.join(OUT,"parts.txt");fs.writeFileSync(lst,all.map(x=>"file '"+x+"'").join("\n"));
  const silent=path.join(OUT,"silent.mp4");sh("ffmpeg",["-loglevel","error","-y","-f","concat","-safe","0","-i",lst,"-c","copy",silent]);
  const dur=+cp.execSync("ffprobe -v error -show_entries format=duration -of csv=p=0 "+silent).toString();
- const t3=10, tA=t3+SEGS.reduce((a,s)=>a+Math.round(s.sec*FPS)/FPS,0), tE=tA+AS.reduce((a,x)=>a+Math.round(x[1]*FPS)/FPS,0);
- const cues=[{start:.9,avail:7,text:"Un bagno su misura."},{start:t3+.3,avail:8,text:"Ogni mobile, pezzo per pezzo: chiuso, aperto, in trasparenza."},{start:tA+.2,avail:6,text:"Misure, forature e distinta di taglio, nell'app Ebanist."},{start:tE+.4,avail:3,text:"Ora su Google Play, e su ebanist punto com."}];
+ const t3=0, tA=t3+SEGS.reduce((a,s)=>a+Math.round(s.sec*FPS)/FPS,0), tE=tA+AS.reduce((a,x)=>a+Math.round(x[1]*FPS)/FPS,0);
+ const cues=[{start:.4,avail:2.2,text:"Un bagno su misura."},{start:2.9,avail:8,text:"Ogni mobile, pezzo per pezzo: chiuso, aperto, in trasparenza."},{start:tA+.2,avail:6,text:"Misure, forature e distinta di taglio, nell'app Ebanist."},{start:tE+.4,avail:3,text:"Ora su Google Play, e su ebanist punto com."}];
  fs.writeFileSync(path.join(OUT,"cues.json"),JSON.stringify(cues));
  const wav=path.join(OUT,"voice.wav");
  sh(process.env.PIPER_PY||"python3",[path.join(__dirname,"tiktok-voice.py"),path.join(OUT,"cues.json"),wav,String(dur),"kokoro:"+VOICE+":"+KOKORO+":it"]);
- /* sonor: ambianța clipului AI (10 s, buclă încet în rest, mai încet) + voce */
  const out=path.join(OUT,"ebanist-bagno-it.mp4");
- sh("ffmpeg",["-loglevel","error","-y","-i",silent,"-i",wav,"-stream_loop","-1","-i",ai,
-  "-filter_complex","[2:a]volume=0.55,afade=t=in:d=0.5,atrim=0:"+dur.toFixed(2)+",afade=t=out:st="+(dur-1.2).toFixed(2)+":d=1.2[amb];[1:a]volume=1.0[v];[amb][v]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=9[a]",
-  "-map","0:v","-map","[a]","-c:v","copy","-c:a","aac","-b:a","160k","-ar","44100","-t",dur.toFixed(2),"-movflags","+faststart",out]);
+ sh("ffmpeg",["-loglevel","error","-y","-i",silent,"-i",wav,"-filter_complex","[1:a]loudnorm=I=-16:TP=-1.5:LRA=9[a]","-map","0:v","-map","[a]","-c:v","copy","-c:a","aac","-b:a","160k","-ar","44100","-t",dur.toFixed(2),"-movflags","+faststart",out]);
  console.log("gata",out,dur.toFixed(1)+" s");process.exit(0);
 }
 
