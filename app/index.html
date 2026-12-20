@@ -6595,6 +6595,7 @@ function hwBrandKey(b){ const s=String(b||"").toLowerCase().normalize("NFD").rep
   return ({blum:"blum",hafele:"hafele",hettich:"hettich",lamello:"lamello",festool:"festool",grass:"grass",salice:"salice",wurth:"wurth",emuca:"emuca","f.a.v.":"fav",fav:"fav"})[s]||(s?"other":null); }
 function hwUseReport(){
   try{ if(!window.EBFunnel) return; const p=proj(); if(!p||!(p.pieces||[]).length) return;
+    if(p.demo||p.showcase) return;               /* D-255: exemplul de pornire și demo-urile nu sunt proiecte ale omului: feroneria lor nu se numără */
     const own=new Set(((state.settings||{}).hwAdd||[]).map(x=>x.id));
     computeHardware(p,state.settings).forEach(it=>{ const pr=it.prod; if(!pr||!(+it.qty>0)||pr.custom||own.has(pr.id)) return;
       const brand=hwBrandKey(pr.brand), fam=HW_CAT_OF[it.k]; if(!brand||!fam) return;
@@ -23653,12 +23654,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.162.0"; /* APP_VER-MARKER */
+const APP_VER="5.162.1"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v371";
+const SW_CACHE="ebanist-v372";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

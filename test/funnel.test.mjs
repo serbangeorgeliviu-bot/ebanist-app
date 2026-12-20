@@ -396,3 +396,15 @@ describe("doc_sample — documentul de probă gratuit (D-180)", () => {
     assert.strictEqual(r.byWhy.pdf.doc_sample, 1);
   });
 });
+
+
+describe("hw_use ocolește proiectele demo (D-255)", () => {
+  const html = fs.readFileSync(path.join(here, "..", "app", "index.html"), "utf8");
+  const i = html.indexOf("function hwUseReport()");
+  const body = html.slice(i, html.indexOf("function hwUseSoon()", i));
+  test("un proiect demo sau showcase nu trimite nimic", () => {
+    assert.ok(i > 0);
+    assert.match(body, /if\(p\.demo\|\|p\.showcase\) return;/);
+    assert.ok(body.indexOf("p.demo||p.showcase") < body.indexOf("computeHardware"), "verificarea vine înainte de numărare");
+  });
+});

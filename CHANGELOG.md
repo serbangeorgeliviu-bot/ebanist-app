@@ -3,6 +3,14 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.162.1 — 20 decembrie 2026
+
+**Contorul de feronerie nu mai numără proiectele demo (D-255).** Numai telemetrie, nimic nou pentru utilizator.
+- `hwUseReport` ocolește proiectele `demo` / `showcase` (exemplul de pornire și demo-urile din galerie): ele aduceau aceleași articole (Hettich, LED Häfele/Emuca, mecanismul Blum cu Servo) în sute de sesiuni, fără ca cineva să fi proiectat ceva.
+- Test: `node --test funnel.test.mjs`.
+
+---
+
 ## 5.162.0 — 19 decembrie 2026
 
 **Audit traduceri: nume rămase în română în toate limbile (D-254).**
