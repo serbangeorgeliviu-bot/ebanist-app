@@ -256,6 +256,8 @@ var PANEL_ROLES = { fianco: 1, base: 1, cielo: 1, base_cielo: 1, traversa_cielo:
 
 function isRect(b) {
   if (!b.pc) return true;
+  /* blat de masă cu colțuri rotunjite (D-260): poligonul e doar plasa 3D, piesa se taie dreaptă (dreptunghiul circumscris) */
+  if (b.rr) return true;
   if (b.pc.length !== 4) return false;
   var q = b.pc;
   return Math.abs(q[0][0] - q[3][0]) < 0.5 && Math.abs(q[1][0] - q[2][0]) < 0.5;
@@ -275,6 +277,7 @@ function physicalPieces(boxes) {
     /* D-256: ripiano inclinato — `vp` e doar plasa 3D; piesa taie dreapta, cu dimensiunile ei reale (`dim`) */
     if (b.tilt) { map[k].tilt = b.tilt; if (b.dim) map[k].dim = b.dim; }
     else if (b.vp) { map[k].sloped = true; if (b.dim) map[k].dim = b.dim; if (!map[k].vpPts) map[k].vpPts = b.vp.pts; }
+    if (b.rr) map[k].rr = b.rr;
     if (b.edgeH) map[k].edgeH = b.edgeH;
     if (b.cont) map[k].cont = b.cont;
     if (b.kb) map[k].kb = b.kb;
@@ -725,6 +728,8 @@ function generate1(input) {
   /* D-258: rafturile de sticlă (cutii «g», nu panouri) nu se găuresc: găurile pinilor în laterale nu se generează, cotele nu sunt din sursă */
   var glassShelf = boxes.filter(function (b) { return b && b.role === "ripiano_vetro"; });
   if (glassShelf.length) out.warnings.push({ piece: glassShelf[0].pk, k: "opsGlassNoDrill" });
+  /* D-260: blatul mesei cu colțuri rotunjite se taie drept; raza (frezare pe contur) nu e în operații */
+  pcs.forEach(function (p) { if (p.rr) out.warnings.push({ piece: p.pk, k: "opsTableRoundNote" }); });
   var byRole = function (r) { return pcs.filter(function (p) { return p.role === r; }); };
   var H = HW_DRILL;
   /* găurirea balamalei alese (ebanist-hinges.js, prin `hingeGeom(cfg)` din aplicație): cupă, dornuri, placuță. Fără alegere, cea din HW_DRILL. */

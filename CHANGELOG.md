@@ -3,6 +3,18 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.167.0 — 20 decembrie 2026
+
+**Masă cu colțuri rotunjite și picioare cilindrice, D-260.** Pe `type:"tavolo"` (D-52/D-119): `cfg.tableR` (rază colțuri, mm, 0 … jumătatea laturii mici) și `cfg.legShape` = `round` | `fluted` cu `cfg.legD` (Ø picior, 40–120, implicit 70). Pentru Setul 5 (masă 2600×1100×750, r = 150).
+- `ebanist-table.js` (pur, `EBTable`): `fit` (raza maximă = min(L, P)/2; cu picioarele la 60 mm de margine, picioarele trebuie să rămână în blat), `topPoly` (contur cu arce, 10 segmente/colț), `legPoly` (cerc, 24 de laturi; riflat 96 cu caneluri, număr și adâncime = **estimări de vizualizare**, `est`).
+- **Distinta nu se schimbă:** blatul rămâne piesa dreptunghiulară L×P (planul de tăiere folosește dreptunghiul circumscris), raza e un rând-accesoriu «Raggio angoli» (R×R, 4 buc.) ca notă; rotunjirea se face după tăiere. Piciorul cilindric = rând-accesoriu «Gamba cilindrica» / «Gamba cilindrica riflata» (lemn masiv, înălțime = H − grosimea blatului, Ø); poziția picioarelor (60 mm de margine) neschimbată; scaunul de feronerie al picioarelor pătrate nu e remodelat pentru picior rotund.
+- 3D: cutia blatului primește contur poligonal (`pc`) cu `rr`, picioarele contur circular; viewerul le desenează ca prisme. În `ebanist-ops.js` `rr` ține piesa **dreaptă** (nu `curved`) și ridică nota `opsTableRoundNote` (nicio operație).
+- Raza prea mare sau picioare care ies din blat = **eroare** cu maximul (nu piesă mutată), tradusă prin `AU_PATS`. Cu `tableExt` raza se ignoră cu avertisment `wTableRoundUnsup_ext` (blatul în două jumătăți rămâne drept).
+- Fără câmpurile noi distinta e cea de dinainte (hash pe patru configurații, calculat pe 5.166.0).
+- Texte în 7 limbi (`I18N`, `EL_I18N`, `ACC_I18N`, schema AI, Noutăți). Test: `node --test table.test.js`.
+
+---
+
 ## 5.166.0 — 20 decembrie 2026
 
 **Blat cu laterale în cascadă (waterfall) și surplus pentru scaune, D-259.** În cardul «Blat» din Releveu: «Cascadă (laterale verticale)» (`wt.waterfall` = `sx` | `dx` | `both`) și «Surplus pentru scaune (mm)» (`wt.overhang`, latura `wt.overhangSide` = `back` implicit | `front`). Pentru Setul 4 (bucătărie cu insulă, blat de travertin).

@@ -2386,6 +2386,12 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
           </div>
           <div class="f" id="rowTblExt" style="display:none"><label data-i="fTblExt" for="bTblExt">Masă extensibilă (glisiere Häfele)</label>
             <select id="bTblExt"><option value="" data-i="tblExtNone">Fixă</option><option value="haf_642_68_901" data-i="tblExtO1">800 · sincron · prelungire 500 (642.68.901)</option><option value="haf_642_68_921" data-i="tblExtO2">800 · prelungire 500 (642.68.921)</option><option value="haf_642_68_922" data-i="tblExtO3">1000 · prelungire 600 (642.68.922)</option></select></div>
+          <div class="f2" id="rowTblRound" style="display:none">
+            <div class="f"><label data-i="fTblR" for="bTblR">Rază colțuri blat (mm)</label><input id="bTblR" type="number" inputmode="numeric" min="0" max="1000" placeholder="0"></div>
+            <div class="f"><label data-i="fLegShape" for="bLegShape">Picioare</label>
+              <select id="bLegShape"><option value="" data-i="legSquare">Pătrate</option><option value="round" data-i="legRound">Cilindrice</option><option value="fluted" data-i="legFluted">Cilindrice riflate</option></select></div>
+          </div>
+          <div class="f" id="rowLegD" style="display:none"><label data-i="fLegD" for="bLegD">Diametru picior (mm)</label><input id="bLegD" type="number" inputmode="numeric" min="40" max="120" placeholder="70"></div>
           <div class="f" id="rowDeskPed" style="display:none"><label data-i="fDeskPed" for="bDeskPed">Corp cu sertare</label>
             <select id="bDeskPed"><option value="" data-i="deskKbNone">Fără</option><option value="sx" data-i="deskPedSx">Stânga</option><option value="dx" data-i="deskPedDx">Dreapta</option><option value="both" data-i="deskPedBoth">Ambele părți</option></select></div>
           <div class="f2" id="rowDeskPedN" style="display:none">
@@ -3813,6 +3819,7 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-saw.js"></script>
 <script src="./ebanist-tilt.js"></script>
 <script src="./ebanist-wine.js"></script>
+<script src="./ebanist-table.js"></script>
 <script src="./ebanist-glassshelf.js"></script>
 <script src="./ebanist-defects-i18n.js"></script>
 <script src="./ebanist-defects.js"></script>
@@ -5247,6 +5254,14 @@ Object.assign(I18N.fr,{"opsWaterfallNoDrill": "Plan avec chute (waterfall) : le 
 Object.assign(I18N.de,{"opsWaterfallNoDrill": "Waterfall-Arbeitsplatte: die senkrechte Platte wird nicht gebohrt (die 45°-Verbindung am realen Teil festlegen)."});
 Object.assign(I18N.pl,{"opsWaterfallNoDrill": "Blat z bokiem waterfall: panel pionowy nie jest wiercony (połączenie 45° do ustalenia na prawdziwej części)."});
 Object.assign(I18N.es,{"opsWaterfallNoDrill": "Encimera con cascada: el panel vertical no se taladra (la unión a 45° se define en la pieza real)."});
+/* D-260: masă cu colțuri rotunjite și picioare cilindrice */
+Object.assign(I18N.it,{"fTblR": "Raggio angoli piano (mm)", "fLegShape": "Gambe", "legSquare": "Quadrate", "legRound": "Cilindriche", "legFluted": "Cilindriche rigate", "fLegD": "Diametro gamba (mm)", "hTblRound": "Il piano resta un rettangolo in distinta e nel piano di taglio; il raggio è una nota. Lo si vede arrotondato in 3D. Con 0 il piano è quadrato.", "wTableRoundUnsup_ext": "Il raggio degli angoli non si applica alle tavole allungabili: il piano resta rettangolare.", "opsTableRoundNote": "Piano con angoli arrotondati: il pezzo si taglia rettangolare e gli angoli si raccordano dopo (fresa o levigatura). Il raggio è solo in nota, nessuna lavorazione."});
+Object.assign(I18N.ro,{"fTblR": "Rază colțuri blat (mm)", "fLegShape": "Picioare", "legSquare": "Pătrate", "legRound": "Cilindrice", "legFluted": "Cilindrice riflate", "fLegD": "Diametru picior (mm)", "hTblRound": "Blatul rămâne un dreptunghi în distinctă și în planul de tăiere; raza e o notă. În 3D se vede rotunjit. La 0 blatul e drept.", "wTableRoundUnsup_ext": "Raza colțurilor nu se aplică la mesele extensibile: blatul rămâne dreptunghiular.", "opsTableRoundNote": "Blat cu colțuri rotunjite: piesa se taie dreptunghiular, iar colțurile se rotunjesc după (freză sau șlefuire). Raza e doar notă, nicio operație."});
+Object.assign(I18N.en,{"fTblR": "Top corner radius (mm)", "fLegShape": "Legs", "legSquare": "Square", "legRound": "Cylindrical", "legFluted": "Cylindrical, fluted", "fLegD": "Leg diameter (mm)", "hTblRound": "The top stays a rectangle in the cut list and cutting plan; the radius is a note. It is shown rounded in 3D. At 0 the top is square.", "wTableRoundUnsup_ext": "Corner radius does not apply to extending tables: the top stays rectangular.", "opsTableRoundNote": "Top with rounded corners: the piece is cut rectangular and the corners are rounded afterwards (router or sanding). The radius is a note only, no machining."});
+Object.assign(I18N.fr,{"fTblR": "Rayon des angles du plateau (mm)", "fLegShape": "Pieds", "legSquare": "Carrés", "legRound": "Cylindriques", "legFluted": "Cylindriques cannelés", "fLegD": "Diamètre du pied (mm)", "hTblRound": "Le plateau reste un rectangle dans la liste et le plan de coupe ; le rayon est une note. Il s'affiche arrondi en 3D. À 0, le plateau est droit.", "wTableRoundUnsup_ext": "Le rayon des angles ne s'applique pas aux tables à rallonge : le plateau reste rectangulaire.", "opsTableRoundNote": "Plateau à angles arrondis : la pièce est coupée rectangulaire et les angles sont arrondis ensuite (défonceuse ou ponçage). Le rayon n'est qu'une note, aucun usinage."});
+Object.assign(I18N.de,{"fTblR": "Eckenradius Platte (mm)", "fLegShape": "Beine", "legSquare": "Eckig", "legRound": "Zylindrisch", "legFluted": "Zylindrisch, kanneliert", "fLegD": "Beindurchmesser (mm)", "hTblRound": "Die Platte bleibt in Stückliste und Zuschnittplan ein Rechteck; der Radius ist ein Hinweis. In 3D wird sie gerundet gezeigt. Bei 0 ist die Platte eckig.", "wTableRoundUnsup_ext": "Der Eckenradius gilt nicht für Ausziehtische: die Platte bleibt rechteckig.", "opsTableRoundNote": "Platte mit gerundeten Ecken: das Teil wird rechteckig zugeschnitten, die Ecken werden danach gerundet (Fräse oder Schleifen). Der Radius ist nur ein Hinweis, keine Bearbeitung."});
+Object.assign(I18N.pl,{"fTblR": "Promień rogów blatu (mm)", "fLegShape": "Nogi", "legSquare": "Kwadratowe", "legRound": "Walcowe", "legFluted": "Walcowe, rowkowane", "fLegD": "Średnica nogi (mm)", "hTblRound": "Blat pozostaje prostokątem w zestawieniu i planie cięcia; promień to uwaga. W 3D jest zaokrąglony. Przy 0 blat jest prosty.", "wTableRoundUnsup_ext": "Promień rogów nie dotyczy stołów rozkładanych: blat pozostaje prostokątny.", "opsTableRoundNote": "Blat z zaokrąglonymi rogami: element tnie się prostokątnie, a rogi zaokrągla się potem (frezarka lub szlifowanie). Promień to tylko uwaga, bez obróbki."});
+Object.assign(I18N.es,{"fTblR": "Radio de esquinas del tablero (mm)", "fLegShape": "Patas", "legSquare": "Cuadradas", "legRound": "Cilíndricas", "legFluted": "Cilíndricas acanaladas", "fLegD": "Diámetro de la pata (mm)", "hTblRound": "El tablero sigue siendo un rectángulo en la lista y en el plano de corte; el radio es una nota. Se ve redondeado en 3D. Con 0 el tablero es recto.", "wTableRoundUnsup_ext": "El radio de esquinas no se aplica a las mesas extensibles: el tablero sigue siendo rectangular.", "opsTableRoundNote": "Tablero con esquinas redondeadas: la pieza se corta rectangular y las esquinas se redondean después (fresadora o lijado). El radio es solo una nota, sin mecanizado."});
 Object.assign(I18N.it,{"pieceQtyBad": "Quantità non valida: serve un numero intero da 1 in su.", "setRange": "Valore fuori limiti: {f}. Controlla il campo prima di salvare."}); /* audit 18.12.2026 G-01/G-02 */
 Object.assign(I18N.ro,{"pieceQtyBad": "Cantitate invalidă: trebuie un număr întreg, minim 1.", "setRange": "Valoare în afara limitelor: {f}. Verifică câmpul înainte de salvare."}); /* audit 18.12.2026 G-01/G-02 */
 Object.assign(I18N.en,{"pieceQtyBad": "Invalid quantity: enter a whole number, 1 or more.", "setRange": "Value out of range: {f}. Check the field before saving."}); /* audit 18.12.2026 G-01/G-02 */
@@ -5996,6 +6011,7 @@ Object.assign(ACC_I18N,{"Accessorio — rotella scatola sotto letto":{ro:"Acceso
 Object.assign(ACC_I18N,{"Accessorio — guide tavolo estensibile Häfele":{ro:"Accesoriu — glisiere masă extensibilă Häfele",en:"Accessory — Häfele table extension slides",fr:"Accessoire — coulisses de table à rallonge Häfele",de:"Zubehör — Häfele Auszugstischbeschlag",pl:"Akcesorium — prowadnice stołu rozkładanego Häfele",es:"Accesorio — guías de mesa extensible Häfele"}});
 Object.assign(ACC_I18N,{"Accessorio — guida ripiano tastiera Hettich KA 3434":{ro:"Accesoriu — glisieră raft tastatură Hettich KA 3434",en:"Accessory — keyboard tray runner Hettich KA 3434",fr:"Accessoire — coulisse de tablette clavier Hettich KA 3434",de:"Zubehör — Tastaturauszug Hettich KA 3434",pl:"Akcesorium — prowadnica półki na klawiaturę Hettich KA 3434",es:"Accesorio — guía de bandeja de teclado Hettich KA 3434"},"Accessorio — passacavi Ø60":{ro:"Accesoriu — trecere cabluri Ø60",en:"Accessory — cable grommet Ø60",fr:"Accessoire — passe-câbles Ø60",de:"Zubehör — Kabeldurchlass Ø60",pl:"Akcesorium — przepust kablowy Ø60",es:"Accesorio — pasacables Ø60"}});
 Object.assign(ACC_I18N,{"Accessorio — striscia LED neon flex 6×6": {"ro": "Accesoriu — bandă LED neon flex 6×6", "en": "Accessory — LED neon flex strip 6×6", "fr": "Accessoire — ruban LED néon flex 6×6", "de": "Zubehör — LED-Neonflex-Band 6×6", "pl": "Akcesorium — taśma LED neon flex 6×6", "es": "Accesorio — tira LED neón flex 6×6"}});
+Object.assign(ACC_I18N,{"Accessorio — gamba cilindrica legno massello": {"ro": "Accesoriu — picior cilindric lemn masiv", "en": "Accessory — solid wood cylindrical leg", "fr": "Accessoire — pied cylindrique bois massif", "de": "Zubehör — zylindrisches Massivholzbein", "pl": "Akcesorium — walcowa noga z litego drewna", "es": "Accesorio — pata cilíndrica de madera maciza"}, "Accessorio — gamba cilindrica riflata legno massello": {"ro": "Accesoriu — picior cilindric riflat lemn masiv", "en": "Accessory — fluted cylindrical solid wood leg", "fr": "Accessoire — pied cylindrique cannelé bois massif", "de": "Zubehör — kanneliertes zylindrisches Massivholzbein", "pl": "Akcesorium — rowkowana walcowa noga z litego drewna", "es": "Accesorio — pata cilíndrica acanalada de madera maciza"}, "Accessorio — raggio angoli piano": {"ro": "Accesoriu — rază colțuri blat", "en": "Accessory — top corner radius", "fr": "Accessoire — rayon des angles du plateau", "de": "Zubehör — Eckenradius der Platte", "pl": "Akcesorium — promień rogów blatu", "es": "Accesorio — radio de esquinas del tablero"}});
 function matLabelUI(label){
   const L=(typeof state!=="undefined"&&state&&state.lang)||"it";
   const a=ACC_I18N[label]; if(a) return a[L]||label;
@@ -11465,7 +11481,19 @@ function buildModuleCore(cfg){
     return {pieces,boxes};
   }
   if(cfg.type==="tavolo"){
-    const L=cfg.L,H=cfg.H,P=cfg.P,t=structTh(cfg), g=70, ins=60;
+    /* D-260 (ebanist-table.js): colțuri rotunjite (`tableR`) și picior cilindric neted / riflat (`legShape`, `legD`). Blatul rămâne în distinctă dreptunghiul L×P,
+       raza e un rând-accesoriu; piciorul stă în același pătrat g×g, în aceleași poziții. Fără câmpurile astea nimic nu se schimbă (g = 70, picior pătrat). */
+    const TBR=(typeof EBTable==="object"&&EBTable)?EBTable:null;
+    const legShape=TBR?TBR.shapeOf(cfg):"", legD=legShape?TBR.legDOf(cfg):70;
+    const L=cfg.L,H=cfg.H,P=cfg.P,t=structTh(cfg), g=legShape?legD:70, ins=60;
+    const tbWarn={};
+    let tR=TBR?TBR.rOf(cfg):0;
+    if(tR>0&&cfg.tableExt){ tbWarn.tableRoundUnsupported="ext"; tR=0; }
+    if(tR>0){
+      const fe=TBR.fit(L,P,tR,ins,g,!!legShape);
+      if(fe) throw new Error(fe.k==="radius"?`Masă: raza colțurilor de ${Math.round(tR)} mm depășește jumătatea laturii mici (maximum ${Math.floor(fe.max)} mm)`
+        :`Masă: la raza de ${Math.round(tR)} mm picioarele ies din blat (maximum ${Math.floor(fe.max)} mm cu picioarele la ${ins} mm de margine)`);
+    }
     const pieces=[],boxes=[];
     const add=(el,lu,la,pz,bo,mat,role)=>{ if(!(pz>0&&lu>0&&la>0)) return;
       if(bo&&!mat&&!takesEdge(cfg,el,role)) bo="";          // materiale che non si borda
@@ -11488,7 +11516,10 @@ function buildModuleCore(cfg){
     if(L-2*(ins+g)-20<=0||P-2*(ins+g)-20<=0) throw new Error("Masă: prea mică ("+Math.round(L)+"×"+Math.round(P)+" mm): picioarele de "+g+" mm și zargile nu încap; minim "+(2*(ins+g)+21)+" mm pe fiecare latură");
     add("Traversa telaio",L-2*(ins+g)-20,80,2,"1L",null,"traversa");
     add("Traversa telaio corta",P-2*(ins+g)-20,80,2,"1L",null,"traversa");
-    add("Gamba legno 70×70",H-t,70,4,"","Accessorio — gamba legno massello 70×70","accessorio");
+    if(legShape) add(legShape==="fluted"?"Gamba cilindrica riflata":"Gamba cilindrica",H-t,g,4,"",legShape==="fluted"?"Accessorio — gamba cilindrica riflata legno massello":"Accessorio — gamba cilindrica legno massello","accessorio");
+    else add("Gamba legno 70×70",H-t,70,4,"","Accessorio — gamba legno massello 70×70","accessorio");
+    /* raza colțurilor: informație de execuție (rând-accesoriu, 4 colțuri R×R); blatul de mai sus rămâne dreptunghiul de tăiat */
+    if(tR>0) add("Raggio angoli",tR,tR,4,"","Accessorio — raggio angoli piano","accessorio");
     if(tx) add("Guide tavolo estensibile Häfele "+tx.art,tx.nl,40,1,"","Accessorio — guide tavolo estensibile Häfele","accessorio");
     /* Il 3D disegna QUELLO CHE C'E IN DISTINTA: le traverse sono 20 mm piu
        corte della luce fra le gambe (10 per capo, lo spazio della piastra
@@ -11498,15 +11529,19 @@ function buildModuleCore(cfg){
     let pk=0; const B=(o,role,sub)=>{ o.kind="p"; o.role=role; o.pk=++pk; if(sub) o.sub=sub; boxes.push(o); };
     if(tx){ const ex={id:cfg.tableExt,nl:tx.nl,ang:tx.ang,leaf:tx.leaf,open:tx.open};
       B({x0:0,x1:L/2,y0:H-t,y1:H,z0:0,z1:P,tbl:ex},"cielo"); B({x0:L/2,x1:L,y0:H-t,y1:H,z0:0,z1:P,tbl:ex},"cielo");
-    }else B({x0:0,x1:L,y0:H-t,y1:H,z0:0,z1:P},"cielo");
-    for(const [gx,gz] of [[ins,ins],[L-ins-g,ins],[ins,P-ins-g],[L-ins-g,P-ins-g]])
-      B({x0:gx,x1:gx+g,y0:0,y1:H-t,z0:gz,z1:gz+g},"gamba");
+    }else if(tR>0) B({x0:0,x1:L,y0:H-t,y1:H,z0:0,z1:P,pc:TBR.topPoly(L,P,tR),rr:tR},"cielo");   /* 3D rotunjit; `rr` = piesa se taie dreaptă (ops) */
+    else B({x0:0,x1:L,y0:H-t,y1:H,z0:0,z1:P},"cielo");
+    for(const [gx,gz] of [[ins,ins],[L-ins-g,ins],[ins,P-ins-g],[L-ins-g,P-ins-g]]){
+      const lb={x0:gx,x1:gx+g,y0:0,y1:H-t,z0:gz,z1:gz+g};
+      if(legShape) lb.pc=TBR.legPoly(gx+g/2,gz+g/2,g,legShape==="fluted");
+      B(lb,"gamba");
+    }
     const rl=L-2*(ins+g)-20, rs=P-2*(ins+g)-20, rt=t, zc=ins+g/2;
     B({x0:(L-rl)/2,x1:(L+rl)/2,y0:H-t-80,y1:H-t,z0:zc-rt/2,z1:zc+rt/2},"traversa");
     B({x0:(L-rl)/2,x1:(L+rl)/2,y0:H-t-80,y1:H-t,z0:P-zc-rt/2,z1:P-zc+rt/2},"traversa");
     B({x0:zc-rt/2,x1:zc+rt/2,y0:H-t-80,y1:H-t,z0:(P-rs)/2,z1:(P+rs)/2},"traversa");
     B({x0:L-zc-rt/2,x1:L-zc+rt/2,y0:H-t-80,y1:H-t,z0:(P-rs)/2,z1:(P+rs)/2},"traversa");
-    return {pieces,boxes};
+    return Object.keys(tbWarn).length?{pieces,boxes,warn:tbWarn}:{pieces,boxes};
   }
   if(cfg.type==="letto"){
     const L=cfg.L,H=cfg.H,P=cfg.P,t=structTh(cfg), sh=300, sy=150;
@@ -12457,6 +12492,12 @@ Object.assign(EL_I18N.fr,{"Blat cascadă": "Chute de plan (waterfall)"});
 Object.assign(EL_I18N.de,{"Blat cascadă": "Wangenplatte (Waterfall)"});
 Object.assign(EL_I18N.pl,{"Blat cascadă": "Bok blatu (waterfall)"});
 Object.assign(EL_I18N.es,{"Blat cascadă": "Lateral en cascada"});
+Object.assign(EL_I18N.ro,{"Gamba cilindrica": "Picior cilindric", "Gamba cilindrica riflata": "Picior cilindric riflat", "Raggio angoli": "Rază colțuri"});
+Object.assign(EL_I18N.en,{"Gamba cilindrica": "Cylindrical leg", "Gamba cilindrica riflata": "Fluted cylindrical leg", "Raggio angoli": "Corner radius"});
+Object.assign(EL_I18N.fr,{"Gamba cilindrica": "Pied cylindrique", "Gamba cilindrica riflata": "Pied cylindrique cannelé", "Raggio angoli": "Rayon des angles"});
+Object.assign(EL_I18N.de,{"Gamba cilindrica": "Zylinderbein", "Gamba cilindrica riflata": "Zylinderbein kanneliert", "Raggio angoli": "Eckenradius"});
+Object.assign(EL_I18N.pl,{"Gamba cilindrica": "Noga walcowa", "Gamba cilindrica riflata": "Noga walcowa rowkowana", "Raggio angoli": "Promień rogów"});
+Object.assign(EL_I18N.es,{"Gamba cilindrica": "Pata cilíndrica", "Gamba cilindrica riflata": "Pata cilíndrica acanalada", "Raggio angoli": "Radio de esquinas"});
 /* D-230: nomi dei pezzi dell'esempio Scrivania/Libreria, nella lingua scelta */
 Object.assign(EL_I18N.ro,{"Cassettiera Scrivania": "Cutie cu sertare birou", "Libreria": "Bibliotecă", "Pannello Top/Mensola": "Panou blat/raft", "Piano Scrivania": "Blat birou", "Piede laterale scrivania": "Picior lateral birou"});
 Object.assign(EL_I18N.en,{"Cassettiera Scrivania": "Desk drawer unit", "Libreria": "Bookcase", "Pannello Top/Mensola": "Top/shelf panel", "Piano Scrivania": "Desk top", "Piede laterale scrivania": "Desk side leg"});
@@ -13647,6 +13688,7 @@ function deskRows(){
   $("rowDeskKb").style.display=d?"":"none"; $("rowDeskCab").style.display=d?"":"none";
   $("rowDeskKbW").style.display=d&&$("bDeskKb").value?"":"none";
   $("rowTblExt").style.display=$("bTipo").value==="tavolo"?"":"none";
+  $("rowTblRound").style.display=$("bTipo").value==="tavolo"?"":"none"; $("rowLegD").style.display=$("bTipo").value==="tavolo"&&$("bLegShape").value?"":"none";
   $("rowDeskRet").style.display=d?"":"none"; $("rowDeskRetN").style.display=d&&$("bDeskRet").value?"":"none"; $("rowDeskRetLeg").style.display=d&&$("bDeskRet").value?"":"none";
   $("rowDeskShelf").style.display=d?"":"none";
   $("rowDeskDm").style.display=d?"":"none"; $("rowDeskModH").style.display=d&&$("bDeskMod").value?"":"none";
@@ -13684,9 +13726,17 @@ function wineFromForm(cfg){
   if(c>0&&r>0){ cfg.wineCols=c; cfg.wineRows=r; } else { delete cfg.wineCols; delete cfg.wineRows; }
   return cfg;
 }
+function tableFromForm(cfg){
+  const r=$("bTblR"), sh=$("bLegShape"), d=$("bLegD"); if(!r||!sh||!d||typeof EBTable!=="object"||!EBTable) return cfg;
+  const tav=$("bTipo").value==="tavolo";
+  const R=tav?EBTable.rOf({tableR:r.value}):0, S=tav?EBTable.shapeOf({legShape:sh.value}):"";
+  if(R>0) cfg.tableR=R; else delete cfg.tableR;
+  if(S){ cfg.legShape=S; const D=parseInt(d.value,10); if(D>0) cfg.legD=D; else delete cfg.legD; } else { delete cfg.legShape; delete cfg.legD; }
+  return cfg;
+}
 function cfgFromForm(){
   const v=(id,def)=>{const n=parseInt($(id).value,10);return isFinite(n)&&n>=0?n:def;};
-  return glassFromForm(wineFromForm(tiltFromForm({name:$("bName").value.trim(), type:$("bTipo").value,
+  return tableFromForm(glassFromForm(wineFromForm(tiltFromForm({name:$("bName").value.trim(), type:$("bTipo").value,
     L:Math.max(100,v("bL",800)), L2:Math.max(300,v("bL2",900)),
     H:(()=>{ const sl=slopeFromForm(); return sl&&sl.h0>0&&sl.h1>0?Math.max(sl.h0,sl.h1):Math.max(100,v("bH",720)); })(),
     P:$("bTipo").value==="contur"?contDepth():(["lambriu","boiserie"].includes($("bTipo").value)?lamDepth():Math.max(100,v("bP",500))),
@@ -13767,7 +13817,7 @@ function cfgFromForm(){
        assolute, il modo dello schienale, gli arretramenti. Senza questa riga
        il primo tocco su un campo qualunque le cancellava in silenzio. */
     ...($("bTipo").value==="contur"?contCfg():{}),
-    ...cfgCarry(buildCfg)})));
+    ...cfgCarry(buildCfg)}))));
 }
 /* grosimea piesei cu contur = materialul corpului (informativ, ca adâncimea lambriului) */
 function contDepth(){ const m=matById($("bMatBody").value); return Math.max(1,m&&+m.th>0?+m.th:0); }
@@ -13797,7 +13847,7 @@ function contSync(redraw){
   contStore(); renderContParts();
   if(redraw) drawPreview();
 }
-const CFG_CARRY=LAYOUT_KEYS.concat(FIT_KEYS,["backMode","geom","edgeSeal","mirror","edgeOv","flute","fluteW","fluteP","shelfTilt","shelfLip","wineCols","wineRows","shelfMat"]);
+const CFG_CARRY=LAYOUT_KEYS.concat(FIT_KEYS,["backMode","geom","edgeSeal","mirror","edgeOv","flute","fluteW","fluteP","shelfTilt","shelfLip","wineCols","wineRows","shelfMat","tableR","legShape","legD"]);
 function cfgCarry(src){
   const o={}; if(!src) return o;
   CFG_CARRY.forEach(k=>{ const v=src[k];
@@ -13868,6 +13918,7 @@ function syncBuildForm(){
   renderDrawUI(buildCfg.drawerSys||"legno",buildCfg.drawerH||"");
   $("bBack").value=buildCfg.back?1:0; $("bHang").value=buildCfg.hang?1:0;
   $("bStepH").value=buildCfg.stepH||""; $("bStepP").value=buildCfg.stepP||"";
+  $("bTblR").value=buildCfg.tableR>0?buildCfg.tableR:""; $("bLegShape").value=["round","fluted"].includes(buildCfg.legShape)?buildCfg.legShape:""; $("bLegD").value=buildCfg.legD>0?buildCfg.legD:"";
   $("bWineCols").value=buildCfg.wineCols>0&&buildCfg.wineRows>0?buildCfg.wineCols:""; $("bWineRows").value=buildCfg.wineCols>0&&buildCfg.wineRows>0?buildCfg.wineRows:"";
   buildObst=buildCfg.obstacles||[];
   buildSecMode=buildCfg.secMode||null; buildSecDrawers=buildCfg.secDrawers||null; buildSecDrawerH=buildCfg.secDrawerH||null; buildSecDrawerNL=buildCfg.secDrawerNL||null; buildSecPull=buildCfg.secPull||null; buildDoorHinge=buildCfg.doorHinge||null;
@@ -14568,6 +14619,7 @@ function drawPreview(){
   if(wn.slope) notes.push(t("wSlope").replace("{a}",wn.slope.deg));
   /* raft înclinat (D-256): se spune, nu se mută nimic */
   if(wn.shelfGlassUnsupported) notes.push("⚠︎ "+t("wGlassUnsup_"+wn.shelfGlassUnsupported));
+  if(wn.tableRoundUnsupported) notes.push("⚠︎ "+t("wTableRoundUnsup_"+wn.tableRoundUnsupported));
   if(wn.wineRackUnsupported) notes.push("⚠︎ "+t("wWineUnsup_"+wn.wineRackUnsupported));
   if(wn.shelfTiltUnsupported) notes.push("⚠︎ "+t("wTiltUnsup_"+wn.shelfTiltUnsupported));
   if(wn.shelfTiltClear) notes.push("⚠︎ "+t("wTiltClear").replace("{n}",wn.shelfTiltClear.n).replace("{have}",wn.shelfTiltClear.have).replace("{need}",wn.shelfTiltClear.need));
@@ -14852,7 +14904,7 @@ function renderBuild(){
   [60,350].forEach(ms=>setTimeout(()=>{ if(currentView!=="build") return; try{ if(gl3dOn()) window.GL3D.resize(); drawPreview(); }catch(e){} },ms));
   if(!buildFormReady){
     syncBuildForm();
-    ["bName","bTipo","bL","bL2","bH","bP","bAngL","bAngR","bMatBody","bMatFront","bMatBack","bPlinth","bTram","bShelves","bDrawers","bDoors","bBack","bHang","bFront","bSupport","bHandles","bShelfT","bBoxes","bCorner","bCornerKind","bHangGap","bShelfEven","bShelfStep","bShelfTilt","bShelfLip","bWineCols","bWineRows","bShelfMat","bBow","bRc","bOpen","bOpenDoor","bOpenDr","bLiftUp","bDeskKb","bDeskKbW","bDeskCab","bDeskPed","bDeskPedW","bDeskPedDr","bTblExt","bDeskRet","bDeskRetLeg","bDeskRetL","bDeskRetW","bDeskShelf","bDeskShelfY","bDeskDrw","bDeskMod","bDeskModH","bBedDay","bBedFootH","bBedStor","bBedFrame","bBedMat","bBedFrameKg","bBedBox","bBedBoxN",
+    ["bName","bTipo","bL","bL2","bH","bP","bAngL","bAngR","bMatBody","bMatFront","bMatBack","bPlinth","bTram","bShelves","bDrawers","bDoors","bBack","bHang","bFront","bSupport","bHandles","bShelfT","bBoxes","bCorner","bCornerKind","bHangGap","bShelfEven","bShelfStep","bShelfTilt","bShelfLip","bWineCols","bWineRows","bShelfMat","bBow","bRc","bOpen","bOpenDoor","bOpenDr","bLiftUp","bDeskKb","bDeskKbW","bDeskCab","bDeskPed","bDeskPedW","bDeskPedDr","bTblExt","bTblR","bLegShape","bLegD","bDeskRet","bDeskRetLeg","bDeskRetL","bDeskRetW","bDeskShelf","bDeskShelfY","bDeskDrw","bDeskMod","bDeskModH","bBedDay","bBedFootH","bBedStor","bBedFrame","bBedMat","bBedFrameKg","bBedBox","bBedBoxN",
      "bDrawSys","bDrawDist","bDrawFH","bDrawZone","bDrawH","bDrawInset","bDrawPos","bStepH","bStepP"]
       .forEach(id=>{ $(id).addEventListener("input",drawPreview); $(id).addEventListener("change",drawPreview); });
     /* il pannello cassetti si ridisegna prima dell'anteprima: cambiando sistema
@@ -15441,7 +15493,7 @@ function opsAllOf(cfg){
 function mm1(v){ const n=Number(v); return Number.isFinite(n)?Math.round(n*10)/10:v; }
 function shelfHingeOf(cfg){ return opsAllOf(cfg).filter(w=>w.k==="opsShelfVsHinge"&&w.blocking); }
 /* restul avertismentelor motorului de găurire (neblocante): fiecare cheie o dată, cu text în limba aplicației */
-const OPS_NOTES=["opsKekuNarrow","opsDrawMoreNoHoles","opsBedFit","opsBandSeg","opsHingeNoGeom","opsNoHingePanel","opsPinMoved","opsSlope","opsCurved","opsAwThin","opsHingeTB","opsKekuNoPanel","opsNoRailPanel","opsHandleFit","opsRazaSmall","opsRazaBig","opsRazaGrip","opsTiltNoDrill","opsWineNoDrill","opsGlassNoDrill","opsWaterfallNoDrill"];
+const OPS_NOTES=["opsTableRoundNote","opsKekuNarrow","opsDrawMoreNoHoles","opsBedFit","opsBandSeg","opsHingeNoGeom","opsNoHingePanel","opsPinMoved","opsSlope","opsCurved","opsAwThin","opsHingeTB","opsKekuNoPanel","opsNoRailPanel","opsHandleFit","opsRazaSmall","opsRazaBig","opsRazaGrip","opsTiltNoDrill","opsWineNoDrill","opsGlassNoDrill","opsWaterfallNoDrill"];
 if(window.EBOpen) EBOpen.OPS_NOTES.forEach(k=>OPS_NOTES.push(k));
 if(typeof HINGES_MORE_OPS_KEYS!=="undefined") OPS_NOTES.push(...HINGES_MORE_OPS_KEYS);
 /* textul unui avertisment al găuririi, cu {tb} și valorile verificărilor balamalelor ({v} {lo} {hi} {n}) */
@@ -22398,7 +22450,7 @@ const AI_SPEECH_LANG={it:"it-IT",ro:"ro-RO",en:"en-GB",fr:"fr-FR",de:"de-DE",pl:
    entra in AI_ENUM nello stesso commit in cui entra nell'interfaccia. */
 const AI_ENUM={
   type:["standard","angolare","scorrevole","scrivania","tavolo","letto","tondo","raccordato","lambriu","boiserie","contur"], lamDir:["v","o"], cShape:["rect","round","arch","scoop"], cOri:["v","o"],
-  led:["top","manual"], shelfMat:["vetro_chiaro_8","vetro_fume_8"],
+  led:["top","manual"], shelfMat:["vetro_chiaro_8","vetro_fume_8"], legShape:["round","fluted"],
   front:["piena","vetro","shaker","curvo"], support:["zoccolo","piedini","cadru","sospeso"],
   handles:["maniglia","push","gola","raza"], razaCorner:["auto","top","bottom","both"], shelfType:["mobile","fisso"], top:["plin","traverse","none"],
   corner:["sx","dx"], cornerKind:["int","ext"],
@@ -22552,6 +22604,9 @@ function aiSchema(mode){
         shelfMat:{type:"string",enum:AI_ENUM.shelfMat,description:"Glass shelves for a display cabinet (front=\"vetro\"): vetro_chiaro_8 = clear 8 mm tempered glass, vetro_fume_8 = smoked. The shelves at the same heights become glass on pins (ordered from the glazier, no edge banding, no drilling). Not with fixed or tilted shelves, slanted walls, absolute dimensions or another front (ignored with a warning). Omit for panel shelves."},
         wineCols:{type:"integer",minimum:0,maximum:12,description:"Wine rack: bottles per row (columns). Needs wineRows too; 0 = no wine rack. A grid of lying bottles (80 mm + clearance per cell) at the bottom of the interior; the shelves sit above it. A grid that does not fit is an error. Not with several sections, drawers, hanging rails, slanted walls, absolute dimensions or a sloped top (ignored with a warning)."},
         wineRows:{type:"integer",minimum:0,maximum:8,description:"Wine rack: number of rows of bottles. Needs wineCols too."},
+        tableR:{type:"integer",minimum:0,maximum:1000,description:"Table (type tavolo) only: corner radius of the top in mm (0 = square corners, at most half the short side). The top stays a rectangle in the cut list; the radius is a note. Ignored for extending tables."},
+        legShape:{type:"string",enum:["round","fluted"],description:"Table (type tavolo) only: cylindrical legs (round) or cylindrical fluted legs (fluted). Absent = square legs."},
+        legD:{type:"integer",minimum:40,maximum:120,description:"Table only, with legShape: leg diameter in mm (default 70)."},
         bow:{type:"integer",minimum:0,maximum:200,description:"Curved door camber (mm), only with front=\"curvo\". The cut list gets the developed length, not the chord."},
         rcorner:{type:"integer",minimum:10,maximum:400,description:"Corner radius (mm), only with type=\"raccordato\"."},
         ...((typeof EBLiftFit==="object"&&EBLiftFit&&EBLiftFit.list)?{lift:{type:"string",enum:EBLiftFit.list().map(x=>x.key),description:"Lift mechanism for a door that opens UPWARD (flap door), only on type=\"standard\": the system id (Blum AVENTOS HK-XS / HK-S / HK top / HF top / HL top / HS top, Hettich Lift Advanced, Häfele Free flap / swing / space / fold / up). The door row becomes a flap door without hinges. Omit for normal hinged doors."}}:{}),
@@ -22652,7 +22707,7 @@ function aiContext(mode){
     const c=cfgFromForm(), keep={};
     ["name","type","L","L2","H","P","matBody","matFront","matBack","plinth","tram","shelves","drawers",
      "doors","back","hang","boxes","front","support","handles","shelfType","corner","cornerKind","top","topRailW","golaH","golaC","golaType","razaR","razaCorner",
-     "angL","angR","hangGap","shelfEven","shelfStep","shelfTilt","shelfLip","wineCols","wineRows","shelfMat","secMode","secDrawers","secDrawerH","secDrawerNL","secPull",
+     "angL","angR","hangGap","shelfEven","shelfStep","shelfTilt","shelfLip","wineCols","wineRows","tableR","legShape","legD","shelfMat","secMode","secDrawers","secDrawerH","secDrawerNL","secPull",
      "drawerSys","drawerDist","drawerFH","drawerZone","drawerH","drawerInset","drawerPos",
      "backMode","partitions","fronts","depthProfile","customCuts","drawerBlocks","backCols","backCutouts","backRails","fillers"].forEach(k=>{ if(c[k]!=null) keep[k]=c[k]; });
     if(c.geom&&c.geom.setback_ripiano!=null) keep.shelfSetback=c.geom.setback_ripiano;
@@ -22702,14 +22757,14 @@ async function aiCall(mode,text,imgs){
 const AI_CFG_INT={L:[100,6000],L2:[300,6000],H:[100,3500],P:[100,1200],plinth:[0,400],tram:[0,MAX_TRAM],
   shelves:[0,10],drawers:[0,8],doors:[0,MAX_DOORS],back:[0,1],hang:[0,1],boxes:[0,1],shelfEven:[0,1],
   shelfStep:[60,900],hangGap:[0,3000],drawerFH:[60,900],drawerZone:[0,3000],drawerInset:[0,200],
-  bow:[0,200],frameW:[45,120],shelfTilt:[0,30],shelfLip:[0,60],wineCols:[0,12],wineRows:[0,8],mirror:[0,1],flute:[0,1],fluteW:[3,40],fluteP:[10,200],ledLen:[1,20000],rcorner:[10,400],rOpen:[0,800],rDoor:[0,1],liftUpper:[0,1500],rDrawers:[0,8],lamW:[10,300],lamGap:[0,200],rfW:[20,200],rfTarget:[100,1500],rfRows:[1,8],wall2:[0,1],rfInset:[0,1],cR:[0,2000],cRise:[0,2000],cPz:[1,20],cEdge:[0,1],topRailW:[30,400],golaH:[5,200],golaC:[5,200],razaR:[10,300]};
+  bow:[0,200],frameW:[45,120],shelfTilt:[0,30],shelfLip:[0,60],wineCols:[0,12],wineRows:[0,8],tableR:[0,1000],legD:[40,120],mirror:[0,1],flute:[0,1],fluteW:[3,40],fluteP:[10,200],ledLen:[1,20000],rcorner:[10,400],rOpen:[0,800],rDoor:[0,1],liftUpper:[0,1500],rDrawers:[0,8],lamW:[10,300],lamGap:[0,200],rfW:[20,200],rfTarget:[100,1500],rfRows:[1,8],wall2:[0,1],rfInset:[0,1],cR:[0,2000],cRise:[0,2000],cPz:[1,20],cEdge:[0,1],topRailW:[30,400],golaH:[5,200],golaC:[5,200],razaR:[10,300]};
 function aiInt(v,lo,hi){ const n=Math.round(parseFloat(v)); return isFinite(n)?Math.max(lo,Math.min(hi,n)):null; }
 function aiNormCfg(raw,warn){
   const out={};
   if(!raw||typeof raw!=="object") return out;
   for(const k in AI_CFG_INT){ if(raw[k]==null) continue;
     const v=aiInt(raw[k],AI_CFG_INT[k][0],AI_CFG_INT[k][1]); if(v!=null) out[k]=v; }
-  for(const k of ["led","type","front","support","handles","razaCorner","shelfType","corner","cornerKind","drawerSys","drawerDist","drawerPos","top","lamDir","cShape","cOri","shelfMat"]){
+  for(const k of ["led","type","front","support","handles","razaCorner","shelfType","corner","cornerKind","drawerSys","drawerDist","drawerPos","top","lamDir","cShape","cOri","shelfMat","legShape"]){
     if(raw[k]==null) continue;
     if(AI_ENUM[k].indexOf(raw[k])>=0) out[k]=raw[k]; else warn.push(`${k}: "${raw[k]}" ?`); }
   if(typeof raw.cHoles==="string"){ const r=EBContour.parseHoles(raw.cHoles); if(r.ok) out.cHoles=raw.cHoles.slice(0,2000); else warn.push("cHoles: ?"); }
@@ -23014,7 +23069,7 @@ function aiLbl(k){
     shelves:t("fShelvesSec"),drawers:t("fDrawersSec"),doors:t("fDoorsN"),back:t("fBack"),hang:t("fHang"),
     front:t("fFront"),support:t("fSupport"),handles:t("fHandles"),shelfType:t("fShelfT"),type:t("fType"),top:t("fTop"),topRailW:t("fTopRail"),golaH:t("fGolaH"),golaC:t("fGolaC"),razaR:t("fRazaR"),razaCorner:t("fRazaCorner"),
     matBody:t("matBody"),matFront:t("matFront"),matBack:t("matBack"),angL:t("fAngL"),angR:t("fAngR"),
-    hangGap:t("fHangGap"),shelfEven:t("fShelfEven"),shelfStep:t("fShelfStep"),shelfTilt:t("fShelfTilt"),shelfLip:t("fShelfLip"),wineCols:t("fWineCols"),wineRows:t("fWineRows"),shelfMat:t("fShelfMat"),secMode:t("fSections"),
+    hangGap:t("fHangGap"),shelfEven:t("fShelfEven"),shelfStep:t("fShelfStep"),shelfTilt:t("fShelfTilt"),shelfLip:t("fShelfLip"),wineCols:t("fWineCols"),wineRows:t("fWineRows"),tableR:t("fTblR"),legShape:t("fLegShape"),legD:t("fLegD"),shelfMat:t("fShelfMat"),secMode:t("fSections"),
     boxes:t("fBoxes"),corner:t("fCorner"),cornerKind:t("fCornerKind"),name:t("fModule"),
     bow:t("fBow"),rcorner:t("fRcorner"),rOpen:t("fRopenDeg"),rDoor:t("fRdoor"),lift:t("fLift"),liftUpper:t("fLiftUp"),rDrawers:t("fRdrawers"),lamW:t("fLamW"),lamGap:t("fLamGap"),lamDir:t("fLamDir"),lamCuts:t("fLamCuts"),wall2:t("fWall2"),rfInset:t("fRfInset"),cShape:t("fContShape"),cR:t("fContR"),cRise:t("fContRise"),cOri:t("fContOri"),cPz:t("fContPz"),cEdge:t("fContEdge"),cHoles:t("fContHoles"),cGrooves:t("fContGrooves"),rfW:t("fRfW"),rfTarget:t("fRfT"),rfRows:t("fRfRows"),
     partitions:elName("Setto")+" / "+elName("Ripiano"),fronts:elName("Anta"),depthProfile:t("fDepth")+" ↕",
@@ -23914,12 +23969,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.166.0"; /* APP_VER-MARKER */
+const APP_VER="5.167.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v376";
+const SW_CACHE="ebanist-v377";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
