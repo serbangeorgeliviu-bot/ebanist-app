@@ -3,6 +3,19 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.166.0 — 20 decembrie 2026
+
+**Blat cu laterale în cascadă (waterfall) și surplus pentru scaune, D-259.** În cardul «Blat» din Releveu: «Cascadă (laterale verticale)» (`wt.waterfall` = `sx` | `dx` | `both`) și «Surplus pentru scaune (mm)» (`wt.overhang`, latura `wt.overhangSide` = `back` implicit | `front`). Pentru Setul 4 (bucătărie cu insulă, blat de travertin).
+- `ebanist-worktop.js` (pur): la capătul liber al lanțului de blat (`sx` = începutul primului segment, `dx` = sfârșitul ultimului) un panou vertical de aceeași grosime, mitrat la 45° cu placa, de la pardoseală. Panoul stă **în afara corpului**: placa se lungește cu grosimea lui (fața exterioară a panoului în plan cu capătul plăcii); nu are loc pe perete = **eroare** cu cotele, nu piesă mutată. Capătul cu cascadă nu are cant.
+- Surplusul: în spate mută începutul plăcii spre perete și adâncește placa (nu are loc = eroare), în față adâncește placa; peste `WORKTOP_DEFAULTS.overhang.max` = 300 mm (**estimare**, `verificat:false`) = avertisment «fără console». Cu oricare din ele blatul ține cont de distanța corpului față de perete (insulă): segmentul poartă `off`, adâncimea nu mai include acea distanță.
+- Distinta: panoul = rând «Blat cascadă» (rol `blat`, lungime = înălțimea corpului + grosimea plăcii, adică muchia lungă a mitrei, adâncimea plăcii, `bevel:{top:45}`), placa își poartă `bevel:{start|end:45}` ca date, fără să-și schimbe cotele. Grosimea vine din materialul blatului (D-41).
+- 3D: panoul = o cutie de la pardoseală până sub placă, grosimea pe x (mitra nu se desenează). Găurire: **nu se generează**; avertisment `opsWaterfallNoDrill`.
+- Fără `waterfall`/`overhang` rezultatul funcției și piesele blatului sunt cele de dinainte (hash pe șase intrări, calculat pe 5.165.0); blatul existent rămâne «la zi» (amprenta nu se schimbă).
+- Texte în 7 limbi (`ebanist-kitchen-i18n.js`, `I18N`, `EL_I18N`, Noutăți).
+- Test: `node --test waterfall.test.js`.
+
+---
+
 ## 5.165.0 — 20 decembrie 2026
 
 **Rafturi de sticlă în vitrine, D-258.** În dialogul corpului, la ușile ramă + sticlă (`front:"vetro"`), «Rafturi din sticlă» (`cfg.shelfMat` = `vetro_chiaro_8` | `vetro_fume_8`): aceleași rafturi, la **aceleași înălțimi**, devin sticlă pe pini.

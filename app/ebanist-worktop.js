@@ -17,6 +17,14 @@
    `verificat:false`: se iau din dima și din șuruburile folosite în atelier,
    nu din cod.
 
+   CASCADA (waterfall, D-259) și SURPLUSUL (overhang): `spec.waterfall` = "sx" | "dx" | "both" pune, la capătul liber al blatului (începutul
+   primului segment = sx, sfârșitul ultimului = dx), un panou vertical de aceeași grosime, mitrat la 45° cu placa, până la pardoseală. Panoul
+   stă ÎN AFARA corpului: placa se lungește cu grosimea lui (fața exterioară a panoului e în plan cu capătul plăcii); dacă nu are loc pe
+   perete, eroare, nu piesă mutată. `spec.overhang` (mm) + `spec.overhangSide` ("back" implicit | "front") lărgește placa pentru scaune;
+   peste `WORKTOP_DEFAULTS.overhang.max` (estimare, `verificat:false`) = avertisment «fără console». Cu oricare din ele, blatul ține cont de
+   distanța corpului față de perete (`mods[].off`, insulă): placa începe la cel mai mic `off` (minus surplusul din spate). Fără ele
+   rezultatul e cel de dinainte, cu aceleași chei.
+
    Convenții (aceleași ca la corpuri):
      - milimetri, precizie deplină, rotunjire la 0,1 mm doar la ieșire;
      - pe perete, x se măsoară de la colțul de început al peretelui (ca
@@ -52,7 +60,12 @@ var WORKTOP_DEFAULTS = {
     mid_over: 800      // peste această lungime a îmbinării, se adaugă unul la mijloc
   },
   mitre_depth_tol: 1,  // mm: adâncimile celor două piese la o îmbinare la 45°
-  mitre_cut_margin: 30 // un decupaj nu se apropie mai mult de linia tăieturii înclinate, mm
+  mitre_cut_margin: 30, // un decupaj nu se apropie mai mult de linia tăieturii înclinate, mm
+  /* surplusul pentru scaune (D-259): cât poate ieși placa fără console. ESTIMARE: depinde de material, grosime și sprijin; se verifică pe
+     fișa materialului și pe piatră cu producătorul. verificat:false — doar avertisment, nu blochează. */
+  overhang: { max: 300, est: true, verificat: false },
+  /* cascada (D-259): mitra de 45° între placă și panou. Nu are alte cote; grosimea panoului e a plăcii. */
+  waterfall: { mitre: 45, verificat: false }
 };
 
 var KINDS = ["sink", "hob", "other"];
@@ -98,14 +111,39 @@ function deriveWorktop(spec, walls, mods, opts) {
   var ovF = num(spec.ovF, D.ov_front), ovS = num(spec.ovS, D.ov_side);
   if (!(ovF >= 0) || !(ovS >= 0)) { errors.push({ k: "wtOverhangNeg" }); return out; }
 
-  /* adâncimea fiecărui segment: cel mai ieșit front, plus depășirea */
+  /* cascada și surplusul (D-259): numai când sunt cerute; altfel nimic din ce urmează nu se atinge */
+  var wfMode = spec.waterfall, wfSx = wfMode === "sx" || wfMode === "both", wfDx = wfMode === "dx" || wfMode === "both";
+  var ovh = num(spec.overhang, 0), ovhSide = spec.overhangSide === "front" ? "front" : "back", thW = num(spec.th, 0);
+  if (!(ovh >= 0)) { errors.push({ k: "wtOverhangNeg" }); return out; }
+  var offAware = wfSx || wfDx || ovh > 0;
+  if ((wfSx || wfDx) && !(thW > 0)) { errors.push({ k: "wtNoMat" }); return out; }
+
+  /* adâncimea fiecărui segment: cel mai ieșit front, plus depășirea; în modul cu cascadă/surplus, de la `off` (distanța corpului față de perete) */
   order.forEach(function (g) {
-    g.depth = 0;
+    g.depth = 0; g.off = 0;
     g.mods.forEach(function (m) { g.depth = Math.max(g.depth, num(m.front, 0)); });
+    if (offAware) {
+      var offs = g.mods.map(function (m) { return num(m.off, 0); });
+      g.off = Math.min.apply(null, offs);
+      if (Math.max.apply(null, offs) - g.off > 5) warnings.push({ k: "wtOffsets", wall: g.wall.i + 1 });
+      g.depth -= g.off;
+    }
     g.depth += ovF;
+    if (ovh > 0) {
+      if (ovhSide === "front") g.depth += ovh;
+      else {
+        if (g.off - ovh < -0.01) { errors.push({ k: "wtOverhangNoRoom", wall: g.wall.i + 1, have: r1(g.off), need: r1(ovh) }); return; }
+        g.off -= ovh; g.depth += ovh;
+      }
+    }
     g.x0 = Math.min.apply(null, g.mods.map(function (m) { return m.x0; }));
     g.x1 = Math.max.apply(null, g.mods.map(function (m) { return m.x1; }));
   });
+  if (errors.length) return out;
+  if (ovh > 0) {
+    var ovTot = ovhSide === "front" ? ovF + ovh : ovh;
+    if (ovTot > D.overhang.max + 1e-6) warnings.push({ k: "wtOverhangLong", mm: r1(ovTot), max: D.overhang.max });
+  }
 
   /* colțurile: unghi drept, și care piesă trece */
   var through = spec.through || [], joints = spec.joints || [];
@@ -131,10 +169,19 @@ function deriveWorktop(spec, walls, mods, opts) {
       /* începe în colț: dacă trece piesa dinainte, ne oprim în muchia ei; la 45°, pornim din colț */
       if (prev.mitre) { s = 0; sKind = "mitre"; }
       else if (prev.corner === "first") { s = prev.depth; sKind = "butt"; } else { s = 0; sKind = "corner"; }
+    } else if (wfSx) {
+      /* cascada la început: panoul stă în afara corpului, placa începe cu o grosime mai devreme */
+      s = g.x0 - ovS - thW; sKind = "free";
+      if (s < -0.01) { errors.push({ k: "wtWaterfallRoom", side: "sx", wall: g.wall.i + 1, have: r1(g.x0 - ovS), need: r1(thW) }); return; }
+      s = Math.max(0, s);
     } else { s = Math.max(0, g.x0 - ovS); sKind = "free"; }
     if (next) {
       if (g.mitre) { e = L; eKind = "mitre"; }
       else if (g.corner === "first") { e = L; eKind = "corner"; } else { e = L - next.depth; eKind = "butt"; }
+    } else if (wfDx) {
+      e = g.x1 + ovS + thW; eKind = "free";
+      if (e > L + 0.01) { errors.push({ k: "wtWaterfallRoom", side: "dx", wall: g.wall.i + 1, have: r1(L - g.x1 - ovS), need: r1(thW) }); return; }
+      e = Math.min(L, e);
     } else { e = Math.min(L, g.x1 + ovS); eKind = "free"; }
     g.s = s; g.e = e; g.sKind = sKind; g.eKind = eKind;
     /* un corp care iese din blat; pe un capăt „butt” e normal: colțul îl
@@ -156,9 +203,12 @@ function deriveWorktop(spec, walls, mods, opts) {
   if (yTop - yMin > 5) warnings.push({ k: "wtHeights", mm: r1(yTop - yMin) });
   out.y = yTop;
 
+  var nOrd = order.length, wfList = [];
   order.forEach(function (g, k) {
-    var ends = (g.sKind === "free" ? 1 : 0) + (g.eKind === "free" ? 1 : 0);
-    out.segments.push({
+    var wS = wfSx && k === 0, wE = wfDx && k === nOrd - 1;
+    /* capătul cu cascadă nu are cant: acolo e mitra, panoul coboară */
+    var ends = (g.sKind === "free" && !wS ? 1 : 0) + (g.eKind === "free" && !wE ? 1 : 0);
+    var seg = {
       n: k, letter: LETTERS.charAt(k), wall: g.wall.id, wallIndex: g.idx, from: r1(g.s), to: r1(g.e),
       L: r1(g.e - g.s), P: r1(g.depth), y: yTop,
       start: g.sKind, end: g.eKind,
@@ -168,8 +218,15 @@ function deriveWorktop(spec, walls, mods, opts) {
       bordo: ends ? "1L+" + ends + "C" : "1L",
       mods: g.mods.map(function (m) { return m.name; }),
       pockets: [], cutouts: []
-    });
+    };
+    if (offAware && g.off) seg.off = r1(g.off);
+    if (wS || wE) seg.waterfall = { start: wS, end: wE };
+    out.segments.push(seg);
+    if (wS) wfList.push({ side: "sx", seg: k, wall: g.wall.id, from: r1(g.s), L: r1(yTop + thW), P: r1(g.depth), th: r1(thW), off: r1(g.off), y: 0 });
+    if (wE) wfList.push({ side: "dx", seg: k, wall: g.wall.id, from: r1(g.e - thW), L: r1(yTop + thW), P: r1(g.depth), th: r1(thW), off: r1(g.off), y: 0 });
   });
+
+  if (wfList.length) out.waterfalls = wfList;
 
   /* îmbinările și locașurile pentru șuruburi, în ambele piese */
   var B = D.bolt;

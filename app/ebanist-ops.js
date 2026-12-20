@@ -1202,7 +1202,8 @@ function generate1(input) {
          x de la capatul din stanga, y de la muchia din fata. Cotele locasurilor
          sunt date nevalidate (WORKTOP_DEFAULTS.bolt, verificat:false). */
   byRole("blat").forEach(function (q) {
-    if (q.tAx !== 1) return;
+    /* panoul de cascadă (D-259) stă vertical (grosimea pe x): nu se găurește, se spune */
+    if (q.tAx !== 1) { out.warnings.push({ piece: q.pk, k: "opsWaterfallNoDrill" }); return; }
     var zFront = q.max[2];
     (cfg.pockets || []).forEach(function (k) {
       hole(q, 1, -1, [q.min[0] + k.x, q.min[1], zFront - k.y], k.dia, Math.max(1, q.T - (k.rest || 0)), null, "buzunar bulon blat");
