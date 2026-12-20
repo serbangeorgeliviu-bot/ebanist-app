@@ -2280,6 +2280,11 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
           <div class="f"><label data-i="fShelfT" for="bShelfT">Ripiani</label>
             <select id="bShelfT"><option value="mobile" data-i="shMobile">Regolabili</option><option value="fisso" data-i="shFisso">Fissi</option></select></div>
         </div>
+        <div class="f2" id="rowShelfTilt">
+          <div class="f"><label data-i="fShelfTilt" for="bShelfTilt">Ripiano inclinato (°)</label><input id="bShelfTilt" type="number" inputmode="numeric" min="0" max="30" placeholder="0"></div>
+          <div class="f"><label data-i="fShelfLip" for="bShelfLip">Fermo (mm)</label><input id="bShelfLip" type="number" inputmode="numeric" min="0" max="60" placeholder="25"></div>
+        </div>
+        <p class="mini" data-i="hShelfTilt" style="margin:-4px 0 6px">0 = ripiani dritti. Da 5 a 30°: il bordo davanti è più basso (scarpiera).</p>
         <div class="f2">
           <div class="f"><label data-i="fHang" for="bHang">Asta appendiabiti</label>
             <select id="bHang"><option value="0" data-i="optNo">No</option><option value="1" data-i="optYes">Sì</option></select></div>
@@ -3799,6 +3804,7 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-import.js"></script>
 <script src="./ebanist-saw-i18n.js"></script>
 <script src="./ebanist-saw.js"></script>
+<script src="./ebanist-tilt.js"></script>
 <script src="./ebanist-defects-i18n.js"></script>
 <script src="./ebanist-defects.js"></script>
 <script src="./ebanist-csv-i18n.js"></script>
@@ -5200,6 +5206,14 @@ Object.assign(I18N.fr,{"fLiftElec": "Ouverture électrique", "liftElecEdrive": "
 Object.assign(I18N.de,{"fLiftElec": "Elektrisches Öffnen", "liftElecEdrive": "Elektrisch — Häfele E-Drive", "liftElecHintEd": "Die Front öffnet per Funktaster; Netzteil 24 V (Loox, 90 W), eines je Antrieb; gleiche Bohrungen wie der mechanische Beschlag; Ø35-Bohrung für den Sender.", "liftElecNone": "Mechanisch", "liftElecServo": "Elektrisch — Blum SERVO-DRIVE", "liftElecHint": "Die Front öffnet auf Berührung und schließt mit einem Funkschalter; Netzteil 24 V, 72 W; das Kabel läuft durch eine Ø10-Bohrung in der Seite. Der Beschlag wird breiter (66–67 mm) und braucht mehr Tiefe.", "wLiftNoServo": "{sys}: SERVO-DRIVE kommt in den gelesenen Quellen nicht vor; die Front bleibt mechanisch.", "hwLiftDrv": "SERVO-DRIVE Antriebseinheit (Set)", "hwLiftPsu": "SERVO-DRIVE Netzteil", "hwLiftSw": "SERVO-DRIVE Funkschalter", "mLiftElec": "SERVO-DRIVE-Einheiten montieren: {p}. Kabel durch die Ø10-Bohrung führen, Netzteil 24 V anschließen und Funkschalter koppeln.","opsLiftNoDrill":"Klappfront: die Bohrungen des Beschlags (Seiten und Front) und des Griffs werden nicht erzeugt; mit Bohrschablone und Datenblatt des Herstellers bohren.","fLift": "Klappenbeschlag (Front öffnet nach oben)", "liftNone": "Keiner (Scharniere)", "liftHint": "Die Front öffnet nach oben: keine Scharniere, ein Beschlag pro Front, an beiden Seiten.", "hwLift": "Klappenbeschläge (Set)", "mLift": "Klappenbeschläge an den Seiten montieren: {p}. Front an den Armen befestigen und die Kraft nach dem Gewicht einstellen.", "wLiftFront": "Der Klappenbeschlag gilt nur für ebene Vollfronten (nicht Glas, gebogen, Falt-, Schiebe- oder Schrägfronten): die Front bleibt an Scharnieren.", "wLiftRange": "{sys}: {what} {v} außerhalb des Bereichs {lo}–{hi}.", "wLiftPower": "{sys}: keine Kraftvariante deckt diese Front ab ({kg} kg, {h} mm).", "wLiftFlaps": "{sys}: die Front besteht aus zwei gleichen Teilen (obere und untere Klappe); die Verbindungsscharniere zwischen den Klappen sind nicht im Katalog und werden nicht gezählt: nach dem Herstellerblatt ergänzen.", "wLiftUnv": "{sys}: Maße noch nicht am Herstellerblatt geprüft: vor dem Bohren kontrollieren.", "liftWhat_h": "Fronthöhe (mm)", "liftWhat_w": "Frontbreite (mm)", "liftWhat_kg": "Frontgewicht (kg)", "liftWhat_th": "Frontdicke (mm)", "liftWhat_hi": "Innenhöhe (mm)", "liftWhat_depth": "Innentiefe (mm)", "liftWhat_wi": "Innenbreite (mm)"});
 Object.assign(I18N.pl,{"fLiftElec": "Otwieranie elektryczne", "liftElecEdrive": "Elektryczne — Häfele E-Drive", "liftElecHintEd": "Front otwiera się bezprzewodowym przyciskiem; zasilacz 24 V (Loox, 90 W), jeden na jednostkę; te same otwory co w wersji mechanicznej; otwór Ø35 na nadajnik.", "liftElecNone": "Mechaniczne", "liftElecServo": "Elektryczne — Blum SERVO-DRIVE", "liftElecHint": "Front otwiera się dotykiem i zamyka bezprzewodowym przełącznikiem; zasilacz 24 V, 72 W; kabel przechodzi przez otwór Ø10 w boku. Mechanizm jest szerszy (66–67 mm) i wymaga większej głębokości.", "wLiftNoServo": "{sys}: SERVO-DRIVE nie występuje w przeczytanych źródłach; front pozostaje mechaniczny.", "hwLiftDrv": "SERVO-DRIVE jednostka napędowa (zestaw)", "hwLiftPsu": "SERVO-DRIVE zasilacz", "hwLiftSw": "SERVO-DRIVE przełącznik bezprzewodowy", "mLiftElec": "Zamontuj jednostki SERVO-DRIVE: {p}. Poprowadź kabel przez otwór Ø10, podłącz zasilacz 24 V i sparuj przełącznik bezprzewodowy.","opsLiftNoDrill":"Front uchylny: otwory mechanizmu (w bokach i we froncie) oraz uchwytu nie są generowane; wierć wg szablonu i karty producenta.","fLift": "Mechanizm podnoszenia (front otwierany do góry)", "liftNone": "Brak (zawiasy)", "liftHint": "Front otwiera się do góry: bez zawiasów, jeden mechanizm na front, na obu bokach.", "hwLift": "Mechanizmy podnoszenia (zestaw)", "mLift": "Zamontuj mechanizmy podnoszenia na bokach: {p}. Przymocuj front do ramion i wyreguluj siłę do ciężaru.", "wLiftFront": "Mechanizm dotyczy tylko pełnych, prostych frontów (nie szkło, łukowe, składane, przesuwne ani skośne): front zostaje na zawiasach.", "wLiftRange": "{sys}: {what} {v} poza zakresem {lo}–{hi}.", "wLiftPower": "{sys}: żaden wariant siły nie obejmuje tego frontu ({kg} kg, {h} mm).", "wLiftFlaps": "{sys}: front składa się z dwóch równych części (klapa górna i dolna); zawiasy łączące klapy nie są w katalogu i nie są liczone: dodaj je według karty producenta.", "wLiftUnv": "{sys}: wymiary jeszcze niesprawdzone na karcie producenta: sprawdź przed wierceniem.", "liftWhat_h": "wysokość frontu (mm)", "liftWhat_w": "szerokość frontu (mm)", "liftWhat_kg": "ciężar frontu (kg)", "liftWhat_th": "grubość frontu (mm)", "liftWhat_hi": "wysokość wewnętrzna (mm)", "liftWhat_depth": "głębokość wewnętrzna (mm)", "liftWhat_wi": "szerokość wewnętrzna (mm)"});
 Object.assign(I18N.es,{"fLiftElec": "Apertura eléctrica", "liftElecEdrive": "Eléctrica — Häfele E-Drive", "liftElecHintEd": "La puerta se abre con un pulsador inalámbrico; fuente 24 V (Loox, 90 W), una por unidad; mismos taladros que el herraje mecánico; taladro Ø35 para el emisor.", "liftElecNone": "Mecánica", "liftElecServo": "Eléctrica — Blum SERVO-DRIVE", "liftElecHint": "La puerta se abre al tocarla y se cierra con un interruptor inalámbrico; fuente de 24 V y 72 W; el cable pasa por un taladro Ø10 en el lateral. El mecanismo es más ancho (66–67 mm) y pide más profundidad.", "wLiftNoServo": "{sys}: SERVO-DRIVE no aparece en las fuentes leídas; la puerta sigue siendo mecánica.", "hwLiftDrv": "SERVO-DRIVE unidad de accionamiento (juego)", "hwLiftPsu": "SERVO-DRIVE fuente de alimentación", "hwLiftSw": "SERVO-DRIVE interruptor inalámbrico", "mLiftElec": "Monta las unidades SERVO-DRIVE: {p}. Pasa el cable por el taladro Ø10, conecta la fuente de 24 V y empareja el interruptor inalámbrico.","opsLiftNoDrill":"Puerta abatible hacia arriba: los taladros del mecanismo (laterales y puerta) y del tirador no se generan; taladrar con la plantilla y la ficha del fabricante.","fLift": "Mecanismo de elevación (puerta que se abre hacia arriba)", "liftNone": "Ninguno (bisagras)", "liftHint": "La puerta se abre hacia arriba: sin bisagras, un mecanismo por puerta, en los dos laterales.", "hwLift": "Mecanismos de elevación (juego)", "mLift": "Monta los mecanismos de elevación en los laterales: {p}. Fija la puerta a los brazos y ajusta la fuerza según el peso.", "wLiftFront": "El mecanismo solo vale para puertas lisas y rectas (no vidrio, curvas, plegables, correderas ni inclinadas): la puerta queda con bisagras.", "wLiftRange": "{sys}: {what} {v} fuera del rango {lo}–{hi}.", "wLiftPower": "{sys}: ninguna variante de fuerza cubre esta puerta ({kg} kg, {h} mm).", "wLiftFlaps": "{sys}: el frente va en dos piezas iguales (abatible superior e inferior); las bisagras de unión entre ambas no están en el catálogo y no se cuentan: añádelas según la ficha del fabricante.", "wLiftUnv": "{sys}: medidas aún sin verificar en la ficha del fabricante: comprueba antes de taladrar.", "liftWhat_h": "altura de la puerta (mm)", "liftWhat_w": "anchura de la puerta (mm)", "liftWhat_kg": "peso de la puerta (kg)", "liftWhat_th": "grosor de la puerta (mm)", "liftWhat_hi": "altura interior (mm)", "liftWhat_depth": "profundidad interior (mm)", "liftWhat_wi": "anchura interior (mm)"});
+/* D-256: raft înclinat (pantofar) */
+Object.assign(I18N.it,{"fShelfTilt": "Ripiano inclinato (°)", "fShelfLip": "Fermo (mm)", "hShelfTilt": "0 = ripiani dritti. Da 5 a 30°: il bordo davanti è più basso (scarpiera). Il fermo è il listello davanti; il passo minimo tra i ripiani si ricalcola.", "wTiltUnsup_type": "Il ripiano inclinato c'è solo nei mobili standard: i ripiani restano dritti.", "wTiltUnsup_ang": "Con pareti inclinate (angolo) il ripiano inclinato non si applica: i ripiani restano dritti.", "wTiltUnsup_hang": "Nelle sezioni con appendiabiti il ripiano inclinato non si applica: i ripiani restano dritti.", "wTiltUnsup_layout": "Con quote assolute (partizioni o ripiani su misura) il ripiano inclinato non si applica: i ripiani restano dritti.", "wTiltUnsup_slope": "Con il cielo inclinato il ripiano inclinato non si applica: i ripiani restano dritti.", "wTiltClear": "{n} passi tra i ripiani inclinati sono troppo stretti: {have} mm, servono almeno {need} mm (stima). I ripiani non sono spostati.", "wTiltFront": "Il fermo dei ripiani inclinati sporge {mm} mm oltre la profondità del mobile.", "opsTiltNoDrill": "Ripiano inclinato: la foratura non è generata (supporti da definire sul pezzo reale)."});
+Object.assign(I18N.ro,{"fShelfTilt": "Raft înclinat (°)", "fShelfLip": "Opritor (mm)", "hShelfTilt": "0 = rafturi drepte. De la 5 la 30°: marginea din față e mai jos (pantofar). Opritorul e lista din față; pasul minim dintre rafturi se recalculează.", "wTiltUnsup_type": "Raftul înclinat există numai la corpurile standard: rafturile rămân drepte.", "wTiltUnsup_ang": "Cu pereți înclinați (unghi) raftul înclinat nu se aplică: rafturile rămân drepte.", "wTiltUnsup_hang": "La secțiunile cu bară de umerașe raftul înclinat nu se aplică: rafturile rămân drepte.", "wTiltUnsup_layout": "Cu cote absolute (despărțituri sau rafturi la cotă) raftul înclinat nu se aplică: rafturile rămân drepte.", "wTiltUnsup_slope": "Cu tavan înclinat raftul înclinat nu se aplică: rafturile rămân drepte.", "wTiltClear": "{n} pași dintre rafturile înclinate sunt prea strâmți: {have} mm, trebuie cel puțin {need} mm (estimare). Rafturile nu sunt mutate.", "wTiltFront": "Opritorul rafturilor înclinate iese {mm} mm peste adâncimea corpului.", "opsTiltNoDrill": "Raft înclinat: găurirea nu se generează (suporții se stabilesc pe piesa reală)."});
+Object.assign(I18N.en,{"fShelfTilt": "Tilted shelf (°)", "fShelfLip": "Front stop (mm)", "hShelfTilt": "0 = straight shelves. From 5 to 30°: the front edge is lower (shoe rack). The stop is the front lip; the minimum spacing between shelves is recalculated.", "wTiltUnsup_type": "Tilted shelves only exist on standard bodies: the shelves stay straight.", "wTiltUnsup_ang": "With angled walls the tilted shelf does not apply: the shelves stay straight.", "wTiltUnsup_hang": "In sections with a hanging rail the tilted shelf does not apply: the shelves stay straight.", "wTiltUnsup_layout": "With absolute dimensions (partitions or custom shelves) the tilted shelf does not apply: the shelves stay straight.", "wTiltUnsup_slope": "With a sloped top the tilted shelf does not apply: the shelves stay straight.", "wTiltClear": "{n} gaps between tilted shelves are too tight: {have} mm, at least {need} mm needed (estimate). The shelves are not moved.", "wTiltFront": "The stop of the tilted shelves sticks out {mm} mm past the depth of the body.", "opsTiltNoDrill": "Tilted shelf: drilling is not generated (supports to be defined on the real piece)."});
+Object.assign(I18N.fr,{"fShelfTilt": "Étagère inclinée (°)", "fShelfLip": "Butée (mm)", "hShelfTilt": "0 = étagères droites. De 5 à 30° : le bord avant est plus bas (range-chaussures). La butée est la baguette avant ; l'entraxe minimal entre étagères est recalculé.", "wTiltUnsup_type": "L'étagère inclinée n'existe que sur les caissons standard : les étagères restent droites.", "wTiltUnsup_ang": "Avec des parois inclinées (angle) l'étagère inclinée ne s'applique pas : les étagères restent droites.", "wTiltUnsup_hang": "Dans les sections avec penderie l'étagère inclinée ne s'applique pas : les étagères restent droites.", "wTiltUnsup_layout": "Avec des cotes absolues (séparations ou étagères sur mesure) l'étagère inclinée ne s'applique pas : les étagères restent droites.", "wTiltUnsup_slope": "Avec un dessus incliné l'étagère inclinée ne s'applique pas : les étagères restent droites.", "wTiltClear": "{n} entraxes entre étagères inclinées sont trop serrés : {have} mm, il faut au moins {need} mm (estimation). Les étagères ne sont pas déplacées.", "wTiltFront": "La butée des étagères inclinées dépasse de {mm} mm la profondeur du caisson.", "opsTiltNoDrill": "Étagère inclinée : le perçage n'est pas généré (supports à définir sur la pièce réelle)."});
+Object.assign(I18N.de,{"fShelfTilt": "Geneigter Boden (°)", "fShelfLip": "Anschlag (mm)", "hShelfTilt": "0 = gerade Böden. Von 5 bis 30°: die Vorderkante liegt tiefer (Schuhschrank). Der Anschlag ist die vordere Leiste; der Mindestabstand zwischen den Böden wird neu berechnet.", "wTiltUnsup_type": "Geneigte Böden gibt es nur bei Standardkorpussen: die Böden bleiben gerade.", "wTiltUnsup_ang": "Bei schrägen Wänden (Winkel) gilt der geneigte Boden nicht: die Böden bleiben gerade.", "wTiltUnsup_hang": "In Abschnitten mit Kleiderstange gilt der geneigte Boden nicht: die Böden bleiben gerade.", "wTiltUnsup_layout": "Bei absoluten Maßen (Trenner oder Böden nach Maß) gilt der geneigte Boden nicht: die Böden bleiben gerade.", "wTiltUnsup_slope": "Bei schräger Decke gilt der geneigte Boden nicht: die Böden bleiben gerade.", "wTiltClear": "{n} Abstände zwischen geneigten Böden sind zu eng: {have} mm, mindestens {need} mm nötig (Schätzung). Die Böden werden nicht verschoben.", "wTiltFront": "Der Anschlag der geneigten Böden steht {mm} mm über die Tiefe des Korpus hinaus.", "opsTiltNoDrill": "Geneigter Boden: Bohrungen werden nicht erzeugt (Auflager am realen Teil festlegen)."});
+Object.assign(I18N.pl,{"fShelfTilt": "Półka pochylona (°)", "fShelfLip": "Ogranicznik (mm)", "hShelfTilt": "0 = półki proste. Od 5 do 30°: przednia krawędź jest niżej (szafka na buty). Ogranicznik to listwa z przodu; minimalny rozstaw półek jest przeliczany.", "wTiltUnsup_type": "Półka pochylona jest tylko w korpusach standardowych: półki zostają proste.", "wTiltUnsup_ang": "Przy pochyłych ściankach (kąt) półka pochylona nie ma zastosowania: półki zostają proste.", "wTiltUnsup_hang": "W sekcjach z drążkiem półka pochylona nie ma zastosowania: półki zostają proste.", "wTiltUnsup_layout": "Przy wymiarach bezwzględnych (przegrody lub półki na wymiar) półka pochylona nie ma zastosowania: półki zostają proste.", "wTiltUnsup_slope": "Przy pochyłej górze półka pochylona nie ma zastosowania: półki zostają proste.", "wTiltClear": "{n} odstępów między pochylonymi półkami jest za mały: {have} mm, potrzeba co najmniej {need} mm (szacunek). Półki nie są przesuwane.", "wTiltFront": "Ogranicznik pochylonych półek wystaje {mm} mm poza głębokość korpusu.", "opsTiltNoDrill": "Półka pochylona: wiercenie nie jest generowane (podpory do ustalenia na prawdziwej części)."});
+Object.assign(I18N.es,{"fShelfTilt": "Estante inclinado (°)", "fShelfLip": "Tope (mm)", "hShelfTilt": "0 = estantes rectos. De 5 a 30°: el borde delantero queda más bajo (zapatero). El tope es el listón delantero; la separación mínima entre estantes se recalcula.", "wTiltUnsup_type": "El estante inclinado solo existe en cuerpos estándar: los estantes quedan rectos.", "wTiltUnsup_ang": "Con paredes inclinadas (ángulo) el estante inclinado no se aplica: los estantes quedan rectos.", "wTiltUnsup_hang": "En secciones con barra de colgar el estante inclinado no se aplica: los estantes quedan rectos.", "wTiltUnsup_layout": "Con cotas absolutas (divisiones o estantes a medida) el estante inclinado no se aplica: los estantes quedan rectos.", "wTiltUnsup_slope": "Con techo inclinado el estante inclinado no se aplica: los estantes quedan rectos.", "wTiltClear": "{n} separaciones entre estantes inclinados son demasiado estrechas: {have} mm, hacen falta al menos {need} mm (estimación). Los estantes no se mueven.", "wTiltFront": "El tope de los estantes inclinados sobresale {mm} mm de la profundidad del cuerpo.", "opsTiltNoDrill": "Estante inclinado: el taladrado no se genera (apoyos por definir en la pieza real)."});
 Object.assign(I18N.it,{"pieceQtyBad": "Quantità non valida: serve un numero intero da 1 in su.", "setRange": "Valore fuori limiti: {f}. Controlla il campo prima di salvare."}); /* audit 18.12.2026 G-01/G-02 */
 Object.assign(I18N.ro,{"pieceQtyBad": "Cantitate invalidă: trebuie un număr întreg, minim 1.", "setRange": "Valoare în afara limitelor: {f}. Verifică câmpul înainte de salvare."}); /* audit 18.12.2026 G-01/G-02 */
 Object.assign(I18N.en,{"pieceQtyBad": "Invalid quantity: enter a whole number, 1 or more.", "setRange": "Value out of range: {f}. Check the field before saving."}); /* audit 18.12.2026 G-01/G-02 */
@@ -9603,6 +9617,9 @@ function buildCore(cfg){
       if(ex.poly) o.poly=ex.poly.map(q=>[+q[0].toFixed(1),+q[1].toFixed(1)]);
       if(ex.bevel) o.bevel=ex.bevel;
       if(ex.slide) o.slide=ex.slide;      // U.17: sistemul de uși (BOM pe coduri) călătorește cu rândul de accesoriu
+      /* raft înclinat (D-256): unghiul și cotele de pe pantă călătoresc cu rândul; `est` = cotă estimată (accesoriu neverificat pe șantier) */
+      if(ex.tilt) o.tilt=ex.tilt;
+      if(ex.est) o.est=1;
       const sc=scs||(joint?null:ex.scassi);
       if(sc&&sc.length) o.scasso=sc.length===1?sc[0]:sc;
       if(o.lung>0&&o.larg>0) pieces.push(o);
@@ -9982,6 +9999,16 @@ function buildCore(cfg){
   const dPlan=dGroups.length?dGroups[0].plan:null;
   const dTopOf=si=>{ const p=planOf(si); return (p&&p.ok)?p.top:frontY0; };
 
+  /* ---- RAFT ÎNCLINAT (D-256, ebanist-tilt.js) ----
+     `cfg.shelfTilt` (5–30°) înclină TOATE rafturile din secțiunile de rafturi: marginea din față e mai joasă, rafturile devin fixe (înclinația
+     cere fixare), se sprijină pe liste și au un opritor în față (`cfg.shelfLip`). Adâncimea de tăiat vine din `ripiano_D` al motorului, nu se
+     recalculează. Nu se aplică pe pereți înclinați, secțiuni cu bară, cote absolute, pantă sau alt tip decât standard: se spune, nu se tace.
+     Fără `shelfTilt` nimic din ce urmează nu se atinge. */
+  const TLdeg=(typeof EBTilt==="object"&&EBTilt&&cfg.shelves>0)?EBTilt.degOf(cfg):0;
+  const tiltBlock=TLdeg?EBTilt.blocker({type:cfg.type||"standard",ang:isAng(angL)||isAng(angR),
+    hang:secIdx.some(si=>{ const m=secMode(si); return m==="hang"||m==="hangShelf"; }),layout:!!PT,slope:!!SL}):null;
+  const TON=TLdeg>0&&!tiltBlock;
+  const TG=TON?EBTilt.geom(intD,tR,TLdeg,EBTilt.lipOf(cfg)):null;
   let shSqueeze=0;
   const shBot=intY0;
   /* posizioni decise PRIMA: con passo fisso può entrarne meno di quanti chiesti,
@@ -10002,13 +10029,20 @@ function buildCore(cfg){
     if(mode==="drawerShelf"||hasD){ bot=Math.max(shBot,dTopOf(si)+DRAW_GAP); if(top-bot<120) return (shCache[ck]=[]); }
     const even=cfg.shelfEven===0?false:true;
     const step=Math.max(60,+(cfg.shelfStep||320));
-    const lim=top-tR/2-2, out=[];
+    /* semi-înălțimea benzii verticale ocupate de un raft: placa dreaptă = tR/2; înclinat = banda cu liste și opritor (ebanist-tilt.js) */
+    const tHalf=TON?TG.env.h/2:tR/2;
+    const lim=top-tHalf-2, out=[];
     const MINCLR=60;                     // luce minima fra due ripiani: sotto non ci sta niente
     for(let i=1;i<=cfg.shelves;i++){
       const y=even?bot+(top-bot)*i/(cfg.shelves+1):bot+i*step;
       if(y>lim) break;
-      const prev=out.length?out[out.length-1]:bot-tR/2;
-      if(y-prev<tR+MINCLR) break;
+      if(TON){
+        /* înclinat: pasul sub `shelfTiltClear` e doar avertisment; aici se oprește numai ce s-ar atinge fizic (liste peste placă) sau ar intra în bază */
+        if(y<(out.length?out[out.length-1]+TG.minSep:bot+tHalf)-0.01) break;
+      }else{
+        const prev=out.length?out[out.length-1]:bot-tR/2;
+        if(y-prev<tR+MINCLR) break;
+      }
       out.push(y);
     }
     return (shCache[ck]=out);
@@ -10021,10 +10055,13 @@ function buildCore(cfg){
   const shelfSecs=shelfSecsAll.filter(si=>!isPull(si));
   const hangSecs=PT?[]:secIdx.filter(si=>{const m=secMode(si); return m==="hang"||m==="hangShelf";});
   const shYs=shelfSecs.length?shelfYs(secMode(shelfSecs[0]),shelfSecs[0]):[];
-  const shMissing=cfg.shelves>0&&shelfSecs.length?cfg.shelves-shYs.length:0;
+  const shMissing=cfg.shelves>0&&(shelfSecs.length||TON)?cfg.shelves-shYs.length:0;   /* D-256: la raftul înclinat, un corp prea jos nu mai pierde rafturile în tăcere */
   if(shelfSecs.length){
-    const shName=shelfFix?"Ripiano fisso":"Ripiano mobile", play=shelfFix?0:G.in.clearance_ripiano;
+    const shName=TON?"Ripiano inclinato":(shelfFix?"Ripiano fisso":"Ripiano mobile"), play=shelfFix?0:G.in.clearance_ripiano;
     const shSpan=G.ripiano_D;
+    /* raft înclinat: rândul poartă adâncimea PE PANTĂ (d/cosθ), fără `ys` (nu e o placă orizontală: pila verticală o verifică I6t); rotunjire la 0,1 mm doar la emitere */
+    const tiltEx=TON?{tilt:{deg:TLdeg,d:EBTilt.emit(intD),rise:EBTilt.emit(TG.rise),lip:TG.lip}}:null;
+    const shDepth=TON?TG.slope:intD;
     const secOL=s=>(s===0)?shSpan*cotL:0, secOR=s=>(s===n-1)?shSpan*cotR:0;
     /* si raggruppa in una riga sola solo se TUTTE le sezioni con ripiani hanno lo stesso
        contenuto: altrimenti il conteggio a moltiplicazione sarebbe sbagliato. */
@@ -10033,19 +10070,40 @@ function buildCore(cfg){
     if(perSec){
       shelfSecs.forEach(si=>{
         const T=trapz(secW,secOL(si),secOR(si));
-        add(shName+(n>1?` sez.${si+1}`:""),Math.floor(T.bound-play),intD,shelfYs(secMode(si),si).length,"1L",null,
-            {cuts:[],angL:(si===0)?angL:null,angR:(si===n-1)?angR:null,role:"ripiano",
-             ys:shelfYs(secMode(si),si).slice()});
+        add(shName+(n>1?` sez.${si+1}`:""),Math.floor(T.bound-play),shDepth,shelfYs(secMode(si),si).length,"1L",null,
+            Object.assign({cuts:[],angL:(si===0)?angL:null,angR:(si===n-1)?angR:null,role:"ripiano"},
+              TON?tiltEx:{ys:shelfYs(secMode(si),si).slice()}));
       });
-    } else add(shName,Math.floor(secW-play),intD,shYs.length*n,"1L",null,{cuts:[],role:"ripiano",ys:shYs.slice()});
+    } else add(shName,Math.floor(secW-play),shDepth,shYs.length*n,"1L",null,Object.assign({cuts:[],role:"ripiano"},TON?tiltEx:{ys:shYs.slice()}));
     bxRole="ripiano";
     /* IL 3D DISEGNA IL RIPIANO DELLA DISTINTA (D-52): largo quanto la riga
        sopra — la sezione meno il gioco, arrotondata per difetto — e centrato
        nel vano, col gioco diviso fra i due lati. Prima si disegnava a filo
        dei fianchi, e il Modello di Operazioni e la fisa de montaj leggevano
        471,5 dove la distinta e le etichette dicono 469. */
+    /* raft înclinat: placa rotită în jurul axei X prin colțul din spate-jos; cutia poartă gabaritul plăcii rotite + `tilt` + profilul `vp` (ca tavanul înclinat, D-86),
+       iar opritorul și cele două liste sunt aceeași piesă fizică (același `pk`, rol fără panou): se selectează și se izolează împreună cu raftul */
+    const tbox=(S,x0,x1)=>{ bx(x0,x1,S.y0,S.y1,S.z0,S.z1,"p",0,0); const b=boxes[boxes.length-1]; b.tilt=S.tilt; b.vp=S.vp; return b; };
+    const tiltShelf=(x0,x1,y)=>{
+      const pl=EBTilt.place(TG,y,intZ0), E=EBTilt.env(pl);
+      bxRole="ripiano";
+      const b=tbox({x0,x1,y0:E.y0,y1:E.y1,z0:E.z0,z1:E.z1,tilt:pl,vp:{ax:"z",pts:EBTilt.poly(pl)}},x0,x1);
+      b.dim=[x1-x0,TG.slope,tR];     // cotele reale ale plăcii (lungime, adâncime pe pantă, grosime): modelul de operații și fișa piesei nu le citesc din gabarit
+      const R=EBTilt.RAIL.mm;
+      bxRole="listello_ripiano";
+      [[x0,x0+R],[x1-R,x1]].forEach(q=>{ bxSame=true; tbox(EBTilt.slab(pl,q[0],q[1],TG.railZ0,TG.slope,-R,0),q[0],q[1]); });
+      if(TG.lip>0){ bxRole="fermo_ripiano"; bxSame=true; tbox(EBTilt.slab(pl,x0,x1,TG.slope-EBTilt.LIP_T.mm,TG.slope,tR,tR+TG.lip),x0,x1); }
+    };
+    let tiltN=0;
     shelfSecs.forEach(si=>{ const sx0=tF+si*(secW+tD), g=(secW-Math.floor(secW-play))/2;
-      shelfYs(secMode(si),si).forEach(y=>bx(sx0+g,sx0+secW-g,y-tR/2,y+tR/2,intZ0,P-20,"p",secOL(si),-secOR(si))); });
+      shelfYs(secMode(si),si).forEach(y=>{
+        if(TON){ tiltShelf(sx0+g,sx0+secW-g,y); tiltN++; return; }
+        bx(sx0+g,sx0+secW-g,y-tR/2,y+tR/2,intZ0,P-20,"p",secOL(si),-secOR(si)); }); });
+    /* accesoriile raftului înclinat: câte un opritor pe raft și două liste (câte una pe fiecare lateral); nu intră în m² de panouri, `est` până se măsoară pe șantier */
+    if(TON&&tiltN>0){
+      if(TG.lip>0) add("Fermo ripiano inclinato",Math.floor(secW-play),TG.lip,tiltN,"",MAT_ACC,{role:"accessorio",est:1});
+      add("Listello di sostegno",TG.railLen,EBTilt.RAIL.mm,2*tiltN,"",MAT_ACC,{role:"accessorio",est:1});
+    }
   }
   // asta appendiabiti (accessorio, non entra nei m² dei pannelli)
   if(hangSecs.length){
@@ -10707,6 +10765,16 @@ function buildCore(cfg){
         if(ox>0.5&&oy>0.5&&oz>0.5){ seen[b.grp]=1; boxHitMm=Math.max(boxHitMm,oy); } }); });
     boxHit=Object.keys(seen).length;
   }
+  /* raft înclinat (D-256): avertismente — nu mută nicio piesă. Nesuportat = ignorat; pas sub minim; opritorul iese în fața corpului. */
+  const tiltWarn={};
+  if(TLdeg&&tiltBlock) tiltWarn.shelfTiltUnsupported=tiltBlock;
+  if(TON){
+    let nBad=0, have=null;
+    shelfSecs.forEach(si=>{ const c=EBTilt.clearCheck(shelfYs(secMode(si),si),TG); nBad+=c.n; if(c.n&&c.have!=null&&(have==null||c.have<have)) have=c.have; });
+    if(nBad) tiltWarn.shelfTiltClear={n:nBad,need:Math.ceil(TG.minPitch),have:Math.floor(have)};
+    const over=intZ0+TG.zEnd-P;
+    if(over>0.05) tiltWarn.shelfTiltFront={mm:Math.ceil(over)};
+  }
   /* gli avvisi di tutti i piani, ognuno una volta sola */
   const dW=[], dWk={};
   dGroups.map(g=>g.plan).concat(dBlockPlans).concat(pullPlan?[pullPlan]:[]).forEach(pl=>(pl&&pl.warn||[]).forEach(w=>{ const k=JSON.stringify(w); if(!dWk[k]){ dWk[k]=1; dW.push(w); } }));
@@ -10714,7 +10782,7 @@ function buildCore(cfg){
           draws:dGroups.map(g=>({N:g.N,secs:g.secs.slice(),plan:g.plan}))
             .concat(dBlockPlans.map((pl,i)=>({N:pl.N,secs:[],block:LY.drawers[i].n,plan:pl}))),
           pull:(pullPlan&&pullPlan.ok)?{plan:pullPlan,secs:pullSecs.slice(),n:pullN}:null,
-          warn:{shMissing,shSqueeze,doorSkip,doorTight,doorOverlap,doorNarrow,frameNarrow,foldNarrow,foldLY,foldFront,foldReach,liftWarn,slideWarn,slope:SL?{deg:+SL.deg.toFixed(1)}:0,stepHit,boxHit:boxHit?{n:boxHit,mm:Math.round(boxHitMm*10)/10}:0,
+          warn:{...tiltWarn,shMissing,shSqueeze,doorSkip,doorTight,doorOverlap,doorNarrow,frameNarrow,foldNarrow,foldLY,foldFront,foldReach,liftWarn,slideWarn,slope:SL?{deg:+SL.deg.toFixed(1)}:0,stepHit,boxHit:boxHit?{n:boxHit,mm:Math.round(boxHitMm*10)/10}:0,
           topAng:cfg.top==="traverse"&&topMode!=="traverse",
           openWarn:openWarnOf(cfg,G,pieces,dGroups.map(g=>g.plan)),
           drawWarn:dW.length?dW:null},
@@ -12236,6 +12304,13 @@ pl:{"Anta basculante":"Front uchylny do góry","Meccanismo di sollevamento":"Mec
 es:{"Anta basculante":"Puerta abatible hacia arriba","Meccanismo di sollevamento":"Mecanismo de elevación","Anta":"Puerta","Anta scorrevole":"Puerta corredera","Fianco sx":"Lateral izquierdo","Fianco dx":"Lateral derecho","Anta pieghevole":"Puerta plegable","Sistema anta pieghevole":"Sistema de puerta plegable","Anta curva":"Puerta curva","Asta appendiabiti":"Barra de colgar","Base / Cielo":"Base / Techo","Base":"Base","Cielo":"Techo","Traversa cielo":"Travesaño superior","Profilo anticurvatura":"Perfil antialabeo","Profilo gola L":"Perfil sin tirador L","Profilo gola C":"Perfil sin tirador C","Doga faggio 68mm":"Lama de haya 68 mm","Fascia":"Faja frontal","Fascia raccordata":"Faja curva","Fianco":"Lateral","Fianco cassetto":"Costado de cajón","Fondo / Cielo raccordato":"Base / Techo, curvos","Fondo / Cielo tondo":"Base / Techo, redondos","Fondo cassetto":"Fondo de cajón","Frontale cassetto":"Frente de cajón","Frontale cassetto interno":"Frente de cajón interior","Fronte/Retro cassetto":"Delantero/trasero de cajón","Fianco ripiano estraibile":"Costado de balda extraíble","Fronte/Retro ripiano estraibile":"Delantero/trasero de balda extraíble","Fondo ripiano estraibile":"Fondo de balda extraíble","Retro ripiano estraibile":"Trasera de balda extraíble","Gamba legno 70×70":"Pata de madera 70×70","Montante anta vetro":"Montante de puerta de vidrio","Pannello posteriore":"Panel trasero","Pediera":"Piecero","Piano scrivania":"Tablero de escritorio","Piano tavolo":"Tablero de mesa","Piedino regolabile":"Pata regulable","Retro cassetto":"Trasera de cajón","Ripiano mobile":"Balda regulable","Ripiano fisso":"Balda fija","Ripiano regolabile":"Balda regulable","Ripiano raccordato":"Balda curva","Ripiano tondo":"Balda redonda","Ripiano":"Balda","Schienale":"Trasera","Schienale sopra":"Trasera superior","Schienale sotto":"Trasera inferior","Schienale libreria":"Trasera de librería","Sponda laterale":"Larguero lateral","Testiera":"Cabecero","Tramezzo":"Divisor","Setto":"Divisor vertical","Ripiano traversante":"Balda de ancho completo","Ripiano sx":"Balda izquierda","Ripiano dx":"Balda derecha","Traversa anta vetro":"Travesaño de puerta de vidrio","Traversa centrale":"Travesaño central","Traversa telaio":"Travesaño del bastidor","Traversa telaio corta":"Travesaño corto del bastidor","Vetro anta":"Vidrio de puerta","Zoccolo":"Zócalo","Frontale scrivania":"Frente de escritorio","Frontale":"Frente","Top":"Tablero","Pezzo":"Pieza","_sez":"sec."}
 };
 /* D-210: ușa cu ramă (Shaker) */
+/* D-256 */
+Object.assign(EL_I18N.ro,{"Ripiano inclinato": "Raft înclinat", "Fermo ripiano inclinato": "Opritor raft înclinat", "Listello di sostegno": "Liste de sprijin"});
+Object.assign(EL_I18N.en,{"Ripiano inclinato": "Tilted shelf", "Fermo ripiano inclinato": "Tilted shelf stop", "Listello di sostegno": "Support cleat"});
+Object.assign(EL_I18N.fr,{"Ripiano inclinato": "Étagère inclinée", "Fermo ripiano inclinato": "Butée d'étagère inclinée", "Listello di sostegno": "Tasseau d'appui"});
+Object.assign(EL_I18N.de,{"Ripiano inclinato": "Geneigter Boden", "Fermo ripiano inclinato": "Anschlag geneigter Boden", "Listello di sostegno": "Auflageleiste"});
+Object.assign(EL_I18N.pl,{"Ripiano inclinato": "Półka pochylona", "Fermo ripiano inclinato": "Ogranicznik półki pochylonej", "Listello di sostegno": "Listwa podporowa"});
+Object.assign(EL_I18N.es,{"Ripiano inclinato": "Estante inclinado", "Fermo ripiano inclinato": "Tope de estante inclinado", "Listello di sostegno": "Listón de apoyo"});
 Object.assign(EL_I18N.ro,{"Montante anta shaker": "Montant ușă Shaker", "Traversa anta shaker": "Traversă ușă Shaker", "Pannello anta shaker": "Panou ușă Shaker"});
 Object.assign(EL_I18N.en,{"Montante anta shaker": "Shaker door stile", "Traversa anta shaker": "Shaker door rail", "Pannello anta shaker": "Shaker door panel"});
 Object.assign(EL_I18N.fr,{"Montante anta shaker": "Montant de porte Shaker", "Traversa anta shaker": "Traverse de porte Shaker", "Pannello anta shaker": "Panneau de porte Shaker"});
@@ -13470,9 +13545,18 @@ function lamRows(){
   if(lam||rf) renderLamCuts();
   slideRows();
 }
+/* raftul înclinat (D-256): câmpurile din formular comandă; valoarea purtată în `buildCfg` (AI, proiect deschis) se suprascrie ca să se poată și șterge */
+function tiltFromForm(cfg){
+  const el=$("bShelfTilt"); if(!el||typeof EBTilt!=="object"||!EBTilt) return cfg;
+  const d=EBTilt.degOf({shelfTilt:el.value});
+  if(d>0){ cfg.shelfTilt=d; const lv=$("bShelfLip").value.trim();
+    if(lv!=="") cfg.shelfLip=EBTilt.lipOf({shelfTilt:d,shelfLip:lv}); else delete cfg.shelfLip; }
+  else{ delete cfg.shelfTilt; delete cfg.shelfLip; }
+  return cfg;
+}
 function cfgFromForm(){
   const v=(id,def)=>{const n=parseInt($(id).value,10);return isFinite(n)&&n>=0?n:def;};
-  return {name:$("bName").value.trim(), type:$("bTipo").value,
+  return tiltFromForm({name:$("bName").value.trim(), type:$("bTipo").value,
     L:Math.max(100,v("bL",800)), L2:Math.max(300,v("bL2",900)),
     H:(()=>{ const sl=slopeFromForm(); return sl&&sl.h0>0&&sl.h1>0?Math.max(sl.h0,sl.h1):Math.max(100,v("bH",720)); })(),
     P:$("bTipo").value==="contur"?contDepth():(["lambriu","boiserie"].includes($("bTipo").value)?lamDepth():Math.max(100,v("bP",500))),
@@ -13553,7 +13637,7 @@ function cfgFromForm(){
        assolute, il modo dello schienale, gli arretramenti. Senza questa riga
        il primo tocco su un campo qualunque le cancellava in silenzio. */
     ...($("bTipo").value==="contur"?contCfg():{}),
-    ...cfgCarry(buildCfg)};
+    ...cfgCarry(buildCfg)});
 }
 /* grosimea piesei cu contur = materialul corpului (informativ, ca adâncimea lambriului) */
 function contDepth(){ const m=matById($("bMatBody").value); return Math.max(1,m&&+m.th>0?+m.th:0); }
@@ -13583,7 +13667,7 @@ function contSync(redraw){
   contStore(); renderContParts();
   if(redraw) drawPreview();
 }
-const CFG_CARRY=LAYOUT_KEYS.concat(FIT_KEYS,["backMode","geom","edgeSeal","mirror","edgeOv","flute","fluteW","fluteP"]);
+const CFG_CARRY=LAYOUT_KEYS.concat(FIT_KEYS,["backMode","geom","edgeSeal","mirror","edgeOv","flute","fluteW","fluteP","shelfTilt","shelfLip"]);
 function cfgCarry(src){
   const o={}; if(!src) return o;
   CFG_CARRY.forEach(k=>{ const v=src[k];
@@ -13657,6 +13741,7 @@ function syncBuildForm(){
   buildSecMode=buildCfg.secMode||null; buildSecDrawers=buildCfg.secDrawers||null; buildSecDrawerH=buildCfg.secDrawerH||null; buildSecDrawerNL=buildCfg.secDrawerNL||null; buildSecPull=buildCfg.secPull||null; buildDoorHinge=buildCfg.doorHinge||null;
   $("bHangGap").value=buildCfg.hangGap!=null?buildCfg.hangGap:1000;
   $("bShelfEven").value=buildCfg.shelfEven===0?"0":"1";
+  $("bShelfTilt").value=buildCfg.shelfTilt>0?buildCfg.shelfTilt:""; $("bShelfLip").value=buildCfg.shelfTilt>0&&buildCfg.shelfLip!=null?buildCfg.shelfLip:"";
   $("bShelfStep").value=buildCfg.shelfStep||320;
   $("bAngL").value=isAng(buildCfg.angL)?buildCfg.angL:"";
   $("bAngR").value=isAng(buildCfg.angR)?buildCfg.angR:"";
@@ -14349,6 +14434,10 @@ function drawPreview(){
   if(wn.frameNarrow) notes.push("⚠︎ "+t("wFrameNarrow").replace("{m}",FRAME_MIN_FIELD));
   if(wn.doorNarrow) notes.push("⚠︎ "+t("wDoorNarrow").replace("{w}",wn.doorNarrow).replace("{m}",DOOR_NARROW));
   if(wn.slope) notes.push(t("wSlope").replace("{a}",wn.slope.deg));
+  /* raft înclinat (D-256): se spune, nu se mută nimic */
+  if(wn.shelfTiltUnsupported) notes.push("⚠︎ "+t("wTiltUnsup_"+wn.shelfTiltUnsupported));
+  if(wn.shelfTiltClear) notes.push("⚠︎ "+t("wTiltClear").replace("{n}",wn.shelfTiltClear.n).replace("{have}",wn.shelfTiltClear.have).replace("{need}",wn.shelfTiltClear.need));
+  if(wn.shelfTiltFront) notes.push("⚠︎ "+t("wTiltFront").replace("{mm}",wn.shelfTiltFront.mm));
   /* U.14 (D-117): înălțimea soclului iese din gama de reglaj a piciorului ales */
   try{
     if(buildCfg.support==="piedini"&&+buildCfg.plinth>0){
@@ -14629,7 +14718,7 @@ function renderBuild(){
   [60,350].forEach(ms=>setTimeout(()=>{ if(currentView!=="build") return; try{ if(gl3dOn()) window.GL3D.resize(); drawPreview(); }catch(e){} },ms));
   if(!buildFormReady){
     syncBuildForm();
-    ["bName","bTipo","bL","bL2","bH","bP","bAngL","bAngR","bMatBody","bMatFront","bMatBack","bPlinth","bTram","bShelves","bDrawers","bDoors","bBack","bHang","bFront","bSupport","bHandles","bShelfT","bBoxes","bCorner","bCornerKind","bHangGap","bShelfEven","bShelfStep","bBow","bRc","bOpen","bOpenDoor","bOpenDr","bLiftUp","bDeskKb","bDeskKbW","bDeskCab","bDeskPed","bDeskPedW","bDeskPedDr","bTblExt","bDeskRet","bDeskRetLeg","bDeskRetL","bDeskRetW","bDeskShelf","bDeskShelfY","bDeskDrw","bDeskMod","bDeskModH","bBedDay","bBedFootH","bBedStor","bBedFrame","bBedMat","bBedFrameKg","bBedBox","bBedBoxN",
+    ["bName","bTipo","bL","bL2","bH","bP","bAngL","bAngR","bMatBody","bMatFront","bMatBack","bPlinth","bTram","bShelves","bDrawers","bDoors","bBack","bHang","bFront","bSupport","bHandles","bShelfT","bBoxes","bCorner","bCornerKind","bHangGap","bShelfEven","bShelfStep","bShelfTilt","bShelfLip","bBow","bRc","bOpen","bOpenDoor","bOpenDr","bLiftUp","bDeskKb","bDeskKbW","bDeskCab","bDeskPed","bDeskPedW","bDeskPedDr","bTblExt","bDeskRet","bDeskRetLeg","bDeskRetL","bDeskRetW","bDeskShelf","bDeskShelfY","bDeskDrw","bDeskMod","bDeskModH","bBedDay","bBedFootH","bBedStor","bBedFrame","bBedMat","bBedFrameKg","bBedBox","bBedBoxN",
      "bDrawSys","bDrawDist","bDrawFH","bDrawZone","bDrawH","bDrawInset","bDrawPos","bStepH","bStepP"]
       .forEach(id=>{ $(id).addEventListener("input",drawPreview); $(id).addEventListener("change",drawPreview); });
     /* il pannello cassetti si ridisegna prima dell'anteprima: cambiando sistema
@@ -14902,6 +14991,8 @@ function generateInto(p,cfg){
     ...(x.contour?{contour:x.contour,perim:x.perim,shape:x.shape}:{}),
     /* panta (D-86): poziția pe x, conturul și bevelul — numai când există, rândurile vechi rămân identice */
     ...(x.xc!=null?{xc:x.xc}:{}), ...(x.poly?{poly:x.poly}:{}), ...(x.bevel?{bevel:x.bevel}:{}), ...(x.slide?{slide:x.slide}:{}),
+    /* raft înclinat (D-256): numai când există, rândurile vechi rămân identice */
+    ...(x.tilt?{tilt:x.tilt}:{}), ...(x.est?{est:1}:{}),
     materiale:x.mat||labelFor(x)}));
   p.pieces=p.pieces.filter(q=>q.gen!==cfg.name&&q.modulo!==cfg.name).concat(rows);
   p.configs=p.configs||{}; p.configs[cfg.name]=Object.assign({},cfg,{matStamp:stamp});
@@ -15215,7 +15306,7 @@ function opsAllOf(cfg){
 function mm1(v){ const n=Number(v); return Number.isFinite(n)?Math.round(n*10)/10:v; }
 function shelfHingeOf(cfg){ return opsAllOf(cfg).filter(w=>w.k==="opsShelfVsHinge"&&w.blocking); }
 /* restul avertismentelor motorului de găurire (neblocante): fiecare cheie o dată, cu text în limba aplicației */
-const OPS_NOTES=["opsKekuNarrow","opsDrawMoreNoHoles","opsBedFit","opsBandSeg","opsHingeNoGeom","opsNoHingePanel","opsPinMoved","opsSlope","opsCurved","opsAwThin","opsHingeTB","opsKekuNoPanel","opsNoRailPanel","opsHandleFit","opsRazaSmall","opsRazaBig","opsRazaGrip"];
+const OPS_NOTES=["opsKekuNarrow","opsDrawMoreNoHoles","opsBedFit","opsBandSeg","opsHingeNoGeom","opsNoHingePanel","opsPinMoved","opsSlope","opsCurved","opsAwThin","opsHingeTB","opsKekuNoPanel","opsNoRailPanel","opsHandleFit","opsRazaSmall","opsRazaBig","opsRazaGrip","opsTiltNoDrill"];
 if(window.EBOpen) EBOpen.OPS_NOTES.forEach(k=>OPS_NOTES.push(k));
 if(typeof HINGES_MORE_OPS_KEYS!=="undefined") OPS_NOTES.push(...HINGES_MORE_OPS_KEYS);
 /* textul unui avertisment al găuririi, cu {tb} și valorile verificărilor balamalelor ({v} {lo} {hi} {n}) */
@@ -22292,6 +22383,8 @@ function aiSchema(mode){
         led:{type:"string",enum:AI_ENUM.led,description:"LED strip. top = along the inner width, under the top panel. manual = a strip of ledLen mm (e.g. the width of a wall unit for an under-cabinet strip)."},
         ledLen:{type:"integer",minimum:1,maximum:20000,description:"With led=\"manual\": strip length in mm."},
         frameW:{type:"integer",minimum:45,maximum:120,description:"Frame width (mm) for front=\"vetro\" or \"shaker\"; default 70."},
+        shelfTilt:{type:"integer",minimum:0,maximum:30,description:"Tilted shelves (shoe rack): angle in degrees, 5-30; 0 = straight shelves. The front edge is lower; every shelf of the body becomes fixed, on cleats, with a front stop. Not with hanging rails, slanted walls, absolute dimensions or a sloped top (it is ignored with a warning)."},
+        shelfLip:{type:"integer",minimum:0,maximum:60,description:"With shelfTilt: height of the front stop in mm (0-60). Default 25."},
         bow:{type:"integer",minimum:0,maximum:200,description:"Curved door camber (mm), only with front=\"curvo\". The cut list gets the developed length, not the chord."},
         rcorner:{type:"integer",minimum:10,maximum:400,description:"Corner radius (mm), only with type=\"raccordato\"."},
         ...((typeof EBLiftFit==="object"&&EBLiftFit&&EBLiftFit.list)?{lift:{type:"string",enum:EBLiftFit.list().map(x=>x.key),description:"Lift mechanism for a door that opens UPWARD (flap door), only on type=\"standard\": the system id (Blum AVENTOS HK-XS / HK-S / HK top / HF top / HL top / HS top, Hettich Lift Advanced, Häfele Free flap / swing / space / fold / up). The door row becomes a flap door without hinges. Omit for normal hinged doors."}}:{}),
@@ -22392,7 +22485,7 @@ function aiContext(mode){
     const c=cfgFromForm(), keep={};
     ["name","type","L","L2","H","P","matBody","matFront","matBack","plinth","tram","shelves","drawers",
      "doors","back","hang","boxes","front","support","handles","shelfType","corner","cornerKind","top","topRailW","golaH","golaC","golaType","razaR","razaCorner",
-     "angL","angR","hangGap","shelfEven","shelfStep","secMode","secDrawers","secDrawerH","secDrawerNL","secPull",
+     "angL","angR","hangGap","shelfEven","shelfStep","shelfTilt","shelfLip","secMode","secDrawers","secDrawerH","secDrawerNL","secPull",
      "drawerSys","drawerDist","drawerFH","drawerZone","drawerH","drawerInset","drawerPos",
      "backMode","partitions","fronts","depthProfile","customCuts","drawerBlocks","backCols","backCutouts","backRails","fillers"].forEach(k=>{ if(c[k]!=null) keep[k]=c[k]; });
     if(c.geom&&c.geom.setback_ripiano!=null) keep.shelfSetback=c.geom.setback_ripiano;
@@ -22442,7 +22535,7 @@ async function aiCall(mode,text,imgs){
 const AI_CFG_INT={L:[100,6000],L2:[300,6000],H:[100,3500],P:[100,1200],plinth:[0,400],tram:[0,MAX_TRAM],
   shelves:[0,10],drawers:[0,8],doors:[0,MAX_DOORS],back:[0,1],hang:[0,1],boxes:[0,1],shelfEven:[0,1],
   shelfStep:[60,900],hangGap:[0,3000],drawerFH:[60,900],drawerZone:[0,3000],drawerInset:[0,200],
-  bow:[0,200],frameW:[45,120],mirror:[0,1],flute:[0,1],fluteW:[3,40],fluteP:[10,200],ledLen:[1,20000],rcorner:[10,400],rOpen:[0,800],rDoor:[0,1],liftUpper:[0,1500],rDrawers:[0,8],lamW:[10,300],lamGap:[0,200],rfW:[20,200],rfTarget:[100,1500],rfRows:[1,8],wall2:[0,1],rfInset:[0,1],cR:[0,2000],cRise:[0,2000],cPz:[1,20],cEdge:[0,1],topRailW:[30,400],golaH:[5,200],golaC:[5,200],razaR:[10,300]};
+  bow:[0,200],frameW:[45,120],shelfTilt:[0,30],shelfLip:[0,60],mirror:[0,1],flute:[0,1],fluteW:[3,40],fluteP:[10,200],ledLen:[1,20000],rcorner:[10,400],rOpen:[0,800],rDoor:[0,1],liftUpper:[0,1500],rDrawers:[0,8],lamW:[10,300],lamGap:[0,200],rfW:[20,200],rfTarget:[100,1500],rfRows:[1,8],wall2:[0,1],rfInset:[0,1],cR:[0,2000],cRise:[0,2000],cPz:[1,20],cEdge:[0,1],topRailW:[30,400],golaH:[5,200],golaC:[5,200],razaR:[10,300]};
 function aiInt(v,lo,hi){ const n=Math.round(parseFloat(v)); return isFinite(n)?Math.max(lo,Math.min(hi,n)):null; }
 function aiNormCfg(raw,warn){
   const out={};
@@ -22754,7 +22847,7 @@ function aiLbl(k){
     shelves:t("fShelvesSec"),drawers:t("fDrawersSec"),doors:t("fDoorsN"),back:t("fBack"),hang:t("fHang"),
     front:t("fFront"),support:t("fSupport"),handles:t("fHandles"),shelfType:t("fShelfT"),type:t("fType"),top:t("fTop"),topRailW:t("fTopRail"),golaH:t("fGolaH"),golaC:t("fGolaC"),razaR:t("fRazaR"),razaCorner:t("fRazaCorner"),
     matBody:t("matBody"),matFront:t("matFront"),matBack:t("matBack"),angL:t("fAngL"),angR:t("fAngR"),
-    hangGap:t("fHangGap"),shelfEven:t("fShelfEven"),shelfStep:t("fShelfStep"),secMode:t("fSections"),
+    hangGap:t("fHangGap"),shelfEven:t("fShelfEven"),shelfStep:t("fShelfStep"),shelfTilt:t("fShelfTilt"),shelfLip:t("fShelfLip"),secMode:t("fSections"),
     boxes:t("fBoxes"),corner:t("fCorner"),cornerKind:t("fCornerKind"),name:t("fModule"),
     bow:t("fBow"),rcorner:t("fRcorner"),rOpen:t("fRopenDeg"),rDoor:t("fRdoor"),lift:t("fLift"),liftUpper:t("fLiftUp"),rDrawers:t("fRdrawers"),lamW:t("fLamW"),lamGap:t("fLamGap"),lamDir:t("fLamDir"),lamCuts:t("fLamCuts"),wall2:t("fWall2"),rfInset:t("fRfInset"),cShape:t("fContShape"),cR:t("fContR"),cRise:t("fContRise"),cOri:t("fContOri"),cPz:t("fContPz"),cEdge:t("fContEdge"),cHoles:t("fContHoles"),cGrooves:t("fContGrooves"),rfW:t("fRfW"),rfTarget:t("fRfT"),rfRows:t("fRfRows"),
     partitions:elName("Setto")+" / "+elName("Ripiano"),fronts:elName("Anta"),depthProfile:t("fDepth")+" ↕",
@@ -23654,12 +23747,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.162.1"; /* APP_VER-MARKER */
+const APP_VER="5.163.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v372";
+const SW_CACHE="ebanist-v373";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

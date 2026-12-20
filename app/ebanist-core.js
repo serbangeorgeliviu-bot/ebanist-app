@@ -1232,7 +1232,9 @@ function validateInvariants(corpo, pieces, geometry, opts) {
   /* --- i ripiani -------------------------------------------------------- */
   /* un ripiano `flush` (quello che chiude il gradino) va a filo di
      proposito: la retrasare non lo riguarda. */
-  var ripAny = closureRow(rows.filter(function (r) { return !r.flush; }), "ripiano");
+  /* D-256: il ripiano INCLINATO ha `larg` = profondità lungo la pendenza (d/cosθ,
+     più lungo di P_int): non passa da I6/I7, ha la sua regola I6t qui sotto. */
+  var ripAny = closureRow(rows.filter(function (r) { return !r.flush && !r.tilt; }), "ripiano");
   if (ripAny) {
     var Pr = alongAxis(ripAny, "P"), Lr = alongAxis(ripAny, "L");
     if (Pr != null)
@@ -1260,6 +1262,19 @@ function validateInvariants(corpo, pieces, geometry, opts) {
           joc_mobil: G.jocuri && G.jocuri.joc_ripiano },
         "Polița nu are jocul declarat: fie freacă în laterale, fie joacă în gol.",
         ripAny.nomi);
+  }
+
+  /* D-256: ripiano inclinato — la proiezione orizzontale della pendenza
+     (larg·cosθ) deve essere la profondità del ripiano, `ripiano_D`. */
+  var tiltRows = rows.filter(function (r) { return r.role === "ripiano" && r.tilt && !r.flush; });
+  if (tiltRows.length) {
+    var tr0 = tiltRows[0], thr = +tr0.tilt.deg * Math.PI / 180;
+    var proj = (+tr0.larg) * Math.cos(thr);
+    rule("I6t", "larg_ripiano_inclinato * cos(θ) == ripiano_D",
+      Math.abs(proj - (+G.ripiano_D)) <= 1,
+      { larg: +tr0.larg, deg: +tr0.tilt.deg, proiezione: Math.round(proj * 10) / 10, ripiano_D: G.ripiano_D },
+      "Polița înclinată nu are adâncimea declarată: proiecția pantei nu e adâncimea poliței.",
+      tr0.nomi);
   }
 
   /* --- ogni pezzo: cote possibili, e grossezza = quella del suo materiale */
