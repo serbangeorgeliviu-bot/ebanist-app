@@ -1,11 +1,11 @@
 /* Set de lux 5 — SUFRAGERIE „Calma Materica”, din Set05_fisa.md (Drive: Ebanist-Seturi-Lux-2027/Set-05-Sufragerie).
  * Date, nu cod. Perete 4800 = vitrină 800 + 4 × bufet 800 (suspendat) + vitrină 800; masa 2600 × 1100 × 750.
- * Nu intră (încă): rastelul de vin din B04 și polițele de sticlă ale vitrinelor (în aplicație sunt rafturi din panou), picioarele cilindrice riflate ale mesei,
+ * Nu intră: picioarele cilindrice riflate ale mesei,
  * scaunele (8), blatul de travertin 45 mm. */
 const NUC = "egger_h1714_st19_18", SAND = "egger_u156_st9_18", OAK = "egger_h1181_st37_18", BRONZ = "egger_f528_st20_18";
 module.exports = function () {
   const D = { type: "standard", matBody: NUC, matFront: OAK, matBack: NUC, tram: 0, drawers: 0, doors: 0, shelves: 0, back: 1, hang: 0, plinth: 0, support: "zoccolo", handles: "push", shelfType: "mobile", edgeSeal: null };
-  const vit = (n, from) => ({ cfg: { name: n, L: 800, H: 2700, P: 420, plinth: 100, doors: 2, front: "vetro", shelves: 4, drawers: 1, drawerSys: "legrabox", led: "top", ledSw: "hidden", matFront: BRONZ }, at: { wall: "w1", from } });
+  const vit = (n, from) => ({ cfg: { name: n, L: 800, H: 2700, P: 420, plinth: 100, doors: 2, front: "vetro", shelves: 4, shelfMat: "vetro_chiaro_8", shelfType: "mobile", drawers: 1, drawerSys: "legrabox", led: "top", ledSw: "hidden", matFront: BRONZ }, at: { wall: "w1", from } });
   const buf = (n, extra, from) => ({ cfg: Object.assign({ name: n, L: 800, H: 650, P: 520, support: "sospeso", flute: 1 }, extra), at: { wall: "w1", from, lift: 150 } });
   const dr = { drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, top: "plin" };
   return {
@@ -18,7 +18,7 @@ module.exports = function () {
     bodies: [
       vit("V01 Vitrină stânga", 0),
       buf("B01 Bufet 1", dr, 800), buf("B02 Bufet 2", dr, 1600), buf("B03 Bufet 3", dr, 2400),
-      buf("B04 Bufet vin", { doors: 1, shelves: 2, top: "plin" }, 3200),
+      buf("B04 Bufet vin", { doors: 1, shelves: 0, wineCols: 5, wineRows: 3, top: "plin" }, 3200),
       vit("V02 Vitrină dreapta", 4000),
       { cfg: { name: "M1 Masă dining", type: "tavolo", L: 2600, L2: 1100, H: 750, P: 1100, plinth: 0, back: 0, matBody: OAK }, at: { wall: "w1", from: 1100, off: 1800 } }
     ],
