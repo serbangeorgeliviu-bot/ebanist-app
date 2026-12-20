@@ -1,0 +1,6830 @@
+{
+ "name": "Calma Materica — The Villa Tour",
+ "units": "mm",
+ "axes": "X east, Y up, Z south (plan y down); room origin = NW corner of footprint",
+ "floorHeight": 3200,
+ "eyeHeight": 1550,
+ "note": "Keys: {t seconds from episode start, eye, target, fov (vertical, degrees)}. kind=hook|enter|pan|detail|detail-hold|exit; cut:true = jump cut (no interpolation). Inserts are app-scene windows where the house camera holds. The end card follows the last event.",
+ "endCard": {
+  "text": "Ebanist · Google Play · ebanist.com",
+  "seconds": 5,
+  "logo": "app/icons/ebanist-mark.svg",
+  "googlePlay": "https://play.google.com/store/apps/details?id=com.domusrenov.ebanist",
+  "site": "https://ebanist.com",
+  "packageId": "com.domusrenov.ebanist"
+ },
+ "episodes": [
+  {
+   "id": "EP01",
+   "ep": 1,
+   "room": "hall",
+   "set": 8,
+   "title": "The Entrance Hall",
+   "floor": 0,
+   "provisional": false,
+   "duration": 79.5,
+   "keys": [
+    {
+     "id": "EP01-K01",
+     "t": 0,
+     "eye": [
+      3700,
+      1550,
+      1028
+     ],
+     "target": [
+      3400,
+      1300,
+      3000
+     ],
+     "fov": 58,
+     "kind": "hook",
+     "callout": "Your front door. Every inch built."
+    },
+    {
+     "id": "EP01-K02",
+     "t": 1.95,
+     "eye": [
+      3676,
+      1550,
+      1185
+     ],
+     "target": [
+      3400,
+      1300,
+      3000
+     ],
+     "fov": 52,
+     "kind": "hook"
+    },
+    {
+     "id": "EP01-K03",
+     "t": 2,
+     "eye": [
+      3700,
+      1600,
+      450
+     ],
+     "target": [
+      3700,
+      1300,
+      1500
+     ],
+     "fov": 62,
+     "kind": "enter",
+     "cut": true,
+     "callout": "Welcome to Calma Materica"
+    },
+    {
+     "id": "EP01-K04",
+     "t": 6,
+     "eye": [
+      3700,
+      1550,
+      1028
+     ],
+     "target": [
+      5200,
+      1300,
+      3000
+     ],
+     "fov": 55,
+     "kind": "pan",
+     "callout": "Entrance hall · 4.2 × 3.0 m"
+    },
+    {
+     "id": "EP01-K05",
+     "t": 8.5,
+     "eye": [
+      3700,
+      1550,
+      1028
+     ],
+     "target": [
+      3400,
+      1300,
+      3000
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP01-K06",
+     "t": 11,
+     "eye": [
+      3700,
+      1550,
+      1028
+     ],
+     "target": [
+      2200,
+      1300,
+      3000
+     ],
+     "fov": 55,
+     "kind": "pan",
+     "callout": "One wall. Five modules."
+    },
+    {
+     "id": "EP01-K07",
+     "t": 16.5,
+     "eye": [
+      5200,
+      1550,
+      280
+     ],
+     "target": [
+      5200,
+      1500,
+      2480
+     ],
+     "fov": 42,
+     "kind": "detail",
+     "body": "H01 Bancă + dulap",
+     "callout": "Milled flutes · smoked oak"
+    },
+    {
+     "id": "EP01-K08",
+     "t": 20.5,
+     "eye": [
+      5200,
+      1550,
+      412
+     ],
+     "target": [
+      5200,
+      1500,
+      2480
+     ],
+     "fov": 39,
+     "kind": "detail-hold",
+     "body": "H01 Bancă + dulap"
+    },
+    {
+     "id": "EP01-K09",
+     "t": 23.5,
+     "eye": [
+      5200,
+      1350,
+      680
+     ],
+     "target": [
+      5200,
+      600,
+      2480
+     ],
+     "fov": 40,
+     "kind": "detail",
+     "body": "H01 Bancă + dulap",
+     "callout": "Push-to-open drawers. No handles."
+    },
+    {
+     "id": "EP01-K10",
+     "t": 27.5,
+     "eye": [
+      5200,
+      1350,
+      788
+     ],
+     "target": [
+      5200,
+      600,
+      2480
+     ],
+     "fov": 37,
+     "kind": "detail-hold",
+     "body": "H01 Bancă + dulap"
+    },
+    {
+     "id": "EP01-K11",
+     "t": 35.5,
+     "eye": [
+      3400,
+      1550,
+      480
+     ],
+     "target": [
+      3400,
+      1000,
+      2480
+     ],
+     "fov": 40,
+     "kind": "detail",
+     "body": "H03 Consolă",
+     "callout": "Floating console · 800 mm up"
+    },
+    {
+     "id": "EP01-K12",
+     "t": 39.5,
+     "eye": [
+      3400,
+      1550,
+      600
+     ],
+     "target": [
+      3400,
+      1000,
+      2480
+     ],
+     "fov": 37,
+     "kind": "detail-hold",
+     "body": "H03 Consolă"
+    },
+    {
+     "id": "EP01-K13",
+     "t": 42.5,
+     "eye": [
+      3400,
+      1550,
+      340
+     ],
+     "target": [
+      3400,
+      1900,
+      2640
+     ],
+     "fov": 42,
+     "kind": "detail",
+     "body": "H03b Nișă chei",
+     "callout": "Key niche · hidden LED"
+    },
+    {
+     "id": "EP01-K14",
+     "t": 46.5,
+     "eye": [
+      3400,
+      1550,
+      478
+     ],
+     "target": [
+      3400,
+      1900,
+      2640
+     ],
+     "fov": 39,
+     "kind": "detail-hold",
+     "body": "H03b Nișă chei"
+    },
+    {
+     "id": "EP01-K15",
+     "t": 54.5,
+     "eye": [
+      4300,
+      1550,
+      440
+     ],
+     "target": [
+      4300,
+      1500,
+      2640
+     ],
+     "fov": 45,
+     "kind": "detail",
+     "body": "H02 Panou oglindă",
+     "callout": "Full-height mirror panel"
+    },
+    {
+     "id": "EP01-K16",
+     "t": 58.5,
+     "eye": [
+      4300,
+      1550,
+      572
+     ],
+     "target": [
+      4300,
+      1500,
+      2640
+     ],
+     "fov": 42,
+     "kind": "detail-hold",
+     "body": "H02 Panou oglindă"
+    },
+    {
+     "id": "EP01-K17",
+     "t": 61.5,
+     "eye": [
+      3743,
+      1550,
+      561
+     ],
+     "target": [
+      2200,
+      1400,
+      2400
+     ],
+     "fov": 45,
+     "kind": "detail",
+     "body": "H04 Dulap haine + pantofi",
+     "callout": "Rail · 3 shelves · 2 drawers"
+    },
+    {
+     "id": "EP01-K18",
+     "t": 65.5,
+     "eye": [
+      3650,
+      1550,
+      672
+     ],
+     "target": [
+      2200,
+      1400,
+      2400
+     ],
+     "fov": 42,
+     "kind": "detail-hold",
+     "body": "H04 Dulap haine + pantofi"
+    },
+    {
+     "id": "EP01-K19",
+     "t": 74.2,
+     "eye": [
+      4750,
+      1550,
+      1500
+     ],
+     "target": [
+      5850,
+      1300,
+      1500
+     ],
+     "fov": 58,
+     "kind": "exit",
+     "callout": "Next: the living room →"
+    }
+   ],
+   "inserts": [
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "scene": "builder",
+     "callout": "Flutes: one setting",
+     "show": "Furniture builder, module H01: turn the fluted front on, the 3D preview updates live",
+     "gap": "Exact label of the flute option to confirm on capture (feature D-227 exists)."
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "scene": "part3d",
+     "callout": "Part sheet · holes mapped",
+     "show": "Ebanist → part → “Part sheet” of a drawer side with its drilling positions",
+     "gap": null
+    },
+    {
+     "t0": 65.5,
+     "t1": 70.5,
+     "scene": "cutlist",
+     "callout": "Cut list · generated",
+     "show": "“Cut list” tab of the hall project: piece rows with sizes and edging",
+     "gap": null
+    }
+   ],
+   "events": [
+    {
+     "t0": 0,
+     "t1": 2,
+     "kind": "hook",
+     "key": "EP01-K01",
+     "text": "Your front door. Every inch built.",
+     "vo": "Home starts at this door.",
+     "sfx": "music starts: Warm minimal piano over a soft pad, ~70 BPM"
+    },
+    {
+     "t0": 2,
+     "t1": 6,
+     "kind": "enter",
+     "key": "EP01-K03",
+     "text": "Welcome to Calma Materica",
+     "vo": "Welcome to Calma Materica: every room built to measure.",
+     "sfx": "door / threshold, room tone: quiet interior room tone"
+    },
+    {
+     "t0": 6,
+     "t1": 8.5,
+     "kind": "pan",
+     "key": "EP01-K04",
+     "text": "Entrance hall · 4.2 × 3.0 m",
+     "vo": "One wall does all the work.",
+     "sfx": "slow camera move, soft pad swell"
+    },
+    {
+     "t0": 8.5,
+     "t1": 11,
+     "kind": "pan",
+     "key": "EP01-K05",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 11,
+     "t1": 13.5,
+     "kind": "pan",
+     "key": "EP01-K06",
+     "text": "One wall. Five modules.",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 13.5,
+     "t1": 20.5,
+     "kind": "detail",
+     "key": "EP01-K07",
+     "body": "H01 Bancă + dulap",
+     "text": "Milled flutes · smoked oak",
+     "vo": "Smoked oak fronts with milled flutes, catching the light at every angle.",
+     "sfx": "soft wood-grain brush, light click",
+     "fact": "H01 1200×2700×520, front Rovere Halifax tabacco (egger_h1181_st37_18), flute:1 (D-227), carcass Noce Lincoln 18 mm"
+    },
+    {
+     "t0": 20.5,
+     "t1": 27.5,
+     "kind": "detail",
+     "key": "EP01-K09",
+     "body": "H01 Bancă + dulap",
+     "text": "Push-to-open drawers. No handles.",
+     "vo": "Two drawers with push-to-open. Press once, and they glide out.",
+     "sfx": "soft push, Legrabox glide, felt close",
+     "fact": "H01 drawers:2 drawerSys legrabox, hwSel pushd blum_tipon_lbx_70 (Blum TIP-ON), handles push"
+    },
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "kind": "app",
+     "key": null,
+     "text": "Flutes: one setting",
+     "vo": "In Ebanist, those flutes are one setting.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "builder",
+     "show": "Furniture builder, module H01: turn the fluted front on, the 3D preview updates live"
+    },
+    {
+     "t0": 32.5,
+     "t1": 39.5,
+     "kind": "detail",
+     "key": "EP01-K11",
+     "body": "H03 Consolă",
+     "text": "Floating console · 800 mm up",
+     "vo": "A console that floats eighty centimeters above the floor.",
+     "sfx": "airy whoosh, key set down",
+     "fact": "H03 1200×450×520, support sospeso, lift 800, drawers:2 legrabox, flute:1 front oak, top plin"
+    },
+    {
+     "t0": 39.5,
+     "t1": 46.5,
+     "kind": "detail",
+     "key": "EP01-K13",
+     "body": "H03b Nișă chei",
+     "text": "Key niche · hidden LED",
+     "vo": "Above it, a niche for keys with a light you never see.",
+     "sfx": "LED switch-on shimmer",
+     "fact": "H03b 1200×1100×360 suspended at +1400, shelves:1, led:top ledSw:hidden"
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "kind": "app",
+     "key": null,
+     "text": "Part sheet · holes mapped",
+     "vo": "Every hole is mapped on the part sheet.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "part3d",
+     "show": "Ebanist → part → “Part sheet” of a drawer side with its drilling positions"
+    },
+    {
+     "t0": 51.5,
+     "t1": 58.5,
+     "kind": "detail",
+     "key": "EP01-K15",
+     "body": "H02 Panou oglindă",
+     "text": "Full-height mirror panel",
+     "vo": "A mirror panel, floor to ceiling, doubling the space.",
+     "sfx": "glass tick, room tone opens up",
+     "fact": "H02 600×2700×360, mirror:1 (mirror door), doors:1"
+    },
+    {
+     "t0": 58.5,
+     "t1": 65.5,
+     "kind": "detail",
+     "key": "EP01-K17",
+     "body": "H04 Dulap haine + pantofi",
+     "text": "Rail · 3 shelves · 2 drawers",
+     "vo": "The coat cabinet: a hanging rail, three shelves and two drawers.",
+     "sfx": "hanger slide, door soft-close",
+     "fact": "H04 1200×2700×600, doors:2, shelves:3, hang:1, drawers:2 legrabox, front Beige sabbia flat (flute:0)"
+    },
+    {
+     "t0": 65.5,
+     "t1": 70.5,
+     "kind": "app",
+     "key": null,
+     "text": "Cut list · generated",
+     "vo": "And the cut list writes itself.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "cutlist",
+     "show": "“Cut list” tab of the hall project: piece rows with sizes and edging"
+    },
+    {
+     "t0": 70.5,
+     "t1": 74.5,
+     "kind": "exit",
+     "key": "EP01-K19",
+     "text": "Next: the living room →",
+     "vo": "Next, the living room.",
+     "sfx": "music resolves; low whoosh into the next room"
+    },
+    {
+     "t0": 74.5,
+     "t1": 79.5,
+     "kind": "endcard",
+     "key": null,
+     "text": "Ebanist · Google Play · ebanist.com",
+     "vo": "",
+     "sfx": "music tail, held chord; end-card sting (soft click)"
+    }
+   ]
+  },
+  {
+   "id": "EP02",
+   "ep": 2,
+   "room": "living",
+   "set": 1,
+   "title": "The Living Room",
+   "floor": 0,
+   "provisional": true,
+   "duration": 79.5,
+   "keys": [
+    {
+     "id": "EP02-K01",
+     "t": 0,
+     "eye": [
+      7830,
+      1550,
+      2050
+     ],
+     "target": [
+      9000,
+      900,
+      0
+     ],
+     "fov": 58,
+     "kind": "hook",
+     "callout": "A 6-metre wall. One continuous base."
+    },
+    {
+     "id": "EP02-K02",
+     "t": 1.95,
+     "eye": [
+      7924,
+      1550,
+      1886
+     ],
+     "target": [
+      9000,
+      900,
+      0
+     ],
+     "fov": 52,
+     "kind": "hook"
+    },
+    {
+     "id": "EP02-K03",
+     "t": 2,
+     "eye": [
+      6400,
+      1600,
+      1500
+     ],
+     "target": [
+      9000,
+      1300,
+      2500
+     ],
+     "fov": 62,
+     "kind": "enter",
+     "cut": true,
+     "callout": "Living room · 6.2 × 5.0 m"
+    },
+    {
+     "id": "EP02-K04",
+     "t": 6,
+     "eye": [
+      7830,
+      1550,
+      2050
+     ],
+     "target": [
+      6900,
+      1300,
+      0
+     ],
+     "fov": 55,
+     "kind": "pan",
+     "callout": "Provisional set · refined soon"
+    },
+    {
+     "id": "EP02-K05",
+     "t": 8.5,
+     "eye": [
+      7830,
+      1550,
+      2050
+     ],
+     "target": [
+      9000,
+      1300,
+      0
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP02-K06",
+     "t": 11,
+     "eye": [
+      7830,
+      1550,
+      2050
+     ],
+     "target": [
+      11100,
+      1300,
+      0
+     ],
+     "fov": 55,
+     "kind": "pan",
+     "callout": "1000 + 700 + 2800 + 700 + 1000"
+    },
+    {
+     "id": "EP02-K07",
+     "t": 16.5,
+     "eye": [
+      8483,
+      1350,
+      2920
+     ],
+     "target": [
+      8483,
+      450,
+      520
+     ],
+     "fov": 45,
+     "kind": "detail",
+     "body": "B03 Bază 3",
+     "callout": "Wall-hung base · full length"
+    },
+    {
+     "id": "EP02-K08",
+     "t": 20.5,
+     "eye": [
+      8483,
+      1350,
+      2776
+     ],
+     "target": [
+      8483,
+      450,
+      520
+     ],
+     "fov": 42,
+     "kind": "detail-hold",
+     "body": "B03 Bază 3"
+    },
+    {
+     "id": "EP02-K09",
+     "t": 23.5,
+     "eye": [
+      7450,
+      1350,
+      2320
+     ],
+     "target": [
+      7450,
+      450,
+      520
+     ],
+     "fov": 38,
+     "kind": "detail",
+     "body": "B02 Bază 2",
+     "callout": "Fluted walnut fronts"
+    },
+    {
+     "id": "EP02-K10",
+     "t": 27.5,
+     "eye": [
+      7450,
+      1350,
+      2212
+     ],
+     "target": [
+      7450,
+      450,
+      520
+     ],
+     "fov": 35,
+     "kind": "detail-hold",
+     "body": "B02 Bază 2"
+    },
+    {
+     "id": "EP02-K11",
+     "t": 35.5,
+     "eye": [
+      7250,
+      1550,
+      3160
+     ],
+     "target": [
+      7250,
+      1500,
+      360
+     ],
+     "fov": 50,
+     "kind": "detail",
+     "body": "L01 Bibliotecă stânga",
+     "callout": "Open shelves · hidden LED"
+    },
+    {
+     "id": "EP02-K12",
+     "t": 39.5,
+     "eye": [
+      7250,
+      1550,
+      2992
+     ],
+     "target": [
+      7250,
+      1500,
+      360
+     ],
+     "fov": 47,
+     "kind": "detail-hold",
+     "body": "L01 Bibliotecă stânga"
+    },
+    {
+     "id": "EP02-K13",
+     "t": 42.5,
+     "eye": [
+      6400,
+      1550,
+      2960
+     ],
+     "target": [
+      6400,
+      1200,
+      360
+     ],
+     "fov": 48,
+     "kind": "detail",
+     "body": "D01 Dulap stânga",
+     "callout": "Tall cabinet · flat sand-greige"
+    },
+    {
+     "id": "EP02-K14",
+     "t": 46.5,
+     "eye": [
+      6400,
+      1550,
+      2804
+     ],
+     "target": [
+      6400,
+      1200,
+      360
+     ],
+     "fov": 45,
+     "kind": "detail-hold",
+     "body": "D01 Dulap stânga"
+    },
+    {
+     "id": "EP02-K15",
+     "t": 54.5,
+     "eye": [
+      11600,
+      1550,
+      3160
+     ],
+     "target": [
+      11600,
+      2400,
+      360
+     ],
+     "fov": 45,
+     "kind": "detail",
+     "body": "D04 Dulap dreapta sus",
+     "callout": "Upper doors · 420 mm tall"
+    },
+    {
+     "id": "EP02-K16",
+     "t": 58.5,
+     "eye": [
+      11600,
+      1550,
+      2992
+     ],
+     "target": [
+      11600,
+      2400,
+      360
+     ],
+     "fov": 42,
+     "kind": "detail-hold",
+     "body": "D04 Dulap dreapta sus"
+    },
+    {
+     "id": "EP02-K17",
+     "t": 61.5,
+     "eye": [
+      10750,
+      1550,
+      3160
+     ],
+     "target": [
+      10750,
+      1500,
+      360
+     ],
+     "fov": 50,
+     "kind": "detail",
+     "body": "L02 Bibliotecă dreapta",
+     "callout": "Mirrored by the right side"
+    },
+    {
+     "id": "EP02-K18",
+     "t": 65.5,
+     "eye": [
+      10750,
+      1550,
+      2992
+     ],
+     "target": [
+      10750,
+      1500,
+      360
+     ],
+     "fov": 47,
+     "kind": "detail-hold",
+     "body": "L02 Bibliotecă dreapta"
+    },
+    {
+     "id": "EP02-K19",
+     "t": 74.2,
+     "eye": [
+      11050,
+      1550,
+      3500
+     ],
+     "target": [
+      12150,
+      1300,
+      3500
+     ],
+     "fov": 58,
+     "kind": "exit",
+     "callout": "Next: the dining room →"
+    }
+   ],
+   "inserts": [
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "scene": "builder",
+     "callout": "6 base modules · drawers",
+     "show": "Furniture builder: base module, “Wall-hung”, drawers 2, flute on, 6 modules side by side",
+     "gap": "Provisional set: capture only after Set01_fisa.md refinement or label the clip as a draft."
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "scene": "cutlist",
+     "callout": "Cut list updates itself",
+     "show": "“Cut list” rows changing when a module width changes",
+     "gap": null
+    },
+    {
+     "t0": 65.5,
+     "t1": 70.5,
+     "scene": "exploded",
+     "callout": "Exploded view · numbered parts",
+     "show": "“Exploded view” of a bookcase module, parts numbered as in the list",
+     "gap": null
+    }
+   ],
+   "events": [
+    {
+     "t0": 0,
+     "t1": 2,
+     "kind": "hook",
+     "key": "EP02-K01",
+     "text": "A 6-metre wall. One continuous base.",
+     "vo": "Six meters, no gaps.",
+     "sfx": "music starts: Warm piano and low strings, slightly fuller than EP01, ~72 BPM."
+    },
+    {
+     "t0": 2,
+     "t1": 6,
+     "kind": "enter",
+     "key": "EP02-K03",
+     "text": "Living room · 6.2 × 5.0 m",
+     "vo": "The living room is the heart of the house.",
+     "sfx": "door / threshold, room tone: soft room tone"
+    },
+    {
+     "t0": 6,
+     "t1": 8.5,
+     "kind": "pan",
+     "key": "EP02-K04",
+     "text": "Provisional set · refined soon",
+     "vo": "A first draft, refined soon.",
+     "sfx": "slow camera move, soft pad swell"
+    },
+    {
+     "t0": 8.5,
+     "t1": 11,
+     "kind": "pan",
+     "key": "EP02-K05",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 11,
+     "t1": 13.5,
+     "kind": "pan",
+     "key": "EP02-K06",
+     "text": "1000 + 700 + 2800 + 700 + 1000",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 13.5,
+     "t1": 20.5,
+     "kind": "detail",
+     "key": "EP02-K07",
+     "body": "B03 Bază 3",
+     "text": "Wall-hung base · full length",
+     "vo": "Six wall-hung modules run the full length of the wall, as one long line.",
+     "sfx": "low sub-bass swell, soft slide",
+     "fact": "B01–B06 1033/1033/1034 ×2, H500 P520, support sospeso lift 100, drawers:2 legrabox, flute:1 walnut front"
+    },
+    {
+     "t0": 20.5,
+     "t1": 27.5,
+     "kind": "detail",
+     "key": "EP02-K09",
+     "body": "B02 Bază 2",
+     "text": "Fluted walnut fronts",
+     "vo": "Fluted walnut fronts, milled into the board.",
+     "sfx": "wood tap, brush across grooves",
+     "fact": "base fronts matFront Noce Lincoln with flute:1 (D-227)"
+    },
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "kind": "app",
+     "key": null,
+     "text": "6 base modules · drawers",
+     "vo": "Six modules, one setting each.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "builder",
+     "show": "Furniture builder: base module, “Wall-hung”, drawers 2, flute on, 6 modules side by side"
+    },
+    {
+     "t0": 32.5,
+     "t1": 39.5,
+     "kind": "detail",
+     "key": "EP02-K11",
+     "body": "L01 Bibliotecă stânga",
+     "text": "Open shelves · hidden LED",
+     "vo": "Open bookcases, seven hundred wide, four shelves each, lit from above.",
+     "sfx": "LED shimmer on",
+     "fact": "L01/L02 700×2070×360, shelves:4, led:top ledSw:hidden, front Noce Lincoln"
+    },
+    {
+     "t0": 39.5,
+     "t1": 46.5,
+     "kind": "detail",
+     "key": "EP02-K13",
+     "body": "D01 Dulap stânga",
+     "text": "Tall cabinet · flat sand-greige",
+     "vo": "At each end, a tall cabinet in flat sand-greige.",
+     "sfx": "door soft-close",
+     "fact": "D01/D03 1000×1650×360 doors:2 shelves:3 front Beige sabbia; D02/D04 1000×420×360 doors:2"
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "kind": "app",
+     "key": null,
+     "text": "Cut list updates itself",
+     "vo": "Change a width and every piece follows.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "cutlist",
+     "show": "“Cut list” rows changing when a module width changes"
+    },
+    {
+     "t0": 51.5,
+     "t1": 58.5,
+     "kind": "detail",
+     "key": "EP02-K15",
+     "body": "D04 Dulap dreapta sus",
+     "text": "Upper doors · 420 mm tall",
+     "vo": "Above them, a second pair of doors, only forty-two centimeters tall.",
+     "sfx": "two soft clicks",
+     "fact": "D02/D04 H420 P360 suspended at TOP+1650 doors:2"
+    },
+    {
+     "t0": 58.5,
+     "t1": 65.5,
+     "kind": "detail",
+     "key": "EP02-K17",
+     "body": "L02 Bibliotecă dreapta",
+     "text": "Mirrored by the right side",
+     "vo": "And everything repeats, mirrored, on the right.",
+     "sfx": "mirror-swipe whoosh",
+     "fact": "L02 at 4500, same cfg as L01; wall 6200 = 1000+700+2800+700+1000"
+    },
+    {
+     "t0": 65.5,
+     "t1": 70.5,
+     "kind": "app",
+     "key": null,
+     "text": "Exploded view · numbered parts",
+     "vo": "Take it apart on screen before you cut anything.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "exploded",
+     "show": "“Exploded view” of a bookcase module, parts numbered as in the list"
+    },
+    {
+     "t0": 70.5,
+     "t1": 74.5,
+     "kind": "exit",
+     "key": "EP02-K19",
+     "text": "Next: the dining room →",
+     "vo": "Next, the dining room.",
+     "sfx": "music resolves; low whoosh into the next room"
+    },
+    {
+     "t0": 74.5,
+     "t1": 79.5,
+     "kind": "endcard",
+     "key": null,
+     "text": "Ebanist · Google Play · ebanist.com",
+     "vo": "",
+     "sfx": "music tail, held chord; end-card sting (soft click)"
+    }
+   ]
+  },
+  {
+   "id": "EP03",
+   "ep": 3,
+   "room": "dining",
+   "set": 5,
+   "title": "The Dining Room",
+   "floor": 0,
+   "provisional": false,
+   "duration": 79.5,
+   "keys": [
+    {
+     "id": "EP03-K01",
+     "t": 0,
+     "eye": [
+      13745,
+      1550,
+      2730
+     ],
+     "target": [
+      14600,
+      750,
+      2350
+     ],
+     "fov": 58,
+     "kind": "hook",
+     "callout": "A table 2.6 metres long."
+    },
+    {
+     "id": "EP03-K02",
+     "t": 1.95,
+     "eye": [
+      13813,
+      1550,
+      2700
+     ],
+     "target": [
+      14600,
+      750,
+      2350
+     ],
+     "fov": 52,
+     "kind": "hook"
+    },
+    {
+     "id": "EP03-K03",
+     "t": 2,
+     "eye": [
+      12700,
+      1600,
+      3500
+     ],
+     "target": [
+      14600,
+      1300,
+      2100
+     ],
+     "fov": 62,
+     "kind": "enter",
+     "cut": true,
+     "callout": "Dining room · 4.8 × 4.2 m"
+    },
+    {
+     "id": "EP03-K04",
+     "t": 6,
+     "eye": [
+      13745,
+      1550,
+      2730
+     ],
+     "target": [
+      12600,
+      1500,
+      0
+     ],
+     "fov": 55,
+     "kind": "pan",
+     "callout": "Glass cabinets, bronze frames"
+    },
+    {
+     "id": "EP03-K05",
+     "t": 8.5,
+     "eye": [
+      13745,
+      1550,
+      2730
+     ],
+     "target": [
+      14600,
+      1000,
+      0
+     ],
+     "fov": 55,
+     "kind": "pan",
+     "callout": "4 floating sideboards"
+    },
+    {
+     "id": "EP03-K06",
+     "t": 11,
+     "eye": [
+      13745,
+      1550,
+      2730
+     ],
+     "target": [
+      16600,
+      1500,
+      0
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP03-K07",
+     "t": 16.5,
+     "eye": [
+      13129,
+      1350,
+      3573
+     ],
+     "target": [
+      15640,
+      750,
+      2900
+     ],
+     "fov": 40,
+     "kind": "detail",
+     "body": "M1 Masă dining",
+     "callout": "Rounded corners · R150"
+    },
+    {
+     "id": "EP03-K08",
+     "t": 20.5,
+     "eye": [
+      13279,
+      1350,
+      3533
+     ],
+     "target": [
+      15640,
+      750,
+      2900
+     ],
+     "fov": 37,
+     "kind": "detail-hold",
+     "body": "M1 Masă dining"
+    },
+    {
+     "id": "EP03-K09",
+     "t": 23.5,
+     "eye": [
+      15492,
+      1350,
+      3418
+     ],
+     "target": [
+      13560,
+      400,
+      2900
+     ],
+     "fov": 40,
+     "kind": "detail",
+     "body": "M1 Masă dining",
+     "callout": "Fluted legs · Ø90 mm"
+    },
+    {
+     "id": "EP03-K10",
+     "t": 27.5,
+     "eye": [
+      15376,
+      1350,
+      3387
+     ],
+     "target": [
+      13560,
+      400,
+      2900
+     ],
+     "fov": 37,
+     "kind": "detail-hold",
+     "body": "M1 Masă dining"
+    },
+    {
+     "id": "EP03-K11",
+     "t": 35.5,
+     "eye": [
+      12600,
+      1550,
+      3020
+     ],
+     "target": [
+      12600,
+      1500,
+      420
+     ],
+     "fov": 46,
+     "kind": "detail",
+     "body": "V01 Vitrină stânga",
+     "callout": "Glass shelves · 8 mm"
+    },
+    {
+     "id": "EP03-K12",
+     "t": 39.5,
+     "eye": [
+      12600,
+      1550,
+      2864
+     ],
+     "target": [
+      12600,
+      1500,
+      420
+     ],
+     "fov": 43,
+     "kind": "detail-hold",
+     "body": "V01 Vitrină stânga"
+    },
+    {
+     "id": "EP03-K13",
+     "t": 42.5,
+     "eye": [
+      14200,
+      1350,
+      2820
+     ],
+     "target": [
+      14200,
+      500,
+      520
+     ],
+     "fov": 42,
+     "kind": "detail",
+     "body": "B02 Bufet 2",
+     "callout": "Floating sideboard · +150 mm"
+    },
+    {
+     "id": "EP03-K14",
+     "t": 46.5,
+     "eye": [
+      14200,
+      1350,
+      2682
+     ],
+     "target": [
+      14200,
+      500,
+      520
+     ],
+     "fov": 39,
+     "kind": "detail-hold",
+     "body": "B02 Bufet 2"
+    },
+    {
+     "id": "EP03-K15",
+     "t": 54.5,
+     "eye": [
+      15800,
+      1350,
+      2420
+     ],
+     "target": [
+      15800,
+      500,
+      520
+     ],
+     "fov": 38,
+     "kind": "detail",
+     "body": "B04 Bufet vin",
+     "callout": "Wine rack · 5 × 3 bottles"
+    },
+    {
+     "id": "EP03-K16",
+     "t": 58.5,
+     "eye": [
+      15800,
+      1350,
+      2306
+     ],
+     "target": [
+      15800,
+      500,
+      520
+     ],
+     "fov": 35,
+     "kind": "detail-hold",
+     "body": "B04 Bufet vin"
+    },
+    {
+     "id": "EP03-K17",
+     "t": 61.5,
+     "eye": [
+      16600,
+      1550,
+      3020
+     ],
+     "target": [
+      16600,
+      2100,
+      420
+     ],
+     "fov": 46,
+     "kind": "detail",
+     "body": "V02 Vitrină dreapta",
+     "callout": "Hidden LED on top edge"
+    },
+    {
+     "id": "EP03-K18",
+     "t": 65.5,
+     "eye": [
+      16600,
+      1550,
+      2864
+     ],
+     "target": [
+      16600,
+      2100,
+      420
+     ],
+     "fov": 43,
+     "kind": "detail-hold",
+     "body": "V02 Vitrină dreapta"
+    },
+    {
+     "id": "EP03-K19",
+     "t": 74.2,
+     "eye": [
+      15950,
+      1550,
+      3500
+     ],
+     "target": [
+      17050,
+      1300,
+      3500
+     ],
+     "fov": 58,
+     "kind": "exit",
+     "callout": "Next: the kitchen →"
+    }
+   ],
+   "inserts": [
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "scene": "builder",
+     "callout": "Table: radius and fluted legs",
+     "show": "Furniture builder, type “Table”: “Corner radius (mm)” and legs “Cylindrical, fluted”",
+     "gap": null
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "scene": "builder",
+     "callout": "Glass shelves · wine rack",
+     "show": "Furniture builder, display cabinet: glass shelves; sideboard: bottle rack columns × rows",
+     "gap": "Exact labels of the glass-shelf and bottle-rack options to confirm on capture (D-257, D-258 exist)."
+    },
+    {
+     "t0": 65.5,
+     "t1": 70.5,
+     "scene": "part3d",
+     "callout": "3D part · hardware placed",
+     "show": "3D view of a drawer unit with its hardware",
+     "gap": null
+    }
+   ],
+   "events": [
+    {
+     "t0": 0,
+     "t1": 2,
+     "kind": "hook",
+     "key": "EP03-K01",
+     "text": "A table 2.6 metres long.",
+     "vo": "A table for long dinners.",
+     "sfx": "music starts: Piano with soft cello, a touch warmer than EP02, ~74 BPM."
+    },
+    {
+     "t0": 2,
+     "t1": 6,
+     "kind": "enter",
+     "key": "EP03-K03",
+     "text": "Dining room · 4.8 × 4.2 m",
+     "vo": "Welcome to the dining room.",
+     "sfx": "door / threshold, room tone: glass and cutlery foley very low"
+    },
+    {
+     "t0": 6,
+     "t1": 8.5,
+     "kind": "pan",
+     "key": "EP03-K04",
+     "text": "Glass cabinets, bronze frames",
+     "vo": "",
+     "sfx": "slow camera move, soft pad swell"
+    },
+    {
+     "t0": 8.5,
+     "t1": 11,
+     "kind": "pan",
+     "key": "EP03-K05",
+     "text": "4 floating sideboards",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 11,
+     "t1": 13.5,
+     "kind": "pan",
+     "key": "EP03-K06",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 13.5,
+     "t1": 20.5,
+     "kind": "detail",
+     "key": "EP03-K07",
+     "body": "M1 Masă dining",
+     "text": "Rounded corners · R150",
+     "vo": "The table has softly rounded corners, a hundred and fifty millimeter radius.",
+     "sfx": "wood tap, low pad swell",
+     "fact": "M1 tavolo 2600×1100×750, tableR 150, matBody Rovere Halifax tabacco (D-260)"
+    },
+    {
+     "t0": 20.5,
+     "t1": 27.5,
+     "kind": "detail",
+     "key": "EP03-K09",
+     "body": "M1 Masă dining",
+     "text": "Fluted legs · Ø90 mm",
+     "vo": "Its legs are fluted cylinders, ninety millimeters across.",
+     "sfx": "knuckle knock on wood",
+     "fact": "M1 legShape fluted, legD 90 (D-260)"
+    },
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "kind": "app",
+     "key": null,
+     "text": "Table: radius and fluted legs",
+     "vo": "Radius and legs, set in seconds.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "builder",
+     "show": "Furniture builder, type “Table”: “Corner radius (mm)” and legs “Cylindrical, fluted”"
+    },
+    {
+     "t0": 32.5,
+     "t1": 39.5,
+     "kind": "detail",
+     "key": "EP03-K11",
+     "body": "V01 Vitrină stânga",
+     "text": "Glass shelves · 8 mm",
+     "vo": "In the glass cabinet, eight millimeter glass shelves.",
+     "sfx": "glass ting, LED on",
+     "fact": "V01/V02 800×2700×420 front vetro, shelves:4 shelfMat vetro_chiaro_8 (D-258), led:top ledSw:hidden, frame Metallo bronzo (F528)"
+    },
+    {
+     "t0": 39.5,
+     "t1": 46.5,
+     "kind": "detail",
+     "key": "EP03-K13",
+     "body": "B02 Bufet 2",
+     "text": "Floating sideboard · +150 mm",
+     "vo": "The sideboards float, with fluted fronts and push-to-open drawers.",
+     "sfx": "drawer glide",
+     "fact": "B01–B03 800×650×520 sospeso lift 150, flute:1, drawers:2 legrabox, TIP-ON, top plin"
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "kind": "app",
+     "key": null,
+     "text": "Glass shelves · wine rack",
+     "vo": "Glass shelves and a bottle rack are options too.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "builder",
+     "show": "Furniture builder, display cabinet: glass shelves; sideboard: bottle rack columns × rows"
+    },
+    {
+     "t0": 51.5,
+     "t1": 58.5,
+     "kind": "detail",
+     "key": "EP03-K15",
+     "body": "B04 Bufet vin",
+     "text": "Wine rack · 5 × 3 bottles",
+     "vo": "One of them is a wine cabinet: five columns, three rows.",
+     "sfx": "cork pop, bottle clink",
+     "fact": "B04 800×650×520 doors:1, wineCols 5, wineRows 3 (D-257 bottle holder)"
+    },
+    {
+     "t0": 58.5,
+     "t1": 65.5,
+     "kind": "detail",
+     "key": "EP03-K17",
+     "body": "V02 Vitrină dreapta",
+     "text": "Hidden LED on top edge",
+     "vo": "And a light, tucked into the top edge, to finish the evening.",
+     "sfx": "LED shimmer on, room tone warms",
+     "fact": "V02 led top ledSw hidden"
+    },
+    {
+     "t0": 65.5,
+     "t1": 70.5,
+     "kind": "app",
+     "key": null,
+     "text": "3D part · hardware placed",
+     "vo": "See the hardware in 3D before buying it.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "part3d",
+     "show": "3D view of a drawer unit with its hardware"
+    },
+    {
+     "t0": 70.5,
+     "t1": 74.5,
+     "kind": "exit",
+     "key": "EP03-K19",
+     "text": "Next: the kitchen →",
+     "vo": "Next, the kitchen.",
+     "sfx": "music resolves; low whoosh into the next room"
+    },
+    {
+     "t0": 74.5,
+     "t1": 79.5,
+     "kind": "endcard",
+     "key": null,
+     "text": "Ebanist · Google Play · ebanist.com",
+     "vo": "",
+     "sfx": "music tail, held chord; end-card sting (soft click)"
+    }
+   ]
+  },
+  {
+   "id": "EP04",
+   "ep": 4,
+   "room": "kitchen",
+   "set": 4,
+   "title": "The Kitchen",
+   "floor": 0,
+   "provisional": false,
+   "duration": 81.5,
+   "keys": [
+    {
+     "id": "EP04-K01",
+     "t": 0,
+     "eye": [
+      18645,
+      1550,
+      2730
+     ],
+     "target": [
+      19700,
+      900,
+      1800
+     ],
+     "fov": 58,
+     "kind": "hook",
+     "callout": "A waterfall island. 3.2 metres."
+    },
+    {
+     "id": "EP04-K02",
+     "t": 1.95,
+     "eye": [
+      18729,
+      1550,
+      2656
+     ],
+     "target": [
+      19700,
+      900,
+      1800
+     ],
+     "fov": 52,
+     "kind": "hook"
+    },
+    {
+     "id": "EP04-K03",
+     "t": 2,
+     "eye": [
+      17600,
+      1600,
+      3500
+     ],
+     "target": [
+      19500,
+      1300,
+      2100
+     ],
+     "fov": 62,
+     "kind": "enter",
+     "cut": true,
+     "callout": "Kitchen · 4.8 × 4.2 m"
+    },
+    {
+     "id": "EP04-K04",
+     "t": 6,
+     "eye": [
+      18645,
+      1550,
+      2730
+     ],
+     "target": [
+      17500,
+      1300,
+      0
+     ],
+     "fov": 55,
+     "kind": "pan",
+     "callout": "6 tall modules · 800 mm each"
+    },
+    {
+     "id": "EP04-K05",
+     "t": 8.5,
+     "eye": [
+      18645,
+      1550,
+      2730
+     ],
+     "target": [
+      19500,
+      1300,
+      0
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP04-K06",
+     "t": 11,
+     "eye": [
+      18645,
+      1550,
+      2730
+     ],
+     "target": [
+      21500,
+      1300,
+      0
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP04-K07",
+     "t": 16.5,
+     "eye": [
+      18584,
+      1350,
+      3939
+     ],
+     "target": [
+      20126,
+      850,
+      2100
+     ],
+     "fov": 40,
+     "kind": "detail",
+     "body": "I02 Insulă mijloc",
+     "callout": "Waterfall edge · both ends"
+    },
+    {
+     "id": "EP04-K08",
+     "t": 20.5,
+     "eye": [
+      18676,
+      1350,
+      3828
+     ],
+     "target": [
+      20126,
+      850,
+      2100
+     ],
+     "fov": 37,
+     "kind": "detail-hold",
+     "body": "I02 Insulă mijloc"
+    },
+    {
+     "id": "EP04-K09",
+     "t": 23.5,
+     "eye": [
+      18854,
+      1350,
+      3913
+     ],
+     "target": [
+      19700,
+      800,
+      2100
+     ],
+     "fov": 40,
+     "kind": "detail",
+     "body": "I02 Insulă mijloc",
+     "callout": "300 mm seating overhang"
+    },
+    {
+     "id": "EP04-K10",
+     "t": 27.5,
+     "eye": [
+      18905,
+      1350,
+      3804
+     ],
+     "target": [
+      19700,
+      800,
+      2100
+     ],
+     "fov": 37,
+     "kind": "detail-hold",
+     "body": "I02 Insulă mijloc"
+    },
+    {
+     "id": "EP04-K11",
+     "t": 35.5,
+     "eye": [
+      17830,
+      1350,
+      3822
+     ],
+     "target": [
+      18633,
+      500,
+      2100
+     ],
+     "fov": 40,
+     "kind": "detail",
+     "body": "I01 Insulă chiuvetă",
+     "callout": "Push-to-open drawers"
+    },
+    {
+     "id": "EP04-K12",
+     "t": 39.5,
+     "eye": [
+      17878,
+      1350,
+      3719
+     ],
+     "target": [
+      18633,
+      500,
+      2100
+     ],
+     "fov": 37,
+     "kind": "detail-hold",
+     "body": "I01 Insulă chiuvetă"
+    },
+    {
+     "id": "EP04-K13",
+     "t": 42.5,
+     "eye": [
+      18300,
+      1550,
+      3000
+     ],
+     "target": [
+      18300,
+      1000,
+      600
+     ],
+     "fov": 44,
+     "kind": "detail",
+     "body": "K02 Cămară 1",
+     "callout": "Pantry: 5 deep drawers"
+    },
+    {
+     "id": "EP04-K14",
+     "t": 46.5,
+     "eye": [
+      18300,
+      1550,
+      2856
+     ],
+     "target": [
+      18300,
+      1000,
+      600
+     ],
+     "fov": 41,
+     "kind": "detail-hold",
+     "body": "K02 Cămară 1"
+    },
+    {
+     "id": "EP04-K15",
+     "t": 49.5,
+     "eye": [
+      19100,
+      1550,
+      3100
+     ],
+     "target": [
+      19100,
+      2200,
+      600
+     ],
+     "fov": 42,
+     "kind": "detail",
+     "body": "K03 Nișă hotă",
+     "callout": "Hidden LED over hob zone"
+    },
+    {
+     "id": "EP04-K16",
+     "t": 53.5,
+     "eye": [
+      19100,
+      1550,
+      2950
+     ],
+     "target": [
+      19100,
+      2200,
+      600
+     ],
+     "fov": 39,
+     "kind": "detail-hold",
+     "body": "K03 Nișă hotă"
+    },
+    {
+     "id": "EP04-K17",
+     "t": 61.5,
+     "eye": [
+      17500,
+      1550,
+      3100
+     ],
+     "target": [
+      17500,
+      1300,
+      600
+     ],
+     "fov": 45,
+     "kind": "detail",
+     "body": "K01 Frigider integrat",
+     "callout": "Integrated fridge column"
+    },
+    {
+     "id": "EP04-K18",
+     "t": 65.5,
+     "eye": [
+      17500,
+      1550,
+      2950
+     ],
+     "target": [
+      17500,
+      1300,
+      600
+     ],
+     "fov": 42,
+     "kind": "detail-hold",
+     "body": "K01 Frigider integrat"
+    },
+    {
+     "id": "EP04-K19",
+     "t": 68.5,
+     "eye": [
+      20700,
+      1550,
+      2900
+     ],
+     "target": [
+      20700,
+      1100,
+      600
+     ],
+     "fov": 42,
+     "kind": "detail",
+     "body": "K05 Cuptor și espressor",
+     "callout": "Sealed edges · wet-zone ready"
+    },
+    {
+     "id": "EP04-K20",
+     "t": 72.5,
+     "eye": [
+      20700,
+      1550,
+      2762
+     ],
+     "target": [
+      20700,
+      1100,
+      600
+     ],
+     "fov": 39,
+     "kind": "detail-hold",
+     "body": "K05 Cuptor și espressor"
+    },
+    {
+     "id": "EP04-K21",
+     "t": 76.2,
+     "eye": [
+      18000,
+      1550,
+      3150
+     ],
+     "target": [
+      18000,
+      1300,
+      4250
+     ],
+     "fov": 58,
+     "kind": "exit",
+     "callout": "Next: the laundry →"
+    }
+   ],
+   "inserts": [
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "scene": "builder",
+     "callout": "Waterfall worktop · overhang",
+     "show": "Worktop of the island: waterfall on both ends, overhang 300 mm",
+     "gap": "Exact label of the waterfall option to confirm on capture (D-259 exists). The app worktop is a 20 mm quartz board; the travertine is not in the catalog."
+    },
+    {
+     "t0": 53.5,
+     "t1": 58.5,
+     "scene": "cutlist",
+     "callout": "Cut list · every piece",
+     "show": "“Cut list” of the kitchen project, then “Layout” (nesting) on the boards",
+     "gap": null
+    }
+   ],
+   "events": [
+    {
+     "t0": 0,
+     "t1": 2,
+     "kind": "hook",
+     "key": "EP04-K01",
+     "text": "A waterfall island. 3.2 metres.",
+     "vo": "A 3.2-meter island, waterfall edge.",
+     "sfx": "music starts: Same piano motif, lighter percussion (brushes), ~78 BPM."
+    },
+    {
+     "t0": 2,
+     "t1": 6,
+     "kind": "enter",
+     "key": "EP04-K03",
+     "text": "Kitchen · 4.8 × 4.2 m",
+     "vo": "The kitchen: tall units and one big island.",
+     "sfx": "door / threshold, room tone: kitchen room tone"
+    },
+    {
+     "t0": 6,
+     "t1": 8.5,
+     "kind": "pan",
+     "key": "EP04-K04",
+     "text": "6 tall modules · 800 mm each",
+     "vo": "",
+     "sfx": "slow camera move, soft pad swell"
+    },
+    {
+     "t0": 8.5,
+     "t1": 11,
+     "kind": "pan",
+     "key": "EP04-K05",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 11,
+     "t1": 13.5,
+     "kind": "pan",
+     "key": "EP04-K06",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 13.5,
+     "t1": 20.5,
+     "kind": "detail",
+     "key": "EP04-K07",
+     "body": "I02 Insulă mijloc",
+     "text": "Waterfall edge · both ends",
+     "vo": "The worktop folds down both ends of the island, in a waterfall.",
+     "sfx": "stone knock, low swell",
+     "fact": "worktop 'Blat insulă' waterfall:both overhang:300 (D-259), 20 mm quartz stand-in for the 50 mm travertine"
+    },
+    {
+     "t0": 20.5,
+     "t1": 27.5,
+     "kind": "detail",
+     "key": "EP04-K09",
+     "body": "I02 Insulă mijloc",
+     "text": "300 mm seating overhang",
+     "vo": "Three hundred millimeters of overhang, enough to sit at.",
+     "sfx": "chair slide (soft), cup set down",
+     "fact": "worktop overhang:300 (D-259)"
+    },
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "kind": "app",
+     "key": null,
+     "text": "Waterfall worktop · overhang",
+     "vo": "Waterfall ends and overhang are inputs, not drawings.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "builder",
+     "show": "Worktop of the island: waterfall on both ends, overhang 300 mm"
+    },
+    {
+     "t0": 32.5,
+     "t1": 39.5,
+     "kind": "detail",
+     "key": "EP04-K11",
+     "body": "I01 Insulă chiuvetă",
+     "text": "Push-to-open drawers",
+     "vo": "Drawers on every island module, push-to-open.",
+     "sfx": "soft push, Legrabox glide",
+     "fact": "I01–I03 1066/1067/1067 ×850×600, plinth 120, drawers:2 legrabox, TIP-ON, front Rovere Halifax tabacco"
+    },
+    {
+     "t0": 39.5,
+     "t1": 46.5,
+     "kind": "detail",
+     "key": "EP04-K13",
+     "body": "K02 Cămară 1",
+     "text": "Pantry: 5 deep drawers",
+     "vo": "The pantry units hold five drawers each.",
+     "sfx": "five quick drawer glides",
+     "fact": "K02/K06 800×2600×600 doors:2 drawers:5 shelves:2 legrabox"
+    },
+    {
+     "t0": 46.5,
+     "t1": 53.5,
+     "kind": "detail",
+     "key": "EP04-K15",
+     "body": "K03 Nișă hotă",
+     "text": "Hidden LED over hob zone",
+     "vo": "A hidden light on top of the hood niche.",
+     "sfx": "LED shimmer on",
+     "fact": "K03 doors:2 drawers:2 shelves:2 led:top ledSw:hidden"
+    },
+    {
+     "t0": 53.5,
+     "t1": 58.5,
+     "kind": "app",
+     "key": null,
+     "text": "Cut list · every piece",
+     "vo": "Then the cut list and the board layout.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "cutlist",
+     "show": "“Cut list” of the kitchen project, then “Layout” (nesting) on the boards"
+    },
+    {
+     "t0": 58.5,
+     "t1": 65.5,
+     "kind": "detail",
+     "key": "EP04-K17",
+     "body": "K01 Frigider integrat",
+     "text": "Integrated fridge column",
+     "vo": "At the left end, a column that hides the fridge.",
+     "sfx": "fridge hum, soft door",
+     "fact": "K01 800×2600×600 doors:2 shelves:2 front Beige sabbia"
+    },
+    {
+     "t0": 65.5,
+     "t1": 72.5,
+     "kind": "detail",
+     "key": "EP04-K19",
+     "body": "K05 Cuptor și espressor",
+     "text": "Sealed edges · wet-zone ready",
+     "vo": "Edges are sealed against moisture, where the kitchen works hardest.",
+     "sfx": "water drip, glass tick",
+     "fact": "D defaults edgeSeal 'wet' (D-201): 2L+2C sealed on exposed roles"
+    },
+    {
+     "t0": 72.5,
+     "t1": 76.5,
+     "kind": "exit",
+     "key": "EP04-K21",
+     "text": "Next: the laundry →",
+     "vo": "Next, the laundry room.",
+     "sfx": "music resolves; low whoosh into the next room"
+    },
+    {
+     "t0": 76.5,
+     "t1": 81.5,
+     "kind": "endcard",
+     "key": null,
+     "text": "Ebanist · Google Play · ebanist.com",
+     "vo": "",
+     "sfx": "music tail, held chord; end-card sting (soft click)"
+    }
+   ]
+  },
+  {
+   "id": "EP05",
+   "ep": 5,
+   "room": "laundry",
+   "set": 11,
+   "title": "The Laundry Room",
+   "floor": 0,
+   "provisional": false,
+   "duration": 67.5,
+   "keys": [
+    {
+     "id": "EP05-K01",
+     "t": 0,
+     "eye": [
+      18715,
+      1550,
+      5405
+     ],
+     "target": [
+      19300,
+      1300,
+      7500
+     ],
+     "fov": 58,
+     "kind": "hook",
+     "callout": "A laundry room worth showing."
+    },
+    {
+     "id": "EP05-K02",
+     "t": 1.95,
+     "eye": [
+      18762,
+      1550,
+      5573
+     ],
+     "target": [
+      19300,
+      1300,
+      7500
+     ],
+     "fov": 52,
+     "kind": "hook"
+    },
+    {
+     "id": "EP05-K03",
+     "t": 2,
+     "eye": [
+      18000,
+      1600,
+      4800
+     ],
+     "target": [
+      19300,
+      1300,
+      5900
+     ],
+     "fov": 62,
+     "kind": "enter",
+     "cut": true,
+     "callout": "Laundry · 4.2 × 3.2 m"
+    },
+    {
+     "id": "EP05-K04",
+     "t": 6,
+     "eye": [
+      18715,
+      1550,
+      5405
+     ],
+     "target": [
+      21000,
+      1300,
+      7500
+     ],
+     "fov": 55,
+     "kind": "pan",
+     "callout": "Wall: 800+800+800+900+900"
+    },
+    {
+     "id": "EP05-K05",
+     "t": 8.5,
+     "eye": [
+      18715,
+      1550,
+      5405
+     ],
+     "target": [
+      19300,
+      1300,
+      7500
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP05-K06",
+     "t": 11,
+     "eye": [
+      18715,
+      1550,
+      5405
+     ],
+     "target": [
+      17800,
+      1300,
+      7500
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP05-K07",
+     "t": 16.5,
+     "eye": [
+      18550,
+      1350,
+      4900
+     ],
+     "target": [
+      18550,
+      800,
+      6900
+     ],
+     "fov": 40,
+     "kind": "detail",
+     "body": "B01 Pliere coșuri",
+     "callout": "Folding counter · fluted oak"
+    },
+    {
+     "id": "EP05-K08",
+     "t": 20.5,
+     "eye": [
+      18550,
+      1350,
+      5020
+     ],
+     "target": [
+      18550,
+      800,
+      6900
+     ],
+     "fov": 37,
+     "kind": "detail-hold",
+     "body": "B01 Pliere coșuri"
+    },
+    {
+     "id": "EP05-K09",
+     "t": 23.5,
+     "eye": [
+      19400,
+      1550,
+      4600
+     ],
+     "target": [
+      19400,
+      900,
+      6900
+     ],
+     "fov": 44,
+     "kind": "detail",
+     "body": "L03 Coșuri rufe",
+     "callout": "Laundry baskets · 2 drawers"
+    },
+    {
+     "id": "EP05-K10",
+     "t": 27.5,
+     "eye": [
+      19400,
+      1550,
+      4738
+     ],
+     "target": [
+      19400,
+      900,
+      6900
+     ],
+     "fov": 41,
+     "kind": "detail-hold",
+     "body": "L03 Coșuri rufe"
+    },
+    {
+     "id": "EP05-K11",
+     "t": 35.5,
+     "eye": [
+      18100,
+      1550,
+      4740
+     ],
+     "target": [
+      18100,
+      1850,
+      7140
+     ],
+     "fov": 42,
+     "kind": "detail",
+     "body": "U01 Suprior",
+     "callout": "4 doors · hidden LED"
+    },
+    {
+     "id": "EP05-K12",
+     "t": 39.5,
+     "eye": [
+      18100,
+      1550,
+      4884
+     ],
+     "target": [
+      18100,
+      1850,
+      7140
+     ],
+     "fov": 39,
+     "kind": "detail-hold",
+     "body": "U01 Suprior"
+    },
+    {
+     "id": "EP05-K13",
+     "t": 42.5,
+     "eye": [
+      17650,
+      1350,
+      5000
+     ],
+     "target": [
+      17650,
+      450,
+      6900
+     ],
+     "fov": 40,
+     "kind": "detail",
+     "body": "B02 Sub chiuvetă",
+     "callout": "Under-sink cabinet · sealed edges"
+    },
+    {
+     "id": "EP05-K14",
+     "t": 46.5,
+     "eye": [
+      17650,
+      1350,
+      5114
+     ],
+     "target": [
+      17650,
+      450,
+      6900
+     ],
+     "fov": 37,
+     "kind": "detail-hold",
+     "body": "B02 Sub chiuvetă"
+    },
+    {
+     "id": "EP05-K15",
+     "t": 54.5,
+     "eye": [
+      19943,
+      1550,
+      4634
+     ],
+     "target": [
+      21000,
+      1300,
+      6900
+     ],
+     "fov": 46,
+     "kind": "detail",
+     "body": "L01 Dulap mături",
+     "callout": "Tall broom cabinet · 3 shelves"
+    },
+    {
+     "id": "EP05-K16",
+     "t": 58.5,
+     "eye": [
+      20007,
+      1550,
+      4770
+     ],
+     "target": [
+      21000,
+      1300,
+      6900
+     ],
+     "fov": 43,
+     "kind": "detail-hold",
+     "body": "L01 Dulap mături"
+    },
+    {
+     "id": "EP05-K17",
+     "t": 62.2,
+     "eye": [
+      18250,
+      1550,
+      6000
+     ],
+     "target": [
+      17150,
+      1300,
+      6000
+     ],
+     "fov": 58,
+     "kind": "exit",
+     "callout": "Next: the home office →"
+    }
+   ],
+   "inserts": [
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "scene": "builder",
+     "callout": "Wet zone: sealed edges",
+     "show": "Furniture builder, module B02: sealed-edge option for wet zones",
+     "gap": "Exact label of the sealed-edge option to confirm on capture (D-201 exists)."
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "scene": "assembly",
+     "callout": "Assembly sheet · step by step",
+     "show": "“Assembly sheet”: parts list, tools, numbered steps",
+     "gap": null
+    }
+   ],
+   "events": [
+    {
+     "t0": 0,
+     "t1": 2,
+     "kind": "hook",
+     "key": "EP05-K01",
+     "text": "A laundry room worth showing.",
+     "vo": "Even the laundry is design.",
+     "sfx": "music starts: Light, rhythmic piano figure, ~80 BPM"
+    },
+    {
+     "t0": 2,
+     "t1": 6,
+     "kind": "enter",
+     "key": "EP05-K03",
+     "text": "Laundry · 4.2 × 3.2 m",
+     "vo": "A small room, planned to the millimeter.",
+     "sfx": "door / threshold, room tone: soft machine-free room tone (appliances are not modelled)"
+    },
+    {
+     "t0": 6,
+     "t1": 8.5,
+     "kind": "pan",
+     "key": "EP05-K04",
+     "text": "Wall: 800+800+800+900+900",
+     "vo": "",
+     "sfx": "slow camera move, soft pad swell"
+    },
+    {
+     "t0": 8.5,
+     "t1": 11,
+     "kind": "pan",
+     "key": "EP05-K05",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 11,
+     "t1": 13.5,
+     "kind": "pan",
+     "key": "EP05-K06",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 13.5,
+     "t1": 20.5,
+     "kind": "detail",
+     "key": "EP05-K07",
+     "body": "B01 Pliere coșuri",
+     "text": "Folding counter · fluted oak",
+     "vo": "A folding counter with fluted oak drawer fronts.",
+     "sfx": "drawer glide, fabric fold",
+     "fact": "B01 900×750×600, drawers:2, flute:1, front Rovere Halifax tabacco; worktop 'Blat pliere' 20 mm quartz stand-in"
+    },
+    {
+     "t0": 20.5,
+     "t1": 27.5,
+     "kind": "detail",
+     "key": "EP05-K09",
+     "body": "L03 Coșuri rufe",
+     "text": "Laundry baskets · 2 drawers",
+     "vo": "Two deep drawers for baskets, a hanging rail above.",
+     "sfx": "deep drawer glide, hanger click",
+     "fact": "L03 800×2600×600 doors:2 shelves:2 hang:1 drawers:2 legrabox"
+    },
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "kind": "app",
+     "key": null,
+     "text": "Wet zone: sealed edges",
+     "vo": "In wet zones, edges get sealed.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "builder",
+     "show": "Furniture builder, module B02: sealed-edge option for wet zones"
+    },
+    {
+     "t0": 32.5,
+     "t1": 39.5,
+     "kind": "detail",
+     "key": "EP05-K11",
+     "body": "U01 Suprior",
+     "text": "4 doors · hidden LED",
+     "vo": "Four doors up high, and a light you never see.",
+     "sfx": "LED shimmer on, door clicks",
+     "fact": "U01 1800×700×360 suspended lift 1500, doors:4 shelves:2 led:top ledSw:hidden"
+    },
+    {
+     "t0": 39.5,
+     "t1": 46.5,
+     "kind": "detail",
+     "key": "EP05-K13",
+     "body": "B02 Sub chiuvetă",
+     "text": "Under-sink cabinet · sealed edges",
+     "vo": "Under the sink, edges are sealed against water.",
+     "sfx": "water drip, soft door",
+     "fact": "B02 900×750×600 doors:2 shelves:1 flute:1; edgeSeal 'wet' (D-201)"
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "kind": "app",
+     "key": null,
+     "text": "Assembly sheet · step by step",
+     "vo": "And a step-by-step assembly sheet.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "assembly",
+     "show": "“Assembly sheet”: parts list, tools, numbered steps"
+    },
+    {
+     "t0": 51.5,
+     "t1": 58.5,
+     "kind": "detail",
+     "key": "EP05-K15",
+     "body": "L01 Dulap mături",
+     "text": "Tall broom cabinet · 3 shelves",
+     "vo": "At the end, a tall cabinet for brooms and supplies.",
+     "sfx": "door soft-close",
+     "fact": "L01 800×2600×600 doors:2 shelves:3 front Beige sabbia"
+    },
+    {
+     "t0": 58.5,
+     "t1": 62.5,
+     "kind": "exit",
+     "key": "EP05-K17",
+     "text": "Next: the home office →",
+     "vo": "Next, the home office.",
+     "sfx": "music resolves; low whoosh into the next room"
+    },
+    {
+     "t0": 62.5,
+     "t1": 67.5,
+     "kind": "endcard",
+     "key": null,
+     "text": "Ebanist · Google Play · ebanist.com",
+     "vo": "",
+     "sfx": "music tail, held chord; end-card sting (soft click)"
+    }
+   ]
+  },
+  {
+   "id": "EP06",
+   "ep": 6,
+   "room": "office",
+   "set": 6,
+   "title": "The Home Office",
+   "floor": 0,
+   "provisional": false,
+   "duration": 79.5,
+   "keys": [
+    {
+     "id": "EP06-K01",
+     "t": 0,
+     "eye": [
+      15555,
+      1550,
+      6165
+     ],
+     "target": [
+      13900,
+      800,
+      4700
+     ],
+     "fov": 58,
+     "kind": "hook",
+     "callout": "Desk with built-in drawers."
+    },
+    {
+     "id": "EP06-K02",
+     "t": 1.95,
+     "eye": [
+      15423,
+      1550,
+      6048
+     ],
+     "target": [
+      13900,
+      800,
+      4700
+     ],
+     "fov": 52,
+     "kind": "hook"
+    },
+    {
+     "id": "EP06-K03",
+     "t": 2,
+     "eye": [
+      16600,
+      1600,
+      6000
+     ],
+     "target": [
+      14700,
+      1300,
+      6300
+     ],
+     "fov": 62,
+     "kind": "enter",
+     "cut": true,
+     "callout": "Home office · 4.8 × 4.0 m"
+    },
+    {
+     "id": "EP06-K04",
+     "t": 6,
+     "eye": [
+      15555,
+      1550,
+      6165
+     ],
+     "target": [
+      12750,
+      1400,
+      4300
+     ],
+     "fov": 55,
+     "kind": "pan",
+     "callout": "Library wall · 5 modules"
+    },
+    {
+     "id": "EP06-K05",
+     "t": 8.5,
+     "eye": [
+      15555,
+      1550,
+      6165
+     ],
+     "target": [
+      13900,
+      1400,
+      4300
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP06-K06",
+     "t": 11,
+     "eye": [
+      15555,
+      1550,
+      6165
+     ],
+     "target": [
+      16700,
+      1400,
+      4300
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP06-K07",
+     "t": 16.5,
+     "eye": [
+      14390,
+      1350,
+      7400
+     ],
+     "target": [
+      14390,
+      650,
+      5100
+     ],
+     "fov": 40,
+     "kind": "detail",
+     "body": "O02 Birou",
+     "callout": "Pedestal · 3 drawers"
+    },
+    {
+     "id": "EP06-K08",
+     "t": 20.5,
+     "eye": [
+      14390,
+      1350,
+      7262
+     ],
+     "target": [
+      14390,
+      650,
+      5100
+     ],
+     "fov": 37,
+     "kind": "detail-hold",
+     "body": "O02 Birou"
+    },
+    {
+     "id": "EP06-K09",
+     "t": 23.5,
+     "eye": [
+      13900,
+      1350,
+      6800
+     ],
+     "target": [
+      13900,
+      760,
+      5100
+     ],
+     "fov": 38,
+     "kind": "detail",
+     "body": "O02 Birou",
+     "callout": "Cable pass-through · Ø60"
+    },
+    {
+     "id": "EP06-K10",
+     "t": 27.5,
+     "eye": [
+      13900,
+      1350,
+      6698
+     ],
+     "target": [
+      13900,
+      760,
+      5100
+     ],
+     "fov": 35,
+     "kind": "detail-hold",
+     "body": "O02 Birou"
+    },
+    {
+     "id": "EP06-K11",
+     "t": 35.5,
+     "eye": [
+      13900,
+      1550,
+      7160
+     ],
+     "target": [
+      13900,
+      2300,
+      4660
+     ],
+     "fov": 42,
+     "kind": "detail",
+     "body": "O02 Corp sus birou",
+     "callout": "Upper units · hidden LED"
+    },
+    {
+     "id": "EP06-K12",
+     "t": 39.5,
+     "eye": [
+      13900,
+      1550,
+      7010
+     ],
+     "target": [
+      13900,
+      2300,
+      4660
+     ],
+     "fov": 39,
+     "kind": "detail-hold",
+     "body": "O02 Corp sus birou"
+    },
+    {
+     "id": "EP06-K13",
+     "t": 42.5,
+     "eye": [
+      12750,
+      1550,
+      7520
+     ],
+     "target": [
+      12750,
+      1500,
+      4820
+     ],
+     "fov": 48,
+     "kind": "detail",
+     "body": "O01 Bibliotecă 1",
+     "callout": "Bookcase · doors, drawers, LED"
+    },
+    {
+     "id": "EP06-K14",
+     "t": 46.5,
+     "eye": [
+      12750,
+      1550,
+      7358
+     ],
+     "target": [
+      12750,
+      1500,
+      4820
+     ],
+     "fov": 45,
+     "kind": "detail-hold",
+     "body": "O01 Bibliotecă 1"
+    },
+    {
+     "id": "EP06-K15",
+     "t": 54.5,
+     "eye": [
+      15050,
+      1550,
+      7520
+     ],
+     "target": [
+      15050,
+      1500,
+      4820
+     ],
+     "fov": 48,
+     "kind": "detail",
+     "body": "O03 Bibliotecă 2",
+     "callout": "Mirrored on the right"
+    },
+    {
+     "id": "EP06-K16",
+     "t": 58.5,
+     "eye": [
+      15050,
+      1550,
+      7358
+     ],
+     "target": [
+      15050,
+      1500,
+      4820
+     ],
+     "fov": 45,
+     "kind": "detail-hold",
+     "body": "O03 Bibliotecă 2"
+    },
+    {
+     "id": "EP06-K17",
+     "t": 61.5,
+     "eye": [
+      16700,
+      1550,
+      7420
+     ],
+     "target": [
+      16700,
+      1300,
+      4820
+     ],
+     "fov": 46,
+     "kind": "detail",
+     "body": "O05 Bancă lectură",
+     "callout": "Reading bench · smoked oak"
+    },
+    {
+     "id": "EP06-K18",
+     "t": 65.5,
+     "eye": [
+      16700,
+      1550,
+      7264
+     ],
+     "target": [
+      16700,
+      1300,
+      4820
+     ],
+     "fov": 43,
+     "kind": "detail-hold",
+     "body": "O05 Bancă lectură"
+    },
+    {
+     "id": "EP06-K19",
+     "t": 74.2,
+     "eye": [
+      13350,
+      1550,
+      6000
+     ],
+     "target": [
+      12250,
+      1300,
+      6000
+     ],
+     "fov": 58,
+     "kind": "exit",
+     "callout": "Next: the bar →"
+    }
+   ],
+   "inserts": [
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "scene": "builder",
+     "callout": "Desk: pedestal and cable hole",
+     "show": "Furniture builder, type “Desk”: pedestal with 3 drawers, cable holes Ø60",
+     "gap": "Exact labels of pedestal and cable-hole fields to confirm on capture."
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "scene": "assembly",
+     "callout": "Check cable holes · Ø60",
+     "show": "“Assembly sheet” step: “Check the cable holes (n × Ø60) before placing the top.”",
+     "gap": null
+    },
+    {
+     "t0": 65.5,
+     "t1": 70.5,
+     "scene": "cutlist",
+     "callout": "Cut list · desk and library",
+     "show": "“Cut list” of the office project",
+     "gap": null
+    }
+   ],
+   "events": [
+    {
+     "t0": 0,
+     "t1": 2,
+     "kind": "hook",
+     "key": "EP06-K01",
+     "text": "Desk with built-in drawers.",
+     "vo": "Desk with built-in drawers.",
+     "sfx": "music starts: Piano and soft analog pulse, focused and calm, ~76 BPM."
+    },
+    {
+     "t0": 2,
+     "t1": 6,
+     "kind": "enter",
+     "key": "EP06-K03",
+     "text": "Home office · 4.8 × 4.0 m",
+     "vo": "The home office: a library with a desk built into it.",
+     "sfx": "door / threshold, room tone: paper rustle"
+    },
+    {
+     "t0": 6,
+     "t1": 8.5,
+     "kind": "pan",
+     "key": "EP06-K04",
+     "text": "Library wall · 5 modules",
+     "vo": "",
+     "sfx": "slow camera move, soft pad swell"
+    },
+    {
+     "t0": 8.5,
+     "t1": 11,
+     "kind": "pan",
+     "key": "EP06-K05",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 11,
+     "t1": 13.5,
+     "kind": "pan",
+     "key": "EP06-K06",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 13.5,
+     "t1": 20.5,
+     "kind": "detail",
+     "key": "EP06-K07",
+     "body": "O02 Birou",
+     "text": "Pedestal · 3 drawers",
+     "vo": "The desk stands on a pedestal with three drawers.",
+     "sfx": "drawer glide ×3",
+     "fact": "O02 scrivania 1400×800×750, deskPed dx, deskPedW 520, deskPedDr 3, front oak"
+    },
+    {
+     "t0": 20.5,
+     "t1": 27.5,
+     "kind": "detail",
+     "key": "EP06-K09",
+     "body": "O02 Birou",
+     "text": "Cable pass-through · Ø60",
+     "vo": "A sixty-millimeter hole keeps the cables out of sight.",
+     "sfx": "rubber grommet tick",
+     "fact": "O02 deskCable:1 (Ø60 pass-through)"
+    },
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "kind": "app",
+     "key": null,
+     "text": "Desk: pedestal and cable hole",
+     "vo": "The desk pedestal and its cable hole.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "builder",
+     "show": "Furniture builder, type “Desk”: pedestal with 3 drawers, cable holes Ø60"
+    },
+    {
+     "t0": 32.5,
+     "t1": 39.5,
+     "kind": "detail",
+     "key": "EP06-K11",
+     "body": "O02 Corp sus birou",
+     "text": "Upper units · hidden LED",
+     "vo": "Above the desk, three doors and a hidden light.",
+     "sfx": "LED shimmer on",
+     "fact": "O02 Corp sus 1400×700×360 sospeso lift 2000 doors:3 shelves:1 led:top"
+    },
+    {
+     "t0": 39.5,
+     "t1": 46.5,
+     "kind": "detail",
+     "key": "EP06-K13",
+     "body": "O01 Bibliotecă 1",
+     "text": "Bookcase · doors, drawers, LED",
+     "vo": "On the left, a bookcase with doors, drawers and a light.",
+     "sfx": "door click, soft glide",
+     "fact": "O01 900×2700×520 doors:2 drawers:2 shelves:4 led:top"
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "kind": "app",
+     "key": null,
+     "text": "Check cable holes · Ø60",
+     "vo": "The assembly sheet even reminds you of the cable hole.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "assembly",
+     "show": "“Assembly sheet” step: “Check the cable holes (n × Ø60) before placing the top.”"
+    },
+    {
+     "t0": 51.5,
+     "t1": 58.5,
+     "kind": "detail",
+     "key": "EP06-K15",
+     "body": "O03 Bibliotecă 2",
+     "text": "Mirrored on the right",
+     "vo": "The same on the right, to frame the desk.",
+     "sfx": "mirror-swipe whoosh",
+     "fact": "O03 900×2700×520 same cfg as O01"
+    },
+    {
+     "t0": 58.5,
+     "t1": 65.5,
+     "kind": "detail",
+     "key": "EP06-K17",
+     "body": "O05 Bancă lectură",
+     "text": "Reading bench · smoked oak",
+     "vo": "Finally, a reading bench in smoked oak.",
+     "sfx": "wood tap, page turn",
+     "fact": "O05 800×2700×520 doors:2 drawers:1 shelves:2 front Rovere Halifax tabacco"
+    },
+    {
+     "t0": 65.5,
+     "t1": 70.5,
+     "kind": "app",
+     "key": null,
+     "text": "Cut list · desk and library",
+     "vo": "One list for the whole office.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "cutlist",
+     "show": "“Cut list” of the office project"
+    },
+    {
+     "t0": 70.5,
+     "t1": 74.5,
+     "kind": "exit",
+     "key": "EP06-K19",
+     "text": "Next: the bar →",
+     "vo": "Next, the home bar.",
+     "sfx": "music resolves; low whoosh into the next room"
+    },
+    {
+     "t0": 74.5,
+     "t1": 79.5,
+     "kind": "endcard",
+     "key": null,
+     "text": "Ebanist · Google Play · ebanist.com",
+     "vo": "",
+     "sfx": "music tail, held chord; end-card sting (soft click)"
+    }
+   ]
+  },
+  {
+   "id": "EP07",
+   "ep": 7,
+   "room": "bar",
+   "set": 10,
+   "title": "The Bar & Wine Room",
+   "floor": 0,
+   "provisional": false,
+   "duration": 67.5,
+   "keys": [
+    {
+     "id": "EP07-K01",
+     "t": 0,
+     "eye": [
+      10820,
+      1550,
+      6660
+     ],
+     "target": [
+      11800,
+      1400,
+      9300
+     ],
+     "fov": 58,
+     "kind": "hook",
+     "callout": "70 bottles per glass cabinet."
+    },
+    {
+     "id": "EP07-K02",
+     "t": 1.95,
+     "eye": [
+      10898,
+      1550,
+      6871
+     ],
+     "target": [
+      11800,
+      1400,
+      9300
+     ],
+     "fov": 52,
+     "kind": "hook"
+    },
+    {
+     "id": "EP07-K03",
+     "t": 2,
+     "eye": [
+      11700,
+      1600,
+      6000
+     ],
+     "target": [
+      10100,
+      1300,
+      7200
+     ],
+     "fov": 62,
+     "kind": "enter",
+     "cut": true,
+     "callout": "Bar & wine room · 4.2 × 4.2 m"
+    },
+    {
+     "id": "EP07-K04",
+     "t": 6,
+     "eye": [
+      10820,
+      1550,
+      6660
+     ],
+     "target": [
+      11800,
+      1500,
+      9300
+     ],
+     "fov": 55,
+     "kind": "pan",
+     "callout": "Wall: 800+866+867+867+800"
+    },
+    {
+     "id": "EP07-K05",
+     "t": 8.5,
+     "eye": [
+      10820,
+      1550,
+      6660
+     ],
+     "target": [
+      10100,
+      1300,
+      9300
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP07-K06",
+     "t": 11,
+     "eye": [
+      10820,
+      1550,
+      6660
+     ],
+     "target": [
+      8400,
+      1500,
+      9300
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP07-K07",
+     "t": 16.5,
+     "eye": [
+      11800,
+      1550,
+      6100
+     ],
+     "target": [
+      11800,
+      1400,
+      8700
+     ],
+     "fov": 46,
+     "kind": "detail",
+     "body": "W01 Vitrină vinuri 1",
+     "callout": "Bottle rack · 7 × 10"
+    },
+    {
+     "id": "EP07-K08",
+     "t": 20.5,
+     "eye": [
+      11800,
+      1550,
+      6256
+     ],
+     "target": [
+      11800,
+      1400,
+      8700
+     ],
+     "fov": 43,
+     "kind": "detail-hold",
+     "body": "W01 Vitrină vinuri 1"
+    },
+    {
+     "id": "EP07-K09",
+     "t": 23.5,
+     "eye": [
+      8400,
+      1550,
+      6100
+     ],
+     "target": [
+      8400,
+      1800,
+      8700
+     ],
+     "fov": 44,
+     "kind": "detail",
+     "body": "W02 Vitrină vinuri 2",
+     "callout": "Glass door · bronze frame"
+    },
+    {
+     "id": "EP07-K10",
+     "t": 27.5,
+     "eye": [
+      8400,
+      1550,
+      6256
+     ],
+     "target": [
+      8400,
+      1800,
+      8700
+     ],
+     "fov": 41,
+     "kind": "detail-hold",
+     "body": "W02 Vitrină vinuri 2"
+    },
+    {
+     "id": "EP07-K11",
+     "t": 35.5,
+     "eye": [
+      11026,
+      1550,
+      5423
+     ],
+     "target": [
+      9060,
+      1000,
+      6800
+     ],
+     "fov": 40,
+     "kind": "detail",
+     "body": "I01 Tejghea bar",
+     "callout": "Bar island · waterfall edge"
+    },
+    {
+     "id": "EP07-K12",
+     "t": 39.5,
+     "eye": [
+      10908,
+      1550,
+      5506
+     ],
+     "target": [
+      9060,
+      1000,
+      6800
+     ],
+     "fov": 37,
+     "kind": "detail-hold",
+     "body": "I01 Tejghea bar"
+    },
+    {
+     "id": "EP07-K13",
+     "t": 42.5,
+     "eye": [
+      11656,
+      1350,
+      5710
+     ],
+     "target": [
+      10100,
+      600,
+      6800
+     ],
+     "fov": 40,
+     "kind": "detail",
+     "body": "I01 Tejghea bar",
+     "callout": "3 push-to-open drawers"
+    },
+    {
+     "id": "EP07-K14",
+     "t": 46.5,
+     "eye": [
+      11563,
+      1350,
+      5776
+     ],
+     "target": [
+      10100,
+      600,
+      6800
+     ],
+     "fov": 37,
+     "kind": "detail-hold",
+     "body": "I01 Tejghea bar"
+    },
+    {
+     "id": "EP07-K15",
+     "t": 54.5,
+     "eye": [
+      9234,
+      1550,
+      6300
+     ],
+     "target": [
+      9234,
+      1200,
+      8700
+     ],
+     "fov": 44,
+     "kind": "detail",
+     "body": "B03 Bar accesorii",
+     "callout": "Accessories · smoked oak front"
+    },
+    {
+     "id": "EP07-K16",
+     "t": 58.5,
+     "eye": [
+      9234,
+      1550,
+      6444
+     ],
+     "target": [
+      9234,
+      1200,
+      8700
+     ],
+     "fov": 41,
+     "kind": "detail-hold",
+     "body": "B03 Bar accesorii"
+    },
+    {
+     "id": "EP07-K17",
+     "t": 62.2,
+     "eye": [
+      9050,
+      1550,
+      5900
+     ],
+     "target": [
+      7950,
+      1300,
+      5900
+     ],
+     "fov": 58,
+     "kind": "exit",
+     "callout": "Next: upstairs →"
+    }
+   ],
+   "inserts": [
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "scene": "builder",
+     "callout": "Bottle rack · 7 × 10",
+     "show": "Furniture builder, display cabinet: bottle rack columns 7, rows 10; 3D updates",
+     "gap": "Exact label of the bottle-rack option to confirm on capture (D-257 exists)."
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "scene": "cutlist",
+     "callout": "Cut list · glass and boards",
+     "show": "“Cut list” of the bar project",
+     "gap": null
+    }
+   ],
+   "events": [
+    {
+     "t0": 0,
+     "t1": 2,
+     "kind": "hook",
+     "key": "EP07-K01",
+     "text": "70 bottles per glass cabinet.",
+     "vo": "Seventy bottles per cabinet.",
+     "sfx": "music starts: Deeper pad, slow bass note, ~66 BPM"
+    },
+    {
+     "t0": 2,
+     "t1": 6,
+     "kind": "enter",
+     "key": "EP07-K03",
+     "text": "Bar & wine room · 4.2 × 4.2 m",
+     "vo": "The bar and wine room.",
+     "sfx": "door / threshold, room tone: low room tone"
+    },
+    {
+     "t0": 6,
+     "t1": 8.5,
+     "kind": "pan",
+     "key": "EP07-K04",
+     "text": "Wall: 800+866+867+867+800",
+     "vo": "",
+     "sfx": "slow camera move, soft pad swell"
+    },
+    {
+     "t0": 8.5,
+     "t1": 11,
+     "kind": "pan",
+     "key": "EP07-K05",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 11,
+     "t1": 13.5,
+     "kind": "pan",
+     "key": "EP07-K06",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 13.5,
+     "t1": 20.5,
+     "kind": "detail",
+     "key": "EP07-K07",
+     "body": "W01 Vitrină vinuri 1",
+     "text": "Bottle rack · 7 × 10",
+     "vo": "Seven columns by ten rows: seventy bottles in each cabinet.",
+     "sfx": "bottle clink, cork pop",
+     "fact": "W01/W02 800×2700×600 wineCols:7 wineRows:10 (D-257), front vetro, bronze frame F528, led top hidden"
+    },
+    {
+     "t0": 20.5,
+     "t1": 27.5,
+     "kind": "detail",
+     "key": "EP07-K09",
+     "body": "W02 Vitrină vinuri 2",
+     "text": "Glass door · bronze frame",
+     "vo": "Behind a glass door with a bronze frame.",
+     "sfx": "glass tick, LED on",
+     "fact": "W02 front vetro, matFront Metallo bronzo (F528)"
+    },
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "kind": "app",
+     "key": null,
+     "text": "Bottle rack · 7 × 10",
+     "vo": "Seven columns, ten rows, one setting.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "builder",
+     "show": "Furniture builder, display cabinet: bottle rack columns 7, rows 10; 3D updates"
+    },
+    {
+     "t0": 32.5,
+     "t1": 39.5,
+     "kind": "detail",
+     "key": "EP07-K11",
+     "body": "I01 Tejghea bar",
+     "text": "Bar island · waterfall edge",
+     "vo": "In the center, a bar island with a waterfall edge.",
+     "sfx": "stone knock, ice clink",
+     "fact": "I01 2600×1050×700 + worktop 'Blat tejghea' waterfall:both overhang:300 (D-259)"
+    },
+    {
+     "t0": 39.5,
+     "t1": 46.5,
+     "kind": "detail",
+     "key": "EP07-K13",
+     "body": "I01 Tejghea bar",
+     "text": "3 push-to-open drawers",
+     "vo": "Three drawers, push-to-open, on the service side.",
+     "sfx": "drawer glide ×3",
+     "fact": "I01 drawers:3 legrabox, hwSel pushd blum_tipon_lbx_70, front oak"
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "kind": "app",
+     "key": null,
+     "text": "Cut list · glass and boards",
+     "vo": "",
+     "sfx": "UI taps, soft click per control",
+     "scene": "cutlist",
+     "show": "“Cut list” of the bar project"
+    },
+    {
+     "t0": 51.5,
+     "t1": 58.5,
+     "kind": "detail",
+     "key": "EP07-K15",
+     "body": "B03 Bar accesorii",
+     "text": "Accessories · smoked oak front",
+     "vo": "The accessories unit, in smoked oak.",
+     "sfx": "soft door, glass set down",
+     "fact": "B03 867×2700×600 doors:2 shelves:2 drawers:2 front oak"
+    },
+    {
+     "t0": 58.5,
+     "t1": 62.5,
+     "kind": "exit",
+     "key": "EP07-K17",
+     "text": "Next: upstairs →",
+     "vo": "Next, we go upstairs.",
+     "sfx": "music resolves; low whoosh into the next room"
+    },
+    {
+     "t0": 62.5,
+     "t1": 67.5,
+     "kind": "endcard",
+     "key": null,
+     "text": "Ebanist · Google Play · ebanist.com",
+     "vo": "",
+     "sfx": "music tail, held chord; end-card sting (soft click)"
+    }
+   ]
+  },
+  {
+   "id": "EP08",
+   "ep": 8,
+   "room": "bedroom",
+   "set": 2,
+   "title": "The Master Bedroom",
+   "floor": 1,
+   "provisional": false,
+   "duration": 79.5,
+   "keys": [
+    {
+     "id": "EP08-K01",
+     "t": 0,
+     "eye": [
+      9215,
+      4750,
+      6460
+     ],
+     "target": [
+      9800,
+      4000,
+      5700
+     ],
+     "fov": 58,
+     "kind": "hook",
+     "callout": "A bed with a tall headboard."
+    },
+    {
+     "id": "EP08-K02",
+     "t": 1.95,
+     "eye": [
+      9262,
+      4750,
+      6399
+     ],
+     "target": [
+      9800,
+      4000,
+      5700
+     ],
+     "fov": 52,
+     "kind": "hook"
+    },
+    {
+     "id": "EP08-K03",
+     "t": 2,
+     "eye": [
+      8500,
+      4800,
+      5800
+     ],
+     "target": [
+      9800,
+      4500,
+      7000
+     ],
+     "fov": 62,
+     "kind": "enter",
+     "cut": true,
+     "callout": "Master bedroom · 3.6 × 4.6 m"
+    },
+    {
+     "id": "EP08-K04",
+     "t": 6,
+     "eye": [
+      9215,
+      4750,
+      6460
+     ],
+     "target": [
+      11150,
+      4500,
+      9300
+     ],
+     "fov": 55,
+     "kind": "pan",
+     "callout": "4 wardrobes · 900 mm each"
+    },
+    {
+     "id": "EP08-K05",
+     "t": 8.5,
+     "eye": [
+      9215,
+      4750,
+      6460
+     ],
+     "target": [
+      9800,
+      4500,
+      9300
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP08-K06",
+     "t": 11,
+     "eye": [
+      9215,
+      4750,
+      6460
+     ],
+     "target": [
+      9800,
+      4200,
+      4700
+     ],
+     "fov": 55,
+     "kind": "pan",
+     "callout": "King bed · 1800 × 2200"
+    },
+    {
+     "id": "EP08-K07",
+     "t": 16.5,
+     "eye": [
+      8450,
+      4750,
+      8509
+     ],
+     "target": [
+      9800,
+      4100,
+      6900
+     ],
+     "fov": 46,
+     "kind": "detail",
+     "body": "B01 Pat king",
+     "callout": "King bed · 1800 × 2200"
+    },
+    {
+     "id": "EP08-K08",
+     "t": 20.5,
+     "eye": [
+      8531,
+      4750,
+      8412
+     ],
+     "target": [
+      9800,
+      4100,
+      6900
+     ],
+     "fov": 43,
+     "kind": "detail-hold",
+     "body": "B01 Pat king"
+    },
+    {
+     "id": "EP08-K09",
+     "t": 23.5,
+     "eye": [
+      8600,
+      4550,
+      6880
+     ],
+     "target": [
+      8600,
+      3600,
+      5180
+     ],
+     "fov": 38,
+     "kind": "detail",
+     "body": "N01 Noptieră stânga",
+     "callout": "Floating nightstands · Gola"
+    },
+    {
+     "id": "EP08-K10",
+     "t": 27.5,
+     "eye": [
+      8600,
+      4550,
+      6778
+     ],
+     "target": [
+      8600,
+      3600,
+      5180
+     ],
+     "fov": 35,
+     "kind": "detail-hold",
+     "body": "N01 Noptieră stânga"
+    },
+    {
+     "id": "EP08-K11",
+     "t": 35.5,
+     "eye": [
+      10420,
+      4550,
+      7050
+     ],
+     "target": [
+      8420,
+      3650,
+      7050
+     ],
+     "fov": 40,
+     "kind": "detail",
+     "body": "Z01 Bancă dressing",
+     "callout": "Upholstered bench cushion"
+    },
+    {
+     "id": "EP08-K12",
+     "t": 39.5,
+     "eye": [
+      10300,
+      4550,
+      7050
+     ],
+     "target": [
+      8420,
+      3650,
+      7050
+     ],
+     "fov": 37,
+     "kind": "detail-hold",
+     "body": "Z01 Bancă dressing"
+    },
+    {
+     "id": "EP08-K13",
+     "t": 42.5,
+     "eye": [
+      11150,
+      4750,
+      6300
+     ],
+     "target": [
+      11150,
+      4500,
+      8700
+     ],
+     "fov": 46,
+     "kind": "detail",
+     "body": "W01 Dulap 1",
+     "callout": "Wardrobe · rail, 2 drawers, LED"
+    },
+    {
+     "id": "EP08-K14",
+     "t": 46.5,
+     "eye": [
+      11150,
+      4750,
+      6444
+     ],
+     "target": [
+      11150,
+      4500,
+      8700
+     ],
+     "fov": 43,
+     "kind": "detail-hold",
+     "body": "W01 Dulap 1"
+    },
+    {
+     "id": "EP08-K15",
+     "t": 54.5,
+     "eye": [
+      10250,
+      4750,
+      6300
+     ],
+     "target": [
+      10250,
+      4500,
+      8700
+     ],
+     "fov": 46,
+     "kind": "detail",
+     "body": "W02 Dulap 2",
+     "callout": "Three drawers · three shelves"
+    },
+    {
+     "id": "EP08-K16",
+     "t": 58.5,
+     "eye": [
+      10250,
+      4750,
+      6444
+     ],
+     "target": [
+      10250,
+      4500,
+      8700
+     ],
+     "fov": 43,
+     "kind": "detail-hold",
+     "body": "W02 Dulap 2"
+    },
+    {
+     "id": "EP08-K17",
+     "t": 61.5,
+     "eye": [
+      9350,
+      4750,
+      6300
+     ],
+     "target": [
+      9350,
+      4500,
+      8700
+     ],
+     "fov": 46,
+     "kind": "detail",
+     "body": "W03 Dulap 3",
+     "callout": "Flat sand-greige · 4 shelves"
+    },
+    {
+     "id": "EP08-K18",
+     "t": 65.5,
+     "eye": [
+      9350,
+      4750,
+      6444
+     ],
+     "target": [
+      9350,
+      4500,
+      8700
+     ],
+     "fov": 43,
+     "kind": "detail-hold",
+     "body": "W03 Dulap 3"
+    },
+    {
+     "id": "EP08-K19",
+     "t": 74.2,
+     "eye": [
+      10550,
+      4750,
+      6300
+     ],
+     "target": [
+      11650,
+      4500,
+      6300
+     ],
+     "fov": 58,
+     "kind": "exit",
+     "callout": "Next: the walk-in closet →"
+    }
+   ],
+   "inserts": [
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "scene": "builder",
+     "callout": "Bed · king size",
+     "show": "Furniture builder, type “Bed”: width 1800, length 2200, headboard 1150",
+     "gap": null
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "scene": "builder",
+     "callout": "Bench · upholstered cushion",
+     "show": "Furniture builder, bench module: “Upholstered cushion (bench)” on",
+     "gap": null
+    },
+    {
+     "t0": 65.5,
+     "t1": 70.5,
+     "scene": "assembly",
+     "callout": "Assembly sheet · wardrobe",
+     "show": "“Assembly sheet” of a wardrobe module",
+     "gap": null
+    }
+   ],
+   "events": [
+    {
+     "t0": 0,
+     "t1": 2,
+     "kind": "hook",
+     "key": "EP08-K01",
+     "text": "A bed with a tall headboard.",
+     "vo": "A king bed, tall headboard.",
+     "sfx": "music starts: Intimate piano, soft strings, slowest of the series, ~60 BPM."
+    },
+    {
+     "t0": 2,
+     "t1": 6,
+     "kind": "enter",
+     "key": "EP08-K03",
+     "text": "Master bedroom · 3.6 × 4.6 m",
+     "vo": "The master bedroom, upstairs.",
+     "sfx": "door / threshold, room tone: night-quiet room tone"
+    },
+    {
+     "t0": 6,
+     "t1": 8.5,
+     "kind": "pan",
+     "key": "EP08-K04",
+     "text": "4 wardrobes · 900 mm each",
+     "vo": "",
+     "sfx": "slow camera move, soft pad swell"
+    },
+    {
+     "t0": 8.5,
+     "t1": 11,
+     "kind": "pan",
+     "key": "EP08-K05",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 11,
+     "t1": 13.5,
+     "kind": "pan",
+     "key": "EP08-K06",
+     "text": "King bed · 1800 × 2200",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 13.5,
+     "t1": 20.5,
+     "kind": "detail",
+     "key": "EP08-K07",
+     "body": "B01 Pat king",
+     "text": "King bed · 1800 × 2200",
+     "vo": "A king-size bed, one point eight by two point two meters.",
+     "sfx": "linen rustle, pad swell",
+     "fact": "B01 letto L1800 P2200 H1150 headboard, matBody Noce Lincoln, front Rovere Halifax tabacco"
+    },
+    {
+     "t0": 20.5,
+     "t1": 27.5,
+     "kind": "detail",
+     "key": "EP08-K09",
+     "body": "N01 Noptieră stânga",
+     "text": "Floating nightstands · Gola",
+     "vo": "Nightstands float, with a Gola handle profile.",
+     "sfx": "soft drawer glide",
+     "fact": "N01/N02 600×240×480 sospeso lift 280, handles gola, drawers:1"
+    },
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "kind": "app",
+     "key": null,
+     "text": "Bed · king size",
+     "vo": "A king bed, entered in millimeters.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "builder",
+     "show": "Furniture builder, type “Bed”: width 1800, length 2200, headboard 1150"
+    },
+    {
+     "t0": 32.5,
+     "t1": 39.5,
+     "kind": "detail",
+     "key": "EP08-K11",
+     "body": "Z01 Bancă dressing",
+     "text": "Upholstered bench cushion",
+     "vo": "A bench at the foot of the room, with a cushion.",
+     "sfx": "fabric press",
+     "fact": "Z01 1500×420×420 cushion:1 (D-261), doors:2, front Beige sabbia"
+    },
+    {
+     "t0": 39.5,
+     "t1": 46.5,
+     "kind": "detail",
+     "key": "EP08-K13",
+     "body": "W01 Dulap 1",
+     "text": "Wardrobe · rail, 2 drawers, LED",
+     "vo": "Wardrobes with a hanging rail, two drawers and a light.",
+     "sfx": "door soft-close, LED on",
+     "fact": "W01 900×2600×600 shelves:3 hang:1 drawers:2 legrabox led:top"
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "kind": "app",
+     "key": null,
+     "text": "Bench · upholstered cushion",
+     "vo": "A bench cushion is a checkbox.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "builder",
+     "show": "Furniture builder, bench module: “Upholstered cushion (bench)” on"
+    },
+    {
+     "t0": 51.5,
+     "t1": 58.5,
+     "kind": "detail",
+     "key": "EP08-K15",
+     "body": "W02 Dulap 2",
+     "text": "Three drawers · three shelves",
+     "vo": "The next one is all drawers and shelves.",
+     "sfx": "drawer glides ×3",
+     "fact": "W02 shelves:3 drawers:3 legrabox"
+    },
+    {
+     "t0": 58.5,
+     "t1": 65.5,
+     "kind": "detail",
+     "key": "EP08-K17",
+     "body": "W03 Dulap 3",
+     "text": "Flat sand-greige · 4 shelves",
+     "vo": "And one flat sand-greige wardrobe, for contrast.",
+     "sfx": "door click",
+     "fact": "W03 shelves:4 front Beige sabbia"
+    },
+    {
+     "t0": 65.5,
+     "t1": 70.5,
+     "kind": "app",
+     "key": null,
+     "text": "Assembly sheet · wardrobe",
+     "vo": "And the wardrobe comes with its assembly sheet.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "assembly",
+     "show": "“Assembly sheet” of a wardrobe module"
+    },
+    {
+     "t0": 70.5,
+     "t1": 74.5,
+     "kind": "exit",
+     "key": "EP08-K19",
+     "text": "Next: the walk-in closet →",
+     "vo": "Next, the walk-in closet.",
+     "sfx": "music resolves; low whoosh into the next room"
+    },
+    {
+     "t0": 74.5,
+     "t1": 79.5,
+     "kind": "endcard",
+     "key": null,
+     "text": "Ebanist · Google Play · ebanist.com",
+     "vo": "",
+     "sfx": "music tail, held chord; end-card sting (soft click)"
+    }
+   ]
+  },
+  {
+   "id": "EP09",
+   "ep": 9,
+   "room": "closet",
+   "set": 3,
+   "title": "The Walk-in Closet",
+   "floor": 1,
+   "provisional": false,
+   "duration": 79.5,
+   "keys": [
+    {
+     "id": "EP09-K01",
+     "t": 0,
+     "eye": [
+      13245,
+      4750,
+      6245
+     ],
+     "target": [
+      15900,
+      4500,
+      7900
+     ],
+     "fov": 58,
+     "kind": "hook",
+     "callout": "Shoe shelves tilted at 15°."
+    },
+    {
+     "id": "EP09-K02",
+     "t": 1.95,
+     "eye": [
+      13457,
+      4750,
+      6377
+     ],
+     "target": [
+      15900,
+      4500,
+      7900
+     ],
+     "fov": 52,
+     "kind": "hook"
+    },
+    {
+     "id": "EP09-K03",
+     "t": 2,
+     "eye": [
+      12200,
+      4800,
+      6300
+     ],
+     "target": [
+      14100,
+      4500,
+      6200
+     ],
+     "fov": 62,
+     "kind": "enter",
+     "cut": true,
+     "callout": "Walk-in closet · 4.8 × 3.8 m"
+    },
+    {
+     "id": "EP09-K04",
+     "t": 6,
+     "eye": [
+      13245,
+      4750,
+      6245
+     ],
+     "target": [
+      12100,
+      4500,
+      4300
+     ],
+     "fov": 55,
+     "kind": "pan",
+     "callout": "6 modules · 800 mm each"
+    },
+    {
+     "id": "EP09-K05",
+     "t": 8.5,
+     "eye": [
+      13245,
+      4750,
+      6245
+     ],
+     "target": [
+      14100,
+      4500,
+      4300
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP09-K06",
+     "t": 11,
+     "eye": [
+      13245,
+      4750,
+      6245
+     ],
+     "target": [
+      15900,
+      4500,
+      4300
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP09-K07",
+     "t": 16.5,
+     "eye": [
+      16200,
+      4750,
+      5520
+     ],
+     "target": [
+      16200,
+      4500,
+      7720
+     ],
+     "fov": 46,
+     "kind": "detail",
+     "body": "S1 Pantofi 1",
+     "callout": "Tilted shelves · 15° · 9 levels"
+    },
+    {
+     "id": "EP09-K08",
+     "t": 20.5,
+     "eye": [
+      16200,
+      4750,
+      5652
+     ],
+     "target": [
+      16200,
+      4500,
+      7720
+     ],
+     "fov": 43,
+     "kind": "detail-hold",
+     "body": "S1 Pantofi 1"
+    },
+    {
+     "id": "EP09-K09",
+     "t": 23.5,
+     "eye": [
+      12912,
+      4550,
+      7597
+     ],
+     "target": [
+      14550,
+      4000,
+      6450
+     ],
+     "fov": 40,
+     "kind": "detail",
+     "body": "I02 Insulă bijuterii",
+     "callout": "Island: 3 push-to-open drawers"
+    },
+    {
+     "id": "EP09-K10",
+     "t": 27.5,
+     "eye": [
+      13010,
+      4550,
+      7528
+     ],
+     "target": [
+      14550,
+      4000,
+      6450
+     ],
+     "fov": 37,
+     "kind": "detail-hold",
+     "body": "I02 Insulă bijuterii"
+    },
+    {
+     "id": "EP09-K11",
+     "t": 35.5,
+     "eye": [
+      13700,
+      4750,
+      7400
+     ],
+     "target": [
+      13700,
+      4600,
+      4900
+     ],
+     "fov": 44,
+     "kind": "detail",
+     "body": "C03 Vitrină",
+     "callout": "Glass vitrine · bronze frame · LED"
+    },
+    {
+     "id": "EP09-K12",
+     "t": 39.5,
+     "eye": [
+      13700,
+      4750,
+      7250
+     ],
+     "target": [
+      13700,
+      4600,
+      4900
+     ],
+     "fov": 41,
+     "kind": "detail-hold",
+     "body": "C03 Vitrină"
+    },
+    {
+     "id": "EP09-K13",
+     "t": 42.5,
+     "eye": [
+      14500,
+      4750,
+      7300
+     ],
+     "target": [
+      14500,
+      4200,
+      4900
+     ],
+     "fov": 44,
+     "kind": "detail",
+     "body": "C04 Bijuterii",
+     "callout": "Jewelry drawers · 3 + 3 shelves"
+    },
+    {
+     "id": "EP09-K14",
+     "t": 46.5,
+     "eye": [
+      14500,
+      4750,
+      7156
+     ],
+     "target": [
+      14500,
+      4200,
+      4900
+     ],
+     "fov": 41,
+     "kind": "detail-hold",
+     "body": "C04 Bijuterii"
+    },
+    {
+     "id": "EP09-K15",
+     "t": 54.5,
+     "eye": [
+      15300,
+      4750,
+      7400
+     ],
+     "target": [
+      15300,
+      4500,
+      4900
+     ],
+     "fov": 46,
+     "kind": "detail",
+     "body": "C05 Umerașe",
+     "callout": "Hanging rail · 2 shelves"
+    },
+    {
+     "id": "EP09-K16",
+     "t": 58.5,
+     "eye": [
+      15300,
+      4750,
+      7250
+     ],
+     "target": [
+      15300,
+      4500,
+      4900
+     ],
+     "fov": 43,
+     "kind": "detail-hold",
+     "body": "C05 Umerașe"
+    },
+    {
+     "id": "EP09-K17",
+     "t": 61.5,
+     "eye": [
+      16100,
+      4750,
+      7400
+     ],
+     "target": [
+      16100,
+      4200,
+      4900
+     ],
+     "fov": 46,
+     "kind": "detail",
+     "body": "C06 Pantaloni",
+     "callout": "Trouser module · 4 shelves · 2 drawers"
+    },
+    {
+     "id": "EP09-K18",
+     "t": 65.5,
+     "eye": [
+      16100,
+      4750,
+      7250
+     ],
+     "target": [
+      16100,
+      4200,
+      4900
+     ],
+     "fov": 43,
+     "kind": "detail-hold",
+     "body": "C06 Pantaloni"
+    },
+    {
+     "id": "EP09-K19",
+     "t": 74.2,
+     "eye": [
+      15450,
+      4750,
+      6000
+     ],
+     "target": [
+      16550,
+      4500,
+      6000
+     ],
+     "fov": 58,
+     "kind": "exit",
+     "callout": "Next: the master bathroom →"
+    }
+   ],
+   "inserts": [
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "scene": "builder",
+     "callout": "Tilted shelf · 15°",
+     "show": "Furniture builder, open module: shelves 9, “Tilted shelf (°)” 15",
+     "gap": null
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "scene": "part3d",
+     "callout": "3D part · drawer runners",
+     "show": "3D view of an island drawer unit, hardware visible",
+     "gap": null
+    },
+    {
+     "t0": 65.5,
+     "t1": 70.5,
+     "scene": "exploded",
+     "callout": "Exploded view",
+     "show": "“Exploded view” of the island module",
+     "gap": null
+    }
+   ],
+   "events": [
+    {
+     "t0": 0,
+     "t1": 2,
+     "kind": "hook",
+     "key": "EP09-K01",
+     "text": "Shoe shelves tilted at 15°.",
+     "vo": "Tilted shelves show every pair.",
+     "sfx": "music starts: Soft, airy piano with a light shimmer, ~68 BPM."
+    },
+    {
+     "t0": 2,
+     "t1": 6,
+     "kind": "enter",
+     "key": "EP09-K03",
+     "text": "Walk-in closet · 4.8 × 3.8 m",
+     "vo": "The walk-in closet.",
+     "sfx": "door / threshold, room tone: fabric foley"
+    },
+    {
+     "t0": 6,
+     "t1": 8.5,
+     "kind": "pan",
+     "key": "EP09-K04",
+     "text": "6 modules · 800 mm each",
+     "vo": "",
+     "sfx": "slow camera move, soft pad swell"
+    },
+    {
+     "t0": 8.5,
+     "t1": 11,
+     "kind": "pan",
+     "key": "EP09-K05",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 11,
+     "t1": 13.5,
+     "kind": "pan",
+     "key": "EP09-K06",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 13.5,
+     "t1": 20.5,
+     "kind": "detail",
+     "key": "EP09-K07",
+     "body": "S1 Pantofi 1",
+     "text": "Tilted shelves · 15° · 9 levels",
+     "vo": "Nine tilted shelves per tower, fifteen degrees each.",
+     "sfx": "shoe set down ×3",
+     "fact": "S1/S2 600×2600×380, shelves:9, shelfTilt:15 (D-256)"
+    },
+    {
+     "t0": 20.5,
+     "t1": 27.5,
+     "kind": "detail",
+     "key": "EP09-K09",
+     "body": "I02 Insulă bijuterii",
+     "text": "Island: 3 push-to-open drawers",
+     "vo": "The island: three drawers on each side, push-to-open.",
+     "sfx": "drawer glide ×3, jewelry tick",
+     "fact": "I01/I02 900×855×650 plinth 120 drawers:3 legrabox TIP-ON, top plin"
+    },
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "kind": "app",
+     "key": null,
+     "text": "Tilted shelf · 15°",
+     "vo": "Tilt the shelves fifteen degrees: one field.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "builder",
+     "show": "Furniture builder, open module: shelves 9, “Tilted shelf (°)” 15"
+    },
+    {
+     "t0": 32.5,
+     "t1": 39.5,
+     "kind": "detail",
+     "key": "EP09-K11",
+     "body": "C03 Vitrină",
+     "text": "Glass vitrine · bronze frame · LED",
+     "vo": "A glass vitrine with a bronze frame and a hidden light.",
+     "sfx": "glass tick, LED on",
+     "fact": "C03 front vetro, matFront Metallo bronzo F528, shelves:3, led:top ledSw:hidden"
+    },
+    {
+     "t0": 39.5,
+     "t1": 46.5,
+     "kind": "detail",
+     "key": "EP09-K13",
+     "body": "C04 Bijuterii",
+     "text": "Jewelry drawers · 3 + 3 shelves",
+     "vo": "Next to it, drawers for jewelry, and shelves behind the doors.",
+     "sfx": "soft glide ×3",
+     "fact": "C04 doors:2 shelves:3 drawers:3 legrabox, front oak"
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "kind": "app",
+     "key": null,
+     "text": "3D part · drawer runners",
+     "vo": "The drawer hardware, placed in 3D.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "part3d",
+     "show": "3D view of an island drawer unit, hardware visible"
+    },
+    {
+     "t0": 51.5,
+     "t1": 58.5,
+     "kind": "detail",
+     "key": "EP09-K15",
+     "body": "C05 Umerașe",
+     "text": "Hanging rail · 2 shelves",
+     "vo": "A full hanging module for dresses and coats.",
+     "sfx": "hanger slide",
+     "fact": "C05 doors:2 hang:1 shelves:2 front oak"
+    },
+    {
+     "t0": 58.5,
+     "t1": 65.5,
+     "kind": "detail",
+     "key": "EP09-K17",
+     "body": "C06 Pantaloni",
+     "text": "Trouser module · 4 shelves · 2 drawers",
+     "vo": "And a module for trousers, with two drawers underneath.",
+     "sfx": "drawer glide",
+     "fact": "C06 shelves:4 drawers:2 legrabox"
+    },
+    {
+     "t0": 65.5,
+     "t1": 70.5,
+     "kind": "app",
+     "key": null,
+     "text": "Exploded view",
+     "vo": "",
+     "sfx": "UI taps, soft click per control",
+     "scene": "exploded",
+     "show": "“Exploded view” of the island module"
+    },
+    {
+     "t0": 70.5,
+     "t1": 74.5,
+     "kind": "exit",
+     "key": "EP09-K19",
+     "text": "Next: the master bathroom →",
+     "vo": "Next, the master bathroom.",
+     "sfx": "music resolves; low whoosh into the next room"
+    },
+    {
+     "t0": 74.5,
+     "t1": 79.5,
+     "kind": "endcard",
+     "key": null,
+     "text": "Ebanist · Google Play · ebanist.com",
+     "vo": "",
+     "sfx": "music tail, held chord; end-card sting (soft click)"
+    }
+   ]
+  },
+  {
+   "id": "EP10",
+   "ep": 10,
+   "room": "bath",
+   "set": 7,
+   "title": "The Master Bathroom",
+   "floor": 1,
+   "provisional": false,
+   "duration": 67.5,
+   "keys": [
+    {
+     "id": "EP10-K01",
+     "t": 0,
+     "eye": [
+      17760,
+      4750,
+      5890
+     ],
+     "target": [
+      17800,
+      3800,
+      4700
+     ],
+     "fov": 58,
+     "kind": "hook",
+     "callout": "A vanity that floats."
+    },
+    {
+     "id": "EP10-K02",
+     "t": 1.95,
+     "eye": [
+      17763,
+      4750,
+      5795
+     ],
+     "target": [
+      17800,
+      3800,
+      4700
+     ],
+     "fov": 52,
+     "kind": "hook"
+    },
+    {
+     "id": "EP10-K03",
+     "t": 2,
+     "eye": [
+      17100,
+      4800,
+      6000
+     ],
+     "target": [
+      18300,
+      4500,
+      5800
+     ],
+     "fov": 62,
+     "kind": "enter",
+     "cut": true,
+     "callout": "Master bathroom · 3.4 × 3.0 m"
+    },
+    {
+     "id": "EP10-K04",
+     "t": 6,
+     "eye": [
+      17760,
+      4750,
+      5890
+     ],
+     "target": [
+      17000,
+      3900,
+      4300
+     ],
+     "fov": 55,
+     "kind": "pan",
+     "callout": "3 vanity modules · 800 mm"
+    },
+    {
+     "id": "EP10-K05",
+     "t": 8.5,
+     "eye": [
+      17760,
+      4750,
+      5890
+     ],
+     "target": [
+      17800,
+      4700,
+      4300
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP10-K06",
+     "t": 11,
+     "eye": [
+      17760,
+      4750,
+      5890
+     ],
+     "target": [
+      19600,
+      4400,
+      4300
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP10-K07",
+     "t": 16.5,
+     "eye": [
+      17800,
+      4550,
+      6840
+     ],
+     "target": [
+      17800,
+      3700,
+      4840
+     ],
+     "fov": 40,
+     "kind": "detail",
+     "body": "B02 Mască centru",
+     "callout": "Floating vanity · +280 mm"
+    },
+    {
+     "id": "EP10-K08",
+     "t": 20.5,
+     "eye": [
+      17800,
+      4550,
+      6720
+     ],
+     "target": [
+      17800,
+      3700,
+      4840
+     ],
+     "fov": 37,
+     "kind": "detail-hold",
+     "body": "B02 Mască centru"
+    },
+    {
+     "id": "EP10-K09",
+     "t": 23.5,
+     "eye": [
+      17800,
+      4550,
+      6440
+     ],
+     "target": [
+      17800,
+      3700,
+      4840
+     ],
+     "fov": 36,
+     "kind": "detail",
+     "body": "B02 Mască centru",
+     "callout": "Fluted oak · sealed edges"
+    },
+    {
+     "id": "EP10-K10",
+     "t": 27.5,
+     "eye": [
+      17800,
+      4550,
+      6344
+     ],
+     "target": [
+      17800,
+      3700,
+      4840
+     ],
+     "fov": 33,
+     "kind": "detail-hold",
+     "body": "B02 Mască centru"
+    },
+    {
+     "id": "EP10-K11",
+     "t": 35.5,
+     "eye": [
+      17800,
+      4750,
+      6480
+     ],
+     "target": [
+      17800,
+      4850,
+      4480
+     ],
+     "fov": 42,
+     "kind": "detail",
+     "body": "M02 Oglindă 2",
+     "callout": "Mirror cabinets · LED on opening"
+    },
+    {
+     "id": "EP10-K12",
+     "t": 39.5,
+     "eye": [
+      17800,
+      4750,
+      6360
+     ],
+     "target": [
+      17800,
+      4850,
+      4480
+     ],
+     "fov": 39,
+     "kind": "detail-hold",
+     "body": "M02 Oglindă 2"
+    },
+    {
+     "id": "EP10-K13",
+     "t": 42.5,
+     "eye": [
+      17000,
+      4750,
+      6680
+     ],
+     "target": [
+      17000,
+      4850,
+      4480
+     ],
+     "fov": 46,
+     "kind": "detail",
+     "body": "M01 Oglindă 1",
+     "callout": "Three cabinets · 800 mm each"
+    },
+    {
+     "id": "EP10-K14",
+     "t": 46.5,
+     "eye": [
+      17000,
+      4750,
+      6548
+     ],
+     "target": [
+      17000,
+      4850,
+      4480
+     ],
+     "fov": 43,
+     "kind": "detail-hold",
+     "body": "M01 Oglindă 1"
+    },
+    {
+     "id": "EP10-K15",
+     "t": 54.5,
+     "eye": [
+      19600,
+      4750,
+      6900
+     ],
+     "target": [
+      19600,
+      4500,
+      4700
+     ],
+     "fov": 46,
+     "kind": "detail",
+     "body": "L01 Coloană lenjerie",
+     "callout": "Linen column · 2400 mm tall"
+    },
+    {
+     "id": "EP10-K16",
+     "t": 58.5,
+     "eye": [
+      19600,
+      4750,
+      6768
+     ],
+     "target": [
+      19600,
+      4500,
+      4700
+     ],
+     "fov": 43,
+     "kind": "detail-hold",
+     "body": "L01 Coloană lenjerie"
+    },
+    {
+     "id": "EP10-K17",
+     "t": 62.2,
+     "eye": [
+      17650,
+      4750,
+      6000
+     ],
+     "target": [
+      16550,
+      4500,
+      6000
+     ],
+     "fov": 58,
+     "kind": "exit",
+     "callout": "Next: the guest room →"
+    }
+   ],
+   "inserts": [
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "scene": "builder",
+     "callout": "Mirror cabinet · LED on door",
+     "show": "Furniture builder, wall cabinet: mirror door, LED switched by the door",
+     "gap": "Exact labels of the mirror and LED-switch options to confirm on capture (D-202 exists)."
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "scene": "cutlist",
+     "callout": "Cut list · fluted fronts",
+     "show": "“Cut list” of the bathroom project",
+     "gap": null
+    }
+   ],
+   "events": [
+    {
+     "t0": 0,
+     "t1": 2,
+     "kind": "hook",
+     "key": "EP10-K01",
+     "text": "A vanity that floats.",
+     "vo": "A vanity that floats.",
+     "sfx": "music starts: Calm piano with a long reverb tail, ~62 BPM."
+    },
+    {
+     "t0": 2,
+     "t1": 6,
+     "kind": "enter",
+     "key": "EP10-K03",
+     "text": "Master bathroom · 3.4 × 3.0 m",
+     "vo": "The master bathroom.",
+     "sfx": "door / threshold, room tone: soft water"
+    },
+    {
+     "t0": 6,
+     "t1": 8.5,
+     "kind": "pan",
+     "key": "EP10-K04",
+     "text": "3 vanity modules · 800 mm",
+     "vo": "",
+     "sfx": "slow camera move, soft pad swell"
+    },
+    {
+     "t0": 8.5,
+     "t1": 11,
+     "kind": "pan",
+     "key": "EP10-K05",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 11,
+     "t1": 13.5,
+     "kind": "pan",
+     "key": "EP10-K06",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 13.5,
+     "t1": 20.5,
+     "kind": "detail",
+     "key": "EP10-K07",
+     "body": "B02 Mască centru",
+     "text": "Floating vanity · +280 mm",
+     "vo": "A vanity hung two hundred eighty millimeters above the floor.",
+     "sfx": "airy whoosh, drawer glide",
+     "fact": "B01–B03 800×540×540 sospeso lift 280, drawers:2 legrabox TIP-ON, flute:1 front oak"
+    },
+    {
+     "t0": 20.5,
+     "t1": 27.5,
+     "kind": "detail",
+     "key": "EP10-K09",
+     "body": "B02 Mască centru",
+     "text": "Fluted oak · sealed edges",
+     "vo": "Fluted oak fronts with edges sealed against water.",
+     "sfx": "water drip, wood tap",
+     "fact": "flute:1 (D-227), edgeSeal 'wet' (D-201)"
+    },
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "kind": "app",
+     "key": null,
+     "text": "Mirror cabinet · LED on door",
+     "vo": "Mirror door, light on the door switch.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "builder",
+     "show": "Furniture builder, wall cabinet: mirror door, LED switched by the door"
+    },
+    {
+     "t0": 32.5,
+     "t1": 39.5,
+     "kind": "detail",
+     "key": "EP10-K11",
+     "body": "M02 Oglindă 2",
+     "text": "Mirror cabinets · LED on opening",
+     "vo": "Mirror cabinets whose light turns on as the door opens.",
+     "sfx": "door open, LED switch-on",
+     "fact": "M01–M03 800×850×180 mirror:1 (D-202), led:top ledSw:door"
+    },
+    {
+     "t0": 39.5,
+     "t1": 46.5,
+     "kind": "detail",
+     "key": "EP10-K13",
+     "body": "M01 Oglindă 1",
+     "text": "Three cabinets · 800 mm each",
+     "vo": "Three of them, side by side, two shelves inside each.",
+     "sfx": "door soft-close",
+     "fact": "M01–M03 doors:1 shelves:2 each"
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "kind": "app",
+     "key": null,
+     "text": "Cut list · fluted fronts",
+     "vo": "",
+     "sfx": "UI taps, soft click per control",
+     "scene": "cutlist",
+     "show": "“Cut list” of the bathroom project"
+    },
+    {
+     "t0": 51.5,
+     "t1": 58.5,
+     "kind": "detail",
+     "key": "EP10-K15",
+     "body": "L01 Coloană lenjerie",
+     "text": "Linen column · 2400 mm tall",
+     "vo": "And a tall linen column in flat sand-greige.",
+     "sfx": "door soft-close",
+     "fact": "L01 600×2400×400 plinth 100 doors:2 shelves:4 front Beige sabbia"
+    },
+    {
+     "t0": 58.5,
+     "t1": 62.5,
+     "kind": "exit",
+     "key": "EP10-K17",
+     "text": "Next: the guest room →",
+     "vo": "Next, the guest room.",
+     "sfx": "music resolves; low whoosh into the next room"
+    },
+    {
+     "t0": 62.5,
+     "t1": 67.5,
+     "kind": "endcard",
+     "key": null,
+     "text": "Ebanist · Google Play · ebanist.com",
+     "vo": "",
+     "sfx": "music tail, held chord; end-card sting (soft click)"
+    }
+   ]
+  },
+  {
+   "id": "EP11",
+   "ep": 11,
+   "room": "guest",
+   "set": 9,
+   "title": "The Guest Room",
+   "floor": 1,
+   "provisional": false,
+   "duration": 72.5,
+   "keys": [
+    {
+     "id": "EP11-K01",
+     "t": 0,
+     "eye": [
+      3675,
+      4750,
+      7345
+     ],
+     "target": [
+      3700,
+      3600,
+      7700
+     ],
+     "fov": 58,
+     "kind": "hook",
+     "callout": "A bed with 2 hidden drawers."
+    },
+    {
+     "id": "EP11-K02",
+     "t": 1.95,
+     "eye": [
+      3677,
+      4750,
+      7373
+     ],
+     "target": [
+      3700,
+      3600,
+      7700
+     ],
+     "fov": 52,
+     "kind": "hook"
+    },
+    {
+     "id": "EP11-K03",
+     "t": 2,
+     "eye": [
+      4500,
+      4800,
+      7950
+     ],
+     "target": [
+      3000,
+      4500,
+      6850
+     ],
+     "fov": 62,
+     "kind": "enter",
+     "cut": true,
+     "callout": "Guest room · 4.0 × 3.5 m"
+    },
+    {
+     "id": "EP11-K04",
+     "t": 6,
+     "eye": [
+      3675,
+      4750,
+      7345
+     ],
+     "target": [
+      1400,
+      4500,
+      5100
+     ],
+     "fov": 55,
+     "kind": "pan",
+     "callout": "3 wardrobes · 800 mm each"
+    },
+    {
+     "id": "EP11-K05",
+     "t": 8.5,
+     "eye": [
+      3675,
+      4750,
+      7345
+     ],
+     "target": [
+      2600,
+      4500,
+      5100
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP11-K06",
+     "t": 11,
+     "eye": [
+      3675,
+      4750,
+      7345
+     ],
+     "target": [
+      5000,
+      4100,
+      6500
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP11-K07",
+     "t": 16.5,
+     "eye": [
+      1600,
+      4550,
+      5931
+     ],
+     "target": [
+      3725,
+      3600,
+      6500
+     ],
+     "fov": 42,
+     "kind": "detail",
+     "body": "B01 Pat",
+     "callout": "Bed with 2 side drawers"
+    },
+    {
+     "id": "EP11-K08",
+     "t": 20.5,
+     "eye": [
+      1727,
+      4550,
+      5965
+     ],
+     "target": [
+      3725,
+      3600,
+      6500
+     ],
+     "fov": 39,
+     "kind": "detail-hold",
+     "body": "B01 Pat"
+    },
+    {
+     "id": "EP11-K09",
+     "t": 23.5,
+     "eye": [
+      2450,
+      4550,
+      6500
+     ],
+     "target": [
+      4450,
+      3900,
+      6500
+     ],
+     "fov": 40,
+     "kind": "detail",
+     "body": "D01 Birou",
+     "callout": "Desk with drawer under top"
+    },
+    {
+     "id": "EP11-K10",
+     "t": 27.5,
+     "eye": [
+      2570,
+      4550,
+      6500
+     ],
+     "target": [
+      4450,
+      3900,
+      6500
+     ],
+     "fov": 37,
+     "kind": "detail-hold",
+     "body": "D01 Birou"
+    },
+    {
+     "id": "EP11-K11",
+     "t": 35.5,
+     "eye": [
+      2750,
+      4550,
+      6500
+     ],
+     "target": [
+      4450,
+      3950,
+      6500
+     ],
+     "fov": 38,
+     "kind": "detail",
+     "body": "D01 Birou",
+     "callout": "Cable pass-through · Ø60"
+    },
+    {
+     "id": "EP11-K12",
+     "t": 39.5,
+     "eye": [
+      2852,
+      4550,
+      6500
+     ],
+     "target": [
+      4450,
+      3950,
+      6500
+     ],
+     "fov": 35,
+     "kind": "detail-hold",
+     "body": "D01 Birou"
+    },
+    {
+     "id": "EP11-K13",
+     "t": 42.5,
+     "eye": [
+      2200,
+      4750,
+      8000
+     ],
+     "target": [
+      2200,
+      4500,
+      5700
+     ],
+     "fov": 46,
+     "kind": "detail",
+     "body": "G02 Dulap 2",
+     "callout": "Rail · 2 shelves · 2 drawers"
+    },
+    {
+     "id": "EP11-K14",
+     "t": 46.5,
+     "eye": [
+      2200,
+      4750,
+      7862
+     ],
+     "target": [
+      2200,
+      4500,
+      5700
+     ],
+     "fov": 43,
+     "kind": "detail-hold",
+     "body": "G02 Dulap 2"
+    },
+    {
+     "id": "EP11-K15",
+     "t": 54.5,
+     "eye": [
+      1400,
+      4750,
+      8000
+     ],
+     "target": [
+      1400,
+      4500,
+      5700
+     ],
+     "fov": 46,
+     "kind": "detail",
+     "body": "G01 Dulap 1",
+     "callout": "Flat sand-greige · 4 shelves"
+    },
+    {
+     "id": "EP11-K16",
+     "t": 58.5,
+     "eye": [
+      1400,
+      4750,
+      7862
+     ],
+     "target": [
+      1400,
+      4500,
+      5700
+     ],
+     "fov": 43,
+     "kind": "detail-hold",
+     "body": "G01 Dulap 1"
+    },
+    {
+     "id": "EP11-K17",
+     "t": 67.2,
+     "eye": [
+      3950,
+      4750,
+      7950
+     ],
+     "target": [
+      5050,
+      4500,
+      7950
+     ],
+     "fov": 58,
+     "kind": "exit",
+     "callout": "Last stop: the terrace →"
+    }
+   ],
+   "inserts": [
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "scene": "builder",
+     "callout": "Bed: side drawers",
+     "show": "Furniture builder, type “Bed”: “Side drawers”, left side, 2 boxes",
+     "gap": null
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "scene": "builder",
+     "callout": "Desk: drawer under the top",
+     "show": "Furniture builder, type “Desk”: drawer under the top, cable hole",
+     "gap": "Exact label of the desk-drawer option to confirm on capture (D-122 exists)."
+    },
+    {
+     "t0": 58.5,
+     "t1": 63.5,
+     "scene": "cutlist",
+     "callout": "Cut list · guest room",
+     "gap": null
+    }
+   ],
+   "events": [
+    {
+     "t0": 0,
+     "t1": 2,
+     "kind": "hook",
+     "key": "EP11-K01",
+     "text": "A bed with 2 hidden drawers.",
+     "vo": "Two drawers hidden inside.",
+     "sfx": "music starts: Brighter piano and light plucks, ~82 BPM."
+    },
+    {
+     "t0": 2,
+     "t1": 6,
+     "kind": "enter",
+     "key": "EP11-K03",
+     "text": "Guest room · 4.0 × 3.5 m",
+     "vo": "The guest room: sleep, work, store.",
+     "sfx": "door / threshold, room tone: morning light room tone"
+    },
+    {
+     "t0": 6,
+     "t1": 8.5,
+     "kind": "pan",
+     "key": "EP11-K04",
+     "text": "3 wardrobes · 800 mm each",
+     "vo": "",
+     "sfx": "slow camera move, soft pad swell"
+    },
+    {
+     "t0": 8.5,
+     "t1": 11,
+     "kind": "pan",
+     "key": "EP11-K05",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 11,
+     "t1": 13.5,
+     "kind": "pan",
+     "key": "EP11-K06",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 13.5,
+     "t1": 20.5,
+     "kind": "detail",
+     "key": "EP11-K07",
+     "body": "B01 Pat",
+     "text": "Bed with 2 side drawers",
+     "vo": "A single bed with two drawers on the side.",
+     "sfx": "drawer glide ×2",
+     "fact": "B01 letto 1350×2100 H450, bedStor drawers, bedBox sx, bedBoxN 2 (D-121)"
+    },
+    {
+     "t0": 20.5,
+     "t1": 27.5,
+     "kind": "detail",
+     "key": "EP11-K09",
+     "body": "D01 Birou",
+     "text": "Desk with drawer under top",
+     "vo": "A desk with a drawer under the top.",
+     "sfx": "drawer glide, pen set down",
+     "fact": "D01 scrivania 1600×800×550 deskDrw:1"
+    },
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "kind": "app",
+     "key": null,
+     "text": "Bed: side drawers",
+     "vo": "Two side drawers, chosen from a list.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "builder",
+     "show": "Furniture builder, type “Bed”: “Side drawers”, left side, 2 boxes"
+    },
+    {
+     "t0": 32.5,
+     "t1": 39.5,
+     "kind": "detail",
+     "key": "EP11-K11",
+     "body": "D01 Birou",
+     "text": "Cable pass-through · Ø60",
+     "vo": "And a pass-through for the cables.",
+     "sfx": "rubber grommet tick",
+     "fact": "D01 deskCable:1"
+    },
+    {
+     "t0": 39.5,
+     "t1": 46.5,
+     "kind": "detail",
+     "key": "EP11-K13",
+     "body": "G02 Dulap 2",
+     "text": "Rail · 2 shelves · 2 drawers",
+     "vo": "Wardrobe: a hanging rail, two shelves and two drawers.",
+     "sfx": "hanger slide",
+     "fact": "G02 800×2600×600 shelves:2 hang:1 drawers:2 legrabox"
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "kind": "app",
+     "key": null,
+     "text": "Desk: drawer under the top",
+     "vo": "A drawer under the desk top, one tick.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "builder",
+     "show": "Furniture builder, type “Desk”: drawer under the top, cable hole"
+    },
+    {
+     "t0": 51.5,
+     "t1": 58.5,
+     "kind": "detail",
+     "key": "EP11-K15",
+     "body": "G01 Dulap 1",
+     "text": "Flat sand-greige · 4 shelves",
+     "vo": "Next to it, plain shelves, four of them.",
+     "sfx": "door click",
+     "fact": "G01 shelves:4 front Beige sabbia"
+    },
+    {
+     "t0": 58.5,
+     "t1": 63.5,
+     "kind": "app",
+     "key": null,
+     "text": "Cut list · guest room",
+     "vo": "",
+     "sfx": "UI taps, soft click per control",
+     "scene": "cutlist"
+    },
+    {
+     "t0": 63.5,
+     "t1": 67.5,
+     "kind": "exit",
+     "key": "EP11-K17",
+     "text": "Last stop: the terrace →",
+     "vo": "And finally, the terrace.",
+     "sfx": "music resolves; low whoosh into the next room"
+    },
+    {
+     "t0": 67.5,
+     "t1": 72.5,
+     "kind": "endcard",
+     "key": null,
+     "text": "Ebanist · Google Play · ebanist.com",
+     "vo": "",
+     "sfx": "music tail, held chord; end-card sting (soft click)"
+    }
+   ]
+  },
+  {
+   "id": "EP12",
+   "ep": 12,
+   "room": "terrace",
+   "set": 12,
+   "title": "The Terrace",
+   "floor": 0,
+   "provisional": false,
+   "duration": 72.5,
+   "keys": [
+    {
+     "id": "EP12-K01",
+     "t": 0,
+     "eye": [
+      3455,
+      1550,
+      6828
+     ],
+     "target": [
+      2600,
+      900,
+      5100
+     ],
+     "fov": 58,
+     "kind": "hook",
+     "callout": "Outdoor, but built like a kitchen."
+    },
+    {
+     "id": "EP12-K02",
+     "t": 1.95,
+     "eye": [
+      3387,
+      1550,
+      6689
+     ],
+     "target": [
+      2600,
+      900,
+      5100
+     ],
+     "fov": 52,
+     "kind": "hook"
+    },
+    {
+     "id": "EP12-K03",
+     "t": 2,
+     "eye": [
+      4500,
+      1600,
+      6800
+     ],
+     "target": [
+      2600,
+      1300,
+      6850
+     ],
+     "fov": 62,
+     "kind": "enter",
+     "cut": true,
+     "callout": "Terrace lounge · 4.8 × 3.5 m"
+    },
+    {
+     "id": "EP12-K04",
+     "t": 6,
+     "eye": [
+      3455,
+      1550,
+      6828
+     ],
+     "target": [
+      750,
+      900,
+      5100
+     ],
+     "fov": 55,
+     "kind": "pan",
+     "callout": "Buffet · 2 × 1100 mm"
+    },
+    {
+     "id": "EP12-K05",
+     "t": 8.5,
+     "eye": [
+      3455,
+      1550,
+      6828
+     ],
+     "target": [
+      2900,
+      900,
+      5100
+     ],
+     "fov": 55,
+     "kind": "pan"
+    },
+    {
+     "id": "EP12-K06",
+     "t": 11,
+     "eye": [
+      3455,
+      1550,
+      6828
+     ],
+     "target": [
+      4700,
+      1000,
+      5100
+     ],
+     "fov": 55,
+     "kind": "pan",
+     "callout": "Open to the garden"
+    },
+    {
+     "id": "EP12-K07",
+     "t": 16.5,
+     "eye": [
+      750,
+      1350,
+      7900
+     ],
+     "target": [
+      750,
+      650,
+      5700
+     ],
+     "fov": 42,
+     "kind": "detail",
+     "body": "T01 Bufet 1",
+     "callout": "Buffet · drawers · hidden LED"
+    },
+    {
+     "id": "EP12-K08",
+     "t": 20.5,
+     "eye": [
+      750,
+      1350,
+      7768
+     ],
+     "target": [
+      750,
+      650,
+      5700
+     ],
+     "fov": 39,
+     "kind": "detail-hold",
+     "body": "T01 Bufet 1"
+    },
+    {
+     "id": "EP12-K09",
+     "t": 23.5,
+     "eye": [
+      2900,
+      1350,
+      8050
+     ],
+     "target": [
+      2900,
+      450,
+      5750
+     ],
+     "fov": 42,
+     "kind": "detail",
+     "body": "S01 Bancă 1",
+     "callout": "Benches with cushions"
+    },
+    {
+     "id": "EP12-K10",
+     "t": 27.5,
+     "eye": [
+      2900,
+      1350,
+      7912
+     ],
+     "target": [
+      2900,
+      450,
+      5750
+     ],
+     "fov": 39,
+     "kind": "detail-hold",
+     "body": "S01 Bancă 1"
+    },
+    {
+     "id": "EP12-K11",
+     "t": 35.5,
+     "eye": [
+      1300,
+      1550,
+      8220
+     ],
+     "target": [
+      1300,
+      1500,
+      5420
+     ],
+     "fov": 44,
+     "kind": "detail",
+     "body": "R01 Raft flotant",
+     "callout": "Floating shelf · 2200 mm · LED"
+    },
+    {
+     "id": "EP12-K12",
+     "t": 39.5,
+     "eye": [
+      1300,
+      1550,
+      8052
+     ],
+     "target": [
+      1300,
+      1500,
+      5420
+     ],
+     "fov": 41,
+     "kind": "detail-hold",
+     "body": "R01 Raft flotant"
+    },
+    {
+     "id": "EP12-K13",
+     "t": 42.5,
+     "eye": [
+      4700,
+      1350,
+      7700
+     ],
+     "target": [
+      4700,
+      700,
+      5700
+     ],
+     "fov": 40,
+     "kind": "detail",
+     "body": "P01 Jardinieră",
+     "callout": "Planter module · sand-greige"
+    },
+    {
+     "id": "EP12-K14",
+     "t": 46.5,
+     "eye": [
+      4700,
+      1350,
+      7580
+     ],
+     "target": [
+      4700,
+      700,
+      5700
+     ],
+     "fov": 37,
+     "kind": "detail-hold",
+     "body": "P01 Jardinieră"
+    },
+    {
+     "id": "EP12-K15",
+     "t": 54.5,
+     "eye": [
+      1850,
+      1350,
+      7500
+     ],
+     "target": [
+      1850,
+      650,
+      5700
+     ],
+     "fov": 38,
+     "kind": "detail",
+     "body": "T02 Bufet 2",
+     "callout": "Sealed edges for outdoors"
+    },
+    {
+     "id": "EP12-K16",
+     "t": 58.5,
+     "eye": [
+      1850,
+      1350,
+      7392
+     ],
+     "target": [
+      1850,
+      650,
+      5700
+     ],
+     "fov": 35,
+     "kind": "detail-hold",
+     "body": "T02 Bufet 2"
+    },
+    {
+     "id": "EP12-K17",
+     "t": 67.2,
+     "eye": [
+      3455,
+      1550,
+      6828
+     ],
+     "target": [
+      2600,
+      1200,
+      10100
+     ],
+     "fov": 70,
+     "kind": "exit",
+     "callout": "Calma Materica · The Villa Tour"
+    }
+   ],
+   "inserts": [
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "scene": "builder",
+     "callout": "Bench: upholstered cushion",
+     "show": "Furniture builder, bench: “Upholstered cushion (bench)”",
+     "gap": null
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "scene": "builder",
+     "callout": "Floating shelf · hidden LED",
+     "show": "Furniture builder, wall-hung shelf with a hidden LED strip",
+     "gap": "Exact label of the LED option to confirm on capture."
+    },
+    {
+     "t0": 58.5,
+     "t1": 63.5,
+     "scene": "cutlist",
+     "callout": "Cut list · outdoor set",
+     "gap": null
+    }
+   ],
+   "events": [
+    {
+     "t0": 0,
+     "t1": 2,
+     "kind": "hook",
+     "key": "EP12-K01",
+     "text": "Outdoor, but built like a kitchen.",
+     "vo": "Outdoors, built like indoors.",
+     "sfx": "music starts: The EP01 motif returns in full, slowly resolving, ~70 BPM"
+    },
+    {
+     "t0": 2,
+     "t1": 6,
+     "kind": "enter",
+     "key": "EP12-K03",
+     "text": "Terrace lounge · 4.8 × 3.5 m",
+     "vo": "The terrace, the last stop.",
+     "sfx": "door / threshold, room tone: outdoor air"
+    },
+    {
+     "t0": 6,
+     "t1": 8.5,
+     "kind": "pan",
+     "key": "EP12-K04",
+     "text": "Buffet · 2 × 1100 mm",
+     "vo": "",
+     "sfx": "slow camera move, soft pad swell"
+    },
+    {
+     "t0": 8.5,
+     "t1": 11,
+     "kind": "pan",
+     "key": "EP12-K05",
+     "text": "",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 11,
+     "t1": 13.5,
+     "kind": "pan",
+     "key": "EP12-K06",
+     "text": "Open to the garden",
+     "vo": "",
+     "sfx": ""
+    },
+    {
+     "t0": 13.5,
+     "t1": 20.5,
+     "kind": "detail",
+     "key": "EP12-K07",
+     "body": "T01 Bufet 1",
+     "text": "Buffet · drawers · hidden LED",
+     "vo": "A buffet with two doors, drawers and a hidden light.",
+     "sfx": "drawer glide, LED on",
+     "fact": "T01 1100×650×600 doors:2 drawers:2 legrabox led:top; worktop 'Blat bufet' 20 mm quartz stand-in"
+    },
+    {
+     "t0": 20.5,
+     "t1": 27.5,
+     "kind": "detail",
+     "key": "EP12-K09",
+     "body": "S01 Bancă 1",
+     "text": "Benches with cushions",
+     "vo": "Two benches, topped with cushions.",
+     "sfx": "fabric press",
+     "fact": "S01/S02 1000×450×650 cushion:1 (D-261), doors:1"
+    },
+    {
+     "t0": 27.5,
+     "t1": 32.5,
+     "kind": "app",
+     "key": null,
+     "text": "Bench: upholstered cushion",
+     "vo": "The bench cushion, one checkbox.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "builder",
+     "show": "Furniture builder, bench: “Upholstered cushion (bench)”"
+    },
+    {
+     "t0": 32.5,
+     "t1": 39.5,
+     "kind": "detail",
+     "key": "EP12-K11",
+     "body": "R01 Raft flotant",
+     "text": "Floating shelf · 2200 mm · LED",
+     "vo": "A floating shelf, two point two meters long, with a light.",
+     "sfx": "LED shimmer on",
+     "fact": "R01 2200×60×320 sospeso lift 1500 led:top"
+    },
+    {
+     "t0": 39.5,
+     "t1": 46.5,
+     "kind": "detail",
+     "key": "EP12-K13",
+     "body": "P01 Jardinieră",
+     "text": "Planter module · sand-greige",
+     "vo": "At the end, a planter module in sand-greige.",
+     "sfx": "leaf rustle",
+     "fact": "P01 600×900×600 shelves:0 front Beige sabbia"
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "kind": "app",
+     "key": null,
+     "text": "Floating shelf · hidden LED",
+     "vo": "A floating shelf, with its light.",
+     "sfx": "UI taps, soft click per control",
+     "scene": "builder",
+     "show": "Furniture builder, wall-hung shelf with a hidden LED strip"
+    },
+    {
+     "t0": 51.5,
+     "t1": 58.5,
+     "kind": "detail",
+     "key": "EP12-K15",
+     "body": "T02 Bufet 2",
+     "text": "Sealed edges for outdoors",
+     "vo": "Edges are sealed against moisture, which matters outdoors.",
+     "sfx": "light wind, wood tap",
+     "fact": "D defaults edgeSeal 'wet' (D-201)"
+    },
+    {
+     "t0": 58.5,
+     "t1": 63.5,
+     "kind": "app",
+     "key": null,
+     "text": "Cut list · outdoor set",
+     "vo": "",
+     "sfx": "UI taps, soft click per control",
+     "scene": "cutlist"
+    },
+    {
+     "t0": 63.5,
+     "t1": 67.5,
+     "kind": "exit",
+     "key": "EP12-K17",
+     "text": "Calma Materica · The Villa Tour",
+     "vo": "That is the whole villa. Every piece made in Ebanist.",
+     "sfx": "music resolves; low whoosh into the next room"
+    },
+    {
+     "t0": 67.5,
+     "t1": 72.5,
+     "kind": "endcard",
+     "key": null,
+     "text": "Ebanist · Google Play · ebanist.com",
+     "vo": "",
+     "sfx": "music tail, held chord; end-card sting (soft click)"
+    }
+   ]
+  }
+ ],
+ "transitions": [
+  {
+   "from": "EP01",
+   "to": "EP02",
+   "duration": 3,
+   "via": [
+    "D02"
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      4750,
+      1550,
+      1500
+     ],
+     "target": [
+      5850,
+      1400,
+      1500
+     ],
+     "fov": 58
+    },
+    {
+     "t": 1.5,
+     "eye": [
+      5850,
+      1600,
+      1500
+     ],
+     "target": [
+      6400,
+      1400,
+      1500
+     ],
+     "fov": 60
+    },
+    {
+     "t": 3,
+     "eye": [
+      6400,
+      1600,
+      1500
+     ],
+     "target": [
+      9000,
+      1300,
+      2500
+     ],
+     "fov": 62
+    }
+   ]
+  },
+  {
+   "from": "EP02",
+   "to": "EP03",
+   "duration": 3,
+   "via": [
+    "D03"
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      11050,
+      1550,
+      3500
+     ],
+     "target": [
+      12150,
+      1400,
+      3500
+     ],
+     "fov": 58
+    },
+    {
+     "t": 1.5,
+     "eye": [
+      12150,
+      1600,
+      3500
+     ],
+     "target": [
+      12700,
+      1400,
+      3500
+     ],
+     "fov": 60
+    },
+    {
+     "t": 3,
+     "eye": [
+      12700,
+      1600,
+      3500
+     ],
+     "target": [
+      14600,
+      1300,
+      2100
+     ],
+     "fov": 62
+    }
+   ]
+  },
+  {
+   "from": "EP03",
+   "to": "EP04",
+   "duration": 3,
+   "via": [
+    "D04"
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      15950,
+      1550,
+      3500
+     ],
+     "target": [
+      17050,
+      1400,
+      3500
+     ],
+     "fov": 58
+    },
+    {
+     "t": 1.5,
+     "eye": [
+      17050,
+      1600,
+      3500
+     ],
+     "target": [
+      17600,
+      1400,
+      3500
+     ],
+     "fov": 60
+    },
+    {
+     "t": 3,
+     "eye": [
+      17600,
+      1600,
+      3500
+     ],
+     "target": [
+      19500,
+      1300,
+      2100
+     ],
+     "fov": 62
+    }
+   ]
+  },
+  {
+   "from": "EP04",
+   "to": "EP05",
+   "duration": 3,
+   "via": [
+    "D05"
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      18000,
+      1550,
+      3150
+     ],
+     "target": [
+      18000,
+      1400,
+      4250
+     ],
+     "fov": 58
+    },
+    {
+     "t": 1.5,
+     "eye": [
+      18000,
+      1600,
+      4250
+     ],
+     "target": [
+      18000,
+      1400,
+      4800
+     ],
+     "fov": 60
+    },
+    {
+     "t": 3,
+     "eye": [
+      18000,
+      1600,
+      4800
+     ],
+     "target": [
+      19300,
+      1300,
+      5900
+     ],
+     "fov": 62
+    }
+   ]
+  },
+  {
+   "from": "EP05",
+   "to": "EP06",
+   "duration": 3,
+   "via": [
+    "D06"
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      18250,
+      1550,
+      6000
+     ],
+     "target": [
+      17150,
+      1400,
+      6000
+     ],
+     "fov": 58
+    },
+    {
+     "t": 1.5,
+     "eye": [
+      17150,
+      1600,
+      6000
+     ],
+     "target": [
+      16600,
+      1400,
+      6000
+     ],
+     "fov": 60
+    },
+    {
+     "t": 3,
+     "eye": [
+      16600,
+      1600,
+      6000
+     ],
+     "target": [
+      14700,
+      1300,
+      6300
+     ],
+     "fov": 62
+    }
+   ]
+  },
+  {
+   "from": "EP06",
+   "to": "EP07",
+   "duration": 3,
+   "via": [
+    "D07"
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      13350,
+      1550,
+      6000
+     ],
+     "target": [
+      12250,
+      1400,
+      6000
+     ],
+     "fov": 58
+    },
+    {
+     "t": 1.5,
+     "eye": [
+      12250,
+      1600,
+      6000
+     ],
+     "target": [
+      11700,
+      1400,
+      6000
+     ],
+     "fov": 60
+    },
+    {
+     "t": 3,
+     "eye": [
+      11700,
+      1600,
+      6000
+     ],
+     "target": [
+      10100,
+      1300,
+      7200
+     ],
+     "fov": 62
+    }
+   ]
+  },
+  {
+   "from": "EP07",
+   "to": "EP08",
+   "duration": 9,
+   "via": [
+    "D08",
+    "S1",
+    "S1",
+    "D11"
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      9050,
+      1550,
+      5900
+     ],
+     "target": [
+      7950,
+      1400,
+      5900
+     ],
+     "fov": 58
+    },
+    {
+     "t": 1.5,
+     "eye": [
+      7950,
+      1600,
+      5900
+     ],
+     "target": [
+      7400,
+      1400,
+      6800
+     ],
+     "fov": 60
+    },
+    {
+     "t": 3,
+     "eye": [
+      7400,
+      1600,
+      6800
+     ],
+     "target": [
+      6300,
+      4600,
+      10600
+     ],
+     "fov": 60
+    },
+    {
+     "t": 4.5,
+     "eye": [
+      7400,
+      3200,
+      9500
+     ],
+     "target": [
+      6300,
+      4900,
+      10600
+     ],
+     "fov": 60
+    },
+    {
+     "t": 6,
+     "eye": [
+      6300,
+      4800,
+      10600
+     ],
+     "target": [
+      7950,
+      4600,
+      5800
+     ],
+     "fov": 60
+    },
+    {
+     "t": 7.5,
+     "eye": [
+      7950,
+      4800,
+      5800
+     ],
+     "target": [
+      8500,
+      4600,
+      5800
+     ],
+     "fov": 60
+    },
+    {
+     "t": 9,
+     "eye": [
+      8500,
+      4800,
+      5800
+     ],
+     "target": [
+      9800,
+      4500,
+      7000
+     ],
+     "fov": 62
+    }
+   ]
+  },
+  {
+   "from": "EP08",
+   "to": "EP09",
+   "duration": 3,
+   "via": [
+    "D12"
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      10550,
+      4750,
+      6300
+     ],
+     "target": [
+      11650,
+      1400,
+      6300
+     ],
+     "fov": 58
+    },
+    {
+     "t": 1.5,
+     "eye": [
+      11650,
+      4800,
+      6300
+     ],
+     "target": [
+      12200,
+      4600,
+      6300
+     ],
+     "fov": 60
+    },
+    {
+     "t": 3,
+     "eye": [
+      12200,
+      4800,
+      6300
+     ],
+     "target": [
+      14100,
+      4500,
+      6200
+     ],
+     "fov": 62
+    }
+   ]
+  },
+  {
+   "from": "EP09",
+   "to": "EP10",
+   "duration": 3,
+   "via": [
+    "D13"
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      15450,
+      4750,
+      6000
+     ],
+     "target": [
+      16550,
+      1400,
+      6000
+     ],
+     "fov": 58
+    },
+    {
+     "t": 1.5,
+     "eye": [
+      16550,
+      4800,
+      6000
+     ],
+     "target": [
+      17100,
+      4600,
+      6000
+     ],
+     "fov": 60
+    },
+    {
+     "t": 3,
+     "eye": [
+      17100,
+      4800,
+      6000
+     ],
+     "target": [
+      18300,
+      4500,
+      5800
+     ],
+     "fov": 62
+    }
+   ]
+  },
+  {
+   "from": "EP10",
+   "to": "EP11",
+   "duration": 7.5,
+   "via": [
+    "D13",
+    "D12",
+    "D11",
+    "D14"
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      17650,
+      4750,
+      6000
+     ],
+     "target": [
+      16550,
+      1400,
+      6000
+     ],
+     "fov": 58
+    },
+    {
+     "t": 1.5,
+     "eye": [
+      16550,
+      4800,
+      6000
+     ],
+     "target": [
+      11650,
+      4600,
+      6300
+     ],
+     "fov": 60
+    },
+    {
+     "t": 3,
+     "eye": [
+      11650,
+      4800,
+      6300
+     ],
+     "target": [
+      7950,
+      4600,
+      5800
+     ],
+     "fov": 60
+    },
+    {
+     "t": 4.5,
+     "eye": [
+      7950,
+      4800,
+      5800
+     ],
+     "target": [
+      5050,
+      4600,
+      7950
+     ],
+     "fov": 60
+    },
+    {
+     "t": 6,
+     "eye": [
+      5050,
+      4800,
+      7950
+     ],
+     "target": [
+      4500,
+      4600,
+      7950
+     ],
+     "fov": 60
+    },
+    {
+     "t": 7.5,
+     "eye": [
+      4500,
+      4800,
+      7950
+     ],
+     "target": [
+      3000,
+      4500,
+      6850
+     ],
+     "fov": 62
+    }
+   ]
+  },
+  {
+   "from": "EP11",
+   "to": "EP12",
+   "duration": 7.5,
+   "via": [
+    "D14",
+    "S1",
+    "S1",
+    "D10"
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      3950,
+      4750,
+      7950
+     ],
+     "target": [
+      5050,
+      1400,
+      7950
+     ],
+     "fov": 58
+    },
+    {
+     "t": 1.5,
+     "eye": [
+      5050,
+      4800,
+      7950
+     ],
+     "target": [
+      6300,
+      4600,
+      10600
+     ],
+     "fov": 60
+    },
+    {
+     "t": 3,
+     "eye": [
+      6300,
+      4800,
+      10600
+     ],
+     "target": [
+      7400,
+      1400,
+      6800
+     ],
+     "fov": 60
+    },
+    {
+     "t": 4.5,
+     "eye": [
+      7400,
+      1600,
+      6800
+     ],
+     "target": [
+      5050,
+      1400,
+      6800
+     ],
+     "fov": 60
+    },
+    {
+     "t": 6,
+     "eye": [
+      5050,
+      1600,
+      6800
+     ],
+     "target": [
+      4500,
+      1400,
+      6800
+     ],
+     "fov": 60
+    },
+    {
+     "t": 7.5,
+     "eye": [
+      4500,
+      1600,
+      6800
+     ],
+     "target": [
+      2600,
+      1300,
+      6850
+     ],
+     "fov": 62
+    }
+   ]
+  }
+ ]
+}
