@@ -3,6 +3,17 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.168.0 — 20 decembrie 2026
+
+**Pernă tapițată pe bancă, D-261.** `cfg.cushion` = 1 pe un corp `standard` jos (≤ 600 mm, pe pardoseală, fără pantă): rând-accesoriu «Cuscino imbottito» (L × 70 × P, bouclé, `est`) și o cutie 3D așezată pe corp. Pentru Setul 6 (bancă tapițată).
+- `ebanist-cushion.js` (pur, `EBCushion`): `check` (motivul pentru care perna nu se pune: `type` | `hang` | `slope` | `high`), `row`, `box`. `addCushion` în `buildModule` (index.html).
+- Perna **nu se taie din placă**, nu are cant, nu are preț în catalog (se comandă la tapițer) și **nu atinge** piesele corpului, închiderea, găurirea, devizul. În 3D e o cutie fără rând de piesă (`kind:"m"`, rol `cuscino`, pk 9100, ca aparatele din nișe), de la H la H + 70, deci nu se suprapune cu nimic; viewerul o desenează cu material de țesătură (`__fabric`). Ops o ignoră (nu e rol de panou).
+- Un corp nepotrivit (alt tip decât `standard`, suspendat, cu pantă, mai înalt de 600 mm) **nu primește pernă**: avertisment `cushionUnsupported`, nicio cotă mutată. Cele 70 mm și limita de 600 mm sunt convenții (`est`), nu din sursă.
+- Fără `cushion` distinta e cea de dinainte (hash pe cinci configurații, calculat pe 5.167.0).
+- Texte în 7 limbi (`I18N`, `EL_I18N`, `ACC_I18N`, schema AI, Noutăți). Test: `node --test cushion.test.js`.
+
+---
+
 ## 5.167.0 — 20 decembrie 2026
 
 **Masă cu colțuri rotunjite și picioare cilindrice, D-260.** Pe `type:"tavolo"` (D-52/D-119): `cfg.tableR` (rază colțuri, mm, 0 … jumătatea laturii mici) și `cfg.legShape` = `round` | `fluted` cu `cfg.legD` (Ø picior, 40–120, implicit 70). Pentru Setul 5 (masă 2600×1100×750, r = 150).

@@ -412,6 +412,8 @@ function materialFor(key) {
       transmission: .9, thickness: .004, ior: 1.5, transparent: true, opacity: .42, side: THREE.DoubleSide });
   } else if (key === "__wall") {
     m = new THREE.MeshStandardMaterial({ color: 0xd8d2c6, roughness: .95, metalness: 0, side: THREE.DoubleSide });
+  } else if (key === "__fabric") {
+    m = new THREE.MeshStandardMaterial({ color: 0xe9e2d3, roughness: .95, metalness: 0 });
   } else if (key === "__metal") {
     m = new THREE.MeshStandardMaterial({ color: 0x8a8e92, roughness: .4, metalness: .85, envMapIntensity: 1.1 });
   } else if (key === "__beech") {
@@ -523,6 +525,7 @@ const GHOST = () => MAT_CACHE.get("__ghost") || (MAT_CACHE.set("__ghost", new TH
 function keyOf(b, cfg) {
   if (b.kind === "w") return "__wall";
   if (b.kind === "g" || b.role === "vetro") return "__glass";
+  if (b.role === "cuscino") return "__fabric";   // D-261: pernă tapițată pe bancă (bouclé), nu metal
   if (b.kind === "m" || b.role === "cassetto_metallo") return "__metal";
   if (b.role === "piedino") return "__hwdark";
   /* doghe di faggio e gambe in massello: non sono il pannello del corpo */
