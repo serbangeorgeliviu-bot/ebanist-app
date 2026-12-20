@@ -722,6 +722,9 @@ function generate1(input) {
     pcs = pcs.filter(function (p) { return p.role !== "portabottiglie_o" && p.role !== "portabottiglie_v"; });
     out.warnings.push({ piece: winePcs[0].pk, k: "opsWineNoDrill" });
   }
+  /* D-258: rafturile de sticlă (cutii «g», nu panouri) nu se găuresc: găurile pinilor în laterale nu se generează, cotele nu sunt din sursă */
+  var glassShelf = boxes.filter(function (b) { return b && b.role === "ripiano_vetro"; });
+  if (glassShelf.length) out.warnings.push({ piece: glassShelf[0].pk, k: "opsGlassNoDrill" });
   var byRole = function (r) { return pcs.filter(function (p) { return p.role === r; }); };
   var H = HW_DRILL;
   /* găurirea balamalei alese (ebanist-hinges.js, prin `hingeGeom(cfg)` din aplicație): cupă, dornuri, placuță. Fără alegere, cea din HW_DRILL. */

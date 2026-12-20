@@ -3,6 +3,20 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.165.0 — 20 decembrie 2026
+
+**Rafturi de sticlă în vitrine, D-258.** În dialogul corpului, la ușile ramă + sticlă (`front:"vetro"`), «Rafturi din sticlă» (`cfg.shelfMat` = `vetro_chiaro_8` | `vetro_fume_8`): aceleași rafturi, la **aceleași înălțimi**, devin sticlă pe pini.
+- Catalog: `app/data/materials-glass.json` primește două sticle securizate de 8 mm (clară, fumurie; `uso:"ripiano"`, fără cant, fără preț — se completează de la sticlar). **Grosimea vine din catalog** (3D și rând), nu din cod.
+- `app/ebanist-glassshelf.js` (pur): id-urile permise, regulile de aplicare, lățimea = ca la raftul mobil (`floor(secW − joc)`), adâncimea = adâncimea utilă − 3 mm (**estimare**), 4 pini pe raft (Ø5 × 16, **estimare**).
+- Distinta: rând-accesoriu «Ripiano vetro» (comandat la sticlar, fără cant, fără `sp`, nu intră în m² de panouri) și «Reggipiano ripiano vetro» (4 pe raft, accesoriu). Fără `shelfMat` distinta e identică cu cea de dinainte (hash pe cinci configurații, la fel ca la portsticlă).
+- Nu se aplică (avertisment `shelfGlassUnsupported`, rafturile rămân din panou): alt front decât `vetro`, alt tip decât `standard`, rafturi fixe (sticla stă pe pini), rafturi înclinate, pereți înclinați, cote absolute, sticlă lipsă din catalog. Un id necunoscut se ignoră.
+- 3D: cutii semitransparente «g» (rol `ripiano_vetro`) de grosimea din catalog; închiderea și invarianții trec.
+- Găurire: **nu se generează** (nici pentru sticlă, nici găurile pinilor în laterale — cotele nu sunt din sursă); avertisment `opsGlassNoDrill`; nu se numără `reggipiano`.
+- `CFG_CARRY`, schema AI (enum), `EL_I18N` și `ACC_I18N` (6 limbi), 7 limbi în `I18N`; `ebanist-glassshelf.js` în `sw.js`.
+- Test: `node --test glassshelf.test.js`.
+
+---
+
 ## 5.164.0 — 20 decembrie 2026
 
 **Portsticlă / rastel de vin, D-257.** În dialogul corpului, «Portsticlă: coloane» și «Portsticlă: rânduri» (câmpuri `cfg.wineCols`, `cfg.wineRows`; ambele > 0): jos în interior, pe toată lățimea secțiunii, o grilă de celule pentru sticle culcate; rafturile `cfg.shelves` stau deasupra ei. Pentru Setul 5 (sufragerie), corpul B04.
