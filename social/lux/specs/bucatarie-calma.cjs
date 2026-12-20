@@ -25,6 +25,7 @@ module.exports = function () {
       isl("I02 Insulă mijloc", 1067, 2066),
       isl("I03 Insulă capăt", 1067, 3133)
     ],
-    worktops: []
+    /* blat insulă: travertinul de 50 mm nu e în catalogul de blaturi (nu există piatră) → cuarț 20 mm ca stand-in; cascadă pe ambele capete + surplus 300 pentru scaune */
+    worktops: [{ name: "Blat insulă", mods: ["I01 Insulă chiuvetă", "I02 Insulă mijloc", "I03 Insulă capăt"], mat: "blat_quartz_20", waterfall: "both", overhang: 300 }]
   };
 };
