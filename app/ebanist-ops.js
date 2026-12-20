@@ -272,7 +272,9 @@ function physicalPieces(boxes) {
     if (!isRect(b)) map[k].curved = true;
     /* panou pe pantă (D-86): conturul în planul vertical și, la tavanul înclinat, dimensiunile reale
        (lungime pe pantă, lățime, grosime), fiindcă cutia de gabarit nu le mai dă. */
-    if (b.vp) { map[k].sloped = true; if (b.dim) map[k].dim = b.dim; if (!map[k].vpPts) map[k].vpPts = b.vp.pts; }
+    /* D-256: ripiano inclinato — `vp` e doar plasa 3D; piesa taie dreapta, cu dimensiunile ei reale (`dim`) */
+    if (b.tilt) { map[k].tilt = b.tilt; if (b.dim) map[k].dim = b.dim; }
+    else if (b.vp) { map[k].sloped = true; if (b.dim) map[k].dim = b.dim; if (!map[k].vpPts) map[k].vpPts = b.vp.pts; }
     if (b.edgeH) map[k].edgeH = b.edgeH;
     if (b.cont) map[k].cont = b.cont;
     if (b.kb) map[k].kb = b.kb;
@@ -708,6 +710,12 @@ function generate1(input) {
               pieces: [], hw: [], warnings: [], joint: jointKind(input), jointId: JOINT_OF_ID[jointId(input)] ? jointId(input) : null };
   var pcs = physicalPieces(boxes);
   if (!pcs.length) return out;
+  /* D-256: ripiano inclinato — nu intra în găurire (fără suporți verificați): se scoate din `pcs` cât se găurește, apoi se pune la loc în listă */
+  var tiltPcs = pcs.filter(function (p) { return p.tilt; });
+  if (tiltPcs.length) {
+    pcs = pcs.filter(function (p) { return !p.tilt; });
+    tiltPcs.forEach(function (p) { out.warnings.push({ piece: p.pk, k: "opsTiltNoDrill" }); });
+  }
   var byRole = function (r) { return pcs.filter(function (p) { return p.role === r; }); };
   var H = HW_DRILL;
   /* găurirea balamalei alese (ebanist-hinges.js, prin `hingeGeom(cfg)` din aplicație): cupă, dornuri, placuță. Fără alegere, cea din HW_DRILL. */
@@ -1573,7 +1581,7 @@ function generate1(input) {
   /* l'ordine del foglio: prima la cassa, poi l'interno, poi i frontali —
      lo stesso ordine in cui si monta. Il numero del pezzo e la sua
      posizione qui: uguale nel 3D, nell'elenco e sulla scheda. */
-  out.pieces = pcs.map(function (p) { return localize(p); }).sort(function (a, b) {
+  out.pieces = pcs.concat(tiltPcs).map(function (p) { return localize(p); }).sort(function (a, b) {
     var ka = typeof a.pk === "number" ? a.pk : 1e9, kb = typeof b.pk === "number" ? b.pk : 1e9;
     return (ORDER.indexOf(a.role) - ORDER.indexOf(b.role)) || (ka - kb) || (String(a.pk) < String(b.pk) ? -1 : 1);
   });
@@ -1793,6 +1801,7 @@ function localize(p) {
     operations: ops, preflight: warns
   };
   if (poly) { res.poly = poly; res.cut = cut; if (polyHoles.length) res.polyHoles = polyHoles; }
+  if (p.tilt) res.tilt = { deg: p.tilt.deg };
   if (p.sloped) res.sloped = true;      /* panou pe pantă (D-86): numai când e cazul, ca modelul vechi să rămână identic */
   return res;
 }

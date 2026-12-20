@@ -70,6 +70,8 @@ it: {
     "Il cassetto è più profondo di quanto permette la guida scelta: non entra fino in fondo.",
   "Polița e mai adâncă decât lasă retrasarea: ajunge la fața corpului.":
     "Il ripiano è più profondo di quanto permette l'arretramento: arriva al filo del corpo.",
+  "Polița înclinată nu are adâncimea declarată: proiecția pantei nu e adâncimea poliței.":
+    "Il ripiano inclinato non ha la profondità dichiarata: la proiezione della pendenza non è la profondità del ripiano.",
   "Polița nu are jocul declarat: fie freacă în laterale, fie joacă în gol.":
     "Il ripiano non ha il gioco dichiarato: o sfrega sui fianchi, o balla.",
   "Piese cu o cotă nulă, negativă sau mai mare decât placa: nu se pot tăia.":
@@ -184,6 +186,7 @@ en: {
     "The drawer is deeper than the chosen runner allows: it does not close fully.",
   "Polița e mai adâncă decât lasă retrasarea: ajunge la fața corpului.":
     "The shelf is deeper than the setback allows: it reaches the front edge of the carcass.",
+  "Polița înclinată nu are adâncimea declarată: proiecția pantei nu e adâncimea poliței.": "The tilted shelf does not have the declared depth: the projection of its slope is not the shelf depth.",
   "Polița nu are jocul declarat: fie freacă în laterale, fie joacă în gol.":
     "The shelf does not have the declared clearance: either it rubs on the sides or it is loose.",
   "Piese cu o cotă nulă, negativă sau mai mare decât placa: nu se pot tăia.":
@@ -296,6 +299,7 @@ fr: {
     "Le tiroir est plus profond que la coulisse choisie ne le permet : il ne rentre pas jusqu'au bout.",
   "Polița e mai adâncă decât lasă retrasarea: ajunge la fața corpului.":
     "L'étagère est plus profonde que le retrait ne le permet : elle arrive au nu du caisson.",
+  "Polița înclinată nu are adâncimea declarată: proiecția pantei nu e adâncimea poliței.": "L'étagère inclinée n'a pas la profondeur déclarée : la projection de sa pente n'est pas la profondeur de l'étagère.",
   "Polița nu are jocul declarat: fie freacă în laterale, fie joacă în gol.":
     "L'étagère n'a pas le jeu déclaré : soit elle frotte sur les côtés, soit elle a du jeu.",
   "Piese cu o cotă nulă, negativă sau mai mare decât placa: nu se pot tăia.":
@@ -384,6 +388,7 @@ de: {
   "Fronturile plus jocurile nu acoperă exact deschiderea: fie se ating, fie lasă un gol.": "Fronten plus Fugen decken die Öffnung nicht exakt ab: Entweder berühren sie sich, oder es bleibt eine Lücke.",
   "Sertarul e mai adânc decât lasă ghidajul ales: nu intră până la capăt.": "Die Schublade ist tiefer, als der gewählte Auszug zulässt: Sie schließt nicht ganz.",
   "Polița e mai adâncă decât lasă retrasarea: ajunge la fața corpului.": "Der Einlegeboden ist tiefer, als der Rücksprung zulässt: Er reicht bis zur Vorderkante des Korpus.",
+  "Polița înclinată nu are adâncimea declarată: proiecția pantei nu e adâncimea poliței.": "Der geneigte Boden hat nicht die angegebene Tiefe: Die Projektion seiner Neigung ist nicht die Bodentiefe.",
   "Polița nu are jocul declarat: fie freacă în laterale, fie joacă în gol.": "Der Einlegeboden hat nicht das angegebene Spiel: Entweder schleift er an den Seitenwänden, oder er wackelt.",
   "Piese cu o cotă nulă, negativă sau mai mare decât placa: nu se pot tăia.": "Teile mit einem Maß von null, negativ oder größer als die Platte: Sie lassen sich nicht zuschneiden.",
   "Grosimea scrisă pe piesă nu e cea a materialului rolului: ": "Die am Teil angegebene Stärke ist nicht die des Rollenmaterials: ",
@@ -448,6 +453,7 @@ pl: {
   "Fronturile plus jocurile nu acoperă exact deschiderea: fie se ating, fie lasă un gol.": "Fronty plus szczeliny nie pokrywają dokładnie otworu: albo się stykają, albo zostawiają lukę.",
   "Sertarul e mai adânc decât lasă ghidajul ales: nu intră până la capăt.": "Szuflada jest głębsza, niż pozwala wybrana prowadnica: nie zamyka się do końca.",
   "Polița e mai adâncă decât lasă retrasarea: ajunge la fața corpului.": "Półka jest głębsza, niż pozwala cofnięcie: sięga do przedniej krawędzi korpusu.",
+  "Polița înclinată nu are adâncimea declarată: proiecția pantei nu e adâncimea poliței.": "Pochylona półka nie ma zadeklarowanej głębokości: rzut jej nachylenia nie jest głębokością półki.",
   "Polița nu are jocul declarat: fie freacă în laterale, fie joacă în gol.": "Półka nie ma zadeklarowanego luzu: albo ociera o boki, albo się lula.",
   "Piese cu o cotă nulă, negativă sau mai mare decât placa: nu se pot tăia.": "Elementy o wymiarze zerowym, ujemnym lub większym niż płyta: nie da się ich przyciąć.",
   "Grosimea scrisă pe piesă nu e cea a materialului rolului: ": "Grubość zapisana na elemencie nie jest grubością materiału roli: ",
@@ -512,6 +518,7 @@ es: {
   "Fronturile plus jocurile nu acoperă exact deschiderea: fie se ating, fie lasă un gol.": "Frentes más juntas no cubren exactamente el hueco: o se tocan, o dejan un hueco.",
   "Sertarul e mai adânc decât lasă ghidajul ales: nu intră până la capăt.": "El cajón es más profundo de lo que permite la guía elegida: no cierra del todo.",
   "Polița e mai adâncă decât lasă retrasarea: ajunge la fața corpului.": "La balda es más profunda de lo que permite el retranqueo: llega al borde frontal del cuerpo.",
+  "Polița înclinată nu are adâncimea declarată: proiecția pantei nu e adâncimea poliței.": "El estante inclinado no tiene la profundidad declarada: la proyección de su pendiente no es la profundidad del estante.",
   "Polița nu are jocul declarat: fie freacă în laterale, fie joacă în gol.": "La balda no tiene la holgura declarada: o roza con los laterales, o baila.",
   "Piese cu o cotă nulă, negativă sau mai mare decât placa: nu se pot tăia.": "Piezas con una medida nula, negativa o mayor que el tablero: no se pueden cortar.",
   "Grosimea scrisă pe piesă nu e cea a materialului rolului: ": "El grosor escrito en la pieza no es el del material del rol: ",

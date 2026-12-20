@@ -3,6 +3,20 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.163.0 — 20 decembrie 2026
+
+**Raft înclinat (scarpieră), D-256.** În dialogul corpului, «Raft înclinat (°)» (0 = rafturi drepte, 5–30°) și «Opritor (mm)» (0–60, implicit 25): marginea din față a rafturilor e mai joasă, cu un opritor în față.
+- `app/ebanist-tilt.js` (pur): adâncimea pe pantă = d / cos θ, ridicarea = d · tan θ, pasul minim = ridicare + 60 mm (**estimare**, `TILT_MIN_CLEAR`), cele patru colțuri în planul (y, z).
+- Distinta: rânduri «Ripiano inclinato» (lățimea poliței drepte, `larg` = panta, fixe), «Fermo ripiano inclinato» (opritor, accesoriu) și «Listello di sostegno» (2 liste 20 × 20 pe raft, accesoriu, **estimare**). Rafturile se numără ca panouri, opritorul și listele ca accesorii; fără `shelfTilt` distinta e identică cu cea de dinainte.
+- Un pas sub minim dă avertisment (`shelfTiltClear`), nimic nu se mută; un corp prea scund pierde rafturile cu `shMissing`. Pereți înclinați, bară de umerașe, cote absolute, tavan înclinat sau alt tip decât `standard`: avertisment `shelfTiltUnsupported`, rafturile rămân drepte.
+- Închidere: regulă nouă **I6t** (`larg · cos θ` = adâncimea poliței, ±1 mm); rafturile înclinate ies din I6/I7.
+- 3D: cutia rafturilor poartă `tilt` + profilul `vp` (aceeași prismă ca ușa de pantă, D-86); lista și opritorul au același `pk` cu raftul.
+- Găurire: **nu se generează** găuri pentru rafturile înclinate (suporții nu sunt verificați); avertisment `opsTiltNoDrill`; nu se numără `reggipiano`.
+- Câmpuri noi în `CFG_CARRY`, în schema AI și în `EL_I18N` (6 limbi); 7 limbi în `I18N`.
+- Test: `node --test tilt.test.js`.
+
+---
+
 ## 5.162.1 — 20 decembrie 2026
 
 **Contorul de feronerie nu mai numără proiectele demo (D-255).** Numai telemetrie, nimic nou pentru utilizator.
