@@ -140,6 +140,21 @@ function roomPath(plan, from, to) {
   const path = []; let c = to; while (c) { path.unshift({ room: c, via: prev[c] ? prev[c].via : null }); c = prev[c] ? prev[c].u : null; }
   return path;
 }
+/* puncte de trecere între două camere: uși (centrul golului) și scara (jos / sosire) ; floor = etajul pe care se află punctul */
+function waypoints(plan, from, to) {
+  const path = roomPath(plan, from, to) || [], pts = [];
+  for (let i = 1; i < path.length; i++) {
+    const via = path[i].via, A = roomById(plan, path[i - 1].room), B = roomById(plan, path[i].room);
+    const d = (plan.doors || []).find(x => x.id === via), st = (plan.stairs || []).find(x => x.id === via);
+    if (d) { const p = doorPoint(plan, d); pts.push({ floor: A.floor, x: p.x, z: p.z, via, kind: "door" }); }
+    else if (st) {
+      if (A.floor === 0) { pts.push({ floor: 0, x: st.bottom.x, z: st.bottom.z, via, kind: "stair" }); pts.push({ floor: 1, x: st.arrival.x, z: st.arrival.z, via, kind: "stair" }); }
+      else { pts.push({ floor: 1, x: st.arrival.x, z: st.arrival.z, via, kind: "stair" }); pts.push({ floor: 0, x: st.bottom.x, z: st.bottom.z, via, kind: "stair" }); }
+    }
+    void B;
+  }
+  return pts;
+}
 const roomCenter = r => { const rc = roomRect(r); return { x: (rc.x0 + rc.x1) / 2, z: (rc.z0 + rc.z1) / 2 }; };
 
 /* ---------- validator ---------- */
@@ -246,4 +261,4 @@ function validate(plan, opts) {
   return errs;
 }
 module.exports = { FLOOR_H, EXT, INT, SIDES, OUT, OPP, loadSpec, specDims, furnitureSide, footprint, roomRect, localToHouse, houseToLocal, wallFrames, bodiesLocal, roomObstacles,
-  neighbours, edge, deriveWalls, doorPoint, roomGraph, roomPath, roomCenter, roomById, ixArea, validate };
+  neighbours, edge, deriveWalls, doorPoint, roomGraph, roomPath, waypoints, roomCenter, roomById, ixArea, validate };
