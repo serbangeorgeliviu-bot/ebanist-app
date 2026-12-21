@@ -130,7 +130,7 @@ module.exports = [
   details: [
     D("B01 King bed", "King bed · 1800 × 2200", "A king-size bed, one point eight by two point two meters.", "linen rustle, pad swell", "B01 letto L1800 P2200 H1150 headboard, matBody Noce Lincoln, front Rovere Halifax tabacco", { y: 900, dist: 2600, fov: 46 }),
     D("N01 Nightstand left", "Floating nightstands · Gola", "Nightstands float, with a Gola handle profile.", "soft drawer glide", "N01/N02 600×240×480 sospeso lift 280, handles gola, drawers:1", { y: 400, dist: 1700, fov: 38 }),
-    D("Z01 Dressing bench", "Upholstered bench cushion", "A bench at the foot of the room, with a cushion.", "fabric press", "Z01 1500×420×420 cushion:1 (D-261), doors:2, front Beige sabbia", { y: 450, dist: 2000, fov: 40 }),
+    D("Z01 Dressing bench", "Upholstered bench cushion", "A bench at the foot of the room, with a cushion.", "fabric press", "Z01 1500×420×440 cushion:1 (D-261), doors:2, front Beige sabbia", { y: 450, dist: 2000, fov: 40 }),
     D("W01 Cabinet 1", "Wardrobe · rail, 2 drawers, LED", "Wardrobes with a hanging rail, two drawers and a light.", "door soft-close, LED on", "W01 900×2600×600 shelves:3 hang:1 drawers:2 legrabox led:top", { y: 1300, dist: 2400, fov: 46 }),
     D("W02 Cabinet 2", "Three drawers · three shelves", "The next one is all drawers and shelves.", "drawer glides ×3", "W02 shelves:3 drawers:3 legrabox", { y: 1300, dist: 2400, fov: 46 }),
     D("W03 Cabinet 3", "Flat sand-greige · 4 shelves", "And one flat sand-greige wardrobe, for contrast.", "door click", "W03 shelves:4 front Beige sabbia", { y: 1300, dist: 2400, fov: 46 })

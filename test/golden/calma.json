@@ -27,36 +27,39 @@
    "guida": 18
   },
   "roomMods": 8,
-  "cutHash": "8afa414a36cb1ed5"
+  "cutHash": "4afa40dd99be4820"
  },
  "living": {
-  "bodies": 15,
-  "cutRows": 67,
-  "panelPieces": 121,
-  "operations": 916,
-  "sheets": 120,
+  "bodies": 16,
+  "cutRows": 84,
+  "panelPieces": 127,
+  "operations": 998,
+  "sheets": 130,
   "hwLines": 46,
-  "hwQty": 230,
+  "hwQty": 255,
   "hwFree": 0,
-  "netto": 3901.57,
+  "netto": 4611.81,
   "buildWarn": {},
   "auditBlocking": 0,
-  "auditWarn": 6,
+  "auditWarn": 7,
   "opsWarn": {
-   "opsOpenNoDrill": 6
+   "opsOpenNoDrill": 6,
+   "opsNoHingePanel": 1
   },
   "hwTypes": {
-   "minifix": 96,
-   "tassello": 96,
+   "minifix": 104,
+   "tassello": 104,
    "pushdunit": 12,
+   "ledh": 6,
    "guida": 24,
-   "cerniera": 24,
-   "reggipiano": 56,
+   "cerniera": 38,
+   "maniglia": 4,
+   "reggipiano": 48,
    "led": 2,
    "leddim": 2
   },
-  "roomMods": 15,
-  "cutHash": "43a1549165661827"
+  "roomMods": 16,
+  "cutHash": "0737cf43c8465fee"
  },
  "sufragerie": {
   "bodies": 7,
@@ -216,7 +219,7 @@
   "hwLines": 46,
   "hwQty": 261.2,
   "hwFree": 0,
-  "netto": 3860.42,
+  "netto": 3864.27,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 0,
@@ -231,7 +234,7 @@
    "reggipiano": 48
   },
   "roomMods": 8,
-  "cutHash": "02546c3cab48c37e"
+  "cutHash": "e993fec4bb4cf57c"
  },
  "dressing": {
   "bodies": 10,

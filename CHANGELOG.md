@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.180.0 — 21 decembrie 2026
+
+**Mărunțișuri.** Numele panourilor de cascadă ale unui blat pot fi date în altă limbă (`wfLbl`, opțional, fără interfață): demo-urile bucătărie și bar au «waterfall L/R» în loc de «cascadă sx/dx». Fără `wfLbl` numele rămâne cel de dinainte. Demo-ul Dormitor: banca de dressing la piciorul patului (ușile ei băteau în pat). Distinta, devizul și geometria neatinse.
+
 ## 5.176.0 — 21 decembrie 2026
 
 **Decor și ambient editabile, Render peste tot, D-269 (etapa 2).** Tot ce se vedea numai în clipuri e acum în aplicație, pentru orice proiect.
