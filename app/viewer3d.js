@@ -385,6 +385,12 @@ function materialFor(key) {
     m = new THREE.MeshStandardMaterial({ color: 0xbdb8ad, roughness: .32, metalness: 1, envMapIntensity: 1.2 });
   } else if (key === "__bronze") {
     m = new THREE.MeshStandardMaterial({ color: 0x8d6a4c, roughness: .4, metalness: .85, envMapIntensity: 1.1 });
+  } else if (key === "__bronzedk") {
+    m = new THREE.MeshStandardMaterial({ color: 0x5d5042, roughness: .42, metalness: .8, envMapIntensity: 1.0 });
+  } else if (key === "__tv") {
+    m = new THREE.MeshStandardMaterial({ color: 0x0c0d0e, roughness: .14, metalness: .35, envMapIntensity: 1.2 });
+  } else if (key === "__flame") {
+    m = new THREE.MeshStandardMaterial({ color: 0xffa13a, emissive: 0xff7a1c, emissiveIntensity: 1.6, roughness: .6, metalness: 0 });
   } else if (key === "__antique") {
     m = new THREE.MeshStandardMaterial({ color: 0x6f5733, roughness: .5, metalness: .8, envMapIntensity: 1 });
   } else if (key === "__alu") {
@@ -528,6 +534,10 @@ function keyOf(b, cfg) {
   const rl0 = b.role || b.rmRole;
   if (rl0 === "cuscino") return "__fabric";   // D-261: pernă tapițată pe bancă (bouclé), nu metal (în cameră rolul vine ca `rmRole`)
   if (rl0 === "gancio" || rl0 === "cornice") return "__bronze";   // D-264: cârlige de hol și rama oglinzii: bronz
+  if (rl0 === "reveal") return "__flushdark";   // D-265: rost întunecat sub blat
+  if (rl0 === "tv") return "__tv";   // D-265: televizor pe perete (decor): sticlă neagră lucioasă
+  if (rl0 === "camino") return "__bronze";   // D-265: căptușeala nișei și arzătorul șemineului: bronz
+  if (rl0 === "fiamma") return "__flame";   // D-265: flacăra (schematic): emisivă
   if (b.kind === "m" || b.role === "cassetto_metallo") return "__metal";
   if (b.role === "piedino") return "__hwdark";
   /* doghe di faggio e gambe in massello: non sono il pannello del corpo */

@@ -23,9 +23,10 @@ async function open({ w, h, dpr = 1, video = null, lang = "en" }) {
   await pg.locator("#btnIntroGo").click({ timeout: 1500 }).catch(() => {});
   return { b, ctx, pg, srv, close: async () => { await ctx.close(); await b.close(); srv.close(); } };
 }
-async function loadHall(pg) {
-  const proj = JSON.parse(fs.readFileSync(path.join(ROOT, "vid-lux", "hol-calma.proj.json"), "utf8"));
+async function loadProject(pg, name) {
+  const proj = JSON.parse(fs.readFileSync(path.join(ROOT, "vid-lux", name + ".proj.json"), "utf8"));
   await pg.evaluate(P => { closeSheets(); P.id = uid(); state.projects.unshift(P); state.activeId = P.id; }, proj);
   return proj;
 }
-module.exports = { open, loadHall, ROOT };
+const loadHall = pg => loadProject(pg, "hol-calma");
+module.exports = { open, loadHall, loadProject, ROOT };

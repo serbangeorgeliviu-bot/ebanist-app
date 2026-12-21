@@ -1,8 +1,8 @@
-/* Banner final (end card) comun tuturor episoadelor: node social/house/render/endcard.cjs <next-teaser> → vid-house/endcard/end_{16x9,9x16}.mp4 (5 s, fade + zoom lent) */
+/* Banner final (end card) comun tuturor episoadelor: node social/house/render/endcard.cjs <next-teaser> [tag] → vid-house/endcard/end_{16x9,9x16}.mp4 (5 s, fade + zoom lent) */
 const fs = require("fs"), path = require("path"), cp = require("child_process");
 let chromium; try { ({ chromium } = require("playwright")); } catch (e) { ({ chromium } = require("/opt/node-tools/node_modules/playwright")); }
 const ROOT = path.resolve(__dirname, "../../.."), OUT = path.join(ROOT, "vid-house", "endcard"); fs.mkdirSync(OUT, { recursive: true });
-const next = process.argv[2] || "";
+const next = process.argv[2] || "", tag = process.argv[3] ? "_" + process.argv[3] : "";
 const QR = (() => { const m = { exports: {} }; new Function("module", "exports", fs.readFileSync(path.join(ROOT, "app/ebanist-qr.js"), "utf8"))(m, m.exports); return m.exports; })(), PLAY = "https://play.google.com/store/apps/details?id=com.domusrenov.ebanist";
 const qr = QR.svg(PLAY, { level: "M", border: 2 }).replace("<svg ", '<svg width="100%" height="100%" ');
 const mark = fs.readFileSync(path.join(ROOT, "app/icons/ebanist-mark.svg"), "utf8").replace(/width="[\d.]+" height="[\d.]+"/, 'width="100%" height="100%"');
@@ -25,9 +25,9 @@ const html = P => `<html><style>${CSS}*{margin:0;box-sizing:border-box}body{widt
   const b = await chromium.launch({ executablePath: ["/usr/bin/google-chrome", "/opt/pw-browsers/chromium"].find(p => fs.existsSync(p)), args: ["--no-sandbox"] });
   for (const f of ["16x9", "9x16"]) {
     const P = f === "9x16", pg = await b.newPage({ viewport: { width: P ? 1080 : 1920, height: P ? 1920 : 1080 } });
-    await pg.setContent(html(P)); await pg.waitForTimeout(600); const png = path.join(OUT, `end_${f}.png`); await pg.screenshot({ path: png }); await pg.close();
+    await pg.setContent(html(P)); await pg.waitForTimeout(600); const png = path.join(OUT, `end${tag}_${f}.png`); await pg.screenshot({ path: png }); await pg.close();
     const w = P ? 1080 : 1920, h = P ? 1920 : 1080;
-    cp.execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-loop", "1", "-framerate", "30", "-t", "5", "-i", png, "-vf", `scale=${w * 2}:${h * 2},zoompan=z='1+0.0008*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s=${w}x${h}:fps=30,fade=t=in:st=0:d=0.6,format=yuv420p`, "-c:v", "libx264", "-crf", "18", path.join(OUT, `end_${f}.mp4`)]);
+    cp.execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-loop", "1", "-framerate", "30", "-t", "5", "-i", png, "-vf", `scale=${w * 2}:${h * 2},zoompan=z='1+0.0008*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s=${w}x${h}:fps=30,fade=t=in:st=0:d=0.6,format=yuv420p`, "-c:v", "libx264", "-crf", "18", path.join(OUT, `end${tag}_${f}.mp4`)]);
   }
   await b.close(); console.log("ok", OUT);
 })();
