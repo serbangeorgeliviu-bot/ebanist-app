@@ -1,0 +1,124 @@
+{
+ "id": "EP02",
+ "tag": "ep02",
+ "out": "EP02_v2",
+ "teaser": "Next: the dining room →",
+ "xf": 0.5,
+ "scenesFile": "ep02.scenes.json",
+ "music": {
+  "bpm": 120,
+  "rise": 2.0,
+  "drop": 4.0,
+  "fills": [
+   12.5,
+   21.0
+  ],
+  "seed": 7
+ },
+ "segments": [
+  {
+   "k": "ai",
+   "src": "ep02/EP02_veo_A_wide.mp4",
+   "ss": 0,
+   "d": 2.0,
+   "spd": 2.0,
+   "text": "5.3 m. One continuous base.",
+   "zoom": [
+    1,
+    1.07
+   ],
+   "pan": [
+    430,
+    760
+   ]
+  },
+  {
+   "k": "ai",
+   "src": "ep02/EP02_veo_C_base.mp4",
+   "ss": 3.0,
+   "d": 2.0,
+   "spd": 1.0,
+   "text": "Now see inside it.",
+   "zoom": [
+    1,
+    1.08
+   ],
+   "pan": [
+    60,
+    420
+   ]
+  },
+  {
+   "k": "app",
+   "scene": "x_explode",
+   "d": 3.5,
+   "text": "Measure it. Explode it."
+  },
+  {
+   "k": "ai",
+   "src": "ep02/EP02_veo_A_wide.mp4",
+   "ss": 5.0,
+   "d": 1.5,
+   "spd": 1.5,
+   "text": "One model. Every unit.",
+   "zoom": [
+    1.02,
+    1.0
+   ],
+   "pan": [
+    900,
+    1100
+   ]
+  },
+  {
+   "k": "app",
+   "scene": "x_xray",
+   "d": 3.5,
+   "text": "See through it. Open it."
+  },
+  {
+   "k": "app",
+   "scene": "x_sheet",
+   "d": 3.0,
+   "text": "Every part numbered"
+  },
+  {
+   "k": "app",
+   "scene": "x_holes",
+   "d": 3.0,
+   "text": "Every hole mapped"
+  },
+  {
+   "k": "app",
+   "scene": "x_cutlist",
+   "d": 2.5,
+   "text": "127 parts. Cut list, instantly."
+  },
+  {
+   "k": "app",
+   "scene": "x_nest",
+   "d": 3.0,
+   "text": "Cutting plan on every board"
+  },
+  {
+   "k": "ai",
+   "src": "ep02/EP02_veo_A_wide.mp4",
+   "ss": 8.0,
+   "d": 2.0,
+   "spd": 1.0,
+   "text": "Render → cut list",
+   "zoom": [
+    1,
+    1.06
+   ],
+   "pan": [
+    500,
+    700
+   ]
+  },
+  {
+   "k": "end",
+   "d": 4.5
+  }
+ ]
+}
