@@ -968,6 +968,14 @@ function generate1(input) {
   if (cfg && Array.isArray(cfg.ledRuns) && cfg.ledRuns.length) {
     var LGv = H.led, sidesV = pcs.filter(function (q) { return q.role === "fianco" && q.tAx === 0; }).sort(function (a, b) { return a.min[0] - b.min[0]; });
     cfg.ledRuns.forEach(function (r) {
+      if (r && r.on === "under") {   /* D-264: corp suspendat — lumina de sub corp, pe muchia din față a bazei (fără soclu); aceeași instanță `ledh`, deci același desen în cameră */
+        var bs = pcs.filter(function (q) { return q.role === "base" && q.tAx === 1 && !q.tbl && !q.sloped && !q.curved; }).sort(function (a2, b2) { return a2.min[1] - b2.min[1]; })[0];
+        if (!bs) return;
+        var lnU = +r.len > 0 ? +r.len : bs.max[0] - bs.min[0] - 40, xmU = (bs.min[0] + bs.max[0]) / 2;
+        if (!(lnU > 0) || lnU > bs.max[0] - bs.min[0] + 1e-6) return;
+        out.hw.push({ id: "hw_" + out.hw.length, type: "ledh", catalog: "emu_5220220", piece: bs.pk, w: [xmU, bs.min[1], bs.max[2] - 30], x0: xmU - lnU / 2, x1: xmU + lnU / 2, len: lnU, note: "Bandă LED 6×6 sub corp suspendat" });
+        return;
+      }
       if (r && r.on === "plinth") {   /* bandă orizontală sub corp, pe fața soclului (lumina de la podea); fără canal: banda se lipește */
         var zs = pcs.filter(function (q) { return q.role === "zoccolo"; })[0];
         if (!zs) return;
@@ -987,6 +995,10 @@ function generate1(input) {
   }
   if (cfg && cfg.led === "top") {
     var LG = H.led, ledTop = pcs.filter(function (q) { return q.role === "cielo" && q.tAx === 1 && !q.tbl && !q.sloped && !q.curved; })[0];
+    /* D-264: `ledAt` = cota (mm de la pardoseală) a feței de JOS a unui raft; banda LED stă sub acel raft (corp înalt, dulăpior de sus peste nișă), nu sub tavan.
+       Fără `ledAt` = banda sub cielo ca înainte. Un raft la cota aceea care nu există = niciun canal + avertisment `opsLedNoTop`. */
+    if (cfg.ledAt > 0) ledTop = pcs.filter(function (q) { return q.role === "ripiano" && q.tAx === 1 && !q.tbl && !q.sloped && !q.curved && Math.abs(q.min[1] - cfg.ledAt) < 1.5; })
+      .sort(function (a2, b2) { return (b2.max[0] - b2.min[0]) - (a2.max[0] - a2.min[0]); })[0];
     if (ledTop && ledTop.T > LG.d + 3) {
       var zHi = ledTop.max[2] - LG.from_front;
       ledTop.grooves.push({ lo: [ledTop.min[0], ledTop.min[1], zHi - LG.w], hi: [ledTop.max[0], ledTop.min[1] + LG.d, zHi],

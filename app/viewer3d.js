@@ -525,7 +525,9 @@ const GHOST = () => MAT_CACHE.get("__ghost") || (MAT_CACHE.set("__ghost", new TH
 function keyOf(b, cfg) {
   if (b.kind === "w") return "__wall";
   if (b.kind === "g" || b.role === "vetro") return "__glass";
-  if (b.role === "cuscino") return "__fabric";   // D-261: pernă tapițată pe bancă (bouclé), nu metal
+  const rl0 = b.role || b.rmRole;
+  if (rl0 === "cuscino") return "__fabric";   // D-261: pernă tapițată pe bancă (bouclé), nu metal (în cameră rolul vine ca `rmRole`)
+  if (rl0 === "gancio" || rl0 === "cornice") return "__bronze";   // D-264: cârlige de hol și rama oglinzii: bronz
   if (b.kind === "m" || b.role === "cassetto_metallo") return "__metal";
   if (b.role === "piedino") return "__hwdark";
   /* doghe di faggio e gambe in massello: non sono il pannello del corpo */
@@ -1706,7 +1708,7 @@ function applyMood() {
 /* Modul lux (D-242): lamele (fluted) pe fronturile de ușă. Numai la desen: șase-douăzeci de semi-cilindri pe fața ușii, în același material;
    piesa, cotele, distinta și găurile rămân cele ale plăcii. Se construiesc la prima cerere și se ascund când modul se stinge. */
 const FLUTE_PITCH = 22, FLUTE_R = 11, FLUTE_UP = 2.6;
-let FLUTE_GEO = null, FLUTE_GEO_R = 0;
+const FLUTE_GEOS = {};   /* D-264: o geometrie pe rază (fiecare corp din cameră își are pasul lui) */
 /* D-263: cu `cfg.flute` (Constructor: «Rigaturi pe ușă») lamelele se desenează și fără modul lux, cu pasul și lățimea canalului din cfg:
    lamă = semi-cilindru cu raza (pas − canal) / 2, la fiecare pas. Fără `cfg.flute`: valorile modului lux (22 / 11 mm), neschimbate. */
 function fluteParams() {
@@ -1714,23 +1716,38 @@ function fluteParams() {
   if (c && c.flute) { const w = Math.max(3, Math.min(40, +c.fluteW || 12)), p = Math.max(w + 4, Math.min(200, +c.fluteP || 30)); return { pitch: p, r: (p - w) / 2 }; }
   return { pitch: FLUTE_PITCH, r: FLUTE_R };
 }
+/* D-264: parametrii rigării pentru o cutie. În cameră fiecare corp are ai lui (`rmFl`, din cfg-ul corpului: on / flat / drw / pas / rază); în vizorul unui singur corp, cfg-ul global.
+   `flat` = `flute: 0` scris explicit (dulap plat în același hol): rămâne plat chiar în modul lux. Fără `rmFl` și fără `cfg.flute` = comportamentul de dinainte. */
+function fluteInfo(b) {
+  const c = b && b.rmFl;
+  if (c) return { on: !!c.on, flat: !!c.flat, drw: !!c.drw, pitch: c.pitch, r: c.r };
+  const g = fluteParams(), cf = R && R.cfg;
+  return { on: !!(cf && cf.flute), flat: !!(cf && cf.flute === 0), drw: !!(cf && cf.fluteDrawers), pitch: g.pitch, r: g.r };
+}
 function luxFlutes(P, on) {
   if (!on) { if (P.lux) P.lux.visible = false; return; }
-  const fk = fluteParams(), fkey = fk.pitch + "/" + fk.r;
+  const b0 = P.boxes && P.boxes[0], fi0 = b0 ? fluteInfo(b0) : null;
+  const bf0 = b0 && b0.flb, fkey = bf0 ? "b" + bf0.pitch + "/" + bf0.r : fi0 ? fi0.pitch + "/" + fi0.r + (fi0.drw ? "d" : "") : "";
   if (P.lux && P.lux.userData.fkey !== fkey) { P.g.remove(P.lux); P.lux = null; }   /* pasul/canalul s-a schimbat: lamelele se refac */
   if (!P.lux) {
-    const b = P.boxes && P.boxes[0], base = P.meshes[0] && P.meshes[0].userData.base;
+    const b = b0, base = P.meshes[0] && P.meshes[0].userData.base, fp = fi0;
     const rl = b ? (b.role || b.rmRole) : null, gl = !!(b && b.kind === "g" && rl === "vetro");
-    const ok = b && base && (gl || (b.kind === "f" && rl === "frontale" && (b.sub === "door" || !b.sub))) && isRectPC(b.pc) && !b.vp && !b.prism3 && (b.x1 - b.x0) > 120 && (b.y1 - b.y0) > 200 && (b.z1 - b.z0) < 40;
+    const luxOn = !!(R.st && R.st.lux);
+    const wantF = !!(fp && !fp.flat && (fp.on || luxOn));
+    const isDrw = !!(b && b.kind === "f" && rl === "cassetto_frontale" && fp && fp.drw && fp.on);
+    const isBack = !!(b && b.flb && rl === "schienale");   /* D-264: spate rigat — canale verticale pe fața dinspre interior */
+    const okF = b && base && (gl || (wantF && ((b.kind === "f" && rl === "frontale" && (b.sub === "door" || !b.sub)) || isDrw))) && isRectPC(b.pc) && !b.vp && !b.prism3 && (b.x1 - b.x0) > 120 && (b.y1 - b.y0) > (isDrw ? 100 : 200) && (b.z1 - b.z0) < 40;
+    const okB = isBack && base && isRectPC(b.pc) && !b.vp && !b.prism3 && (b.x1 - b.x0) > 120 && (b.y1 - b.y0) > 200;
+    const ok = okF || okB, pp = okB ? b.flb : fp;
     P.lux = new THREE.Group(); P.lux.userData.fkey = fkey; P.lux.userData.luxOk = !!ok; P.lux.userData.glass = gl;
     if (ok) {
-      const fp = fluteParams();
-      if (!FLUTE_GEO || FLUTE_GEO_R !== fp.r) { FLUTE_GEO = new THREE.CylinderGeometry(fp.r * MM, fp.r * MM, 1, 14, 1, false); FLUTE_GEO_R = fp.r; }
-      const w = b.x1 - b.x0, n = Math.max(1, Math.floor(w / fp.pitch)), pad = (w - n * fp.pitch) / 2, H = b.y1 - b.y0 - 6;
+      const rk = String(pp.r);
+      if (!FLUTE_GEOS[rk]) FLUTE_GEOS[rk] = new THREE.CylinderGeometry(pp.r * MM, pp.r * MM, 1, 14, 1, false);
+      const w = b.x1 - b.x0, n = Math.max(1, Math.floor(w / pp.pitch)), pad = (w - n * pp.pitch) / 2, H = b.y1 - b.y0 - 6;
       for (let i = 0; i < n; i++) {
-        const m = new THREE.Mesh(FLUTE_GEO, gl ? luxGlassMat() : base);
+        const m = new THREE.Mesh(FLUTE_GEOS[rk], gl ? luxGlassMat() : base);
         m.scale.set(1, H * MM, 1);
-        m.position.set((b.x0 + pad + (i + .5) * fp.pitch) * MM, ((b.y0 + b.y1) / 2) * MM, (b.z1 - fp.r + FLUTE_UP) * MM);
+        m.position.set((b.x0 + pad + (i + .5) * pp.pitch) * MM, ((b.y0 + b.y1) / 2) * MM, (b.z1 - pp.r + FLUTE_UP) * MM);
         m.castShadow = false; m.receiveShadow = false; m.raycast = () => {}; P.lux.add(m);
       }
       P.g.add(P.lux);
@@ -1782,7 +1799,7 @@ function applyState() {
     const show = !(st.iso && sel && !isSel);
     P.g.visible = show;
     const ghost = (hwMode && !isSel) || (sel && !isSel && !st.iso);
-    luxFlutes(P, (!!st.lux || !!(R.cfg && R.cfg.flute)) && !ghost); luxShelfLed(P, !!st.lux && !ghost);
+    luxFlutes(P, (!!st.lux || !!(R.cfg && R.cfg.flute) || !!(P.boxes[0] && ((P.boxes[0].rmFl && P.boxes[0].rmFl.on) || P.boxes[0].flb))) && !ghost); luxShelfLed(P, !!st.lux && !ghost);
     const flagged = !ghost && isFlagged(P);
     P.meshes.forEach(m => {
       const glass = m.userData.key === "__glass";
@@ -2429,7 +2446,7 @@ const GL3D = {
       setRoom(opts.room);
       R.cfg = cfg;
       boxes = setModel(boxes, cfg);
-      const sig = JSON.stringify(boxes.map(b => [b.pk, b.role, Math.round(b.x0), Math.round(b.x1), Math.round(b.y0), Math.round(b.y1), Math.round(b.z0), Math.round(b.z1), keyOf(b, cfg)])) + "|" + cfg.handles + "|" + cfg.shelfType + "|" + JSON.stringify(cfg.hwSel || null) + "|" + (cfg.antiWarp || "") + "|" + (cfg.flute ? "f" + (cfg.fluteW || "") + "/" + (cfg.fluteP || "") : "") + "|" + (cfg.led || "") + (cfg.ledLen || "") + (cfg.ledSw || "") + "|" + hwProdSig() + "|" + JSON.stringify(boxes.map(b => b.cab || b.kb || b.dev ? [b.pk, b.cab || 0, b.kb || 0] : 0).filter(Boolean));
+      const sig = JSON.stringify(boxes.map(b => [b.pk, b.role, Math.round(b.x0), Math.round(b.x1), Math.round(b.y0), Math.round(b.y1), Math.round(b.z0), Math.round(b.z1), keyOf(b, cfg)])) + "|" + cfg.handles + "|" + cfg.shelfType + "|" + JSON.stringify(cfg.hwSel || null) + "|" + (cfg.antiWarp || "") + "|" + (cfg.flute ? "f" + (cfg.fluteW || "") + "/" + (cfg.fluteP || "") : "") + "|" + (cfg.led || "") + (cfg.ledLen || "") + (cfg.ledSw || "") + "|" + hwProdSig() + "|" + [cfg.hooks, cfg.hookY, cfg.fluteBack, cfg.fluteDrawers, cfg.mirrorFrame, cfg.ledAt, cfg.cushionY].join(",") + "|" + JSON.stringify(boxes.map(b => b.cab || b.kb || b.dev ? [b.pk, b.cab || 0, b.kb || 0] : 0).filter(Boolean));
       if (sig !== R.sig) {
         R.sig = sig;
         R.model = computeModel(cfg, boxes, built || { pieces: [] });

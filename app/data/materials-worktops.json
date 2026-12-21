@@ -399,6 +399,40 @@
     "l": 640
    },
    "texture": "solid"
+  },
+  {
+   "id": "blat_travertin_45",
+   "nome": "Top travertino levigato 45 mm",
+   "nome_i18n": {
+    "it": "Top travertino levigato 45 mm",
+    "ro": "Blat travertin honed 45 mm",
+    "en": "Honed travertine worktop 45 mm",
+    "fr": "Plan travertin adouci 45 mm",
+    "de": "Arbeitsplatte Travertin geschliffen 45 mm",
+    "pl": "Blat z trawertynu szlifowanego 45 mm",
+    "es": "Encimera de travertino pulido mate 45 mm"
+   },
+   "codice": null,
+   "fornitore": "—",
+   "spessore": 45,
+   "famiglia": "pietra",
+   "finitura": "melaminico",
+   "colore_hex": "#EAE4DA",
+   "colore_verificato": false,
+   "texture_url": null,
+   "bordo_abs": {
+    "disponibile": false,
+    "spessori": [],
+    "codice": null
+   },
+   "prezzo_mq": null,
+   "attivo": true,
+   "formato": {
+    "L": 3000,
+    "l": 1400
+   },
+   "texture": "solid",
+   "fonte": "fișa Set08 hol (travertin honed 45 mm, #EAE4DA); formatul plăcii e estimare"
   }
  ]
 }

@@ -96,6 +96,40 @@
    "attivo": true,
    "formato": null,
    "uso": "ripiano"
+  },
+  {
+   "id": "specchio_6",
+   "nome": "Specchio temperato 6 mm",
+   "nome_i18n": {
+    "it": "Specchio temperato 6 mm",
+    "ro": "Oglindă securizată 6 mm",
+    "en": "Tempered mirror 6 mm",
+    "fr": "Miroir trempé 6 mm",
+    "de": "Spiegel gehärtet 6 mm",
+    "pl": "Lustro hartowane 6 mm",
+    "es": "Espejo templado 6 mm"
+   },
+   "codice": null,
+   "fornitore": "—",
+   "spessore": 6,
+   "famiglia": "lucido",
+   "finitura": "specchio",
+   "colore_hex": "#cfd8dc",
+   "colore_verificato": false,
+   "texture_url": null,
+   "bordo_abs": {
+    "disponibile": false,
+    "spessori": [],
+    "codice": null
+   },
+   "prezzo_mq": null,
+   "attivo": true,
+   "formato": {
+    "L": 3210,
+    "l": 2250
+   },
+   "texture": "mirror",
+   "fonte": "fișa Set08 hol (oglindă securizată 6 mm); formatul plăcii e estimare"
   }
  ]
 }
