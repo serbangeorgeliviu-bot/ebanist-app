@@ -1,0 +1,201 @@
+{
+ "date": "2026-12-21",
+ "langs": [
+  "en",
+  "ro",
+  "it",
+  "fr"
+ ],
+ "cover": "/site/img/3d-explode-1200",
+ "coverW": 1200,
+ "coverH": 872,
+ "video": {
+  "src": "/site/video/ebanist-montaj.mp4",
+  "poster": "/site/video/poster-montaj.webp"
+ },
+ "en": {
+  "title": "What's new in Ebanist: 21 November – 21 December 2026",
+  "desc": "Site mode on the phone, step-by-step assembly sheets, bathroom furniture, lift-up beds, Shaker doors, an at-the-saw screen and designing from a photo with your own AI.",
+  "kicker": "News · Releases 5.114 to 5.163",
+  "date": "21 December 2026",
+  "h": "What's new in Ebanist: <em>a month of releases.</em>",
+  "lead": "Between 21 November and 21 December Ebanist went from 5.114 to 5.163. Here is what changed for the person holding the tape measure, in plain words, without the version numbers.",
+  "alt": "Ebanist exploded 3D view of a cabinet",
+  "cap": "The animated assembly sheet: the cabinet is built step by step, with the parts and hardware each step needs.",
+  "sections": [
+   {
+    "h": "Site mode, made for gloves and bad light",
+    "p": "A new “Site” card at the top of Projects opens a full screen with buttons at least 56 px tall and four entries: Survey, Photo, Assembly and Handover. It works without a signal. The photo is attached to the project straight from the camera, and the handover record can be signed on the screen and printed. A handover with units not yet mounted comes out as partial, never as complete by mistake."
+   },
+   {
+    "h": "The assembly sheet, step by step",
+    "p": "The sheet groups the steps of a cabinet into phases (preparation, pre-assembly on the sides, carcass, placing it, interior, drawers, doors, handles and finish). Each step names the parts it uses, with the same numbers as the part list, and a line “You will need” gives the quantity of each hardware item from the quote. Icons warn when a unit takes two people or must be fixed to the wall."
+   },
+   {
+    "h": "Bathroom furniture, from the basin up",
+    "p": "New in the Generator: a vanity unit built around the basin, a wall mirror cabinet with LED, a tall bathroom column, sealed edge banding for damp rooms and a detailed wall-hanging system. A separate article goes through them one by one. The siphon and drain positions are estimates until you tick “measured on site”, and the app says so."
+   },
+   {
+    "h": "Beds, doors and hardware",
+    "p": "Lift-up storage beds now show the piston mechanism in 3D, side drawers and boxes on casters open in 3D, and drawer runners are drawn on the bed. Shaker doors (frame plus solid panel) are a new front type. A profile buried in the edge can replace a handle. Estimated hardware prices now follow the runner length."
+   },
+   {
+    "h": "In the workshop: at the saw, defects, import",
+    "p": "“At the saw” (Pro) is a full black screen with the size of the current part in huge digits, one piece after another, readable with sawdust on your hands. “Defect zones” (Pro) lets you draw the bad areas of a board so no part is placed on them. CSV and TSV import opens a mapping sheet where you check every column before a project is created."
+   },
+   {
+    "h": "Design from a photo, with the AI you already have",
+    "p": "You enter the width, height and depth; Ebanist writes the request, you give it to ChatGPT, Claude or Gemini together with the photo, and paste the answer back. The answer goes through the same checks as the built-in assistant: units must fit the wall and the ceiling and may not overlap. The photo never passes through our servers, and it costs nothing."
+   },
+   {
+    "h": "Survey redesigned, and a CNC simulator in preview",
+    "p": "The survey now draws a technical plan with a north arrow, progress per step and photos placed at the measured point; a LiDAR room scan can be imported and re-measured on critical dimensions. For workshops with a CNC there is a simulator preview (Enterprise): nesting, tabs, cutting order, basic collision checks and readers for .mpr and .xxl files. Its machine values are assumptions, not verified on a real machine yet, and the app labels them that way."
+   }
+  ],
+  "note": {
+   "h": "Free or Pro",
+   "p": "Free: one project and everything you see on screen. Pro: exports and printing, “At the saw”, defect zones and building a photo design into a project. The CNC simulator belongs to the Enterprise plan and is a preview."
+  },
+  "cta": "Open the app and try the latest version",
+  "ctaBtn": "Open Ebanist"
+ },
+ "ro": {
+  "title": "Noutăți în Ebanist: 21 noiembrie – 21 decembrie 2026",
+  "desc": "Modul Șantier pe telefon, fișa de montaj pas cu pas, mobilier de baie, paturi cu ladă ridicabilă, uși Shaker, ecranul „La circular” și proiectare dintr-o poză cu AI-ul tău.",
+  "kicker": "Noutăți · Versiunile 5.114–5.163",
+  "date": "21 decembrie 2026",
+  "h": "Noutăți în Ebanist: <em>o lună de versiuni.</em>",
+  "lead": "Între 21 noiembrie și 21 decembrie, Ebanist a trecut de la 5.114 la 5.163. Iată ce s-a schimbat pentru cel care ține ruleta în mână, pe șleau, fără numere de versiune.",
+  "alt": "Vedere 3D explodată a unui corp de mobilier în Ebanist",
+  "cap": "Fișa de montaj animată: corpul se construiește pas cu pas, cu piesele și feroneria fiecărui pas.",
+  "sections": [
+   {
+    "h": "Modul Șantier, făcut pentru mănuși și lumină slabă",
+    "p": "Un card nou „Șantier”, sus în Proiecte, deschide un ecran complet cu butoane de cel puțin 56 px și patru intrări: Releveu, Poză, Montaj și Recepție. Merge fără semnal. Poza se leagă de proiect direct din cameră, iar procesul-verbal de recepție se semnează pe ecran și se tipărește. O recepție cu corpuri nemontate iese ca parțială, nu ca completă din greșeală."
+   },
+   {
+    "h": "Fișa de montaj, pas cu pas",
+    "p": "Fișa grupează pașii unui corp în faze (pregătire, premontaj pe laterale, carcasa, așezarea la locul ei, interior, sertare, uși, mânere și finisaj). Fiecare pas spune ce piese folosește, cu aceleași numere ca în lista de piese, iar o linie „Ai nevoie de” dă cantitatea fiecărui articol de feronerie din deviz. Pictograme te avertizează când un corp cere două persoane sau fixare în perete."
+   },
+   {
+    "h": "Mobilier de baie, de la lavoar în sus",
+    "p": "Noi în Generator: baza sub lavoar, dulapul suspendat cu oglindă și LED, coloana de baie, cantul sigilat pentru încăperi umede și un sistem detaliat de agățare pe perete. Un articol separat le parcurge pe rând. Pozițiile sifonului și ale evacuării sunt estimări până bifezi „măsurat pe șantier”, iar aplicația spune asta."
+   },
+   {
+    "h": "Paturi, uși și feronerie",
+    "p": "Paturile cu ladă ridicabilă arată acum în 3D mecanismul cu pistoane, sertarele laterale și cutiile pe rotile se deschid în 3D, iar glisierele sertarelor sunt desenate pe pat. Ușile Shaker (ramă plus panou plin) sunt un tip nou de front. Un profil îngropat în cant poate înlocui mânerul. Prețurile estimate ale feroneriei urmează acum lungimea glisierei."
+   },
+   {
+    "h": "În atelier: la circular, defecte, import",
+    "p": "„La circular” (Pro) e un ecran negru, întreg, cu cota piesei curente în cifre uriașe, piesă după piesă, lizibilă cu mâinile pline de rumeguș. „Zone de defect” (Pro) te lasă să desenezi zonele proaste ale plăcii, ca să nu cadă nicio piesă pe ele. Importul CSV și TSV deschide o foaie de mapare, unde verifici fiecare coloană înainte să se creeze proiectul."
+   },
+   {
+    "h": "Proiectează dintr-o poză, cu AI-ul pe care îl ai deja",
+    "p": "Pui lățimea, înălțimea și adâncimea; Ebanist scrie cererea, tu o dai lui ChatGPT, Claude sau Gemini împreună cu poza și lipești răspunsul înapoi. Răspunsul trece prin aceleași verificări ca asistentul din aplicație: corpurile trebuie să încapă pe perete și sub tavan și nu au voie să se suprapună. Poza nu trece pe la serverele noastre și nu costă nimic."
+   },
+   {
+    "h": "Releveu redesenat și simulator CNC în previzualizare",
+    "p": "Releveul desenează acum un plan tehnic cu săgeata nordului, progres pe pași și poze la punctul măsurat; un scan de cameră cu LiDAR se poate importa, iar cotele critice se remăsoară. Pentru ateliere cu CNC există o previzualizare de simulator (Enterprise): nesting, punți, ordinea de tăiere, verificări de coliziune de bază și cititoare pentru fișiere .mpr și .xxl. Valorile mașinii sunt ipoteze, încă neverificate pe o mașină reală, iar aplicația le etichetează așa."
+   }
+  ],
+  "note": {
+   "h": "Gratuit sau Pro",
+   "p": "Gratuit: un proiect și tot ce se vede pe ecran. Pro: exporturi și tipărire, „La circular”, zonele de defect și construirea în proiect a unui desen din poză. Simulatorul CNC ține de planul Enterprise și e o previzualizare."
+  },
+  "cta": "Deschide aplicația și încearcă ultima versiune",
+  "ctaBtn": "Deschide Ebanist"
+ },
+ "it": {
+  "title": "Novità di Ebanist: dal 21 novembre al 21 dicembre 2026",
+  "desc": "Modalità cantiere sul telefono, scheda di montaggio passo passo, mobili da bagno, letti con contenitore, ante Shaker, schermata «Alla sega» e progetto da una foto con la tua AI.",
+  "kicker": "Novità · Versioni 5.114–5.163",
+  "date": "21 dicembre 2026",
+  "h": "Novità di Ebanist: <em>un mese di versioni.</em>",
+  "lead": "Tra il 21 novembre e il 21 dicembre Ebanist è passato dalla 5.114 alla 5.163. Ecco cosa cambia per chi ha il metro in mano, in parole semplici e senza numeri di versione.",
+  "alt": "Vista 3D esplosa di un mobile in Ebanist",
+  "cap": "La scheda di montaggio animata: il mobile si costruisce passo passo, con i pezzi e la ferramenta di ogni passo.",
+  "sections": [
+   {
+    "h": "Modalità cantiere, pensata per guanti e luce scarsa",
+    "p": "Una nuova scheda «Cantiere» in cima ai Progetti apre una schermata intera con pulsanti alti almeno 56 px e quattro voci: Rilievo, Foto, Montaggio e Consegna. Funziona senza segnale. La foto si collega al progetto direttamente dalla fotocamera e il verbale di consegna si firma sullo schermo e si stampa. Una consegna con elementi non ancora montati risulta parziale, mai completa per errore."
+   },
+   {
+    "h": "La scheda di montaggio, passo passo",
+    "p": "La scheda raggruppa i passi di un mobile in fasi (preparazione, premontaggio sui fianchi, struttura, posa, interno, cassetti, ante, maniglie e finitura). Ogni passo indica i pezzi che usa, con gli stessi numeri dell'elenco pezzi, e una riga «Ti serve» dà la quantità di ogni articolo di ferramenta dal preventivo. Le icone avvisano quando un mobile richiede due persone o il fissaggio a parete."
+   },
+   {
+    "h": "Mobili da bagno, a partire dal lavabo",
+    "p": "Novità nel Generatore: il mobile sotto lavabo, il pensile con specchio e LED, la colonna da bagno, il bordo sigillato per ambienti umidi e un sistema dettagliato di aggancio a parete. Un articolo a parte li esamina uno per uno. Le posizioni di sifone e scarico sono stime finché non spunti «misurato in cantiere», e l'app lo dice."
+   },
+   {
+    "h": "Letti, ante e ferramenta",
+    "p": "I letti con contenitore mostrano ora in 3D il meccanismo a pistoni, i cassetti laterali e i contenitori su rotelle si aprono in 3D e le guide dei cassetti sono disegnate sul letto. Le ante Shaker (telaio più pannello pieno) sono un nuovo tipo di fronte. Un profilo incassato nel bordo può sostituire la maniglia. I prezzi stimati della ferramenta seguono ora la lunghezza della guida."
+   },
+   {
+    "h": "In laboratorio: alla sega, difetti, importazione",
+    "p": "«Alla sega» (Pro) è una schermata nera intera con la misura del pezzo corrente in cifre enormi, pezzo dopo pezzo, leggibile con le mani piene di segatura. Le «Zone di difetto» (Pro) permettono di disegnare le parti rovinate del pannello, così nessun pezzo ci finisce sopra. L'importazione CSV e TSV apre una scheda di mappatura dove controlli ogni colonna prima che il progetto sia creato."
+   },
+   {
+    "h": "Progetta da una foto, con l'AI che hai già",
+    "p": "Inserisci larghezza, altezza e profondità; Ebanist scrive la richiesta, tu la dai a ChatGPT, Claude o Gemini insieme alla foto e incolli la risposta. La risposta passa gli stessi controlli dell'assistente integrato: i mobili devono stare nella parete e sotto il soffitto e non possono sovrapporsi. La foto non passa dai nostri server e non costa nulla."
+   },
+   {
+    "h": "Rilievo ridisegnato e simulatore CNC in anteprima",
+    "p": "Il rilievo disegna ora una pianta tecnica con la freccia del nord, avanzamento per passo e foto nel punto misurato; una scansione della stanza con LiDAR si può importare e le quote critiche si rimisurano. Per i laboratori con CNC c'è un'anteprima di simulatore (Enterprise): nesting, ponticelli, ordine di taglio, controlli di collisione di base e lettori per file .mpr e .xxl. I valori macchina sono ipotesi, non ancora verificate su una macchina reale, e l'app li etichetta come tali."
+   }
+  ],
+  "note": {
+   "h": "Gratuito o Pro",
+   "p": "Gratuito: un progetto e tutto ciò che si vede sullo schermo. Pro: esportazioni e stampa, «Alla sega», zone di difetto e costruzione in progetto di un disegno da foto. Il simulatore CNC appartiene al piano Enterprise ed è un'anteprima."
+  },
+  "cta": "Apri l'app e prova l'ultima versione",
+  "ctaBtn": "Apri Ebanist"
+ },
+ "fr": {
+  "title": "Nouveautés d'Ebanist : du 21 novembre au 21 décembre 2026",
+  "desc": "Mode chantier sur le téléphone, fiche de montage pas à pas, meubles de salle de bains, lits coffre, portes Shaker, écran « À la scie » et conception à partir d'une photo avec votre IA.",
+  "kicker": "Nouveautés · Versions 5.114 à 5.163",
+  "date": "21 décembre 2026",
+  "h": "Nouveautés d'Ebanist : <em>un mois de versions.</em>",
+  "lead": "Entre le 21 novembre et le 21 décembre, Ebanist est passé de la 5.114 à la 5.163. Voici ce qui change pour celui qui tient le mètre, en termes simples et sans numéros de version.",
+  "alt": "Vue 3D éclatée d'un meuble dans Ebanist",
+  "cap": "La fiche de montage animée : le meuble se construit pas à pas, avec les pièces et la quincaillerie de chaque étape.",
+  "sections": [
+   {
+    "h": "Mode chantier, pensé pour les gants et la faible lumière",
+    "p": "Une nouvelle carte « Chantier » en haut des Projets ouvre un plein écran avec des boutons d'au moins 56 px et quatre entrées : Relevé, Photo, Montage et Réception. Il fonctionne sans réseau. La photo se rattache au projet directement depuis l'appareil, et le procès-verbal de réception se signe à l'écran et s'imprime. Une réception avec des éléments non montés sort comme partielle, jamais comme complète par erreur."
+   },
+   {
+    "h": "La fiche de montage, pas à pas",
+    "p": "La fiche regroupe les étapes d'un meuble en phases (préparation, prémontage sur les côtés, caisson, mise en place, intérieur, tiroirs, portes, poignées et finition). Chaque étape indique les pièces utilisées, avec les mêmes numéros que la liste de pièces, et une ligne « Il vous faut » donne la quantité de chaque article de quincaillerie du devis. Des icônes signalent un meuble à deux personnes ou à fixer au mur."
+   },
+   {
+    "h": "Meubles de salle de bains, à partir de la vasque",
+    "p": "Nouveau dans le Générateur : le meuble sous vasque, l'armoire murale avec miroir et LED, la colonne de salle de bains, le chant scellé pour les pièces humides et un système détaillé de suspension murale. Un article à part les passe en revue. Les positions du siphon et de l'évacuation sont des estimations tant que vous ne cochez pas « mesuré sur chantier », et l'application le dit."
+   },
+   {
+    "h": "Lits, portes et quincaillerie",
+    "p": "Les lits coffre montrent désormais le mécanisme à vérins en 3D, les tiroirs latéraux et les caisses sur roulettes s'ouvrent en 3D, et les coulisses de tiroirs sont dessinées sur le lit. Les portes Shaker (cadre plus panneau plein) sont un nouveau type de façade. Un profilé encastré dans le chant peut remplacer la poignée. Les prix estimés de la quincaillerie suivent désormais la longueur de la coulisse."
+   },
+   {
+    "h": "À l'atelier : à la scie, défauts, import",
+    "p": "« À la scie » (Pro) est un écran noir plein cadre avec la cote de la pièce en cours en chiffres géants, pièce après pièce, lisible les mains pleines de sciure. Les « Zones de défaut » (Pro) permettent de dessiner les parties abîmées du panneau pour qu'aucune pièce n'y tombe. L'import CSV et TSV ouvre une feuille de correspondance où vous vérifiez chaque colonne avant la création du projet."
+   },
+   {
+    "h": "Concevoir à partir d'une photo, avec l'IA que vous avez déjà",
+    "p": "Vous saisissez la largeur, la hauteur et la profondeur ; Ebanist rédige la demande, vous la donnez à ChatGPT, Claude ou Gemini avec la photo et collez la réponse. La réponse passe les mêmes contrôles que l'assistant intégré : les éléments doivent tenir sur le mur et sous le plafond et ne peuvent pas se chevaucher. La photo ne passe pas par nos serveurs et ne coûte rien."
+   },
+   {
+    "h": "Relevé redessiné et simulateur CNC en aperçu",
+    "p": "Le relevé dessine désormais un plan technique avec la flèche du nord, la progression par étape et les photos au point mesuré ; un scan de pièce par LiDAR peut être importé et les cotes critiques remesurées. Pour les ateliers avec une CNC, un aperçu de simulateur (Enterprise) : nesting, ponts, ordre de coupe, contrôles de collision de base et lecteurs de fichiers .mpr et .xxl. Les valeurs machine sont des hypothèses, pas encore vérifiées sur une vraie machine, et l'application les étiquette ainsi."
+   }
+  ],
+  "note": {
+   "h": "Gratuit ou Pro",
+   "p": "Gratuit : un projet et tout ce qui se voit à l'écran. Pro : exports et impression, « À la scie », zones de défaut et construction dans un projet d'un dessin issu d'une photo. Le simulateur CNC relève de l'offre Enterprise et reste un aperçu."
+  },
+  "cta": "Ouvrez l'application et essayez la dernière version",
+  "ctaBtn": "Ouvrir Ebanist"
+ },
+ "rank": 0
+}

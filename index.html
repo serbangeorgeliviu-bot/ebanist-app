@@ -452,6 +452,22 @@ transition:transform 1s var(--ease),box-shadow .4s,opacity 1s var(--ease);cursor
 .tt-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#111;color:#fff;transition:transform .4s var(--ease)}
 .tt-btn:hover{transform:translateY(-2px)}
 .tt-btn .tt-ico{width:18px;height:18px}
+.soc-ico{width:18px;height:18px;flex:none}
+.ig-btn{background:linear-gradient(45deg,#f09433,#dc2743 52%,#8a3ab9)}
+.fb-btn{background:#1877f2}
+.tt-btn+.tt-btn{margin-left:-4px}
+@media (max-width:700px){.soc-hd{display:none}}
+.chip-ig,.chip-fb{color:#fff;border-color:transparent}
+.chip-ig{background:linear-gradient(45deg,#f09433,#dc2743 52%,#8a3ab9)}
+.chip-fb{background:#1877f2}
+.chip-ig .soc-ico,.chip-fb .soc-ico{width:16px;height:16px}
+.chip-ig:hover,.chip-fb:hover{filter:brightness(1.08)}
+.btn-ig,.btn-fb{color:#fff}
+.btn-ig{background:linear-gradient(45deg,#f09433,#dc2743 52%,#8a3ab9)}
+.btn-fb{background:#1877f2}
+.btn-ig:hover,.btn-fb:hover{filter:brightness(1.08)}
+.btn-ig .soc-ico,.btn-fb .soc-ico{width:18px;height:18px}
+.tt-sec .cta-row{flex-wrap:wrap;gap:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;font:500 13px/1 var(--sans);text-decoration:none;border:1px solid var(--line2);background:#fff;color:var(--txt)}
 .chip-play .gp-ico{color:var(--green)}
@@ -728,9 +744,40 @@ html.xh input,html.xh textarea{cursor:text}
 .cut-promo{max-width:900px;padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(48px,7vw,96px);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 @media(max-width:820px){.cut-tool{grid-template-columns:1fr}}
 @media print{.top,.foot,.cut-form,.cut-promo,.skip{display:none!important}.cut-tool{display:block}}
+.blog-card-img{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.blog-card-img .blog-thumb{margin:0;border-radius:12px;overflow:hidden;background:var(--graphite);aspect-ratio:16/10}
+.blog-card-img .blog-thumb img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto;border-radius:0;transition:transform 1.2s var(--ease)}
+.blog-card-img:hover .blog-thumb img{transform:scale(1.04)}
+.blog-hero-img{max-width:1100px;padding-top:clamp(8px,2vw,24px)}
+.blog-hero-img picture,.blog-hero-img video{display:block;width:100%;border-radius:var(--r);overflow:hidden}
+.blog-hero-img img,.blog-hero-img video{width:100%;height:auto;display:block;border-radius:var(--r);max-height:640px;object-fit:cover;background:var(--graphite)}
+.blog-hero-img.is-vid{max-width:420px}
+.blog-hero-img figcaption{margin-top:10px;color:var(--txt3);font-size:12px}
+.blog-fig{margin:clamp(18px,3vw,34px) 0 0;grid-column:1/-1}
+.blog-fig img{width:100%;height:auto;border-radius:var(--r);display:block}
+.blog-fig figcaption{margin-top:8px;color:var(--txt3);font-size:12px}
+.btease-sec{padding-block:clamp(56px,8vw,110px)}
+.btease{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:clamp(24px,3vw,44px)}
+.btease-card{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:var(--r);background:var(--paper);overflow:hidden;text-decoration:none;color:inherit;transition:border-color .2s,transform .5s var(--ease)}
+.btease-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.btease-card .blog-thumb{margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--graphite)}
+.btease-card .blog-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.btease-card:hover .blog-thumb img{transform:scale(1.05)}
+.btease-card>div{padding:clamp(16px,2vw,24px)}
+.btease-card .mono{color:var(--txt3);font-size:12px}
+.btease-card h3{font:400 clamp(1.25rem,1.9vw,1.6rem)/1.15 var(--serif,inherit);margin-top:8px}
+.btease-card p:not(.mono){color:var(--txt2);margin-top:10px;font-size:15px}
+.btease-all{margin-top:clamp(18px,2.5vw,30px)}
+@media (max-width:900px){.btease{grid-template-columns:1fr}.blog-card-img{grid-template-columns:1fr}}
+.vstrip-sec{padding-block:clamp(48px,7vw,96px)}
+.vstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:clamp(24px,3vw,44px)}
+.vstrip figure{margin:0}
+.vstrip video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r);background:#0c0a09;display:block;max-height:78vh}
+.vstrip figcaption{margin-top:10px;color:var(--txt3);font-size:12px}
+@media (max-width:760px){.vstrip{grid-template-columns:1fr;max-width:340px;margin-inline:auto}}
 </style>
 <link rel="preload" as="image" href="/site/img/hero-carcass-900.avif" type="image/avif" media="(max-width:900px)" fetchpriority="high">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ebanist","applicationCategory":"DesignApplication","operatingSystem":"Web, Android","url":"https://ebanist.com/","inLanguage":"en","installUrl":"https://play.google.com/store/apps/details?id=com.domusrenov.ebanist","description":"Cabinet design app: cut list, part labels, assembly sheet and quotes from your phone. Works offline. Free for 1 project.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro","price":"9","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"9","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","name":"Founders","price":"149","priceCurrency":"EUR"}],"publisher":{"@type":"Organization","name":"Domus Renov SRL","email":"info@ebanist.com","sameAs":["https://www.tiktok.com/@ebanist.app","https://play.google.com/store/apps/details?id=com.domusrenov.ebanist"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ebanist","applicationCategory":"DesignApplication","operatingSystem":"Web, Android","url":"https://ebanist.com/","inLanguage":"en","installUrl":"https://play.google.com/store/apps/details?id=com.domusrenov.ebanist","description":"Cabinet design app: cut list, part labels, assembly sheet and quotes from your phone. Works offline. Free for 1 project.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro","price":"9","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"9","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","name":"Founders","price":"149","priceCurrency":"EUR"}],"publisher":{"@type":"Organization","name":"Domus Renov SRL","email":"info@ebanist.com","sameAs":["https://www.tiktok.com/@ebanist.app","https://www.instagram.com/ebanistapp/","https://www.facebook.com/profile.php?id=1338321806034355","https://play.google.com/store/apps/details?id=com.domusrenov.ebanist"]}}</script>
 <script data-goatcounter="https://ebanist.goatcounter.com/count" data-goatcounter-settings='{"allow_local":false}' async src="/site/js/count.js"></script>
 </head>
 <body>
@@ -1004,6 +1051,8 @@ c66 -3 133 -12 160 -22z"/>
     <nav class="langs" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/ro/" hreflang="ro" lang="ro">RO</a><a href="/it/" hreflang="it" lang="it">IT</a><a href="/fr/" hreflang="fr" lang="fr">FR</a><a href="/de/" hreflang="de" lang="de">DE</a><a href="/pl/" hreflang="pl" lang="pl">PL</a><a href="/es/" hreflang="es" lang="es">ES</a></nav>
     <details class="lang-pick"><summary aria-label="Language: English"><span class="mono">EN</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary><nav class="lang-menu" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="page"><b class="mono">EN</b><span>English</span></a><a href="/ro/" hreflang="ro" lang="ro"><b class="mono">RO</b><span>română</span></a><a href="/it/" hreflang="it" lang="it"><b class="mono">IT</b><span>italiano</span></a><a href="/fr/" hreflang="fr" lang="fr"><b class="mono">FR</b><span>français</span></a><a href="/de/" hreflang="de" lang="de"><b class="mono">DE</b><span>Deutsch</span></a><a href="/pl/" hreflang="pl" lang="pl"><b class="mono">PL</b><span>Polski</span></a><a href="/es/" hreflang="es" lang="es"><b class="mono">ES</b><span>Español</span></a></nav></details>
     <a class="tt-btn" href="https://www.tiktok.com/@ebanist.app" rel="noopener" target="_blank" aria-label="TikTok @ebanist.app" data-goatcounter-click="tiktok-header"><svg class="tt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></a>
+    <a class="tt-btn soc-hd ig-btn" href="https://www.instagram.com/ebanistapp/" rel="noopener" target="_blank" aria-label="Instagram @ebanistapp" data-goatcounter-click="instagram-header"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+    <a class="tt-btn soc-hd fb-btn" href="https://www.facebook.com/profile.php?id=1338321806034355" rel="noopener" target="_blank" aria-label="Facebook Ebanist" data-goatcounter-click="facebook-header"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.6 21v-7.6h2.6l.4-3.1h-3V8.4c0-.9.3-1.5 1.6-1.5h1.6V4.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3.1h2.7V21z"/></svg></a>
     <a class="btn btn-laser btn-sm" href="/app/?lang=en" data-goatcounter-click="cta-header">Open Ebanist</a>
   </div>
 </header>
@@ -1024,6 +1073,8 @@ c66 -3 133 -12 160 -22z"/>
       <div class="chips">
         <a class="chip chip-play" href="https://play.google.com/store/apps/details?id=com.domusrenov.ebanist&hl=en&referrer=utm_source%3Debanist-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-en" rel="noopener" target="_blank" data-goatcounter-click="play-hero"><svg class="gp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4c0 .6.7 1 1.2.6L21 12.6c.5-.3.5-1 0-1.3L5.2 2.2C4.7 1.9 4 2.2 4 2.8z"/></svg>Get it on Google Play</a>
         <a class="chip chip-tt" href="https://www.tiktok.com/@ebanist.app" rel="noopener" target="_blank" data-goatcounter-click="tiktok-hero"><svg class="tt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>@ebanist.app</a>
+        <a class="chip chip-ig" href="https://www.instagram.com/ebanistapp/" rel="noopener" target="_blank" data-goatcounter-click="instagram-hero"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Instagram</a>
+        <a class="chip chip-fb" href="https://www.facebook.com/profile.php?id=1338321806034355" rel="noopener" target="_blank" data-goatcounter-click="facebook-hero"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.6 21v-7.6h2.6l.4-3.1h-3V8.4c0-.9.3-1.5 1.6-1.5h1.6V4.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3.1h2.7V21z"/></svg>Facebook</a>
       </div>
     </div>
     <figure class="hero-stage" id="heroStage">
@@ -1240,14 +1291,50 @@ c66 -3 133 -12 160 -22z"/>
   </div>
 </section>
 
+<section class="sec btease-sec" id="blog">
+  <div class="wrap">
+    <p class="kicker mono rv">From the blog</p>
+    <h2 class="h2 split">News and ideas for <em>cabinet makers.</em></h2>
+    <div class="btease">
+      <a class="btease-card rv" href="/blog/whats-new-december-2026/" data-goatcounter-click="teaser-whats-new-december-2026">
+      <figure class="blog-thumb"><picture><source type="image/avif" srcset="/site/img/3d-explode-1200.avif"><img src="/site/img/3d-explode-1200.webp" width="1200" height="872" alt="" loading="lazy"></picture></figure>
+      <div><p class="mono">21 December 2026</p><h3>What's new in Ebanist: 21 November – 21 December 2026</h3><p>Site mode on the phone, step-by-step assembly sheets, bathroom furniture, lift-up beds, Shaker doors, an at-the-saw screen and designing from a photo with your own AI.</p></div>
+    </a>
+      <a class="btease-card rv" href="/blog/bathroom-furniture-vanity-mirror-column/" data-goatcounter-click="teaser-bathroom-furniture-vanity-mirror-column">
+      <figure class="blog-thumb"><picture><source type="image/avif" srcset="/site/img/case/bagno-finished-900.avif"><img src="/site/img/case/bagno-finished-900.webp" width="900" height="1200" alt="" loading="lazy"></picture></figure>
+      <div><p class="mono">21 December 2026</p><h3>Designing bathroom furniture: vanity unit, mirror cabinet and column</h3><p>How to plan bathroom furniture that survives damp and plumbing: the siphon decides the drawer, sealed edges, mirror cabinet with LED, tall column, wall hanging.</p></div>
+    </a>
+      <a class="btease-card rv" href="/blog/design-furniture-from-a-photo-ai/" data-goatcounter-click="teaser-design-furniture-from-a-photo-ai">
+      <figure class="blog-thumb"><picture><source type="image/avif" srcset="/site/img/3d-closed-1200.avif"><img src="/site/img/3d-closed-1200.webp" width="1200" height="872" alt="" loading="lazy"></picture></figure>
+      <div><p class="mono">21 December 2026</p><h3>Design furniture from a photo with the AI you already use</h3><p>Turn a photo of a room into a furniture project with ChatGPT, Claude or Gemini: you give the size, Ebanist writes the request and checks the answer. No server, no extra cost.</p></div>
+    </a>
+    </div>
+    <p class="btease-all rv"><a class="btn btn-line" href="/blog/" data-goatcounter-click="teaser-all">All articles <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="sec vstrip-sec" id="video">
+  <div class="wrap">
+    <p class="kicker mono rv">In action</p>
+    <h2 class="h2 split">Watch it <em>work,</em> start to finish.</h2>
+    <div class="vstrip">
+      <figure class="rv"><video controls playsinline preload="none" poster="/site/video/poster-ep1.webp" aria-label="Episode 1: open the app, first project (English)"><source src="/site/video/ebanist-ep1-en.mp4" type="video/mp4"></video><figcaption class="mono">Episode 1: open the app, first project (English)</figcaption></figure>
+      <figure class="rv"><video controls playsinline preload="none" poster="/site/video/poster-montaj.webp" aria-label="Step-by-step assembly sheet"><source src="/site/video/ebanist-montaj.mp4" type="video/mp4"></video><figcaption class="mono">Step-by-step assembly sheet</figcaption></figure>
+      <figure class="rv"><video controls playsinline preload="none" poster="/site/video/poster-cucina.webp" aria-label="A kitchen, from design to cut list (Italian)"><source src="/site/video/ebanist-cucina-it.mp4" type="video/mp4"></video><figcaption class="mono">A kitchen, from design to cut list (Italian)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="sec tt-sec" id="tiktok">
   <div class="wrap tt-in">
     <div>
-      <p class="kicker mono rv">Follow us on TikTok</p>
+      <p class="kicker mono rv">Follow us on TikTok, Instagram and Facebook</p>
       <h2 class="h2 split">See Ebanist <em>at work,</em> in 30 seconds.</h2>
       <p class="sub rv">Short videos from the site and the workshop: a unit designed on the phone, the cut list, the labels, the 3D. New clips every week.</p>
       <div class="cta-row rv">
         <a class="btn btn-tt" href="https://www.tiktok.com/@ebanist.app" rel="noopener" target="_blank" data-goatcounter-click="tiktok-section"><svg class="tt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>Watch on TikTok · @ebanist.app</a>
+        <a class="btn btn-ig" href="https://www.instagram.com/ebanistapp/" rel="noopener" target="_blank" data-goatcounter-click="instagram-section"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Instagram · @ebanistapp</a>
+        <a class="btn btn-fb" href="https://www.facebook.com/profile.php?id=1338321806034355" rel="noopener" target="_blank" data-goatcounter-click="facebook-section"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.6 21v-7.6h2.6l.4-3.1h-3V8.4c0-.9.3-1.5 1.6-1.5h1.6V4.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3.1h2.7V21z"/></svg>Facebook</a>
       </div>
     </div>
     <a class="tt-phone rv" href="https://www.tiktok.com/@ebanist.app" rel="noopener" target="_blank" aria-label="Watch on TikTok" data-goatcounter-click="tiktok-phone">
@@ -1365,6 +1452,8 @@ c66 -3 133 -12 160 -22z"/>
       <a href="/rambursare.html">Refunds</a>
       <a href="mailto:info@ebanist.com">info@ebanist.com</a>
       <a href="https://www.tiktok.com/@ebanist.app" rel="noopener" target="_blank">TikTok @ebanist.app</a>
+      <a href="https://www.instagram.com/ebanistapp/" rel="noopener" target="_blank">Instagram @ebanistapp</a>
+      <a href="https://www.facebook.com/profile.php?id=1338321806034355" rel="noopener" target="_blank">Facebook</a>
     </nav>
     <nav class="langs langs-foot" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/ro/" hreflang="ro" lang="ro">RO</a><a href="/it/" hreflang="it" lang="it">IT</a><a href="/fr/" hreflang="fr" lang="fr">FR</a><a href="/de/" hreflang="de" lang="de">DE</a><a href="/pl/" hreflang="pl" lang="pl">PL</a><a href="/es/" hreflang="es" lang="es">ES</a></nav>
   </div>
@@ -1374,8 +1463,8 @@ c66 -3 133 -12 160 -22z"/>
 <div class="xhair" id="xhair" aria-hidden="true"><i class="xh-h"></i><i class="xh-v"></i><span class="mono" id="xhairTxt"></span></div>
 
 <script src="/app/config/billing.js"></script>
-<script>window.EB={"lang":"en","langs":["en","ro","it","fr","de","pl","es"],"home":{"en":"/","ro":"/ro/","it":"/it/","fr":"/fr/","de":"/de/","pl":"/pl/","es":"/es/"},"langNames":{"en":"English","ro":"română","it":"italiano","fr":"français","de":"Deutsch","pl":"Polski","es":"Español"},"suggest":{"en":{"text":"This page is also in {lang}.","go":"Switch"},"ro":{"text":"Pagina e disponibilă și în {lang}.","go":"Schimbă"},"it":{"text":"Questa pagina è disponibile anche in {lang}.","go":"Cambia"},"fr":{"text":"Cette page existe aussi en {lang}.","go":"Changer"},"de":{"text":"Diese Seite gibt es auch in dieser Sprache: {lang}.","go":"Wechseln"},"pl":{"text":"Ta strona jest dostępna także w języku: {lang}.","go":"Przełącz"},"es":{"text":"Esta página también está disponible en: {lang}.","go":"Cambiar"}},"yearly":"Yearly — {y} · over three months free","pieces":["SIDE L","SIDE R","DIVIDER","SHELF","SHELF","PLINTH","DRAWER SIDE","DRAWER SIDE","DRAWER SIDE"],"app":"/app/?lang=en","ver":"5.163.0.s3"};</script>
-<script src="/site/js/main.js?v=5.163.0.s3" defer></script>
-<script src="/site/js/sheets.js?v=5.163.0.s3" defer></script>
+<script>window.EB={"lang":"en","langs":["en","ro","it","fr","de","pl","es"],"home":{"en":"/","ro":"/ro/","it":"/it/","fr":"/fr/","de":"/de/","pl":"/pl/","es":"/es/"},"langNames":{"en":"English","ro":"română","it":"italiano","fr":"français","de":"Deutsch","pl":"Polski","es":"Español"},"suggest":{"en":{"text":"This page is also in {lang}.","go":"Switch"},"ro":{"text":"Pagina e disponibilă și în {lang}.","go":"Schimbă"},"it":{"text":"Questa pagina è disponibile anche in {lang}.","go":"Cambia"},"fr":{"text":"Cette page existe aussi en {lang}.","go":"Changer"},"de":{"text":"Diese Seite gibt es auch in dieser Sprache: {lang}.","go":"Wechseln"},"pl":{"text":"Ta strona jest dostępna także w języku: {lang}.","go":"Przełącz"},"es":{"text":"Esta página también está disponible en: {lang}.","go":"Cambiar"}},"yearly":"Yearly — {y} · over three months free","pieces":["SIDE L","SIDE R","DIVIDER","SHELF","SHELF","PLINTH","DRAWER SIDE","DRAWER SIDE","DRAWER SIDE"],"app":"/app/?lang=en","ver":"5.163.0.s5"};</script>
+<script src="/site/js/main.js?v=5.163.0.s5" defer></script>
+<script src="/site/js/sheets.js?v=5.163.0.s5" defer></script>
 </body>
 </html>

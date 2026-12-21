@@ -31,7 +31,7 @@ const tplGuide = read("guide.html");
 /* ghiduri (SEO): site-src/guides/<slug>.json, câte o pagină per limbă din "langs"; limbile fără ghid nu primesc pagină, link sau hreflang */
 const GUIDES = fs.readdirSync(path.join(SRC, "guides")).filter(f => f.endsWith(".json")).sort()
   .map(f => ({ slug: f.slice(0, -5), file: `guides/${f}`, ...JSON.parse(read(`guides/${f}`)) }))
-  .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+  .sort((a, b) => b.date.localeCompare(a.date) || (a.rank ?? 99) - (b.rank ?? 99) || a.slug.localeCompare(b.slug));
 const tplHelp = read("help.html");
 const tplCut = read("cutlist.html");
 /* ajutorul: conținutul e al aplicației (app/ebanist-help.js), nu al site-ului — o singură sursă (D-109) */
@@ -60,7 +60,7 @@ function cmpRows(L) {
 const appHtml = fs.readFileSync(path.join(ROOT, "app/index.html"), "utf8");
 const APP_VER = (appHtml.match(/const APP_VER="([^"]+)"/) || [])[1] || "0";
 /* versiunea fișierelor site-ului (?v=): crește când se schimbă /site/*, fără să atingă versiunea aplicației */
-const SITE_REV = 3;
+const SITE_REV = 5;
 const SITE_VER = `${APP_VER}.s${SITE_REV}`;
 /* intro-ul (D-110): ACELAȘI marcaj ca în aplicație, luat din app/index.html — o singură sursă */
 const SPLASH = (() => { const a = appHtml.indexOf('<div id="splash"'), b = appHtml.indexOf("<script>", a);
@@ -200,7 +200,7 @@ function jsonld(L) {
       { "@type": "Offer", name: "Pro", price: num(PRICE_M), priceCurrency: "EUR", priceSpecification: { "@type": "UnitPriceSpecification", price: num(PRICE_M), priceCurrency: "EUR", unitCode: "MON" } },
       { "@type": "Offer", name: "Founders", price: num(PRICE_F), priceCurrency: "EUR" }
     ],
-    publisher: { "@type": "Organization", name: "Domus Renov SRL", email: cfg.EMAIL, sameAs: [cfg.TIKTOK_URL, cfg.PLAY_URL] }
+    publisher: { "@type": "Organization", name: "Domus Renov SRL", email: cfg.EMAIL, sameAs: [cfg.TIKTOK_URL, cfg.INSTAGRAM_URL, cfg.FACEBOOK_URL, cfg.PLAY_URL] }
   }).replace(/</g, "\\u003c");
 }
 function runtime(L) {
@@ -318,23 +318,49 @@ function guideBlocks(L, g) {
     mainEntityOfPage: u(L) }).replace(/</g, "\\u003c");
   return { url: u(L), hreflang: hreflang(u, g.langs), langlinks: langLinks(L, h, g.langs), langpick: langPick(L, h, g.langs), jsonld,
     gtitle: esc(c.title), gdesc: esc(c.desc), gkicker: esc(c.kicker), gh: c.h, glead: esc(c.lead), gdate: esc(c.date), gdateiso: g.date, gbody: body,
-    gcta: esc(c.cta), gctaBtn: esc(c.ctaBtn) };
+    gcta: esc(c.cta), gctaBtn: esc(c.ctaBtn), gmedia: guideMedia(L, g) };
+}
+/* poza (sau videoclipul) din capul articolului; imaginile sunt fișiere din /site/img, fără extensie în JSON (AVIF + WebP) */
+function guidePic(g, c, lazy = true) {
+  return `<picture><source type="image/avif" srcset="${g.cover}.avif"><img src="${g.cover}.webp" width="${g.coverW}" height="${g.coverH}" alt="${esc(c.alt || "")}"${lazy ? ' loading="lazy"' : ""}></picture>`;
+}
+function guideMedia(L, g) {
+  const c = g[L];
+  if (g.video) return `<figure class="wrap blog-hero-img is-vid"><video controls autoplay muted loop playsinline preload="metadata" poster="${g.video.poster}" aria-label="${esc(c.alt || c.title)}"><source src="${g.video.src}" type="video/mp4"></video>${c.cap ? `<figcaption class="mono">${esc(c.cap)}</figcaption>` : ""}</figure>`;
+  if (g.cover) return `<figure class="wrap blog-hero-img">${guidePic(g, c, false)}${c.cap ? `<figcaption class="mono">${esc(c.cap)}</figcaption>` : ""}</figure>`;
+  return "";
 }
 function guideCards(L) {
-  return GUIDES.filter(g => g.langs.includes(L)).map(g => `<a class="blog-card blog-card-text" href="${guideHome(L, g.slug)}" data-goatcounter-click="blog-guide-${g.slug}">
+  return GUIDES.filter(g => g.langs.includes(L)).map(g => g.cover
+    ? `<a class="blog-card blog-card-img" href="${guideHome(L, g.slug)}" data-goatcounter-click="blog-guide-${g.slug}">
+      <figure class="blog-thumb">${guidePic(g, { alt: "" })}</figure>
+      <div><p class="mono">${esc(g[L].date)}</p><h2 class="case-h2">${esc(g[L].title)}</h2><p>${esc(g[L].desc)}</p><span class="mono blog-read">${t(L, "blog.idx.read")} →</span></div>
+    </a>`
+    : `<a class="blog-card blog-card-text" href="${guideHome(L, g.slug)}" data-goatcounter-click="blog-guide-${g.slug}">
       <div><p class="mono">${esc(g[L].date)}</p><h2 class="case-h2">${esc(g[L].title)}</h2><p>${esc(g[L].desc)}</p><span class="mono blog-read">${t(L, "blog.idx.read")} →</span></div>
     </a>`).join("\n    ");
 }
+/* prima pagină: ultimele 3 articole cu poză; limba fără articol primește versiunea din engleză (cu lang="en") */
+function blogTeaser(L) {
+  return GUIDES.filter(g => g.cover).slice(0, 3).map(g => {
+    const own = g.langs.includes(L), l = own ? L : cfg.DEFAULT_LANG, c = g[l];
+    return `<a class="btease-card rv" href="${guideHome(l, g.slug)}"${own ? "" : ` hreflang="${l}" lang="${l}"`} data-goatcounter-click="teaser-${g.slug}">
+      <figure class="blog-thumb">${guidePic(g, { alt: "" })}</figure>
+      <div><p class="mono">${esc(c.date)}</p><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p></div>
+    </a>`;
+  }).join("\n      ");
+}
 
 /* ---------- randare ---------- */
+const ICO_IG = "<svg class=\"soc-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.3\" cy=\"6.7\" r=\".6\" fill=\"currentColor\"/></svg>", ICO_FB = "<svg class=\"soc-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M13.6 21v-7.6h2.6l.4-3.1h-3V8.4c0-.9.3-1.5 1.6-1.5h1.6V4.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3.1h2.7V21z\"/></svg>";
 function render(L, tplSrc = tpl, mode = null) {
   const guide = typeof mode === "string" && mode.startsWith("guide:") ? GUIDES.find(g => g.slug === mode.slice(6)) : null;
   const isCase = mode === true || mode === "case";
   const blocks = {
-    css: CSS, logo: LOGO, splash: SPLASH, lang: L, caseAssetLang: caseAsset(L), url: pageUrl(L), play: `${cfg.PLAY_URL}&hl=${L}&referrer=utm_source%3Debanist-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-${L}`, home: home(L), app: `${cfg.APP_URL}?lang=${L}`, ver: SITE_VER,
+    css: CSS, icoIg: ICO_IG, icoFb: ICO_FB, logo: LOGO, splash: SPLASH, lang: L, caseAssetLang: caseAsset(L), url: pageUrl(L), play: `${cfg.PLAY_URL}&hl=${L}&referrer=utm_source%3Debanist-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-${L}`, home: home(L), app: `${cfg.APP_URL}?lang=${L}`, ver: SITE_VER,
     hreflang: hreflang(), langlinks: langLinks(L), langpick: langPick(L), jsonld: jsonld(L), runtime: runtime(L),
     cutrows: cutRows(L), labels: labels(L), assembly: assembly(L), types: types(L), swatches: swatches(),
-    sheets: sheets(L), caseUrl: caseHome(L), caserows: caseRows(L), priceMonthly: esc(PRICE_M), blogIdx: blogHome(L), helpIdx: helpHome(L), cutIdx: cutHome(L), postUrl: postHome(L), post5Url: post5Home(L), post6Url: post6Home(L), video: `/site/video/ebanist-whats-new-${vidLang(L)}.mp4`, poster: `/site/video/poster-${vidLang(L)}.webp`, og: "blog-whats-new.jpg", guidecards: guideCards(L), priceFounders: esc(PRICE_F), cmp: cmpRows(L), yearly: esc(t(L, "price.yearly").replace("{y}", PRICE_Y))
+    sheets: sheets(L), caseUrl: caseHome(L), caserows: caseRows(L), priceMonthly: esc(PRICE_M), blogIdx: blogHome(L), helpIdx: helpHome(L), cutIdx: cutHome(L), postUrl: postHome(L), post5Url: post5Home(L), post6Url: post6Home(L), video: `/site/video/ebanist-whats-new-${vidLang(L)}.mp4`, poster: `/site/video/poster-${vidLang(L)}.webp`, og: "blog-whats-new.jpg", guidecards: guideCards(L), blogteaser: blogTeaser(L), priceFounders: esc(PRICE_F), cmp: cmpRows(L), yearly: esc(t(L, "price.yearly").replace("{y}", PRICE_Y))
   };
   if (isCase) Object.assign(blocks, { url: caseUrl(L), hreflang: hreflang(caseUrl), langlinks: langLinks(L, caseHome), langpick: langPick(L, caseHome), jsonld: caseJsonld(L) });
   if (mode === "post") Object.assign(blocks, { url: postUrl(L), hreflang: hreflang(postUrl), langlinks: langLinks(L, postHome), langpick: langPick(L, postHome), jsonld: postJsonld(L) });

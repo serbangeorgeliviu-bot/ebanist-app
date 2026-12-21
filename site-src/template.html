@@ -59,6 +59,8 @@
     <nav class="langs" aria-label="{{nav.langLabel}}">{{@langlinks}}</nav>
     {{@langpick}}
     <a class="tt-btn" href="{{@cfg.TIKTOK_URL}}" rel="noopener" target="_blank" aria-label="TikTok {{@cfg.TIKTOK_HANDLE}}" data-goatcounter-click="tiktok-header"><svg class="tt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></a>
+    <a class="tt-btn soc-hd ig-btn" href="{{@cfg.INSTAGRAM_URL}}" rel="noopener" target="_blank" aria-label="Instagram {{@cfg.INSTAGRAM_HANDLE}}" data-goatcounter-click="instagram-header">{{@icoIg}}</a>
+    <a class="tt-btn soc-hd fb-btn" href="{{@cfg.FACEBOOK_URL}}" rel="noopener" target="_blank" aria-label="Facebook Ebanist" data-goatcounter-click="facebook-header">{{@icoFb}}</a>
     <a class="btn btn-laser btn-sm" href="{{@app}}" data-goatcounter-click="cta-header">{{nav.cta}}</a>
   </div>
 </header>
@@ -80,6 +82,8 @@
       <div class="chips">
         <a class="chip chip-play" href="{{@play}}" rel="noopener" target="_blank" data-goatcounter-click="play-hero"><svg class="gp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4c0 .6.7 1 1.2.6L21 12.6c.5-.3.5-1 0-1.3L5.2 2.2C4.7 1.9 4 2.2 4 2.8z"/></svg>{{play.live}}</a>
         <a class="chip chip-tt" href="{{@cfg.TIKTOK_URL}}" rel="noopener" target="_blank" data-goatcounter-click="tiktok-hero"><svg class="tt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>{{@cfg.TIKTOK_HANDLE}}</a>
+        <a class="chip chip-ig" href="{{@cfg.INSTAGRAM_URL}}" rel="noopener" target="_blank" data-goatcounter-click="instagram-hero">{{@icoIg}}Instagram</a>
+        <a class="chip chip-fb" href="{{@cfg.FACEBOOK_URL}}" rel="noopener" target="_blank" data-goatcounter-click="facebook-hero">{{@icoFb}}Facebook</a>
       </div>
     </div>
     <figure class="hero-stage" id="heroStage">
@@ -300,7 +304,32 @@
   </div>
 </section>
 
-<!-- ======================= 6c · TIKTOK ======================= -->
+<!-- ======================= 6b · DIN BLOG ======================= -->
+<section class="sec btease-sec" id="blog">
+  <div class="wrap">
+    <p class="kicker mono rv">{{bt.kicker}}</p>
+    <h2 class="h2 split">{{bt.h}}</h2>
+    <div class="btease">
+      {{@blogteaser}}
+    </div>
+    <p class="btease-all rv"><a class="btn btn-line" href="{{@blogIdx}}" data-goatcounter-click="teaser-all">{{bt.all}} <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<!-- ======================= 6b2 · VIDEO ======================= -->
+<section class="sec vstrip-sec" id="video">
+  <div class="wrap">
+    <p class="kicker mono rv">{{vs.kicker}}</p>
+    <h2 class="h2 split">{{vs.h}}</h2>
+    <div class="vstrip">
+      <figure class="rv"><video controls playsinline preload="none" poster="/site/video/poster-ep1.webp" aria-label="{{vs.1}}"><source src="/site/video/ebanist-ep1-en.mp4" type="video/mp4"></video><figcaption class="mono">{{vs.1}}</figcaption></figure>
+      <figure class="rv"><video controls playsinline preload="none" poster="/site/video/poster-montaj.webp" aria-label="{{vs.2}}"><source src="/site/video/ebanist-montaj.mp4" type="video/mp4"></video><figcaption class="mono">{{vs.2}}</figcaption></figure>
+      <figure class="rv"><video controls playsinline preload="none" poster="/site/video/poster-cucina.webp" aria-label="{{vs.3}}"><source src="/site/video/ebanist-cucina-it.mp4" type="video/mp4"></video><figcaption class="mono">{{vs.3}}</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 6c · SOCIAL (TikTok, Instagram, Facebook) ======================= -->
 <section class="sec tt-sec" id="tiktok">
   <div class="wrap tt-in">
     <div>
@@ -309,6 +338,8 @@
       <p class="sub rv">{{tt.d}}</p>
       <div class="cta-row rv">
         <a class="btn btn-tt" href="{{@cfg.TIKTOK_URL}}" rel="noopener" target="_blank" data-goatcounter-click="tiktok-section"><svg class="tt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>{{tt.btn}} · {{@cfg.TIKTOK_HANDLE}}</a>
+        <a class="btn btn-ig" href="{{@cfg.INSTAGRAM_URL}}" rel="noopener" target="_blank" data-goatcounter-click="instagram-section">{{@icoIg}}Instagram · {{@cfg.INSTAGRAM_HANDLE}}</a>
+        <a class="btn btn-fb" href="{{@cfg.FACEBOOK_URL}}" rel="noopener" target="_blank" data-goatcounter-click="facebook-section">{{@icoFb}}Facebook</a>
       </div>
     </div>
     <a class="tt-phone rv" href="{{@cfg.TIKTOK_URL}}" rel="noopener" target="_blank" aria-label="{{tt.btn}}" data-goatcounter-click="tiktok-phone">
@@ -430,6 +461,8 @@
       <a href="/rambursare.html">{{foot.refund}}</a>
       <a href="mailto:{{@cfg.EMAIL}}">{{@cfg.EMAIL}}</a>
       <a href="{{@cfg.TIKTOK_URL}}" rel="noopener" target="_blank">TikTok {{@cfg.TIKTOK_HANDLE}}</a>
+      <a href="{{@cfg.INSTAGRAM_URL}}" rel="noopener" target="_blank">Instagram {{@cfg.INSTAGRAM_HANDLE}}</a>
+      <a href="{{@cfg.FACEBOOK_URL}}" rel="noopener" target="_blank">Facebook</a>
     </nav>
     <nav class="langs langs-foot" aria-label="{{nav.langLabel}}">{{@langlinks}}</nav>
   </div>
