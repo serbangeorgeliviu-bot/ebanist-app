@@ -7,8 +7,8 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 **Instagram și Facebook pe site, trei articole noi în blog, poze în blog și pe prima pagină.**
 - Butoane Instagram (`@ebanistapp`) și Facebook în antet (de la 700 px în sus), în hero, în secțiunea de social și în subsolul fiecărei pagini; `INSTAGRAM_URL`/`FACEBOOK_URL` în `site.config.json`, `sameAs` în datele structurate.
-- Articole noi (en, ro, it, fr): «Noutăți în Ebanist: 21 noiembrie – 21 decembrie 2026» (cu animația fișei de montaj), «Mobilier de baie: bază, oglindă, coloană», «Proiectează mobilă dintr-o poză, cu AI-ul tău». Ghidurile pot avea acum poză sau videoclip (`cover`, `video`) și apar cu miniatură în blog.
-- Prima pagină: secțiune nouă «Din blog» cu ultimele trei articole; în limbile fără articol (de, es, pl) trimite la varianta în engleză.
+- Articole noi (în toate cele 7 limbi): «Noutăți în Ebanist: 21 noiembrie – 21 decembrie 2026» (cu animația fișei de montaj), «Mobilier de baie: bază, oglindă, coloană», «Proiectează mobilă dintr-o poză, cu AI-ul tău». Ghidurile pot avea acum poză sau videoclip (`cover`, `video`) și apar cu miniatură în blog.
+- Prima pagină: secțiune nouă «Din blog» cu ultimele trei articole.
 - Secțiune «În acțiune» pe prima pagină, cu trei clipuri din repo (episodul 1 «Ebanist de la zero», fișa de montaj, bucătăria), fără clipuri generate.
 - Test: `cd test && node run.js` (pagina comisă la zi).
 
