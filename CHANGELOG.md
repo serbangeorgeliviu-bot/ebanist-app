@@ -3,6 +3,16 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.177.0 — 21 decembrie 2026
+
+**Render și Decor mai aproape de clipuri, D-272 (etapa 3).** Numai prezentare: geometria, distinta, devizul și `deriveCarcass` neatinse; un proiect fără decor dă aceeași distinctă ca înainte.
+- **Travertin cu vene ondulate** (`EBRender.travertine`, v3): vene care se unduiesc (deformare de domeniu), straturi la trei frecvențe, pori alungiți moi; variație între plăci (`variant`) și intensitate reglabilă (`look.vein` 0–2, cursor «Vene» în Ambient). Determinist, periodic.
+- **Flacără de bioetanol** (`fiamma`): limbi de foc cu degrade și halou, animată (~24 fps, se oprește sub `prefers-reduced-motion`, în capturi și teste) sau statică (`look.flame` = `anim`/`still`).
+- **Decor mai detaliat, tot procedural, fără biblioteci:** vază și boluri strunjite (profil rotit, `lathe`), cărți cu cotor colorat, rând de cărți (tip nou `bookrow`), ramură cu frunze, plantă cu ghiveci și frunze în spirală, perne moi, canapea cu cusături, picioare și soclu. O plasă îmbinată pe material pentru fiecare obiect.
+- **Cadre:** planta și pernele din prim-plan sunt la scară mai mică; holul are un cadru mai strâns.
+- **Telefon:** panoul Decor e o foaie jos, pliabilă (mică / mijlocie / mare), cu mâner tras cu degetul, care lasă 3D-ul vizibil.
+- Teste: `decor.test.js`, `render.test.js` (+ vene, variante, cusătură, profiluri, flacără).
+
 ## 5.176.0 — 21 decembrie 2026
 
 **Decor și ambient editabile, Render peste tot, D-269 (etapa 2).** Tot ce se vedea numai în clipuri e acum în aplicație, pentru orice proiect.

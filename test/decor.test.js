@@ -10,12 +10,12 @@ load("ebanist-decor.js", ctx); load("ebanist-decor-i18n.js", ctx); load("ebanist
 const D = ctx.EBDecor, J = x => JSON.parse(JSON.stringify(x));
 const SF = [{ k: "shelf", x0: 1000, x1: 1700, z0: 20, z1: 340, y: 1181 }, { k: "shelf", x0: 1000, x1: 1700, z0: 20, z1: 340, y: 1689 }, { k: "top", x0: 0, x1: 2000, z0: 0, z1: 558, y: 845 }, { k: "floor", x0: 0, x1: 6000, z0: 0, z1: 5000, y: 0 }];
 
-test("catalogul: 13 tipuri, fiecare cu primitive valide și culori din paletă", () => {
-  assert.equal(D.TYPES.length, 13);
-  for (const t of ["vase", "branch", "books", "bowl", "ceramic", "sofa", "coffee", "rug", "plant", "lamp", "tlamp", "cushion", "blanket"]) assert.ok(D.CATALOG[t], t);
+test("catalogul: 14 tipuri, fiecare cu primitive valide și culori din paletă", () => {
+  assert.equal(D.TYPES.length, 14);
+  for (const t of ["vase", "branch", "books", "bookrow", "bowl", "ceramic", "sofa", "coffee", "rug", "plant", "lamp", "tlamp", "cushion", "blanket"]) assert.ok(D.CATALOG[t], t);
   for (const t of D.TYPES) {
     const P = D.prims(t); assert.ok(P.length >= 1, t);
-    for (const q of P) { assert.ok(["box", "cyl", "sph"].includes(q.s), t + q.s); assert.ok(["cer", "fab", "wood", "leaf", "metal", "paper", "stone"].includes(q.m), t + q.m); assert.equal(q.p.length, 3); assert.ok(q.d.every(v => v > 0), t); }
+    for (const q of P) { assert.ok(["box", "cyl", "sph", "lathe", "leaf", "pillow"].includes(q.s), t + q.s); assert.ok(["cer", "fab", "wood", "leaf", "metal", "paper", "stone", "soil"].includes(q.m), t + q.m); if (q.s === "lathe") assert.ok(D.PROFILES[q.pr] && D.PROFILES[q.pr].length >= 4, t + " profil"); assert.equal(q.p.length, 3); assert.ok(q.d.every(v => v > 0), t); }
     assert.ok(D.CATALOG[t].on && D.PALETTE.some(c => c.id === D.CATALOG[t].c), t);
   }
   assert.ok(D.PALETTE.length >= 10 && D.PALETTE.every(c => /^#[0-9a-f]{6}$/.test(c.hex)));
@@ -124,8 +124,8 @@ test("primitive în lume: determinist, rotația în jurul verticalei, scara", ()
 test("ambient (p.look): igienizare, presetări, păstrează alegerea Render", () => {
   assert.equal(D.sanitizeLook("x"), null); assert.equal(D.sanitizeLook([1]), null);
   const l = D.sanitizeLook({ floor: "lava", floorTone: "#ABCDEF", wall: "red", ceil: "#12", light: "noon", led: 99, win: "up", render: "yes", preset: "x" });
-  assert.deepEqual(J(l), { floor: "herring", floorTone: "#abcdef", wall: null, ceil: null, light: "day", led: 2, win: "left" });
-  assert.equal(D.sanitizeLook({ led: 0 }).led, 0.3); assert.equal(D.sanitizeLook({ render: true }).render, true);
+  assert.deepEqual(J(l), { floor: "herring", floorTone: "#abcdef", wall: null, ceil: null, light: "day", led: 2, win: "left", vein: 1, flame: "anim" });
+  assert.equal(D.sanitizeLook({ led: 0 }).led, 0.3); assert.equal(D.sanitizeLook({ vein: 9 }).vein, 2); assert.equal(D.sanitizeLook({ vein: -1 }).vein, 0); assert.equal(D.sanitizeLook({ vein: "x" }).vein, 1); assert.equal(D.sanitizeLook({ flame: "still" }).flame, "still"); assert.equal(D.sanitizeLook({ flame: "x" }).flame, "anim"); assert.equal(D.sanitizeLook({ render: true }).render, true);
   assert.deepEqual(J(D.PRESET_IDS.slice().sort()), ["evening", "neutral", "riviera"]);
   const p = D.applyPreset({ render: true, floor: "carpet" }, "evening"); assert.equal(p.light, "evening"); assert.equal(p.win, "off"); assert.equal(p.render, true); assert.equal(p.preset, "evening"); assert.equal(p.floor, "herring");
   assert.deepEqual(J(D.applyPreset(null, "nimic")), J(D.defaultLook()));
@@ -174,4 +174,26 @@ test("cablare: scripturile, SW, texte, cele patru locuri de desen (Constructor, 
   /* decorul nu atinge geometria: nu apare în buildModule, deriveCarcass, distinctă */
   const core = fs.readFileSync(path.join(APP, "ebanist-core.js"), "utf8"); assert.ok(!/\bdecor\b|p\.look/.test(core.replace(/decorat|decori|Decor\w*/g, "")), "ebanist-core nu știe de decor");
   assert.ok(!/EBDecor|p\.decor/.test(fs.readFileSync(path.join(APP, "ebanist-nest.js"), "utf8")));
+});
+
+/* ===== D-272 (5.177.0): profile strunjite, frunze, perne, rând de cărți, vene și flacără în ambient ===== */
+test("profile strunjite: fiecare `lathe` are profil în PROFILES, ordonat și cu raze pozitive; vaza/bolul/ghiveciul îl folosesc", () => {
+  assert.ok(Object.keys(D.PROFILES).length >= 7);
+  for (const k of ["vase", "ceramic", "bowl", "pot", "lampbase", "plate", "jug"]) { const p = D.PROFILES[k]; assert.ok(Array.isArray(p) && p.length >= 4, k); for (const q of p) assert.ok(q[0] >= 0 && q[1] >= 0, k); }
+  for (const t of ["vase", "bowl", "ceramic", "plant"]) assert.ok(D.prims(t).some(q => q.s === "lathe" && D.PROFILES[q.pr]), t);
+  for (const t of ["branch", "plant"]) assert.ok(D.prims(t).some(q => q.s === "leaf"), t);
+  assert.ok(D.prims("cushion").some(q => q.s === "pillow"));
+});
+test("rând de cărți: mai multe cărți, culori diferite de cotor, determinist", () => {
+  const P = D.prims("bookrow"); assert.ok(P.length >= 6); assert.equal(JSON.stringify(P), JSON.stringify(D.prims("bookrow")));
+  assert.ok(new Set(P.filter(q => q.m === "paper" || q.m === "fab").map(q => q.c || "")).size >= 1);
+});
+test("ambient: `vein` 0–2 (o zecimală) și `flame` anim|still, valori invalide cad pe implicit", () => {
+  assert.equal(D.sanitizeLook({ vein: 1.26 }).vein, 1.3); assert.equal(D.sanitizeLook({ vein: 9 }).vein, 2); assert.equal(D.sanitizeLook({ vein: -3 }).vein, 0); assert.equal(D.sanitizeLook({ vein: "x" }).vein, 1);
+  assert.equal(D.sanitizeLook({ flame: "still" }).flame, "still"); assert.equal(D.sanitizeLook({ flame: "foc" }).flame, "anim");
+});
+test("D-272: viewerul are flacăra (înghețată în capturi/teste) și panoul de pe telefon", () => {
+  const V = fs.readFileSync(path.join(APP, "viewer3d.js"), "utf8"), U = fs.readFileSync(path.join(APP, "ebanist-decor-ui.js"), "utf8");
+  assert.ok(/FLAME_T0/.test(V) && /prefers-reduced-motion/.test(V) && /attachFlame/.test(V));
+  assert.ok(/sz-min/.test(U) && /dc-grip/.test(U) && /dcVein/.test(U));
 });

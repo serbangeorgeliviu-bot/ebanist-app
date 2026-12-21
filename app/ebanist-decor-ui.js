@@ -13,10 +13,14 @@
      renderOn()      → stilul curent
      shelf()         → { n: corpuri cu rafturi, on: câte au LED sub rafturi }
      setShelfLed(on) → pornește/oprește LED-ul sub rafturi pe corpurile cu rafturi
+     fire()          → true dacă proiectul are un șemineu (se arată setarea flăcării)
+   Pe telefon (≤ 640 px) panoul e o foaie jos, cu mâner: 3 trepte (închisă = numai antetul, la mijloc, mare); mânerul se trage sau se atinge, iar 3D-ul rămâne vizibil.
    ===================================================================== */
 (function (global) {
   "use strict";
-  var D = global.EBDecor, X = null, sel = [], hist = null, tab = "decor", step = 50, el = null, collapsed = false, styled = false;
+  var D = global.EBDecor, X = null, sel = [], hist = null, tab = "decor", step = 50, el = null, collapsed = false, styled = false, sheet = "mid", drag = null;
+  var SHEETS = ["min", "mid", "max"];
+  function phone() { try { return !!(global.matchMedia && global.matchMedia("(max-width:640px)").matches); } catch (e) { return false; } }
 
   var CSS = "#decorPanel{position:fixed;z-index:60;right:12px;top:72px;width:344px;max-width:calc(100vw - 24px);max-height:calc(100vh - 96px);display:none;flex-direction:column;" +
     "background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh-3);font:13px/1.35 var(--font-body)}" +
@@ -45,7 +49,15 @@
     "#decorPanel .dc-list button{display:flex;align-items:center;gap:6px}" +
     "#decorPanel .dc-dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--ink-b);display:inline-block}" +
     "#decorPanel .dc-info{margin:6px 0 0;padding:0;list-style:none;color:var(--muted);font-size:12px}" +
-    "@media (max-width:640px){#decorPanel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-width:none;max-height:46vh}}";
+    "#decorPanel .dc-grip{display:none}" +
+    "@media (max-width:640px){#decorPanel{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;max-height:none;border-radius:18px 18px 0 0;border-width:1px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.3);padding-bottom:env(safe-area-inset-bottom);transition:height .22s ease;touch-action:pan-y}" +
+    "#decorPanel.sz-min{height:auto}#decorPanel.sz-mid{height:34vh}#decorPanel.sz-max{height:68vh}" +
+    "#decorPanel.sz-min .dc-b{display:none}" +
+    "#decorPanel .dc-h{position:relative;padding:18px 12px 8px;touch-action:none;user-select:none;-webkit-user-select:none}" +
+    "#decorPanel .dc-grip{display:block;position:absolute;left:50%;top:4px;width:64px;height:20px;margin-left:-32px;background:none;border:0;padding:0;cursor:pointer}#decorPanel .dc-grip::after{content:\"\";position:absolute;left:10px;right:10px;top:7px;height:5px;border-radius:3px;background:var(--muted);opacity:.55}" +
+    "#decorPanel .dc-b{flex:1;min-height:0;padding:8px 12px 12px}" +
+    "#decorPanel .dc-grid button,#decorPanel .dc-act button{padding:5px 9px}" +
+    "#decorPanel .dc-x{padding:8px 12px}}";
 
   function T(k) { return X.t(k); }
   function nm(t) { return T("dcT_" + t); }
@@ -117,6 +129,8 @@
     h += '<div class="dc-row"><b>' + X.esc(T("lkCeil")) + "</b></div>" + sw(D.CEIL_TONES, lk.ceil, "ctone", true);
     h += "<h4>" + X.esc(T("lkLight")) + '</h4><div class="dc-grid">' + D.LIGHTS.map(function (l) { return '<button type="button" data-light="' + l + '" class="' + (lk.light === l ? "on" : "") + '">' + X.esc(T(l === "day" ? "lkDay" : "lkEvening")) + "</button>"; }).join("") + "</div>";
     h += '<div class="dc-row"><label for="dcLed"><b>' + X.esc(T("lkLed")) + '</b></label><input id="dcLed" type="range" min="0.3" max="2" step="0.1" value="' + lk.led + '" aria-valuetext="' + lk.led + '"><small>' + lk.led + "×</small></div>";
+    h += '<div class="dc-row"><label for="dcVein"><b>' + X.esc(T("lkVein")) + '</b></label><input id="dcVein" type="range" min="0" max="2" step="0.1" value="' + lk.vein + '" aria-valuetext="' + lk.vein + '"><small>' + lk.vein + "×</small></div>";
+    if (X.fire && X.fire()) h += "<h4>" + X.esc(T("lkFlame")) + '</h4><div class="dc-grid">' + D.FLAMES.map(function (f) { return '<button type="button" data-flame="' + f + '" class="' + (lk.flame === f ? "on" : "") + '">' + X.esc(T(f === "anim" ? "lkFlameAnim" : "lkFlameStill")) + "</button>"; }).join("") + "</div>";
     h += "<h4>" + X.esc(T("lkWin")) + '</h4><div class="dc-grid">' + D.WINS.map(function (w) { return '<button type="button" data-win="' + w + '" class="' + (lk.win === w ? "on" : "") + '">' + X.esc(T(w === "left" ? "lkLeft" : w === "right" ? "lkRight" : "lkOff")) + "</button>"; }).join("") + "</div>";
     h += "<h4>" + X.esc(T("lkShelfLed")) + "</h4>";
     if (!sh.n) h += '<p class="dc-sub">' + X.esc(T("lkShelfLedNo")) + "</p>";
@@ -125,16 +139,22 @@
   }
   function paint() {
     if (!el) return;
-    var h = '<div class="dc-h" data-min="1"><h3 id="dcTitleH">' + X.esc(T("dcTitle")) + '</h3><button type="button" class="dc-x" data-close="1" aria-label="' + X.esc(T("dcClose")) + '">✕</button></div>' +
+    var h = '<div class="dc-h" data-min="1"><button type="button" class="dc-grip" data-min="1" aria-label="' + X.esc(T("dcToggle")) + '"></button><h3 id="dcTitleH">' + X.esc(T("dcTitle")) + '</h3><button type="button" class="dc-x" data-close="1" aria-label="' + X.esc(T("dcClose")) + '">✕</button></div>' +
       '<div class="dc-b"><div class="dc-seg" role="tablist"><button type="button" role="tab" data-tab="decor" class="' + (tab === "decor" ? "on" : "") + '" aria-selected="' + (tab === "decor") + '">' + X.esc(T("dcTabDecor")) +
       '</button><button type="button" role="tab" data-tab="look" class="' + (tab === "look" ? "on" : "") + '" aria-selected="' + (tab === "look") + '">' + X.esc(T("dcTabLook")) + "</button></div>" + (tab === "decor" ? decorTab() : lookTab()) + "</div>";
     var scr = el.querySelector(".dc-b"), top = scr ? scr.scrollTop : 0;
-    el.innerHTML = h; el.classList.toggle("min", collapsed);
+    el.innerHTML = h; el.classList.toggle("min", collapsed && !phone());
+    SHEETS.forEach(function (z) { el.classList.toggle("sz-" + z, z === sheet); });
+    var gp = el.querySelector(".dc-grip"); if (gp) gp.setAttribute("aria-expanded", String(sheet !== "min"));
     var b = el.querySelector(".dc-b"); if (b) b.scrollTop = top;
   }
 
   function act(e) {
-    if (e.target.closest("[data-min]") && !e.target.closest("[data-close]")) { collapsed = !collapsed; paint(); return; }
+    if (e.target.closest("[data-min]") && !e.target.closest("[data-close]")) {
+      if (drag && drag.moved) { drag = null; return; }   /* un gest de tragere nu e și un clic */
+      if (phone()) sheet = sheet === "min" ? "mid" : "min"; else collapsed = !collapsed;
+      paint(); return;
+    }
     var b = e.target.closest("button,select,input"); if (!b || !el.contains(b)) return;
     var d = b.dataset, L = list(), S = sel.slice();
     if (d.close) { close(); return; }
@@ -165,14 +185,20 @@
     if (b.hasAttribute("data-ctone")) { commitLook({ ceil: d.ctone || null }); return; }
     if (d.light) { commitLook({ light: d.light }); return; }
     if (d.win) { commitLook({ win: d.win }); return; }
+    if (d.flame) { commitLook({ flame: d.flame }); return; }
     if (d.shled != null) { X.setShelfLed(d.shled === "1"); paint(); return; }
   }
   function onInput(e) {
     var b = e.target;
     if (b.id === "dcStep") { step = +b.value || 50; return; }
+    if (b.id === "dcVein") { var pv = P(); if (!pv) return; var cv = Object.assign({}, pv.look || D.defaultLook(), { vein: +b.value }); delete cv.preset; pv.look = D.sanitizeLook(cv); var sv = b.parentNode.querySelector("small"); if (sv) sv.textContent = pv.look.vein + "×"; b.dataset.pending = "1"; return; }
     if (b.id === "dcLed") { var p = P(); if (!p) return; var cur = Object.assign({}, p.look || D.defaultLook(), { led: +b.value }); delete cur.preset; p.look = D.sanitizeLook(cur); X.glLook(p.look); var sm = b.parentNode.querySelector("small"); if (sm) sm.textContent = p.look.led + "×"; }
   }
-  function onChange(e) { if (e.target.id === "dcStep") { step = +e.target.value || 50; return; } if (e.target.id === "dcLed") { X.persist(); paint(); } }
+  function onChange(e) {
+    if (e.target.id === "dcStep") { step = +e.target.value || 50; return; }
+    if (e.target.id === "dcLed") { X.persist(); paint(); return; }
+    if (e.target.id === "dcVein") { var p = P(); if (p && p.look) { X.persist(); X.glLook(p.look); paint(); } }   /* textura travertinului se face din nou numai la sfârșitul gestului, nu la fiecare pas */
+  }
 
   function ensure() {
     if (el) return;
@@ -180,11 +206,26 @@
     el = document.createElement("div"); el.id = "decorPanel"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "false"); el.setAttribute("aria-labelledby", "dcTitleH");
     document.body.appendChild(el);
     el.addEventListener("click", act); el.addEventListener("input", onInput); el.addEventListener("change", onChange);
-    el.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") close();
+    });
+    /* foaia de pe telefon: mânerul (antetul) se trage în sus/jos între cele 3 trepte; un gest scurt rămâne un simplu clic */
+    el.addEventListener("pointerdown", function (e) {
+      if (!phone() || !e.target.closest(".dc-h") || e.target.closest("[data-close]")) return;
+      drag = { y: e.clientY, moved: false, id: e.pointerId }; try { e.target.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    el.addEventListener("pointermove", function (e) { if (drag && Math.abs(e.clientY - drag.y) > 10) drag.moved = true; });
+    el.addEventListener("pointerup", function (e) {
+      if (!drag) return;
+      var dy = e.clientY - drag.y, i = SHEETS.indexOf(sheet);
+      if (drag.moved) { if (dy < -34 && i < SHEETS.length - 1) sheet = SHEETS[i + 1]; else if (dy > 34 && i > 0) sheet = SHEETS[i - 1]; paint(); var d0 = drag; setTimeout(function () { if (drag === d0) drag = null; }, 350); }
+      else drag = null;
+    });
+    el.addEventListener("pointercancel", function () { drag = null; });
   }
   function open(startTab) {
     if (!X) return; ensure(); if (startTab) tab = startTab;
-    hist = D.makeHistory(30); sel = []; collapsed = false; paint(); el.classList.add("on");
+    hist = D.makeHistory(30); sel = []; collapsed = false; sheet = "mid"; drag = null; paint(); el.classList.add("on");
     X.glDecor(list(), sel);
   }
   function close() { if (!el) return; el.classList.remove("on"); sel = []; try { X.glDecor(list(), []); } catch (e) {} }

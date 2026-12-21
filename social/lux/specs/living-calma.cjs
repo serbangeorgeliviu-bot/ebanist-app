@@ -30,11 +30,11 @@ module.exports = function () {
     DC("d7", "vase", "sand", 4250, 2198, 179), DC("d8", "ceramic", "sand", 4560, 2198, 179),
     DC("d9", "bowl", "cream", 4300, 1689, 179), DC("d10", "books", "sand", 4630, 1689, 179),
     DC("d11", "books", "stone", 4250, 1181, 179), DC("d12", "ceramic", "stone", 4600, 1181, 179),
-    DC("d13", "rug", "sand", 3100, 0, 2900),
-    DC("d14", "coffee", "stone", 3100, 0, 2350), DC("d15", "bowl", "cream", 3050, 360, 2350, { on: "top", sn: 0 }),
-    DC("d16", "sofa", "cream", 3100, 0, 3550, { r: 180 }),
-    DC("d17", "cushion", "stone", 2420, 490, 3800, { r: 190, s: 0.85, on: "top", sn: 0 }), DC("d18", "cushion", "sand", 3780, 490, 3800, { r: 170, s: 0.85, on: "top", sn: 0 }),
-    DC("d19", "plant", "terracotta", 250, 0, 650), DC("d20", "lamp", "cream", 6000, 0, 650)
+    DC("d13", "rug", "sand", 3100, 0, 3250),
+    DC("d14", "coffee", "stone", 3100, 0, 2850), DC("d15", "bowl", "cream", 3050, 360, 2850, { on: "top", sn: 0 }),
+    DC("d16", "sofa", "cream", 3100, 0, 3800, { r: 180 }),
+    DC("d17", "cushion", "stone", 2300, 490, 4010, { r: 190, s: 0.75, on: "top", sn: 0 }), DC("d18", "cushion", "sand", 3900, 490, 4010, { r: 170, s: 0.75, on: "top", sn: 0 }),
+    DC("d19", "plant", "terracotta", 330, 0, 520, { s: 0.85 }), DC("d20", "lamp", "cream", 6000, 0, 650)
   ];
   return {
     decor,

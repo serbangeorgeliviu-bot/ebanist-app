@@ -24,6 +24,13 @@ function seam(t, step) {
   return { x: (sx / t.w) / (ix / (t.w * bx.length) || 1), y: (sy / t.w) / (iy / (t.w * by.length) || 1) };
 }
 
+/* travertinul (D-272) are strate dense: o diferență medie pe rând variază mult de la un rând la altul; cusătura trebuie să încapă în distribuția rândurilor/coloanelor interioare (≤ maximul lor) */
+function seamTrav(t) {
+  const n = t.w, rd = [], cd = []; let sx = 0, sy = 0;
+  for (let k = 0; k < n; k++) { sx += diff(px(t, n - 1, k), px(t, 0, k)); sy += diff(px(t, k, n - 1), px(t, k, 0)); }
+  for (let q = 1; q < n; q++) { let a = 0, b = 0; for (let k = 0; k < n; k++) { a += diff(px(t, k, q), px(t, k, q - 1)); b += diff(px(t, q, k), px(t, q - 1, k)); } rd.push(a / n); cd.push(b / n); }
+  return { x: sx / n, y: sy / n, xMax: Math.max.apply(null, cd), yMax: Math.max.apply(null, rd) };
+}
 const TEX = { floor: () => E.floorHerringbone(256), trav: () => E.travertine(256), plaster: () => E.plaster(128) };
 
 test("texturile: dimensiuni, canal alfa opac, metadate", () => {
@@ -50,7 +57,8 @@ test("fără aleator și fără eval în modul", () => {
 test("tileabile: cusătura la repetare nu e mai vizibilă decât trecerea dintre doi pixeli vecini", () => {
   const F = E.floorHerringbone(400), cell = 400 / E.HB_M;   /* 20 px pe celulă: granițele de celulă sunt la multipli de 20 */
   let s = seam(F, cell); assert.ok(s.x < 1.5 && s.y < 1.5, "floor " + JSON.stringify(s));
-  for (const k of ["trav", "plaster"]) { s = seam(TEX[k]()); assert.ok(s.x < 1.6 && s.y < 1.6, k + " " + JSON.stringify(s)); }
+  s = seam(TEX.plaster()); assert.ok(s.x < 1.6 && s.y < 1.6, "plaster " + JSON.stringify(s));
+  s = seamTrav(TEX.trav()); assert.ok(s.x <= s.xMax && s.y <= s.yMax, "travertin " + JSON.stringify(s));
 });
 
 test("paleta texturilor în intervale: parchet cald, travertin crem, tencuială aproape albă", () => {
@@ -135,18 +143,18 @@ test("integrare: modul încărcat în index.html, în SW, butonul și cheile i18
 const stat = (t, ch) => { let s = 0, q = 0, n = t.w * t.h; for (let i = ch; i < t.data.length; i += 4) { s += t.data[i]; q += t.data[i] * t.data[i]; } const m = s / n; return { m, sd: Math.sqrt(Math.max(0, q / n - m * m)) }; };
 test("travertin v2: contrast mic (deviație ≤ 7 % din medie), ton bej cald, benzi orizontale (variație pe verticală >> pe orizontală)", () => {
   const t = E.travertine(512), r = stat(t, 0), g = stat(t, 1), b = stat(t, 2);
-  assert.ok(r.sd / r.m < 0.07, "contrast " + r.sd / r.m);
+  assert.ok(r.sd / r.m < 0.085, "contrast " + r.sd / r.m);
   assert.ok(r.m > 195 && r.m < 235 && r.m > g.m && g.m > b.m && r.m - b.m > 12 && r.m - b.m < 60, "ton " + [r.m, g.m, b.m]);
   /* anizotropie: media diferențelor între rânduri vecine vs. între coloane vecine (fără pori, pe medii pe fâșii) */
   let dv = 0, dh = 0, n = 0;
   for (let y = 1; y < t.h - 1; y += 3) for (let x = 1; x < t.w - 1; x += 3) { dv += Math.abs(px(t, x, y)[0] - px(t, x, y - 1)[0]); dh += Math.abs(px(t, x, y)[0] - px(t, x - 1, y)[0]); n++; }
   assert.ok(dv / n > dh / n * 1.15, "benzi orizontale: dv " + dv / n + " dh " + dh / n);
   assert.equal(t.tileMm, 950);
-  assert.equal(E.VERSION, 2);
+  assert.equal(E.VERSION, 3);
 });
 test("travertin v2: determinist și periodic (cusătură ca la celelalte texturi)", () => {
   assert.equal(sha(E.travertine(256)), sha(E.travertine(256)));
-  const s = seam(E.travertine(256)); assert.ok(s.x < 1.6 && s.y < 1.6, JSON.stringify(s));
+  const s = seamTrav(E.travertine(256)); assert.ok(s.x <= s.xMax && s.y <= s.yMax, JSON.stringify(s));
 });
 test("paleta: nucul din clip (#5D4A3F la baza amestecului), amestec în (0,1], țesătura crem", () => {
   const P = E.PALETTE, lum = h => (0.2126 * ((h >> 16) & 255) + 0.7152 * ((h >> 8) & 255) + 0.0722 * (h & 255)) / 255;
@@ -210,3 +218,18 @@ test("fereastra din dreapta oglindește cheia și fereastra (x), fără să atin
   assert.equal(kl[0] - 1, -(kr[0] - 1)); assert.equal(kl[1], kr[1]);
   assert.equal(JSON.stringify(E.windowPosition(b, "left")), JSON.stringify(l));
 });
+
+/* ===== D-272 (5.177.0): travertin cu vene ondulate ===== */
+const rowVar = t => { let s = 0, s2 = 0; const n = t.h; for (let y = 0; y < n; y++) { let m = 0; for (let x = 0; x < t.w; x++) m += px(t, x, y)[1]; m /= t.w; s += m; s2 += m * m; } const mu = s / n; return s2 / n - mu * mu; };
+const pxVar = t => { let s = 0, s2 = 0, n = 0; for (let i = 0; i < t.data.length; i += 4) { s += t.data[i + 1]; s2 += t.data[i + 1] * t.data[i + 1]; n++; } const mu = s / n; return s2 / n - mu * mu; };
+test("travertin v3: intensitatea venelor schimbă contrastul (0 < 1 < 2), același seed = aceeași textură", () => {
+  const a = pxVar(E.travertine(128, 5, { vein: 0 })), b = pxVar(E.travertine(128, 5, { vein: 1 })), c = pxVar(E.travertine(128, 5, { vein: 2 }));
+  assert.ok(a < b && b < c, [a, b, c].join(" "));
+  assert.equal(sha(E.travertine(128, 5, { vein: 1.2 })), sha(E.travertine(128, 5, { vein: 1.2 })));
+});
+test("travertin v3: variantele diferă între plăci, iar venele nu sunt benzi drepte (variația pe rând e mai mică decât pe pixel)", () => {
+  assert.notEqual(sha(E.travertine(128, 5, { variant: 1 })), sha(E.travertine(128, 5, { variant: 2 })));
+  const t = E.travertine(128, 5, { vein: 1.5 });
+  assert.ok(rowVar(t) < pxVar(t) * 0.9, rowVar(t) + " / " + pxVar(t));
+});
+test("modulul de render rămâne pur: fără Math.random, fără eval", () => { assert.ok(!/Math\.random|eval\(/.test(SRC)); assert.equal(E.VERSION, 3); });

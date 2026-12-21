@@ -55,80 +55,153 @@
     vase:     { w: 130, d: 130, h: 270, on: "shelf", c: "cream" },
     branch:   { w: 300, d: 300, h: 600, on: "shelf", c: "cream" },
     books:    { w: 260, d: 190, h: 100, on: "shelf", c: "terracotta" },
+    bookrow:  { w: 300, d: 200, h: 270, on: "shelf", c: "terracotta" },
     bowl:     { w: 240, d: 240, h: 70,  on: "shelf", c: "sand" },
     ceramic:  { w: 150, d: 130, h: 200, on: "shelf", c: "stone" },
     sofa:     { w: 2200, d: 950, h: 780, on: "floor", c: "cream" },
     coffee:   { w: 1100, d: 600, h: 350, on: "floor", c: "stone" },
     rug:      { w: 2400, d: 1700, h: 15, on: "floor", c: "sand" },
-    plant:    { w: 420, d: 420, h: 1150, on: "floor", c: "terracotta" },
+    plant:    { w: 380, d: 380, h: 980, on: "floor", c: "terracotta" },
     lamp:     { w: 350, d: 350, h: 1500, on: "floor", c: "cream" },
     tlamp:    { w: 250, d: 250, h: 450, on: "top", c: "cream" },
-    cushion:  { w: 450, d: 130, h: 450, on: "top", c: "sage" },
+    cushion:  { w: 400, d: 130, h: 400, on: "top", c: "sage" },
     blanket:  { w: 1300, d: 500, h: 110, on: "top", c: "sand" }
   };
   var TYPES = Object.keys(CATALOG);
 
-  /* primitive locale: s = box|cyl|sph, p = centrul (x,z față de ancoră, y de la suprafață), d = dimensiuni:
-     box [lățime, înălțime, adâncime] (rd = rotunjire), cyl [rază sus, rază jos, înălțime], sph [rx, ry, rz]; rot = grade [x,y,z];
-     c = "main" (culoarea aleasă) | "acc" (a doua, fixă) | "#rrggbb" fix */
+  /* profile de strungit (D-272): [raza, înălțimea] în mm, la scara 1; conturul continuu (exterior de jos în sus, buza, interiorul în jos) — vizorul îl face cu LatheGeometry.
+     Valorile sunt de desen (forme de ceramică din clipuri), nu cote de produs. */
+  var PROFILES = {
+    vase:   [[0, 0], [38, 0], [53, 10], [62, 55], [61, 112], [49, 165], [31, 204], [24, 228], [26, 252], [35, 266], [31, 270], [23, 262], [20, 240], [0, 236]],
+    ceramic:[[0, 0], [32, 0], [48, 12], [65, 64], [63, 116], [44, 166], [27, 192], [24, 204], [31, 211], [27, 214], [19, 206], [0, 200]],
+    bowl:   [[0, 0], [30, 0], [38, 5], [66, 20], [100, 44], [117, 64], [120, 70], [114, 70], [110, 62], [92, 42], [60, 22], [0, 14]],
+    pot:    [[0, 0], [60, 0], [68, 8], [76, 70], [84, 190], [90, 252], [92, 262], [84, 262], [78, 246], [0, 232]],
+    lampbase: [[0, 0], [26, 0], [46, 16], [58, 48], [50, 90], [18, 118], [9, 126], [0, 126]],
+    plate:  [[0, 0], [60, 0], [64, 4], [118, 14], [124, 18], [118, 18], [60, 8], [0, 6]],
+    jug:    [[0, 0], [34, 0], [46, 8], [50, 60], [42, 118], [30, 150], [30, 170], [38, 180], [0, 176]]
+  };
+
+  /* primitive locale: s = box|cyl|sph|lathe|leaf|pillow, p = centrul (x,z față de ancoră, y de la suprafață), d = dimensiuni:
+     box [lățime, înălțime, adâncime] (rd = rotunjire), cyl [rază sus, rază jos, înălțime], sph [rx, ry, rz], lathe [scară,scară,scară] + pr = profilul din PROFILES,
+     leaf [lățime, lungime, grosime] (frunza stă pe axa y), pillow [lățime, înălțime, grosime]; rot = grade [x,y,z]; c = "main" | "acc" | "#rrggbb" */
   function B(p, d, m, c, rd, rot) { return { s: "box", p: p, d: d, m: m, c: c || "main", rd: rd || 0, rot: rot || null }; }
   function C(p, d, m, c, rot) { return { s: "cyl", p: p, d: d, m: m, c: c || "main", rot: rot || null }; }
   function S(p, d, m, c, rot) { return { s: "sph", p: p, d: d, m: m, c: c || "main", rot: rot || null }; }
+  function Lt(p, pr, m, c, k) { k = k || 1; return { s: "lathe", pr: pr, p: p, d: [k, k, k], m: m, c: c || "main", rot: null }; }
+  function Lf(p, d, m, c, rot) { return { s: "leaf", p: p, d: d, m: m, c: c || "main", rot: rot || null }; }
+  function Pw(p, d, m, c, rot) { return { s: "pillow", p: p, d: d, m: m, c: c || "main", rot: rot || null }; }
   /* tonuri fixe, ca în clipuri */
-  var LEAF = "#5f6f48", LEAF2 = "#76845a", PAPER = "#f1e6d0", BARK = "#6b5440", METAL = "#6f5a3d", BOOK2 = "#d9cdb6", BOOK3 = "#3d3a36";
+  var LEAF = "#5f6f48", LEAF2 = "#76845a", LEAF3 = "#8a9a70", PAPER = "#f1e6d0", BARK = "#6b5440", METAL = "#6f5a3d", BOOK2 = "#d9cdb6", BOOK3 = "#3d3a36", PAGE = "#efe6d3", SOIL = "#3a2f26";
+  var SPINES = ["#b9714f", "#d9cdb6", "#6d6b45", "#3d3a36", "#cdbba0", "#8a6a45", "#b9ab94", "#7b8a96", "#e9e1d2"];
+
+  /* o frunză care pleacă din (x,y,z), cu azimutul `az` și înclinarea `t` față de verticală (grade); centrul ei e la jumătatea lungimii */
+  function leafAt(o, x, y, z, len, wid, az, t, col, thk) {
+    var ta = t * Math.PI / 180, aa = az * Math.PI / 180, dx = Math.sin(ta) * Math.cos(aa), dy = Math.cos(ta), dz = -Math.sin(ta) * Math.sin(aa);
+    o.push(Lf([x + dx * len / 2, y + dy * len / 2, z + dz * len / 2], [wid, len, thk || Math.max(2, wid * 0.12)], "leaf", col, [0, az, -t]));
+  }
+  /* o carte culcată: copertă sus/jos, bloc de pagini crem, cotor colorat pe latura din față (+z, spre cameră); `ry` = rotirea ei în plan (se rotesc și decalajele) */
+  function bookLying(o, x, y, z, w, h, d, col, ry) {
+    var r = ry ? [0, ry, 0] : null, t = Math.max(2.5, h * 0.09), a = (ry || 0) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+    function at(lx, lz, ly, dims, c, rd) { o.push(B([x + lx * ca + lz * sa, y + ly, z - lx * sa + lz * ca], dims, "paper", c, rd, r)); }
+    at(0, 0, t / 2, [w, t, d], col, 1.2);
+    at(0, 0, h - t / 2, [w, t, d], col, 1.2);
+    at(0, -2, h / 2, [w - 4, h - 2 * t, d - 8], PAGE, 0);
+    at(0, d / 2 - 3, h / 2, [w, h, 6], col, 1.2);
+  }
+  /* o carte în picioare, cu cotorul spre +z (spre cameră) */
+  function bookUpright(o, x, y, z, t, h, d, col, lean) {
+    var r = lean ? [0, 0, lean] : null, cy = h / 2;
+    o.push(B([x, y + cy * Math.cos((lean || 0) * Math.PI / 180), z], [t, h, d], "paper", col, 1.2, r));
+    o.push(B([x, y + cy * Math.cos((lean || 0) * Math.PI / 180) + 0.1, z - 4], [t - 5, h - 4, d - 4], "paper", PAGE, 0, r));
+    o.push(B([x, y + cy * Math.cos((lean || 0) * Math.PI / 180), z + d / 2 - 1.2], [t * 0.96, h * 0.98, 2.4], "paper", col, 0.8, r));
+  }
 
   function prims(t) {
     switch (t) {
-      case "vase": return [
-        S([0, 100, 0], [64, 100, 64], "cer"), C([0, 232, 0], [30, 42, 76], "cer")];
+      case "vase": return [Lt([0, 0, 0], "vase", "cer")];
       case "branch": {
-        var o = [S([0, 78, 0], [58, 78, 58], "cer"), C([0, 190, 0], [26, 40, 70], "cer")];
-        var st = [[-14, 0, 9, 420], [2, 0, -3, 480], [16, 0, -12, 380], [-6, 0, 22, 330]];
+        var o = [Lt([0, 0, 0], "vase", "cer", 0.92)];
+        /* ramuri de măslin: tulpini subțiri înclinate, cu perechi de frunze înguste alungite, argintii */
+        var st = [[-11, 25, 520], [6, 160, 600], [14, 290, 470], [-4, 60, 400], [19, 215, 360]];
         st.forEach(function (q, i) {
-          var y = 215 + q[3] / 2 * Math.cos(q[2] * Math.PI / 180), x = q[2] * 0 + Math.sin(-q[0] * Math.PI / 180) * q[3] / 2, z = Math.sin(q[2] * Math.PI / 180) * q[3] / 2;
-          o.push(C([x, y, z], [3.5, 4.5, q[3]], "wood", BARK, [q[2], 0, q[0]]));
-          o.push(S([x * 2, y + q[3] / 2 * 0.95, z * 2], [26, 38, 12], "leaf", i % 2 ? LEAF : LEAF2));
-          o.push(S([x * 1.5, y + q[3] / 2 * 0.55, z * 1.5], [22, 32, 10], "leaf", i % 2 ? LEAF2 : LEAF));
+          var tl = q[0] * Math.PI / 180, az = q[1], len = q[2] * 0.9, ca2 = Math.cos(az * Math.PI / 180), sa2 = Math.sin(az * Math.PI / 180);
+          var sx = Math.sin(tl) * ca2, sz = -Math.sin(tl) * sa2, sy = Math.cos(tl), by = 255;
+          o.push(C([sx * len / 2, by + sy * len / 2, sz * len / 2], [2.2, 3.4, len], "wood", BARK, [0, az, -q[0]]));
+          for (var k = 0; k < 12; k++) {
+            var f = 0.22 + k * 0.064, px = sx * len * f, py = by + sy * len * f, pz = sz * len * f, ll = 78 - k * 3;
+            leafAt(o, px, py, pz, ll, 15, az + 90 + (k % 2 ? 180 : 0) + k * 9, 58 + (k % 3) * 7, k % 2 ? LEAF3 : LEAF2, 2.5);
+          }
+          leafAt(o, sx * len, by + sy * len, sz * len, 62, 13, az, q[0] + 18, LEAF3, 2.5);
         });
         return o;
       }
-      case "books": return [
-        B([0, 16, 0], [260, 32, 190], "paper", "main", 3),
-        B([8, 46, -4], [240, 28, 176], "paper", BOOK2, 3, [0, 5, 0]),
-        B([-6, 74, 2], [225, 26, 168], "paper", BOOK3, 3, [0, -4, 0])];
-      case "bowl": return [
-        C([0, 32, 0], [118, 54, 62], "cer"),
-        C([0, 63, 0], [104, 104, 3], "cer", "#2f2a26")];
-      case "ceramic": return [
-        C([0, 6, 0], [40, 44, 12], "cer", "acc"), S([0, 105, 0], [72, 98, 62], "cer")];
-      case "sofa": return [
-        C([-1020, 30, -380], [24, 24, 60], "wood", BARK), C([1020, 30, -380], [24, 24, 60], "wood", BARK),
-        C([-1020, 30, 380], [24, 24, 60], "wood", BARK), C([1020, 30, 380], [24, 24, 60], "wood", BARK),
-        B([0, 210, 0], [2200, 300, 950], "fab", "main", 26),
-        B([-620, 425, 70], [610, 130, 780], "fab", "main", 40), B([0, 425, 70], [610, 130, 780], "fab", "main", 40), B([620, 425, 70], [610, 130, 780], "fab", "main", 40),
-        B([-620, 570, -330], [610, 340, 190], "fab", "main", 50, [-9, 0, 0]), B([0, 570, -330], [610, 340, 190], "fab", "main", 50, [-9, 0, 0]), B([620, 570, -330], [610, 340, 190], "fab", "main", 50, [-9, 0, 0]),
-        B([-1015, 330, 20], [170, 540, 900], "fab", "main", 40), B([1015, 330, 20], [170, 540, 900], "fab", "main", 40)];
+      case "books": {
+        var b = [];
+        bookLying(b, 0, 0, 0, 262, 34, 190, "main", 0);
+        bookLying(b, 8, 34, -4, 238, 28, 174, BOOK2, 5);
+        bookLying(b, -6, 62, 2, 222, 24, 164, BOOK3, -4);
+        return b;
+      }
+      case "bookrow": {
+        var r = [], x = -138, i, th = [24, 33, 21, 38, 28, 22, 34, 26], hh = [250, 270, 235, 275, 245, 262, 228, 214];
+        for (i = 0; i < 7; i++) { bookUpright(r, x + th[i] / 2, 0, 0, th[i], hh[i], 188 - (i % 3) * 8, i === 0 ? "main" : SPINES[i % SPINES.length], 0); x += th[i] + 1.5; }
+        bookUpright(r, x + 6 + th[7] / 2 * 0.9, 0, 4, th[7], hh[7], 180, SPINES[2], 13);
+        return r;
+      }
+      case "bowl": return [Lt([0, 0, 0], "bowl", "cer")];
+      case "ceramic": return [Lt([0, 0, 0], "ceramic", "cer")];
+      case "sofa": {
+        var f = [];
+        [[-1020, -380, 8], [1020, -380, -8], [-1020, 380, 8], [1020, 380, -8]].forEach(function (l) {
+          f.push(C([l[0], 34, l[1]], [8, 13, 68], "wood", BARK, [0, 0, l[2]]));
+          f.push(C([l[0] + l[2] * 0.7, 3, l[1]], [14, 14, 6], "metal", METAL));
+        });
+        f.push(B([0, 205, 0], [2200, 290, 950], "fab", "main", 26));
+        f.push(B([0, 56, 380], [2160, 14, 30], "fab", "acc", 4));                     /* soclul din față, mai închis */
+        [-620, 0, 620].forEach(function (x) {
+          f.push(B([x, 425, 70], [606, 130, 780], "fab", "main", 40));
+          f.push(C([x, 487, 458], [6, 6, 600], "fab", "acc", [0, 0, 90]));            /* cordon pe muchia din față a pernei de ședere */
+          f.push(C([x, 487, -318], [6, 6, 600], "fab", "acc", [0, 0, 90]));
+          f.push(B([x, 570, -330], [606, 340, 190], "fab", "main", 50, [-9, 0, 0]));
+          f.push(C([x - 0.5, 744, -359], [6, 6, 600], "fab", "acc", [0, 0, 90]));      /* cordon pe muchia de sus a spătarului */
+          f.push(B([x, 566, -250], [560, 2, 30], "fab", "acc", 0, [-9, 0, 0]));       /* cusătură orizontală pe spătar */
+        });
+        [-1015, 1015].forEach(function (x) {
+          f.push(B([x, 330, 20], [170, 540, 900], "fab", "main", 40));
+          f.push(C([x, 604, 20], [5, 5, 800], "fab", "acc", [90, 0, 0]));             /* cordon pe brațul canapelei */
+        });
+        return f;
+      }
       case "coffee": return [
-        B([0, 165, 0], [1100, 330, 600], "stone", "main", 6), B([0, 345, 0], [1100, 30, 600], "stone", "acc", 6)];
-      case "rug": return [B([0, 7, 0], [2400, 14, 1700], "fab", "main", 4)];
-      case "plant": return [
-        C([0, 130, 0], [150, 118, 260], "cer", "acc"), C([0, 480, 0], [11, 13, 440], "wood", BARK),
-        S([0, 640, 0], [150, 120, 140], "leaf", LEAF), S([-90, 840, 40], [120, 110, 110], "leaf", LEAF2), S([80, 900, -50], [130, 120, 120], "leaf", LEAF),
-        S([10, 1020, 30], [110, 110, 100], "leaf", LEAF2), S([-30, 780, -90], [110, 100, 100], "leaf", LEAF)];
+        B([0, 165, 0], [1100, 330, 600], "stone", "main", 6), B([0, 345, 0], [1100, 30, 600], "stone", "acc", 6),
+        B([0, 48, 0], [1060, 90, 560], "stone", "acc", 4)];
+      case "rug": return [B([0, 7, 0], [2400, 14, 1700], "fab", "main", 4), B([0, 15, 0], [2300, 2, 1600], "fab", "acc", 1)];
+      case "plant": {
+        var p = [Lt([0, 0, 0], "pot", "cer", 0.85), C([0, 205, 0], [64, 64, 3], "soil", SOIL)];
+        p.push(C([0, 440, 0], [6, 10, 480], "wood", BARK));
+        var N = 30, ii;
+        for (ii = 0; ii < N; ii++) {
+          var fr = ii / (N - 1), yy = 300 + fr * 520, len = 190 - fr * 70 + (ii % 3) * 8, wid = 84 - fr * 26, az = ii * 137.5, tl = 70 - fr * 34 + (ii % 2) * 6;
+          var rr = 6 + (1 - fr) * 6; leafAt(p, Math.cos(az * Math.PI / 180) * rr, yy, -Math.sin(az * Math.PI / 180) * rr, len, wid, az, tl, ii % 3 ? LEAF : LEAF2, 4);
+        }
+        leafAt(p, 0, 800, 0, 120, 58, 20, 10, LEAF2, 4);
+        return p;
+      }
       case "lamp": return [
-        C([0, 10, 0], [140, 140, 20], "metal", METAL), C([0, 670, 0], [11, 11, 1300], "metal", METAL),
-        C([0, 1380, 0], [140, 175, 240], "paper", PAPER)];
+        Lt([0, 0, 0], "lampbase", "metal", METAL, 1.1), C([0, 700, 0], [7, 7, 1260], "metal", METAL),
+        C([0, 1380, 0], [140, 175, 240], "paper", PAPER), C([0, 1264, 0], [8, 8, 30], "metal", METAL)];
       case "tlamp": return [
-        S([0, 62, 0], [60, 62, 60], "cer"), C([0, 190, 0], [12, 12, 140], "metal", METAL),
+        Lt([0, 0, 0], "lampbase", "cer", "main", 0.95), C([0, 200, 0], [9, 9, 160], "metal", METAL),
         C([0, 330, 0], [78, 118, 150], "paper", PAPER)];
-      case "cushion": return [B([0, 225, 0], [450, 450, 120], "fab", "main", 44, [-12, 0, 0])];
+      case "cushion": return [Pw([0, 200, 0], [400, 400, 110], "fab", "main", [-12, 0, 0])];
       case "blanket": return [
-        B([0, 28, 0], [1300, 56, 500], "fab", "main", 18), B([40, 80, 6], [1160, 46, 440], "fab", "acc", 16, [0, 3, 0])];
+        B([0, 28, 0], [1300, 56, 500], "fab", "main", 18), B([40, 80, 6], [1160, 46, 440], "fab", "acc", 16, [0, 3, 0]),
+        B([40, 106, 6], [1100, 4, 380], "fab", "main", 2, [0, 3, 0])];
     }
     return [];
   }
   /* a doua culoare fixă a tipurilor care o cer (`acc`) */
-  var ACC = { ceramic: "#cfc3ae", plant: "#cdbba0", coffee: "#d4c7b0", blanket: "#e9e1d2", bowl: "#2f2a26", books: "#d9cdb6" };
+  var ACC = { ceramic: "#cfc3ae", plant: "#cdbba0", coffee: "#d4c7b0", blanket: "#e9e1d2", bowl: "#2f2a26", books: "#d9cdb6", sofa: "#cfc5b0", rug: "#d6c9b0", cushion: "#d6cdb8" };
 
   /* ------------------------------------------------------------------ igienizare (D-252): intră orice, iese o listă curată */
   function num(v, lo, hi, dflt) { v = +v; if (!isFinite(v)) return dflt; return v < lo ? lo : v > hi ? hi : v; }
@@ -345,7 +418,7 @@
     var a = (it.r || 0) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), s = it.s || 1;
     return prims(it.t).map(function (q) {
       var x = q.p[0] * s, y = q.p[1] * s, z = q.p[2] * s;
-      return { s: q.s, m: q.m, col: resolveColor(it, q.c), rd: (q.rd || 0) * s,
+      return { s: q.s, pr: q.pr || null, m: q.m, col: resolveColor(it, q.c), rd: (q.rd || 0) * s,
         pos: [it.x + x * ca + z * sa, it.y + y, it.z - x * sa + z * ca],
         d: q.d.map(function (v) { return v * s; }), rot: q.rot || null, ry: it.r || 0 };
     });
@@ -355,13 +428,14 @@
   var FLOORS = ["herring", "straight", "tile", "concrete", "carpet"];
   var LIGHTS = ["day", "evening"];
   var WINS = ["left", "right", "off"];
+  var FLAMES = ["anim", "still"];
   var WALL_TONES = ["#ddd7cb", "#e6e3dc", "#d6cfc0", "#c9c0ae", "#eae4d6", "#bcb8ad"];
   var CEIL_TONES = ["#f0ebe0", "#f6f3ec", "#e8e2d4"];
   var FLOOR_TONES = ["#a89272", "#b79f7c", "#8d7a66", "#c9b99a", "#6d5a48", "#b5ac9a"];
   var PRESETS = {
-    riviera: { floor: "herring", floorTone: null, wall: null, ceil: null, light: "day", led: 1, win: "left" },
-    neutral: { floor: "straight", floorTone: "#b5ac9a", wall: "#e6e3dc", ceil: "#f6f3ec", light: "day", led: 0.8, win: "left" },
-    evening: { floor: "herring", floorTone: null, wall: "#d6cfc0", ceil: null, light: "evening", led: 1.5, win: "off" }
+    riviera: { floor: "herring", floorTone: null, wall: null, ceil: null, light: "day", led: 1, win: "left", vein: 1, flame: "anim" },
+    neutral: { floor: "straight", floorTone: "#b5ac9a", wall: "#e6e3dc", ceil: "#f6f3ec", light: "day", led: 0.8, win: "left", vein: 0.6, flame: "anim" },
+    evening: { floor: "herring", floorTone: null, wall: "#d6cfc0", ceil: null, light: "evening", led: 1.5, win: "off", vein: 1.2, flame: "anim" }
   };
   var PRESET_IDS = Object.keys(PRESETS);
   function sanitizeLook(l) {
@@ -374,6 +448,8 @@
     o.light = LIGHTS.indexOf(l.light) >= 0 ? l.light : "day";
     o.led = Math.round(num(l.led, 0.3, 2, 1) * 10) / 10;
     o.win = WINS.indexOf(l.win) >= 0 ? l.win : "left";
+    o.vein = Math.round(num(l.vein, 0, 2, 1) * 10) / 10;                     /* D-272: intensitatea vinaturii travertinului (0 = aproape uni, 2 = foarte marcată) */
+    o.flame = FLAMES.indexOf(l.flame) >= 0 ? l.flame : "anim";               /* D-272: flacăra șemineului: animată sau statică */
     if (typeof l.render === "boolean") o.render = l.render;
     if (PRESET_IDS.indexOf(l.preset) >= 0) o.preset = l.preset;
     return o;
@@ -388,8 +464,8 @@
 
   return {
     MAX_ITEMS: MAX_ITEMS, SCALE_MIN: SCALE_MIN, SCALE_MAX: SCALE_MAX, STEPS: STEPS, ON: ON,
-    PALETTE: PALETTE, CATALOG: CATALOG, TYPES: TYPES, ACC: ACC,
-    FLOORS: FLOORS, LIGHTS: LIGHTS, WINS: WINS, PRESETS: PRESETS, PRESET_IDS: PRESET_IDS,
+    PALETTE: PALETTE, CATALOG: CATALOG, TYPES: TYPES, ACC: ACC, PROFILES: PROFILES,
+    FLOORS: FLOORS, LIGHTS: LIGHTS, WINS: WINS, FLAMES: FLAMES, PRESETS: PRESETS, PRESET_IDS: PRESET_IDS,
     WALL_TONES: WALL_TONES, CEIL_TONES: CEIL_TONES, FLOOR_TONES: FLOOR_TONES,
     palHex: palHex, hexOf: hexOf, prims: prims, worldPrims: worldPrims, footprint: footprint,
     sanitize: sanitize, sanitizeLook: sanitizeLook, applyPreset: applyPreset, defaultLook: defaultLook,

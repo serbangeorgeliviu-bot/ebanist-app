@@ -19,7 +19,7 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  var VERSION = 2;
+  var VERSION = 3;
 
   /* ------------------------------------------------------------------ zgomot determinist, periodic */
   function hash(ix, iy, seed) {                     /* 32 de biți → [0,1) */
@@ -127,7 +127,9 @@
   }
   function fget(F, n, u, v) {                      /* u,v în [0,1), periodic */
     var x = u * n, y = v * n, xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
-    var x0 = ((xi % n) + n) % n, x1 = (x0 + 1) % n, y0 = ((yi % n) + n) % n, y1 = (y0 + 1) % n;
+    var x0, x1, y0, y1;
+    if ((n & (n - 1)) === 0) { var mk = n - 1; x0 = xi & mk; x1 = (x0 + 1) & mk; y0 = yi & mk; y1 = (y0 + 1) & mk; }   /* n putere a lui 2: mască în loc de modulo */
+    else { x0 = ((xi % n) + n) % n; x1 = (x0 + 1) % n; y0 = ((yi % n) + n) % n; y1 = (y0 + 1) % n; }
     var a = F[y0 * n + x0], b = F[y0 * n + x1], c = F[y1 * n + x0], d = F[y1 * n + x1];
     return a + (b - a) * xf + (c - a) * yf + (a - b - c + d) * xf * yf;
   }
@@ -243,34 +245,54 @@
     carpet:   { color: 0xb9b0a0, rough: 0.97, clear: 0 }
   };
 
-  /* Travertin (v2, D-268): ca în clipurile Veo — benzi FINE, orizontale, paralele, de ton bej cald aproape uniform; contrast mic (~±5 % luminanță), nori tonali blânzi,
-     pori mici, rari, alungiți pe orizontală, și foarte puține linii de venă subțiri. Fără valuri mari (v1 avea vene groase, ondulate ca lemnul).
-     Câmpuri alungite pe orizontală (o singură celulă în u la cele fine): fiecare strat variază în v, nu în u. Albedo ~ #d4c6ad; periodic pe tile. */
-  function travertine(size, seed) {
-    size = size || 1024; seed = seed == null ? 23 : seed;
-    var T = blank(size), d = T.data, N = 256;
-    var fineF = field(N, 1, 96, 2, seed), midF = field(N, 1, 34, 2, seed + 5), bandF = field(N, 1, 7, 2, seed + 9), cloudF = field(N, 2, 3, 3, seed + 11),
-        warpF = field(N, 2, 2, 2, seed + 17), lineF = field(N, 1, 60, 1, seed + 23), tintF = field(N, 1, 5, 2, seed + 29);
-    var base = rgb(0xd6cab7), warm = rgb(0xc8b79d), pore = rgb(0xa09078);
+  /* Travertin (v3, D-272): ca în clipurile Veo — strate orizontale cu VINATURĂ ONDULATĂ, organică: liniile de venă curg în valuri lungi (deformarea domeniului cu zgomot periodic
+     de frecvență joasă + una medie), se subțiază, se îngroașă și dispar, iar între ele tonul trece lin de la crem la bej-cald, cu benzi mai închise și mai deschise; pori alungiți
+     pe direcția stratului. Contrastul rămâne mic (travertin honed, nu marmură). `opt.vein` (0…2, implicit 1) = intensitatea vinaturii: 0 = aproape uni, 2 = foarte marcat;
+     `opt.variant` schimbă desenul (aceeași intensitate), ca plăcile vecine să nu fie copii. Perioada în v e număr întreg de strate → periodic fără cusătură. Albedo ~ #d4c6ad. */
+  function travertine(size, seed, opt) {
+    size = size || 1024; seed = seed == null ? 23 : seed; opt = opt || {};
+    var vein = clamp(opt.vein == null ? 1 : +opt.vein, 0, 2); if (!(vein === vein)) vein = 1;
+    seed += ((opt.variant | 0) * 1013);
+    var T = blank(size), d = T.data, N = 128, F1 = 13, F2 = 31, F3 = 79;   /* strate mari, medii, fine pe tile */
+    var warpA = field(N, 2, 2, 3, seed), warpB = field(N, 2, 4, 2, seed + 3), warpC = field(N, 3, 9, 2, seed + 7),
+        maskA = field(N, 3, 2, 3, seed + 11), maskB = field(N, 5, 3, 2, seed + 13), maskC = field(N, 4, 4, 2, seed + 17),
+        cloudF = field(N, 2, 3, 3, seed + 19), tintF = field(N, 2, 2, 2, seed + 29), grain = field(N, 32, 8, 2, seed + 31);
+    var base = rgb(0xd7cbb8), warm = rgb(0xc6b38f), lite = rgb(0xe2d9c7), dark = rgb(0x9c8666), pore = rgb(0x9a8a70);
+    var tb1 = new Float32Array(F1), tb2 = new Float32Array(F2), PQ = 150, PS = F2 * 5, pt = new Float32Array(PQ * PS), nz = new Float32Array(256 * 256), j;
+    for (j = 0; j < F1; j++) tb1[j] = hash(j, 1, seed + 43);
+    for (j = 0; j < F2; j++) tb2[j] = hash(j, 2, seed + 43);
+    for (j = 0; j < pt.length; j++) pt[j] = hash(j % PQ, (j / PQ) | 0, seed + 77);
+    for (j = 0; j < nz.length; j++) nz[j] = hash(j & 255, j >> 8, seed + 3);
+    function band(tb, F, s) {                              /* ton pe strat, interpolat lin între strate vecine, periodic în F */
+      var k = Math.floor(s), f = s - k, a = tb[((k % F) + F) % F], b = tb[(((k + 1) % F) + F) % F];
+      return a + (b - a) * (f * f * (3 - 2 * f));
+    }
+    function line(s, w) { var f = s - Math.floor(s); f = f < 0.5 ? f : 1 - f; return 1 - smooth(0, w, f); }
     for (var py = 0; py < size; py++) {
       var v = py / size;
       for (var pxl = 0; pxl < size; pxl++) {
         var u = pxl / size;
-        var vw = v + (fget(warpF, N, u, v) - 0.5) * 0.010;                         /* ondulare lentă, ~4–5 mm: benzile rămân aproape drepte */
-        var f1 = fget(fineF, N, u, vw) - 0.5, f2 = fget(midF, N, u, vw) - 0.5, f3 = fget(bandF, N, u, vw) - 0.5, cl = fget(cloudF, N, u, v) - 0.5;
-        var tone = f1 * 0.50 + f2 * 0.62 + f3 * 0.70 + cl * 0.22;                  /* ~[-0.5, 0.5] */
-        var ln = 1 - smooth(0, 0.012, Math.abs(fget(lineF, N, u, vw) - 0.5));       /* linii subțiri de venă, rare și slabe */
-        var lum = 1 + tone * 0.13 - ln * 0.04;
-        var wt = clamp(0.5 - tone * 1.3 + (fget(tintF, N, u, vw) - 0.5) * 0.5, 0, 1);   /* benzile mai închise sunt și mai calde */
-        /* pori: celule înguste (6–8 px pe orizontală, 1–2 pe verticală), cam 1 la 300 */
-        var qx = Math.floor(u * 160), qy = Math.floor(v * 700), ph = hash(qx, qy, seed + 77);
-        var pz = ph > 0.994 ? (0.35 + 0.65 * hash(qx, qy, seed + 78)) : 0;
-        var edge = pz ? smooth(0, 0.5, Math.abs(((u * 160) % 1) - 0.5) * 2 < 0.9 ? 1 : 0) : 0;
-        var fine = (hash(pxl, py, seed + 3) - 0.5) * 0.018;
+        var wa = fget(warpA, N, u, v) - 0.5, wb = fget(warpB, N, u, v) - 0.5, wc = fget(warpC, N, u, v) - 0.5;
+        var w1 = wa * 1.5 + wb * 0.7 + wc * 0.22;            /* deformare: ±1 strat la scara mare → valuri lungi, nu benzi drepte */
+        var s1 = v * F1 + w1 * 1.5, s2 = v * F2 + (wa * 1.9 + wb * 1.3 + wc * 0.6) * 1.5, s3 = v * F3 + (wb * 2.0 + wc * 1.2) * 1.9;
+        var m1 = smooth(0.26, 0.66, fget(maskA, N, u, v)), m2 = smooth(0.28, 0.66, fget(maskB, N, u, v)), m3 = smooth(0.30, 0.70, fget(maskC, N, u, v));
+        var l1 = line(s1, 0.05) * m1, l2 = line(s2, 0.07) * m2, l3 = line(s3, 0.12) * m3;
+        var t1 = band(tb1, F1, s1) - 0.5, t2 = band(tb2, F2, s2) - 0.5, cl = fget(cloudF, N, u, v) - 0.5;
+        var tn = t1 * 0.95 + t2 * 0.45 + cl * 0.5;                          /* ~[-0.7, 0.7] */
+        var lum = 1 + vein * (tn * 0.12 - l1 * 0.060 - l2 * 0.040 - l3 * 0.030);
+        var wt = clamp(0.5 - tn * 0.9 + (fget(tintF, N, u, v) - 0.5) * 0.7, 0, 1), lt = clamp(tn * 1.2, 0, 1);
+        /* pori alungiți pe direcția stratului: celule în (u, s2) */
+        var ux = u * PQ, qx = Math.floor(ux), s5 = s2 * 5, qs = Math.floor(s5), ph = pt[(((qs % PS) + PS) % PS) * PQ + (qx % PQ)];
+        var pz = 0;
+        if (ph > 0.985) { var ex = (ux - qx - 0.5) / 0.46, es = (s5 - qs - 0.5) / 0.30; pz = (1 - smooth(0.35, 1, ex * ex + es * es)) * (0.4 + 0.6 * (ph - 0.985) / 0.015) * (0.6 + 0.4 * vein); }
+        var gr = (fget(grain, N, u, v) - 0.5) * 0.020 + (nz[((py & 255) << 8) | (pxl & 255)] - 0.5) * 0.014;
         var i = (py * size + pxl) * 4;
         for (var ch = 0; ch < 3; ch++) {
-          var col = mix(base[ch], warm[ch], wt * 0.55) * lum * (1 + fine);
-          col = mix(col, pore[ch], pz * 0.34 * (edge || 1));
+          var col = mix(base[ch], warm[ch], wt * 0.5);
+          col = mix(col, lite[ch], lt * 0.35);
+          col = mix(col, dark[ch], clamp(vein * (l1 * 0.20 + l2 * 0.10), 0, 0.6));
+          col *= lum * (1 + gr);
+          col = mix(col, pore[ch], pz * 0.36);
           d[i + ch] = px8(col);
         }
         d[i + 3] = 255;

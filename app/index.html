@@ -20041,6 +20041,7 @@ if(window.EBDecorUI&&window.EBDecor) EBDecorUI.init({
   glDecor:(l,s)=>{ if(gl3dOn()) window.GL3D.decor(l,s); },
   glLook:l=>{ if(gl3dOn()) window.GL3D.look(l); },
   setRender:lookRender, renderOn:()=>!!(gl3dOn()&&window.GL3D.state.render),
+  fire:()=>{ const p=proj(); return !!(p&&p.configs&&Object.keys(p.configs).some(n=>p.configs[n]&&p.configs[n].fireplace)); },
   shelf:()=>{ const p=proj(), ns=shelfMods(); return {n:ns.length,on:ns.filter(n=>p&&p.configs&&p.configs[n]&&p.configs[n].ledShelves).length}; },
   setShelfLed:on=>{ const p=proj(); if(!p||!p.configs) return; shelfMods().forEach(n=>{ const c=p.configs[n]; if(!c) return; if(on) c.ledShelves=1; else delete c.ledShelves; }); persist(); gl3dRedrawRoom(); }
 });
@@ -24492,12 +24493,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.176.0"; /* APP_VER-MARKER */
+const APP_VER="5.177.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v388";
+const SW_CACHE="ebanist-v389";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

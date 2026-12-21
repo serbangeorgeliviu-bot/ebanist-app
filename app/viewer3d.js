@@ -483,7 +483,7 @@ function materialBase(key) {
    Texturile vin din ebanist-render.js (pur, procedural, fără fișiere): parchet în spic, travertin cu vene, tencuială. Se generează o dată, la prima pornire,
    la 768 px (512 pe dispozitive „lite”). Materialele „Render” sunt alte materiale pentru aceleași chei; se aleg numai când R.st.render e pornit. */
 const ER = () => window.EBRender || null;
-const RTEX = { size: 0, floor: null, trav: null, plaster: null, floor_straight: null, floor_tile: null, floor_concrete: null, floor_carpet: null };
+const RTEX = { size: 0, vein: 1, floor: null, trav: null, plaster: null, floor_straight: null, floor_tile: null, floor_concrete: null, floor_carpet: null };
 function rProfile() {
   const E = ER(); if (!E) return "off";
   let gl2 = true; try { gl2 = !!(R && R.renderer && R.renderer.capabilities && R.renderer.capabilities.isWebGL2); } catch (e) {}
@@ -495,13 +495,14 @@ function dataTex(t, srgb) {
   tx.generateMipmaps = true; tx.minFilter = THREE.LinearMipmapLinearFilter; tx.magFilter = THREE.LinearFilter; tx.anisotropy = ANISO; tx.needsUpdate = true;
   return tx;
 }
+const veinNow = () => (R && R.look && R.look.vein != null) ? R.look.vein : 1;
 function rTex(kind) {
   const E = ER(), n = E.texSize(R.rprof || rProfile());
   if (RTEX.size !== n) { ["floor", "trav", "plaster", "floor_straight", "floor_tile", "floor_concrete", "floor_carpet"].forEach(k => { if (RTEX[k]) RTEX[k].dispose(); RTEX[k] = null; }); RTEX.size = n; for (const k of [...MAT_CACHE.keys()]) if (String(k).startsWith("R|")) { MAT_CACHE.delete(k); } }
   if (!RTEX[kind]) {
-    const mk = { floor: () => E.floorHerringbone(n), trav: () => E.travertine(n), plaster: () => E.plaster(Math.min(n, 512)), floor_straight: () => E.floorStraight(n), floor_tile: () => E.floorTile(Math.min(n, 512)),
+    const mk = { floor: () => E.floorHerringbone(n), trav: () => E.travertine(Math.min(n, 512), undefined, { vein: veinNow() }), plaster: () => E.plaster(Math.min(n, 512)), floor_straight: () => E.floorStraight(n), floor_tile: () => E.floorTile(Math.min(n, 512)),
       floor_concrete: () => E.floorConcrete(Math.min(n, 512)), floor_carpet: () => E.floorCarpet(Math.min(n, 512)) }[kind];
-    const T = mk(); RTEX[kind] = dataTex(T, kind !== "plaster"); RTEX[kind].userData.mm = T.tileMm || 1000;
+    const T = mk(); if (kind === "trav") RTEX.vein = veinNow(); RTEX[kind] = dataTex(T, kind !== "plaster"); RTEX[kind].userData.mm = T.tileMm || 1000;
   }
   return RTEX[kind];
 }
@@ -631,6 +632,16 @@ function updateCeil() {
   const cp = R.camera.position, vis = pipXZ(R.room.floor, cp.x / MM, cp.z / MM) && cp.y < R.ceil.position.y;
   if (R.ceil.visible !== vis) { R.ceil.visible = vis; R.need = true; }
 }
+/* materialele tuturor pieselor se aleg din nou (stilul s-a schimbat, sau o setare de ambient care schimbă texturile) */
+function reapplyMaterials(on) {
+  for (const P of R.pieces.values()) for (const m of P.meshes) {
+    const old = m.userData.base;
+    m.userData.base = perMesh(materialFor(m.userData.key)); m.material = m.userData.base;
+    if (m.userData.pillow) m.geometry = on ? pillowGeom(m) : UNIT;
+    if (old && old.userData && old.userData.own) old.dispose();
+  }
+  applyFlameMode();
+}
 /* pornește/oprește stilul; materialele pieselor se schimbă pe loc (fără reconstruirea modelului) */
 function setRenderStyle(on, full) {
   on = !!on; if (on === RSTYLE && R.st.render === on && !(on && full && R.rprof !== "full")) return true;
@@ -639,12 +650,7 @@ function setRenderStyle(on, full) {
     if (R.rprof === "off") { RSTYLE = false; R.st.render = false; return false; }
   }
   RSTYLE = on; R.st.render = on;
-  for (const P of R.pieces.values()) for (const m of P.meshes) {
-    const old = m.userData.base;
-    m.userData.base = perMesh(materialFor(m.userData.key)); m.material = m.userData.base;
-    if (m.userData.pillow) m.geometry = on ? pillowGeom(m) : UNIT;
-    if (old && old.userData && old.userData.own) old.dispose();
-  }
+  reapplyMaterials(on);
   if (R.floor) applyRoomStyle(); else if (R.ceil) applyRoomStyle();
   for (const P of R.pieces.values()) if (P.lux) P.lux.children.forEach(m => { m.receiveShadow = on; });
   R.scene.background = gradientBg(R.dark, !!R.st.lux, on);
@@ -701,11 +707,100 @@ function setRoom(room) {
   if (RSTYLE) applyRoomStyle();
 }
 
+/* ===== flacăra șemineului pe bioetanol (D-272): numai în Render; în schematic rămâne cutia emisivă de dinainte =====
+   Un rând de limbi de foc (două rânduri, cu fază și înălțime diferite), fiecare un patrulater cu o umbrire procedurală: bază albastră, miez galben-alb, vârf portocaliu-roșcat,
+   margini moi, tremur lent. Se adună aditiv (strălucire), cu un halou larg în spate. Timpul vine dintr-un uniform: animat în aplicație, fix în capturi, în teste și la «mișcare redusă». */
+const FLAME_T0 = 1.35;
+const FLAME_VS = `attribute vec3 aInfo; uniform float uT; varying vec2 vUv; varying float vPh;
+void main(){ vUv = uv; vPh = aInfo.x; vec3 p = position; float h = uv.y;
+  float sw = sin(uT*(2.1+aInfo.x*2.6)+aInfo.x*21.0)*0.55 + sin(uT*5.7+aInfo.x*9.0)*0.25;
+  p.x += sw * h * h * 0.018 * aInfo.z; p.y *= 0.86 + 0.14*sin(uT*(6.0+aInfo.x*3.0) + aInfo.x*13.0);
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.0); }`;
+const FLAME_FS = `varying vec2 vUv; varying float vPh; uniform float uT; uniform float uK;
+void main(){ float v = vUv.y, x = (vUv.x - 0.5) * 2.0;
+  float hw = max(pow(sin(3.14159 * pow(v, 0.55)), 0.75) * 0.95, 0.3 * (1.0 - smoothstep(0.0, 0.12, v)));
+  float d = abs(x) / max(hw, 0.001);
+  float a = (1.0 - smoothstep(0.35, 1.0, d)) * (1.0 - smoothstep(0.78, 1.0, v)) * smoothstep(0.0, 0.05, v);
+  float fl = 0.86 + 0.14 * sin(v * 17.0 - uT * 9.0 + vPh * 30.0);
+  vec3 cBlue = vec3(0.22, 0.42, 1.0), cYel = vec3(1.0, 0.88, 0.5), cOr = vec3(1.0, 0.52, 0.13), cRed = vec3(0.86, 0.24, 0.05);
+  vec3 c = mix(cBlue, cYel, smoothstep(0.0, 0.2, v));
+  c = mix(c, cOr, smoothstep(0.18, 0.6, v) * (0.45 + 0.55 * d));
+  c = mix(c, cRed, smoothstep(0.62, 1.0, v));
+  float core = max(0.0, 1.0 - d); c += vec3(1.0, 0.92, 0.62) * core * core * (1.0 - v) * 0.7;
+  float al = a * fl * uK;
+  gl_FragColor = vec4(c * al, al);
+  #include <colorspace_fragment>
+}`;
+const GLOW_VS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
+const GLOW_FS = `varying vec2 vUv; uniform float uK;
+void main(){ vec2 q = (vUv - vec2(0.5, 0.0)) * vec2(2.0, 1.0); float r = length(vec2(q.x * 0.86, q.y * 1.7));
+  float a = pow(max(1.0 - r, 0.0), 1.8) * 0.5 * uK; vec3 c = mix(vec3(1.0, 0.62, 0.22), vec3(1.0, 0.8, 0.45), 1.0 - vUv.y);
+  gl_FragColor = vec4(c * a, a);
+  #include <colorspace_fragment>
+}`;
+function flameHash(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function buildFlame(b) {
+  const w = (b.x1 - b.x0) * MM, d = Math.max((b.z1 - b.z0) * MM, 0.02), cx = (b.x0 + b.x1) / 2 * MM, cz = (b.z0 + b.z1) / 2 * MM, y0 = b.y0 * MM;
+  const NT = Math.max(6, Math.min(48, Math.round(w / 0.034))), rows = [0, 1], pos = [], uv = [], info = [], idx = [];
+  let vtx = 0;
+  rows.forEach(row => {
+    for (let i = 0; i < NT; i++) {
+      const k = i + row * 101, fx = (i + 0.5) / NT, x = (fx - 0.5) * w + (flameHash(k + 3) - 0.5) * (w / NT) * 0.8;
+      const env = 0.55 + 0.45 * Math.sin(Math.PI * Math.min(1, Math.max(0, fx)) ) ** 0.5, hgt = (0.06 + 0.10 * flameHash(k + 7)) * env * (row ? 0.7 : 1), wid = hgt * (0.65 + 0.4 * flameHash(k + 11)) * (row ? 0.9 : 1);
+      const z = cz + (row ? -1 : 1) * d * 0.16 + (flameHash(k + 13) - 0.5) * d * 0.1, ph = flameHash(k + 17), sg = (flameHash(k + 19) - 0.5) * 2;
+      [0, 1].forEach(cross => {   /* două patrulatere încrucișate (față și profil): limba se vede din orice unghi */
+        const ax = cross ? [0, 0, 1] : [1, 0, 0], ww = cross ? wid * 0.7 : wid;
+        const p = [[-1, 0], [1, 0], [1, 1], [-1, 1]];
+        p.forEach(q => { pos.push(cx + x + ax[0] * q[0] * ww / 2, y0 + q[1] * hgt, z + ax[2] * q[0] * ww / 2); uv.push((q[0] + 1) / 2, q[1]); info.push(ph, hgt, sg); });
+        idx.push(vtx, vtx + 1, vtx + 2, vtx, vtx + 2, vtx + 3); vtx += 4;
+      });
+    }
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute("aInfo", new THREE.Float32BufferAttribute(info, 3)); g.setIndex(idx);
+  g.computeBoundingSphere();
+  const uni = { uT: { value: FLAME_T0 }, uK: { value: 1.1 } };
+  const mat = new THREE.ShaderMaterial({ uniforms: uni, vertexShader: FLAME_VS, fragmentShader: FLAME_FS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false });
+  const mesh = new THREE.Mesh(g, mat); mesh.renderOrder = 6; mesh.raycast = () => {}; mesh.frustumCulled = false;
+  /* haloul: o placă moale în spatele flăcărilor, ca niște pietre incandescente și lumină pe fundul nișei */
+  const gg = new THREE.PlaneGeometry(w * 1.02, 0.30); gg.translate(0, 0.15, 0);
+  const gm = new THREE.ShaderMaterial({ uniforms: { uK: { value: 1 } }, vertexShader: GLOW_VS, fragmentShader: GLOW_FS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false });
+  const glow = new THREE.Mesh(gg, gm); glow.position.set(cx, y0, b.z0 * MM + 0.012); glow.renderOrder = 5; glow.raycast = () => {};
+  const grp = new THREE.Group(); grp.add(glow, mesh); grp.visible = false; grp.userData.own = 1; grp.userData.u = uni;
+  return grp;
+}
+const reducedMotion = () => { try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } };
+function flameAnimating() {
+  return !!(R && RSTYLE && R.flames && R.flames.length && !R.manual && !navigator.webdriver && !(R.look && R.look.flame === "still") && !reducedMotion() && R.canvas && R.canvas.isConnected && R.canvas.offsetParent !== null);
+}
+function applyFlameMode() {
+  if (!R || !R.flames) return;
+  const on = !!RSTYLE;
+  R.flames.forEach(f => { f.mesh.visible = !on; f.grp.visible = on; });
+  R.need = true;
+}
+function tickFlames() {
+  if (!R.flames || !R.flames.length) return;
+  const t = flameAnimating() ? performance.now() / 1000 : FLAME_T0;
+  R.flames.forEach(f => { f.grp.userData.u.uT.value = t; });
+}
+function attachFlame(P, m, b) {
+  const grp = buildFlame(b); P.g.add(grp); m.userData.flameGrp = grp;
+  (R.flames = R.flames || []).push({ mesh: m, grp, P });
+  m.visible = !RSTYLE; grp.visible = !!RSTYLE;
+}
+
 /* ===== ambient (p.look) și decor (p.decor), D-269: numai desen, nimic din ele nu intră în piese, distinctă sau geometria corpurilor ===== */
 function setLook(look) {
-  const sig = look ? JSON.stringify([look.floor, look.floorTone, look.wall, look.ceil, look.light, look.led, look.win]) : "";
+  const sig = look ? JSON.stringify([look.floor, look.floorTone, look.wall, look.ceil, look.light, look.led, look.win, look.vein, look.flame]) : "";
   if (R.lookSig === sig) return;
-  R.look = look || null; R.lookSig = sig;
+  const v0 = veinNow(); R.look = look || null; R.lookSig = sig;
+  if (RSTYLE && ER() && veinNow() !== RTEX.vein) {   /* D-272: intensitatea vinaturii schimbă textura travertinului: se face din nou, materialele se aleg din nou */
+    if (RTEX.trav) { RTEX.trav.dispose(); RTEX.trav = null; }
+    for (const k of [...MAT_CACHE.keys()]) if (String(k).startsWith("R|")) MAT_CACHE.delete(k);
+    reapplyMaterials(true); RTEX.vein = veinNow();
+  }
+  applyFlameMode();
   if (RSTYLE && ER()) {
     const wh = lookHex("wall", ER().PALETTE.wall), sh = MAT_CACHE.get("R|__wall"); if (sh) sh.color.setHex(wh);
     for (const P of R.pieces.values()) for (const m of P.meshes) if (m.userData.key === "__wall" && m.userData.base && m.userData.base.color) m.userData.base.color.setHex(wh);
@@ -720,41 +815,83 @@ function decorMat(m, col) {
   const k = m + "|" + col; if (DECOR_MAT.has(k)) return DECOR_MAT.get(k);
   const c = new THREE.Color(col); let mat;
   if (m === "fab") mat = new THREE.MeshPhysicalMaterial({ color: c, roughness: .95, metalness: 0, sheen: .6, sheenRoughness: .8, sheenColor: new THREE.Color(0xfff6e8) });
-  else if (m === "cer") mat = new THREE.MeshPhysicalMaterial({ color: c, roughness: .4, metalness: 0, clearcoat: .22, clearcoatRoughness: .4 });
+  else if (m === "cer") mat = new THREE.MeshPhysicalMaterial({ color: c, roughness: .4, metalness: 0, clearcoat: .22, clearcoatRoughness: .4, side: THREE.DoubleSide });
   else if (m === "metal") mat = new THREE.MeshStandardMaterial({ color: c, roughness: .35, metalness: .85 });
   else if (m === "paper") mat = new THREE.MeshStandardMaterial({ color: c, roughness: .9, metalness: 0, emissive: c, emissiveIntensity: .2, side: THREE.DoubleSide });
-  else if (m === "leaf") mat = new THREE.MeshStandardMaterial({ color: c, roughness: .82, metalness: 0 });
+  else if (m === "leaf") mat = new THREE.MeshStandardMaterial({ color: c, roughness: .72, metalness: 0, emissive: c, emissiveIntensity: .10, side: THREE.DoubleSide });
   else if (m === "stone") mat = new THREE.MeshStandardMaterial({ color: c, roughness: .55, metalness: 0 });
+  else if (m === "soil") mat = new THREE.MeshStandardMaterial({ color: c, roughness: 1, metalness: 0 });
   else mat = new THREE.MeshStandardMaterial({ color: c, roughness: .7, metalness: 0 });
   DECOR_MAT.set(k, mat); return mat;
 }
+/* frunză: o sferă turtită, cu lățimea modulată pe lungime (vârf ascuțit, bază îngustă), puțin îndoită și cu nervura mediană; originea e centrul, lungimea pe y */
+function leafGeom(w, l, t) {
+  const g = new THREE.SphereGeometry(1, 9, 6), pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), u = (y + 1) / 2, wf = Math.pow(Math.sin(Math.PI * Math.pow(u, 0.72)), 0.85);
+    const bend = 0.16 * l * (u - 0.5) * (u - 0.5), fold = Math.abs(x * wf) * w * 0.10;
+    pos.setXYZ(i, x * wf * w / 2 * MM, (u - 0.5) * l * MM, (z * t / 2 * wf + fold - bend) * MM);
+  }
+  g.computeVertexNormals(); return g;
+}
+/* pernă: superelipsoid (colțuri strânse, față bombată), pe plan lățime × înălțime, grosime pe z */
+function pillowGeom2(w, h, t) {
+  const NU = 22, NV = 12, pos = [], idx = [], sp = (v, e) => Math.sign(v) * Math.pow(Math.abs(v), e), e1 = 0.62, e2 = 0.34;
+  for (let j = 0; j <= NV; j++) { const ph = -Math.PI / 2 + Math.PI * j / NV, cp = Math.max(0, Math.cos(ph)), sz = sp(Math.sin(ph), e1) * t / 2;
+    for (let i = 0; i <= NU; i++) { const th = 2 * Math.PI * i / NU; pos.push(w / 2 * Math.pow(cp, e1) * sp(Math.cos(th), e2) * MM, h / 2 * Math.pow(cp, e1) * sp(Math.sin(th), e2) * MM, sz * MM); } }
+  for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) { const a = j * (NU + 1) + i, b = a + NU + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+/* netezirea profilului (Chaikin, capetele rămân): ceramica are curbe, nu fațete */
+function chaikin(pts, n) {
+  for (let k = 0; k < n; k++) {
+    const o = [pts[0]];
+    for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1]; o.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]); }
+    o.push(pts[pts.length - 1]); pts = o;
+  }
+  return pts;
+}
 function decorGeo(q) {
-  const k = q.s + "|" + q.d.map(v => v.toFixed(1)).join(",") + "|" + (q.rd || 0).toFixed(1); if (DECOR_GEO.has(k)) return DECOR_GEO.get(k);
+  const k = q.s + "|" + (q.pr || "") + "|" + q.d.map(v => v.toFixed(1)).join(",") + "|" + (q.rd || 0).toFixed(1); if (DECOR_GEO.has(k)) return DECOR_GEO.get(k);
   let g;
   if (q.s === "box") g = rboxGeom(q.d[0], q.d[1], q.d[2], q.rd || 0);
-  else if (q.s === "cyl") g = new THREE.CylinderGeometry(q.d[0] * MM, q.d[1] * MM, q.d[2] * MM, 28);
-  else { g = new THREE.SphereGeometry(1, 26, 18); g.scale(q.d[0] * MM, q.d[1] * MM, q.d[2] * MM); }
+  else if (q.s === "cyl") g = new THREE.CylinderGeometry(q.d[0] * MM, q.d[1] * MM, q.d[2] * MM, 24);
+  else if (q.s === "lathe") { const P = window.EBDecor && window.EBDecor.PROFILES[q.pr]; g = latheGeom(chaikin((P || [[0, 0], [10, 0]]).map(r => [r[0] * q.d[0], r[1] * q.d[0]]), 2), 40); }
+  else if (q.s === "leaf") g = leafGeom(q.d[0], q.d[1], q.d[2]);
+  else if (q.s === "pillow") g = pillowGeom2(q.d[0], q.d[1], q.d[2]);
+  else { g = new THREE.SphereGeometry(1, 22, 16); g.scale(q.d[0] * MM, q.d[1] * MM, q.d[2] * MM); }
   DECOR_GEO.set(k, g); return g;
+}
+/* un obiect de decor = câteva rețele (câte una pe material), nu zeci de primitive: geometriile primitivelor se aplică pe matricea lor și se concatenează */
+function mergeDecor(items) {
+  const by = new Map(), m4 = new THREE.Matrix4(), nm = new THREE.Matrix3(), v = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), D2R = Math.PI / 180;
+  items.forEach(q => {
+    const g0 = decorGeo(q), g = g0.index ? g0.toNonIndexed() : g0, P = g.attributes.position, N = g.attributes.normal, key = q.m + "|" + q.col;
+    let b = by.get(key); if (!b) by.set(key, b = { m: q.m, col: q.col, pos: [], nor: [] });
+    const ql = q.rot ? new THREE.Quaternion().setFromEuler(new THREE.Euler(q.rot[0] * D2R, q.rot[1] * D2R, q.rot[2] * D2R, "XYZ")) : new THREE.Quaternion();
+    const qq = new THREE.Quaternion().setFromAxisAngle(Y, (q.ry || 0) * D2R).multiply(ql);
+    m4.compose(new THREE.Vector3(q.pos[0] * MM, q.pos[1] * MM, q.pos[2] * MM), qq, new THREE.Vector3(1, 1, 1)); nm.getNormalMatrix(m4);
+    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(m4); b.pos.push(v.x, v.y, v.z); v.fromBufferAttribute(N, i).applyMatrix3(nm).normalize(); b.nor.push(v.x, v.y, v.z); }
+    if (g !== g0) g.dispose();
+  });
+  return [...by.values()].map(b => {
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(b.pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(b.nor, 3));
+    g.computeBoundingSphere(); const mesh = new THREE.Mesh(g, decorMat(b.m, b.col)); mesh.castShadow = true; mesh.receiveShadow = true; mesh.userData.ownGeo = 1; return mesh;
+  });
 }
 function clearDecor() {
   if (!R.decorG) return;
-  R.root.remove(R.decorG); R.decorG.traverse(o => { if (o.userData && o.userData.selBox) { o.geometry.dispose(); o.material.dispose(); } }); R.decorG = null;
+  R.root.remove(R.decorG); R.decorG.traverse(o => { if (o.userData && (o.userData.selBox || o.userData.ownGeo)) { o.geometry.dispose(); if (o.userData.selBox) o.material.dispose(); } }); R.decorG = null;
 }
 function setDecor(list, sel) {
   const D = window.EBDecor, sig = list && list.length && D ? JSON.stringify([list, sel || null]) : "";
   if (R.decorSig === sig) return; R.decorSig = sig;
   clearDecor(); R.need = true;
   if (!sig) return;
-  const grp = new THREE.Group(), pick = new Set(sel || []), Y = new THREE.Vector3(0, 1, 0), D2R = Math.PI / 180;
+  const grp = new THREE.Group(), pick = new Set(sel || []);
   list.forEach(it => {
     const g = new THREE.Group(); g.userData.decorId = it.id;
-    D.worldPrims(it).forEach(q => {
-      const mesh = new THREE.Mesh(decorGeo(q), decorMat(q.m, q.col));
-      mesh.position.set(q.pos[0] * MM, q.pos[1] * MM, q.pos[2] * MM);
-      const ql = q.rot ? new THREE.Quaternion().setFromEuler(new THREE.Euler(q.rot[0] * D2R, q.rot[1] * D2R, q.rot[2] * D2R, "XYZ")) : new THREE.Quaternion();
-      mesh.quaternion.copy(new THREE.Quaternion().setFromAxisAngle(Y, (q.ry || 0) * D2R).multiply(ql));
-      mesh.castShadow = true; mesh.receiveShadow = true; g.add(mesh);
-    });
+    mergeDecor(D.worldPrims(it)).forEach(mesh => g.add(mesh));
     grp.add(g);
     if (pick.has(it.id)) {   /* conturul obiectului selectat: cutie de gabarit, muchii ambre */
       g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(g), sz = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3());
@@ -989,6 +1126,7 @@ function pieceGroup(pk) {
 }
 function disposePiece(P) {
   R.root.remove(P.g);
+  if (R.flames) { R.flames.filter(f => f.P === P).forEach(f => f.grp.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); })); R.flames = R.flames.filter(f => f.P !== P); }
   P.meshes.forEach(m => { if (m.userData.prism) m.geometry.dispose(); if (m.userData.base && m.userData.base.userData.own) m.userData.base.dispose(); if (m.userData.lines) m.userData.lines.material.dispose(); });
   clearGroup(P.hw); clearGroup(P.holes);
 }
@@ -1077,7 +1215,7 @@ function setModel(boxes, cfg) {
     if (P) { bs.forEach((b, i) => { P.meshes[i].userData.ao = aoOf(b); P.meshes[i].userData.tgt = restOf(b); if (b.kind === "w") P.meshes[i].userData.wall = wallInfo(b); }); }
     else {
       P = pieceGroup(pk);
-      bs.forEach(b => { const m = makeMesh(b, cfg); m.userData.pk = pk; m.userData.ao = aoOf(b); P.meshes.push(m); P.g.add(m); });
+      bs.forEach(b => { const m = makeMesh(b, cfg); m.userData.pk = pk; m.userData.ao = aoOf(b); P.meshes.push(m); P.g.add(m); if ((b.role || b.rmRole) === "fiamma" && isRectPC(b.pc)) attachFlame(P, m, b); });
     }
     P.boxes = bs; P.role = bs[0].role || null; P.sub = bs[0].sub || null; P.grp = bs[0].grp || null; P.fold = bs[0].fold || null; P.lift = bs[0].lift || null; P.cu = bs[0].cu || null; P.pocket = bs[0].pocket || null;
   }
@@ -2699,9 +2837,11 @@ function frame() {
   if (R.asm) asmTick();
   const a = step(), b = stepCamera(true) || !!R.spin || !!R.asm;
   watchFrameTime(); watchRenderTime();
+  tickFlames();
   renderScene();
   R.need = false;
   if (a || b) kick();
+  else if (flameAnimating() && !R.fT) R.fT = setTimeout(() => { R.fT = 0; if (R) { R.need = true; kick(); } }, 42);   /* flacăra: ~24 de cadre/s, numai cât se vede */
 }
 function kick() {
   if (!R) return;
@@ -3001,6 +3141,7 @@ const GL3D = {
       if (!walk && walk0) { R.camera.fov = BASE_FOV; R.camera.updateProjectionMatrix(); }
       step(); stepCamera();
       R.scene.updateMatrixWorld(true);
+      if (R.flames) R.flames.forEach(f => { f.grp.userData.u.uT.value = FLAME_T0; });   /* fotografia are flacăra într-un moment fix, același la fiecare randare */
       renderScene();
       let img;
       if (R.st.render && o.vignette !== false) {   /* vignetă ușoară, numai în Render: colțurile mai joase cu ~16 % */
