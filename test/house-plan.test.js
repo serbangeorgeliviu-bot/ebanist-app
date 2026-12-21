@@ -28,7 +28,7 @@ describe("house-plan.json", () => {
   test("ordinea episoadelor = metaprompt, terasa ultima", () => {
     assert.deepEqual(PLAN.episodes.map(e => e.set), [8, 1, 5, 4, 11, 6, 10, 2, 3, 7, 9, 12]);
     assert.equal(PLAN.episodes[11].room, "terrace");
-    assert.equal(PLAN.rooms.find(r => r.id === "living").provisional, true);
+    assert.ok(!PLAN.rooms.some(r => r.provisional), "nicio cameră provizorie: Setul 1 urmează clipurile Veo (D-265)");
   });
   test("camerele nu se suprapun și au gol ≥ 100 mm", () => {
     const rs = PLAN.rooms;

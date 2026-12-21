@@ -43,7 +43,6 @@
    "x": 5900,
    "z": 0,
    "rot": 0,
-   "provisional": true,
    "w": 6200,
    "d": 5000,
    "h": 2800,
@@ -605,7 +604,6 @@
   }
  ],
  "notes": [
-  "Set 1 (living) is provisional: Set01_fisa.md is missing, the set was rebuilt from three hero images.",
   "Stair hall and landing have no furniture set (circulation); their 2800 x 5800 mm size and the stair geometry are layout decisions, not taken from a spec.",
   "The guest room sits above the ground-floor terrace footprint; the terrace is open to the south and west (railing).",
   "Window and door positions are layout decisions, validated against the furniture footprints of each spec."

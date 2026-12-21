@@ -91,8 +91,8 @@ describe("episodes/EPxx.md", () => {
   test("fiecare cheie de detaliu apare în scenariul ei", () => {
     TOUR.episodes.forEach((e, i) => { const t = md(i + 1); e.events.filter(v => v.kind === "detail").forEach(v => assert.ok(t.includes(v.key), e.id + " " + v.key)); });
   });
-  test("Set 1 (living) e marcat provizoriu, restul nu", () => {
-    assert.match(md(2), /PROVISIONAL SET/); for (let i = 1; i <= 12; i++) if (i !== 2) assert.doesNotMatch(md(i), /PROVISIONAL SET/);
+  test("niciun episod nu e marcat provizoriu (Setul 1 urmează clipurile Veo, D-265)", () => {
+    for (let i = 1; i <= 12; i++) assert.doesNotMatch(md(i), /PROVISIONAL SET/);
   });
   test("lipsurile din model sunt trecute la „Gaps in app”, nu în callout-uri", () => {
     const DATA = require("../social/house/episodes-data.cjs");

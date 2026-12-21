@@ -8,7 +8,7 @@ const { renderSvg } = require("./house-svg.cjs");
 const R = (id, name, set, spec, floor, x, z, rot, extra) => Object.assign({ id, name, set, spec, floor, x, z, rot }, extra || {});
 const layout = [
   R("hall", "Entrance hall", 8, "hol-calma", 0, 1600, 0, 180),
-  R("living", "Living room", 1, "living-calma", 0, 5900, 0, 0, { provisional: true }),
+  R("living", "Living room", 1, "living-calma", 0, 5900, 0, 0),
   R("dining", "Dining room", 5, "sufragerie-calma", 0, 12200, 0, 0),
   R("kitchen", "Kitchen", 4, "bucatarie-calma", 0, 17100, 0, 0),
   R("laundry", "Laundry room", 11, "spalatorie-calma", 0, 17200, 4300, 180),
@@ -70,7 +70,6 @@ const plan = {
   voids: [{ floor: 1, x0: 6900, z0: 6900, x1: 7900, z1: 10900, for: "S1" }],
   episodes: [8, 1, 5, 4, 11, 6, 10, 2, 3, 7, 9, 12].map((set, i) => ({ ep: i + 1, set, room: layout.find(r => r.set === set).id })),
   notes: [
-    "Set 1 (living) is provisional: Set01_fisa.md is missing, the set was rebuilt from three hero images.",
     "Stair hall and landing have no furniture set (circulation); their 2800 x 5800 mm size and the stair geometry are layout decisions, not taken from a spec.",
     "The guest room sits above the ground-floor terrace footprint; the terrace is open to the south and west (railing).",
     "Window and door positions are layout decisions, validated against the furniture footprints of each spec."

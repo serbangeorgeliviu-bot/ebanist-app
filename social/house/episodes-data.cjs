@@ -22,7 +22,7 @@ module.exports = [
   ambience: "quiet interior room tone, distant garden birds through the front door, soft stone-floor footsteps",
   notModelled: ["mitre drawn in 3D (data only)", "shoe cabinet tilt-out flaps (pull-out drawers instead)", "bench cushion 1200 mm (884 mm)"] },
 
-{ ep: 2, room: "living", title: "The Living Room", set: 1, spec: "living-calma", provisional: true,
+{ ep: 2, room: "living", title: "The Living Room", set: 1, spec: "living-calma",
   hook: { callout: "A 6-metre wall. One continuous base.", vo: "Six meters, no gaps.", target: { lx: 3100, lz: 0, y: 900 } },
   enter: { callout: "Living room · 6.2 × 5.0 m", vo: "The living room is the heart of the house." },
   pan: [{ lx: 1000, lz: 0, y: 1300, callout: "Provisional set · refined soon", vo: "A first draft, refined soon." }, { lx: 3100, lz: 0, y: 1300 }, { lx: 5200, lz: 0, y: 1300, callout: "1000 + 700 + 2800 + 700 + 1000" }],
@@ -37,7 +37,7 @@ module.exports = [
   outro: { callout: "Next: the dining room →", cta: "Design your own in Ebanist", vo: "Next, the dining room." },
   music: "Warm piano and low strings, slightly fuller than EP01, ~72 BPM.",
   ambience: "soft room tone, faint fabric and wood textures",
-  notModelled: ["television", "bioethanol fireplace", "travertine frame and cladding", "plinth LED", "worktop is 20 mm quartz stand-in for the travertine"] },
+  notModelled: ["LED under each bookcase shelf (one strip under the ceiling)", "light halo behind the travertine panel", "travertine veining as a 3D texture", "herringbone parquet and room walls in the app view", "TV frame detail"] },
 
 { ep: 3, room: "dining", title: "The Dining Room", set: 5, spec: "sufragerie-calma",
   hook: { callout: "A table 2.6 metres long.", vo: "A table for long dinners.", target: { lx: 2400, lz: 2350, y: 750 } },
