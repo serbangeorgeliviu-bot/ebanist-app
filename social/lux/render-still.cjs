@@ -26,7 +26,7 @@ const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURICompo
     const bx = roomBoxes(), RL = roomLayout(), fr = RL.frames, floor = fr.map(f => { const q = toRoom(f, 0, 0, 0); return [q.x, q.y]; });
     const sv = proj().survey.walls, last = fr[fr.length - 1], lw = +sv[sv.length - 1].len; if (fr.length === sv.length && lw > 0) { const e = toRoom(last, lw, 0, 0); floor.push([e.x, e.y]); }
     GL3D.set({ mode: "real", hw: false, holes: false, dims: false, edges: false, open: false, explode: 0 });
-    const r0 = GL3D.render; GL3D.render = function (cfg, o) { return r0.call(this, cfg, Object.assign({}, o, { boxes: bx, room: { floor, tone: proj().floorTone }, leds: roomLeds() })); };
+    const r0 = GL3D.render; GL3D.render = function (cfg, o) { return r0.call(this, cfg, Object.assign({}, o, { boxes: bx, room: { floor, tone: proj().floorTone }, leds: roomLeds() }, gl3dExtras())); };
     window.__cfg = { matBody: state.settings.matBody, matFront: state.settings.matFront };
     return { floor, wallsBox: bx.filter(b => b.kind === "w").map(b => [b.x0, b.x1, b.z0, b.z1, b.y1]), leds: roomLeds().length };
   }, proj);

@@ -432,7 +432,8 @@
     "l": 1400
    },
    "texture": "solid",
-   "fonte": "fișa Set08 hol (travertin honed 45 mm, #EAE4DA); formatul plăcii e estimare"
+   "fonte": "fișa Set08 hol (travertin honed 45 mm, #EAE4DA); formatul plăcii e estimare",
+   "visual": "travertine"
   },
   {
    "id": "blat_travertin_warm_45",
@@ -467,7 +468,8 @@
    },
    "fonte": "eșantionat din cadrul A al clipului Veo EP02 (21.12.2026), culoare estimată; de confruntat cu mostra reală",
    "grana": "stone",
-   "texture": "solid"
+   "texture": "solid",
+   "visual": "travertine"
   }
  ]
 }

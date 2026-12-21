@@ -2161,6 +2161,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
           <button class="vtb" id="btnHoles3d" data-ti="vtHoles" title="Fori"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="7" r="2.2"/><circle cx="7" cy="17" r="2.2"/><circle cx="17" cy="17" r="3.4"/></svg><span data-i="vtHoles">Fori</span></button>
           <button class="vtb" id="btnLed3d" data-ti="vtLed" title="Lumină LED" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16"/><path d="M6 12l-1.5 3M12 12v4M18 12l1.5 3"/></svg></button>
           <button class="vtb" id="btnWarm3d" data-ti="vtWarm" title="Luce calda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></button>
+          <button class="vtb" id="btnDecor3d" data-ti="dcBtn" title="Decor" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v3l-3 4v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9l-3-4V3"/></svg></button>
           <button class="vtb" id="btnRender3d" data-ti="vtRenderT" title="Render"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/><path d="M12 4v-1M17.5 6l.8-.8M6.5 6l-.8-.8"/></svg><span data-i="vtRender">Render</span></button>
           <button class="vtb" id="btnAsm3d" data-ti="vtAsm" title="Montaj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg></button>
           <button class="vtb" id="btnRec3d" data-ti="vtRec" title="Video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></button>
@@ -2586,6 +2587,8 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
         <div class="f" id="rowLedLen" style="display:none"><label data-i="fLedLen" for="bLedLen">Lungime bandă (mm)</label><input id="bLedLen" type="number" inputmode="numeric" min="50" max="20000" placeholder="1000"></div>
         <div class="f" id="rowLedSw" style="display:none"><label data-i="fLedSw" for="bLedSw">Întrerupător LED</label>
           <select id="bLedSw"><option value="visible" data-i="ledSwVis">Dimmer la vedere (disc pe lateral)</option><option value="hidden" data-i="ledSwHid">Îngropat în lemn (se vede doar semnul)</option><option value="door" data-i="ledSwDoor">Senzor pe ușă (se aprinde la deschidere)</option></select></div>
+        <div class="f"><label data-i="fLedShelves" for="bLedShelves">LED sub fiecare raft</label>
+          <select id="bLedShelves"><option value="" data-i="ledNone">Fără</option><option value="1" data-i="ledShelvesOn">Bandă sub fiecare raft</option></select></div>
         <p class="mini" id="ledHint" style="margin:0 0 8px;display:none"></p>
         <p class="mini" data-i="hwSelHint" style="margin:0 0 8px"></p>
         <div id="hwSelBox"></div>
@@ -3066,6 +3069,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
         <button class="vtb" data-cmview="iso"><span data-i="cmIso">3/4</span></button>
         <button class="vtb" id="cmAsm"><span data-i="cmAsm">Montaj</span></button>
         <button class="vtb" id="cmRoom" hidden><span id="cmRoomLbl"></span></button>
+        <button class="vtb" id="cmRender" hidden aria-pressed="false"><span data-i="lkRenderBtn">Render</span></button>
       </div>
     </div>
     <div class="cm-panel" id="cmPanel"></div>
@@ -3910,6 +3914,10 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-glassshelf.js"></script>
 <script src="./ebanist-defects-i18n.js"></script>
 <script src="./ebanist-defects.js"></script>
+<!-- D-269: decor și ambient (p.decor, p.look): modul pur + texte + panou. Numai desen; nu intră în distinctă, deviz sau piese. -->
+<script src="./ebanist-decor.js"></script>
+<script src="./ebanist-decor-i18n.js"></script>
+<script src="./ebanist-decor-ui.js"></script>
 <script src="./ebanist-csv-i18n.js"></script>
 <script src="./ebanist-csv.js"></script>
 <script src="./ebanist-sheet.js"></script>
@@ -5357,36 +5365,43 @@ Object.assign(I18N.de,{"fTblR": "Eckenradius Platte (mm)", "fLegShape": "Beine",
 Object.assign(I18N.pl,{"fTblR": "Promień rogów blatu (mm)", "fLegShape": "Nogi", "legSquare": "Kwadratowe", "legRound": "Walcowe", "legFluted": "Walcowe, rowkowane", "fLegD": "Średnica nogi (mm)", "hTblRound": "Blat pozostaje prostokątem w zestawieniu i planie cięcia; promień to uwaga. W 3D jest zaokrąglony. Przy 0 blat jest prosty.", "wTableRoundUnsup_ext": "Promień rogów nie dotyczy stołów rozkładanych: blat pozostaje prostokątny.", "opsTableRoundNote": "Blat z zaokrąglonymi rogami: element tnie się prostokątnie, a rogi zaokrągla się potem (frezarka lub szlifowanie). Promień to tylko uwaga, bez obróbki."});
 Object.assign(I18N.es,{"fTblR": "Radio de esquinas del tablero (mm)", "fLegShape": "Patas", "legSquare": "Cuadradas", "legRound": "Cilíndricas", "legFluted": "Cilíndricas acanaladas", "fLegD": "Diámetro de la pata (mm)", "hTblRound": "El tablero sigue siendo un rectángulo en la lista y en el plano de corte; el radio es una nota. Se ve redondeado en 3D. Con 0 el tablero es recto.", "wTableRoundUnsup_ext": "El radio de esquinas no se aplica a las mesas extensibles: el tablero sigue siendo rectangular.", "opsTableRoundNote": "Tablero con esquinas redondeadas: la pieza se corta rectangular y las esquinas se redondean después (fresadora o lijado). El radio es solo una nota, sin mecanizado."});
 /* D-261: pernă tapițată pe bancă */
+Object.assign(I18N.it,{"fLedShelves": "LED sotto ogni ripiano", "ledShelvesOn": "Striscia sotto ogni ripiano"});
 Object.assign(I18N.it,{"fCushion": "Cuscino imbottito (panca)", "cushNone": "Senza", "cushYes": "Con cuscino (L × 70 × P)", "wCushionUnsup_type": "Il cuscino si applica solo a un corpo standard: non è stato aggiunto.", "wCushionUnsup_hang": "Il cuscino non si mette su un corpo sospeso: non è stato aggiunto.", "wCushionUnsup_slope": "Il cuscino non si mette su un corpo con la sommità inclinata: non è stato aggiunto.", "wCushionUnsup_high": "Il corpo è troppo alto per una panca (massimo 600 mm): il cuscino non è stato aggiunto.", "hCushion": "Aggiunge una riga di accessorio «Cuscino imbottito» (L × 70 × P, bouclé) e lo disegna in 3D sopra il corpo. Non si taglia dal pannello e non ha prezzo: si ordina dal tappezziere. Solo per corpi standard bassi (fino a 600 mm)."});
 Object.assign(I18N.it,{"fHooks": "Ganci appendiabiti (n.)", "fHookY": "Altezza ganci dal pavimento (mm)", "fFluteBack": "Schienale scanalato", "fluteBackNone": "Senza", "fluteBackYes": "Con scanalature sul fondo", "fFluteDrw": "Scanalature sui frontali dei cassetti", "fluteDrwNone": "Senza", "fluteDrwYes": "Con scanalature sui cassetti", "fMirrorFrame": "Cornice dello specchio (mm, 0 = senza)", "hHall": "Dettagli da ingresso: ganci (righe «Gancio appendiabiti», disegnati sul fondo), scanalature sul fondo e sui frontali dei cassetti (righe di lavorazione), cornice di bronzo sullo specchio. Non spostano nessuna quota; le misure dei ganci e della cornice sono stime.", "wHall_hooks_count": "Troppi ganci (massimo 12): non sono stati aggiunti.", "wHall_hooks_noback": "I ganci vogliono un fondo: non sono stati aggiunti.", "wHall_hooks_range": "L'altezza dei ganci è fuori dal vano: non sono stati aggiunti.", "wHall_hooks_blocked": "I ganci toccano un ripiano o un pannello: non sono stati aggiunti.", "wHall_fluteBack_noback": "Senza fondo non si può scanalare: non aggiunto.", "wHall_mirrorFrame_range": "La larghezza della cornice è fuori dai limiti (6–60 mm): non aggiunta.", "wHall_mirrorFrame_nodoor": "Nessuna anta piena su cui mettere la cornice: non aggiunta.", "wHall_fluteDrawers_noflute": "Le scanalature sui cassetti vogliono quelle sulle ante: non aggiunte.", "wCushionUnsup_noshelf": "Nessun ripiano di seduta alla quota indicata: il cuscino non è stato aggiunto."});
 Object.assign(I18N.it,{"fTv":"Televisore a parete (pollici, 0 = senza)","fTvY":"Altezza del TV dal fondo del corpo (mm)","fFire":"Camino a bioetanolo","fireNone":"Senza","fireYes":"Con nicchia e bruciatore","fFireW":"Larghezza della nicchia (mm)","fFireH":"Altezza della nicchia (mm)","hMedia":"Parete media: televisore a parete (riga «Televisore a muro», solo disegno e stima) e camino a bioetanolo in una nicchia (rivestimento di bronzo e bruciatore). Non spostano nessuna quota; le misure sono stime e il bruciatore va verificato con l'apparecchio reale (distanze di sicurezza, ventilazione).","wMedia_tv_range":"Diagonale o altezza del TV fuori dai limiti, o schermo che non entra nel corpo: non aggiunto.","wMedia_tv_overlap":"Il TV si sovrappone alla nicchia del camino: non aggiunto.","wMedia_tv_nofront":"Nessun frontale su cui appendere il TV: non aggiunto.","wMedia_fireplace_range":"Misure della nicchia fuori dai limiti o fuori dal corpo: camino non aggiunto.","wMedia_fireplace_noback":"La nicchia vuole un fondo: camino non aggiunto.","wMedia_fireplace_blocked":"Un frontale copre la nicchia: camino non aggiunto.","wMedia_fireplace_shallow":"La nicchia è troppo poco profonda per il bruciatore: camino non aggiunto."});
 Object.assign(I18N.it,{"fReveal": "Rostro scuro sotto il top (mm, 0 = senza)", "wMedia_reveal_range": "Rostro fuori dai limiti (10–40 mm): non aggiunto.", "wMedia_reveal_nofront": "Nessun frontale su cui mettere il rostro: non aggiunto."});
 Object.assign(I18N.it,{"fFlute": "Scanalature sull'anta (fresate)", "fluteNone": "Senza", "fluteYes": "Con scanalature sulle ante", "fFluteW": "Larghezza canale (mm)", "fFluteP": "Passo (mm)", "hFlute": "Aggiunge a ogni anta piena una riga di lavorazione «Rigatura anta» (canali × larghezza / passo) e la disegna in 3D. Le misure dell'anta non cambiano: la fresatura si fa sulla faccia."});
+Object.assign(I18N.ro,{"fLedShelves": "LED sub fiecare raft", "ledShelvesOn": "Bandă sub fiecare raft"});
 Object.assign(I18N.ro,{"fCushion": "Pernă tapițată (bancă)", "cushNone": "Fără", "cushYes": "Cu pernă (L × 70 × P)", "wCushionUnsup_type": "Perna se aplică numai la un corp standard: nu a fost adăugată.", "wCushionUnsup_hang": "Perna nu se pune pe un corp suspendat: nu a fost adăugată.", "wCushionUnsup_slope": "Perna nu se pune pe un corp cu partea de sus în pantă: nu a fost adăugată.", "wCushionUnsup_high": "Corpul e prea înalt pentru o bancă (maximum 600 mm): perna nu a fost adăugată.", "hCushion": "Adaugă un rând de accesoriu «Cuscino imbottito» (L × 70 × P, bouclé) și îl desenează în 3D deasupra corpului. Nu se taie din placă și nu are preț: se comandă la tapițer. Numai pentru corpuri standard joase (până la 600 mm)."});
 Object.assign(I18N.ro,{"fHooks": "Cârlige de haine (nr.)", "fHookY": "Înălțimea cârligelor de la pardoseală (mm)", "fFluteBack": "Spate rigat", "fluteBackNone": "Fără", "fluteBackYes": "Cu rigaturi pe spate", "fFluteDrw": "Rigaturi pe fața sertarelor", "fluteDrwNone": "Fără", "fluteDrwYes": "Cu rigaturi pe sertare", "fMirrorFrame": "Ramă oglindă (mm, 0 = fără)", "hHall": "Detalii de hol: cârlige (rând «Cârlig de haine», desenate pe spate), rigaturi pe spate și pe fața sertarelor (rânduri de lucrare), ramă de bronz pe oglindă. Nu mută nicio cotă; cotele cârligelor și ale ramei sunt estimări.", "wHall_hooks_count": "Prea multe cârlige (maximum 12): nu au fost adăugate.", "wHall_hooks_noback": "Cârligele cer un spate: nu au fost adăugate.", "wHall_hooks_range": "Înălțimea cârligelor iese din nișă: nu au fost adăugate.", "wHall_hooks_blocked": "Cârligele ating un raft sau un panou: nu au fost adăugate.", "wHall_fluteBack_noback": "Fără spate nu se pot face rigaturi: nu au fost adăugate.", "wHall_mirrorFrame_range": "Lățimea ramei e în afara limitelor (6–60 mm): nu a fost adăugată.", "wHall_mirrorFrame_nodoor": "Nicio ușă plină pe care să stea rama: nu a fost adăugată.", "wHall_fluteDrawers_noflute": "Rigaturile pe sertare cer rigaturi pe uși: nu au fost adăugate.", "wCushionUnsup_noshelf": "Niciun raft de ședere la cota indicată: perna nu a fost adăugată."});
 Object.assign(I18N.ro,{"fTv":"Televizor pe perete (inch, 0 = fără)","fTvY":"Înălțimea TV de la fața de jos a corpului (mm)","fFire":"Șemineu pe bioetanol","fireNone":"Fără","fireYes":"Cu nișă și arzător","fFireW":"Lățimea nișei (mm)","fFireH":"Înălțimea nișei (mm)","hMedia":"Perete media: televizor pe perete (rând «Televizor pe perete», doar desen și estimare) și șemineu pe bioetanol într-o nișă (căptușeală de bronz și arzător). Nu mută nicio cotă; dimensiunile sunt estimări, iar arzătorul se verifică cu aparatul real (distanțe de siguranță, ventilație).","wMedia_tv_range":"Diagonala sau înălțimea TV în afara limitelor, ori ecranul nu încape în corp: nu a fost adăugat.","wMedia_tv_overlap":"TV-ul se suprapune peste nișa șemineului: nu a fost adăugat.","wMedia_tv_nofront":"Nu există un front pe care să se prindă TV-ul: nu a fost adăugat.","wMedia_fireplace_range":"Dimensiunile nișei sunt în afara limitelor sau în afara corpului: șemineul nu a fost adăugat.","wMedia_fireplace_noback":"Nișa cere un spate: șemineul nu a fost adăugat.","wMedia_fireplace_blocked":"Un front acoperă nișa: șemineul nu a fost adăugat.","wMedia_fireplace_shallow":"Nișa e prea puțin adâncă pentru arzător: șemineul nu a fost adăugat."});
 Object.assign(I18N.ro,{"fReveal": "Rost întunecat sub blat (mm, 0 = fără)", "wMedia_reveal_range": "Rost în afara limitelor (10–40 mm): nu a fost adăugat.", "wMedia_reveal_nofront": "Nu există fronturi pentru rost: nu a fost adăugat."});
 Object.assign(I18N.ro,{"fFlute": "Rigaturi pe ușă (frezate)", "fluteNone": "Fără", "fluteYes": "Cu rigaturi pe uși", "fFluteW": "Lățime canal (mm)", "fFluteP": "Pas (mm)", "hFlute": "Adaugă pe fiecare ușă plină un rând de lucrare «Rigare ușă» (canale × lățime / pas) și o desenează în 3D. Cotele ușii nu se schimbă: frezarea se face în fața ei."});
+Object.assign(I18N.en,{"fLedShelves": "LED under every shelf", "ledShelvesOn": "Strip under every shelf"});
 Object.assign(I18N.en,{"fCushion": "Upholstered cushion (bench)", "cushNone": "None", "cushYes": "With cushion (L × 70 × D)", "wCushionUnsup_type": "The cushion applies to a standard cabinet only: it was not added.", "wCushionUnsup_hang": "The cushion cannot go on a wall-hung cabinet: it was not added.", "wCushionUnsup_slope": "The cushion cannot go on a cabinet with a sloped top: it was not added.", "wCushionUnsup_high": "The cabinet is too tall for a bench (600 mm at most): the cushion was not added.", "hCushion": "Adds an accessory line «Upholstered cushion» (L × 70 × D, bouclé) and draws it in 3D on top of the cabinet. It is not cut from board and has no price: order it from the upholsterer. Low standard cabinets only (up to 600 mm)."});
 Object.assign(I18N.en,{"fHooks": "Coat hooks (no.)", "fHookY": "Hook height from floor (mm)", "fFluteBack": "Fluted back panel", "fluteBackNone": "None", "fluteBackYes": "With flutes on the back", "fFluteDrw": "Drawer-front flutes", "fluteDrwNone": "None", "fluteDrwYes": "With flutes on drawers", "fMirrorFrame": "Mirror frame (mm, 0 = none)", "hHall": "Hall details: hooks («Coat hook» rows, drawn on the back), flutes on the back and on drawer fronts (work lines), a bronze frame on the mirror. None moves a dimension; hook and frame sizes are estimates.", "wHall_hooks_count": "Too many hooks (maximum 12): they were not added.", "wHall_hooks_noback": "Hooks need a back panel: they were not added.", "wHall_hooks_range": "The hook height is outside the opening: they were not added.", "wHall_hooks_blocked": "The hooks touch a shelf or a panel: they were not added.", "wHall_fluteBack_noback": "No back panel to flute: not added.", "wHall_mirrorFrame_range": "The frame width is out of range (6–60 mm): not added.", "wHall_mirrorFrame_nodoor": "No plain door to carry the frame: not added.", "wHall_fluteDrawers_noflute": "Drawer flutes need door flutes: not added.", "wCushionUnsup_noshelf": "No seat shelf at the given height: the cushion was not added."});
 Object.assign(I18N.en,{"fTv":"Wall-mounted TV (inches, 0 = none)","fTvY":"TV height from the cabinet bottom (mm)","fFire":"Bioethanol fireplace","fireNone":"None","fireYes":"With niche and burner","fFireW":"Niche width (mm)","fFireH":"Niche height (mm)","hMedia":"Media wall: a wall-mounted TV (line «Wall-mounted TV», drawing and estimate only) and a bioethanol fireplace in a niche (bronze lining and burner). They move no dimension; sizes are estimates and the burner must be checked against the real appliance (safety clearances, ventilation).","wMedia_tv_range":"TV diagonal or height out of limits, or the screen does not fit the cabinet: not added.","wMedia_tv_overlap":"The TV overlaps the fireplace niche: not added.","wMedia_tv_nofront":"No front to hang the TV on: not added.","wMedia_fireplace_range":"Niche size out of limits or outside the cabinet: fireplace not added.","wMedia_fireplace_noback":"The niche needs a back panel: fireplace not added.","wMedia_fireplace_blocked":"A front covers the niche: fireplace not added.","wMedia_fireplace_shallow":"The niche is too shallow for the burner: fireplace not added."});
 Object.assign(I18N.en,{"fReveal": "Dark reveal under the top (mm, 0 = none)", "wMedia_reveal_range": "Reveal out of limits (10–40 mm): not added.", "wMedia_reveal_nofront": "No front to put the reveal on: not added."});
 Object.assign(I18N.en,{"fFlute": "Door flutes (milled)", "fluteNone": "None", "fluteYes": "With flutes on the doors", "fFluteW": "Groove width (mm)", "fFluteP": "Pitch (mm)", "hFlute": "Adds a work line «Door fluting» (grooves × width / pitch) for every solid door and draws it in 3D. The door size does not change: the milling is done in its face."});
+Object.assign(I18N.fr,{"fLedShelves": "LED sous chaque étagère", "ledShelvesOn": "Bande sous chaque étagère"});
 Object.assign(I18N.fr,{"fCushion": "Coussin rembourré (banc)", "cushNone": "Sans", "cushYes": "Avec coussin (L × 70 × P)", "wCushionUnsup_type": "Le coussin ne s'applique qu'à un caisson standard : il n'a pas été ajouté.", "wCushionUnsup_hang": "Le coussin ne se pose pas sur un caisson suspendu : il n'a pas été ajouté.", "wCushionUnsup_slope": "Le coussin ne se pose pas sur un caisson à dessus incliné : il n'a pas été ajouté.", "wCushionUnsup_high": "Le caisson est trop haut pour un banc (600 mm au maximum) : le coussin n'a pas été ajouté.", "hCushion": "Ajoute une ligne d'accessoire « Coussin rembourré » (L × 70 × P, bouclé) et le dessine en 3D sur le caisson. Il ne se découpe pas dans un panneau et n'a pas de prix : à commander chez le tapissier. Caissons standard bas seulement (jusqu'à 600 mm)."});
 Object.assign(I18N.fr,{"fHooks": "Patères (nb)", "fHookY": "Hauteur des patères du sol (mm)", "fFluteBack": "Fond cannelé", "fluteBackNone": "Sans", "fluteBackYes": "Avec cannelures au fond", "fFluteDrw": "Cannelures sur façades de tiroirs", "fluteDrwNone": "Sans", "fluteDrwYes": "Avec cannelures sur tiroirs", "fMirrorFrame": "Cadre du miroir (mm, 0 = sans)", "hHall": "Détails d'entrée : patères (lignes «Patère», dessinées sur le fond), cannelures sur le fond et les façades de tiroirs (lignes de travail), cadre de bronze sur le miroir. Aucune cote ne bouge; les mesures des patères et du cadre sont des estimations.", "wHall_hooks_count": "Trop de patères (maximum 12) : elles n'ont pas été ajoutées.", "wHall_hooks_noback": "Les patères exigent un fond : elles n'ont pas été ajoutées.", "wHall_hooks_range": "La hauteur des patères sort de la niche : elles n'ont pas été ajoutées.", "wHall_hooks_blocked": "Les patères touchent une tablette ou un panneau : elles n'ont pas été ajoutées.", "wHall_fluteBack_noback": "Sans fond, pas de cannelures : non ajouté.", "wHall_mirrorFrame_range": "La largeur du cadre est hors limites (6–60 mm) : non ajouté.", "wHall_mirrorFrame_nodoor": "Aucune porte pleine pour le cadre : non ajouté.", "wHall_fluteDrawers_noflute": "Les cannelures de tiroirs exigent celles des portes : non ajoutées.", "wCushionUnsup_noshelf": "Aucune tablette d'assise à la cote indiquée : le coussin n'a pas été ajouté."});
 Object.assign(I18N.fr,{"fTv":"Téléviseur mural (pouces, 0 = sans)","fTvY":"Hauteur du téléviseur depuis le bas du caisson (mm)","fFire":"Cheminée au bioéthanol","fireNone":"Sans","fireYes":"Avec niche et brûleur","fFireW":"Largeur de la niche (mm)","fFireH":"Hauteur de la niche (mm)","hMedia":"Mur média : téléviseur mural (ligne «Téléviseur mural», dessin et estimation seulement) et cheminée au bioéthanol dans une niche (revêtement en bronze et brûleur). Aucune cote n'est déplacée ; les dimensions sont des estimations et le brûleur se vérifie avec l'appareil réel (distances de sécurité, ventilation).","wMedia_tv_range":"Diagonale ou hauteur du téléviseur hors limites, ou écran qui ne tient pas dans le caisson : non ajouté.","wMedia_tv_overlap":"Le téléviseur chevauche la niche de la cheminée : non ajouté.","wMedia_tv_nofront":"Aucune façade pour accrocher le téléviseur : non ajouté.","wMedia_fireplace_range":"Dimensions de la niche hors limites ou hors du caisson : cheminée non ajoutée.","wMedia_fireplace_noback":"La niche demande un fond : cheminée non ajoutée.","wMedia_fireplace_blocked":"Une façade couvre la niche : cheminée non ajoutée.","wMedia_fireplace_shallow":"La niche est trop peu profonde pour le brûleur : cheminée non ajoutée."});
 Object.assign(I18N.fr,{"fReveal": "Joint sombre sous le plan (mm, 0 = sans)", "wMedia_reveal_range": "Joint hors limites (10–40 mm) : non ajouté.", "wMedia_reveal_nofront": "Aucune façade pour le joint : non ajouté."});
 Object.assign(I18N.fr,{"fFlute": "Cannelures sur la porte (fraisées)", "fluteNone": "Sans", "fluteYes": "Avec cannelures sur les portes", "fFluteW": "Largeur de rainure (mm)", "fFluteP": "Pas (mm)", "hFlute": "Ajoute à chaque porte pleine une ligne de travail « Rainurage de porte » (rainures × largeur / pas) et la dessine en 3D. Les cotes de la porte ne changent pas : le fraisage se fait dans sa face."});
+Object.assign(I18N.de,{"fLedShelves": "LED unter jedem Einlegeboden", "ledShelvesOn": "Band unter jedem Einlegeboden"});
 Object.assign(I18N.de,{"fCushion": "Polsterkissen (Sitzbank)", "cushNone": "Ohne", "cushYes": "Mit Kissen (L × 70 × T)", "wCushionUnsup_type": "Das Kissen gilt nur für einen Standardkorpus: es wurde nicht hinzugefügt.", "wCushionUnsup_hang": "Das Kissen kommt nicht auf einen hängenden Korpus: es wurde nicht hinzugefügt.", "wCushionUnsup_slope": "Das Kissen kommt nicht auf einen Korpus mit geneigter Oberseite: es wurde nicht hinzugefügt.", "wCushionUnsup_high": "Der Korpus ist für eine Sitzbank zu hoch (höchstens 600 mm): das Kissen wurde nicht hinzugefügt.", "hCushion": "Fügt eine Zubehörzeile «Polsterkissen» (L × 70 × T, Bouclé) hinzu und zeichnet es in 3D auf den Korpus. Es wird nicht aus der Platte geschnitten und hat keinen Preis: beim Polsterer bestellen. Nur niedrige Standardkorpusse (bis 600 mm)."});
 Object.assign(I18N.de,{"fHooks": "Garderobenhaken (Anz.)", "fHookY": "Hakenhöhe über Boden (mm)", "fFluteBack": "Gerillte Rückwand", "fluteBackNone": "Ohne", "fluteBackYes": "Mit Rillen auf der Rückwand", "fFluteDrw": "Rillen auf Schubladenfronten", "fluteDrwNone": "Ohne", "fluteDrwYes": "Mit Rillen auf Schubladen", "fMirrorFrame": "Spiegelrahmen (mm, 0 = ohne)", "hHall": "Flur-Details: Haken (Zeilen «Garderobenhaken», auf der Rückwand gezeichnet), Rillen auf Rückwand und Schubladenfronten (Arbeitszeilen), Bronzerahmen am Spiegel. Kein Maß wird verschoben; Maße von Haken und Rahmen sind Schätzungen.", "wHall_hooks_count": "Zu viele Haken (maximal 12): sie wurden nicht hinzugefügt.", "wHall_hooks_noback": "Haken brauchen eine Rückwand: sie wurden nicht hinzugefügt.", "wHall_hooks_range": "Die Haken-Höhe liegt außerhalb der Nische: sie wurden nicht hinzugefügt.", "wHall_hooks_blocked": "Die Haken berühren einen Boden oder eine Platte: sie wurden nicht hinzugefügt.", "wHall_fluteBack_noback": "Ohne Rückwand keine Rillen: nicht hinzugefügt.", "wHall_mirrorFrame_range": "Die Rahmenbreite liegt außerhalb (6–60 mm): nicht hinzugefügt.", "wHall_mirrorFrame_nodoor": "Keine volle Tür für den Rahmen: nicht hinzugefügt.", "wHall_fluteDrawers_noflute": "Schubladenrillen brauchen Türrillen: nicht hinzugefügt.", "wCushionUnsup_noshelf": "Kein Sitzboden auf der angegebenen Höhe: das Kissen wurde nicht hinzugefügt."});
 Object.assign(I18N.de,{"fTv":"Wandfernseher (Zoll, 0 = ohne)","fTvY":"Fernseherhöhe ab Korpusunterkante (mm)","fFire":"Bioethanol-Kamin","fireNone":"Ohne","fireYes":"Mit Nische und Brenner","fFireW":"Nischenbreite (mm)","fFireH":"Nischenhöhe (mm)","hMedia":"Medienwand: Wandfernseher (Zeile «Wandfernseher», nur Zeichnung und Schätzung) und Bioethanol-Kamin in einer Nische (Bronzeverkleidung und Brenner). Es wird kein Maß verschoben; die Größen sind Schätzungen, der Brenner ist am echten Gerät zu prüfen (Sicherheitsabstände, Belüftung).","wMedia_tv_range":"Fernseher-Diagonale oder -Höhe außerhalb der Grenzen oder Bildschirm passt nicht in den Korpus: nicht hinzugefügt.","wMedia_tv_overlap":"Der Fernseher überdeckt die Kaminnische: nicht hinzugefügt.","wMedia_tv_nofront":"Keine Front zum Aufhängen des Fernsehers: nicht hinzugefügt.","wMedia_fireplace_range":"Nischenmaße außerhalb der Grenzen oder außerhalb des Korpus: Kamin nicht hinzugefügt.","wMedia_fireplace_noback":"Die Nische braucht eine Rückwand: Kamin nicht hinzugefügt.","wMedia_fireplace_blocked":"Eine Front verdeckt die Nische: Kamin nicht hinzugefügt.","wMedia_fireplace_shallow":"Die Nische ist für den Brenner zu flach: Kamin nicht hinzugefügt."});
 Object.assign(I18N.de,{"fReveal": "Dunkle Schattenfuge unter der Platte (mm, 0 = ohne)", "wMedia_reveal_range": "Fuge außerhalb der Grenzen (10–40 mm): nicht hinzugefügt.", "wMedia_reveal_nofront": "Keine Front für die Fuge: nicht hinzugefügt."});
 Object.assign(I18N.de,{"fFlute": "Rillen auf der Tür (gefräst)", "fluteNone": "Ohne", "fluteYes": "Mit Rillen auf den Türen", "fFluteW": "Rillenbreite (mm)", "fFluteP": "Teilung (mm)", "hFlute": "Fügt jeder vollen Tür eine Arbeitszeile «Türriffelung» (Rillen × Breite / Teilung) hinzu und zeichnet sie in 3D. Das Türmaß ändert sich nicht: gefräst wird in der Fläche."});
+Object.assign(I18N.pl,{"fLedShelves": "LED pod każdą półką", "ledShelvesOn": "Taśma pod każdą półką"});
 Object.assign(I18N.pl,{"fCushion": "Poduszka tapicerowana (ławka)", "cushNone": "Brak", "cushYes": "Z poduszką (L × 70 × G)", "wCushionUnsup_type": "Poduszka dotyczy tylko korpusu standardowego: nie została dodana.", "wCushionUnsup_hang": "Poduszki nie kładzie się na korpusie wiszącym: nie została dodana.", "wCushionUnsup_slope": "Poduszki nie kładzie się na korpusie ze skośną górą: nie została dodana.", "wCushionUnsup_high": "Korpus jest za wysoki na ławkę (maksymalnie 600 mm): poduszka nie została dodana.", "hCushion": "Dodaje wiersz akcesorium «Poduszka tapicerowana» (L × 70 × G, bouclé) i rysuje ją w 3D na korpusie. Nie jest cięta z płyty i nie ma ceny: zamawia się u tapicera. Tylko niskie korpusy standardowe (do 600 mm)."});
 Object.assign(I18N.pl,{"fHooks": "Wieszaki (szt.)", "fHookY": "Wysokość wieszaków od podłogi (mm)", "fFluteBack": "Rowkowane plecy", "fluteBackNone": "Bez", "fluteBackYes": "Z rowkami na plecach", "fFluteDrw": "Rowki na frontach szuflad", "fluteDrwNone": "Bez", "fluteDrwYes": "Z rowkami na szufladach", "fMirrorFrame": "Rama lustra (mm, 0 = brak)", "hHall": "Szczegóły przedpokoju: wieszaki (wiersze «Wieszak», rysowane na plecach), rowki na plecach i frontach szuflad (wiersze pracy), brązowa rama lustra. Żaden wymiar się nie zmienia; wymiary wieszaków i ramy to szacunki.", "wHall_hooks_count": "Za dużo wieszaków (maksimum 12): nie zostały dodane.", "wHall_hooks_noback": "Wieszaki wymagają pleców: nie zostały dodane.", "wHall_hooks_range": "Wysokość wieszaków wykracza poza wnękę: nie zostały dodane.", "wHall_hooks_blocked": "Wieszaki dotykają półki lub płyty: nie zostały dodane.", "wHall_fluteBack_noback": "Bez pleców nie ma rowków: nie dodano.", "wHall_mirrorFrame_range": "Szerokość ramy poza zakresem (6–60 mm): nie dodano.", "wHall_mirrorFrame_nodoor": "Brak pełnych drzwi pod ramę: nie dodano.", "wHall_fluteDrawers_noflute": "Rowki na szufladach wymagają rowków na drzwiach: nie dodano.", "wCushionUnsup_noshelf": "Brak półki siedziska na podanej wysokości: poduszka nie została dodana."});
 Object.assign(I18N.pl,{"fTv":"Telewizor na ścianie (cale, 0 = brak)","fTvY":"Wysokość telewizora od dołu korpusu (mm)","fFire":"Kominek na bioetanol","fireNone":"Bez","fireYes":"Z wnęką i palnikiem","fFireW":"Szerokość wnęki (mm)","fFireH":"Wysokość wnęki (mm)","hMedia":"Ściana medialna: telewizor na ścianie (wiersz «Telewizor na ścianie», tylko rysunek i szacunek) oraz kominek na bioetanol we wnęce (okładzina z brązu i palnik). Nie przesuwają żadnego wymiaru; rozmiary to szacunki, a palnik należy sprawdzić z prawdziwym urządzeniem (odległości bezpieczeństwa, wentylacja).","wMedia_tv_range":"Przekątna lub wysokość telewizora poza zakresem albo ekran nie mieści się w korpusie: nie dodano.","wMedia_tv_overlap":"Telewizor nachodzi na wnękę kominka: nie dodano.","wMedia_tv_nofront":"Brak frontu, na którym można powiesić telewizor: nie dodano.","wMedia_fireplace_range":"Wymiary wnęki poza zakresem lub poza korpusem: kominka nie dodano.","wMedia_fireplace_noback":"Wnęka wymaga pleców: kominka nie dodano.","wMedia_fireplace_blocked":"Front zasłania wnękę: kominka nie dodano.","wMedia_fireplace_shallow":"Wnęka jest zbyt płytka dla palnika: kominka nie dodano."});
 Object.assign(I18N.pl,{"fReveal": "Ciemna szczelina pod blatem (mm, 0 = brak)", "wMedia_reveal_range": "Szczelina poza zakresem (10–40 mm): nie dodano.", "wMedia_reveal_nofront": "Brak frontu na szczelinę: nie dodano."});
 Object.assign(I18N.pl,{"fFlute": "Rowki na drzwiach (frezowane)", "fluteNone": "Bez", "fluteYes": "Z rowkami na drzwiach", "fFluteW": "Szerokość rowka (mm)", "fFluteP": "Rozstaw (mm)", "hFlute": "Dodaje do każdych pełnych drzwi wiersz pracy «Ryflowanie frontu» (rowki × szerokość / rozstaw) i rysuje go w 3D. Wymiar drzwi się nie zmienia: frezuje się w ich licu."});
+Object.assign(I18N.es,{"fLedShelves": "LED bajo cada estante", "ledShelvesOn": "Tira bajo cada estante"});
 Object.assign(I18N.es,{"fCushion": "Cojín tapizado (banco)", "cushNone": "Sin", "cushYes": "Con cojín (L × 70 × P)", "wCushionUnsup_type": "El cojín solo se aplica a un cuerpo estándar: no se ha añadido.", "wCushionUnsup_hang": "El cojín no se coloca sobre un cuerpo colgado: no se ha añadido.", "wCushionUnsup_slope": "El cojín no se coloca sobre un cuerpo con la parte superior inclinada: no se ha añadido.", "wCushionUnsup_high": "El cuerpo es demasiado alto para un banco (máximo 600 mm): no se ha añadido el cojín.", "hCushion": "Añade una línea de accesorio «Cojín tapizado» (L × 70 × P, bouclé) y lo dibuja en 3D sobre el cuerpo. No se corta del tablero y no tiene precio: se encarga al tapicero. Solo cuerpos estándar bajos (hasta 600 mm)."});
 Object.assign(I18N.es,{"fHooks": "Colgadores (n.º)", "fHookY": "Altura de los colgadores desde el suelo (mm)", "fFluteBack": "Trasera acanalada", "fluteBackNone": "Sin", "fluteBackYes": "Con estrías en la trasera", "fFluteDrw": "Estrías en frentes de cajón", "fluteDrwNone": "Sin", "fluteDrwYes": "Con estrías en cajones", "fMirrorFrame": "Marco del espejo (mm, 0 = sin)", "hHall": "Detalles de recibidor: colgadores (líneas «Colgador», dibujados en la trasera), estrías en la trasera y en frentes de cajón (líneas de trabajo), marco de bronce en el espejo. Ninguna cota se mueve; las medidas de colgadores y marco son estimaciones.", "wHall_hooks_count": "Demasiados colgadores (máximo 12): no se han añadido.", "wHall_hooks_noback": "Los colgadores necesitan trasera: no se han añadido.", "wHall_hooks_range": "La altura de los colgadores queda fuera del hueco: no se han añadido.", "wHall_hooks_blocked": "Los colgadores tocan un estante o un panel: no se han añadido.", "wHall_fluteBack_noback": "Sin trasera no hay estrías: no se ha añadido.", "wHall_mirrorFrame_range": "El ancho del marco está fuera de límites (6–60 mm): no se ha añadido.", "wHall_mirrorFrame_nodoor": "Ninguna puerta maciza para el marco: no se ha añadido.", "wHall_fluteDrawers_noflute": "Las estrías de cajón requieren las de puerta: no se han añadido.", "wCushionUnsup_noshelf": "Ninguna balda de asiento a la cota indicada: no se ha añadido el cojín."});
 Object.assign(I18N.es,{"fTv":"Televisor en la pared (pulgadas, 0 = sin)","fTvY":"Altura del televisor desde la base del cuerpo (mm)","fFire":"Chimenea de bioetanol","fireNone":"Sin","fireYes":"Con nicho y quemador","fFireW":"Ancho del nicho (mm)","fFireH":"Alto del nicho (mm)","hMedia":"Pared multimedia: televisor en la pared (línea «Televisor en la pared», solo dibujo y estimación) y chimenea de bioetanol en un nicho (revestimiento de bronce y quemador). No mueven ninguna cota; las medidas son estimaciones y el quemador se comprueba con el aparato real (distancias de seguridad, ventilación).","wMedia_tv_range":"Diagonal o altura del televisor fuera de límites, o la pantalla no cabe en el cuerpo: no añadido.","wMedia_tv_overlap":"El televisor se superpone al nicho de la chimenea: no añadido.","wMedia_tv_nofront":"No hay frente donde colgar el televisor: no añadido.","wMedia_fireplace_range":"Medidas del nicho fuera de límites o fuera del cuerpo: chimenea no añadida.","wMedia_fireplace_noback":"El nicho necesita una trasera: chimenea no añadida.","wMedia_fireplace_blocked":"Un frente tapa el nicho: chimenea no añadida.","wMedia_fireplace_shallow":"El nicho es demasiado poco profundo para el quemador: chimenea no añadida."});
@@ -5446,7 +5461,8 @@ if(typeof PHOTOAI_I18N!=="undefined") for(const L of Object.keys(PHOTOAI_I18N)) 
 if(typeof SLOPE_I18N!=="undefined") for(const L of Object.keys(SLOPE_I18N)) Object.assign(I18N[L],SLOPE_I18N[L]);   // D-224: calculator de pante
 if(typeof TRANSPORT_I18N!=="undefined") for(const L of Object.keys(TRANSPORT_I18N)) Object.assign(I18N[L],TRANSPORT_I18N[L]);   // D-237: transport și acces
 if(typeof SAW_I18N!=="undefined") for(const L of Object.keys(SAW_I18N)) Object.assign(I18N[L],SAW_I18N[L]);   // D-232: «La circular»
-if(typeof DEFECTS_I18N!=="undefined") for(const L of Object.keys(DEFECTS_I18N)) Object.assign(I18N[L],DEFECTS_I18N[L]);   // D-233: zone de defect pe coală
+if(typeof DEFECTS_I18N!=="undefined") for(const L of Object.keys(DEFECTS_I18N)) Object.assign(I18N[L],DEFECTS_I18N[L]);
+if(typeof DECOR_I18N!=="undefined") for(const L of Object.keys(DECOR_I18N)) Object.assign(I18N[L],DECOR_I18N[L]);   // D-269: decor și ambient   // D-233: zone de defect pe coală
 if(typeof CSV_I18N!=="undefined") for(const L of Object.keys(CSV_I18N)) Object.assign(I18N[L],CSV_I18N[L]);   // D-234: import CSV/TSV
 /* U.17 — textele unităților de colț / scoase / mecanisme: în ebanist-corner-i18n.js (7 limbi), aici doar se adaugă în I18N */
 if(typeof CORNER_I18N==="object") Object.keys(I18N).forEach(l=>Object.assign(I18N[l],CORNER_I18N[l]||CORNER_I18N.it));
@@ -6021,6 +6037,8 @@ function matFromCatalog(m){
     attivo:m.attivo!==false,
     /* tipo di texture 3D scelto dal catalogo (opzionale): senza, il 3D usa la regola di prima */
     grana:m.grana||null,
+    /* D-268: aspectul în stilul «Render» ("travertine" | "walnut" | "matte" | "none"); fără el, Render hotărăște din grana/numele ca înainte */
+    visual:m.visual||null,
     nomeUfficiale:m.nome_ufficiale||null
   };
 }
@@ -6041,7 +6059,8 @@ function matToCatalog(x){
     attivo:eff.attivo!==false,
     formato:(eff.pw&&eff.ph)?{L:eff.pw,l:eff.ph}:null,
     texture:eff.tx||"solid",
-    grana:eff.grana||undefined
+    grana:eff.grana||undefined,
+    visual:eff.visual||undefined
   };
 }
 async function loadMaterials(){
@@ -11013,6 +11032,9 @@ function buildCore(cfg){
   }
   /* LED (D-157): banda e un accesoriu la metru, pe lățimea interioară („sub plafon”) sau pe cota introdusă */
   { const ln=ledLength(cfg,G.L_int); if(ln>0) add("Striscia LED",ln,LED.sect,1,"",MAT_LED,{role:"accessorio"}); }
+  /* LED sub fiecare raft (D-268, `cfg.ledShelves`): câte o bandă pe lățimea interioară sub fiecare raft; un singur rând de accesoriu, lungimea = rafturi × lățime. Fără opțiune = ca înainte */
+  if(cfg.ledShelves){ const nSh=pieces.filter(q=>q.role==="ripiano").reduce((a,q)=>a+(+q.pz||0),0), ln=Math.round(nSh*Math.max(0,(+G.L_int||0)-20)*10)/10;
+    if(nSh>0&&ln>0&&ln<=LED.maxLen) add("Striscia LED",ln,LED.sect,1,"",MAT_LED,{role:"accessorio"}); }
   /* benzi verticale (D-182): câte un rând pe bandă, ca fiecare să încapă în gabaritul corpului (A9) */
   (Array.isArray(cfg.ledRuns)?cfg.ledRuns:[]).forEach(r=>{ if(!r||(r.on!=="left"&&r.on!=="right"&&!(r.on==="plinth"&&cfg.support==="zoccolo"))) return;
     const ln=+r.len>0?+r.len:r.on==="plinth"?Math.max(0,(+cfg.L||0)-2*19-40):Math.max(0,(+cfg.H||0)-80); if(ln>0&&ln<=LED.maxLen) add("Striscia LED",Math.round(ln*10)/10,LED.sect,1,"",MAT_LED,{role:"accessorio"}); });
@@ -12501,12 +12523,13 @@ function asmDraw(){
       window.GL3D.set({mode:"real",hw:false,holes:false,dims:false,edges:false,open:false,explode:0});
     }
     const RL=roomLayout(), floor=RL.frames.map(f=>{ const q=toRoom(f,0,0,0); return [q.x,q.y]; });
-    window.GL3D.render(cfg,{boxes:bx,room:{floor,tone:(proj()||{}).floorTone},leds:roomLeds()});
+    window.GL3D.render(cfg,Object.assign({boxes:bx,room:{floor,tone:lookTone(proj())},leds:roomLeds()},gl3dExtras())); lookStyleApply(proj());
   } else render3D($("svg3d"),cfg,ROOM_VIEW,{boxes:bx,real:true,solidFronts:true});
+  { const bd=$("btnDecor3d"); if(bd) bd.hidden=!gl3dOn(); }
   return true;
 }
 function asmLeave(){
-  if(!ASM_ON) return; ASM_ON=false;
+  if(!ASM_ON) return; ASM_ON=false; { const bd=$("btnDecor3d"); if(bd) bd.hidden=true; try{ EBDecorUI.close(); }catch(e){} }
   if(window.GL3D&&window.GL3D.leaveRoom) window.GL3D.leaveRoom();
   if(asmSaved){ Object.assign(VIEW,asmSaved.view); window.GL3D.set(Object.assign({},asmSaved.st,{sel:null,iso:false})); asmSaved=null; }
 }
@@ -13167,9 +13190,8 @@ function studioInit(){
   $("btnLed3d").addEventListener("click",()=>{ if(!gl3dOn())return; window.GL3D.set({ledOn:!window.GL3D.state.ledOn}); studioSync(); });
   $("btnWarm3d").addEventListener("click",()=>{ if(!gl3dOn())return; window.GL3D.set({warm:!window.GL3D.state.warm}); studioSync(); });
   /* «Render» (D-267): stil de randare, nu geometrie; previzualizarea pe ecran e gratuită (D-55). Pe dispozitive slabe: simplificat sau deloc */
-  $("btnRender3d").addEventListener("click",()=>{ if(!gl3dOn())return; const G=window.GL3D, on=!G.state.render;
-    if(on){ const pf=G.renderProfile(); if(pf==="off"){ toast(t("vtRenderOff")); return; } if(pf==="lite") toast(t("vtRenderLite")); }
-    G.set({render:on}); if(on&&!G.state.render) toast(t("vtRenderOff")); studioSync(); });
+  $("btnRender3d").addEventListener("click",()=>{ if(!gl3dOn())return; lookRender(!window.GL3D.state.render); });
+  $("btnDecor3d").addEventListener("click",()=>{ if(EBDecorUI.isOpen()) EBDecorUI.close(); else EBDecorUI.open("decor"); });
   window.addEventListener("gl3d-render-off",e=>{ if(e.detail&&e.detail.reason==="slow") toast(t("vtRenderSlow")); studioSync(); });
   /* montajul animat (gratuit: se vede pe ecran) și video-ul lui (Pro: e un export) */
   $("btnAsm3d").addEventListener("click",async()=>{ if(!gl3dOn())return;
@@ -13534,7 +13556,7 @@ function cmRoomRender(){
     roomOpen=CM.open?1:0; roomSel=null;
     const bx=roomBoxes(); if(!bx||!bx.length) return null;
     const RL=roomLayout(), floor=RL.frames.map(f=>{ const q=toRoom(f,0,0,0); return [q.x,q.y]; });
-    return {boxes:bx,floor,tone:p.floorTone,leds:roomLeds(),n:RL.mods.length};
+    return {boxes:bx,floor,tone:lookTone(p),leds:roomLeds(),n:RL.mods.length};
   }catch(e){ console.warn(e); return null; }
   finally{ p.configs=cf0; p.survey=sv0; p.layout=lay0; roomOpen=ro0; roomSel=rs0; }
 }
@@ -13542,13 +13564,14 @@ function cmDraw(){
   const cfg=CM.cur?cmCfg(CM.cur):null; if(!cfg) return;
   if(gl3dOn()&&CM.scene==="room"){
     const R=cmRoomRender();
-    if(R){ window.GL3D.set({open:false}); window.GL3D.render({matBody:cfg.matBody,matFront:cfg.matFront},{boxes:R.boxes,room:{floor:R.floor,tone:R.tone},leds:R.leds}); return; }
+    if(R){ window.GL3D.set({open:false}); window.GL3D.render({matBody:cfg.matBody,matFront:cfg.matFront},Object.assign({boxes:R.boxes,room:{floor:R.floor,tone:R.tone},leds:R.leds},gl3dExtras(CM.p))); lookStyleApply(CM.p); return; }
     CM.scene="body"; cmSceneUi();
   }
-  if(gl3dOn()){ window.GL3D.render(cfg,{explode:0}); window.GL3D.set({open:CM.open}); }
+  if(gl3dOn()){ window.GL3D.render(cfg,{explode:0}); window.GL3D.set({open:CM.open}); lookStyleApply(CM.p); }
   else render3D($("cmSvg"),cfg,null,{});
 }
 function cmSceneUi(){
+  { const rb=$("cmRender"); if(rb){ rb.hidden=!gl3dOn(); const on=!!(gl3dOn()&&window.GL3D.state.render); rb.classList.toggle("on",on); rb.setAttribute("aria-pressed",on?"true":"false"); } }
   const b=$("cmRoom"); if(!b) return;
   b.hidden=!gl3dOn()||!CM.mods.length;
   const sh=$("cmShare"); if(sh){ sh.hidden=!gl3dOn()||!CM.mods.length||!CM.price; const l=ts("prSend"); sh.title=l; sh.setAttribute("aria-label",l); }
@@ -13762,7 +13785,7 @@ async function cmSendCard(){
   try{ await document.fonts.ready; }catch(e){}
   const P=CM.price, order=[CM.cur].concat(CM.mods.filter(n=>n!==CM.cur)).slice(0,4), caps=[];
   for(const n of order){ const c=cmCfg(n); if(!c) continue;
-    const r=window.GL3D.capture(c,{w:900,h:900,yaw:.62,pitch:.3,edges:false,warm:true}); if(r&&r.img) caps.push(await cmLoad(r.img)); }
+    const r=window.GL3D.capture(c,Object.assign({w:900,h:900,yaw:.62,pitch:.3,edges:false,warm:true},CM.p&&CM.p.look&&CM.p.look.render?{style:"render"}:{})); if(r&&r.img) caps.push(await cmLoad(r.img)); }
   cmDraw();                                               // capture() lasă scena pe ultimul corp: se reface
   const allRows=cmRows(P), rows=allRows.slice(0,6), more=allRows.length-rows.length, W=1080, M=60, cols=caps.length>1?2:1, cell=cols===2?(W-2*M-24)/2:W-2*M, ch=cols===2?cell:Math.round(cell*0.72);
   const imgRows=Math.max(1,Math.ceil(caps.length/cols)), imgH=imgRows*ch+(imgRows-1)*24;
@@ -13933,6 +13956,7 @@ function clientInit(){
     if(CM.on&&CM.spin) window.GL3D.spin(true); });
   $("cmShare").addEventListener("click",cmSend);
   $("cmRoom").addEventListener("click",()=>{ CM.scene=CM.scene==="room"?"body":"room"; cmSceneUi(); cmDraw(); });
+  $("cmRender").addEventListener("click",()=>{ lookRender(!window.GL3D.state.render); $("cmRender").setAttribute("aria-pressed",window.GL3D.state.render?"true":"false"); });
   $("cmSpin").addEventListener("click",()=>{ CM.spin=!CM.spin; $("cmSpin").classList.toggle("on",CM.spin); if(gl3dOn()) window.GL3D.spin(CM.spin); });
   document.querySelectorAll("[data-cmview]").forEach(b=>b.addEventListener("click",()=>{ CM.spin=false; $("cmSpin").classList.remove("on");
     if(gl3dOn()){ window.GL3D.spin(false); window.GL3D.view(b.dataset.cmview); } else cmDraw(); }));
@@ -14174,6 +14198,7 @@ function cfgFromForm(){
     front:$("bFront").value, support:$("bSupport").value,
     handles:$("bHandles").value, shelfType:$("bShelfT").value,
     led:$("bLed").value||"", ledLen:parseInt($("bLedLen").value,10)||0, ledSw:["hidden","door"].includes($("bLedSw").value)?$("bLedSw").value:"visible",
+    ...($("bLedShelves")&&$("bLedShelves").value==="1"?{ledShelves:1}:{}),
     golaType:$("bHandles").value==="gola"&&$("bGolaType").value!=="L"?$("bGolaType").value:null,
     golaH:$("bHandles").value==="gola"&&v("bGolaH",0)>0?Math.max(5,Math.min(200,v("bGolaH",0))):null,
     golaC:$("bHandles").value==="gola"&&v("bGolaC",0)>0?Math.max(5,Math.min(200,v("bGolaC",0))):null,
@@ -14261,7 +14286,7 @@ function contSync(redraw){
   contStore(); renderContParts();
   if(redraw) drawPreview();
 }
-const CFG_CARRY=LAYOUT_KEYS.concat(FIT_KEYS,["backMode","geom","edgeSeal","mirror","edgeOv","flute","fluteW","fluteP","shelfTilt","shelfLip","wineCols","wineRows","shelfMat","tableR","legShape","legD","cushion","cushionY","ledAt","hooks","hookY","fluteBack","fluteDrawers","mirrorFrame","tv","tvY","fireplace","fireW","fireH","reveal"]);
+const CFG_CARRY=LAYOUT_KEYS.concat(FIT_KEYS,["ledShelves","backMode","geom","edgeSeal","mirror","edgeOv","flute","fluteW","fluteP","shelfTilt","shelfLip","wineCols","wineRows","shelfMat","tableR","legShape","legD","cushion","cushionY","ledAt","hooks","hookY","fluteBack","fluteDrawers","mirrorFrame","tv","tvY","fireplace","fireW","fireH","reveal"]);
 function cfgCarry(src){
   const o={}; if(!src) return o;
   CFG_CARRY.forEach(k=>{ const v=src[k];
@@ -14286,7 +14311,7 @@ function syncBuildForm(){
   $("bFront").value=buildCfg.front||"piena"; $("bSupport").value=buildCfg.support||"zoccolo";
   $("bHandles").value=buildCfg.handles||"maniglia"; $("bRazaR").value=buildCfg.razaR||""; $("bRazaCorner").value=buildCfg.razaCorner||"auto"; $("bGolaH").value=buildCfg.golaH||""; $("bGolaType").value=golaType(buildCfg); $("bGolaC").value=buildCfg.golaC||""; $("bShelfT").value=buildCfg.shelfType||"mobile";
   $("bBoxes").value=buildCfg.boxes===0||buildCfg.boxes==="0"?"0":"1";
-  $("bLed").value=ledMode(buildCfg); $("bLedLen").value=buildCfg.ledLen>0?buildCfg.ledLen:""; $("bLedSw").value=["hidden","door"].includes(buildCfg.ledSw)?buildCfg.ledSw:"visible"; ledRows();
+  $("bLed").value=ledMode(buildCfg); $("bLedLen").value=buildCfg.ledLen>0?buildCfg.ledLen:""; $("bLedSw").value=["hidden","door"].includes(buildCfg.ledSw)?buildCfg.ledSw:"visible"; if($("bLedShelves")) $("bLedShelves").value=buildCfg.ledShelves?"1":""; ledRows();
   $("bCorner").value=buildCfg.corner||"sx";
   $("bCornerKind").value=buildCfg.cornerKind||"int";
   cornerRows();
@@ -19951,16 +19976,74 @@ function renderRoomChips(){
   const el=$("room3dChips"); if(!el) return;
   const RL=roomLayout(); const names=RL?RL.mods.map(m=>m.name):[];
   /* deschide toate ușile și sertarele direct din vizorul 3D al camerei (D-183), nu numai din butonul de la releveu */
-  const openChip=names.length?`<button class="chip sm${roomOpen?" on":""}" data-ro="1">${esc(ts("room3dOpenAll"))}</button>`:"";
+  const gl=gl3dOn()&&names.length, rOn=gl&&window.GL3D.state.render;
+  const openChip=(names.length?`<button class="chip sm${roomOpen?" on":""}" data-ro="1">${esc(ts("room3dOpenAll"))}</button>`:"")
+    +(gl?`<button class="chip sm${rOn?" on":""}" data-rrender="1" aria-pressed="${rOn?"true":"false"}">${esc(t("lkRenderBtn"))}</button><button class="chip sm" data-rdecor="1">${esc(t("dcBtn"))}</button>`:"");
+  const wireX=()=>{ const r=el.querySelector("[data-rrender]"), d=el.querySelector("[data-rdecor]");
+    if(r) r.addEventListener("click",()=>{ lookRender(!window.GL3D.state.render); renderRoomChips(); });
+    if(d) d.addEventListener("click",()=>{ if(EBDecorUI.isOpen()) EBDecorUI.close(); else EBDecorUI.open("decor"); }); };
   const wireOpen=()=>{ const b=el.querySelector("[data-ro]"); if(!b) return; b.addEventListener("click",()=>{
     roomOpen=roomOpen?0:1; const o=$("btnRoomOpen"); if(o) o.classList.toggle("on",!!roomOpen); renderPlan(); drawRoom3D(); }); };
-  if(names.length<2){ el.innerHTML=openChip; wireOpen(); return; }
+  if(names.length<2){ el.innerHTML=openChip; wireOpen(); wireX(); return; }
   if(roomSel&&roomSel!=="__filler"&&names.indexOf(roomSel)<0) roomSel=null;
   el.innerHTML=openChip+[["",ts("room3dAll")]].concat(names.map(n=>[n,n]),[["__filler",ts("room3dFillers")]])
     .map(([v,l])=>`<button class="chip sm${(roomSel||"")===v?" on":""}" data-rs="${esc(v)}">${esc(l)}</button>`).join("");
   el.querySelectorAll("[data-rs]").forEach(b=>b.addEventListener("click",()=>{ roomSel=b.dataset.rs||null; drawRoom3D(); }));
-  wireOpen();
+  wireOpen(); wireX();
 }
+/* ===== D-269: decor și ambient (p.decor, p.look). Numai desen; fără piese, fără distinctă, fără geometrie. ===== */
+/* tonul podelei: cel din ambient dacă e ales, altfel cel de dinainte (p.floorTone) */
+function lookTone(p){ return p?p.floorTone:undefined; }
+/* ce primește vizorul din proiect: obiectele de decor (cu selecția panoului) și ambientul; un proiect fără ele nu trimite nimic */
+function gl3dExtras(p){
+  p=p||proj(); const o={}; if(!p||!window.EBDecor) return o;
+  if(Array.isArray(p.decor)&&p.decor.length){ o.decor=p.decor; const sl=window.EBDecorUI&&EBDecorUI.selection(); if(sl&&sl.length) o.decorSel=sl; }
+  if(p.look) o.look=p.look;
+  return o;
+}
+/* stilul Render ales pentru proiect: se aplică la intrarea în vizor numai dacă proiectul are alegerea scrisă */
+function lookStyleApply(p){
+  try{ if(!gl3dOn()||!p||!p.look||typeof p.look.render!=="boolean") return; const G=window.GL3D;
+    if(!!G.state.render===p.look.render) return;
+    if(p.look.render&&G.renderProfile()==="off") return;
+    G.set({render:p.look.render}); studioSync(); }catch(e){}
+}
+function lookRenderSave(on){
+  const p=proj(); if(!p||!window.EBDecor) return;
+  p.look=window.EBDecor.sanitizeLook(Object.assign({},p.look||window.EBDecor.defaultLook(),{render:!!on})); persist();
+}
+/* un singur loc pentru pornirea/oprirea stilului Render (butonul din bara 3D, panoul Decor, modul Client) și pentru ținerea alegerii în proiect */
+function lookRender(on){
+  if(!gl3dOn()) return; const G=window.GL3D;
+  if(on){ const pf=G.renderProfile(); if(pf==="off"){ toast(t("vtRenderOff")); return; } if(pf==="lite") toast(t("vtRenderLite")); }
+  G.set({render:on}); if(on&&!G.state.render){ toast(t("vtRenderOff")); return; }
+  lookRenderSave(!!G.state.render); studioSync();
+  try{ const b=$("cmRender"); if(b) b.classList.toggle("on",!!G.state.render); }catch(e){}
+  try{ EBDecorUI.refresh(); }catch(e){}
+}
+function decorSurfaces(){
+  const bx=roomBoxes(); if(!bx||!bx.length) return [];
+  const RL=roomLayout(); const floor=RL.frames.map(f=>{ const q=toRoom(f,0,0,0); return [q.x,q.y]; });
+  return window.EBDecor.surfacesFromBoxes(bx,floor);
+}
+function shelfMods(){
+  const RL=roomLayout(), out=[]; if(!RL) return out;
+  RL.mods.forEach(m=>{ try{ if(buildModule(m.cfg).boxes.some(b=>b.role==="ripiano")) out.push(m.name); }catch(e){} });
+  return out;
+}
+function gl3dRedrawRoom(){
+  if(typeof CM!=="undefined"&&CM.on){ cmDraw(); return; }
+  if(ROOM_GL) drawRoom3D(); else if(ASM_ON) asmDraw();
+}
+if(window.EBDecorUI&&window.EBDecor) EBDecorUI.init({
+  t:k=>t(k), esc:esc, proj:proj, persist:()=>persist(), toast:toast,
+  surfaces:decorSurfaces,
+  glDecor:(l,s)=>{ if(gl3dOn()) window.GL3D.decor(l,s); },
+  glLook:l=>{ if(gl3dOn()) window.GL3D.look(l); },
+  setRender:lookRender, renderOn:()=>!!(gl3dOn()&&window.GL3D.state.render),
+  shelf:()=>{ const p=proj(), ns=shelfMods(); return {n:ns.length,on:ns.filter(n=>p&&p.configs&&p.configs[n]&&p.configs[n].ledShelves).length}; },
+  setShelfLed:on=>{ const p=proj(); if(!p||!p.configs) return; shelfMods().forEach(n=>{ const c=p.configs[n]; if(!c) return; if(on) c.ledShelves=1; else delete c.ledShelves; }); persist(); gl3dRedrawRoom(); }
+});
 /* benzile LED ale corpurilor din cameră, în coordonatele camerei (pentru GL3D.render, opts.leds): capătul A, capătul B, înălțimea, fața corpului (n), senzor pe ușă */
 function roomLeds(){
   const RL=roomLayout(), p=proj(), out=[]; if(!RL||!p) return out;
@@ -20068,7 +20151,7 @@ function roomBoxes(){
       }
       put(m.fr,m.from,m.off,m.lift,m.rot,m.piv,b);
       })(b0);
-      for(let k=n1;k<out.length;k++){ if(b0.flb) out[k].flb=b0.flb; out[k].rmFl=rmFl; out[k].rmMod=m.name; out[k].rmRole=b0.role||null; if(roomOpen&&b0.kind==='f'&&(b0.sub==='door'||b0.sub==='lift'||b0.sub==='fold'||b0.sub==='drawer'||b0.sub==='dbox'||b0.grp)) out[k].rmMoved=true; if((b0.kind==="p"||b0.kind==="f")&&typeof out[k].mat==="string") out[k].matId=out[k].mat; }   // materialul fiecărui corp, nu cel din setări
+      for(let k=n1;k<out.length;k++){ if(b0.flb) out[k].flb=b0.flb; out[k].rmFl=rmFl; if(m.cfg.ledShelves) out[k].rmLs=1; out[k].rmMod=m.name; out[k].rmRole=b0.role||null; if(roomOpen&&b0.kind==='f'&&(b0.sub==='door'||b0.sub==='lift'||b0.sub==='fold'||b0.sub==='drawer'||b0.sub==='dbox'||b0.grp)) out[k].rmMoved=true; if((b0.kind==="p"||b0.kind==="f")&&typeof out[k].mat==="string") out[k].matId=out[k].mat; }   // materialul fiecărui corp, nu cel din setări
     });
     /* mânerele în „Camera în 3D” (D-182): două tije + bara, din operații (poziția și finisajul din catalog); butoanele și profilele nu se desenează aici */
     try{
@@ -21368,6 +21451,7 @@ function roomGLAttach(){
 }
 function roomGLDetach(){
   if(!ROOM_GL) return;
+  try{ EBDecorUI.close(); }catch(e){}
   ROOM_GL=false;
   $("vp3d").insertBefore($("gl3d"),$("vp3d").firstChild);
   $("room3dGL").style.display="none"; $("svgRoom3D").style.display="block";
@@ -21384,7 +21468,7 @@ function drawRoom3D(){
   const RL=roomLayout();
   if(roomGLAttach()){
     const floor=RL.frames.map(f=>{ const q=toRoom(f,0,0,0); return [q.x,q.y]; });
-    window.GL3D.render(cfg,{boxes:bx,room:{floor,tone:(proj()||{}).floorTone},leds:roomLeds()});
+    window.GL3D.render(cfg,Object.assign({boxes:bx,room:{floor,tone:lookTone(proj())},leds:roomLeds()},gl3dExtras())); lookStyleApply(proj());
   } else {
     el.style.display="block"; $("room3dGL").style.display="none";
     render3D(el,cfg,ROOM_VIEW,{boxes:bx,real:true,solidFronts:true});
@@ -24408,12 +24492,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.174.0"; /* APP_VER-MARKER */
+const APP_VER="5.176.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v386";
+const SW_CACHE="ebanist-v388";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

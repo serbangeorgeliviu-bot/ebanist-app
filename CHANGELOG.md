@@ -3,6 +3,26 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.176.0 — 21 decembrie 2026
+
+**Decor și ambient editabile, Render peste tot, D-269 (etapa 2).** Tot ce se vedea numai în clipuri e acum în aplicație, pentru orice proiect.
+- **Panou «Decor»** în Constructor (`ebanist-decor.js` pur + `-ui` + `-i18n`, 7 limbi): 13 tipuri (vază, ramură în vază, cărți, bol, obiect ceramic, canapea cu 3 locuri, măsuță, covor, plantă, lampă de podea și de masă, perne, pătură), 12 culori, lipire pe raft/blat/podea, mutare pe axe cu pas (10/50/100/250 mm), rotire, scalare 0,5–1,5, duplicare, ștergere, grupuri, anulare. Date în `p.decor`; intră în backup, duplicare și sincronizare, igienizat la import (D-252).
+- **Ambient** (`p.look`): tip și ton de pardoseală (spic, drept, gresie, beton, mochetă), culoare pereți și tavan, lumină de zi sau de seară, intensitate LED, partea ferestrei, LED sub rafturi, presetări «Riviera caldă», «Neutru», «Seară».
+- **Render peste tot** unde apare 3D-ul: Constructor, camera 3D (chip-uri Render și Decor) și modul Client (numai stilul; «În camera ta» și fișa piesei rămân ca înainte). Alegerea se păstrează în proiect.
+- Decorul nu intră în distinctă, ofertă sau geometrie: doar rânduri informative `est:1`, fără piese de tăiat; `deriveCarcass` neatins. Un proiect fără `decor`/`look` e identic cu cel de dinainte.
+- Ajutor: subiect nou «Decor și ambient» în 7 limbi; Noutăți 5.176.0.
+- Teste: `test/decor.test.js` (17), `test/render.test.js` (+3), blocul e2e «Decor și ambient (D-269)».
+
+## 5.175.0 — 21 decembrie 2026
+
+**Render mai aproape de clipuri, D-268 (etapa 1).** Același stil «Render», dar travertinul, nucul, lumina și LED-ul urmează cadrele clipurilor Veo (living, hol), măsurate pe cadre (culori medii și deviație). Numai prezentare: geometria, cotele, distinta și devizul neatinse; un corp fără opțiunile noi = ca înainte.
+- **Travertin fin** (`EBRender.travertine`, v2): benzi orizontale paralele, subtile, ton bej cald, contrast ≤ 7 % din medie, pori mici rari; fără vene groase ondulate. Tile 950 mm. Determinist, periodic.
+- **Nuc închis**: culoarea catalogului se trage către nucul din clip (`PALETTE.walnut`, amestec 0,85); lamelele (caneluri) primesc umbră (`receiveShadow`) și se opresc sub rostul întunecat de sub blat (dispar «dinții» negri); rostul e bronz-brun, nu negru; ocluzia de ecran mai moale în Render.
+- **Catalog (D-42): atributul `visual`** (`travertine` | `walnut` | `matte` | `none`) pe materialele din `app/data/*.json`, pasat prin `matFromCatalog`/`matToCatalog`; Render îl citește înaintea regulii vechi. Materiale noi selectabile: «Stejar afumat (rif. clip)» `gen_rovere_fumo_18` și «Travertin deschis, lamele (rif. clip)» `gen_travertino_lamelle_18`; referințele vechi rămân rezolvabile. Holul din seria de clipuri folosește materialele din clip.
+- **Lumină**: lumina ferestrei din stânga (SpotLight fără umbre, gradient pe pereți), vignetă ușoară la capture, LED sub corp = bandă continuă caldă pe podea (fără pete de lumini punctuale), oglindă cu reflexie neutră caldă, pernă de bancă rotunjită, din țesătură crem (`pillowGeom`).
+- **LED sub fiecare raft** (`cfg.ledShelves`, Constructor → «LED sub fiecare raft»): un rând-accesoriu «Striscia LED» (rafturi × lățime interioară), banda se desenează în Render pe corpurile deschise; fără opțiune = distinta de dinainte. Bibliotecile din living o au, ca în clip.
+- Teste: `test/render.test.js` (travertin v2, `visual`, catalog, `ledShelves`).
+
 ## 5.174.0 — 21 decembrie 2026
 
 **Render fotorealist în vederea 3D, D-267.** Stil opțional «Render» în vizualizator, numai prezentare: geometria, cotele, distinta și devizul nu știu de el; stilul schematic rămâne cel implicit și neatins. Țintă: aspectul clipurilor Veo «Calma Materica» (aceeași familie vizuală, nu fotorealism perfect).

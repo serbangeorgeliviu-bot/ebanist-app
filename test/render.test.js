@@ -130,3 +130,83 @@ test("integrare: modul încărcat în index.html, în SW, butonul și cheile i18
     assert.ok(new RegExp("Object\\.assign\\(I18N\\." + l + ",\\{[^\\n]*\"" + k + "\"").test(html), l + " " + k);
   assert.ok(/ledOn: true, render: false \}/.test(viewer), "starea implicită: render oprit");
 });
+
+/* ---------- D-268 (5.175.0): travertin fin, nuc din clip, atributul `visual`, LED sub rafturi ---------- */
+const stat = (t, ch) => { let s = 0, q = 0, n = t.w * t.h; for (let i = ch; i < t.data.length; i += 4) { s += t.data[i]; q += t.data[i] * t.data[i]; } const m = s / n; return { m, sd: Math.sqrt(Math.max(0, q / n - m * m)) }; };
+test("travertin v2: contrast mic (deviație ≤ 7 % din medie), ton bej cald, benzi orizontale (variație pe verticală >> pe orizontală)", () => {
+  const t = E.travertine(512), r = stat(t, 0), g = stat(t, 1), b = stat(t, 2);
+  assert.ok(r.sd / r.m < 0.07, "contrast " + r.sd / r.m);
+  assert.ok(r.m > 195 && r.m < 235 && r.m > g.m && g.m > b.m && r.m - b.m > 12 && r.m - b.m < 60, "ton " + [r.m, g.m, b.m]);
+  /* anizotropie: media diferențelor între rânduri vecine vs. între coloane vecine (fără pori, pe medii pe fâșii) */
+  let dv = 0, dh = 0, n = 0;
+  for (let y = 1; y < t.h - 1; y += 3) for (let x = 1; x < t.w - 1; x += 3) { dv += Math.abs(px(t, x, y)[0] - px(t, x, y - 1)[0]); dh += Math.abs(px(t, x, y)[0] - px(t, x - 1, y)[0]); n++; }
+  assert.ok(dv / n > dh / n * 1.15, "benzi orizontale: dv " + dv / n + " dh " + dh / n);
+  assert.equal(t.tileMm, 950);
+  assert.equal(E.VERSION, 2);
+});
+test("travertin v2: determinist și periodic (cusătură ca la celelalte texturi)", () => {
+  assert.equal(sha(E.travertine(256)), sha(E.travertine(256)));
+  const s = seam(E.travertine(256)); assert.ok(s.x < 1.6 && s.y < 1.6, JSON.stringify(s));
+});
+test("paleta: nucul din clip (#5D4A3F la baza amestecului), amestec în (0,1], țesătura crem", () => {
+  const P = E.PALETTE, lum = h => (0.2126 * ((h >> 16) & 255) + 0.7152 * ((h >> 8) & 255) + 0.0722 * (h & 255)) / 255;
+  assert.ok(lum(P.walnut) > 0.2 && lum(P.walnut) < 0.36 && ((P.walnut >> 16) & 255) >= (P.walnut & 255), "nuc brun-închis");
+  assert.ok(P.walnutMix > 0 && P.walnutMix <= 1);
+  assert.ok(lum(P.fabric) > 0.55 && lum(P.fabric) < 0.8);
+  assert.ok(E.LIGHT.win.intensity > 0 && E.LIGHT.win.intensity < 3 && E.LIGHT.winDir[0] < 0);
+  const wp = E.windowPosition({ cx: 3, cy: 1.4, cz: 2.5, size: 4 }); assert.ok(wp[0] < 3 && wp[2] > 2.5);
+});
+test("classify: `visual` din catalog hotărăște; «none» sau necunoscut = schematic", () => {
+  assert.equal(E.classify({ id: "x", tx: "wood", visual: "walnut" }), "walnut");
+  assert.equal(E.classify({ id: "x", tx: "solid", visual: "travertine" }), "travertine");
+  assert.equal(E.classify({ id: "x", tx: "solid", visual: "matte" }), "matte");
+  assert.equal(E.classify({ id: "gen_travertino", tx: "solid", visual: "none" }), null);
+  assert.equal(E.classify({ id: "x", tx: "solid", visual: "ceva" }), null);
+  assert.equal(E.classify({ id: "specchio", tx: "mirror" }), null);
+  assert.equal(JSON.stringify(E.VISUALS.slice().sort()), JSON.stringify(["matte", "travertine", "walnut"]));
+});
+test("catalogul: materialele din clipuri au `visual`, cele noi sunt în 7 limbi, referințele vechi rămân (D-42)", () => {
+  const rd = f => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "app", "data", f), "utf8")).materiali;
+  const L = rd("materials-legacy.json"), W = rd("materials-worktops.json"), by = Object.fromEntries(L.concat(W).map(m => [m.id, m]));
+  assert.equal(by.gen_noce_scuro_18.visual, "walnut"); assert.equal(by.gen_sand_greige_18.visual, "matte"); assert.equal(by.gen_travertino_pannello_18.visual, "travertine");
+  assert.equal(by.blat_travertin_warm_45.visual, "travertine");
+  for (const id of ["gen_rovere_fumo_18", "gen_travertino_lamelle_18"]) {
+    const m = by[id]; assert.ok(m, id); assert.ok(E.VISUALS.includes(m.visual)); assert.ok(m.spessore > 0 && /^#[0-9A-F]{6}$/i.test(m.colore_hex));
+    for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"]) assert.ok(m.nome_i18n[l], id + " " + l);
+  }
+  for (const m of L.concat(W)) if (m.visual) assert.ok(E.VISUALS.includes(m.visual), m.id);
+  const html = fs.readFileSync(path.join(__dirname, "..", "app", "index.html"), "utf8");
+  assert.ok(/visual:m\.visual\|\|null/.test(html) && /visual:eff\.visual\|\|undefined/.test(html), "visual trece prin matFromCatalog și matToCatalog");
+});
+test("ledShelves: cheie în Constructor (7 limbi), flag în cameră, desen numai în Render", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "app", "index.html"), "utf8"), viewer = fs.readFileSync(path.join(__dirname, "..", "app", "viewer3d.js"), "utf8");
+  assert.ok(html.includes('id="bLedShelves"'));
+  for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"]) for (const k of ["fLedShelves", "ledShelvesOn"]) assert.ok(new RegExp("Object\\.assign\\(I18N\\." + l + ",\\{[^\\n]*\"" + k + "\"").test(html), l + " " + k);
+  assert.ok(/out\[k\]\.rmLs=1/.test(html)); assert.ok(/ledShelvesOf\(P\)/.test(viewer));
+  assert.ok(/ledShelves/.test(html.match(/const CFG_CARRY=[^\n]*/)[0]));
+});
+
+/* ===== D-269 (5.176.0): podele pentru ambient (p.look) ===== */
+test("podele noi (parchet drept, travertin în plăci, beton, mochetă): dimensiuni, opace, deterministe, tonuri în limite", () => {
+  const F = { floorStraight: [198, 24], floorTile: [200, 30], floorConcrete: [200, 14], floorCarpet: [205, 18] };
+  for (const [k, [m0, tol]] of Object.entries(F)) {
+    const a = E[k](128), b = E[k](128);
+    assert.equal(a.w, 128); assert.equal(a.data.length, 128 * 128 * 4); assert.ok(a.tileMm >= 600 && a.tileMm <= 1200, k);
+    assert.equal(sha(a), sha(b), k + " determinist");
+    for (let i = 3; i < a.data.length; i += 4) assert.equal(a.data[i], 255);
+    const mu = mean(a), lum = (mu[0] + mu[1] + mu[2]) / 3; assert.ok(Math.abs(lum - m0) < tol + 12, k + " luminanță " + lum.toFixed(0));
+  }
+  assert.notEqual(sha(E.floorStraight(128)), sha(E.floorHerringbone(128)));
+});
+test("podele: fiecare tip din ambient are aspect (FLOOR_LOOK) și aceleași nume ca în EBDecor", () => {
+  const DK = {}; DK.self = DK; vm.createContext(DK); vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "app", "ebanist-decor.js"), "utf8"), DK);
+  assert.equal(JSON.stringify(Object.keys(E.FLOOR_LOOK).sort()), JSON.stringify(DK.EBDecor.FLOORS.slice().sort()));
+  for (const v of Object.values(E.FLOOR_LOOK)) { assert.ok(v.color > 0 && v.rough >= 0.3 && v.rough <= 1 && v.clear >= 0 && v.clear <= 0.4); }
+});
+test("fereastra din dreapta oglindește cheia și fereastra (x), fără să atingă y și z", () => {
+  const b = { cx: 1, cy: 2, cz: 3, size: 4 };
+  const l = E.windowPosition(b), r = E.windowPosition(b, "right"), kl = E.keyPosition(b), kr = E.keyPosition(b, "right");
+  assert.equal(l[0] - 1, -(r[0] - 1)); assert.equal(l[1], r[1]); assert.equal(l[2], r[2]);
+  assert.equal(kl[0] - 1, -(kr[0] - 1)); assert.equal(kl[1], kr[1]);
+  assert.equal(JSON.stringify(E.windowPosition(b, "left")), JSON.stringify(l));
+});

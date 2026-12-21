@@ -12,14 +12,24 @@
  *   - H03: consolă ridicată la 200 (corp H600 → fața de sus la 800, blatul de 45 → 845); panoul din spate travertin rigat P360 cu nișa cheilor la 1280…1640, LED sus.
  *   - H04: dulap 700 (2 uși plate, mâner vertical 1000 la rost) + pantofar 500×2600×360 cu 5 extractibile rigate (ÎN IMAGINE: 5 clapete basculante — mecanismul nu există în Ebanist).
  * Nu e copiat fidel (vezi D-264): clapetele basculante, mitra desenată în 3D (e doar dată în rând), reflexele/iluminarea AI, pardoseala. */
-const NUC = "egger_h1714_st19_18", SAND = "egger_u156_st9_18", OAK = "egger_h1181_st37_18", TRAV = "egger_f037_st76_18", BRONZE = "egger_u989_st9_18";
+/* D-268: culorile din clipul hol (EP01), materiale `gen_*` din catalog (eșantionate); Egger rămâne pentru soclul bronz */
+const NUC = "gen_noce_scuro_18", SAND = "gen_sand_greige_18", OAK = "gen_rovere_fumo_18", TRAV = "gen_travertino_lamelle_18", BRONZE = "egger_u989_st9_18";
 module.exports = function () {
   const D = { type: "standard", matBody: NUC, matFront: SAND, matBack: NUC, matZoccolo: BRONZE, tram: 0, drawers: 0, doors: 0, shelves: 0, back: 1, hang: 0, plinth: 100, support: "zoccolo", handles: "push", shelfType: "fisso", edgeSeal: null };
   const at = (from, lift) => ({ wall: "w1", from, lift });
   const LED_PLINTH = [{ on: "plinth" }];
   const TIPON = { pushd: "blum_tipon_lbx_70" };
   const FL = { flute: 1, fluteW: 4, fluteP: 22 };
+
+  /* D-269: decorul din clipul H: consola cu vază, bol și plantă, nișa travertin. Doar desen. */
+  const DC = (id, t, c, x, y, z, o) => Object.assign({ id, t, c, x, y, z, r: 0, s: 1, on: y === 0 ? "floor" : y === 845 ? "top" : "shelf", sn: 1 }, o || {});
+  const decor = [
+    DC("d1", "ceramic", "olive", 2100, 845, 470), DC("d2", "bowl", "charcoal", 2520, 845, 470),
+    DC("d3", "branch", "sage", 2830, 845, 460, { s: 0.8 }),
+    DC("d4", "ceramic", "stone", 2150, 1280, 170), DC("d5", "bowl", "sand", 2600, 1280, 170)
+  ];
   return {
+    decor,
     id: "hol-calma", names: { ro: "Hol de intrare — Calma Materica", it: "Ingresso — Calma Materica", en: "Entrance hall — Calma Materica" },
     name: "Hol Calma Materica",
     survey: { walls: [{ id: "w1", len: 4200, angle: 90, bow: null }, { id: "w2", len: 3000, angle: 90, bow: null }, { id: "w3", len: 4200, angle: 90, bow: null }, { id: "w4", len: 3000, angle: 90, bow: null }], heights: [2800, 2800, 2800, 2800], obstacles: [] },

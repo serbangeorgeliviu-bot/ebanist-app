@@ -1,0 +1,196 @@
+/* =====================================================================
+   Ebanist — Panoul «Decor și ambient» (D-269)
+   ---------------------------------------------------------------------
+   Panou fixat (nu foaie modală: vizorul 3D rămâne vizibil în timpul editării),
+   deschis din «Camera în 3D» și din Constructor (mobila întreagă). Lucrează pe
+   `p.decor` (obiecte) și `p.look` (ambient); logica stă în `EBDecor` (pur),
+   aici e numai ecranul. Tot ce are nevoie de la aplicație intră prin `init(ctx)`:
+     t, esc, proj, persist, toast,
+     surfaces()      → suprafețele de ancorare (rafturi, blaturi, podea) în coordonatele camerei
+     glDecor(l, s)   → desenează lista (fără refacerea modelului)
+     glLook(look)    → aplică ambientul
+     setRender(on)   → pornește/oprește stilul Render (și îl ține minte în proiect)
+     renderOn()      → stilul curent
+     shelf()         → { n: corpuri cu rafturi, on: câte au LED sub rafturi }
+     setShelfLed(on) → pornește/oprește LED-ul sub rafturi pe corpurile cu rafturi
+   ===================================================================== */
+(function (global) {
+  "use strict";
+  var D = global.EBDecor, X = null, sel = [], hist = null, tab = "decor", step = 50, el = null, collapsed = false, styled = false;
+
+  var CSS = "#decorPanel{position:fixed;z-index:60;right:12px;top:72px;width:344px;max-width:calc(100vw - 24px);max-height:calc(100vh - 96px);display:none;flex-direction:column;" +
+    "background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh-3);font:13px/1.35 var(--font-body)}" +
+    "#decorPanel.on{display:flex}" +
+    "#decorPanel .dc-h{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line-soft);cursor:pointer}" +
+    "#decorPanel .dc-h h3{margin:0;font:600 15px var(--font-disp);flex:1;letter-spacing:.2px}" +
+    "#decorPanel .dc-x{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;padding:4px 8px;cursor:pointer;border-radius:8px}" +
+    "#decorPanel .dc-b{overflow:auto;padding:10px 12px 14px}" +
+    "#decorPanel.min .dc-b{display:none}" +
+    "#decorPanel .dc-sub{margin:0 0 8px;color:var(--muted);font-size:12px}" +
+    "#decorPanel .dc-seg{display:flex;gap:6px;margin:0 0 10px}" +
+    "#decorPanel .dc-seg button{flex:1;padding:7px 8px;border:1px solid var(--line);background:var(--field);border-radius:10px;font:inherit;color:var(--text);cursor:pointer}" +
+    "#decorPanel .dc-seg button.on,#decorPanel .dc-grid button.on{background:var(--red-soft);border-color:var(--red-line);color:var(--red)}" +
+    "#decorPanel h4{margin:12px 0 6px;font:600 12px var(--font-body);color:var(--muted);text-transform:uppercase;letter-spacing:.5px}" +
+    "#decorPanel .dc-grid{display:flex;flex-wrap:wrap;gap:6px}" +
+    "#decorPanel .dc-grid button,#decorPanel .dc-act button{padding:6px 10px;border:1px solid var(--line);background:var(--field);border-radius:99px;font:inherit;color:var(--text);cursor:pointer}" +
+    "#decorPanel .dc-grid button:disabled,#decorPanel .dc-act button:disabled{opacity:.4;cursor:default}" +
+    "#decorPanel .dc-sw{display:flex;flex-wrap:wrap;gap:6px}" +
+    "#decorPanel .dc-sw button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer}" +
+    "#decorPanel .dc-sw button.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red-soft)}" +
+    "#decorPanel .dc-move{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}" +
+    "#decorPanel .dc-move button{padding:7px 4px;border:1px solid var(--line);background:var(--field);border-radius:10px;font:inherit;color:var(--text);cursor:pointer}" +
+    "#decorPanel .dc-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}" +
+    "#decorPanel select,#decorPanel input[type=range]{font:inherit;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:5px 6px}" +
+    "#decorPanel input[type=range]{padding:0;flex:1}" +
+    "#decorPanel .dc-list button{display:flex;align-items:center;gap:6px}" +
+    "#decorPanel .dc-dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--ink-b);display:inline-block}" +
+    "#decorPanel .dc-info{margin:6px 0 0;padding:0;list-style:none;color:var(--muted);font-size:12px}" +
+    "@media (max-width:640px){#decorPanel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-width:none;max-height:46vh}}";
+
+  function T(k) { return X.t(k); }
+  function nm(t) { return T("dcT_" + t); }
+  function cn(c) { return D.palHex(c) ? T("dcC_" + c) : c; }
+  function P() { return X.proj(); }
+  function list() { var p = P(); return p && Array.isArray(p.decor) ? p.decor : []; }
+  function look() { var p = P(); return (p && p.look) || null; }
+
+  function commit(next, ids, keepSel) {
+    var p = P(); if (!p) return;
+    if (!hist) hist = D.makeHistory(30);
+    hist.push(list());
+    if (next.length) p.decor = next; else delete p.decor;
+    if (!keepSel) sel = ids || sel;
+    sel = sel.filter(function (id) { return next.some(function (it) { return it.id === id; }); });
+    X.persist(); X.glDecor(next, sel); paint();
+  }
+  function sf() { try { return X.surfaces() || []; } catch (e) { return []; } }
+  function commitLook(patch, keepPreset) {
+    var p = P(); if (!p) return;
+    var cur = Object.assign({}, p.look || D.defaultLook(), patch); if (!keepPreset) delete cur.preset;
+    p.look = D.sanitizeLook(cur); X.persist(); X.glLook(p.look); paint();
+  }
+
+  /* ---------------------------------------------------------------- ecranul */
+  function sw(cols, cur, attr, auto) {
+    return '<div class="dc-sw">' + (auto ? '<button type="button" data-' + attr + '="" class="' + (cur ? "" : "on") + '" title="' + X.esc(T("lkAuto")) + '" aria-label="' + X.esc(T("lkAuto")) + '" style="background:linear-gradient(135deg,#fff 48%,#cfc8b8 50%)"></button>' : "") +
+      cols.map(function (c) { var hex = typeof c === "string" ? c : c.hex, id = typeof c === "string" ? c : c.id, lab = typeof c === "string" ? c : T("dcC_" + c.id);
+        return '<button type="button" data-' + attr + '="' + X.esc(id) + '" class="' + (String(cur || "").toLowerCase() === String(id).toLowerCase() ? "on" : "") + '" title="' + X.esc(lab) + '" aria-label="' + X.esc(lab) + '" style="background:' + hex + '"></button>'; }).join("") + "</div>";
+  }
+  function decorTab() {
+    var L = list(), sh = "";
+    var selItems = L.filter(function (it) { return sel.indexOf(it.id) >= 0; }), one = selItems[0];
+    var h = '<p class="dc-sub">' + X.esc(T("dcSub")) + "</p>";
+    h += "<h4>" + X.esc(T("dcAdd")) + '</h4><div class="dc-grid">' + D.TYPES.map(function (t) { return '<button type="button" data-add="' + t + '">' + X.esc(nm(t)) + "</button>"; }).join("") + "</div>";
+    h += "<h4>" + X.esc(T("dcPlaced")) + " · " + X.esc(T("dcCount").replace("{n}", L.length)) + '</h4>';
+    if (!L.length) h += '<p class="dc-sub">' + X.esc(T("dcNone")) + "</p>";
+    else h += '<div class="dc-grid dc-list">' + L.map(function (it) {
+      return '<button type="button" data-pick="' + it.id + '" class="' + (sel.indexOf(it.id) >= 0 ? "on" : "") + '"><span class="dc-dot" style="background:' + D.hexOf(it.c) + '"></span>' + X.esc(nm(it.t)) + (it.g ? ' <small>· ' + X.esc(T("dcGrouped")) + "</small>" : "") + "</button>"; }).join("") + "</div>";
+    if (selItems.length) {
+      h += "<h4>" + X.esc(T("dcSelected")) + " · " + X.esc(selItems.length > 1 ? T("dcCount").replace("{n}", selItems.length) : nm(one.t)) + "</h4>";
+      h += '<div class="dc-row"><b>' + X.esc(T("dcColor")) + "</b></div>" + sw(D.PALETTE, one.c, "col", false);
+      h += '<div class="dc-row"><b>' + X.esc(T("dcOn")) + '</b><span class="dc-grid">' + D.ON.map(function (o) {
+        return '<button type="button" data-on="' + o + '" class="' + (one.on === o ? "on" : "") + '">' + X.esc(T(o === "floor" ? "dcOnFloor" : o === "shelf" ? "dcOnShelf" : "dcOnTop")) + "</button>"; }).join("") + "</span></div>";
+      h += '<div class="dc-row"><label for="dcStep"><b>' + X.esc(T("dcStep")) + '</b></label><select id="dcStep">' + D.STEPS.map(function (s) { return '<option value="' + s + '"' + (s === step ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select></div>";
+      h += '<div class="dc-move">' +
+        '<button type="button" data-mv="y:1">' + X.esc(T("dcUp")) + '</button><button type="button" data-mv="z:-1">' + X.esc(T("dcBack")) + '</button><button type="button" data-mv="y:-1">' + X.esc(T("dcDown")) + "</button>" +
+        '<button type="button" data-mv="x:-1">' + X.esc(T("dcLeft")) + '</button><button type="button" data-mv="z:1">' + X.esc(T("dcFront")) + '</button><button type="button" data-mv="x:1">' + X.esc(T("dcRight")) + "</button></div>";
+      h += '<div class="dc-row dc-act"><b>' + X.esc(T("dcRotate")) + '</b><button type="button" data-rot="-15" aria-label="' + X.esc(T("dcRotate")) + ' −15°">↺ 15°</button><button type="button" data-rot="15" aria-label="' + X.esc(T("dcRotate")) + ' +15°">↻ 15°</button>' +
+        "<b>" + X.esc(T("dcScale")) + '</b><button type="button" data-sc="-0.1" aria-label="' + X.esc(T("dcScale")) + ' −">−</button><button type="button" data-sc="0.1" aria-label="' + X.esc(T("dcScale")) + ' +">+</button>' +
+        "<small>" + Math.round(one.s * 100) + "%</small></div>";
+      h += '<div class="dc-row dc-act"><button type="button" data-do="dup">' + X.esc(T("dcDup")) + '</button><button type="button" data-do="del">' + X.esc(T("dcDel")) + '</button><button type="button" data-do="snap">' + X.esc(T("dcSnap")) + "</button>" +
+        '<button type="button" data-do="grp"' + (selItems.length < 2 && !one.g ? " disabled" : "") + ">" + X.esc(one.g ? T("dcUngroup") : T("dcGroup")) + "</button></div>";
+    }
+    h += '<div class="dc-row dc-act"><button type="button" data-do="undo"' + (hist && hist.size() ? "" : " disabled") + ">" + X.esc(T("dcUndo")) + "</button></div>";
+    var rows = D.infoRows(L);
+    if (rows.length) h += "<h4>" + X.esc(T("dcRows")) + '</h4><ul class="dc-info">' + rows.map(function (r) { return "<li>" + r.qty + " × " + X.esc(nm(r.t)) + " (" + X.esc(cn(r.c)) + ") — " + X.esc(T("dcEst")) + "</li>"; }).join("") + "</ul>";
+    return h;
+  }
+  function lookTab() {
+    var lk = look() || D.defaultLook(), sh = X.shelf ? X.shelf() : { n: 0, on: 0 }, h = "";
+    h += '<p class="dc-sub">' + X.esc(T("lkIntro")) + "</p>";
+    h += '<div class="dc-row"><button type="button" class="chip sm' + (X.renderOn() ? " on" : "") + '" data-lkrender="1" aria-pressed="' + (X.renderOn() ? "true" : "false") + '">' + X.esc(T("lkRender")) + "</button></div>";
+    h += '<p class="dc-sub">' + X.esc(X.renderOn() ? T("lkRenderHint") : T("lkNeedRender")) + "</p>";
+    h += "<h4>" + X.esc(T("lkPresets")) + '</h4><div class="dc-grid">' + D.PRESET_IDS.map(function (id) { return '<button type="button" data-preset="' + id + '" class="' + (lk.preset === id ? "on" : "") + '">' + X.esc(T("lkP_" + id)) + "</button>"; }).join("") + "</div>";
+    h += "<h4>" + X.esc(T("lkFloor")) + '</h4><div class="dc-grid">' + D.FLOORS.map(function (f) { return '<button type="button" data-floor="' + f + '" class="' + (lk.floor === f ? "on" : "") + '">' + X.esc(T("lkF_" + f)) + "</button>"; }).join("") + "</div>";
+    h += '<div class="dc-row"><b>' + X.esc(T("lkFloorTone")) + "</b></div>" + sw(D.FLOOR_TONES, lk.floorTone, "ftone", true);
+    h += '<div class="dc-row"><b>' + X.esc(T("lkWall")) + "</b></div>" + sw(D.WALL_TONES, lk.wall, "wtone", true);
+    h += '<div class="dc-row"><b>' + X.esc(T("lkCeil")) + "</b></div>" + sw(D.CEIL_TONES, lk.ceil, "ctone", true);
+    h += "<h4>" + X.esc(T("lkLight")) + '</h4><div class="dc-grid">' + D.LIGHTS.map(function (l) { return '<button type="button" data-light="' + l + '" class="' + (lk.light === l ? "on" : "") + '">' + X.esc(T(l === "day" ? "lkDay" : "lkEvening")) + "</button>"; }).join("") + "</div>";
+    h += '<div class="dc-row"><label for="dcLed"><b>' + X.esc(T("lkLed")) + '</b></label><input id="dcLed" type="range" min="0.3" max="2" step="0.1" value="' + lk.led + '" aria-valuetext="' + lk.led + '"><small>' + lk.led + "×</small></div>";
+    h += "<h4>" + X.esc(T("lkWin")) + '</h4><div class="dc-grid">' + D.WINS.map(function (w) { return '<button type="button" data-win="' + w + '" class="' + (lk.win === w ? "on" : "") + '">' + X.esc(T(w === "left" ? "lkLeft" : w === "right" ? "lkRight" : "lkOff")) + "</button>"; }).join("") + "</div>";
+    h += "<h4>" + X.esc(T("lkShelfLed")) + "</h4>";
+    if (!sh.n) h += '<p class="dc-sub">' + X.esc(T("lkShelfLedNo")) + "</p>";
+    else h += '<div class="dc-row dc-act"><span>' + X.esc(T("lkShelfLedN").replace("{n}", sh.n)) + '</span><button type="button" data-shled="' + (sh.on >= sh.n ? 0 : 1) + '">' + X.esc(T(sh.on >= sh.n ? "lkShelfLedOff" : "lkShelfLedOn")) + '</button></div><p class="dc-sub">' + X.esc(T("lkShelfLedNote")) + "</p>";
+    return h;
+  }
+  function paint() {
+    if (!el) return;
+    var h = '<div class="dc-h" data-min="1"><h3 id="dcTitleH">' + X.esc(T("dcTitle")) + '</h3><button type="button" class="dc-x" data-close="1" aria-label="' + X.esc(T("dcClose")) + '">✕</button></div>' +
+      '<div class="dc-b"><div class="dc-seg" role="tablist"><button type="button" role="tab" data-tab="decor" class="' + (tab === "decor" ? "on" : "") + '" aria-selected="' + (tab === "decor") + '">' + X.esc(T("dcTabDecor")) +
+      '</button><button type="button" role="tab" data-tab="look" class="' + (tab === "look" ? "on" : "") + '" aria-selected="' + (tab === "look") + '">' + X.esc(T("dcTabLook")) + "</button></div>" + (tab === "decor" ? decorTab() : lookTab()) + "</div>";
+    var scr = el.querySelector(".dc-b"), top = scr ? scr.scrollTop : 0;
+    el.innerHTML = h; el.classList.toggle("min", collapsed);
+    var b = el.querySelector(".dc-b"); if (b) b.scrollTop = top;
+  }
+
+  function act(e) {
+    if (e.target.closest("[data-min]") && !e.target.closest("[data-close]")) { collapsed = !collapsed; paint(); return; }
+    var b = e.target.closest("button,select,input"); if (!b || !el.contains(b)) return;
+    var d = b.dataset, L = list(), S = sel.slice();
+    if (d.close) { close(); return; }
+    if (d.tab) { tab = d.tab; paint(); return; }
+    if (d.add) {
+      var r = D.add(L, d.add, null, sf());
+      if (!r.id) { X.toast(T("dcLimit").replace("{n}", D.MAX_ITEMS)); return; }
+      commit(r.list, [r.id]); return;
+    }
+    if (d.pick) { var multi = e.shiftKey || e.ctrlKey || e.metaKey, i = sel.indexOf(d.pick);
+      sel = multi ? (i >= 0 ? sel.filter(function (x) { return x !== d.pick; }) : sel.concat(d.pick)) : [d.pick]; X.glDecor(L, sel); paint(); return; }
+    if (d.col != null && b.closest("[data-col]")) { commit(D.setColor(L, S, d.col), null, true); return; }
+    if (d.on) { commit(D.setOn(L, S, d.on, sf()), null, true); return; }
+    if (d.mv) { var q = d.mv.split(":"); commit(D.move(L, S, q[0], (+q[1]) * step, sf()), null, true); return; }
+    if (d.rot) { commit(D.rotate(L, S, +d.rot, sf()), null, true); return; }
+    if (d.sc) { commit(D.scale(L, S, +d.sc, sf()), null, true); return; }
+    if (d.do === "dup") { var r2 = D.duplicate(L, S, sf()); commit(r2.list, r2.ids); return; }
+    if (d.do === "del") { commit(D.remove(L, S), []); return; }
+    if (d.do === "snap") { commit(D.resnap(L, S, sf()), null, true); return; }
+    if (d.do === "grp") { var g = L.filter(function (it) { return S.indexOf(it.id) >= 0 && it.g; }).length; commit(g ? D.ungroup(L, S) : D.group(L, S), null, true); return; }
+    if (d.do === "undo") { if (!hist) return; var prev = hist.undo(); if (!prev) return; var p = P(); if (prev.length) p.decor = prev; else delete p.decor;
+      sel = sel.filter(function (id) { return prev.some(function (it) { return it.id === id; }); }); X.persist(); X.glDecor(prev, sel); paint(); return; }
+    if (b.hasAttribute("data-lkrender")) { X.setRender(!X.renderOn()); paint(); return; }
+    if (d.preset) { var p2 = P(); p2.look = D.applyPreset(p2.look || D.defaultLook(), d.preset); X.persist(); X.glLook(p2.look); paint(); return; }
+    if (d.floor) { commitLook({ floor: d.floor }); return; }
+    if (b.hasAttribute("data-ftone")) { commitLook({ floorTone: d.ftone || null }); return; }
+    if (b.hasAttribute("data-wtone")) { commitLook({ wall: d.wtone || null }); return; }
+    if (b.hasAttribute("data-ctone")) { commitLook({ ceil: d.ctone || null }); return; }
+    if (d.light) { commitLook({ light: d.light }); return; }
+    if (d.win) { commitLook({ win: d.win }); return; }
+    if (d.shled != null) { X.setShelfLed(d.shled === "1"); paint(); return; }
+  }
+  function onInput(e) {
+    var b = e.target;
+    if (b.id === "dcStep") { step = +b.value || 50; return; }
+    if (b.id === "dcLed") { var p = P(); if (!p) return; var cur = Object.assign({}, p.look || D.defaultLook(), { led: +b.value }); delete cur.preset; p.look = D.sanitizeLook(cur); X.glLook(p.look); var sm = b.parentNode.querySelector("small"); if (sm) sm.textContent = p.look.led + "×"; }
+  }
+  function onChange(e) { if (e.target.id === "dcStep") { step = +e.target.value || 50; return; } if (e.target.id === "dcLed") { X.persist(); paint(); } }
+
+  function ensure() {
+    if (el) return;
+    if (!styled) { var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st); styled = true; }
+    el = document.createElement("div"); el.id = "decorPanel"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "false"); el.setAttribute("aria-labelledby", "dcTitleH");
+    document.body.appendChild(el);
+    el.addEventListener("click", act); el.addEventListener("input", onInput); el.addEventListener("change", onChange);
+    el.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  }
+  function open(startTab) {
+    if (!X) return; ensure(); if (startTab) tab = startTab;
+    hist = D.makeHistory(30); sel = []; collapsed = false; paint(); el.classList.add("on");
+    X.glDecor(list(), sel);
+  }
+  function close() { if (!el) return; el.classList.remove("on"); sel = []; try { X.glDecor(list(), []); } catch (e) {} }
+  function isOpen() { return !!(el && el.classList.contains("on")); }
+  function refresh() { if (isOpen()) paint(); }
+  function init(ctx) { X = ctx; }
+
+  global.EBDecorUI = { init: init, open: open, close: close, isOpen: isOpen, refresh: refresh, selection: function () { return isOpen() ? sel.slice() : null; } };
+})(typeof self !== "undefined" ? self : this);

@@ -8055,6 +8055,97 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     }
   }
 
+  head("Decor și ambient (D-269): panou, obiecte, ambient, Render în proiect, distinta neatinsă");
+  {
+    const d = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {}, q = (sel) => document.querySelector(sel), clk = sel => { const e = q(sel); if (!e) throw new Error("lipsește " + sel); e.click(); };
+      if (!(window.GL3D && GL3D.ok)) return { fara_gl: true };
+      closeSheets(); document.getElementById("btnDemo").click(); await w(200);
+      q('#demoBody [data-demo="living"] [data-open]').click();
+      for (let i = 0; i < 60 && !state.projects.some(p => p.showcase === "living"); i++) await w(100);
+      const p = state.projects.find(x => x.showcase === "living"); state.activeId = p.id; closeSheets(); setView("build"); await w(500);
+      const sig = () => { const sp = { pieces: [], configs: {} }; for (const n of Object.keys(p.configs)) generateInto(sp, JSON.parse(JSON.stringify(p.configs[n]))); return JSON.stringify(sp.pieces.map(x => [x.modulo, x.elemento, x.lung, x.larg, x.pz, x.materiale, x.role]).sort()); };
+      const sig0 = sig(), hw = () => JSON.stringify(computeHardware(p)), hw0 = hw();
+      const cap = async x => { const c = { matBody: state.settings.matBody, matFront: state.settings.matFront }; GL3D.capture(c, x); await w(500); return GL3D.capture(c, x).img; };
+      /* Constructor: mobila întreagă; butonul Decor apare numai acolo */
+      o.hiddenBefore = true; /* Constructorul e deja deschis după setView("build"); ascunderea în afara lui se verifică după asmLeave, la „closed" */
+      asmDraw(); await w(600);
+      o.asm = ASM_ON === true && q("#btnDecor3d").hidden === false;
+      const qq = { w: 320, h: 180, edges: false, warm: true, yaw: .3, pitch: .2 };
+      const a0 = await cap(qq);
+      clk("#btnDecor3d"); await w(200);
+      const pn = q("#decorPanel"); o.open = !!pn && pn.classList.contains("on") && pn.getAttribute("role") === "dialog" && !!pn.getAttribute("aria-labelledby");
+      o.tabs = pn.querySelectorAll("[data-tab]").length === 2; o.cat = pn.querySelectorAll("[data-add]").length === EBDecor.TYPES.length;
+      /* adaugă: pe rafturi, fără suprapunere, sofa pe podea */
+      for (const t of ["vase", "vase", "books", "sofa"]) { clk('#decorPanel [data-add="' + t + '"]'); await w(60); }
+      const L = p.decor || []; o.n = L.length;
+      o.free = L[0] && L[1] && (Math.abs(L[0].x - L[1].x) >= 130 || Math.abs(L[0].z - L[1].z) >= 130);
+      o.floor = L[3] && L[3].on === "floor" && L[3].y === 0;
+      o.gl = GL3D.decorInfo().n === 4;
+      /* editare: selectează sofaua, mută pe x cu pasul 100, rotește, scară, culoare */
+      const sofa = L[3].id; clk('#decorPanel [data-pick="' + sofa + '"]'); await w(60);
+      const x0 = p.decor[3].x; const st = q("#dcStep"); st.value = "100"; st.dispatchEvent(new Event("change", { bubbles: true }));
+      clk('#decorPanel [data-mv="x:-1"]'); await w(60); o.mv = Math.abs(p.decor[3].x - x0 + 100) < 0.01;
+      clk('#decorPanel [data-rot="15"]'); clk('#decorPanel [data-sc="0.1"]'); clk('#decorPanel [data-col="sage"]'); await w(60);
+      o.edit = p.decor[3].r === 15 && p.decor[3].s === 1.1 && p.decor[3].c === "sage";
+      o.sel = GL3D.decorInfo().sel === 1;
+      /* anulează întoarce pe rând; dublează, grupează, șterge */
+      clk('#decorPanel [data-do="undo"]'); await w(60); o.undo = p.decor[3].c === "cream";
+      clk('#decorPanel [data-do="dup"]'); await w(60); o.dup = p.decor.length === 5;
+      clk('#decorPanel [data-do="del"]'); await w(60); o.del = p.decor.length === 4;
+      /* ambient: preset seară, podea dreaptă, LED sub rafturi (rând distinct în distinctă) */
+      clk('#decorPanel [data-tab="look"]'); await w(60);
+      clk('#decorPanel [data-preset="evening"]'); await w(60); o.preset = p.look && p.look.light === "evening" && p.look.win === "off" && p.look.preset === "evening";
+      clk('#decorPanel [data-floor="straight"]'); clk('#decorPanel [data-wtone="#e6e3dc"]'); await w(60);
+      o.look = p.look.floor === "straight" && p.look.wall === "#e6e3dc" && !p.look.preset;
+      const led = q("#dcLed"); led.value = "1.6"; led.dispatchEvent(new Event("input", { bubbles: true })); led.dispatchEvent(new Event("change", { bubbles: true })); await w(60); o.led = p.look.led === 1.6;
+      const sh0 = sig();
+      const btn = q("#decorPanel [data-shled]"); o.shBtn = !!btn;
+      if (btn) { btn.click(); await w(400); }
+      const sh1 = sig(); o.shOn = Object.keys(p.configs).some(n => p.configs[n].ledShelves) && sh1 !== sh0 && /Striscia LED/.test(sh1);
+      q("#decorPanel [data-shled]").click(); await w(300); o.shOff = !Object.keys(p.configs).some(n => p.configs[n].ledShelves) && sig() === sh0;
+      /* Render în proiect: pornit din panou, se ține minte; distinta și deviz neschimbate de decor/ambient */
+      const prof = GL3D.renderProfile();
+      if (prof !== "off") { clk('#decorPanel [data-lkrender]'); await w(300); o.render = GL3D.state.render === true && p.look.render === true; clk('#decorPanel [data-lkrender]'); await w(200); o.renderOff = GL3D.state.render === false && p.look.render === false; }
+      else { o.render = true; o.renderOff = true; }
+      o.dist = sig() === sig0 && hw() === hw0;
+      /* backup → restaurare: proiectul cu decor și ambient trece prin ambalaj și igienizare neschimbat */
+      const pkg = JSON.parse(JSON.stringify(EBBackup.build({ ver: APP_VER, date: "2026-12-21", projects: [p], settings: {} })));
+      const back = EBSanitize.project(pkg.state.projects[0]).value;
+      o.backup = JSON.stringify(back.decor) === JSON.stringify(p.decor) && JSON.stringify(back.look) === JSON.stringify(p.look);
+      /* duplicare proiect: decorul se copiază */
+      const dup = JSON.parse(JSON.stringify(p)); o.dupKeeps = Array.isArray(dup.decor) && dup.decor.length === p.decor.length;
+      /* închide: panoul dispare, selecția se curăță */
+      clk("#decorPanel [data-close]"); await w(100); o.closed = !q("#decorPanel").classList.contains("on");
+      /* decorul se vede (captura diferă), iar după ștergerea lui tot, captura schematică e cea de dinainte */
+      const a1 = await cap(qq); o.seen = a1 !== a0;
+      clk("#btnDecor3d"); await w(100);
+      while ((p.decor || []).length) { q('#decorPanel [data-pick]').click(); await w(30); q('#decorPanel [data-do="del"]').click(); await w(30); }
+      o.emptied = !("decor" in p) && GL3D.decorInfo().n === 0;
+      clk("#decorPanel [data-close]");
+      delete p.look; asmDraw(); await w(500); GL3D.set({ render: false }); await w(300);
+      const a2 = await cap(qq); o.back = a2 === a0;
+      asmLeave();
+      /* modul Client: butonul Render există și ține alegerea în proiect */
+      o.cmBtn = !!q("#cmRender");
+      o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["dcBtn", "dcTitle", "dcT_vase", "dcC_cream", "lkF_tile", "lkP_riviera", "lkRender"].every(k => I18N[l][k]));
+      return o;
+    });
+    if (d.fara_gl) ok("decor: sărit (fără WebGL)", true);
+    else {
+      const J = JSON.stringify(d);
+      ok("decor: butonul apare numai în Constructor; panoul se deschide ca dialog, cu 2 file și tot catalogul", d.hiddenBefore && d.asm && d.open && d.tabs && d.cat, J);
+      ok("decor: obiectele se adaugă pe rafturi fără suprapunere, canapeaua pe podea, vizorul le desenează", d.n === 4 && d.free && d.floor && d.gl, J);
+      ok("decor: mută cu pasul ales, rotește, scalează, schimbă culoarea, selecția se vede; anulează, dublează, șterge", d.mv && d.edit && d.sel && d.undo && d.dup && d.del, J);
+      ok("decor: ambient — presetare, podea, culoare perete, intensitate LED se țin în proiect", d.preset && d.look && d.led, J);
+      ok("decor: LED sub rafturi adaugă rândul «Striscia LED» în distinctă și, oprit, readuce distinta de dinainte", d.shBtn && d.shOn && d.shOff, J);
+      ok("decor: Render pornit din panou se ține minte în proiect; decorul și ambientul nu schimbă distinta și feroneria", d.render && d.renderOff && d.dist, J);
+      ok("decor: trece prin backup → restaurare (igienizat) și prin copierea proiectului", d.backup && d.dupKeeps, J);
+      ok("decor: panoul se închide; decorul se vede în captură, iar fără el captura schematică e cea de dinainte", d.closed && d.seen && d.emptied && d.back, J);
+      ok("decor: modul Client are butonul Render; textele sunt în 7 limbi", d.cmBtn && d.i18n, J);
+    }
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

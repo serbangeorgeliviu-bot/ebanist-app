@@ -29,6 +29,7 @@ const jobs = id === "bagno-lux" ? (pal != null ? [+pal] : [0, 1, 2, 3, 4]) : [0]
     console.log(`\n== ${spec.id}`); console.log(JSON.stringify(res.info)); (res.rep.fixes || []).forEach(x => console.log("  corectură:", x));
     bad.forEach(x => console.log("  ✗", x)); errs.forEach(x => console.log("  !", x));
     if (bad.length || errs.length) exit = 1;
+    if (spec.decor) res.project.decor = spec.decor; if (spec.look) res.project.look = spec.look;   /* D-269: decorul și ambientul din clip, puse în proiect (nu intră în distinctă) */
     fs.writeFileSync(path.join(OUT, spec.id + ".proj.json"), JSON.stringify(res.project));
     await ctx.close();
   }
