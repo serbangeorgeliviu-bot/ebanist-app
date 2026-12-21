@@ -44,7 +44,7 @@ jobs:
           umask 077
           printf '%s' "$SA_JSON" > "$RUNNER_TEMP/play-sa.json"
           PLAY_SA_FILE="$RUNNER_TEMP/play-sa.json" node android/tools/play-subs.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: subs-backup
