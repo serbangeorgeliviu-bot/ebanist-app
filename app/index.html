@@ -2161,6 +2161,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
           <button class="vtb" id="btnHoles3d" data-ti="vtHoles" title="Fori"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="7" r="2.2"/><circle cx="7" cy="17" r="2.2"/><circle cx="17" cy="17" r="3.4"/></svg><span data-i="vtHoles">Fori</span></button>
           <button class="vtb" id="btnLed3d" data-ti="vtLed" title="Lumină LED" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16"/><path d="M6 12l-1.5 3M12 12v4M18 12l1.5 3"/></svg></button>
           <button class="vtb" id="btnWarm3d" data-ti="vtWarm" title="Luce calda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></button>
+          <button class="vtb" id="btnRender3d" data-ti="vtRenderT" title="Render"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/><path d="M12 4v-1M17.5 6l.8-.8M6.5 6l-.8-.8"/></svg><span data-i="vtRender">Render</span></button>
           <button class="vtb" id="btnAsm3d" data-ti="vtAsm" title="Montaj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg></button>
           <button class="vtb" id="btnRec3d" data-ti="vtRec" title="Video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></button>
           <button class="vtb" id="btnDims3d" data-ti="vtDims" title="Quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7v10M20 7v10M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"/></svg><span data-i="vtDims">Quote</span></button>
@@ -3905,6 +3906,7 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-hall.js"></script>
 <script src="./ebanist-media.js"></script>
 <script src="./ebanist-walkcam.js"></script>
+<script src="./ebanist-render.js"></script>
 <script src="./ebanist-glassshelf.js"></script>
 <script src="./ebanist-defects-i18n.js"></script>
 <script src="./ebanist-defects.js"></script>
@@ -5188,6 +5190,13 @@ Object.assign(I18N.fr,{"vtWarm": "Lumière chaude (soir / LED)"});
 Object.assign(I18N.de,{"vtWarm": "Warmes Licht (Abend / LED)"});
 Object.assign(I18N.pl,{"vtWarm": "Ciepłe światło (wieczór / LED)"});
 Object.assign(I18N.es,{"vtWarm": "Luz cálida (noche / LED)"});
+Object.assign(I18N.it,{"vtRender": "Render", "vtRenderT": "Render realistico (parquet, travertino, luce calda, LED acceso). Solo stile: misure e distinta non cambiano.", "vtRenderLite": "Render semplificato su questo dispositivo (texture più piccole).", "vtRenderOff": "Il render non parte su questo dispositivo: resta la vista schematica.", "vtRenderSlow": "Il dispositivo non regge il render: torno alla vista schematica."});
+Object.assign(I18N.ro,{"vtRender": "Render", "vtRenderT": "Randare realistă (parchet, travertin, lumină caldă, LED aprins). Doar stil: cotele și distinta nu se schimbă.", "vtRenderLite": "Randare simplificată pe acest dispozitiv (texturi mai mici).", "vtRenderOff": "Randarea nu pornește pe acest dispozitiv: rămâne vederea schematică.", "vtRenderSlow": "Dispozitivul nu ține pasul cu randarea: revin la vederea schematică."});
+Object.assign(I18N.en,{"vtRender": "Render", "vtRenderT": "Realistic render (parquet, travertine, warm light, LED on). Style only: dimensions and the cut list do not change.", "vtRenderLite": "Simplified render on this device (smaller textures).", "vtRenderOff": "Render does not start on this device: the schematic view stays.", "vtRenderSlow": "This device cannot keep up with the render: back to the schematic view."});
+Object.assign(I18N.fr,{"vtRender": "Rendu", "vtRenderT": "Rendu réaliste (parquet, travertin, lumière chaude, LED allumée). Style seulement : cotes et nomenclature ne changent pas.", "vtRenderLite": "Rendu simplifié sur cet appareil (textures plus petites).", "vtRenderOff": "Le rendu ne démarre pas sur cet appareil : la vue schématique reste.", "vtRenderSlow": "L'appareil ne suit pas le rendu : retour à la vue schématique."});
+Object.assign(I18N.de,{"vtRender": "Render", "vtRenderT": "Realistische Darstellung (Parkett, Travertin, warmes Licht, LED an). Nur Stil: Maße und Stückliste bleiben gleich.", "vtRenderLite": "Vereinfachte Darstellung auf diesem Gerät (kleinere Texturen).", "vtRenderOff": "Die Darstellung startet auf diesem Gerät nicht: die schematische Ansicht bleibt.", "vtRenderSlow": "Das Gerät kommt mit der Darstellung nicht mit: zurück zur schematischen Ansicht."});
+Object.assign(I18N.pl,{"vtRender": "Render", "vtRenderT": "Realistyczny render (parkiet, trawertyn, ciepłe światło, LED włączony). Tylko styl: wymiary i zestawienie się nie zmieniają.", "vtRenderLite": "Uproszczony render na tym urządzeniu (mniejsze tekstury).", "vtRenderOff": "Render nie uruchamia się na tym urządzeniu: zostaje widok schematyczny.", "vtRenderSlow": "Urządzenie nie nadąża z renderem: wracam do widoku schematycznego."});
+Object.assign(I18N.es,{"vtRender": "Render", "vtRenderT": "Render realista (parquet, travertino, luz cálida, LED encendido). Solo estilo: las medidas y el despiece no cambian.", "vtRenderLite": "Render simplificado en este dispositivo (texturas más pequeñas).", "vtRenderOff": "El render no arranca en este dispositivo: se queda la vista esquemática.", "vtRenderSlow": "El dispositivo no aguanta el render: vuelvo a la vista esquemática."});
 Object.assign(I18N.it,{"gapAsk": "Nuova quota libera (mm)", "gapNoAbs": "Questa configurazione non ha quote assolute: la quota libera si modifica solo con i ripiani a quota.", "gapNoShelf": "Nessun ripiano a quota delimita questo vano.", "gapBad": "Misura non valida.", "gapOk": "Quota libera aggiornata: genera la distinta per salvarla."});
 Object.assign(I18N.ro,{"gapAsk": "Cota liberă nouă (mm)", "gapNoAbs": "Configurația nu are cote absolute: cota liberă se schimbă numai la rafturile cu cotă.", "gapNoShelf": "Niciun raft cu cotă nu delimitează acest gol.", "gapBad": "Cotă invalidă.", "gapOk": "Cota liberă s-a schimbat: generează distinta ca s-o salvezi."});
 Object.assign(I18N.en,{"gapAsk": "New free dimension (mm)", "gapNoAbs": "This setup has no absolute dimensions: a free gap can only be edited on shelves set by height.", "gapNoShelf": "No height-set shelf bounds this gap.", "gapBad": "Invalid value.", "gapOk": "Free gap updated: generate the cut list to save it."});
@@ -13055,8 +13064,9 @@ function studioSync(){
   $("btnHoles3d").classList.toggle("on",!!st.holes);
   $("btnDims3d").classList.toggle("on",!!st.dims);
   $("btnWarm3d").classList.toggle("on",!!st.warm);
+  $("btnRender3d").classList.toggle("on",!!st.render);
   { const li=gl3dOn()?window.GL3D.ledInfo():null, bl=$("btnLed3d"); bl.hidden=!li; bl.classList.toggle("on",!!(li&&li.on)); }
-  ["btnOpen3d","btnHw3d","btnHoles3d","btnDims3d","btnWarm3d","btnAsm3d","btnRec3d","btnLed3d"].forEach(id=>{ $(id).disabled=!gl3dOn(); });
+  ["btnOpen3d","btnHw3d","btnHoles3d","btnDims3d","btnWarm3d","btnRender3d","btnAsm3d","btnRec3d","btnLed3d"].forEach(id=>{ $(id).disabled=!gl3dOn(); });
   cohSync(M);
   const box=$("pcsList"); if(!box) return;
   if(!M||!M.ops||!M.ops.pieces.length){
@@ -13156,6 +13166,11 @@ function studioInit(){
   $("btnDims3d").addEventListener("click",()=>{ if(!gl3dOn())return; window.GL3D.set({dims:!window.GL3D.state.dims}); studioSync(); });
   $("btnLed3d").addEventListener("click",()=>{ if(!gl3dOn())return; window.GL3D.set({ledOn:!window.GL3D.state.ledOn}); studioSync(); });
   $("btnWarm3d").addEventListener("click",()=>{ if(!gl3dOn())return; window.GL3D.set({warm:!window.GL3D.state.warm}); studioSync(); });
+  /* «Render» (D-267): stil de randare, nu geometrie; previzualizarea pe ecran e gratuită (D-55). Pe dispozitive slabe: simplificat sau deloc */
+  $("btnRender3d").addEventListener("click",()=>{ if(!gl3dOn())return; const G=window.GL3D, on=!G.state.render;
+    if(on){ const pf=G.renderProfile(); if(pf==="off"){ toast(t("vtRenderOff")); return; } if(pf==="lite") toast(t("vtRenderLite")); }
+    G.set({render:on}); if(on&&!G.state.render) toast(t("vtRenderOff")); studioSync(); });
+  window.addEventListener("gl3d-render-off",e=>{ if(e.detail&&e.detail.reason==="slow") toast(t("vtRenderSlow")); studioSync(); });
   /* montajul animat (gratuit: se vede pe ecran) și video-ul lui (Pro: e un export) */
   $("btnAsm3d").addEventListener("click",async()=>{ if(!gl3dOn())return;
     if(window.GL3D.asmInfo()){ window.GL3D.stopAssemble(); $("btnAsm3d").classList.remove("on"); return; }
@@ -24393,12 +24408,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.173.0"; /* APP_VER-MARKER */
+const APP_VER="5.174.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v385";
+const SW_CACHE="ebanist-v386";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

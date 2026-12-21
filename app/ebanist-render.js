@@ -1,0 +1,240 @@
+/* Ebanist — stilul de randare «Render» (D-267). Partea PURĂ: fără DOM, fără three.js, fără eval, fără aleator (hash cu semințe fixe).
+ *
+ * Vizorul 3D e schematic (culori de aplicație, podea cu dale, pereți netezi). «Render» e DOAR un stil de desen: aceeași geometrie, aceleași cote, aceeași distinctă;
+ * se schimbă culorile, texturile, lumina și felul în care luminează LED-ul. Același proiect → același aspect, bit cu bit (semințe fixe).
+ *
+ * Aici stau lucrurile care se pot verifica fără GPU:
+ *   - generatoarele de texturi procedurale, ca pixeli RGBA (`{w,h,data}`), fără fișiere externe, TILEABILE (fără cusătură la repetare):
+ *       floorHerringbone — parchet de stejar în spic (planșe 90 × 450 mm, deci o repetare = 1,8 × 1,8 m);
+ *       travertine       — travertin cu vene orizontale (strate ondulate, pori, nori de ton);
+ *       plaster          — tencuială fină, ca factor de luminanță în jurul lui 1 (și hartă de relief);
+ *   - paleta (culori de bază, eșantionate din cadrele clipurilor Veo ale seriei «Calma Materica», deci estimări, nu mostre) și parametrii luminii;
+ *   - `classify(info)`: ce fel de material din catalog e (travertin, nuc, tinta unită mată) → cum se desenează în Render;
+ *   - `profile(env)`: „full” | „lite” | „off” după dispozitiv (memorie, procesoare, WebGL2): pe telefoane slabe stilul se simplifică sau nu pornește.
+ * Mărimile sunt în milimetri acolo unde au unitate; texturile sunt periodice pe `tileMm`.
+ */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.EBRender = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  var VERSION = 1;
+
+  /* ------------------------------------------------------------------ zgomot determinist, periodic */
+  function hash(ix, iy, seed) {                     /* 32 de biți → [0,1) */
+    var h = (Math.imul(ix | 0, 374761393) + Math.imul(iy | 0, 668265263) + Math.imul(seed | 0, 2147483647)) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  }
+  function fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+  /* zgomot de valori cu perioada `px × py` celule: nx(x, y) = nx(x + px, y) */
+  function vnoise(x, y, px, py, seed) {
+    var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    var x0 = ((xi % px) + px) % px, x1 = (x0 + 1) % px, y0 = ((yi % py) + py) % py, y1 = (y0 + 1) % py;
+    var a = hash(x0, y0, seed), b = hash(x1, y0, seed), c = hash(x0, y1, seed), d = hash(x1, y1, seed);
+    var u = fade(xf), v = fade(yf);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  /* fbm periodic pe [0,1)²: `fx`,`fy` = celule pe tile la prima octavă (întregi); întoarce ~[0,1] */
+  function fbm(u, v, fx, fy, oct, seed) {
+    var s = 0, amp = 0.5, norm = 0;
+    for (var o = 0; o < oct; o++) {
+      var px = fx << o, py = fy << o;
+      s += amp * vnoise(u * px, v * py, px, py, seed + o * 101); norm += amp; amp *= 0.5;
+    }
+    return s / norm;
+  }
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function smooth(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+  function px8(x) { return x < 0 ? 0 : x > 255 ? 255 : Math.round(x); }
+
+  /* ------------------------------------------------------------------ paleta (hex 0xRRGGBB, estimări din clipurile Veo) */
+  var PALETTE = {
+    wall:        0xddd7cb,   /* perete și plafon: alb cald, ușor mat */
+    ceiling:     0xf0ebe0,
+    oak:         0xbba07c,   /* stejar deschis, tonul de bază al parchetului (texturii i se aplică fibra) */
+    travertine:  0xd8cab3,   /* travertin honed, ton cald */
+    walnutTint:  0.86,       /* luminozitatea (HSL) peste culoarea catalogului pentru nuc */
+    walnutSat:   0.60,       /* saturația (HSL): nucul din clipuri e brun-închis, nu roșcat */
+    matteTint:   0.80,       /* tinta unită mată (sand-greige): luminozitate și saturație față de catalog */
+    matteSat:    0.70,
+    greigeRough: 0.88,       /* sand-greige: mat */
+    ledColor:    0xffb267,   /* LED 2700 K */
+    ledHalo:     0xffa957,
+    bg:          [0xf1ece2, 0xe4ddd0, 0xcfc6b6]   /* fundal fără cameră: de sus în jos */
+  };
+
+  /* ------------------------------------------------------------------ lumina (intensități în unitățile three.js ale vizorului) */
+  var LIGHT = {
+    key:      { color: 0xffe3c2, intensity: 1.9 },    /* lumina ferestrei din stânga: caldă, joasă */
+    hemi:     { sky: 0xfff3e2, ground: 0xb7a58d, intensity: 0.92 },
+    fill:     { color: 0xffe6cc, intensity: 0.28 },
+    exposure: 0.8,
+    env:      0.5,
+    /* direcția cheii față de centrul scenei, în multipli de „size” (x spre dreapta, y în sus, z spre cameră): vine din STÂNGA, la ~25° peste orizont */
+    keyDir:   [-1.7, 0.95, 1.25],
+    ledLight: 0.55,           /* factor peste intensitatea luminilor punctuale ale LED-urilor (schematic: 1) */
+    ledGlow:  1.0,           /* opacitatea haloului aditiv */
+    ledEmis:  6.0,           /* emisivul benzii aprinse (schematic: 3,2) */
+    ledRange: 2.8            /* raza luminii punctuale, în metri (schematic: 2,0) */
+  };
+
+  /* ------------------------------------------------------------------ dispozitiv */
+  /* env: { webgl2:bool, deviceMemory:GB|null, cores:int|null, mobile:bool }.
+     off  = nu pornește (fără WebGL2, sau ≤ 1 GB);
+     lite = texturi 512 (în loc de 768), umbre 1024, fără relief fin (≤ 4 GB sau ≤ 4 procesoare);
+     full = restul. Valorile necunoscute (null) nu coboară profilul. */
+  function profile(env) {
+    env = env || {};
+    if (env.webgl2 === false) return "off";
+    var m = env.deviceMemory, c = env.cores;
+    if (typeof m === "number" && m <= 1) return "off";
+    if ((typeof m === "number" && m <= 4) || (typeof c === "number" && c <= 4)) return "lite";
+    return "full";
+  }
+  function texSize(prof) { return prof === "lite" ? 512 : 768; }
+
+  /* ------------------------------------------------------------------ catalog → fel de material */
+  /* info = intrarea din matById: { id, label, c:"#rrggbb", tx:"solid"|"wood"|"gloss"|"mirror", grana }. Întoarce un fel sau null (= se desenează ca în schematic). */
+  function classify(info) {
+    if (!info) return null;
+    var id = String(info.id || ""), lab = String(info.label || info.nome || "");
+    if (info.tx === "gloss" || info.tx === "mirror") return null;
+    if (info.grana === "stone" || /travert/i.test(id) || /travert/i.test(lab)) return "travertine";
+    if (info.grana === "walnut" || /noce|nuc|walnut|noyer|nussb|orzech|nogal/i.test(id + " " + lab)) return "walnut";
+    if (info.tx === "solid" || !info.tx) return "matte";
+    return null;
+  }
+
+  /* ------------------------------------------------------------------ texturi */
+  function blank(n) { return { w: n, h: n, data: new Uint8ClampedArray(n * n * 4) }; }
+  function rgb(hex) { return [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255]; }
+  /* câmp de zgomot periodic pe o grilă n × n (calculat o dată, apoi citit bilinear: texturile se generează în zeci de ms, nu în secunde) */
+  function field(n, fx, fy, oct, seed) {
+    var F = new Float32Array(n * n);
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) F[y * n + x] = fbm(x / n, y / n, fx, fy, oct, seed);
+    return F;
+  }
+  function fget(F, n, u, v) {                      /* u,v în [0,1), periodic */
+    var x = u * n, y = v * n, xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    var x0 = ((xi % n) + n) % n, x1 = (x0 + 1) % n, y0 = ((yi % n) + n) % n, y1 = (y0 + 1) % n;
+    var a = F[y0 * n + x0], b = F[y0 * n + x1], c = F[y1 * n + x0], d = F[y1 * n + x1];
+    return a + (b - a) * xf + (c - a) * yf + (a - b - c + d) * xf * yf;
+  }
+
+  /* Parchet în spic. Celule de 90 mm; planșă = 1 × 5 celule (90 × 450 mm). Pe o diagonală (d = x − y) benzile de lățime 5 alternează orizontal / vertical;
+     perioada e 20 de celule (1,8 m) în x și y, deci textura se repetă fără cusătură. Textura e albedo (culoarea finală o înmulțește materialul cu `oak`).
+     Fibra vine din 8 variante de planșă (450 × 90 mm), alese după id-ul planșei. */
+  var HB_K = 5, HB_M = 20, HB_CELL_MM = 90, HB_VAR = 8;
+  function plankGrain(gw, gh, seed) {              /* gw = de-a lungul, gh = peste; factor ~[0,1] */
+    var G = new Float32Array(gw * gh);
+    for (var y = 0; y < gh; y++) for (var x = 0; x < gw; x++) {
+      var u = x / gw, v = y / gh;
+      var base = fbm(u, v, 3, 14, 3, seed);                              /* fibre lungi */
+      var ring = 0.5 + 0.5 * Math.sin(2 * Math.PI * (v * 5 + fbm(u, v, 2, 3, 2, seed + 4) * 1.6));   /* inele de creștere, line fină */
+      var pore = hash(x, y, seed + 9) > 0.965 ? 1 : 0;
+      G[y * gw + x] = clamp(base * 0.6 + ring * 0.28 + 0.12 - pore * 0.22, 0, 1);
+    }
+    return G;
+  }
+  function floorHerringbone(size, seed) {
+    size = size || 1024; seed = seed == null ? 17 : seed;
+    var T = blank(size), d = T.data, M = HB_M, K = HB_K, cell = size / M;
+    var gw = Math.max(64, Math.round(cell * K)), gh = Math.max(16, Math.round(cell)), GR = [];
+    for (var q = 0; q < HB_VAR; q++) GR.push(plankGrain(gw, gh, seed + q * 13));
+    for (var py = 0; py < size; py++) {
+      for (var pxl = 0; pxl < size; pxl++) {
+        var gx = pxl / cell, gy = py / cell, cx = Math.floor(gx), cy = Math.floor(gy);
+        var b = Math.floor((cx - cy) / K), horiz = (((b % 2) + 2) % 2) === 0;
+        var nb = M / K, bb = ((b % nb) + nb) % nb, pid = horiz ? ((cy % M) + M) % M : ((cx % M) + M) % M;
+        var r1 = hash(pid, bb, seed + (horiz ? 0 : 7)), r2 = hash(pid, bb, seed + 31 + (horiz ? 0 : 7));
+        /* poziția în planșă: along = de-a lungul (0..K celule), across = peste (0..1 celulă) */
+        var along, across;
+        if (horiz) { along = gx - (cy + b * K); across = gy - cy; }
+        else { along = gy - (cx - b * K - K + 1); across = gx - cx; }
+        along = clamp(along, 0, K); across = clamp(across, 0, 1);
+        var G = GR[Math.floor(r2 * HB_VAR) % HB_VAR];
+        var gi = Math.min(gh - 1, Math.floor(across * gh)) * gw + Math.min(gw - 1, Math.floor(along / K * gw));
+        var fib = G[gi];
+        var tone = 0.87 + (r1 - 0.5) * 0.12 + (fib - 0.5) * 0.24;
+        var warm = 0.03 + (r2 - 0.5) * 0.04;
+        /* rostul: linie închisă în jurul planșei, teșitură luminoasă pe muchie */
+        var em = Math.min(Math.min(along, K - along), Math.min(across, 1 - across));
+        var joint = 1 - smooth(0.0, 0.05, em);
+        var bevel = smooth(0.04, 0.09, em) * (1 - smooth(0.09, 0.15, em));
+        var lum = tone * (1 - 0.45 * joint) * (1 + 0.05 * bevel);
+        var i = (py * size + pxl) * 4;
+        d[i] = px8(255 * lum * (1 + warm)); d[i + 1] = px8(255 * lum * (1 + warm * 0.2)); d[i + 2] = px8(255 * lum * (1 - warm * 0.9)); d[i + 3] = 255;
+      }
+    }
+    return { w: size, h: size, data: d, tileMm: M * HB_CELL_MM, kind: "oak-herringbone" };
+  }
+
+  /* Travertin: strate orizontale lungi, ușor ondulate (vene), pori scurți orizontali, nori de ton. Albedo în gama crem; periodic pe tile.
+     Aceeași textură merge pe panou (față) și pe blat (sus): proiecția triplanară a vizorului o așază. */
+  function travertine(size, seed) {
+    size = size || 1024; seed = seed == null ? 23 : seed;
+    var T = blank(size), d = T.data, N = 256;
+    /* câmpuri alungite pe orizontală (puține celule în u, multe în v): vene subțiri neregulate, benzi late, nori de ton */
+    var lineF = field(N, 1, 26, 3, seed), bandF = field(N, 1, 8, 2, seed + 5), cloudF = field(N, 3, 2, 4, seed + 11), warpF = field(N, 2, 3, 2, seed + 17);
+    var light = rgb(0xe6dccb), mid = rgb(0xcdbfa6), dark = rgb(0xab9a7e), pore = rgb(0x85705a);
+    for (var py = 0; py < size; py++) {
+      var v = py / size;
+      for (var pxl = 0; pxl < size; pxl++) {
+        var u = pxl / size;
+        var vw = v + (fget(warpF, N, u, v) - 0.5) * 0.05;
+        var l1 = 1 - smooth(0, 0.07, Math.abs(fget(lineF, N, u, vw) - 0.5));            /* vene subțiri */
+        var l2 = smooth(0.52, 0.85, fget(bandF, N, u, vw));                              /* benzi late */
+        var cloud = fget(cloudF, N, u, v);
+        var k = clamp(0.30 + l1 * 0.50 + l2 * 0.30 + (cloud - 0.5) * 0.55, 0, 1);       /* 0 = deschis, 1 = închis */
+        /* pori: celule înguste de-a lungul benzii, rari */
+        var qx = Math.floor(u * 384), qy = Math.floor(v * 1024), ph = hash(qx, qy, seed + 77);
+        var pz = ph > 0.9955 ? (0.5 + 0.5 * hash(qx, qy, seed + 78)) : 0;
+        var c0 = k < 0.5 ? light : mid, c1 = k < 0.5 ? mid : dark, t = k < 0.5 ? k * 2 : (k - 0.5) * 2;
+        var fine = (hash(pxl, py, seed + 3) - 0.5) * 0.025;
+        var i = (py * size + pxl) * 4;
+        for (var ch = 0; ch < 3; ch++) {
+          var col = mix(c0[ch], c1[ch], t) * (1 + fine);
+          col = mix(col, pore[ch], pz * 0.8);
+          d[i + ch] = px8(col);
+        }
+        d[i + 3] = 255;
+      }
+    }
+    return { w: size, h: size, data: d, tileMm: 1400, kind: "travertine" };
+  }
+
+  /* Tencuială: factor de luminanță ≈ 0,93–1,0 (gri), mottling fin + puncte rare; pe același canal citește vizorul și relieful. */
+  function plaster(size, seed) {
+    size = size || 512; seed = seed == null ? 5 : seed;
+    var T = blank(size), d = T.data, N = 128, A = field(N, 4, 4, 4, seed), B = field(N, 16, 16, 2, seed + 1);
+    for (var py = 0; py < size; py++) {
+      var v = py / size;
+      for (var pxl = 0; pxl < size; pxl++) {
+        var u = pxl / size;
+        var n = fget(A, N, u, v) * 0.6 + fget(B, N, u, v) * 0.4;
+        var sp = hash(pxl, py, seed + 2) > 0.997 ? 0.06 : 0;
+        var l = 0.955 + (n - 0.5) * 0.10 - sp + (hash(pxl, py, seed + 6) - 0.5) * 0.02;
+        var c = px8(255 * l), i = (py * size + pxl) * 4;
+        d[i] = c; d[i + 1] = c; d[i + 2] = c; d[i + 3] = 255;
+      }
+    }
+    return { w: size, h: size, data: d, tileMm: 1200, kind: "plaster" };
+  }
+
+  /* ------------------------------------------------------------------ pozițiile cheii față de limitele scenei */
+  /* b = { cx, cy, cz, size } (m) → poziția luminii direcționale (m) */
+  function keyPosition(b) {
+    var k = LIGHT.keyDir;
+    return [b.cx + k[0] * b.size, b.cy + k[1] * b.size, b.cz + k[2] * b.size];
+  }
+
+  return {
+    VERSION: VERSION, PALETTE: PALETTE, LIGHT: LIGHT, HB_K: HB_K, HB_M: HB_M, HB_CELL_MM: HB_CELL_MM,
+    profile: profile, texSize: texSize, classify: classify, keyPosition: keyPosition,
+    floorHerringbone: floorHerringbone, travertine: travertine, plaster: plaster,
+    hash: hash, vnoise: vnoise, fbm: fbm
+  };
+});

@@ -1,0 +1,132 @@
+/* Stilul «Render» al vizorului 3D (D-267, 5.174.0): ebanist-render.js (pur). Texturile procedurale, paleta, lumina, profilul de dispozitiv, clasificarea materialelor.
+ *   node --test render.test.js */
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs"), vm = require("vm"), path = require("path"), crypto = require("crypto");
+const SRC = fs.readFileSync(path.join(__dirname, "..", "app", "ebanist-render.js"), "utf8");
+const ctx = {}; ctx.self = ctx; vm.createContext(ctx);
+vm.runInContext(SRC, ctx, { filename: "ebanist-render.js" });
+const E = ctx.EBRender;
+const sha = t => crypto.createHash("sha1").update(Buffer.from(t.data.buffer, t.data.byteOffset, t.data.byteLength)).digest("hex");
+const mean = t => { const m = [0, 0, 0], n = t.w * t.h; for (let i = 0; i < t.data.length; i += 4) { m[0] += t.data[i]; m[1] += t.data[i + 1]; m[2] += t.data[i + 2]; } return m.map(v => v / n); };
+const px = (t, x, y) => { const i = (y * t.w + x) * 4; return [t.data[i], t.data[i + 1], t.data[i + 2]]; };
+const diff = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]);
+/* cusătura: diferența medie între ultima și prima coloană/rând (vecine prin repetare) față de diferența medie la granițe interioare de același fel
+   (parchetul are rosturi pe grila celulelor: se compară cu granițe de celulă, nu cu pixeli oarecare) */
+function seam(t, step) {
+  step = step || 1;
+  const bx = [], by = []; for (let q = step * 3; q < t.w - step * 2; q += step) { bx.push(q); by.push(q); }
+  let sx = 0, sy = 0, ix = 0, iy = 0;
+  for (let k = 0; k < t.w; k++) {
+    sx += diff(px(t, t.w - 1, k), px(t, 0, k)); sy += diff(px(t, k, t.h - 1), px(t, k, 0));
+    for (const q of bx) { ix += diff(px(t, q - 1, k), px(t, q, k)); iy += diff(px(t, k, q - 1), px(t, k, q)); }
+  }
+  return { x: (sx / t.w) / (ix / (t.w * bx.length) || 1), y: (sy / t.w) / (iy / (t.w * by.length) || 1) };
+}
+
+const TEX = { floor: () => E.floorHerringbone(256), trav: () => E.travertine(256), plaster: () => E.plaster(128) };
+
+test("texturile: dimensiuni, canal alfa opac, metadate", () => {
+  for (const [k, f] of Object.entries(TEX)) {
+    const t = f();
+    assert.equal(t.w, t.h, k); assert.equal(t.data.length, t.w * t.h * 4, k);
+    for (let i = 3; i < t.data.length; i += 4) assert.equal(t.data[i], 255, k + " alfa");
+    assert.ok(t.tileMm > 0 && t.kind, k);
+  }
+  assert.equal(E.floorHerringbone(256).w, 256); assert.equal(E.floorHerringbone().w, 1024); assert.equal(E.plaster().w, 512);
+  assert.equal(E.floorHerringbone(256).tileMm, E.HB_M * E.HB_CELL_MM);   /* 1,8 m */
+});
+
+test("determinism: aceeași sămânță → aceiași pixeli; altă sămânță → altă textură", () => {
+  for (const k of Object.keys(TEX)) assert.equal(sha(TEX[k]()), sha(TEX[k]()), k);
+  assert.notEqual(sha(E.travertine(128, 1)), sha(E.travertine(128, 2)));
+  assert.notEqual(sha(E.floorHerringbone(128, 1)), sha(E.floorHerringbone(128, 2)));
+});
+
+test("fără aleator și fără eval în modul", () => {
+  assert.ok(!/Math\.random|\beval\s*\(|new Function/.test(SRC));
+});
+
+test("tileabile: cusătura la repetare nu e mai vizibilă decât trecerea dintre doi pixeli vecini", () => {
+  const F = E.floorHerringbone(400), cell = 400 / E.HB_M;   /* 20 px pe celulă: granițele de celulă sunt la multipli de 20 */
+  let s = seam(F, cell); assert.ok(s.x < 1.5 && s.y < 1.5, "floor " + JSON.stringify(s));
+  for (const k of ["trav", "plaster"]) { s = seam(TEX[k]()); assert.ok(s.x < 1.6 && s.y < 1.6, k + " " + JSON.stringify(s)); }
+});
+
+test("paleta texturilor în intervale: parchet cald, travertin crem, tencuială aproape albă", () => {
+  const f = mean(TEX.floor()), t = mean(TEX.trav()), p = mean(TEX.plaster());
+  assert.ok(f[0] > 150 && f[0] < 235 && f[0] > f[1] && f[1] > f[2], "parchet " + f);
+  assert.ok(t[0] > 190 && t[0] < 245 && t[0] > t[1] && t[1] > t[2] && t[0] - t[2] < 60, "travertin " + t);
+  assert.ok(p[0] > 225 && p[0] < 255 && Math.abs(p[0] - p[2]) < 2, "tencuială " + p);
+  /* travertinul are vene: abatere standard a luminanței peste un prag, dar nu un contrast de tablă de șah */
+  const T = TEX.trav(), L = []; for (let i = 0; i < T.data.length; i += 4) L.push(T.data[i]);
+  const mu = L.reduce((a, b) => a + b, 0) / L.length, sd = Math.sqrt(L.reduce((a, b) => a + (b - mu) ** 2, 0) / L.length);
+  assert.ok(sd > 6 && sd < 40, "sd " + sd);
+});
+
+test("parchetul în spic: planșe 90 × 450 mm (1 × 5 celule), rosturi închise la culoare, perioada 1,8 m", () => {
+  assert.equal(E.HB_K * E.HB_CELL_MM, 450); assert.equal(E.HB_CELL_MM, 90); assert.equal(E.HB_M * E.HB_CELL_MM, 1800);
+  const t = E.floorHerringbone(400), cell = t.w / E.HB_M;   /* 20 px pe celulă */
+  /* în centrul unei planșe luminanța e peste cea de la rost */
+  let rost = 0, centru = 0, n = 0;
+  for (let cy = 0; cy < E.HB_M; cy++) for (let cx = 0; cx < E.HB_M; cx++) {
+    const b = Math.floor((cx - cy) / E.HB_K), horiz = ((b % 2) + 2) % 2 === 0;
+    const a = px(t, Math.floor((cx + 0.5) * cell), Math.floor((cy + 0.5) * cell));
+    centru += a[0]; n++;
+    /* marginea de sus a celulei, la mijloc pe orizontală, când planșa e orizontală (rostul dintre două rânduri) */
+    if (horiz) rost += px(t, Math.floor((cx + 0.5) * cell), Math.floor(cy * cell))[0];
+    else rost += px(t, Math.floor(cx * cell), Math.floor((cy + 0.5) * cell))[0];
+  }
+  assert.ok(rost / n < centru / n * 0.8, "rost " + rost / n + " centru " + centru / n);
+});
+
+test("profile(): off fără WebGL2 sau ≤ 1 GB; lite la ≤ 4 GB sau ≤ 4 procesoare; full altfel; necunoscutul nu coboară", () => {
+  assert.equal(E.profile({ webgl2: false, deviceMemory: 16, cores: 16 }), "off");
+  assert.equal(E.profile({ webgl2: true, deviceMemory: 1 }), "off");
+  assert.equal(E.profile({ webgl2: true, deviceMemory: 2, cores: 8 }), "lite");
+  assert.equal(E.profile({ webgl2: true, deviceMemory: 8, cores: 4 }), "lite");
+  assert.equal(E.profile({ webgl2: true, deviceMemory: 8, cores: 8 }), "full");
+  assert.equal(E.profile({ webgl2: true }), "full"); assert.equal(E.profile({}), "full"); assert.equal(E.profile(), "full");
+  assert.ok(E.texSize("lite") < E.texSize("full"));
+});
+
+test("classify(): travertin, nuc, tinta unită mată; lucios și oglinda rămân schematice", () => {
+  assert.equal(E.classify({ id: "gen_travertino_pannello_18", tx: "solid", grana: "stone" }), "travertine");
+  assert.equal(E.classify({ id: "blat_travertin_warm_45", tx: "solid" }), "travertine");
+  assert.equal(E.classify({ id: "x", label: "Travertino honed", tx: "solid" }), "travertine");
+  assert.equal(E.classify({ id: "gen_noce_scuro_18", tx: "wood", grana: "walnut" }), "walnut");
+  assert.equal(E.classify({ id: "gen_sand_greige_18", tx: "solid" }), "matte");
+  assert.equal(E.classify({ id: "mdf19_gloss", tx: "gloss" }), null);
+  assert.equal(E.classify({ id: "specchio_6", tx: "mirror" }), null);
+  assert.equal(E.classify({ id: "ceva", tx: "wood" }), null);
+  assert.equal(E.classify(null), null);
+});
+
+test("lumina și paleta: valori în intervale, cheia vine din stânga, LED-ul mai puternic decât în schematic", () => {
+  const L = E.LIGHT, P = E.PALETTE;
+  for (const k of ["key", "fill"]) assert.ok(L[k].intensity > 0 && L[k].intensity < 6 && L[k].color >= 0 && L[k].color <= 0xffffff);
+  assert.ok(L.hemi.intensity > 0 && L.hemi.intensity < 3); assert.ok(L.exposure > 0.4 && L.exposure < 1.6 && L.env > 0 && L.env < 1.5);
+  assert.ok(L.keyDir[0] < 0 && L.keyDir[1] > 0 && L.keyDir[2] > 0, "lumina de fereastră: din stânga, de sus, dinspre cameră");
+  assert.ok(L.ledEmis > 3.2 && L.ledRange > 2.0);
+  for (const k of ["wall", "ceiling", "oak", "travertine", "ledColor", "ledHalo"]) assert.ok(Number.isInteger(P[k]) && P[k] >= 0 && P[k] <= 0xffffff, k);
+  const lum = h => (0.2126 * ((h >> 16) & 255) + 0.7152 * ((h >> 8) & 255) + 0.0722 * (h & 255)) / 255;
+  assert.ok(lum(P.wall) > 0.7 && lum(P.ceiling) > lum(P.wall) - 0.05, "perete/plafon deschise");
+  assert.ok(((P.ledColor >> 16) & 255) > ((P.ledColor) & 255) + 60, "LED cald (2700 K)");
+  assert.equal(P.bg.length, 3);
+});
+
+test("keyPosition: în stânga centrului scenei, deasupra, în fața peretelui", () => {
+  const p = E.keyPosition({ cx: 3, cy: 1.4, cz: 2.5, size: 4 });
+  assert.ok(p[0] < 3 && p[1] > 1.4 && p[2] > 2.5);
+  assert.deepEqual(E.keyPosition({ cx: 3, cy: 1.4, cz: 2.5, size: 4 }), p);
+});
+
+test("integrare: modul încărcat în index.html, în SW, butonul și cheile i18n în toate limbile; schematicul rămâne implicit", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "app", "index.html"), "utf8"), sw = fs.readFileSync(path.join(__dirname, "..", "app", "sw.js"), "utf8");
+  const viewer = fs.readFileSync(path.join(__dirname, "..", "app", "viewer3d.js"), "utf8");
+  assert.ok(html.includes('<script src="./ebanist-render.js"></script>')); assert.ok(sw.includes('"./ebanist-render.js"'));
+  assert.ok(html.includes('id="btnRender3d"'));
+  for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"]) for (const k of ["vtRender", "vtRenderT", "vtRenderLite", "vtRenderOff", "vtRenderSlow"])
+    assert.ok(new RegExp("Object\\.assign\\(I18N\\." + l + ",\\{[^\\n]*\"" + k + "\"").test(html), l + " " + k);
+  assert.ok(/ledOn: true, render: false \}/.test(viewer), "starea implicită: render oprit");
+});

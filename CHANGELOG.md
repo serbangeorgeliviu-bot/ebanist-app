@@ -3,6 +3,17 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.174.0 — 21 decembrie 2026
+
+**Render fotorealist în vederea 3D, D-267.** Stil opțional «Render» în vizualizator, numai prezentare: geometria, cotele, distinta și devizul nu știu de el; stilul schematic rămâne cel implicit și neatins. Țintă: aspectul clipurilor Veo «Calma Materica» (aceeași familie vizuală, nu fotorealism perfect).
+- `app/ebanist-render.js` (pur, `EBRender`, fără aleator, fără `eval`): paletă și lumini, profilul dispozitivului (`off`/`lite`/`full`), clasificarea materialelor din catalog (travertin, nuc, mat greige), texturi procedurale deterministe și repetabile: parchet de stejar în spic, travertin cu straturi și pori, tencuială.
+- `viewer3d.js`, cârlige mici: materiale `renderMaterial` (travertin triplanar, nuc și mat desaturate, pereți din tencuială, LED emisiv), pardoseală în spic, tavan alb vizibil numai când camera e în cameră, lumină cheie caldă din stânga + ambient, fundal cald, LED care luminează cu adevărat (halou, lumină punctuală, reflexie pe pardoseală sub bază), muchiile ascunse, lamelele rigaturilor fără SSAO (fără moiré).
+- Buton **Render** în bara vederii 3D; `GL3D.set({render:true})`, `GL3D.capture(cfg,{style:"render"})` (fără `style` un capture rămâne schematic), `GL3D.renderProfile()`, `GL3D.renderInfo()`.
+- Dispozitiv slab: profil `lite` (texturi 512) sau `off` (rămâne schematicul, cu mesaj); revenire automată la schematic dacă timpul de cadru depășește 70 ms vreme îndelungată.
+- Gratuit: previzualizarea pe ecran; exportul de imagine rămâne sub `proGate` existent.
+- Ajutor: subiect nou «Render» în 7 limbi; intrare în Noutăți în 7 limbi; 5 chei I18N în 7 limbi.
+- Instrument: `social/lux/render-still.cjs` (capturi schematic/render, cameră liberă). Teste: `test/render.test.js`, blocul e2e «Render fotorealist».
+
 ## 5.173.0 — 21 decembrie 2026
 
 **Colecții de proiecte: proiect mare → foldere → proiectele camerelor, D-266.** Organizare nouă în lista de proiecte, pentru lucrări cu multe camere (o casă întreagă). Numai organizare: geometria, distinta, devizul și documentele unui proiect nu știu de colecție; un proiect din colecție se deschide și se calculează ca oricare altul.

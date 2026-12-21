@@ -183,6 +183,7 @@ function ssaoSkip(o) {
   if (!o.visible) return false;
   if (o.isLine || o.isSprite || o.isPoints) return true;
   if (o === R.ground || o === R.contact) return true;
+  if (R.st.render && o.userData && o.userData.noAO) return true;
   const m = o.material;
   return !!(m && (m.transparent || m.isMeshBasicMaterial || m.isShadowMaterial));
 }
@@ -354,7 +355,17 @@ function perMesh(m) {
   c.userData = { tp: 1, own: 1 };
   return c;
 }
+/* stilul «Render» (D-267): numai alt material pentru aceeași cheie; geometria, cotele și distinta nu știu de el. Cache separat („R|cheie”). */
+let RSTYLE = false;
 function materialFor(key) {
+  if (!RSTYLE || typeof key !== "string") return materialBase(key);
+  const ck = "R|" + key;
+  if (MAT_CACHE.has(ck)) return MAT_CACHE.get(ck);
+  const m = renderMaterial(key) || materialBase(key);
+  MAT_CACHE.set(ck, m);
+  return m;
+}
+function materialBase(key) {
   if (MAT_CACHE.has(key)) return MAT_CACHE.get(key);
   let m;
   if (key === "__ledon") {
@@ -376,7 +387,7 @@ function materialFor(key) {
   } else if (key === "__zinc") {
     m = new THREE.MeshStandardMaterial({ color: 0xb3b7ba, roughness: .4, metalness: .95, envMapIntensity: 1.15 });
   } else if (key === "__zincD" || key === "__inoxD") {
-    m = materialFor(key.slice(0, -1)).clone(); m.side = THREE.DoubleSide;
+    m = materialBase(key.slice(0, -1)).clone(); m.side = THREE.DoubleSide;
   } else if (key === "__brass") {
     m = new THREE.MeshStandardMaterial({ color: 0xc7a24c, roughness: .35, metalness: .9, envMapIntensity: 1.2 });
   } else if (key === "__chrome") {
@@ -468,6 +479,125 @@ function materialFor(key) {
   MAT_CACHE.set(key, m);
   return m;
 }
+/* ============ 2b. STIL «RENDER» (D-267) ===========================
+   Texturile vin din ebanist-render.js (pur, procedural, fără fișiere): parchet în spic, travertin cu vene, tencuială. Se generează o dată, la prima pornire,
+   la 768 px (512 pe dispozitive „lite”). Materialele „Render” sunt alte materiale pentru aceleași chei; se aleg numai când R.st.render e pornit. */
+const ER = () => window.EBRender || null;
+const RTEX = { size: 0, floor: null, trav: null, plaster: null };
+function rProfile() {
+  const E = ER(); if (!E) return "off";
+  let gl2 = true; try { gl2 = !!(R && R.renderer && R.renderer.capabilities && R.renderer.capabilities.isWebGL2); } catch (e) {}
+  return E.profile({ webgl2: gl2, deviceMemory: navigator.deviceMemory || null, cores: navigator.hardwareConcurrency || null });
+}
+function dataTex(t, srgb) {
+  const tx = new THREE.DataTexture(t.data, t.w, t.h, THREE.RGBAFormat);
+  tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  tx.generateMipmaps = true; tx.minFilter = THREE.LinearMipmapLinearFilter; tx.magFilter = THREE.LinearFilter; tx.anisotropy = ANISO; tx.needsUpdate = true;
+  return tx;
+}
+function rTex(kind) {
+  const E = ER(), n = E.texSize(R.rprof || rProfile());
+  if (RTEX.size !== n) { ["floor", "trav", "plaster"].forEach(k => { if (RTEX[k]) RTEX[k].dispose(); RTEX[k] = null; }); RTEX.size = n; for (const k of [...MAT_CACHE.keys()]) if (String(k).startsWith("R|")) { MAT_CACHE.delete(k); } }
+  if (!RTEX[kind]) RTEX[kind] = kind === "floor" ? dataTex(E.floorHerringbone(n), true) : kind === "trav" ? dataTex(E.travertine(n), true) : dataTex(E.plaster(Math.min(n, 512)), false);
+  return RTEX[kind];
+}
+/* ocluzia ambientală de ecran și pe materialele „simple” (podea, plafon): aceeași citire ca în triplanar() */
+function withAO(m) {
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uAoTex = SSAO.U.uAoTex; sh.uniforms.uAoInv = SSAO.U.uAoInv; sh.uniforms.uAoOn = SSAO.U.uAoOn;
+    sh.fragmentShader = "uniform sampler2D uAoTex;\nuniform vec2 uAoInv;\nuniform float uAoOn;\n" + sh.fragmentShader
+      .replace("#include <opaque_fragment>", "float ebSS = 1.0; if (uAoOn > .5) ebSS = texture2D(uAoTex, gl_FragCoord.xy * uAoInv).r;\noutgoingLight *= pow(ebSS, 3.0);\n#include <opaque_fragment>");
+  };
+  m.customProgramCacheKey = () => "eb-ao";
+  return m;
+}
+function styled(base, tweak) {   /* clona unui material triplanar: același program, alți parametri */
+  const c = base.clone(); c.onBeforeCompile = base.onBeforeCompile; c.customProgramCacheKey = base.customProgramCacheKey;
+  c.userData = { tp: base.userData.tp, rstyle: 1 }; tweak(c); return c;
+}
+const lumOf = c => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+function renderMaterial(key) {
+  const E = ER(); if (!E) return null;
+  const PAL = E.PALETTE, LT = E.LIGHT, lite = R.rprof === "lite";
+  if (key === "__wall") {
+    const m = new THREE.MeshStandardMaterial({ color: PAL.wall, roughness: .94, metalness: 0, map: rTex("plaster"), side: THREE.DoubleSide });
+    triplanar(m, { scale: [1 / 1.2, 1 / 1.2], bump: lite ? 0 : 0.0009, rough: 0, edge: 0 }); return m;
+  }
+  if (key === "__ledon") return new THREE.MeshStandardMaterial({ color: 0xfff1da, emissive: PAL.ledColor, emissiveIntensity: LT.ledEmis, roughness: .45, metalness: 0 });
+  if (key === "__flame") return new THREE.MeshStandardMaterial({ color: 0xffa13a, emissive: 0xff7a1c, emissiveIntensity: 2.6, roughness: .6, metalness: 0 });
+  if (key[0] === "_") return null;
+  const info = (typeof matById === "function" && matById(key)) || null, cls = E.classify(info);
+  if (!cls) return null;
+  if (cls === "travertine") {
+    const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .6, metalness: 0, clearcoat: .05, clearcoatRoughness: .5, envMapIntensity: .8, map: rTex("trav") });
+    const k = Math.max(.8, Math.min(1.15, lumOf(new THREE.Color(info.c || "#d8cab3")) / lumOf(new THREE.Color(PAL.travertine))));
+    m.color.setScalar(k);
+    triplanar(m, { scale: [1 / 0.95, 1 / 0.95], bump: lite ? 0 : 0.0006, rough: 0.8 }); return m;
+  }
+  const base = materialBase(key);
+  if (!base.userData.tp) return null;
+  const tone = (c, s, l) => { const h = {}; c.color.getHSL(h); c.color.setHSL(h.h, h.s * s, h.l * l); };
+  if (cls === "walnut") return styled(base, c => { tone(c, PAL.walnutSat, PAL.walnutTint); c.roughness = .56; c.clearcoat = .2; c.clearcoatRoughness = .34; c.envMapIntensity = .9; });
+  if (cls === "matte") return styled(base, c => { tone(c, PAL.matteSat, PAL.matteTint); c.roughness = PAL.greigeRough; c.clearcoat = 0; c.envMapIntensity = .7; });
+  return null;
+}
+/* podeaua și plafonul camerei în stilul curent */
+function floorMat(room) {
+  const E = ER();
+  if (RSTYLE && E) {
+    const t = rTex("floor").clone(); t.needsUpdate = true; const rp = 1000 / (E.HB_M * E.HB_CELL_MM); t.repeat.set(rp, rp); t.center.set(0, 0); t.rotation = Math.PI / 4;   /* planșele în diagonală față de pereți, ca în clipuri */
+    return withAO(new THREE.MeshPhysicalMaterial({ map: t, color: E.PALETTE.oak, roughness: .46, metalness: 0, clearcoat: .22, clearcoatRoughness: .28, envMapIntensity: 1 }));
+  }
+  const t = tileTexture().clone(); t.needsUpdate = true; t.repeat.set(1 / 2.4, 1 / 2.4);
+  return new THREE.MeshPhysicalMaterial({ map: t, color: room && room.tone != null ? room.tone : 0xb5ac9a, roughness: .42, metalness: 0, clearcoat: .35, clearcoatRoughness: .3 });
+}
+function wallHeightOf(boxes) { let h = 0; for (const b of boxes || []) if (b.kind === "w" && b.y1 > h) h = b.y1; return h; }
+function applyRoomStyle() {
+  if (R.ceil) { R.scene.remove(R.ceil); R.ceil.material.dispose(); R.ceil = null; }
+  if (!R.floor) return;
+  R.floor.material.dispose(); R.floor.material = floorMat(R.room);
+  if (RSTYLE && ER() && R.wallH > 0) {
+    const E = ER(), t = rTex("plaster").clone(); t.needsUpdate = true; t.repeat.set(1 / 1.2, 1 / 1.2);
+    /* plafonul nu primește lumina punctuală a LED-urilor din corpuri (ar apărea pete pe tavan): culoare proprie, doar cu ocluzia ambientală */
+    const m = withAO(new THREE.MeshBasicMaterial({ color: E.PALETTE.ceiling, map: t, side: THREE.BackSide }));
+    const c = new THREE.Mesh(R.floor.geometry, m); c.receiveShadow = true; c.renderOrder = -2; c.userData.ceil = true;
+    c.position.y = R.floor.position.y + R.wallH * MM; R.ceil = c; R.scene.add(c);
+  }
+}
+function pipXZ(poly, x, z) {   /* camera în interiorul conturului camerei (mm în plan) */
+  let ins = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i], b = poly[j];
+    if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) ins = !ins;
+  }
+  return ins;
+}
+/* plafonul se vede numai cu camera în interiorul camerei: în vederile de afară camera rămâne deschisă sus, ca în schematic */
+function updateCeil() {
+  if (!R.ceil || !R.room || !R.room.floor) return;
+  const cp = R.camera.position, vis = pipXZ(R.room.floor, cp.x / MM, cp.z / MM) && cp.y < R.ceil.position.y;
+  if (R.ceil.visible !== vis) { R.ceil.visible = vis; R.need = true; }
+}
+/* pornește/oprește stilul; materialele pieselor se schimbă pe loc (fără reconstruirea modelului) */
+function setRenderStyle(on, full) {
+  on = !!on; if (on === RSTYLE && R.st.render === on && !(on && full && R.rprof !== "full")) return true;
+  if (on) {
+    R.rprof = full ? (rProfile() === "off" ? "off" : "full") : rProfile();
+    if (R.rprof === "off") { RSTYLE = false; R.st.render = false; return false; }
+  }
+  RSTYLE = on; R.st.render = on;
+  for (const P of R.pieces.values()) for (const m of P.meshes) {
+    const old = m.userData.base;
+    m.userData.base = perMesh(materialFor(m.userData.key)); m.material = m.userData.base;
+    if (old && old.userData && old.userData.own) old.dispose();
+  }
+  if (R.floor) applyRoomStyle(); else if (R.ceil) applyRoomStyle();
+  R.scene.background = gradientBg(R.dark, !!R.st.lux, on);
+  if (R.boxes) updateBoundsAndLights(R.boxes);
+  R.need = true;
+  return true;
+}
+
 /* Materialul „fantomă": piesele din jurul celei selectate, sau corpul în
    modul feronerie. Transparent, fără umbre, fără scriere în adâncime. */
 /* Pezzi che non tornano nella chiusura del gabarito (rosso-ambra, pieno). */
@@ -501,20 +631,22 @@ function setRoom(room) {
   R.room = room || null;
   const poly = room && room.floor && room.floor.length >= 3 ? room.floor : null;
   /* room.tone = culoarea (hex) a podelei, opțional (proiectele demo o pun mai închisă); fără el, ca înainte */
-  if (R.floor && room) R.floor.material.color.setHex(room.tone != null ? room.tone : 0xb5ac9a);
+  if (R.floor && room && !RSTYLE) R.floor.material.color.setHex(room.tone != null ? room.tone : 0xb5ac9a);
   const sig = poly ? JSON.stringify(poly.map(p => [Math.round(p[0]), Math.round(p[1])])) : "";
-  if (R.floorSig === sig) return;
+  if (R.floorSig === sig) { if (R.floor && RSTYLE && !R.ceil && R.wallH > 0) applyRoomStyle(); return; }
   R.floorSig = sig;
+  if (R.ceil) { R.scene.remove(R.ceil); R.ceil.material.dispose(); R.ceil = null; }
   if (R.floor) { R.scene.remove(R.floor); R.floor.geometry.dispose(); R.floor.material.dispose(); R.floor = null; }
   if (!poly) return;
   const shape = new THREE.Shape(poly.map(p => new THREE.Vector2(p[0] * MM, -p[1] * MM)));
   const geo = new THREE.ShapeGeometry(shape); geo.rotateX(-Math.PI / 2);
-  const t = tileTexture().clone(); t.needsUpdate = true; t.repeat.set(1 / 2.4, 1 / 2.4);
-  const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map: t, color: room.tone != null ? room.tone : 0xb5ac9a, roughness: .42, metalness: 0, clearcoat: .35, clearcoatRoughness: .3 }));
+  const m = new THREE.Mesh(geo, floorMat(room));
   m.receiveShadow = true; m.renderOrder = -2; R.floor = m; R.scene.add(m);
+  if (RSTYLE) applyRoomStyle();
 }
 function fadeWalls() {
   if (!R.camera) return;
+  updateCeil();
   const cp = R.camera.position;
   for (const P of R.pieces.values()) for (const m of P.meshes) {
     const w = m.userData.wall; if (!w) continue;
@@ -579,10 +711,11 @@ const SNAP = 0.00025;
 
 let R = null;
 
-function gradientBg(dark, lux) {
+function gradientBg(dark, lux, render) {
   const cv = document.createElement("canvas"); cv.width = 4; cv.height = 256;
   const g = cv.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, 256);
-  if (lux) { gr.addColorStop(0, "#2b2622"); gr.addColorStop(.55, "#15120f"); gr.addColorStop(1, "#060505"); }
+  if (render && window.EBRender) { const bg = window.EBRender.PALETTE.bg.map(h => "#" + h.toString(16).padStart(6, "0")); gr.addColorStop(0, bg[0]); gr.addColorStop(.6, bg[1]); gr.addColorStop(1, bg[2]); }
+  else if (lux) { gr.addColorStop(0, "#2b2622"); gr.addColorStop(.55, "#15120f"); gr.addColorStop(1, "#060505"); }
   else if (dark) { gr.addColorStop(0, "#1f4535"); gr.addColorStop(.62, "#10281d"); gr.addColorStop(1, "#08150f"); }
   else { gr.addColorStop(0, "#f4f5f1"); gr.addColorStop(.62, "#e6e8e1"); gr.addColorStop(1, "#d6d9cf"); }
   g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
@@ -649,7 +782,7 @@ function boot(canvas) {
 
   R = { renderer, scene, camera, key, fill, rim, hemi, ground, contact, root, canvas, dark,
         pieces: new Map(), model: null, sig: "", need: true, raf: 0,
-        st: { explode: 0, open: 0, mode: "real", hw: false, holes: false, dims: false, sel: null, iso: false, edges: true, ledOn: true },
+        st: { explode: 0, open: 0, mode: "real", hw: false, holes: false, dims: false, sel: null, iso: false, edges: true, ledOn: true, render: false },
         cam: { yaw: .46, pitch: .30, zoom: 1, cx: 0, cy: 0, cz: 0, rad: 1 }, bounds: null, full: null };
   return R;
 }
@@ -1146,6 +1279,11 @@ function setRoomLeds(list) {
     glow.position.set((cx - nn[0] * 32.4) * MM, (q.y - 1.1) * MM, (cz - nn[1] * 32.4) * MM);
     grp.add(bead, glow);
     const it = { bead, glow, door: !!q.door, lights: [] };
+    if (q.y < 500) {   /* LED sub corp suspendat: pe podea se vede o dungă caldă care se stinge spre față (numai în stilul Render) */
+      const fg = new THREE.Mesh(new THREE.PlaneGeometry((len + 60) * MM, 320 * MM), new THREE.MeshBasicMaterial({ map: gtex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .55 }));
+      fg.material.userData.own = true; fg.rotation.order = "YXZ"; fg.rotation.y = Math.atan2(nn[0], nn[1]); fg.rotation.x = -Math.PI / 2; fg.renderOrder = 3; fg.raycast = () => {};
+      fg.position.set((cx + nn[0] * 120) * MM, 2 * MM, (cz + nn[1] * 120) * MM); fg.visible = false; grp.add(fg); it.floorGlow = fg;
+    }
     if (byLen.indexOf(i) >= 0) {
       const n = len > 900 ? 2 : 1;
       for (let k = 0; k < n; k++) {
@@ -1164,8 +1302,10 @@ function updateRoomLed() {
   L.items.forEach(it => {
     const on = !!R.st.ledOn && (!it.door || !!R.st.open);
     it.bead.material = materialFor(on ? "__ledon" : "__ledoff"); it.glow.visible = on;
-    const lit = lit0 && (!it.door || !!R.st.open);
-    it.lights.forEach(pl => { pl.intensity = lit ? LED_LIGHT_I * 1.6 : 0; pl.visible = lit; });
+    const lit = lit0 && (!it.door || !!R.st.open), LR = R.st.render && ER() ? ER().LIGHT : null;
+    if (LR) it.glow.material.opacity = Math.min(1, .9 * LR.ledGlow); else it.glow.material.opacity = .9;
+    if (it.floorGlow) { it.floorGlow.visible = on && !!LR && lit0; it.floorGlow.position.y = ((R.floor ? R.floor.position.y : 0) + 0.002); }
+    it.lights.forEach(pl => { pl.intensity = lit ? LED_LIGHT_I * 1.6 * (LR ? LR.ledLight : 1) : 0; pl.distance = LR ? LR.ledRange : 2.0; pl.visible = lit; });
   });
 }
 function updateLed() {
@@ -1174,8 +1314,8 @@ function updateLed() {
   const on = !!R.st.ledOn && (R.ledMount !== "door" || !!R.st.open);   /* cu senzor pe ușă lumina urmează ușa deschisă */
   L.strip.forEach(m => { m.material = materialFor(on ? "__ledon" : "__ledoff"); });
   if (L.glow) L.glow.visible = on;
-  const lit = on && !(R.st.explode > 0.01);
-  L.lights.forEach(pl => { pl.intensity = lit ? LED_LIGHT_I : 0; pl.visible = lit; });
+  const lit = on && !(R.st.explode > 0.01), LR = R.st.render && ER() ? ER().LIGHT : null;
+  L.lights.forEach(pl => { pl.intensity = lit ? LED_LIGHT_I * (LR ? LR.ledLight : 1) : 0; pl.distance = LR ? LR.ledRange : 1.6; pl.visible = lit; });
   R.need = true;
 }
 /* U.16 — mecanismul de ridicare, SCHEMATIC: un corp pe fața interioară a fiecărui lateral (lungimea = spațiul minim cerut de producător, lățimea din fișă
@@ -1706,10 +1846,16 @@ const MOOD = { cool: { key: [0xfff1e0, 2.9], hemi: [0xf6f3ec, 0.34], fill: [0xd6
                warm: { key: [0xffbf80, 2.3], hemi: [0xffd9a8, 0.30], fill: [0xff9d5c, 0.34], exp: 0.86, env: 0.40 },
                /* modul lux (D-242): seară, lumina de lucru joasă, LED-ul poartă imaginea */
                lux: { key: [0xffd8aa, 3.4], hemi: [0xffe6c8, 0.34], fill: [0xd9955f, 0.42], exp: 1.02, env: 0.50 } };
+/* stilul «Render» (D-267): valorile vin din ebanist-render.js (LIGHT); fără modulul, atmosfera cade pe cea rece */
+function moodOf() {
+  const E = ER();
+  if (R.st.render && E) { const L = E.LIGHT; return { key: [L.key.color, L.key.intensity], hemi: [L.hemi.sky, L.hemi.intensity], hemiG: L.hemi.ground, fill: [L.fill.color, L.fill.intensity], exp: L.exposure, env: L.env }; }
+  return MOOD[R.st.lux ? "lux" : R.st.warm ? "warm" : "cool"];
+}
 function applyMood() {
-  const m = MOOD[R.st.lux ? "lux" : R.st.warm ? "warm" : "cool"];
+  const m = moodOf();
   R.key.color.setHex(m.key[0]); R.key.intensity = m.key[1];
-  R.hemi.color.setHex(m.hemi[0]); R.hemi.intensity = m.hemi[1];
+  R.hemi.color.setHex(m.hemi[0]); R.hemi.intensity = m.hemi[1]; R.hemi.groundColor.setHex(m.hemiG != null ? m.hemiG : 0x6f685c);
   R.fill.color.setHex(m.fill[0]); R.fill.intensity = m.fill[1];
   R.renderer.toneMappingExposure = m.exp;
   if ("environmentIntensity" in R.scene) R.scene.environmentIntensity = m.env;
@@ -1758,7 +1904,7 @@ function luxFlutes(P, on) {
         const m = new THREE.Mesh(FLUTE_GEOS[rk], gl ? luxGlassMat() : base);
         m.scale.set(1, H * MM, 1);
         m.position.set((b.x0 + pad + (i + .5) * pp.pitch) * MM, ((b.y0 + b.y1) / 2) * MM, (b.z1 - pp.r + FLUTE_UP) * MM);
-        m.castShadow = false; m.receiveShadow = false; m.raycast = () => {}; P.lux.add(m);
+        m.castShadow = false; m.receiveShadow = false; m.raycast = () => {}; m.userData.noAO = true; P.lux.add(m); /* noAO: în Render lamelele nu intră în ocluzia de ecran (ar da moare) */
       }
       P.g.add(P.lux);
     }
@@ -1797,7 +1943,7 @@ function luxOpenBody(b) {
   return !R.luxOpen.has(String(b.rmMod || ""));
 }
 function luxBg() {
-  R.scene.background = gradientBg(R.dark, !!R.st.lux);
+  R.scene.background = gradientBg(R.dark, !!R.st.lux, !!R.st.render);
   R.ground.material.opacity = R.st.lux ? .5 : (R.dark ? .34 : .16); R.contact.material.opacity = R.st.lux ? .9 : (R.dark ? .8 : .5); R.need = true;
 }
 function applyState() {
@@ -1818,7 +1964,7 @@ function applyState() {
       m.castShadow = !ghost && !glass && !m.userData.wall;
       const ln = m.userData.lines;
       if (ln) {
-        ln.visible = st.edges || isSel;
+        ln.visible = (st.edges && !st.render) || isSel;
         ln.material.color.setHex(isSel ? 0xd4af37 : flagged ? 0x7a1111 : (R.dark ? 0x0a0c09 : 0x2b2a26));
         ln.material.opacity = isSel ? 1 : ghost ? .25 : (st.mode === "real" ? .14 : .32);
       }
@@ -2100,9 +2246,11 @@ function updateBoundsAndLights(boxes) {
   boxes.forEach(b => { if (b.kind === "w" && !R.room) return; pcOf(b).forEach(([x, z]) => { X0 = Math.min(X0, x); X1 = Math.max(X1, x); Z0 = Math.min(Z0, z); Z1 = Math.max(Z1, z); }); });
   R.contact.visible = !R.room;
   if (R.floor) R.floor.position.y = B.floor + 0.0002;
+  if (R.ceil) R.ceil.position.y = B.floor + R.wallH * MM;
   R.contact.position.set(B.cx, B.floor + 0.001, B.cz);
   R.contact.scale.set((X1 - X0) * MM * 1.5 + .15, (Z1 - Z0) * MM * 1.9 + .15, 1);
-  R.key.position.set(B.cx - s * 0.8, B.cy + s * 3.2, B.cz + s * 1.4);
+  if (R.st.render && ER()) { const kp = ER().keyPosition({ cx: B.cx, cy: B.cy, cz: B.cz, size: s }); R.key.position.set(kp[0], kp[1], kp[2]); }
+  else R.key.position.set(B.cx - s * 0.8, B.cy + s * 3.2, B.cz + s * 1.4);
   R.key.target.position.set(B.cx, B.cy, B.cz);
   R.fill.position.set(B.cx + s * 2.0, B.cy + s * 0.5, B.cz + s * 0.8);
   R.rim.position.set(B.cx - s * 0.5, B.cy + s * 1.5, B.cz - s * 2);
@@ -2315,6 +2463,19 @@ function watchFrameTime() {
   }
   R.lastT = t;
 }
+/* «Render» pe un dispozitiv care nu ține pasul: după ~90 de cadre continue la > 70 ms se oprește singur (stilul schematic revine) și aplicația e anunțată */
+function watchRenderTime() {
+  if (!R.st.render || navigator.webdriver) { R.rLastT = 0; R.rN = 0; return; }
+  const t = performance.now();
+  if (R.rLastT) {
+    const dt = t - R.rLastT;
+    if (dt < 400) {
+      R.rAvg = R.rAvg ? R.rAvg * 0.9 + dt * 0.1 : dt; R.rN = (R.rN || 0) + 1;
+      if (R.rN > 90 && R.rAvg > 70) { R.rN = 0; R.rAvg = 0; GL3D.set({ render: false }); window.dispatchEvent(new CustomEvent("gl3d-render-off", { detail: { reason: "slow" } })); }
+    }
+  }
+  R.rLastT = t;
+}
 function resize() {
   if (!R) return;
   const el = R.canvas, w = el.clientWidth || 1, h = el.clientHeight || 1;
@@ -2396,7 +2557,7 @@ function frame() {
   if (R.spin && typeof VIEW === "object") VIEW.yaw += 0.0035 * (R.asm ? 0.4 : 1);   /* în timpul montajului camera se rotește de 2,5× mai încet: nu ajunge pe spatele mobilei */
   if (R.asm) asmTick();
   const a = step(), b = stepCamera(true) || !!R.spin || !!R.asm;
-  watchFrameTime();
+  watchFrameTime(); watchRenderTime();
   renderScene();
   R.need = false;
   if (a || b) kick();
@@ -2453,6 +2614,7 @@ const GL3D = {
       let built = null;
       let boxes = opts.boxes ? opts.boxes.slice() : (built = buildModule(cfg)).boxes;
       if (opts.explode != null) R.st.explode = opts.explode;
+      R.wallH = opts.room ? wallHeightOf(boxes) : 0;
       setRoom(opts.room);
       R.cfg = cfg;
       boxes = setModel(boxes, cfg);
@@ -2477,7 +2639,13 @@ const GL3D = {
     if (!this.ok) return;
     if (R.asm && !(p && Object.keys(p).every(k => k === "warm"))) finishAsm(false);
     const lux0 = !!R.st.lux;
-    Object.assign(R.st, p || {});
+    let q = p || {};
+    if ("render" in q) {   /* stilul «Render» (D-267): se aplică înainte de restul, apoi nu mai intră în starea simplă */
+      q = Object.assign({}, q); const want = !!q.render; delete q.render;
+      const ok = setRenderStyle(want);
+      if (want && !ok) window.dispatchEvent(new CustomEvent("gl3d-render-off", { detail: { reason: "device" } }));
+    }
+    Object.assign(R.st, q);
     if (R.boxes) setTargets(R.boxes);
     if (!!R.st.lux !== lux0) { luxBg(); if (R.model) buildHardware(R.model); }
     applyState();
@@ -2517,7 +2685,7 @@ const GL3D = {
   },
   model() { return R ? R.model : null; },
   /* ieșirea din camera 3D: fără podea, cu umbra de contact la loc */
-  leaveRoom() { if (!R) return; setRoom(null); R.contact.visible = true; R.need = true; kick(); },
+  leaveRoom() { if (!R) return; setRoom(null); if (R.ceil) { R.scene.remove(R.ceil); R.ceil.material.dispose(); R.ceil = null; } R.contact.visible = true; R.need = true; kick(); },
   /* per le prove: podeaua și pereții camerei */
   roomInfo() { if (!R) return null; let walls = 0, faded = 0; for (const P of R.pieces.values()) for (const m of P.meshes) if (m.userData.wall) { walls++; if (m.material === WALL_FADE()) faded++; }
     return { room: !!R.room, floor: !!R.floor, walls, faded, contactHidden: R.contact ? !R.contact.visible : null }; },
@@ -2560,7 +2728,7 @@ const GL3D = {
     const W = o.w || 720, H = o.h || 1280;
     /* fundal de studio (deschis) sau întunecat doar pe durata video-ului; apoi se revine la tema aplicației */
     if (o.bg === "light" || o.bg === "dark") {
-      R.dark = o.bg === "dark"; R.scene.background = gradientBg(R.dark, !!R.st.lux);
+      R.dark = o.bg === "dark"; R.scene.background = gradientBg(R.dark, !!R.st.lux, !!R.st.render);
       R.ground.material.opacity = R.dark ? .34 : .16; R.contact.material.opacity = R.dark ? .8 : .5; R.need = true;
     }
     R.renderer.setPixelRatio(1); R.renderer.setSize(W, H, false);
@@ -2600,7 +2768,7 @@ const GL3D = {
     R.manual = true; R.vt = 0; R.off = { W, H, o, fps: o.fps || 30, n: 0 };
     R.renderer.setPixelRatio(1); R.renderer.setSize(W, H, false);
     R.camera.aspect = W / H; R.camera.updateProjectionMatrix();
-    if (o.bg === "light" || o.bg === "dark") { R.dark = o.bg === "dark"; R.scene.background = gradientBg(R.dark, !!R.st.lux);
+    if (o.bg === "light" || o.bg === "dark") { R.dark = o.bg === "dark"; R.scene.background = gradientBg(R.dark, !!R.st.lux, !!R.st.render);
       R.ground.material.opacity = R.dark ? .34 : .16; R.contact.material.opacity = R.dark ? .8 : .5; }
     if (typeof VIEW === "object") { R.off.yaw0 = VIEW.yaw; VIEW.yaw = o.yaw != null ? o.yaw : -0.3; }
     R.off.out = document.createElement("canvas"); R.off.out.width = W; R.off.out.height = H;
@@ -2637,10 +2805,13 @@ const GL3D = {
     const hit = rc.intersectObjects(list, false)[0];
     return hit ? "leddim" : null;
   },
+  /* stilul «Render»: profilul dispozitivului („full”/„lite”/„off”), starea și ce s-a construit (pentru UI și teste) */
+  renderProfile() { return this.ok ? rProfile() : "off"; },
+  renderInfo() { return R ? { on: !!R.st.render, profile: R.rprof || null, tex: RTEX.size, ceil: !!R.ceil, ceilVisible: !!(R.ceil && R.ceil.visible), floorHerringbone: !!(R.floor && R.floor.material.map && RSTYLE) } : null; },
   moodInfo() { return R ? { warm: !!R.st.warm, key: R.key.color.getHex(), exposure: R.renderer.toneMappingExposure } : null; },
   dimsInfo() { return R && R.dims ? { visible: R.dims.visible, labels: R.dims.children.filter(c => c.isSprite).length, spec: R.dimSpec } : null; },
   snapshot() { if (!this.ok) return null; renderScene(); return R.canvas.toDataURL("image/png"); },
-  theme() { if (!this.ok) return; R.dark = isDark(); R.scene.background = gradientBg(R.dark, !!R.st.lux);
+  theme() { if (!this.ok) return; R.dark = isDark(); R.scene.background = gradientBg(R.dark, !!R.st.lux, !!R.st.render);
     R.ground.material.opacity = R.dark ? .34 : .16; R.contact.material.opacity = R.dark ? .8 : .5; applyState(); },
   spin(on) { if (!this.ok) return; R.spin = !!on; kick(); },
   /* Una fotografia del mobile per un documento: stato dato, animazioni
@@ -2652,6 +2823,8 @@ const GL3D = {
     o = o || {};
     const prev = Object.assign({}, R.st), V = (typeof VIEW === "object") ? VIEW : null;
     const pv = V ? { yaw: V.yaw, pitch: V.pitch, zoom: V.zoom } : null;
+    /* `style:"render"` = stilul «Render» (D-267), la calitate plină; fără `style` documentele rămân schematice, chiar dacă vizorul e pe Render */
+    const renderWas = !!R.st.render; setRenderStyle(o.style === "render", true); applyMood();
     const spin = R.spin; R.spin = false;
     const walk0 = R.walk, fov0 = R.camera.fov, near0 = R.camera.near, far0 = R.camera.far;
     try {
@@ -2693,7 +2866,7 @@ const GL3D = {
       });
       return { img, labels, w, h };
     } finally {
-      Object.assign(R.st, prev); R.spin = spin; applyMood();
+      Object.assign(R.st, prev); setRenderStyle(renderWas); R.spin = spin; applyMood();
       if (V && pv) Object.assign(V, pv);
       R.walk = walk0; if (o.cam != null || walk0) { R.camera.fov = fov0; R.camera.near = near0; R.camera.far = far0; R.camera.updateProjectionMatrix(); }
       resize();

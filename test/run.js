@@ -7197,7 +7197,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       o.marcaj = /class="qk"[^>]*>[PET]</.test(lab);
       /* „Tipărește tot”: dosarul întreg într-o singură tipărire, cu găurirea pe pagină A4 peisaj numită */
       const all = await cap("all");
-      o.tot = !!all && /class="fs-land"/.test(all) && /lbl-grid/.test(all) && (all.match(/class="fs-sec"/g) || []).length >= 6 && !/undefined|NaN/.test(all.replace(/<svg[\s\S]*?<\/svg>/g, ""));
+      o.tot = !!all && /class="fs-land"/.test(all) && /lbl-grid/.test(all) && (all.match(/class="fs-sec"/g) || []).length >= 6 && !/undefined|NaN/.test(all.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/data:[^"')\s]+/g, ""));   /* imaginile base64 pot conține „NaN” întâmplător */
       /* lambriu cu priză: decupajul ajunge pe foaia toupie, nu rămâne doar pe etichetă */
       generateInto(q, { ...F, ...PRESETS.lambriu, name: "Lam", lamCuts: [{ x: 600, y: 300, w: 80, h: 80, type: "presa" }] });
       o.lamToupie = fsCounts(q).toupie >= 1 && /80 × 80/.test(fsRouterDoc(q));
@@ -8002,6 +8002,57 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("flute: 3D cu lamele, determinist, pasul schimbă imaginea, fără flute = ca înainte", r.d3, JSON.stringify(r));
     const miss = await pg.evaluate(() => { const ks = ["fFlute", "fluteNone", "fluteYes", "fFluteW", "fFluteP", "hFlute"]; return ["ro","en","it","fr","de","pl","es"].filter(l => ks.some(k => !I18N[l][k])); });
     ok("flute: textele nou în toate cele 7 limbi", miss.length === 0, JSON.stringify(miss));
+  }
+
+  head("Render fotorealist (D-267): buton, capture, schematicul neatins");
+  {
+    const d = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      if (!(window.GL3D && GL3D.ok)) return { fara_gl: true };
+      closeSheets(); setView("build"); buildCfg = { ...PRESETS.armadio }; syncBuildForm(); draw3D(); await w(500); studioSync();
+      const cfg = { ...PRESETS.armadio, name: "Rn", L: 900, H: 1800, P: 500 };
+      o.def = GL3D.state.render === false && !document.getElementById("btnRender3d").classList.contains("on");
+      GL3D.render(cfg, { explode: 0 });
+      const boxes0 = JSON.stringify(GL3D.worldBoxes({ open: 1 }));
+      const q = { w: 320, h: 240 };
+      /* prima captură după o schimbare de stare e „rece” (umbre/SSAO/texturi urcate pe GPU): se aruncă, ca la flute/walkcam */
+      const cp = async x => { GL3D.capture(cfg, x); await w(700); return GL3D.capture(cfg, x).img; };
+      const a = await cp(q);
+      GL3D.set({ render: true }); await w(300); studioSync();
+      const prof = GL3D.renderProfile();
+      o.btn = prof === "off" || document.getElementById("btnRender3d").classList.contains("on");
+      if (prof === "off") { o.off = true; return o; }
+      o.on = GL3D.state.render === true && GL3D.renderInfo().on === true;
+      const a2 = await cp(q);
+      /* capture schematic cât vizorul e pe Render: aceeași imagine, până la z-fighting-ul liniilor de muchie (câteva sute de pixeli pe muchii) */
+      const px = src => new Promise(res => { const im = new Image(); im.onload = () => { const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const g = c.getContext("2d"); g.drawImage(im, 0, 0); res(g.getImageData(0, 0, im.width, im.height).data); }; im.src = src; });
+      const pa = await px(a), pb = await px(a2); let nd = 0, mx = 0;
+      for (let i = 0; i < pa.length; i += 4) { const dv = Math.abs(pa[i] - pb[i]) + Math.abs(pa[i + 1] - pb[i + 1]) + Math.abs(pa[i + 2] - pb[i + 2]); if (dv > 24) nd++; if (dv > mx) mx = dv; }
+      o.schemNd = nd; o.schemClose = nd < 0.01 * (pa.length / 4);
+      o.schemInCapture = o.schemClose && GL3D.state.render === true;
+      let err = ""; let r1 = "", r2 = "";
+      try { r1 = await cp({ ...q, style: "render" }); r2 = GL3D.capture(cfg, { ...q, style: "render" }).img; } catch (e) { err = String(e.message); }
+      o.err = err; o.diff = !!r1 && r1 !== a; o.det = r1 === r2;
+      o.restored = GL3D.state.render === true;
+      const boxes1 = JSON.stringify(GL3D.worldBoxes({ open: 1 }));
+      o.geom = boxes0 === boxes1;
+      GL3D.set({ render: false }); await w(300); studioSync();
+      const a3 = await cp(q);
+      o.back = a3 === a && !document.getElementById("btnRender3d").classList.contains("on");
+      /* capture din starea schematică cu style:render nu lasă urme */
+      let e2 = ""; try { GL3D.capture(cfg, { ...q, style: "render" }); } catch (e) { e2 = String(e.message); }
+      o.noTrace = e2 === "" && GL3D.state.render === false && (await cp(q)) === a;
+      o.limbi = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["vtRender", "vtRenderT", "vtRenderLite", "vtRenderOff", "vtRenderSlow"].every(k => I18N[l][k]));
+      return o;
+    });
+    if (d.fara_gl) ok("render: sărit (fără WebGL)", true);
+    else if (d.off) ok("render: profilul dispozitivului e «off», butonul rămâne pe schematic", d.def, JSON.stringify(d));
+    else {
+      ok("render: implicit oprit; butonul/starea îl pornesc", d.def && d.btn && d.on, JSON.stringify(d));
+      ok("render: capture fără stil rămâne schematic, cu stil «render» diferă și e determinist, fără erori", d.schemInCapture && !d.err && d.diff && d.det && d.restored, JSON.stringify(d));
+      ok("render: geometria (cutiile) neschimbată, oprirea readuce exact schematicul", d.geom && d.back && d.noTrace, JSON.stringify(d));
+      ok("render: textele în toate cele 7 limbi", d.limbi, JSON.stringify(d));
+    }
   }
 
   const bad = results.filter(r => !r.cond).length;
