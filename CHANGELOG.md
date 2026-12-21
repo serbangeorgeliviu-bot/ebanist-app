@@ -3,6 +3,20 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.171.0 — 21 decembrie 2026
+
+**Holul din video = holul din Ebanist, D-264.** Mobila din Setul 8 (hol) trebuie să fie ca în imaginea de referință; ce lipsea din model s-a adăugat, fiecare cu test. Toate sunt opționale: fără câmpurile noi distinta e cea de dinainte (amprentă în `hall.test.js`).
+- `ebanist-hall.js` (pur, `EBHall`): `hooks`/`hookY` (cârlige de haine, rând «Gancio appendiabiti», cutii de bronz pe spate), `fluteBack` (spate rigat, rând de lucrare + `flb` pentru 3D), `fluteDrawers` (rigaturi pe fața sertarelor, cu `flute`), `mirrorFrame` (ramă de bronz pe ușa-oglindă: 2 rânduri de bare pe ușă, 6–60 mm). Ce nu are loc = avertisment `hallUnsupported`, nu piesă mutată. Dimensiunile cârligelor și ale ramei sunt `est`.
+- Pernă pe raft de șezut într-un corp înalt: `cushionY` (cota feței raftului); fără `cushionY` perna rămâne pe corpuri joase (D-261).
+- `ebanist-ops.js`: `ledAt` (banda LED sub raftul de la acea cotă, nu sub tavan) și `ledRuns [{on:"under"}]` (lumina de sub un corp suspendat).
+- Blat: `edgeMitre` `front`|`all` pune `bevel` 45° în rândul blatului (dată, 3D rămâne placa dreaptă); materiale noi `blat_travertin_45` (travertin honed 45 mm, #EAE4DA, fără cant) și `specchio_6` (oglindă 6 mm); mâner îngropat vertical `gen_edgerec1000_bronze` (est).
+- `viewer3d.js`/`index.html`: rigarea e a corpului din cameră (`rmFl`), nu a camerei; `flute:0` rămâne plat și în modul lux; rigaturi și pe sertare și pe spate; cârligele și rama în bronz; cuscino în cameră în material textil.
+- Constructor: câmpuri pentru cârlige, înălțime, spate rigat, rigaturi pe sertare, ramă oglindă; 15 chei I18N în 7 limbi, `EL_I18N`/`ACC_I18N`, schema AI. Intrare în Noutăți în 7 limbi.
+- Specificația `hol-calma` refăcută după imagine (0 abateri blocante). Neacoperit: clapetele basculante ale pantofarului (apar ca sertare extractibile), mitra desenată în 3D.
+- Teste: `test/hall.test.js` (12), `edgerec.test.js` actualizat.
+
+---
+
 ## 5.170.0 — 20 decembrie 2026
 
 **Rigaturi pe uși în Constructor, D-263.** Pe un corp `standard`, formularul are acum «Rigaturi pe ușă (frezate)» (Fără / Cu rigaturi pe uși) cu lățimea canalului (3–40 mm, implicit 12) și pasul (canal + 4 … 200 mm, implicit 30). Aceleași câmpuri `flute`/`fluteW`/`fluteP` ca din «Din poză» (D-227), deci distinta rămâne cea de dinainte: rândul de lucrare «Rigatura anta (n×w/pas)», cota ușii neatinsă.
