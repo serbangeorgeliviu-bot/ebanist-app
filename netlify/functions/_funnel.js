@@ -13,7 +13,7 @@
    ===================================================================== */
 
 export const EVENTS = ["open", "pw_shown", "pw_buy", "pro_on", "rv_ask", "pw_unavail", "pw_fail", "hw_use", "doc_sample", "rv_btn", "rv_yes", "first_project", "first_3d", "first_doc"];
-export const SRCEV = ["open", "first_project", "first_3d", "first_doc"];   // evenimentele care poartă sursa (D-260)
+export const SRCEV = ["open", "first_project", "first_3d", "first_doc"];   // evenimentele care poartă sursa (D-262)
 export const SRC = ["direct", "tiktok", "instagram", "youtube", "facebook", "site", "play", "app", "other"];
 export const WHY = ["projects", "pdf", "lab", "jpg", "doc", "offer", "client", "part", "nest", "export", "room", "photo", "saw", "plain"];
 export const PLAT = ["play", "web"];
@@ -56,7 +56,7 @@ export const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10);
 /* d/<zi>/<eveniment>/<plat>/<motiv|->/<plan|kind|->/<sesiune>.<rand> */
 export function keyOf(rec, now, rand) {
   if (rec.e === "hw_use") return ["d", dayOf(now), rec.e, rec.plat, rec.brand, rec.fam + "~" + rec.art, rec.s + "." + rand].join("/");   // marca în locul motivului
-  if (rec.src) return ["d", dayOf(now), rec.e, rec.plat, rec.src, "-", rec.s + "." + rand].join("/");   // sursa în locul motivului (D-260)
+  if (rec.src) return ["d", dayOf(now), rec.e, rec.plat, rec.src, "-", rec.s + "." + rand].join("/");   // sursa în locul motivului (D-262)
   const extra = rec.plan || rec.kind || (rec.code ? rec.code + (rec.rc ? "_" + rec.rc : "") : "-");   // D-179: codul Play după „_"
   return ["d", dayOf(now), rec.e, rec.plat, rec.why || "-", extra, rec.s + "." + rand].join("/");
 }
@@ -121,7 +121,7 @@ export function summarize(keys) {
       const bs = (brandSess[r.brand] = brandSess[r.brand] || { b: new Set(), f: {}, a: {} });
       bs.b.add(r.s); (bs.f[r.fam] = bs.f[r.fam] || new Set()).add(r.s); (bs.a[r.art] = bs.a[r.art] || new Set()).add(r.s);
     }
-    if (r.src) {                                   // D-260: pe sursă, evenimente și sesiuni distincte
+    if (r.src) {                                   // D-262: pe sursă, evenimente și sesiuni distincte
       const S = (out.bySrc[r.src] = out.bySrc[r.src] || {});
       const E = (S[r.e] = S[r.e] || { events: 0, sessions: 0 });
       E.events++;

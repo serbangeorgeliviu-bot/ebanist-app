@@ -46,7 +46,7 @@ describe("clean (client)", () => {
     const r = C.clean("pro_on", { why: "pdf", plan: "yearly", kind: "stripe", email: "a@b.c", key: "sub_x", project: "Casa Rossi" });
     assert.deepStrictEqual(r, { e: "pro_on", plat: "web", why: "pdf", plan: "yearly", kind: "stripe" });
   });
-  test("open și rv_ask nu poartă motiv (open poartă sursa, D-260)", () => {
+  test("open și rv_ask nu poartă motiv (open poartă sursa, D-262)", () => {
     assert.deepStrictEqual(C.clean("open", { why: "pdf" }), { e: "open", plat: "web", src: "direct" });
     assert.deepStrictEqual(C.clean("rv_ask", { plat: "play" }), { e: "rv_ask", plat: "play" });
   });
@@ -409,7 +409,7 @@ describe("hw_use ocolește proiectele demo (D-255)", () => {
   });
 });
 
-describe("D-260: sursa și primele evenimente", () => {
+describe("D-262: sursa și primele evenimente", () => {
   const mk = (search, store = {}) => {
     const sent = [];
     const g = client({
