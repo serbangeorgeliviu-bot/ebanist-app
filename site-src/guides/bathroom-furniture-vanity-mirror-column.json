@@ -4,7 +4,10 @@
   "en",
   "ro",
   "it",
-  "fr"
+  "fr",
+  "de",
+  "es",
+  "pl"
  ],
  "cover": "/site/img/case/bagno-finished-900",
  "coverW": 900,
@@ -193,5 +196,143 @@
   "cta": "Dessinez votre prochain meuble de salle de bains et voyez sa liste de débit",
   "ctaBtn": "Ouvrir Ebanist"
  },
- "rank": 1
+ "rank": 1,
+ "de": {
+  "title": "Badmöbel planen: Waschtischunterschrank, Spiegelschrank und Säule",
+  "desc": "So planen Sie Badmöbel, die Feuchtigkeit und Installation überstehen: Der Siphon bestimmt die Schublade, versiegelte Kanten, Spiegelschrank mit LED, hohe Säule, Wandaufhängung.",
+  "kicker": "Ratgeber · Bad",
+  "date": "21. Dezember 2026",
+  "h": "Badmöbel planen: <em>Waschtisch, Spiegel, Säule.</em>",
+  "lead": "Das Bad ist der schwierigste Raum für einen Tischler: Wasser, Rohre und knappe Maße. So planen Sie jedes Teil, damit die Zuschnittliste schon vom Siphon, von der Feuchtigkeit und von der Wand weiß.",
+  "alt": "Fertiges Badmöbel, ein echter Auftrag von Domus Renov",
+  "cap": "Ein echter Badauftrag von Domus Renov.",
+  "sections": [
+   {
+    "h": "1. Man beginnt beim Waschbecken, nicht beim Schrank",
+    "p": "Die Art, wie das Becken montiert wird, bestimmt die Oberseite des Unterschranks. Ein Aufsatzbecken braucht eine volle Deckplatte. Ein Einbaubecken oder eine Platte mit integriertem Becken braucht stattdessen zwei Traversen, damit die Schale einsinken kann. In Ebanist wählen Sie zuerst die Beckenmontage, der Schrank folgt."
+   },
+   {
+    "h": "2. Der Siphon bestimmt die Schublade",
+    "p": "Eine Schublade unter dem Becken funktioniert nur, wenn sie unter dem Siphon bleibt. Ebanist lässt 20 mm Luft unter dem Rohr und stoppt die Schublade dort. Lässt der Siphon weniger als 90 mm für eine Schublade oder kommt der Abfluss aus der Siphonsäule, erhalten Sie einen Fehler, kein stillschweigend verschobenes Teil. Weitere Lösungen: zwei Türen bei freiem Siphon oder eine Siphonsäule neben einer Schubladensäule."
+   },
+   {
+    "h": "3. Feuchtigkeit: versiegelte Kanten",
+    "p": "Bei Badmöbeln ist die Kante die Schwachstelle. Die Option „versiegelte Kante“ setzt ABS auf alle vier Kanten der sichtbaren Teile, nur bei Materialien, die eine Kante bekommen, und lässt die Rückwand in Ruhe. Sie ist bei Badteilen standardmäßig an, und ein gewöhnlicher Schrank ohne die Option bleibt genau wie zuvor."
+   },
+   {
+    "h": "4. Spiegelschrank mit LED",
+    "p": "Der Hängeschrank erhält Breite, Höhe, Tiefe, gleich hohe Böden und oben einen LED-Streifen mit Sensorschalter oder Dimmer. Der Silberspiegel ist eine Beschlagzeile in der Größe jeder Tür: Er wird beim Glaser bestellt und nicht aus einer Platte geschnitten, bestätigen Sie das Maß also mit ihm. Die Montagehöhe wird an der Wand angezeichnet und steht nicht in der Zuschnittliste."
+   },
+   {
+    "h": "5. Die hohe Säule",
+    "p": "Die Säule steht auf einem Sockel oder hängt. Sie bekommt einen festen Boden auf Teilungshöhe und gleich hohe Böden darüber, mit Türen oder Schubladen in festen Maßen. Was nicht passt, ist ein Fehler: Breite 250–600 mm, Höhe 1200–2400 mm, Tiefe 200–450 mm, keine Tür höher als 1500 mm. Die Kippsicherung an der Wand ist eine Erinnerung, keine Zeile der Zuschnittliste."
+   },
+   {
+    "h": "6. Aufhängen an der Wand",
+    "p": "Hängende Badmöbel erhalten in 3D die Zeichnung von Aufhänger und Schiene. Nur ein Teil der Maße stammt aus dem Datenblatt des Herstellers; der Rest ist als geschätzt markiert. Die Bohrungen für die Aufhänger werden nur erzeugt, wo die Rückwand weit genug zurückgesetzt ist, und jeder solche Wert bleibt „nicht überprüft“, bis Sie ihn an einem echten Teil messen."
+   },
+   {
+    "h": "7. Was eine Schätzung ist",
+    "p": "Der Siphon (250 mm unter der Platte), die Lage des Abflusses, die Tiefe von 150 mm beim Spiegelschrank und von 300 mm bei der Säule sind Schätzungen, keine Herstellerdaten. Die App warnt, bis Sie „auf der Baustelle gemessen“ ankreuzen. Messen Sie zuerst die Installation, dann bestätigen Sie die Maße."
+   }
+  ],
+  "note": {
+   "h": "Kostenlos oder Pro",
+   "p": "Kostenlos: ein Projekt und alles auf dem Bildschirm, auch die Badteile. Pro: Druck und Export (PDF, CSV, Etiketten, Schnittpläne) und unbegrenzt viele Projekte."
+  },
+  "cta": "Zeichnen Sie Ihr nächstes Badmöbel und sehen Sie seine Zuschnittliste",
+  "ctaBtn": "Ebanist öffnen"
+ },
+ "es": {
+  "title": "Diseñar muebles de baño: mueble bajo lavabo, armario con espejo y columna",
+  "desc": "Cómo planificar muebles de baño que aguanten la humedad y la fontanería: el sifón decide el cajón, cantos sellados, armario con espejo y LED, columna alta, colgado en pared.",
+  "kicker": "Guía · Baño",
+  "date": "21 de diciembre de 2026",
+  "h": "Diseñar muebles de baño: <em>lavabo, espejo, columna.</em>",
+  "lead": "El baño es la estancia más difícil para un carpintero: agua, tuberías y medidas ajustadas. Así se planifica cada pieza para que la lista de corte ya sepa del sifón, de la humedad y de la pared.",
+  "alt": "Mueble de baño terminado, un trabajo real de Domus Renov",
+  "cap": "Un trabajo real de baño de Domus Renov.",
+  "sections": [
+   {
+    "h": "1. Se empieza por el lavabo, no por el mueble",
+    "p": "La forma de montar el lavabo decide la parte superior del mueble. Un lavabo sobre encimera pide una tapa maciza. Un lavabo encastrado o una encimera con lavabo integrado pide dos travesaños en su lugar, para que la cubeta pueda bajar. En Ebanist eliges primero el montaje del lavabo y el mueble lo sigue."
+   },
+   {
+    "h": "2. El sifón decide el cajón",
+    "p": "Un cajón bajo el lavabo solo funciona si queda por debajo del sifón. Ebanist deja 20 mm de aire bajo el tubo y detiene el cajón ahí. Si el sifón no deja 90 mm para un cajón o el desagüe sale de la columna del sifón, recibes un error, no una pieza movida en silencio. Otras soluciones: dos puertas con el sifón libre o una columna para el sifón junto a una columna de cajones."
+   },
+   {
+    "h": "3. Humedad: canto sellado",
+    "p": "En un mueble de baño el canto es el punto débil. La opción «canto sellado» pone ABS en los cuatro cantos de las piezas expuestas, solo en materiales que admiten canto, y deja en paz el trasero. Viene activada por defecto en las piezas de baño, y un mueble corriente hecho sin la opción queda exactamente como antes."
+   },
+   {
+    "h": "4. Armario con espejo y LED",
+    "p": "El armario colgante recibe ancho, alto, fondo, estantes iguales y una tira LED arriba con interruptor de sensor o regulador. El espejo plateado es una línea de herraje del tamaño de cada puerta: se encarga al vidriero, no se corta de un tablero, así que confirma la medida con él. La altura de montaje se marca en la pared, no entra en la lista de corte."
+   },
+   {
+    "h": "5. La columna alta",
+    "p": "La columna va sobre zócalo o colgada. Recibe un estante fijo a la cota de división y estantes iguales encima, con puertas o cajones a medidas fijas. Lo que no cabe es un error: ancho 250–600 mm, alto 1200–2400 mm, fondo 200–450 mm, ninguna puerta de más de 1500 mm. La fijación antivuelco a la pared es un recordatorio, no una línea de la lista de corte."
+   },
+   {
+    "h": "6. Colgarlo de la pared",
+    "p": "Los muebles de baño colgantes reciben en 3D el dibujo del colgador y del carril. Solo una parte de las cotas viene de la ficha del fabricante; el resto está marcado como estimado. Los taladros de los colgadores se generan solo donde el trasero está suficientemente retranqueado, y cada valor así sigue «no verificado» hasta que lo midas en una pieza real."
+   },
+   {
+    "h": "7. Qué es una estimación",
+    "p": "El sifón (250 mm bajo la encimera), la posición del desagüe, los 150 mm de fondo del armario con espejo y los 300 mm de la columna son estimaciones, no datos del fabricante. La app avisa hasta que marques «medido en obra». Mide primero la instalación y luego confirma las cotas."
+   }
+  ],
+  "note": {
+   "h": "Gratis o Pro",
+   "p": "Gratis: un proyecto y todo lo que se ve en pantalla, incluidas las piezas de baño. Pro: impresión y exportación (PDF, CSV, etiquetas, planos de corte) y proyectos ilimitados."
+  },
+  "cta": "Dibuja tu próximo mueble de baño y mira su lista de corte",
+  "ctaBtn": "Abrir Ebanist"
+ },
+ "pl": {
+  "title": "Projektowanie mebli łazienkowych: szafka pod umywalkę, szafka z lustrem i słupek",
+  "desc": "Jak zaplanować meble łazienkowe odporne na wilgoć i instalację: syfon decyduje o szufladzie, uszczelnione okleiny, szafka z lustrem i LED, wysoki słupek, zawieszanie na ścianie.",
+  "kicker": "Poradnik · Łazienka",
+  "date": "21 grudnia 2026",
+  "h": "Projektowanie mebli łazienkowych: <em>umywalka, lustro, słupek.</em>",
+  "lead": "Łazienka to najtrudniejsze pomieszczenie dla stolarza: woda, rury i ciasne wymiary. Oto jak zaplanować każdą część, żeby lista cięcia wiedziała już o syfonie, wilgoci i ścianie.",
+  "alt": "Gotowy mebel łazienkowy, prawdziwa realizacja Domus Renov",
+  "cap": "Prawdziwa realizacja łazienki, Domus Renov.",
+  "sections": [
+   {
+    "h": "1. Zaczynasz od umywalki, nie od szafki",
+    "p": "Sposób montażu umywalki decyduje o górze szafki. Umywalka nablatowa wymaga pełnego blatu z płyty. Umywalka wpuszczana albo blat z wbudowaną umywalką wymaga w jego miejsce dwóch płaskowników, żeby misa mogła wejść. W Ebanist najpierw wybierasz montaż umywalki, a szafka za nim idzie."
+   },
+   {
+    "h": "2. Syfon decyduje o szufladzie",
+    "p": "Szuflada pod umywalką działa tylko wtedy, gdy zostaje pod syfonem. Ebanist zostawia 20 mm luzu pod rurą i tam zatrzymuje szufladę. Jeśli syfon zostawia mniej niż 90 mm na szufladę albo odpływ wychodzi ze słupka syfonu, dostajesz błąd, a nie po cichu przesuniętą część. Inne rozwiązania: dwoje drzwi z wolnym syfonem albo słupek na syfon obok słupka szuflad."
+   },
+   {
+    "h": "3. Wilgoć: uszczelniona okleina",
+    "p": "W meblu łazienkowym okleina to słaby punkt. Opcja „uszczelniona okleina” nakłada ABS na wszystkie cztery krawędzie widocznych części, tylko na materiałach, które dostają okleinę, i zostawia tył w spokoju. Dla części łazienkowych jest włączona domyślnie, a zwykła szafka zrobiona bez tej opcji zostaje dokładnie taka jak była."
+   },
+   {
+    "h": "4. Szafka z lustrem i LED",
+    "p": "Szafka wisząca dostaje szerokość, wysokość, głębokość, równe półki i taśmę LED u góry z włącznikiem czujnikowym lub ściemniaczem. Lustro srebrzone to pozycja okuć o wymiarze każdych drzwi: zamawia się je u szklarza, nie wycina z płyty, więc potwierdź wymiar z nim. Wysokość montażu zaznacza się na ścianie, nie trafia na listę cięcia."
+   },
+   {
+    "h": "5. Wysoki słupek",
+    "p": "Słupek stoi na cokole albo wisi. Dostaje stałą półkę na wysokości podziału i równe półki nad nią, z drzwiami lub szufladami o stałych wymiarach. To, co się nie mieści, jest błędem: szerokość 250–600 mm, wysokość 1200–2400 mm, głębokość 200–450 mm, żadne drzwi wyższe niż 1500 mm. Mocowanie przeciw przewróceniu do ściany to przypomnienie, nie linia listy cięcia."
+   },
+   {
+    "h": "6. Zawieszanie na ścianie",
+    "p": "Wiszące meble łazienkowe dostają w 3D rysunek zawieszki i szyny. Tylko część wymiarów pochodzi z karty producenta; reszta jest oznaczona jako szacunkowa. Otwory pod zawieszki generują się tylko tam, gdzie tył jest cofnięty wystarczająco, a każda taka wartość pozostaje „niezweryfikowana”, dopóki nie zmierzysz jej na prawdziwej części."
+   },
+   {
+    "h": "7. Co jest szacunkiem",
+    "p": "Syfon (250 mm pod blatem), położenie odpływu, głębokość 150 mm szafki z lustrem i 300 mm słupka to szacunki, nie dane producenta. Aplikacja ostrzega, dopóki nie zaznaczysz „zmierzono na budowie”. Najpierw zmierz instalację, potem potwierdź wymiary."
+   }
+  ],
+  "note": {
+   "h": "Za darmo czy Pro",
+   "p": "Za darmo: jeden projekt i wszystko, co widać na ekranie, także części łazienkowe. Pro: druk i eksport (PDF, CSV, etykiety, plany cięcia) oraz nielimitowane projekty."
+  },
+  "cta": "Narysuj następny mebel łazienkowy i zobacz jego listę cięcia",
+  "ctaBtn": "Otwórz Ebanist"
+ }
 }

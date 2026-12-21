@@ -4,7 +4,10 @@
   "en",
   "ro",
   "it",
-  "fr"
+  "fr",
+  "de",
+  "es",
+  "pl"
  ],
  "cover": "/site/img/3d-explode-1200",
  "coverW": 1200,
@@ -197,5 +200,143 @@
   "cta": "Ouvrez l'application et essayez la dernière version",
   "ctaBtn": "Ouvrir Ebanist"
  },
- "rank": 0
+ "rank": 0,
+ "de": {
+  "title": "Neu in Ebanist: 21. November – 21. Dezember 2026",
+  "desc": "Baustellenmodus auf dem Handy, Montageanleitung Schritt für Schritt, Badmöbel, Betten mit Bettkasten, Shaker-Türen, ein Bildschirm „An der Säge“ und Entwurf aus einem Foto mit Ihrer eigenen KI.",
+  "kicker": "Neuigkeiten · Versionen 5.114 bis 5.163",
+  "date": "21. Dezember 2026",
+  "h": "Neu in Ebanist: <em>ein Monat voller Versionen.</em>",
+  "lead": "Zwischen dem 21. November und dem 21. Dezember ist Ebanist von 5.114 auf 5.163 gewachsen. Hier steht, was sich für den ändert, der das Maßband in der Hand hat, in einfachen Worten und ohne Versionsnummern.",
+  "alt": "Ebanist: 3D-Explosionsansicht eines Schranks",
+  "cap": "Die animierte Montageanleitung: Der Schrank wird Schritt für Schritt aufgebaut, mit den Teilen und Beschlägen jedes Schritts.",
+  "sections": [
+   {
+    "h": "Baustellenmodus, gemacht für Handschuhe und schlechtes Licht",
+    "p": "Eine neue Karte „Baustelle“ oben bei den Projekten öffnet einen Vollbildschirm mit mindestens 56 px hohen Tasten und vier Einträgen: Aufmaß, Foto, Montage und Abnahme. Er funktioniert ohne Empfang. Das Foto wird direkt aus der Kamera dem Projekt zugeordnet, das Abnahmeprotokoll wird auf dem Bildschirm unterschrieben und gedruckt. Eine Abnahme mit noch nicht montierten Elementen wird als Teilabnahme ausgegeben, nie versehentlich als vollständig."
+   },
+   {
+    "h": "Die Montageanleitung, Schritt für Schritt",
+    "p": "Die Anleitung fasst die Schritte eines Schranks in Phasen zusammen (Vorbereitung, Vormontage an den Seiten, Korpus, Aufstellen, Innenausbau, Schubladen, Türen, Griffe und Finish). Jeder Schritt nennt die verwendeten Teile, mit denselben Nummern wie in der Teileliste, und eine Zeile „Sie brauchen“ gibt die Menge jedes Beschlagartikels aus dem Angebot an. Symbole warnen, wenn ein Möbel zwei Personen braucht oder an der Wand befestigt werden muss."
+   },
+   {
+    "h": "Badmöbel, vom Waschbecken aus gedacht",
+    "p": "Neu im Generator: der Waschtischunterschrank rund um das Becken, der Spiegelschrank zum Aufhängen mit LED, eine hohe Badsäule, versiegelte Kanten für Feuchträume und ein detailliertes Wandaufhängesystem. Ein eigener Artikel geht sie einzeln durch. Die Lage von Siphon und Abfluss sind Schätzungen, bis Sie „auf der Baustelle gemessen“ ankreuzen, und die App sagt das."
+   },
+   {
+    "h": "Betten, Türen und Beschläge",
+    "p": "Betten mit Bettkasten zeigen den Kolbenmechanismus jetzt in 3D, seitliche Schubladen und Kisten auf Rollen öffnen sich in 3D, und die Schubladenauszüge sind am Bett eingezeichnet. Shaker-Türen (Rahmen mit vollem Füllungspaneel) sind ein neuer Fronttyp. Ein in die Kante eingelassenes Profil kann den Griff ersetzen. Geschätzte Beschlagpreise folgen jetzt der Auszugslänge."
+   },
+   {
+    "h": "In der Werkstatt: an der Säge, Fehlstellen, Import",
+    "p": "„An der Säge“ (Pro) ist ein schwarzer Vollbildschirm mit dem Maß des aktuellen Teils in riesigen Ziffern, Teil für Teil, lesbar auch mit sägemehlverschmierten Händen. Mit „Fehlerzonen“ (Pro) zeichnen Sie die schlechten Stellen einer Platte ein, damit dort kein Teil platziert wird. Der CSV- und TSV-Import öffnet ein Zuordnungsblatt, in dem Sie jede Spalte prüfen, bevor ein Projekt entsteht."
+   },
+   {
+    "h": "Aus einem Foto entwerfen, mit der KI, die Sie schon haben",
+    "p": "Sie geben Breite, Höhe und Tiefe ein; Ebanist schreibt die Anfrage, Sie geben sie mit dem Foto an ChatGPT, Claude oder Gemini und fügen die Antwort wieder ein. Die Antwort durchläuft dieselben Prüfungen wie der eingebaute Assistent: Die Elemente müssen an die Wand und unter die Decke passen und dürfen sich nicht überschneiden. Das Foto läuft nicht über unsere Server und kostet nichts."
+   },
+   {
+    "h": "Aufmaß neu gezeichnet und CNC-Simulator als Vorschau",
+    "p": "Das Aufmaß zeichnet jetzt einen technischen Plan mit Nordpfeil, Fortschritt je Schritt und Fotos am Messpunkt; ein LiDAR-Raumscan lässt sich importieren, kritische Maße werden nachgemessen. Für Werkstätten mit CNC gibt es eine Simulator-Vorschau (Enterprise): Nesting, Haltestege, Schnittreihenfolge, einfache Kollisionsprüfungen und Leser für .mpr- und .xxl-Dateien. Die Maschinenwerte sind Annahmen, noch nicht an einer echten Maschine überprüft, und die App kennzeichnet sie so."
+   }
+  ],
+  "note": {
+   "h": "Kostenlos oder Pro",
+   "p": "Kostenlos: ein Projekt und alles, was auf dem Bildschirm zu sehen ist. Pro: Export und Druck, „An der Säge“, Fehlerzonen und das Anlegen eines Foto-Entwurfs als Projekt. Der CNC-Simulator gehört zum Enterprise-Plan und ist eine Vorschau."
+  },
+  "cta": "App öffnen und die neueste Version ausprobieren",
+  "ctaBtn": "Ebanist öffnen"
+ },
+ "es": {
+  "title": "Novedades de Ebanist: del 21 de noviembre al 21 de diciembre de 2026",
+  "desc": "Modo obra en el móvil, hoja de montaje paso a paso, muebles de baño, camas con canapé, puertas Shaker, una pantalla «En la sierra» y diseño a partir de una foto con tu propia IA.",
+  "kicker": "Novedades · Versiones 5.114 a 5.163",
+  "date": "21 de diciembre de 2026",
+  "h": "Novedades de Ebanist: <em>un mes de versiones.</em>",
+  "lead": "Entre el 21 de noviembre y el 21 de diciembre, Ebanist pasó de la 5.114 a la 5.163. Esto es lo que cambia para quien lleva el metro en la mano, en palabras sencillas y sin números de versión.",
+  "alt": "Vista 3D desplegada de un mueble en Ebanist",
+  "cap": "La hoja de montaje animada: el mueble se construye paso a paso, con las piezas y los herrajes de cada paso.",
+  "sections": [
+   {
+    "h": "Modo obra, pensado para guantes y poca luz",
+    "p": "Una tarjeta nueva «Obra», arriba en Proyectos, abre una pantalla completa con botones de al menos 56 px y cuatro entradas: Medición, Foto, Montaje y Entrega. Funciona sin cobertura. La foto se asocia al proyecto directamente desde la cámara, y el acta de entrega se firma en la pantalla y se imprime. Una entrega con elementos sin montar sale como parcial, nunca como completa por error."
+   },
+   {
+    "h": "La hoja de montaje, paso a paso",
+    "p": "La hoja agrupa los pasos de un mueble en fases (preparación, premontaje en los laterales, cuerpo, colocación, interior, cajones, puertas, tiradores y acabado). Cada paso indica las piezas que usa, con los mismos números que la lista de piezas, y una línea «Necesitas» da la cantidad de cada artículo de herraje del presupuesto. Los iconos avisan cuando un mueble requiere dos personas o fijarse a la pared."
+   },
+   {
+    "h": "Muebles de baño, a partir del lavabo",
+    "p": "Novedades en el Generador: el mueble bajo lavabo, el armario colgante con espejo y LED, la columna de baño, el canto sellado para estancias húmedas y un sistema detallado de colgado en pared. Un artículo aparte los repasa uno a uno. Las posiciones del sifón y del desagüe son estimaciones hasta que marcas «medido en obra», y la app lo dice."
+   },
+   {
+    "h": "Camas, puertas y herrajes",
+    "p": "Las camas con canapé muestran ahora en 3D el mecanismo de pistones, los cajones laterales y las cajas con ruedas se abren en 3D, y las guías de los cajones se dibujan en la cama. Las puertas Shaker (marco más panel macizo) son un nuevo tipo de frente. Un perfil embutido en el canto puede sustituir al tirador. Los precios estimados de los herrajes siguen ahora la longitud de la guía."
+   },
+   {
+    "h": "En el taller: en la sierra, defectos, importación",
+    "p": "«En la sierra» (Pro) es una pantalla negra completa con la medida de la pieza actual en cifras enormes, pieza tras pieza, legible con las manos llenas de serrín. Las «Zonas de defecto» (Pro) permiten dibujar las partes malas del tablero para que no caiga ninguna pieza encima. La importación CSV y TSV abre una hoja de correspondencia donde compruebas cada columna antes de crear el proyecto."
+   },
+   {
+    "h": "Diseña a partir de una foto, con la IA que ya tienes",
+    "p": "Introduces el ancho, el alto y el fondo; Ebanist redacta la petición, tú se la das a ChatGPT, Claude o Gemini junto con la foto y pegas la respuesta. La respuesta pasa los mismos controles que el asistente integrado: los muebles deben caber en la pared y bajo el techo y no pueden solaparse. La foto no pasa por nuestros servidores y no cuesta nada."
+   },
+   {
+    "h": "Medición rediseñada y simulador CNC en vista previa",
+    "p": "La medición dibuja ahora un plano técnico con flecha del norte, progreso por paso y fotos en el punto medido; se puede importar un escaneo de la habitación con LiDAR y volver a medir las cotas críticas. Para talleres con CNC hay una vista previa del simulador (Enterprise): nesting, puentes, orden de corte, controles básicos de colisión y lectores de archivos .mpr y .xxl. Los valores de la máquina son hipótesis, aún no verificadas en una máquina real, y la app los etiqueta así."
+   }
+  ],
+  "note": {
+   "h": "Gratis o Pro",
+   "p": "Gratis: un proyecto y todo lo que se ve en pantalla. Pro: exportación e impresión, «En la sierra», zonas de defecto y construir en el proyecto un diseño hecho a partir de una foto. El simulador CNC pertenece al plan Enterprise y es una vista previa."
+  },
+  "cta": "Abre la app y prueba la última versión",
+  "ctaBtn": "Abrir Ebanist"
+ },
+ "pl": {
+  "title": "Nowości w Ebanist: 21 listopada – 21 grudnia 2026",
+  "desc": "Tryb budowy na telefonie, instrukcja montażu krok po kroku, meble łazienkowe, łóżka z pojemnikiem, drzwi Shaker, ekran „Przy pile” i projektowanie ze zdjęcia z własną AI.",
+  "kicker": "Nowości · Wersje 5.114–5.163",
+  "date": "21 grudnia 2026",
+  "h": "Nowości w Ebanist: <em>miesiąc wersji.</em>",
+  "lead": "Między 21 listopada a 21 grudnia Ebanist przeszedł z wersji 5.114 do 5.163. Oto co zmieniło się dla tego, kto trzyma miarę w ręku, prostymi słowami i bez numerów wersji.",
+  "alt": "Widok 3D rozłożonej szafy w Ebanist",
+  "cap": "Animowana instrukcja montażu: szafa powstaje krok po kroku, z częściami i okuciami każdego kroku.",
+  "sections": [
+   {
+    "h": "Tryb budowy, zrobiony pod rękawice i słabe światło",
+    "p": "Nowa karta „Budowa” na górze Projektów otwiera pełny ekran z przyciskami o wysokości co najmniej 56 px i czterema pozycjami: Pomiar, Zdjęcie, Montaż i Odbiór. Działa bez zasięgu. Zdjęcie przypinasz do projektu prosto z aparatu, a protokół odbioru podpisujesz na ekranie i drukujesz. Odbiór z niezamontowanymi elementami wychodzi jako częściowy, nigdy omyłkowo jako pełny."
+   },
+   {
+    "h": "Instrukcja montażu, krok po kroku",
+    "p": "Instrukcja grupuje kroki szafki w fazy (przygotowanie, wstępny montaż na bokach, korpus, ustawienie na miejscu, wnętrze, szuflady, drzwi, uchwyty i wykończenie). Każdy krok podaje użyte części, z tymi samymi numerami co na liście części, a linia „Potrzebujesz” podaje ilość każdego okucia z wyceny. Ikony ostrzegają, gdy mebel wymaga dwóch osób albo mocowania do ściany."
+   },
+   {
+    "h": "Meble łazienkowe, od umywalki w górę",
+    "p": "Nowość w Generatorze: szafka pod umywalkę zbudowana wokół misy, wisząca szafka z lustrem i LED, wysoki słupek łazienkowy, uszczelniane okleiny do wilgotnych pomieszczeń i szczegółowy system zawieszania na ścianie. Osobny artykuł omawia je po kolei. Położenie syfonu i odpływu to szacunki, dopóki nie zaznaczysz „zmierzono na budowie”, a aplikacja o tym mówi."
+   },
+   {
+    "h": "Łóżka, drzwi i okucia",
+    "p": "Łóżka z pojemnikiem pokazują teraz w 3D mechanizm na siłownikach, boczne szuflady i skrzynie na kółkach otwierają się w 3D, a prowadnice szuflad są narysowane na łóżku. Drzwi Shaker (rama z pełnym panelem) to nowy typ frontu. Profil wpuszczony w okleinę może zastąpić uchwyt. Szacunkowe ceny okuć zależą teraz od długości prowadnicy."
+   },
+   {
+    "h": "W warsztacie: przy pile, wady, import",
+    "p": "„Przy pile” (Pro) to czarny pełny ekran z wymiarem bieżącej części ogromnymi cyframi, część po części, czytelny z rękami w trocinach. „Strefy wad” (Pro) pozwalają narysować złe miejsca płyty, żeby żadna część tam nie trafiła. Import CSV i TSV otwiera arkusz mapowania, w którym sprawdzasz każdą kolumnę, zanim powstanie projekt."
+   },
+   {
+    "h": "Projektuj ze zdjęcia, z AI, którą już masz",
+    "p": "Wpisujesz szerokość, wysokość i głębokość; Ebanist pisze zapytanie, ty dajesz je ChatGPT, Claude lub Gemini razem ze zdjęciem i wklejasz odpowiedź z powrotem. Odpowiedź przechodzi te same kontrole co wbudowany asystent: meble muszą się zmieścić na ścianie i pod sufitem i nie mogą na siebie zachodzić. Zdjęcie nie przechodzi przez nasze serwery i nic nie kosztuje."
+   },
+   {
+    "h": "Pomiar przerysowany i symulator CNC w wersji zapoznawczej",
+    "p": "Pomiar rysuje teraz plan techniczny ze strzałką północy, postępem w krokach i zdjęciami w zmierzonym punkcie; skan pomieszczenia z LiDAR można zaimportować i ponownie zmierzyć wymiary krytyczne. Dla warsztatów z CNC jest podgląd symulatora (Enterprise): nesting, mostki, kolejność cięcia, podstawowe kontrole kolizji i czytniki plików .mpr i .xxl. Wartości maszyny to założenia, jeszcze niesprawdzone na prawdziwej maszynie, a aplikacja tak je oznacza."
+   }
+  ],
+  "note": {
+   "h": "Za darmo czy Pro",
+   "p": "Za darmo: jeden projekt i wszystko, co widać na ekranie. Pro: eksport i druk, „Przy pile”, strefy wad oraz zbudowanie w projekcie układu ze zdjęcia. Symulator CNC należy do planu Enterprise i jest wersją zapoznawczą."
+  },
+  "cta": "Otwórz aplikację i wypróbuj najnowszą wersję",
+  "ctaBtn": "Otwórz Ebanist"
+ }
 }
