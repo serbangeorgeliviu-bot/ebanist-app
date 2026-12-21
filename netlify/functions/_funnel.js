@@ -12,7 +12,9 @@
    aplicației; nu se combină cu nimic altceva.
    ===================================================================== */
 
-export const EVENTS = ["open", "pw_shown", "pw_buy", "pro_on", "rv_ask", "pw_unavail", "pw_fail", "hw_use", "doc_sample", "rv_btn"];
+export const EVENTS = ["open", "pw_shown", "pw_buy", "pro_on", "rv_ask", "pw_unavail", "pw_fail", "hw_use", "doc_sample", "rv_btn", "first_project", "first_3d", "first_doc"];
+export const SRCEV = ["open", "first_project", "first_3d", "first_doc"];   // evenimentele care poartă sursa (D-260)
+export const SRC = ["direct", "tiktok", "instagram", "youtube", "facebook", "site", "play", "app", "other"];
 export const WHY = ["projects", "pdf", "lab", "jpg", "doc", "offer", "client", "part", "nest", "export", "room", "photo", "saw", "plain"];
 export const PLAT = ["play", "web"];
 export const PLAN = ["monthly", "yearly", "founders"];
@@ -41,6 +43,7 @@ export function clean(ev) {
   if (ev.e === "pw_unavail") rec.code = has(CODE, ev.code) ? ev.code : "empty";
   if (ev.e === "pw_fail") rec.code = has(FAILCODE, ev.code) ? ev.code : "error";
   if ((ev.e === "pw_unavail" || ev.e === "pw_fail") && has(RC, ev.rc)) rec.rc = ev.rc;
+  if (has(SRCEV, ev.e)) rec.src = has(SRC, ev.src) ? ev.src : "direct";
   if (ev.e === "hw_use") {
     if (!has(BRAND, ev.brand) || typeof ev.fam !== "string" || !SLUG.test(ev.fam) || typeof ev.art !== "string" || !SLUG.test(ev.art)) return null;
     rec.brand = ev.brand; rec.fam = ev.fam; rec.art = ev.art;
@@ -53,6 +56,7 @@ export const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10);
 /* d/<zi>/<eveniment>/<plat>/<motiv|->/<plan|kind|->/<sesiune>.<rand> */
 export function keyOf(rec, now, rand) {
   if (rec.e === "hw_use") return ["d", dayOf(now), rec.e, rec.plat, rec.brand, rec.fam + "~" + rec.art, rec.s + "." + rand].join("/");   // marca în locul motivului
+  if (rec.src) return ["d", dayOf(now), rec.e, rec.plat, rec.src, "-", rec.s + "." + rand].join("/");   // sursa în locul motivului (D-260)
   const extra = rec.plan || rec.kind || (rec.code ? rec.code + (rec.rc ? "_" + rec.rc : "") : "-");   // D-179: codul Play după „_"
   return ["d", dayOf(now), rec.e, rec.plat, rec.why || "-", extra, rec.s + "." + rand].join("/");
 }
@@ -65,6 +69,7 @@ export function parseKey(key) {
     if (!has(BRAND, p[4]) || fa.length !== 2 || !SLUG.test(fa[0]) || !SLUG.test(fa[1])) return null;
     return { day: p[1], e: p[2], plat: p[3], why: null, extra: null, brand: p[4], fam: fa[0], art: fa[1], s: p[6].split(".")[0] };
   }
+  if (has(SRCEV, p[2]) && has(SRC, p[4])) return { day: p[1], e: p[2], plat: p[3], why: null, extra: null, src: p[4], s: p[6].split(".")[0] };
   return { day: p[1], e: p[2], plat: p[3], why: p[4] === "-" ? null : p[4], extra: p[5] === "-" ? null : p[5], s: p[6].split(".")[0] };
 }
 
@@ -85,10 +90,11 @@ const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : null);
    pe sesiune: pentru web se citesc rata pe evenimente, nu pe sesiuni. */
 export function summarize(keys) {
   const recs = keys.map(parseKey).filter(Boolean);
-  const out = { total: recs.length, platforms: {}, byWhy: {}, byCode: {}, byRc: {}, byFail: {}, byBrand: {} };
+  const out = { total: recs.length, platforms: {}, byWhy: {}, byCode: {}, byRc: {}, byFail: {}, byBrand: {}, bySrc: {} };
   const rcSess = {};
   const brandSess = {};
   const codeSess = {};
+  const srcSess = {};
   const sess = {};
   const plat = (p) => (out.platforms[p] = out.platforms[p] || { events: {}, sessions: {} });
   for (const r of recs) {
@@ -115,6 +121,12 @@ export function summarize(keys) {
       const bs = (brandSess[r.brand] = brandSess[r.brand] || { b: new Set(), f: {}, a: {} });
       bs.b.add(r.s); (bs.f[r.fam] = bs.f[r.fam] || new Set()).add(r.s); (bs.a[r.art] = bs.a[r.art] || new Set()).add(r.s);
     }
+    if (r.src) {                                   // D-260: pe sursă, evenimente și sesiuni distincte
+      const S = (out.bySrc[r.src] = out.bySrc[r.src] || {});
+      const E = (S[r.e] = S[r.e] || { events: 0, sessions: 0 });
+      E.events++;
+      (srcSess[r.src + "|" + r.e] = srcSess[r.src + "|" + r.e] || new Set()).add(r.s);
+    }
     const k = r.plat + "|" + r.e;
     (sess[k] = sess[k] || new Set()).add(r.s);
     if (r.why) {
@@ -124,6 +136,7 @@ export function summarize(keys) {
   }
   for (const k of Object.keys(codeSess)) out.byCode[k].sessions = codeSess[k].size;
   for (const k of Object.keys(rcSess)) (out.byRc[k] || out.byFail[k]).sessions = rcSess[k].size;
+  for (const k of Object.keys(srcSess)) { const [sr, ev] = k.split("|"); out.bySrc[sr][ev].sessions = srcSess[k].size; }
   for (const b of Object.keys(brandSess)) {
     out.byBrand[b].sessions = brandSess[b].b.size;
     for (const f of Object.keys(brandSess[b].f)) out.byBrand[b].families[f].sessions = brandSess[b].f[f].size;

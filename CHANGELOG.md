@@ -3,6 +3,14 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.164.0 — 22 decembrie 2026
+
+**Măsurare pentru creștere (D-260; fără schimbări vizibile pentru utilizator).** Pâlnia anonimă (D-104) primește trei evenimente noi, o singură dată pe dispozitiv: `first_project` (primul proiect creat, importat sau din CSV), `first_3d` (primul 3D afișat) și `first_doc` (primul document tipărit). `open` și acestea poartă acum `src`, categoria primei vizite, din `utm_source` (direct, tiktok, instagram, youtube, facebook, site, play, app, other), ținută minte la prima vizită; nu pleacă adresa, parametrii sau vreun id. Rezumatul serverului are `bySrc`. Butoanele site-ului către aplicație poartă `utm_source=site`.
+- Respectă «Statistici anonime» din Setări și nu trimite din modul atelier sau din browsere automate.
+- Test: `cd test && node --test funnel.test.mjs`.
+
+---
+
 ## Site — 21 decembrie 2026 (fără versiune nouă de aplicație, D-257)
 
 **Instagram și Facebook pe site, trei articole noi în blog, poze în blog și pe prima pagină.**

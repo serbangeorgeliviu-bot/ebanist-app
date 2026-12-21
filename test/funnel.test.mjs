@@ -22,7 +22,7 @@ function client(globals = {}) {
 
 describe("listele clientului = listele serverului", () => {
   const C = client().EBFunnel;
-  for (const n of ["EVENTS", "WHY", "PLAT", "PLAN", "KIND", "CODE", "FAILCODE", "RC", "BRAND"])
+  for (const n of ["EVENTS", "WHY", "PLAT", "PLAN", "KIND", "CODE", "FAILCODE", "RC", "BRAND", "SRC"])
     test(n, () => assert.deepStrictEqual(C[n], F[n]));
   test("fiecare motiv din PRO_WHY al aplicației e în listă", () => {
     const html = fs.readFileSync(path.join(here, "..", "app", "index.html"), "utf8");
@@ -46,8 +46,8 @@ describe("clean (client)", () => {
     const r = C.clean("pro_on", { why: "pdf", plan: "yearly", kind: "stripe", email: "a@b.c", key: "sub_x", project: "Casa Rossi" });
     assert.deepStrictEqual(r, { e: "pro_on", plat: "web", why: "pdf", plan: "yearly", kind: "stripe" });
   });
-  test("open și rv_ask nu poartă motiv", () => {
-    assert.deepStrictEqual(C.clean("open", { why: "pdf" }), { e: "open", plat: "web" });
+  test("open și rv_ask nu poartă motiv (open poartă sursa, D-260)", () => {
+    assert.deepStrictEqual(C.clean("open", { why: "pdf" }), { e: "open", plat: "web", src: "direct" });
     assert.deepStrictEqual(C.clean("rv_ask", { plat: "play" }), { e: "rv_ask", plat: "play" });
   });
 });
@@ -406,5 +406,66 @@ describe("hw_use ocolește proiectele demo (D-255)", () => {
     assert.ok(i > 0);
     assert.match(body, /if\(p\.demo\|\|p\.showcase\) return;/);
     assert.ok(body.indexOf("p.demo||p.showcase") < body.indexOf("computeHardware"), "verificarea vine înainte de numărare");
+  });
+});
+
+describe("D-260: sursa și primele evenimente", () => {
+  const mk = (search, store = {}) => {
+    const sent = [];
+    const g = client({
+      location: { search },
+      URLSearchParams,
+      navigator: { sendBeacon: (u, b) => { sent.push(JSON.parse(b.p[0])); return true; } },
+      localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } }
+    });
+    return { g, sent, store };
+  };
+  test("open poartă sursa din utm_source (categorie din listă)", () => {
+    const { g, sent } = mk("?utm_source=TikTok&utm_medium=social");
+    g.EBFunnel.send("open");
+    assert.strictEqual(sent[0].src, "tiktok");
+  });
+  test("fără utm → direct; sursă străină → other; nimic din adresă nu pleacă", () => {
+    let t = mk(""); t.g.EBFunnel.send("open"); assert.strictEqual(t.sent[0].src, "direct");
+    t = mk("?utm_source=ceva-neprevazut&utm_campaign=x"); t.g.EBFunnel.send("open");
+    assert.strictEqual(t.sent[0].src, "other");
+    assert.deepStrictEqual(Object.keys(t.sent[0]).sort(), ["e", "plat", "s", "src"]);
+  });
+  test("prima sursă se ține minte: o vizită ulterioară nu o rescrie", () => {
+    const store = {};
+    let t = mk("?utm_source=instagram", store); t.g.EBFunnel.send("open");
+    t = mk("?utm_source=tiktok", store); t.g.EBFunnel.send("open");
+    assert.strictEqual(t.sent[0].src, "instagram");
+  });
+  test("first_* pleacă o singură dată pe dispozitiv, cu sursa", () => {
+    const store = {};
+    let t = mk("?utm_source=youtube", store);
+    assert.ok(t.g.EBFunnel.once("first_project"));
+    assert.strictEqual(t.sent[0].src, "youtube");
+    t = mk("", store);
+    assert.strictEqual(t.g.EBFunnel.once("first_project"), false);
+    assert.strictEqual(t.sent.length, 0);
+    assert.ok(t.g.EBFunnel.once("first_3d"));
+  });
+  test("client și server curăță la fel; sursă străină → direct; src nu intră la alte evenimente", () => {
+    const C = client().EBFunnel;
+    assert.deepStrictEqual(C.clean("first_doc", { src: "site" }), { e: "first_doc", plat: "web", src: "site" });
+    assert.strictEqual(F.clean({ e: "first_doc", s: "abc", src: "zzz" }).src, "direct");
+    assert.strictEqual(F.clean({ e: "pw_shown", s: "abc", src: "tiktok" }).src, undefined);
+  });
+  test("cheia poartă sursa; rezumatul numără pe sursă, evenimente și sesiuni distincte", () => {
+    const now = Date.UTC(2026, 11, 22);
+    const k = (e, s, src) => F.keyOf(F.clean({ e, s, src, plat: "web" }), now, "x" + s);
+    const keys = [k("open", "a", "tiktok"), k("open", "b", "tiktok"), k("first_project", "a", "tiktok"), k("open", "c", "direct")];
+    assert.deepStrictEqual(F.parseKey(keys[2]).src, "tiktok");
+    const S = F.summarize(keys);
+    assert.strictEqual(S.bySrc.tiktok.open.events, 2);
+    assert.strictEqual(S.bySrc.tiktok.first_project.sessions, 1);
+    assert.strictEqual(S.bySrc.direct.open.sessions, 1);
+    assert.deepStrictEqual(S.byWhy, {});
+  });
+  test("aplicația cheamă once() pentru cele trei evenimente", () => {
+    const html = fs.readFileSync(path.join(here, "..", "app", "index.html"), "utf8");
+    for (const n of ["first_project", "first_3d", "first_doc"]) assert.ok(html.includes('EBFunnel.once("' + n + '")'), n);
   });
 });
