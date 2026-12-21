@@ -29,7 +29,7 @@
   };
 
   var RELEASES = [
-    { v: "5.163.2", date: "2026-12-21", t: {
+    { v: "5.164.1", date: "2026-12-22", t: {
       en: { title: "A short thank-you after a finished project", items: ["After a few finished jobs, Ebanist now shows a small card asking whether you want to rate the app on Google Play. One tap opens the page, “Not now” closes it; it never blocks your work and never comes back right away."] },
       ro: { title: "Un mic mulțumesc după un proiect terminat", items: ["După câteva lucrări terminate, Ebanist arată acum un card mic în care te întreabă dacă vrei să evaluezi aplicația în Google Play. O atingere deschide pagina, «Nu acum» îl închide; nu îți oprește lucrul și nu revine imediat."] },
       it: { title: "Un piccolo grazie dopo un progetto finito", items: ["Dopo alcuni lavori finiti, Ebanist mostra ora una piccola scheda che chiede se vuoi valutare l'app su Google Play. Un tocco apre la pagina, «Non ora» la chiude; non blocca il lavoro e non ritorna subito."] },

@@ -208,7 +208,7 @@ function runtime(L) {
   return JSON.stringify({
     lang: L, langs: cfg.LANGS, home: Object.fromEntries(cfg.LANGS.map(l => [l, home(l)])), langNames,
     suggest: Object.fromEntries(cfg.LANGS.map(l => [l, { text: t(l, "suggest.text"), go: t(l, "suggest.go") }])),
-    yearly: t(L, "price.yearly"), pieces: t(L, "intro.pieces"), app: `${cfg.APP_URL}?lang=${L}`, ver: SITE_VER
+    yearly: t(L, "price.yearly"), pieces: t(L, "intro.pieces"), app: `${cfg.APP_URL}?lang=${L}&utm_source=site&utm_medium=web&utm_campaign=site-${L}`, ver: SITE_VER
   }).replace(/</g, "\\u003c");
 }
 
@@ -357,7 +357,7 @@ function render(L, tplSrc = tpl, mode = null) {
   const guide = typeof mode === "string" && mode.startsWith("guide:") ? GUIDES.find(g => g.slug === mode.slice(6)) : null;
   const isCase = mode === true || mode === "case";
   const blocks = {
-    css: CSS, icoIg: ICO_IG, icoFb: ICO_FB, logo: LOGO, splash: SPLASH, lang: L, caseAssetLang: caseAsset(L), url: pageUrl(L), play: `${cfg.PLAY_URL}&hl=${L}&referrer=utm_source%3Debanist-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-${L}`, home: home(L), app: `${cfg.APP_URL}?lang=${L}`, ver: SITE_VER,
+    css: CSS, icoIg: ICO_IG, icoFb: ICO_FB, logo: LOGO, splash: SPLASH, lang: L, caseAssetLang: caseAsset(L), url: pageUrl(L), play: `${cfg.PLAY_URL}&hl=${L}&referrer=utm_source%3Debanist-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-${L}`, home: home(L), app: `${cfg.APP_URL}?lang=${L}&utm_source=site&utm_medium=web&utm_campaign=site-${L}`, ver: SITE_VER,
     hreflang: hreflang(), langlinks: langLinks(L), langpick: langPick(L), jsonld: jsonld(L), runtime: runtime(L),
     cutrows: cutRows(L), labels: labels(L), assembly: assembly(L), types: types(L), swatches: swatches(),
     sheets: sheets(L), caseUrl: caseHome(L), caserows: caseRows(L), priceMonthly: esc(PRICE_M), blogIdx: blogHome(L), helpIdx: helpHome(L), cutIdx: cutHome(L), postUrl: postHome(L), post5Url: post5Home(L), post6Url: post6Home(L), video: `/site/video/ebanist-whats-new-${vidLang(L)}.mp4`, poster: `/site/video/poster-${vidLang(L)}.webp`, og: "blog-whats-new.jpg", guidecards: guideCards(L), blogteaser: blogTeaser(L), priceFounders: esc(PRICE_F), cmp: cmpRows(L), yearly: esc(t(L, "price.yearly").replace("{y}", PRICE_Y))

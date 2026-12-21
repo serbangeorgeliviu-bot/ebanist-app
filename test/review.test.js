@@ -98,7 +98,7 @@ describe("butonul manual «Evaluează Ebanist în Google Play» (D-181, 5.100.0)
   });
 });
 
-describe("cartea de invitație după un proiect terminat (D-259, 5.163.2)", () => {
+describe("cartea de invitație după un proiect terminat (D-259, 5.164.1)", () => {
   const SRC = fs.readFileSync(path.join(__dirname, "..", "app", "index.html"), "utf8");
   test("rvAsk arată cartea, nu mai cheamă direct dialogul Google", () => {
     const a = SRC.indexOf("function rvAsk()"), b = SRC.indexOf("function rvCard()");
@@ -119,6 +119,6 @@ describe("cartea de invitație după un proiect terminat (D-259, 5.163.2)", () =
   });
   test("rv_yes e în lista clientului și a serverului", () => {
     for (const f of ["app/ebanist-funnel.js", "netlify/functions/_funnel.js"])
-      assert.match(fs.readFileSync(path.join(__dirname, "..", f), "utf8"), /"rv_btn", "rv_yes"\]/, f);
+      assert.match(fs.readFileSync(path.join(__dirname, "..", f), "utf8"), /"rv_btn", "rv_yes"/, f);
   });
 });

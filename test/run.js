@@ -1435,7 +1435,7 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
       ok(`/${l === "en" ? "" : l + "/"} parla ${l}`, new RegExp(`<html lang="${l}"`).test(html));
       ok(`/${l === "en" ? "" : l + "/"} ha hreflang per tutte e 4 + x-default`,
          ["en", "ro", "it", "fr", "x-default"].every(h => new RegExp(`hreflang="${h}"`).test(html)));
-      ok(`/${l === "en" ? "" : l + "/"} manda all'app nella sua lingua`, new RegExp(`href="/app/\\?lang=${l}"`).test(html));
+      ok(`/${l === "en" ? "" : l + "/"} manda all'app nella sua lingua`, new RegExp(`href="/app/\\?lang=${l}(&utm_source=site[^"]*)?"`).test(html));
       /* D-55: gratis = 1 progetto; il prezzo lo da billing.js, non la pagina */
       ok(`/${l === "en" ? "" : l + "/"} non promette 2 progetti gratis`, !/\b2 (proiecte|progetti|projets|projects)\b/.test(html));
     }
