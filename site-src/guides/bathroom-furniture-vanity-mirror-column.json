@@ -1,0 +1,197 @@
+{
+ "date": "2026-12-21",
+ "langs": [
+  "en",
+  "ro",
+  "it",
+  "fr"
+ ],
+ "cover": "/site/img/case/bagno-finished-900",
+ "coverW": 900,
+ "coverH": 1200,
+ "en": {
+  "title": "Designing bathroom furniture: vanity unit, mirror cabinet and column",
+  "desc": "How to plan bathroom furniture that survives damp and plumbing: the siphon decides the drawer, sealed edges, mirror cabinet with LED, tall column, wall hanging.",
+  "kicker": "Guide · Bathroom",
+  "date": "21 December 2026",
+  "h": "Designing bathroom furniture: <em>vanity, mirror, column.</em>",
+  "lead": "A bathroom is the hardest room for a cabinet maker: water, pipes and tight sizes. Here is how to plan each piece so that the cut list already knows about the siphon, the damp and the wall.",
+  "alt": "Finished bathroom furniture, a real job by Domus Renov",
+  "cap": "A real bathroom job by Domus Renov.",
+  "sections": [
+   {
+    "h": "1. Start from the basin, not from the cabinet",
+    "p": "The way the basin is mounted decides the top of the unit. A vessel basin on the worktop needs a solid top panel. A recessed basin or a worktop with a built-in basin needs two rails instead, so the bowl can drop in. In Ebanist you choose the basin mounting first, and the unit follows."
+   },
+   {
+    "h": "2. The siphon decides the drawer",
+    "p": "A drawer under a basin only works if it stays below the siphon. Ebanist keeps a 20 mm air gap under the pipe and stops the drawer there. If the siphon leaves less than 90 mm for a drawer, or the drain comes out of the siphon column, you get an error, not a silently moved part. Two doors with the siphon left free, or a siphon column next to a drawer column, are the other options."
+   },
+   {
+    "h": "3. Damp: sealed edges",
+    "p": "On a bathroom unit the edge banding is the weak point. The “sealed edge” option puts ABS on all four edges of the exposed parts, only on materials that take edge banding, and leaves the back alone. It is on by default for bathroom pieces, and an ordinary cabinet made without the option stays exactly as it was."
+   },
+   {
+    "h": "4. Mirror cabinet with LED",
+    "p": "The wall cabinet takes width, height, depth, shelves of equal height and an LED strip at the top with a sensor switch or a dimmer. The silvered mirror is a hardware row the size of each door: it is ordered from the glazier, not cut from a board, so confirm the size with them. The height above the floor is marked on the wall, not in the cut list."
+   },
+   {
+    "h": "5. The tall column",
+    "p": "The column stands on a plinth or hangs. It takes a fixed shelf at the dividing height and equal shelves above it, with doors or drawers at fixed sizes. Anything that does not fit is an error: width 250–600 mm, height 1200–2400 mm, depth 200–450 mm, no door taller than 1500 mm. The anti-tip fixing to the wall is a reminder, not a line in the cut list."
+   },
+   {
+    "h": "6. Hanging it on the wall",
+    "p": "Wall-hung bathroom units get hanger and rail drawings in 3D. Only part of the dimensions comes from the manufacturer's sheet; the rest is marked as estimated. Drilling for the hangers is generated only where the back is set in far enough, and every such value stays “not verified” until you measure it on a real part."
+   },
+   {
+    "h": "7. What is an estimate",
+    "p": "The siphon (250 mm under the worktop), the drain position, the 150 mm depth of the mirror cabinet and the 300 mm depth of the column are estimates, not manufacturer data. The app warns you until you tick “measured on site”. Measure the plumbing first, then confirm the sizes."
+   }
+  ],
+  "note": {
+   "h": "Free or Pro",
+   "p": "Free: one project and everything on screen, including the bathroom pieces. Pro: printing and export (PDF, CSV, labels, cutting plans) and unlimited projects."
+  },
+  "cta": "Draw your next bathroom unit and see its cut list",
+  "ctaBtn": "Open Ebanist"
+ },
+ "ro": {
+  "title": "Mobilier de baie: bază sub lavoar, dulap cu oglindă și coloană",
+  "desc": "Cum planifici mobilier de baie care rezistă la umezeală și la instalații: sifonul decide sertarul, cant sigilat, dulap cu oglindă și LED, coloană înaltă, agățare pe perete.",
+  "kicker": "Ghid · Baie",
+  "date": "21 decembrie 2026",
+  "h": "Mobilier de baie: <em>bază, oglindă, coloană.</em>",
+  "lead": "Baia e camera cea mai grea pentru un tâmplar: apă, țevi și cote înguste. Iată cum planifici fiecare piesă, ca lista de debitare să știe deja de sifon, de umezeală și de perete.",
+  "alt": "Mobilier de baie finisat, o lucrare reală Domus Renov",
+  "cap": "O lucrare reală de baie, Domus Renov.",
+  "sections": [
+   {
+    "h": "1. Pornești de la lavoar, nu de la dulap",
+    "p": "Felul în care se montează lavoarul decide partea de sus a bazei. Un lavoar castron pe blat cere un capac plin. Un lavoar încastrat sau un blat cu lavoar integrat cere două traverse în loc de capac, ca să intre cuva. În Ebanist alegi întâi montajul lavoarului, iar baza urmează."
+   },
+   {
+    "h": "2. Sifonul decide sertarul",
+    "p": "Un sertar sub lavoar merge numai dacă rămâne sub sifon. Ebanist lasă 20 mm de aer sub țeavă și oprește sertarul acolo. Dacă sifonul nu lasă 90 mm pentru sertar sau evacuarea iese din coloana sifonului, primești o eroare, nu o piesă mutată pe tăcute. Celelalte soluții: două uși cu sifonul liber sau o coloană pentru sifon lângă o coloană de sertare."
+   },
+   {
+    "h": "3. Umezeala: cant sigilat",
+    "p": "La mobilierul de baie, cantul e punctul slab. Opțiunea „cant sigilat” pune ABS pe toate cele patru muchii ale pieselor expuse, numai pe materialele care primesc cant, și lasă spatele în pace. E implicită la piesele de baie, iar un corp obișnuit făcut fără opțiune rămâne exact ca înainte."
+   },
+   {
+    "h": "4. Dulap cu oglindă și LED",
+    "p": "Dulapul suspendat primește lățime, înălțime, adâncime, rafturi egale și banda LED sus, cu întrerupător cu senzor sau dimmer. Oglinda argintată e un rând de feronerie de mărimea fiecărei uși: se comandă la sticlar, nu se taie din placă, așa că confirmă cota cu el. Înălțimea de montaj se trasează pe perete, nu intră în lista de debitare."
+   },
+   {
+    "h": "5. Coloana înaltă",
+    "p": "Coloana stă pe soclu sau suspendată. Primește un raft fix la cota de despărțire și rafturi egale deasupra, cu uși sau sertare la cote fixe. Ce nu are loc e eroare: lățime 250–600 mm, înălțime 1200–2400 mm, adâncime 200–450 mm, nicio ușă mai înaltă de 1500 mm. Fixarea antirăsturnare în perete e o amintire, nu o linie din lista de debitare."
+   },
+   {
+    "h": "6. Agățarea pe perete",
+    "p": "Corpurile de baie suspendate primesc în 3D desenul agățătorului și al șinei. Numai o parte din cote vine din fișa producătorului; restul sunt marcate ca estimări. Găurile pentru agățători se generează numai unde spatele e retras suficient, iar fiecare astfel de valoare rămâne „neverificată” până o măsori pe o piesă reală."
+   },
+   {
+    "h": "7. Ce e estimare",
+    "p": "Sifonul (250 mm sub blat), poziția evacuării, adâncimea de 150 mm a dulapului cu oglindă și cea de 300 mm a coloanei sunt estimări, nu date de producător. Aplicația te avertizează până bifezi „măsurat pe șantier”. Măsoară întâi instalația, apoi confirmă cotele."
+   }
+  ],
+  "note": {
+   "h": "Gratuit sau Pro",
+   "p": "Gratuit: un proiect și tot ce se vede pe ecran, inclusiv piesele de baie. Pro: tipărirea și exportul (PDF, CSV, etichete, planuri de tăiere) și proiecte nelimitate."
+  },
+  "cta": "Desenează următoarea bază de baie și vezi lista ei de debitare",
+  "ctaBtn": "Deschide Ebanist"
+ },
+ "it": {
+  "title": "Progettare mobili da bagno: sotto lavabo, pensile con specchio e colonna",
+  "desc": "Come pianificare mobili da bagno che reggono l'umidità e gli impianti: il sifone decide il cassetto, bordo sigillato, pensile con specchio e LED, colonna alta, aggancio a parete.",
+  "kicker": "Guida · Bagno",
+  "date": "21 dicembre 2026",
+  "h": "Progettare mobili da bagno: <em>lavabo, specchio, colonna.</em>",
+  "lead": "Il bagno è la stanza più difficile per un falegname: acqua, tubi e misure strette. Ecco come pianificare ogni pezzo, perché l'elenco di taglio sappia già del sifone, dell'umidità e della parete.",
+  "alt": "Mobile da bagno finito, un lavoro reale di Domus Renov",
+  "cap": "Un lavoro reale in bagno, Domus Renov.",
+  "sections": [
+   {
+    "h": "1. Si parte dal lavabo, non dal mobile",
+    "p": "Il modo in cui si monta il lavabo decide la parte alta del mobile. Un lavabo d'appoggio richiede un top pieno. Un lavabo incassato o un piano con lavabo integrato richiede due traverse al posto del top, così la vasca può scendere. In Ebanist scegli prima il montaggio del lavabo e il mobile lo segue."
+   },
+   {
+    "h": "2. Il sifone decide il cassetto",
+    "p": "Un cassetto sotto il lavabo funziona solo se resta sotto il sifone. Ebanist lascia 20 mm d'aria sotto il tubo e ferma il cassetto lì. Se il sifone non lascia 90 mm per un cassetto o lo scarico esce dalla colonna del sifone, ottieni un errore, non un pezzo spostato in silenzio. Le altre soluzioni: due ante con il sifone libero o una colonna per il sifone accanto a una colonna di cassetti."
+   },
+   {
+    "h": "3. Umidità: bordo sigillato",
+    "p": "Nel mobile da bagno il bordo è il punto debole. L'opzione «bordo sigillato» mette ABS su tutti e quattro i lati dei pezzi esposti, solo sui materiali che accettano il bordo, e lascia stare il fondo. È attiva di default per i pezzi da bagno, mentre un mobile normale fatto senza l'opzione resta esattamente com'era."
+   },
+   {
+    "h": "4. Pensile con specchio e LED",
+    "p": "Il pensile riceve larghezza, altezza, profondità, ripiani uguali e una striscia LED in alto con interruttore a sensore o dimmer. Lo specchio argentato è una riga di ferramenta della misura di ogni anta: si ordina dal vetraio, non si taglia dal pannello, quindi conferma la misura con lui. L'altezza di montaggio si traccia sulla parete, non entra nell'elenco di taglio."
+   },
+   {
+    "h": "5. La colonna alta",
+    "p": "La colonna sta su zoccolo o sospesa. Riceve un ripiano fisso alla quota di divisione e ripiani uguali sopra, con ante o cassetti a misure fisse. Ciò che non ci sta è un errore: larghezza 250–600 mm, altezza 1200–2400 mm, profondità 200–450 mm, nessuna anta più alta di 1500 mm. Il fissaggio antiribaltamento alla parete è un promemoria, non una riga dell'elenco di taglio."
+   },
+   {
+    "h": "6. L'aggancio a parete",
+    "p": "I mobili da bagno sospesi ricevono in 3D il disegno dell'agganciatore e della guida. Solo una parte delle misure viene dalla scheda del produttore; il resto è segnato come stima. I fori per gli agganci si generano solo dove il fondo è arretrato abbastanza e ogni valore resta «non verificato» finché non lo misuri su un pezzo reale."
+   },
+   {
+    "h": "7. Cosa è una stima",
+    "p": "Il sifone (250 mm sotto il piano), la posizione dello scarico, la profondità di 150 mm del pensile con specchio e quella di 300 mm della colonna sono stime, non dati del produttore. L'app ti avvisa finché non spunti «misurato in cantiere». Misura prima l'impianto, poi conferma le quote."
+   }
+  ],
+  "note": {
+   "h": "Gratuito o Pro",
+   "p": "Gratuito: un progetto e tutto ciò che si vede sullo schermo, compresi i pezzi da bagno. Pro: stampa ed esportazione (PDF, CSV, etichette, piani di taglio) e progetti illimitati."
+  },
+  "cta": "Disegna il tuo prossimo mobile da bagno e guarda il suo elenco di taglio",
+  "ctaBtn": "Apri Ebanist"
+ },
+ "fr": {
+  "title": "Concevoir des meubles de salle de bains : sous-vasque, armoire à miroir et colonne",
+  "desc": "Comment planifier des meubles de salle de bains qui résistent à l'humidité et à la plomberie : le siphon décide du tiroir, chant scellé, armoire à miroir avec LED, colonne haute, suspension murale.",
+  "kicker": "Guide · Salle de bains",
+  "date": "21 décembre 2026",
+  "h": "Concevoir des meubles de salle de bains : <em>vasque, miroir, colonne.</em>",
+  "lead": "La salle de bains est la pièce la plus difficile pour un menuisier : eau, tuyaux et cotes serrées. Voici comment planifier chaque pièce pour que la liste de débit connaisse déjà le siphon, l'humidité et le mur.",
+  "alt": "Meuble de salle de bains terminé, un vrai chantier Domus Renov",
+  "cap": "Un vrai chantier de salle de bains, Domus Renov.",
+  "sections": [
+   {
+    "h": "1. On part de la vasque, pas du meuble",
+    "p": "La façon de monter la vasque décide du haut du meuble. Une vasque à poser exige un dessus plein. Une vasque encastrée ou un plan avec vasque intégrée exige deux traverses à la place, pour que la cuve puisse descendre. Dans Ebanist, vous choisissez d'abord le montage de la vasque, et le meuble suit."
+   },
+   {
+    "h": "2. Le siphon décide du tiroir",
+    "p": "Un tiroir sous la vasque ne marche que s'il reste sous le siphon. Ebanist laisse 20 mm d'air sous le tuyau et arrête le tiroir là. Si le siphon ne laisse pas 90 mm pour un tiroir, ou si l'évacuation sort de la colonne du siphon, vous obtenez une erreur, pas une pièce déplacée en silence. Autres solutions : deux portes avec le siphon libre, ou une colonne pour le siphon à côté d'une colonne de tiroirs."
+   },
+   {
+    "h": "3. L'humidité : le chant scellé",
+    "p": "Sur un meuble de salle de bains, le chant est le point faible. L'option « chant scellé » pose de l'ABS sur les quatre chants des pièces exposées, seulement sur les matériaux qui reçoivent un chant, et laisse le dos tranquille. Elle est active par défaut pour les pièces de salle de bains, et un meuble ordinaire fait sans l'option reste exactement comme avant."
+   },
+   {
+    "h": "4. Armoire à miroir avec LED",
+    "p": "L'armoire murale reçoit largeur, hauteur, profondeur, étagères égales et une bande LED en haut avec interrupteur à capteur ou variateur. Le miroir argenté est une ligne de quincaillerie de la taille de chaque porte : il se commande chez le vitrier, il ne se découpe pas dans un panneau, donc confirmez la cote avec lui. La hauteur de pose se trace sur le mur, elle n'entre pas dans la liste de débit."
+   },
+   {
+    "h": "5. La colonne haute",
+    "p": "La colonne se pose sur socle ou se suspend. Elle reçoit une étagère fixe à la cote de séparation et des étagères égales au-dessus, avec portes ou tiroirs à cotes fixes. Ce qui ne tient pas est une erreur : largeur 250–600 mm, hauteur 1200–2400 mm, profondeur 200–450 mm, aucune porte de plus de 1500 mm. La fixation anti-basculement au mur est un rappel, pas une ligne de la liste de débit."
+   },
+   {
+    "h": "6. La suspension murale",
+    "p": "Les meubles de salle de bains suspendus reçoivent en 3D le dessin de la patte de suspension et du rail. Seule une partie des cotes vient de la fiche du fabricant ; le reste est marqué comme estimé. Le perçage des suspensions n'est généré que là où le dos est assez en retrait, et chaque valeur reste « non vérifiée » jusqu'à ce que vous la mesuriez sur une vraie pièce."
+   },
+   {
+    "h": "7. Ce qui est une estimation",
+    "p": "Le siphon (250 mm sous le plan), la position de l'évacuation, la profondeur de 150 mm de l'armoire à miroir et celle de 300 mm de la colonne sont des estimations, pas des données du fabricant. L'application vous avertit tant que vous ne cochez pas « mesuré sur chantier ». Mesurez d'abord la plomberie, puis confirmez les cotes."
+   }
+  ],
+  "note": {
+   "h": "Gratuit ou Pro",
+   "p": "Gratuit : un projet et tout ce qui se voit à l'écran, pièces de salle de bains comprises. Pro : impression et export (PDF, CSV, étiquettes, plans de coupe) et projets illimités."
+  },
+  "cta": "Dessinez votre prochain meuble de salle de bains et voyez sa liste de débit",
+  "ctaBtn": "Ouvrir Ebanist"
+ },
+ "rank": 1
+}

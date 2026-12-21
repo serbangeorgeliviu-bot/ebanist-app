@@ -446,6 +446,22 @@ transition:transform 1s var(--ease),box-shadow .4s,opacity 1s var(--ease);cursor
 .tt-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#111;color:#fff;transition:transform .4s var(--ease)}
 .tt-btn:hover{transform:translateY(-2px)}
 .tt-btn .tt-ico{width:18px;height:18px}
+.soc-ico{width:18px;height:18px;flex:none}
+.ig-btn{background:linear-gradient(45deg,#f09433,#dc2743 52%,#8a3ab9)}
+.fb-btn{background:#1877f2}
+.tt-btn+.tt-btn{margin-left:-4px}
+@media (max-width:700px){.soc-hd{display:none}}
+.chip-ig,.chip-fb{color:#fff;border-color:transparent}
+.chip-ig{background:linear-gradient(45deg,#f09433,#dc2743 52%,#8a3ab9)}
+.chip-fb{background:#1877f2}
+.chip-ig .soc-ico,.chip-fb .soc-ico{width:16px;height:16px}
+.chip-ig:hover,.chip-fb:hover{filter:brightness(1.08)}
+.btn-ig,.btn-fb{color:#fff}
+.btn-ig{background:linear-gradient(45deg,#f09433,#dc2743 52%,#8a3ab9)}
+.btn-fb{background:#1877f2}
+.btn-ig:hover,.btn-fb:hover{filter:brightness(1.08)}
+.btn-ig .soc-ico,.btn-fb .soc-ico{width:18px;height:18px}
+.tt-sec .cta-row{flex-wrap:wrap;gap:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;font:500 13px/1 var(--sans);text-decoration:none;border:1px solid var(--line2);background:#fff;color:var(--txt)}
 .chip-play .gp-ico{color:var(--green)}
@@ -722,6 +738,31 @@ html.xh input,html.xh textarea{cursor:text}
 .cut-promo{max-width:900px;padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(48px,7vw,96px);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 @media(max-width:820px){.cut-tool{grid-template-columns:1fr}}
 @media print{.top,.foot,.cut-form,.cut-promo,.skip{display:none!important}.cut-tool{display:block}}
+.blog-card-img{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.blog-card-img .blog-thumb{margin:0;border-radius:12px;overflow:hidden;background:var(--graphite);aspect-ratio:16/10}
+.blog-card-img .blog-thumb img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto;border-radius:0;transition:transform 1.2s var(--ease)}
+.blog-card-img:hover .blog-thumb img{transform:scale(1.04)}
+.blog-hero-img{max-width:1100px;padding-top:clamp(8px,2vw,24px)}
+.blog-hero-img picture,.blog-hero-img video{display:block;width:100%;border-radius:var(--r);overflow:hidden}
+.blog-hero-img img,.blog-hero-img video{width:100%;height:auto;display:block;border-radius:var(--r);max-height:640px;object-fit:cover;background:var(--graphite)}
+.blog-hero-img.is-vid{max-width:420px}
+.blog-hero-img figcaption{margin-top:10px;color:var(--txt3);font-size:12px}
+.blog-fig{margin:clamp(18px,3vw,34px) 0 0;grid-column:1/-1}
+.blog-fig img{width:100%;height:auto;border-radius:var(--r);display:block}
+.blog-fig figcaption{margin-top:8px;color:var(--txt3);font-size:12px}
+.btease-sec{padding-block:clamp(56px,8vw,110px)}
+.btease{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:clamp(24px,3vw,44px)}
+.btease-card{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:var(--r);background:var(--paper);overflow:hidden;text-decoration:none;color:inherit;transition:border-color .2s,transform .5s var(--ease)}
+.btease-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.btease-card .blog-thumb{margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--graphite)}
+.btease-card .blog-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.btease-card:hover .blog-thumb img{transform:scale(1.05)}
+.btease-card>div{padding:clamp(16px,2vw,24px)}
+.btease-card .mono{color:var(--txt3);font-size:12px}
+.btease-card h3{font:400 clamp(1.25rem,1.9vw,1.6rem)/1.15 var(--serif,inherit);margin-top:8px}
+.btease-card p:not(.mono){color:var(--txt2);margin-top:10px;font-size:15px}
+.btease-all{margin-top:clamp(18px,2.5vw,30px)}
+@media (max-width:900px){.btease{grid-template-columns:1fr}.blog-card-img{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cut list software for cabinet makers: what to look for","description":"What a good cut list tool must do for cabinet makers: finished vs cutting sizes, edge banding, offcuts, labels. A free way to start, on phone or PC.","inLanguage":"en","url":"https://ebanist.com/blog/cut-list-software/","image":"https://ebanist.com/site/og/blog-whats-new.jpg","datePublished":"2026-11-25","dateModified":"2026-11-25","author":{"@type":"Organization","name":"Domus Renov SRL"},"publisher":{"@type":"Organization","name":"Domus Renov SRL","email":"info@ebanist.com"},"mainEntityOfPage":"https://ebanist.com/blog/cut-list-software/"}</script>
 <script data-goatcounter="https://ebanist.goatcounter.com/count" data-goatcounter-settings='{"allow_local":false}' async src="/site/js/count.js"></script>
@@ -818,6 +859,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
     </header>
 
 
+    
     <section class="wrap blog-body">
       <div class="blog-item"><span class="mono">01</span><div><h2 class="case-h2">1. Finished size and cutting size are different numbers</h2><p>The drawing says a side panel is 720 mm high. The saw may need a different number, because edge banding takes thickness off the part. A good tool keeps the finished size as the truth and shows the cutting size next to it, never instead of it. In Ebanist the list always carries the finished size; the option “cutting size minus edge banding” adds the second number beside it, in the list, the PDF and the cutting plan.</p></div></div>
       <div class="blog-item"><span class="mono">02</span><div><h2 class="case-h2">2. Every part carries its material, edges and quantity</h2><p>A line that only says 600 × 300 is not enough. You need the material (and so the thickness), which edges are banded, and how many pieces. Ebanist reads the thickness from the material you chose for each role, so there is no hidden default thickness that silently goes wrong. The Egger decor catalogue is built in, and you can add your own materials.</p></div></div>
@@ -857,6 +899,8 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
       <a href="/rambursare.html">Refunds</a>
       <a href="mailto:info@ebanist.com">info@ebanist.com</a>
       <a href="https://www.tiktok.com/@ebanist.app" rel="noopener" target="_blank">TikTok @ebanist.app</a>
+      <a href="https://www.instagram.com/ebanistapp/" rel="noopener" target="_blank">Instagram @ebanistapp</a>
+      <a href="https://www.facebook.com/profile.php?id=1338321806034355" rel="noopener" target="_blank">Facebook</a>
     </nav>
     <nav class="langs langs-foot" aria-label="Language"><a href="/blog/cut-list-software/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/ro/blog/cut-list-software/" hreflang="ro" lang="ro">RO</a></nav>
   </div>

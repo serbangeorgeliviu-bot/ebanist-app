@@ -1,0 +1,181 @@
+{
+ "date": "2026-12-21",
+ "langs": [
+  "en",
+  "ro",
+  "it",
+  "fr"
+ ],
+ "cover": "/site/img/3d-closed-1200",
+ "coverW": 1200,
+ "coverH": 872,
+ "en": {
+  "title": "Design furniture from a photo with the AI you already use",
+  "desc": "Turn a photo of a room into a furniture project with ChatGPT, Claude or Gemini: you give the size, Ebanist writes the request and checks the answer. No server, no extra cost.",
+  "kicker": "Guide · From a photo",
+  "date": "21 December 2026",
+  "h": "Design furniture from a photo, <em>with your own AI.</em>",
+  "lead": "If you already pay for ChatGPT, Claude or Gemini, you do not need another AI key to get a first layout from a photo. Ebanist does the part the chatbots get wrong: sizes, materials and what actually fits.",
+  "alt": "Ebanist 3D view of a closed wardrobe",
+  "cap": "The 3D view of a unit built from the checked answer.",
+  "sections": [
+   {
+    "h": "1. Give three numbers",
+    "p": "On the Projects screen, press “From a photo” and type the width, height and depth of the space. These are the only numbers that come from you, not from the AI: they come from your tape measure."
+   },
+   {
+    "h": "2. Ebanist writes the request",
+    "p": "The app composes a precise request for the AI: the schema it understands, the material ids from its catalogue and the placement rules. You copy it with one button."
+   },
+   {
+    "h": "3. Give it to your AI, with the photo",
+    "p": "Paste the request into ChatGPT, Claude or Gemini and attach the photo. The photo goes to the assistant you chose, not to us: there is no call to our server and no cost on our side."
+   },
+   {
+    "h": "4. Paste the answer back",
+    "p": "The answer goes through the same gate as the built-in assistant. An unknown field, a wrong value or a number out of range is removed with a warning. Units must fit the wall and the ceiling, and two units may not occupy the same volume: that is an error, not a part quietly moved."
+   },
+   {
+    "h": "5. Send the errors back if there are any",
+    "p": "If something is wrong, “Copy errors for the AI” gives you ready-to-paste text. The chatbot sends a corrected version, and you paste again. Checking is free."
+   },
+   {
+    "h": "6. Build it into a project",
+    "p": "“Build in the project” creates a project with the units generated and placed on the wall, with the cut list, hardware and quote of every real Ebanist project. Treat the layout as a draft: measure the room before you cut anything."
+   }
+  ],
+  "note": {
+   "h": "Free or Pro",
+   "p": "Free: writing the request and checking the answer. Pro: “Build in the project”, which creates the project. It works the same way on Android."
+  },
+  "cta": "Try it with a photo of your next job",
+  "ctaBtn": "Open Ebanist"
+ },
+ "ro": {
+  "title": "Proiectează mobilă dintr-o poză, cu AI-ul pe care îl folosești deja",
+  "desc": "Transformi poza unei camere într-un proiect de mobilă cu ChatGPT, Claude sau Gemini: tu dai cotele, Ebanist scrie cererea și verifică răspunsul. Fără server, fără cost în plus.",
+  "kicker": "Ghid · Dintr-o poză",
+  "date": "21 decembrie 2026",
+  "h": "Proiectează mobilă dintr-o poză, <em>cu AI-ul tău.</em>",
+  "lead": "Dacă plătești deja ChatGPT, Claude sau Gemini, nu ai nevoie de altă cheie AI ca să obții un prim desen dintr-o poză. Ebanist face partea la care chatboții greșesc: cotele, materialele și ce încape cu adevărat.",
+  "alt": "Vedere 3D a unui dulap închis în Ebanist",
+  "cap": "Vederea 3D a unui corp construit din răspunsul verificat.",
+  "sections": [
+   {
+    "h": "1. Dai trei numere",
+    "p": "Pe ecranul Proiecte apeși „Dintr-o poză” și scrii lățimea, înălțimea și adâncimea spațiului. Sunt singurele numere care vin de la tine, nu de la AI: vin de la ruleta ta."
+   },
+   {
+    "h": "2. Ebanist scrie cererea",
+    "p": "Aplicația compune pentru AI o cerere precisă: schema pe care o înțelege, idurile materialelor din catalogul ei și regulile de plasare. O copiezi cu un singur buton."
+   },
+   {
+    "h": "3. O dai AI-ului tău, cu poza",
+    "p": "Lipești cererea în ChatGPT, Claude sau Gemini și atașezi poza. Poza ajunge la asistentul ales de tine, nu la noi: nu există apel către serverul nostru și nici cost din partea noastră."
+   },
+   {
+    "h": "4. Lipești răspunsul înapoi",
+    "p": "Răspunsul trece prin aceeași poartă ca asistentul din aplicație. Un câmp necunoscut, o valoare greșită sau un număr în afara intervalului sunt scoase, cu avertisment. Corpurile trebuie să încapă pe perete și sub tavan, iar două corpuri nu au voie să ocupe același volum: e eroare, nu o piesă mutată pe tăcute."
+   },
+   {
+    "h": "5. Trimiți înapoi erorile, dacă sunt",
+    "p": "Dacă ceva nu e în regulă, „Copiază erorile pentru AI” îți dă text gata de lipit. Chatbotul trimite o variantă corectată, iar tu lipești din nou. Verificarea e gratuită."
+   },
+   {
+    "h": "6. Construiești în proiect",
+    "p": "„Construiește în proiect” creează un proiect cu corpurile generate și plasate pe perete, cu lista de debitare, feroneria și devizul oricărui proiect Ebanist real. Consideră desenul o schiță: măsoară camera înainte să tai ceva."
+   }
+  ],
+  "note": {
+   "h": "Gratuit sau Pro",
+   "p": "Gratuit: scrierea cererii și verificarea răspunsului. Pro: „Construiește în proiect”, care creează proiectul. Merge la fel pe Android."
+  },
+  "cta": "Încearcă cu poza următoarei lucrări",
+  "ctaBtn": "Deschide Ebanist"
+ },
+ "it": {
+  "title": "Progetta mobili da una foto con l'AI che usi già",
+  "desc": "Trasforma la foto di una stanza in un progetto di mobili con ChatGPT, Claude o Gemini: tu dai le misure, Ebanist scrive la richiesta e controlla la risposta. Nessun server, nessun costo in più.",
+  "kicker": "Guida · Da una foto",
+  "date": "21 dicembre 2026",
+  "h": "Progetta mobili da una foto, <em>con la tua AI.</em>",
+  "lead": "Se paghi già ChatGPT, Claude o Gemini, non ti serve un'altra chiave AI per ottenere una prima bozza da una foto. Ebanist fa la parte in cui i chatbot sbagliano: misure, materiali e cosa ci sta davvero.",
+  "alt": "Vista 3D di un armadio chiuso in Ebanist",
+  "cap": "La vista 3D di un mobile costruito dalla risposta verificata.",
+  "sections": [
+   {
+    "h": "1. Dai tre numeri",
+    "p": "Nella schermata Progetti premi «Da una foto» e scrivi larghezza, altezza e profondità dello spazio. Sono gli unici numeri che vengono da te e non dall'AI: vengono dal tuo metro."
+   },
+   {
+    "h": "2. Ebanist scrive la richiesta",
+    "p": "L'app compone per l'AI una richiesta precisa: lo schema che capisce, gli id dei materiali del suo catalogo e le regole di posa. La copi con un solo pulsante."
+   },
+   {
+    "h": "3. La dai alla tua AI, con la foto",
+    "p": "Incolli la richiesta in ChatGPT, Claude o Gemini e allegi la foto. La foto arriva all'assistente che hai scelto, non a noi: non c'è nessuna chiamata al nostro server e nessun costo da parte nostra."
+   },
+   {
+    "h": "4. Incolli la risposta",
+    "p": "La risposta passa dallo stesso controllo dell'assistente integrato. Un campo sconosciuto, un valore sbagliato o un numero fuori intervallo vengono tolti, con un avviso. I mobili devono stare nella parete e sotto il soffitto e due mobili non possono occupare lo stesso volume: è un errore, non un pezzo spostato in silenzio."
+   },
+   {
+    "h": "5. Rimandi gli errori, se ci sono",
+    "p": "Se qualcosa non va, «Copia gli errori per l'AI» ti dà un testo pronto da incollare. Il chatbot invia una versione corretta e tu incolli di nuovo. Il controllo è gratuito."
+   },
+   {
+    "h": "6. Costruisci nel progetto",
+    "p": "«Costruisci nel progetto» crea un progetto con i mobili generati e posizionati sulla parete, con elenco di taglio, ferramenta e preventivo di ogni progetto Ebanist reale. Considera il disegno una bozza: misura la stanza prima di tagliare qualcosa."
+   }
+  ],
+  "note": {
+   "h": "Gratuito o Pro",
+   "p": "Gratuito: scrivere la richiesta e controllare la risposta. Pro: «Costruisci nel progetto», che crea il progetto. Funziona allo stesso modo su Android."
+  },
+  "cta": "Provalo con la foto del tuo prossimo lavoro",
+  "ctaBtn": "Apri Ebanist"
+ },
+ "fr": {
+  "title": "Concevoir des meubles à partir d'une photo avec l'IA que vous utilisez déjà",
+  "desc": "Transformez la photo d'une pièce en projet de meubles avec ChatGPT, Claude ou Gemini : vous donnez les cotes, Ebanist rédige la demande et vérifie la réponse. Sans serveur, sans coût en plus.",
+  "kicker": "Guide · À partir d'une photo",
+  "date": "21 décembre 2026",
+  "h": "Concevoir des meubles à partir d'une photo, <em>avec votre IA.</em>",
+  "lead": "Si vous payez déjà ChatGPT, Claude ou Gemini, vous n'avez pas besoin d'une autre clé d'IA pour obtenir une première ébauche à partir d'une photo. Ebanist fait la partie où les chatbots se trompent : cotes, matériaux et ce qui tient vraiment.",
+  "alt": "Vue 3D d'une armoire fermée dans Ebanist",
+  "cap": "La vue 3D d'un meuble construit à partir de la réponse vérifiée.",
+  "sections": [
+   {
+    "h": "1. Vous donnez trois nombres",
+    "p": "Sur l'écran Projets, appuyez sur « À partir d'une photo » et saisissez la largeur, la hauteur et la profondeur de l'espace. Ce sont les seuls nombres qui viennent de vous et non de l'IA : ils viennent de votre mètre."
+   },
+   {
+    "h": "2. Ebanist rédige la demande",
+    "p": "L'application compose pour l'IA une demande précise : le schéma qu'elle comprend, les identifiants des matériaux de son catalogue et les règles de placement. Vous la copiez d'un seul bouton."
+   },
+   {
+    "h": "3. Vous la donnez à votre IA, avec la photo",
+    "p": "Collez la demande dans ChatGPT, Claude ou Gemini et joignez la photo. La photo va à l'assistant que vous avez choisi, pas chez nous : aucun appel à notre serveur et aucun coût de notre côté."
+   },
+   {
+    "h": "4. Vous collez la réponse",
+    "p": "La réponse passe le même contrôle que l'assistant intégré. Un champ inconnu, une valeur erronée ou un nombre hors limites est retiré, avec un avertissement. Les éléments doivent tenir sur le mur et sous le plafond, et deux éléments ne peuvent pas occuper le même volume : c'est une erreur, pas une pièce déplacée en silence."
+   },
+   {
+    "h": "5. Vous renvoyez les erreurs, s'il y en a",
+    "p": "Si quelque chose ne va pas, « Copier les erreurs pour l'IA » vous donne un texte prêt à coller. Le chatbot renvoie une version corrigée et vous collez à nouveau. La vérification est gratuite."
+   },
+   {
+    "h": "6. Vous construisez dans le projet",
+    "p": "« Construire dans le projet » crée un projet avec les éléments générés et placés sur le mur, avec la liste de débit, la quincaillerie et le devis de tout projet Ebanist réel. Considérez le dessin comme une ébauche : mesurez la pièce avant de couper quoi que ce soit."
+   }
+  ],
+  "note": {
+   "h": "Gratuit ou Pro",
+   "p": "Gratuit : rédiger la demande et vérifier la réponse. Pro : « Construire dans le projet », qui crée le projet. Cela fonctionne de la même façon sur Android."
+  },
+  "cta": "Essayez avec la photo de votre prochain chantier",
+  "ctaBtn": "Ouvrir Ebanist"
+ },
+ "rank": 2
+}
