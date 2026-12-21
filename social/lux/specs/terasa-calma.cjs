@@ -10,19 +10,19 @@ module.exports = function () {
   const at = (from, lift) => ({ wall: "w1", from, lift });
   return {
     id: "terasa-calma", names: { ro: "Lounge terasă — Calma Materica", it: "Lounge terrazza — Calma Materica", en: "Terrace lounge — Calma Materica" },
-    name: "Terasa Calma Materica",
+    name: "Terrace Calma Materica",
     survey: { walls: [{ id: "w1", len: 4800, angle: 90, bow: null }, { id: "w2", len: 3500, angle: 90, bow: null }, { id: "w3", len: 4800, angle: 90, bow: null }, { id: "w4", len: 3500, angle: 90, bow: null }], heights: [2800, 2800, 2800, 2800], obstacles: [] },
     settings: { matBody: NUC, matFront: OAK, matBack: NUC },
     floorTone: 12822137,
     defaults: D,
     bodies: [
-      { cfg: Object.assign({ name: "T01 Bufet 1", L: 1100, H: 650, P: 600, plinth: 100, doors: 2, drawers: 2, led: "top", ledSw: "hidden" }, dr), at: at(0) },
-      { cfg: Object.assign({ name: "T02 Bufet 2", L: 1100, H: 650, P: 600, plinth: 100, doors: 2, drawers: 1 }, dr), at: at(1100) },
-      { cfg: { name: "S01 Bancă 1", L: 1000, H: 450, P: 650, plinth: 100, doors: 1, shelves: 0, cushion: 1 }, at: at(2200) },
-      { cfg: { name: "S02 Bancă 2", L: 1000, H: 450, P: 650, plinth: 100, doors: 1, shelves: 0, cushion: 1 }, at: at(3200) },
-      { cfg: { name: "P01 Jardinieră", L: 600, H: 900, P: 600, plinth: 100, shelves: 0, matFront: SAND }, at: at(4200) },
-      { cfg: { name: "R01 Raft flotant", L: 2200, H: 60, P: 320, support: "sospeso", matBody: NUC, matFront: NUC, led: "top", ledSw: "hidden" }, at: at(0, 1500) }
+      { cfg: Object.assign({ name: "T01 Sideboard 1", L: 1100, H: 650, P: 600, plinth: 100, doors: 2, drawers: 2, led: "top", ledSw: "hidden" }, dr), at: at(0) },
+      { cfg: Object.assign({ name: "T02 Sideboard 2", L: 1100, H: 650, P: 600, plinth: 100, doors: 2, drawers: 1 }, dr), at: at(1100) },
+      { cfg: { name: "S01 Bench 1", L: 1000, H: 450, P: 650, plinth: 100, doors: 1, shelves: 0, cushion: 1 }, at: at(2200) },
+      { cfg: { name: "S02 Bench 2", L: 1000, H: 450, P: 650, plinth: 100, doors: 1, shelves: 0, cushion: 1 }, at: at(3200) },
+      { cfg: { name: "P01 Planter", L: 600, H: 900, P: 600, plinth: 100, shelves: 0, matFront: SAND }, at: at(4200) },
+      { cfg: { name: "R01 Floating shelf", L: 2200, H: 60, P: 320, support: "sospeso", matBody: NUC, matFront: NUC, led: "top", ledSw: "hidden" }, at: at(0, 1500) }
     ],
-    worktops: [{ name: "Blat bufet", mods: ["T01 Bufet 1", "T02 Bufet 2"], mat: "blat_quartz_20" }]
+    worktops: [{ name: "Sideboard worktop", mods: ["T01 Bufet 1", "T02 Bufet 2"], mat: "blat_quartz_20" }]
   };
 };

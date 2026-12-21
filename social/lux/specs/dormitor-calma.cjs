@@ -10,7 +10,7 @@ module.exports = function () {
   const w = (n, extra, from) => ({ cfg: Object.assign({ name: n, L: 900, H: 2600, P: 600, plinth: 100, doors: 2 }, extra), at: { wall: "w1", from } });
   return {
     id: "dormitor-calma", names: { ro: "Dormitor matrimonial — Calma Materica", it: "Camera matrimoniale — Calma Materica", en: "Master bedroom — Calma Materica" },
-    name: "Dormitor Calma Materica",
+    name: "Bedroom Calma Materica",
     survey: { walls: [{ id: "w1", len: 3600, angle: 90, bow: null }, { id: "w2", len: 4600, angle: 90, bow: null }, { id: "w3", len: 3600, angle: 90, bow: null }, { id: "w4", len: 4600, angle: 90, bow: null }], heights: [2800, 2800, 2800, 2800], obstacles: [] },
     settings: { matBody: NUC, matFront: OAK, matBack: NUC },
     floorTone: 12822137,
@@ -20,10 +20,10 @@ module.exports = function () {
       w("W02 Dulap 2", Object.assign({ shelves: 3, drawers: 3 }, dr), 900),
       w("W03 Dulap 3", { shelves: 4, matFront: SAND }, 1800),
       w("W04 Dulap 4", Object.assign({ shelves: 2, hang: 1, drawers: 2 }, dr), 2700),
-      { cfg: Object.assign({ name: "N01 Noptieră stânga", L: 600, H: 240, P: 480, support: "sospeso", drawers: 1, handles: "gola", top: "plin" }, dr), at: { wall: "w3", from: 300, lift: 280 } },
-      { cfg: Object.assign({ name: "N02 Noptieră dreapta", L: 600, H: 240, P: 480, support: "sospeso", drawers: 1, handles: "gola", top: "plin" }, dr), at: { wall: "w3", from: 2700, lift: 280 } },
-      { cfg: { name: "B01 Pat king", type: "letto", L: 1800, L2: 900, H: 1150, P: 2200, plinth: 0, matBody: NUC, matFront: OAK }, at: { wall: "w3", from: 900 } },
-      { cfg: { name: "Z01 Bancă dressing", L: 1500, H: 420, P: 420, plinth: 100, doors: 2, shelves: 0, cushion: 1, matFront: SAND }, at: { wall: "w2", from: 1500 } }
+      { cfg: Object.assign({ name: "N01 Nightstand left", L: 600, H: 240, P: 480, support: "sospeso", drawers: 1, handles: "gola", top: "plin" }, dr), at: { wall: "w3", from: 300, lift: 280 } },
+      { cfg: Object.assign({ name: "N02 Nightstand right", L: 600, H: 240, P: 480, support: "sospeso", drawers: 1, handles: "gola", top: "plin" }, dr), at: { wall: "w3", from: 2700, lift: 280 } },
+      { cfg: { name: "B01 King bed", type: "letto", L: 1800, L2: 900, H: 1150, P: 2200, plinth: 0, matBody: NUC, matFront: OAK }, at: { wall: "w3", from: 900 } },
+      { cfg: { name: "Z01 Dressing bench", L: 1500, H: 420, P: 420, plinth: 100, doors: 2, shelves: 0, cushion: 1, matFront: SAND }, at: { wall: "w2", from: 1500 } }
     ],
     worktops: []
   };

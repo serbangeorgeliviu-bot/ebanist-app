@@ -10,7 +10,7 @@ module.exports = function () {
   const mirror = (n, from) => ({ cfg: { name: n, L: 800, H: 850, P: 180, doors: 1, shelves: 2, mirror: 1, led: "top", ledSw: "door" }, at: { wall: "w1", from, lift: 1200 } });
   return {
     id: "baie-calma", names: { ro: "Baie matrimonială — Calma Materica", it: "Bagno padronale — Calma Materica", en: "Master bathroom — Calma Materica" },
-    name: "Baie Calma Materica",
+    name: "Bathroom Calma Materica",
     survey: { walls: [{ id: "w1", len: 3400, angle: 90, bow: null }, { id: "w2", len: 3000, angle: 90, bow: null }, { id: "w3", len: 3400, angle: 90, bow: null }, { id: "w4", len: 3000, angle: 90, bow: null }], heights: [2700, 2700, 2700, 2700], obstacles: [] },
     settings: { matBody: NUC, matFront: SAND, matBack: NUC },
     floorTone: 12822137,
@@ -18,7 +18,7 @@ module.exports = function () {
     bodies: [
       vanity("B01 Mască stânga", 0), vanity("B02 Mască centru", 800), vanity("B03 Mască dreapta", 1600),
       mirror("M01 Oglindă 1", 0), mirror("M02 Oglindă 2", 800), mirror("M03 Oglindă 3", 1600),
-      { cfg: { name: "L01 Coloană lenjerie", L: 600, H: 2400, P: 400, support: "zoccolo", plinth: 100, doors: 2, shelves: 4, shelfType: "mobile", matFront: SAND }, at: { wall: "w1", from: 2700 } }
+      { cfg: { name: "L01 Column lenjerie", L: 600, H: 2400, P: 400, support: "zoccolo", plinth: 100, doors: 2, shelves: 4, shelfType: "mobile", matFront: SAND }, at: { wall: "w1", from: 2700 } }
     ],
     worktops: []
   };

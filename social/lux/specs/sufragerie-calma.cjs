@@ -10,7 +10,7 @@ module.exports = function () {
   const dr = { drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, top: "plin" };
   return {
     id: "sufragerie-calma", names: { ro: "Sufragerie — Calma Materica", it: "Sala da pranzo — Calma Materica", en: "Dining room — Calma Materica" },
-    name: "Sufragerie Calma Materica",
+    name: "Dining Calma Materica",
     survey: { walls: [{ id: "w1", len: 4800, angle: 90, bow: null }, { id: "w2", len: 4200, angle: 90, bow: null }, { id: "w3", len: 4800, angle: 90, bow: null }, { id: "w4", len: 4200, angle: 90, bow: null }], heights: [2700, 2700, 2700, 2700], obstacles: [] },
     settings: { matBody: NUC, matFront: OAK, matBack: NUC },
     floorTone: 12822137,
@@ -20,7 +20,7 @@ module.exports = function () {
       buf("B01 Bufet 1", dr, 800), buf("B02 Bufet 2", dr, 1600), buf("B03 Bufet 3", dr, 2400),
       buf("B04 Bufet vin", { doors: 1, shelves: 0, wineCols: 5, wineRows: 3, top: "plin" }, 3200),
       vit("V02 Vitrină dreapta", 4000),
-      { cfg: { name: "M1 Masă dining", type: "tavolo", L: 2600, L2: 1100, H: 750, P: 1100, plinth: 0, back: 0, matBody: OAK, tableR: 150, legShape: "fluted", legD: 90 }, at: { wall: "w1", from: 1100, off: 1800 } }
+      { cfg: { name: "M1 Dining table", type: "tavolo", L: 2600, L2: 1100, H: 750, P: 1100, plinth: 0, back: 0, matBody: OAK, tableR: 150, legShape: "fluted", legD: 90 }, at: { wall: "w1", from: 1100, off: 1800 } }
     ],
     worktops: []
   };

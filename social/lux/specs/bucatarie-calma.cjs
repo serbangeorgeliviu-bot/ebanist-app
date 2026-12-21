@@ -9,7 +9,7 @@ module.exports = function () {
   const isl = (n, L, from) => ({ cfg: { name: n, L, H: 850, P: 600, plinth: 120, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, top: "plin", matFront: OAK }, at: { wall: "w1", from, off: 1500 } });
   return {
     id: "bucatarie-calma", names: { ro: "Bucătărie cu insulă — Calma Materica", it: "Cucina con isola — Calma Materica", en: "Kitchen with island — Calma Materica" },
-    name: "Bucătărie Calma Materica",
+    name: "Kitchen Calma Materica",
     survey: { walls: [{ id: "w1", len: 4800, angle: 90, bow: null }, { id: "w2", len: 4200, angle: 90, bow: null }, { id: "w3", len: 4800, angle: 90, bow: null }, { id: "w4", len: 4200, angle: 90, bow: null }], heights: [2700, 2700, 2700, 2700], obstacles: [] },
     settings: { matBody: NUC, matFront: SAND, matBack: NUC },
     floorTone: 12822137,
@@ -26,6 +26,6 @@ module.exports = function () {
       isl("I03 Insulă capăt", 1067, 3133)
     ],
     /* blat insulă: travertinul de 50 mm nu e în catalogul de blaturi (nu există piatră) → cuarț 20 mm ca stand-in; cascadă pe ambele capete + surplus 300 pentru scaune */
-    worktops: [{ name: "Blat insulă", mods: ["I01 Insulă chiuvetă", "I02 Insulă mijloc", "I03 Insulă capăt"], mat: "blat_quartz_20", waterfall: "both", overhang: 300 }]
+    worktops: [{ name: "Island worktop", mods: ["I01 Insulă chiuvetă", "I02 Insulă mijloc", "I03 Insulă capăt"], mat: "blat_quartz_20", waterfall: "both", overhang: 300 }]
   };
 };

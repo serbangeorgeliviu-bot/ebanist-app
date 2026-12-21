@@ -22,21 +22,21 @@ module.exports = function (i) {
     defaults: D,
     bodies: [
       /* coloană înaltă, sertare jos + ușă sus, LED */
-      { cfg: { name: "A1 Coloană", L: 400, H: 2200, P: 380, support: "zoccolo", plinth: 80, doors: 1, shelves: 4, drawers: 0, led: "top", ledSw: "hidden" }, at: { wall: "w1", from: 120 } },
+      { cfg: { name: "A1 Column", L: 400, H: 2200, P: 380, support: "zoccolo", plinth: 80, doors: 1, shelves: 4, drawers: 0, led: "top", ledSw: "hidden" }, at: { wall: "w1", from: 120 } },
       /* lambriu canelat în decorul-accent, în spatele consolei */
-      { cfg: { name: "A2 Lambriu", type: "lambriu", L: 2300, H: 1500, P: 34, matBody: P.acc, matBack: P.body, lamW: 40, lamGap: 20, lamDir: "v", back: 1, support: "zoccolo" }, at: { wall: "w1", from: 780, lift: 950 } },
+      { cfg: { name: "A2 Panelling", type: "lambriu", L: 2300, H: 1500, P: 34, matBody: P.acc, matBack: P.body, lamW: 40, lamGap: 20, lamDir: "v", back: 1, support: "zoccolo" }, at: { wall: "w1", from: 780, lift: 950 } },
       /* consola dublă suspendată: 2 sertare Legrabox soft-close (TIP-ON), blat plin */
-      { cfg: { name: "A3 Consolă dublă", L: 1800, H: 520, P: 500, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, top: "plin" }, at: { wall: "w1", off: 40, from: 650, lift: SUS } },
+      { cfg: { name: "A3 Double console", L: 1800, H: 520, P: 500, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, top: "plin" }, at: { wall: "w1", off: 40, from: 650, lift: SUS } },
       /* două dulapuri cu oglindă și LED, suspendate deasupra */
-      { cfg: { name: "A4 Oglindă stânga", L: 800, H: 800, P: 150, doors: 1, shelves: 1, mirror: 1, led: "top", ledSw: "door" }, at: { wall: "w1", off: 40, from: 780, lift: 1300 } },
-      { cfg: { name: "A5 Oglindă dreapta", L: 800, H: 800, P: 150, doors: 1, shelves: 1, mirror: 1, led: "top", ledSw: "door" }, at: { wall: "w1", off: 40, from: 1660, lift: 1300 } },
+      { cfg: { name: "A4 Mirror left", L: 800, H: 800, P: 150, doors: 1, shelves: 1, mirror: 1, led: "top", ledSw: "door" }, at: { wall: "w1", off: 40, from: 780, lift: 1300 } },
+      { cfg: { name: "A5 Mirror dreapta", L: 800, H: 800, P: 150, doors: 1, shelves: 1, mirror: 1, led: "top", ledSw: "door" }, at: { wall: "w1", off: 40, from: 1660, lift: 1300 } },
       /* raft luminos deasupra oglinzilor */
-      { cfg: { name: "A6 Raft luminos", L: 1700, H: 160, P: 200, shelves: 0, led: "top", ledSw: "hidden", matBody: P.acc, matFront: P.acc, matBack: P.acc }, at: { wall: "w1", off: 40, from: 780, lift: 2200 } },
+      { cfg: { name: "A6 Lit shelf", L: 1700, H: 160, P: 200, shelves: 0, led: "top", ledSw: "hidden", matBody: P.acc, matFront: P.acc, matBack: P.acc }, at: { wall: "w1", off: 40, from: 780, lift: 2200 } },
       /* turn deschis cu LED pentru prosoape și parfumuri */
-      { cfg: { name: "A7 Turn deschis", L: 350, H: 2200, P: 350, support: "zoccolo", plinth: 80, shelves: 6, led: "top", ledSw: "hidden", matBody: P.acc, matBack: P.acc }, at: { wall: "w1", from: 3300 } },
+      { cfg: { name: "A7 Open tower", L: 350, H: 2200, P: 350, support: "zoccolo", plinth: 80, shelves: 6, led: "top", ledSw: "hidden", matBody: P.acc, matBack: P.acc }, at: { wall: "w1", from: 3300 } },
       /* peretele lateral: dulap jos cu 3 sertare, oglindă înaltă */
-      { cfg: { name: "B1 Comodă", L: 1200, H: 650, P: 520, drawers: 3, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" } }, at: { wall: "w2", from: 800, lift: SUS } },
-      { cfg: { name: "B2 Oglindă înaltă", L: 600, H: 1000, P: 150, doors: 1, shelves: 2, mirror: 1, led: "top", ledSw: "door" }, at: { wall: "w2", from: 1100, lift: 1100 } }
+      { cfg: { name: "B1 Dresser", L: 1200, H: 650, P: 520, drawers: 3, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" } }, at: { wall: "w2", from: 800, lift: SUS } },
+      { cfg: { name: "B2 Tall mirror", L: 600, H: 1000, P: 150, doors: 1, shelves: 2, mirror: 1, led: "top", ledSw: "door" }, at: { wall: "w2", from: 1100, lift: 1100 } }
     ],
     worktops: []
   };

@@ -22,8 +22,8 @@ module.exports = function () {
       w("B02 Bar frigider", 867, Object.assign({ doors: 2, shelves: 2, drawers: 1 }, dr), 1666),
       w("B03 Bar accesorii", 867, Object.assign({ doors: 2, shelves: 2, drawers: 2, matFront: OAK }, dr), 2533),
       w("W02 Vitrină vinuri 2", 800, wine, 3400),
-      { cfg: { name: "I01 Tejghea bar", L: 2600, H: 1050, P: 700, plinth: 120, drawers: 3, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, top: "plin", matFront: OAK }, at: { wall: "w1", from: 800, off: 1800 } }
+      { cfg: { name: "I01 Bar counter", L: 2600, H: 1050, P: 700, plinth: 120, drawers: 3, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, top: "plin", matFront: OAK }, at: { wall: "w1", from: 800, off: 1800 } }
     ],
-    worktops: [{ name: "Blat tejghea", mods: ["I01 Tejghea bar"], mat: "blat_quartz_20", waterfall: "both", overhang: 300 }]
+    worktops: [{ name: "Counter worktop", mods: ["I01 Tejghea bar"], mat: "blat_quartz_20", waterfall: "both", overhang: 300 }]
   };
 };

@@ -29,9 +29,9 @@ module.exports = function () {
       lowD("D03 Dulap dreapta", 1000, 5200), upD("D04 Dulap dreapta sus", 1000, 5200)
     ],
     worktops: [
-      { name: "Blat 1", mods: ["B01 Bază 1", "B02 Bază 2"], mat: "blat_quartz_20" },
-      { name: "Blat 2", mods: ["B03 Bază 3", "B04 Bază 4"], mat: "blat_quartz_20" },
-      { name: "Blat 3", mods: ["B05 Bază 5", "B06 Bază 6"], mat: "blat_quartz_20" }
+      { name: "Worktop 1", mods: ["B01 Bază 1", "B02 Bază 2"], mat: "blat_quartz_20" },
+      { name: "Worktop 2", mods: ["B03 Bază 3", "B04 Bază 4"], mat: "blat_quartz_20" },
+      { name: "Worktop 3", mods: ["B05 Bază 5", "B06 Bază 6"], mat: "blat_quartz_20" }
     ]
   };
 };

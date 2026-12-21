@@ -24,11 +24,11 @@ module.exports = function () {
       wall("C05 Umerașe", { doors: 2, hang: 1, shelves: 2, matFront: OAK }, 3200),
       wall("C06 Pantaloni", { doors: 2, shelves: 4, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", matFront: OAK }, 4000),
       /* zona de pantofi 1200 × 2700 × 380: două module deschise de 600 (poliță înclinată nu există în aplicație → rafturi drepte) */
-      { cfg: { name: "S1 Pantofi 1", L: 600, H: 2600, P: 380, plinth: 100, shelves: 9, shelfTilt: 15, matFront: OAK }, at: { wall: "w3", from: 0 } },
-      { cfg: { name: "S2 Pantofi 2", L: 600, H: 2600, P: 380, plinth: 100, shelves: 9, shelfTilt: 15, matFront: OAK }, at: { wall: "w3", from: 600 } },
+      { cfg: { name: "S1 Shoes 1", L: 600, H: 2600, P: 380, plinth: 100, shelves: 9, shelfTilt: 15, matFront: OAK }, at: { wall: "w3", from: 0 } },
+      { cfg: { name: "S2 Shoes 2", L: 600, H: 2600, P: 380, plinth: 100, shelves: 9, shelfTilt: 15, matFront: OAK }, at: { wall: "w3", from: 600 } },
       /* insula: 2 × 900 × 650 (735 + soclu retras 120), push-to-open: adâncime ≥ 520 */
-      { cfg: { name: "I01 Insulă sertare", L: 900, H: 855, P: 650, plinth: 120, drawers: 3, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, top: "plin", matFront: OAK }, at: { wall: "w1", from: 1500, off: 1500 } },
-      { cfg: { name: "I02 Insulă bijuterii", L: 900, H: 855, P: 650, plinth: 120, drawers: 3, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, top: "plin", matFront: OAK }, at: { wall: "w1", from: 2400, off: 1500 } }
+      { cfg: { name: "I01 Drawer island", L: 900, H: 855, P: 650, plinth: 120, drawers: 3, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, top: "plin", matFront: OAK }, at: { wall: "w1", from: 1500, off: 1500 } },
+      { cfg: { name: "I02 Jewelry island", L: 900, H: 855, P: 650, plinth: 120, drawers: 3, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, top: "plin", matFront: OAK }, at: { wall: "w1", from: 2400, off: 1500 } }
     ],
     worktops: []
   };
