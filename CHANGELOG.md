@@ -3,6 +3,13 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.179.0 — 21 decembrie 2026
+
+**Numerele pieselor în vederea 3D, D-273.** Butonul nou «Numere piese» din bara vizorului 3D desenează pe fiecare piesă numărul din lista de piese, foaia de montaj și etichete (cerc verde, ca pe foaia A3). Numerele sunt copiii grupului piesei: urmează «Vedere explodată», ușile și sertarele deschise, iar cutiile sertarelor poartă numărul frontalului. Utile la montaj: privești modelul explodat și vezi ce număr are fiecare panou, fără să cauți în foaie.
+- Doar desen: nimic nu intră în piese, distinctă, deviz sau geometrie; documentele (`GL3D.capture`) rămân neutre, numerele apar numai la cerere (`o.nums`).
+- `GL3D.set({nums:true})`, `GL3D.numsInfo()` pentru clipuri și teste; nume de buton în 7 limbi, Noutăți 5.179.0.
+- Teste: `test/nums3d.test.js`.
+
 ## 5.176.0 — 21 decembrie 2026
 
 **Decor și ambient editabile, Render peste tot, D-269 (etapa 2).** Tot ce se vedea numai în clipuri e acum în aplicație, pentru orice proiect.

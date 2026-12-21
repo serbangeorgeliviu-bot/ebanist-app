@@ -1,5 +1,5 @@
 /* Înregistrare DETERMINISTĂ a unei scene din aplicația REALĂ (Playwright pe app/index.html, interfața în ENGLEZĂ), pentru montajele de episod.
- *   node social/house/render/scene-rec.cjs <episod.json> <16x9|9x16> [id-scenă,...] [outDir]
+ *   node social/house/render/scene-rec.cjs <episod.json> <16x9|9x16> [id-scenă,...] [outDir]   (outDir implicit: vid-house/app_<tag>/)
  * Diferența față de app-scenes.cjs (CDP screencast în timp real): aici timpul e VIRTUAL, deci cadrele sunt fluide indiferent cât de lent randează swiftshader.
  *   - 3D-ul: GL3D.offlineBegin/offlineFrame (ceas virtual, 30 fps) desenează în canvas-ul real din pagină; apoi page.screenshot ia TOATĂ interfața (bara de butoane, cursorul, lista).
  *   - Camera (yaw/pitch/zoom), cursorul, derularea paginii și clicurile sunt funcții de timp (axa de timp `tl` din scenă) → niciun cadru nu depinde de viteza mașinii.
@@ -7,6 +7,11 @@
  * Scena (în JSON-ul episodului, cheia "scenes"):
  *   { id, project:"living-calma", view:"build"|"list"|"nest"|"summary", module:"B03 Base 3", full:true (viewer pe tot ecranul), chips:false (ascunde lista de module),
  *     dur:3.4, pre:["js evaluat înainte de înregistrare"], yaw0,pitch0,zoom0 (camera de start), tl:[ evenimente ] }
+ *   module:"*" = TOATĂ camera (toate corpurile, pereții, podeaua, decorul); doar acolo „Open” = roomOpen (uși și sertare deschise) — vezi `js:"roomOpen=1; draw3D();"`.
+ *     Zoom-uri utile (viewport 16:9): un corp 0,85–1,05 (peste 1,2 taie modelul); camera întreagă 1,4–1,6 închisă, ~2,0–2,1 cu uși deschise (limita ~2,4); la 9:16 vezi README-ul din episodes/.
+ *   sheet:"<corp>" = foaia A3 de montaj pe tot ecranul; la 9:16 se poate roti (xf.rot) ca să umple lățimea, apoi se revine și se face zoom pe zone.
+ *   compare:{ cam:{eye,target,fov}, cam9:{…}, w9?:… } = scena «render ↔ Ebanist 3D ↔ listă»: două capturi din ACEEAȘI cameră (GL3D.capture style:"render" și schematic), un strat deasupra listei de tăiere,
+ *     comandat din tl cu {t, ov:{wipe:0..1, op:0..1, zoom:1..1.05}, d} (wipe = linia care descoperă 3D-ul Ebanist peste Render; op = opacitatea stratului, 0 → se vede lista); view = "list".
  * Evenimente (t = secunde de la începutul scenei):
  *   {t, cur:"#selector" | [x,y] | {sel,dx,dy} | {canvas:[fx,fy]}, d:durata deplasării}   cursorul se mută (ease) la țintă
  *   {t, click:"#selector"}                                                              clic real (cursorul trebuie să fie deja acolo; ripple desenat de script)
@@ -22,6 +27,37 @@ const FPS = 30, wait = ms => new Promise(r => setTimeout(r, ms));
 const FMT = { "16x9": { w: 1440, h: 720, dpr: 4 / 3, W: 1920, H: 960, cur: 26 }, "9x16": { w: 430, h: 690, dpr: 1080 / 430, W: 1080, H: 1732, cur: 17 } };
 const ease = { io: k => k * k * (3 - 2 * k), lin: k => k, out: k => 1 - Math.pow(1 - k, 3) };
 const lerp = (a, b, k) => a + (b - a) * k;
+const m_wait = sc => (sc.module === "*" ? 4200 : 2600);
+
+
+/* scena «render ↔ 3D ↔ listă»: capturile se fac o singură dată, din aceeași cameră, în camera întreagă a proiectului; apoi stratul se pune deasupra paginii */
+async function prepareCompare(pg, sc, fmt, P) {
+  const phone = fmt === "9x16", C = (phone && sc.compare.cam9) || sc.compare.cam;
+  await pg.evaluate(() => { asmSel = ""; setView("build"); }); await wait(4200);
+  await pg.evaluate(() => { document.getElementById("btnPrevBig").click(); }); await wait(900);
+  const W = Math.round(P.w * P.dpr), H = Math.round(P.h * P.dpr);
+  const urls = await pg.evaluate(async ([C, W, H, ro]) => {
+    roomOpen = ro ? 1 : 0;
+    const bx = roomBoxes(), RL = roomLayout(), floor = RL.frames.map(f => { const q = toRoom(f, 0, 0, 0); return [q.x, q.y]; });
+    const cfg = { matBody: (state.settings || {}).matBody || "pal18_alb", matFront: (state.settings || {}).matFront || "pal18_alb" };
+    const r0 = GL3D.render; GL3D.render = function (c, o) { return r0.call(this, c, Object.assign({}, o, { boxes: bx, room: { floor, tone: lookTone(proj()) }, leds: roomLeds() }, gl3dExtras())); };
+    const shot = style => GL3D.capture(cfg, { w: W, h: H, edges: style !== "render", warm: false, led: true, style, cam: C }).img;
+    shot("render");   /* încălzire: texturile procedurale se construiesc la prima randare */
+    const out = { render: shot("render"), schem: shot(undefined) };
+    GL3D.render = r0; return out;
+  }, [C, W, H, !!sc.compare.open]);
+  await pg.evaluate(() => { roomOpen = 0; });
+  await pg.evaluate(([u, lb]) => {
+    const d = document.createElement("div"); d.id = "__cmp";
+    d.style.cssText = "position:fixed;inset:0;z-index:99990;background:#0d1511;overflow:hidden";
+    const im = (id, src, extra) => `<img id="${id}" src="${src}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;${extra || ""}">`;
+    const pill = (id, side, txt) => `<div id="${id}" style="position:absolute;top:3.2%;${side}:3%;padding:.5em 1.1em;border-radius:99px;background:rgba(14,59,42,.88);border:1px solid rgba(201,166,107,.8);color:#EAE4DA;font:600 ${Math.max(11, Math.round(innerWidth * 0.016 + 5))}px/1 'Barlow',Arial,sans-serif;letter-spacing:.04em;opacity:0">${txt}</div>`;
+    d.innerHTML = `<div id="__cmpZ" style="position:absolute;inset:0;transform-origin:50% 50%">${im("__cmpA", u.render)}${im("__cmpB", u.schem, "clip-path:inset(0 100% 0 0)")}</div>
+<div id="__cmpL" style="position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#C9A66B;box-shadow:0 0 14px rgba(201,166,107,.8);opacity:0"></div>${pill("__lbR", "right", lb.render)}${pill("__lbE", "left", lb.schem)}${pill("__lbC", "left", lb.list)}`;
+    document.body.appendChild(d);
+  }, [urls, sc.compare.labels || { render: "Render", schem: "Ebanist 3D", list: "Cut list" }]);
+  await pg.evaluate(() => { document.getElementById("__lbR").style.opacity = 1; });
+}
 
 /* interpolare pe pași: fiecare eveniment cu `d` pornește de la valoarea de la t și ajunge la țintă */
 function track(evs, key, init) {
@@ -35,10 +71,11 @@ async function recordScene(sc, fmt, outDir, opts = {}) {
   if (phone && sc.phone) sc = { ...sc, ...sc.phone };   /* abateri pentru telefon (ex. alt zoom, altă axă de timp) */
   const A = await L.open({ w: P.w, h: P.h, dpr: P.dpr }); const pg = A.pg; pg.setDefaultTimeout(60000);
   const proj = await L.loadProject(pg, sc.project || "living-calma");
+  if (sc.compare) await prepareCompare(pg, sc, fmt, P);
   /* aranjarea */
   const view = sc.view || "build";
   if (view === "build") {
-    await pg.evaluate(m => { openBuilder(m); }, sc.module); await wait(2600);
+    await pg.evaluate(m => { if (m === "*") { asmSel = ""; setView("build"); } else openBuilder(m); }, sc.module); await wait(m_wait(sc));
     await pg.evaluate(() => { GL3D.set({ dims: false }); GL3D.resize(); });
     if (sc.full !== false) { await pg.evaluate(() => document.getElementById("btnPrevBig").click()); await wait(900); }
     await pg.evaluate(() => { try { studioSync(); } catch (e) {} });
@@ -77,6 +114,8 @@ async function recordScene(sc, fmt, outDir, opts = {}) {
       window.__camSize = [w, h];
     }, [sc, FPS]);
   }
+  /* încălzire: camera aplicației urmărește VIEW cu amortizare (0,16/cadru); fără ea, primele ~25 de cadre ar «aluneca» de la cadrarea implicită la cea cerută */
+  if (is3d) await pg.evaluate(() => { for (let i = 0; i < 26; i++) GL3D.offlineFrame(false); });
   const camNow = () => pg.evaluate(() => (typeof VIEW === "object" ? { yaw: VIEW.yaw, pitch: VIEW.pitch, zoom: VIEW.zoom } : null));
   let cam = is3d ? await camNow() : null;
   /* rezolvă țintele cursorului */
@@ -90,7 +129,7 @@ async function recordScene(sc, fmt, outDir, opts = {}) {
   };
   const evs = (sc.tl || []).slice().sort((a, b) => a.t - b.t);
   const N = Math.round(sc.dur * FPS), dir = path.join(outDir, "_fr_" + sc.id + "_" + fmt); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-  const xfs = {}; let innerTween = null; let cur = { x: P.w * 0.6, y: P.h * 1.2 }, curTween = null, camTween = null, spin = null, scrollTween = null, drag = false, rip = null;
+  const xfs = {}; let innerTween = null, ovS = null; let cur = { x: P.w * 0.6, y: P.h * 1.2 }, curTween = null, camTween = null, spin = null, scrollTween = null, drag = false, rip = null;
   const done = new Set(); const taps = [];
   const t0 = Date.now();
   for (let i = 0; i < N; i++) {
@@ -102,7 +141,8 @@ async function recordScene(sc, fmt, outDir, opts = {}) {
       if (e.cam) { cam = await camNow(); camTween = { t0: e.t, d: e.d || 1, from: { ...cam }, to: { ...cam, ...e.cam }, ease: ease[e.ease] || ease.io }; spin = null; }
       if (e.spin !== undefined) { cam = await camNow(); spin = { t0: e.t, rate: e.spin, d: e.d || 99, y0: cam.yaw, from: { ...cam } }; camTween = null; }
       if (e.drag !== undefined) drag = !!e.drag;
-      if (e.xf) { const o = xfs[e.xf.sel] || { s: 1, fx: 0.5, fy: 0.5 }; xfs[e.xf.sel] = { sel: e.xf.sel, t0: e.t, d: e.d || 1, from: { ...o.cur || o }, to: { s: e.xf.s, fx: e.xf.fx ?? 0.5, fy: e.xf.fy ?? 0.5 }, ease: ease[e.ease] || ease.io, cur: { ...o.cur || o } }; }
+      if (e.xf) { const o = xfs[e.xf.sel] || { s: 1, fx: 0.5, fy: 0.5, rot: 0 }; xfs[e.xf.sel] = { sel: e.xf.sel, t0: e.t, d: e.d || 1, from: { rot: 0, ...(o.cur || o) }, to: { s: e.xf.s, fx: e.xf.fx ?? 0.5, fy: e.xf.fy ?? 0.5, rot: e.xf.rot ?? 0 }, ease: ease[e.ease] || ease.io, cur: { rot: 0, ...(o.cur || o) } }; }
+      if (e.ov) { const o = ovS || { wipe: 0, op: 1, zoom: 1, ln: 0 }; ovS = { t0: e.t, d: e.d || 0.6, from: { ...o.cur || o }, to: { ...o, ...(o.cur || {}), ...e.ov }, ease: ease[e.ease] || ease.io, cur: { ...o.cur || o } }; }
       if (e.js) await pg.evaluate(e.js);
       if (e.click) { const c = await resolve(e.click); cur = { x: c[0], y: c[1] }; curTween = null; rip = { t0: t, x: c[0], y: c[1] }; taps.push(+t.toFixed(3));
         await pg.mouse.click(c[0], c[1]); }
@@ -123,15 +163,24 @@ async function recordScene(sc, fmt, outDir, opts = {}) {
     if (spin) { const dt = Math.min(t - spin.t0, spin.d); camSet = { yaw: spin.y0 + spin.rate * dt, pitch: spin.from.pitch, zoom: spin.from.zoom }; }
     if (scrollTween) { const k = Math.min(1, Math.max(0, (t - scrollTween.t0) / scrollTween.d)); await pg.evaluate(y => { document.documentElement.style.scrollBehavior = "auto"; window.scrollTo(0, y); }, lerp(scrollTween.from, scrollTween.to, scrollTween.ease(k))); if (k >= 1) scrollTween = null; }
     const xfNow = [];
-    for (const o of Object.values(xfs)) { const k = Math.min(1, Math.max(0, (t - o.t0) / o.d)), q = o.ease(k); o.cur = { s: lerp(o.from.s, o.to.s, q), fx: lerp(o.from.fx, o.to.fx, q), fy: lerp(o.from.fy, o.to.fy, q) }; xfNow.push([o.sel, o.cur]); }
+    for (const o of Object.values(xfs)) { const k = Math.min(1, Math.max(0, (t - o.t0) / o.d)), q = o.ease(k); o.cur = { s: lerp(o.from.s, o.to.s, q), fx: lerp(o.from.fx, o.to.fx, q), fy: lerp(o.from.fy, o.to.fy, q), rot: lerp(o.from.rot || 0, o.to.rot || 0, q) }; xfNow.push([o.sel, o.cur]); }
+    let ovNow = null;
+    if (ovS) { const k = Math.min(1, Math.max(0, (t - ovS.t0) / ovS.d)), q = ovS.ease(k); ovS.cur = {}; for (const key of ["wipe", "op", "zoom"]) ovS.cur[key] = lerp(ovS.from[key] ?? ovS.to[key], ovS.to[key] ?? ovS.from[key], q); ovNow = ovS.cur; }
     if (innerTween) { const k = Math.min(1, Math.max(0, (t - innerTween.t0) / innerTween.d)); await pg.evaluate(y => { const x = document.querySelector("[data-scr]"); if (x) x.scrollTop = y; }, lerp(innerTween.from, innerTween.to, innerTween.ease(k))); if (k >= 1) innerTween = null; }
     const ripK = rip ? (t - rip.t0) / 0.5 : 2;
-    await pg.evaluate(([c, camSet, drag, rip, ripK, is3d, xfNow]) => {
-      for (const [sel, o] of xfNow) { const e = document.querySelector(sel); if (!e) continue; const w = e.offsetWidth, h = e.offsetHeight; e.style.transformOrigin = "50% 50%"; e.style.transform = `translate(${-o.s * (o.fx - 0.5) * w}px,${-o.s * (o.fy - 0.5) * h}px) scale(${o.s})`; }
+    await pg.evaluate(([c, camSet, drag, rip, ripK, is3d, xfNow, ovNow]) => {
+      for (const [sel, o] of xfNow) { const e = document.querySelector(sel); if (!e) continue; const w = e.offsetWidth, h = e.offsetHeight, a = (o.rot || 0) * Math.PI / 180, px = o.s * (o.fx - 0.5) * w, py = o.s * (o.fy - 0.5) * h;
+        e.style.transformOrigin = "50% 50%"; e.style.transform = `translate(${-(px * Math.cos(a) - py * Math.sin(a))}px,${-(px * Math.sin(a) + py * Math.cos(a))}px) rotate(${o.rot || 0}deg) scale(${o.s})`; }
+      if (ovNow) { const d = document.getElementById("__cmp"); if (d) {
+        const w = Math.min(1, Math.max(0, ovNow.wipe)), $ = id => document.getElementById(id);
+        d.style.opacity = String(ovNow.op); d.style.pointerEvents = "none"; $("__cmpZ").style.transform = `scale(${ovNow.zoom})`;
+        $("__cmpB").style.clipPath = `inset(0 ${(1 - w) * 100}% 0 0)`; const L = $("__cmpL"); L.style.left = (w * 100) + "%"; L.style.opacity = (w > 0.005 && w < 0.995) ? 1 : 0;
+        $("__lbE").style.opacity = w > 0.15 ? 1 : 0; $("__lbR").style.opacity = w < 0.85 ? 1 : 0; $("__lbC").style.opacity = ovNow.op < 0.5 ? 1 : 0;
+        if (ovNow.op < 0.02) d.style.display = "none"; else d.style.display = "block"; } }
       const d = document.getElementById("__cur"); d.style.transform = `translate(${c.x}px,${c.y}px)`; d.classList.toggle("dn", drag || (rip && ripK >= 0 && ripK < 0.25));
       const r = document.getElementById("__rip"); if (rip && ripK >= 0 && ripK <= 1) { r.style.opacity = String(0.95 * (1 - ripK)); r.style.transform = `translate(${rip.x}px,${rip.y}px) scale(${0.6 + 2.8 * ripK})`; } else r.style.opacity = "0";
       if (is3d) { if (camSet && typeof VIEW === "object") { VIEW.yaw = camSet.yaw; VIEW.pitch = camSet.pitch; VIEW.zoom = camSet.zoom; } GL3D.offlineFrame(false); }
-    }, [cur, camSet, drag, rip, ripK, is3d, xfNow]);
+    }, [cur, camSet, drag, rip, ripK, is3d, xfNow, ovNow]);
     await pg.mouse.move(cur.x, cur.y);
     const buf = await pg.screenshot({ type: "jpeg", quality: 92 });
     fs.writeFileSync(path.join(dir, "f" + String(i + 1).padStart(5, "0") + ".jpg"), buf);
@@ -149,7 +198,9 @@ module.exports = { recordScene, FMT };
 
 if (require.main === module) {
   const ROOT = L.ROOT, [, , epFile, fmt = "16x9", only, od] = process.argv;
-  const ep = JSON.parse(fs.readFileSync(path.resolve(epFile), "utf8")), outDir = path.resolve(od || path.join(ROOT, "vid-house", "app2")); fs.mkdirSync(outDir, { recursive: true });
+  const ep = JSON.parse(fs.readFileSync(path.resolve(epFile), "utf8"));
+  if (ep.scenesFile) ep.scenes = JSON.parse(fs.readFileSync(path.resolve(path.dirname(epFile), ep.scenesFile), "utf8")).scenes;
+  const outDir = path.resolve(od || path.join(ROOT, "vid-house", ep.appDir || `app_${ep.tag || (ep.id || "ep").toLowerCase()}`)); fs.mkdirSync(outDir, { recursive: true });
   const want = only ? only.split(",") : null;
   (async () => { for (const sc of ep.scenes) if (!want || want.includes(sc.id)) await recordScene(sc, fmt, outDir, { verbose: true }); })().catch(e => { console.error(e); process.exit(1); });
 }

@@ -1,57 +1,224 @@
 {
  "scenes": [
   {
+   "id": "x_room",
+   "project": "living-calma",
+   "module": "*",
+   "dur": 4.0,
+   "yaw0": 0.46,
+   "pitch0": 0.24,
+   "zoom0": 1.5,
+   "chips": false,
+   "tl": [
+    {
+     "t": 0.0,
+     "cam": {
+      "yaw": 0.36,
+      "pitch": 0.22,
+      "zoom": 1.56
+     },
+     "d": 1.0,
+     "ease": "io"
+    },
+    {
+     "t": 0.5,
+     "cur": "#btnOpen3d",
+     "d": 0.5
+    },
+    {
+     "t": 1.1,
+     "click": "#btnOpen3d"
+    },
+    {
+     "t": 1.1,
+     "js": "roomOpen=1; draw3D();"
+    },
+    {
+     "t": 1.1,
+     "cam": {
+      "yaw": 0.22,
+      "pitch": 0.2,
+      "zoom": 1.72
+     },
+     "d": 2.7,
+     "ease": "io"
+    }
+   ],
+   "phone": {
+    "yaw0": 0.5,
+    "pitch0": 0.4,
+    "zoom0": 0.95,
+    "tl": [
+     {
+      "t": 0.0,
+      "cam": {
+       "yaw": 0.4,
+       "pitch": 0.38,
+       "zoom": 0.98
+      },
+      "d": 1.0,
+      "ease": "io"
+     },
+     {
+      "t": 0.5,
+      "cur": "#btnOpen3d",
+      "d": 0.5
+     },
+     {
+      "t": 1.1,
+      "click": "#btnOpen3d"
+     },
+     {
+      "t": 1.1,
+      "js": "roomOpen=1; draw3D();"
+     },
+     {
+      "t": 1.1,
+      "cam": {
+       "yaw": 0.24,
+       "pitch": 0.34,
+       "zoom": 1.12
+      },
+      "d": 2.7,
+      "ease": "io"
+     }
+    ]
+   }
+  },
+  {
    "id": "x_explode",
    "project": "living-calma",
-   "module": "D01 Cabinet left",
-   "dur": 3.5,
+   "module": "B03 Base 3",
+   "dur": 4.0,
    "yaw0": 0.5,
-   "pitch0": 0.2,
-   "zoom0": 0.92,
+   "pitch0": 0.24,
+   "zoom0": 1.0,
    "pre": [
     "GL3D.set({dims:false})"
    ],
+   "chips": false,
    "tl": [
     {
      "t": 0.0,
      "cur": "#btnDims3d",
-     "d": 0.45
+     "d": 0.4
     },
     {
-     "t": 0.5,
+     "t": 0.45,
      "click": "#btnDims3d"
     },
     {
-     "t": 0.5,
+     "t": 0.45,
      "cam": {
-      "yaw": 0.2,
-      "pitch": 0.16,
-      "zoom": 0.98
+      "yaw": 0.25,
+      "pitch": 0.2,
+      "zoom": 1.05
      },
-     "d": 1.3,
+     "d": 1.1,
      "ease": "io"
     },
     {
-     "t": 1.5,
+     "t": 1.45,
      "cur": "#btnExplode",
      "d": 0.35
     },
     {
-     "t": 1.85,
+     "t": 1.8,
      "click": "#btnExplode"
     },
     {
-     "t": 1.85,
+     "t": 1.8,
      "cam": {
       "yaw": 0.62,
-      "pitch": 0.26,
-      "zoom": 0.84
+      "pitch": 0.28,
+      "zoom": 0.9
      },
-     "d": 1.65,
+     "d": 1.5,
+     "ease": "io"
+    },
+    {
+     "t": 2.6,
+     "cur": "#btnNums3d",
+     "d": 0.4
+    },
+    {
+     "t": 3.0,
+     "click": "#btnNums3d"
+    },
+    {
+     "t": 3.0,
+     "cam": {
+      "yaw": 0.5,
+      "pitch": 0.3,
+      "zoom": 0.95
+     },
+     "d": 1.0,
      "ease": "io"
     }
    ],
-   "chips": false
+   "phone": {
+    "zoom0": 0.95,
+    "pitch0": 0.26,
+    "tl": [
+     {
+      "t": 0.0,
+      "cur": "#btnDims3d",
+      "d": 0.4
+     },
+     {
+      "t": 0.45,
+      "click": "#btnDims3d"
+     },
+     {
+      "t": 0.45,
+      "cam": {
+       "yaw": 0.25,
+       "pitch": 0.2,
+       "zoom": 0.98
+      },
+      "d": 1.1,
+      "ease": "io"
+     },
+     {
+      "t": 1.45,
+      "cur": "#btnExplode",
+      "d": 0.35
+     },
+     {
+      "t": 1.8,
+      "click": "#btnExplode"
+     },
+     {
+      "t": 1.8,
+      "cam": {
+       "yaw": 0.62,
+       "pitch": 0.28,
+       "zoom": 0.64
+      },
+      "d": 1.5,
+      "ease": "io"
+     },
+     {
+      "t": 2.6,
+      "cur": "#btnNums3d",
+      "d": 0.4
+     },
+     {
+      "t": 3.0,
+      "click": "#btnNums3d"
+     },
+     {
+      "t": 3.0,
+      "cam": {
+       "yaw": 0.5,
+       "pitch": 0.3,
+       "zoom": 0.68
+      },
+      "d": 1.0,
+      "ease": "io"
+     }
+    ]
+   }
   },
   {
    "id": "x_xray",
@@ -61,6 +228,7 @@
    "yaw0": 0.55,
    "pitch0": 0.3,
    "zoom0": 1.0,
+   "chips": false,
    "tl": [
     {
      "t": 0.0,
@@ -76,7 +244,7 @@
      "cam": {
       "yaw": 0.12,
       "pitch": 0.22,
-      "zoom": 1.05
+      "zoom": 1.08
      },
      "d": 1.3,
      "ease": "io"
@@ -95,86 +263,176 @@
      "cam": {
       "yaw": 0.55,
       "pitch": 0.3,
-      "zoom": 0.95
+      "zoom": 0.98
      },
      "d": 1.6,
      "ease": "io"
     }
    ],
-   "chips": false
+   "phone": {
+    "zoom0": 0.95,
+    "tl": [
+     {
+      "t": 0.0,
+      "cur": "#btnHw3d",
+      "d": 0.4
+     },
+     {
+      "t": 0.45,
+      "click": "#btnHw3d"
+     },
+     {
+      "t": 0.45,
+      "cam": {
+       "yaw": 0.12,
+       "pitch": 0.22,
+       "zoom": 1.0
+      },
+      "d": 1.3,
+      "ease": "io"
+     },
+     {
+      "t": 1.55,
+      "cur": "#btnOpen3d",
+      "d": 0.35
+     },
+     {
+      "t": 1.9,
+      "click": "#btnOpen3d"
+     },
+     {
+      "t": 1.9,
+      "cam": {
+       "yaw": 0.55,
+       "pitch": 0.3,
+       "zoom": 0.92
+      },
+      "d": 1.6,
+      "ease": "io"
+     }
+    ]
+   }
   },
   {
    "id": "x_sheet",
    "project": "living-calma",
    "view": "summary",
    "sheet": "B03 Base 3",
-   "dur": 3.0,
+   "dur": 4.0,
    "tl": [
     {
-     "t": 0.0,
+     "t": 0,
      "xf": {
       "sel": "#__sheetbox",
       "s": 1.0,
       "fx": 0.5,
       "fy": 0.5
      },
-     "d": 0.01
-    },
-    {
-     "t": 0.15,
-     "xf": {
-      "sel": "#__sheetbox",
-      "s": 2.7,
-      "fx": 0.33,
-      "fy": 0.42
-     },
-     "d": 1.1,
+     "d": 0.01,
      "ease": "io"
     },
     {
-     "t": 1.5,
+     "t": 0.1,
      "xf": {
       "sel": "#__sheetbox",
-      "s": 2.2,
-      "fx": 0.8,
-      "fy": 0.2
+      "s": 1.05,
+      "fx": 0.5,
+      "fy": 0.5
      },
-     "d": 1.3,
+     "d": 0.6,
+     "ease": "io"
+    },
+    {
+     "t": 0.7,
+     "xf": {
+      "sel": "#__sheetbox",
+      "s": 1.62,
+      "fx": 0.27,
+      "fy": 0.4
+     },
+     "d": 1.0,
+     "ease": "io"
+    },
+    {
+     "t": 2.0,
+     "xf": {
+      "sel": "#__sheetbox",
+      "s": 1.8,
+      "fx": 0.76,
+      "fy": 0.36
+     },
+     "d": 1.0,
+     "ease": "io"
+    },
+    {
+     "t": 3.2,
+     "xf": {
+      "sel": "#__sheetbox",
+      "s": 1.0,
+      "fx": 0.5,
+      "fy": 0.5
+     },
+     "d": 0.7,
      "ease": "io"
     }
    ],
    "phone": {
     "tl": [
      {
-      "t": 0.0,
+      "t": 0,
+      "xf": {
+       "sel": "#__sheetbox",
+       "s": 1.41,
+       "fx": 0.5,
+       "fy": 0.5,
+       "rot": -90
+      },
+      "d": 0.01,
+      "ease": "io"
+     },
+     {
+      "t": 0.8,
+      "xf": {
+       "sel": "#__sheetbox",
+       "s": 1.41,
+       "fx": 0.5,
+       "fy": 0.5,
+       "rot": -90
+      },
+      "d": 0.5,
+      "ease": "io"
+     },
+     {
+      "t": 0.9,
+      "xf": {
+       "sel": "#__sheetbox",
+       "s": 2.0,
+       "fx": 0.27,
+       "fy": 0.4
+      },
+      "d": 1.0,
+      "ease": "io"
+     },
+     {
+      "t": 2.2,
+      "xf": {
+       "sel": "#__sheetbox",
+       "s": 2.1,
+       "fx": 0.76,
+       "fy": 0.34
+      },
+      "d": 1.0,
+      "ease": "io"
+     },
+     {
+      "t": 3.3,
       "xf": {
        "sel": "#__sheetbox",
        "s": 1.0,
        "fx": 0.5,
        "fy": 0.5
       },
-      "d": 0.01
-     },
-     {
-      "t": 0.15,
-      "xf": {
-       "sel": "#__sheetbox",
-       "s": 2.25,
-       "fx": 0.3,
-       "fy": 0.42
-      },
-      "d": 1.1,
-      "ease": "io"
-     },
-     {
-      "t": 1.5,
-      "xf": {
-       "sel": "#__sheetbox",
-       "s": 2.0,
-       "fx": 0.82,
-       "fy": 0.2
-      },
-      "d": 1.3,
+      "d": 0.6,
       "ease": "io"
      }
     ]
@@ -252,6 +510,84 @@
       "y": 1500
      },
      "d": 1.8,
+     "ease": "io"
+    }
+   ]
+  },
+  {
+   "id": "x_compare",
+   "project": "living-calma",
+   "view": "list",
+   "dur": 4.5,
+   "compare": {
+    "cam": {
+     "eye": [
+      5700,
+      1700,
+      4700
+     ],
+     "target": [
+      2600,
+      1100,
+      0
+     ],
+     "fov": 62
+    },
+    "cam9": {
+     "eye": [
+      3100,
+      1500,
+      4850
+     ],
+     "target": [
+      3100,
+      1200,
+      0
+     ],
+     "fov": 78
+    }
+   },
+   "tl": [
+    {
+     "t": 0,
+     "ov": {
+      "wipe": 0,
+      "op": 1,
+      "zoom": 1.0
+     },
+     "d": 0.01
+    },
+    {
+     "t": 0.0,
+     "ov": {
+      "zoom": 1.04
+     },
+     "d": 2.6,
+     "ease": "lin"
+    },
+    {
+     "t": 0.5,
+     "ov": {
+      "wipe": 1
+     },
+     "d": 1.5,
+     "ease": "io"
+    },
+    {
+     "t": 2.5,
+     "ov": {
+      "op": 0,
+      "zoom": 1.06
+     },
+     "d": 0.7,
+     "ease": "io"
+    },
+    {
+     "t": 3.0,
+     "scroll": {
+      "y": 1500
+     },
+     "d": 1.4,
      "ease": "io"
     }
    ]

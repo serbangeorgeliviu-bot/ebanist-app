@@ -1,7 +1,7 @@
 {
  "id": "EP02",
  "tag": "ep02",
- "out": "EP02_v2",
+ "out": "EP02_v3",
  "teaser": "Next: the dining room →",
  "xf": 0.5,
  "scenesFile": "ep02.scenes.json",
@@ -10,8 +10,8 @@
   "rise": 2.0,
   "drop": 4.0,
   "fills": [
-   12.5,
-   21.0
+   12.0,
+   28.0
   ],
   "seed": 7
  },
@@ -50,25 +50,15 @@
   },
   {
    "k": "app",
-   "scene": "x_explode",
-   "d": 3.5,
-   "text": "Measure it. Explode it."
+   "scene": "x_room",
+   "d": 4.0,
+   "text": "One model. Every unit."
   },
   {
-   "k": "ai",
-   "src": "ep02/EP02_veo_A_wide.mp4",
-   "ss": 5.0,
-   "d": 1.5,
-   "spd": 1.5,
-   "text": "One model. Every unit.",
-   "zoom": [
-    1.02,
-    1.0
-   ],
-   "pan": [
-    900,
-    1100
-   ]
+   "k": "app",
+   "scene": "x_explode",
+   "d": 4.0,
+   "text": "Explode it. Number every part."
   },
   {
    "k": "app",
@@ -79,8 +69,8 @@
   {
    "k": "app",
    "scene": "x_sheet",
-   "d": 3.0,
-   "text": "Every part numbered"
+   "d": 4.0,
+   "text": "The whole A3 assembly sheet"
   },
   {
    "k": "app",
@@ -101,20 +91,10 @@
    "text": "Cutting plan on every board"
   },
   {
-   "k": "ai",
-   "src": "ep02/EP02_veo_A_wide.mp4",
-   "ss": 8.0,
-   "d": 2.0,
-   "spd": 1.0,
-   "text": "Render → cut list",
-   "zoom": [
-    1,
-    1.06
-   ],
-   "pan": [
-    500,
-    700
-   ]
+   "k": "app",
+   "scene": "x_compare",
+   "d": 4.5,
+   "text": "Render. 3D. Cut list."
   },
   {
    "k": "end",

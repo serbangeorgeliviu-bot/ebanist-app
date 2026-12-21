@@ -2166,6 +2166,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
           <button class="vtb" id="btnAsm3d" data-ti="vtAsm" title="Montaj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg></button>
           <button class="vtb" id="btnRec3d" data-ti="vtRec" title="Video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></button>
           <button class="vtb" id="btnDims3d" data-ti="vtDims" title="Quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7v10M20 7v10M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"/></svg><span data-i="vtDims">Quote</span></button>
+          <button class="vtb" id="btnNums3d" data-ti="vtNums" title="Part numbers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M10.2 10.2 12.4 8.5V15.5"/></svg><span data-i="vtNums">Part numbers</span></button>
           <button class="vtb" id="btnCoh3d" data-ti="vtCoh" title="Coerenza" hidden style="--coh:#c02f2f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4.5M12 17.5v.01"/></svg><span id="cohN"></span></button>
         </div>
         <div class="vt vt-side" role="toolbar">
@@ -4981,6 +4982,13 @@ Object.assign(I18N.fr,{vtDims:"Cotes"});
 Object.assign(I18N.de,{vtDims:"Maße"});
 Object.assign(I18N.pl,{vtDims:"Wymiary"});
 Object.assign(I18N.es,{vtDims:"Cotas"});
+Object.assign(I18N.it,{vtNums:"Numeri pezzi"});
+Object.assign(I18N.ro,{vtNums:"Numere piese"});
+Object.assign(I18N.en,{vtNums:"Part numbers"});
+Object.assign(I18N.fr,{vtNums:"Numéros des pièces"});
+Object.assign(I18N.de,{vtNums:"Teilenummern"});
+Object.assign(I18N.pl,{vtNums:"Numery części"});
+Object.assign(I18N.es,{vtNums:"Números de piezas"});
 Object.assign(I18N.it,{expClient:"Per il cliente",expShop:"Taglio e fornitore",expSite:"Officina e cantiere"});
 Object.assign(I18N.ro,{expClient:"Pentru client",expShop:"Debitare și furnizor",expSite:"Atelier și șantier"});
 Object.assign(I18N.en,{expClient:"For the client",expShop:"Cutting and supplier",expSite:"Workshop and site"});
@@ -13086,10 +13094,11 @@ function studioSync(){
   $("btnHw3d").classList.toggle("on",st.mode==="hw");
   $("btnHoles3d").classList.toggle("on",!!st.holes);
   $("btnDims3d").classList.toggle("on",!!st.dims);
+  $("btnNums3d").classList.toggle("on",!!st.nums);
   $("btnWarm3d").classList.toggle("on",!!st.warm);
   $("btnRender3d").classList.toggle("on",!!st.render);
   { const li=gl3dOn()?window.GL3D.ledInfo():null, bl=$("btnLed3d"); bl.hidden=!li; bl.classList.toggle("on",!!(li&&li.on)); }
-  ["btnOpen3d","btnHw3d","btnHoles3d","btnDims3d","btnWarm3d","btnRender3d","btnAsm3d","btnRec3d","btnLed3d"].forEach(id=>{ $(id).disabled=!gl3dOn(); });
+  ["btnOpen3d","btnHw3d","btnHoles3d","btnDims3d","btnNums3d","btnWarm3d","btnRender3d","btnAsm3d","btnRec3d","btnLed3d"].forEach(id=>{ $(id).disabled=!gl3dOn(); });
   cohSync(M);
   const box=$("pcsList"); if(!box) return;
   if(!M||!M.ops||!M.ops.pieces.length){
@@ -13187,6 +13196,7 @@ function studioInit(){
     if(on) $("grpPieces").open=true; studioSync(); });
   $("btnHoles3d").addEventListener("click",()=>{ if(!gl3dOn())return; window.GL3D.set({holes:!window.GL3D.state.holes}); studioSync(); });
   $("btnDims3d").addEventListener("click",()=>{ if(!gl3dOn())return; window.GL3D.set({dims:!window.GL3D.state.dims}); studioSync(); });
+  $("btnNums3d").addEventListener("click",()=>{ if(!gl3dOn())return; window.GL3D.set({nums:!window.GL3D.state.nums}); studioSync(); });
   $("btnLed3d").addEventListener("click",()=>{ if(!gl3dOn())return; window.GL3D.set({ledOn:!window.GL3D.state.ledOn}); studioSync(); });
   $("btnWarm3d").addEventListener("click",()=>{ if(!gl3dOn())return; window.GL3D.set({warm:!window.GL3D.state.warm}); studioSync(); });
   /* «Render» (D-267): stil de randare, nu geometrie; previzualizarea pe ecran e gratuită (D-55). Pe dispozitive slabe: simplificat sau deloc */
@@ -24492,12 +24502,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.176.0"; /* APP_VER-MARKER */
+const APP_VER="5.179.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v388";
+const SW_CACHE="ebanist-v389";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

@@ -128,7 +128,7 @@ test("integrare: modul încărcat în index.html, în SW, butonul și cheile i18
   assert.ok(html.includes('id="btnRender3d"'));
   for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"]) for (const k of ["vtRender", "vtRenderT", "vtRenderLite", "vtRenderOff", "vtRenderSlow"])
     assert.ok(new RegExp("Object\\.assign\\(I18N\\." + l + ",\\{[^\\n]*\"" + k + "\"").test(html), l + " " + k);
-  assert.ok(/ledOn: true, render: false \}/.test(viewer), "starea implicită: render oprit");
+  assert.ok(/ledOn: true, render: false(, nums: false)? \}/.test(viewer), "starea implicită: render oprit");
 });
 
 /* ---------- D-268 (5.175.0): travertin fin, nuc din clip, atributul `visual`, LED sub rafturi ---------- */

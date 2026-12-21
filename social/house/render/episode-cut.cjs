@@ -1,22 +1,26 @@
 /* Montaj de episod REUTILIZABIL («Calma Materica»): clipuri AI (Veo/Gemini) + scene DINAMICE din aplicația reală + banner final, cu muzică originală sincronizată pe tăieturi.
- *   node social/house/render/episode-cut.cjs <episod.json> [--fmt 16x9,9x16] [--rec] [--force-rec] [--no-music] [--only-music] [--keep]
+ *   node social/house/render/episode-cut.cjs <episod.json> [--fmt 16x9,9x16] [--check] [--rec] [--force-rec] [--scenes id,id] [--no-music] [--only-music] [--force-end]
+ *   --check = numai validează configurația (durate pe bătaie, scene și clipuri existente) și iese; vezi episodes/README.md și episodes/_template.json
  * Configurarea unui episod (social/house/render/episodes/epNN.json) — vezi ep02.json ca model:
  *   { "id":"EP02", "tag":"ep02", "out":"EP02_v2", "teaser":"Next: the dining room →", "xf":0.5,
  *     "music":{ "bpm":120, "rise":2.0, "drop":4.0, "fills":[12.5,21.0], "seed":7 },          ← ep-music.py (hits/end/dur se calculează din montaj)
  *     "segments":[ {k:"ai", src:"ep02/EP02_veo_A_wide.mp4", ss:0, d:2.0, spd:2.0, text:"…", zoom:[1,1.08], pan:[430,760]},   ← clip AI (spd = accelerare; zoom = împingere lentă 16:9; pan = panoramare în decupajul 3:4 de la 9:16)
  *                  {k:"app", scene:"x_explode", d:3.5, text:"…"},                                                         ← scenă din aplicație (scene-rec.cjs), text pe bandă SEPARATĂ sub cadru
  *                  {k:"end", d:4.5} ],                                                                                  ← banner (endcard.cjs): QR + Google Play + site + teaser, încrucișat `xf` s cu segmentul de dinainte
+ *     "teaser":"Next: the dining room →", "teaserImg":"ep03/next.jpg"  ← „teaser următor” pe banner: text și, opțional, o imagine (cale în vid-house/) afișată ca fișă mică «Next episode»
  *     "scenes":[ … ]  sau  "scenesFile":"ep02.scenes.json"  (scenele din aplicație: vezi scene-rec.cjs) }
  * Ieșire: vid-house/<out>_<fmt>.mp4 (1920×1080 sau 1080×1920, 30 fps, AAC 48 kHz, −14 LUFS). Toate tăieturile cad pe bătaie (120 BPM = 0,5 s): durata segmentelor = multipli de 0,5 s.
- * Intermediare: vid-house/app2/ (scene), vid-house/<out>_work_<fmt>/ (texte, muzică). Fonturi din repo (Fraunces). Nimic nu se publică. */
+ * Intermediare: vid-house/app_<tag>/ (scene; cheia opțională "appDir"), vid-house/<out>_work_<fmt>/ (texte, muzică). Fonturi din repo (Fraunces). Nimic nu se publică. */
 const fs = require("fs"), path = require("path"), cp = require("child_process");
 let chromium; try { ({ chromium } = require("playwright")); } catch (e) { ({ chromium } = require("/opt/node-tools/node_modules/playwright")); }
 const { recordScene } = require("./scene-rec.cjs");
-const ROOT = path.resolve(__dirname, "../../.."), VH = path.join(ROOT, "vid-house"), APPDIR = path.join(VH, "app2");
+const ROOT = path.resolve(__dirname, "../../.."), VH = path.join(ROOT, "vid-house");
 const argv = process.argv.slice(2), epFile = path.resolve(argv.find(a => !a.startsWith("--")) || "");
 const flag = n => argv.includes("--" + n), opt = (n, d) => { const i = argv.indexOf("--" + n); return i >= 0 ? argv[i + 1] : d; };
 const EP = JSON.parse(fs.readFileSync(epFile, "utf8")); if (EP.scenesFile) Object.assign(EP, { scenes: JSON.parse(fs.readFileSync(path.resolve(path.dirname(epFile), EP.scenesFile), "utf8")).scenes });
 const FMTS = opt("fmt", "16x9,9x16").split(","), FPS = 30, XF = EP.xf || 0.5, SEG = EP.segments;
+const APPDIR = path.join(VH, EP.appDir || `app_${EP.tag || EP.id.toLowerCase()}`);   /* scenele înregistrate, per episod (EP02 v2 a rămas în app2/) */
+const ONLY = opt("scenes", null) ? opt("scenes", "").split(",") : null;                /* --scenes x_room,x_sheet: înregistrează numai acestea (cu --rec/--force-rec) */
 const b64 = f => fs.readFileSync(path.join(ROOT, "fonts", f)).toString("base64");
 const run = (cmd, args, o = {}) => cp.execFileSync(cmd, args, { stdio: o.quiet ? "pipe" : "inherit", ...o });
 
@@ -51,18 +55,35 @@ function musicCfg(dir) {
   const cfg = Object.assign({ bpm: 120, seed: 7 }, EP.music, { dur: +TL.total.toFixed(3), end: +TL.end.toFixed(3), hits, taps });
   const f = path.join(dir, "music.json"); fs.writeFileSync(f, JSON.stringify(cfg)); return f;
 }
+
+/* validare: durate pe bătaie, scene și clipuri existente, text pe segment */
+function check() {
+  const beat = 60 / ((EP.music && EP.music.bpm) || 120), bad = [];
+  SEG.forEach((s, i) => {
+    const q = s.d / beat; if (Math.abs(q - Math.round(q)) > 1e-6) bad.push(`segmentul ${i} (${s.k}${s.scene ? " " + s.scene : ""}): durata ${s.d} nu e multiplu de ${beat} s`);
+    if (s.k === "ai" && !fs.existsSync(path.join(VH, s.src))) bad.push(`segmentul ${i}: lipsește clipul ${s.src}`);
+    if (s.k === "app") { if (!(EP.scenes || []).find(x => x.id === s.scene)) bad.push(`segmentul ${i}: scena ${s.scene} nu e definită`); else { const sc = EP.scenes.find(x => x.id === s.scene); if (sc.dur + 1e-6 < s.d) bad.push(`segmentul ${i}: scena ${s.scene} are dur ${sc.dur} < segmentul ${s.d}`); } }
+    if (s.k !== "end" && !s.text) bad.push(`segmentul ${i}: fără text (bandă/pastilă)`);
+  });
+  if (SEG.filter(s => s.k === "end").length !== 1 || SEG[SEG.length - 1].k !== "end") bad.push("trebuie exact un segment `end`, ultimul");
+  if (EP.teaserImg && !fs.existsSync(path.join(VH, EP.teaserImg))) bad.push(`teaserImg lipsește: ${EP.teaserImg}`);
+  bad.forEach(b => console.log("EROARE:", b));
+  console.log(bad.length ? `${bad.length} probleme` : `ok: ${SEG.length} segmente, ${TL.total.toFixed(2)} s, banner la ${TL.end.toFixed(2)} s`);
+  process.exit(bad.length ? 1 : 0);
+}
 let FMT_NOW = "16x9";
+if (flag("check")) check();
 
 (async () => {
   /* 1) scenele din aplicație */
-  if (flag("rec") || flag("force-rec")) for (const fmt of FMTS) for (const s of SEG.filter(x => x.k === "app")) {
+  if (flag("rec") || flag("force-rec")) for (const fmt of FMTS) for (const s of SEG.filter(x => x.k === "app" && (!ONLY || ONLY.includes(x.scene)))) {
     const out = path.join(APPDIR, `${s.scene}_${fmt}.mp4`); if (fs.existsSync(out) && !flag("force-rec")) continue;
     const sc = EP.scenes.find(x => x.id === s.scene); if (!sc) throw new Error("scenă lipsă: " + s.scene); fs.mkdirSync(APPDIR, { recursive: true });
     await recordScene(sc, fmt, APPDIR, { verbose: true });
   }
   /* 2) banner */
   const tag = EP.tag || EP.id.toLowerCase();
-  if (!fs.existsSync(path.join(VH, "endcard", `end_${tag}_16x9.mp4`)) || flag("force-end")) run("node", [path.join(__dirname, "endcard.cjs"), EP.teaser || "", tag]);
+  if (!fs.existsSync(path.join(VH, "endcard", `end_${tag}_16x9.mp4`)) || flag("force-end")) run("node", [path.join(__dirname, "endcard.cjs"), EP.teaser || "", tag, EP.teaserImg ? path.join(VH, EP.teaserImg) : ""]);
   for (const fmt of FMTS) {
     FMT_NOW = fmt; const V = fmt === "9x16", dir = path.join(VH, `${EP.out}_work_${fmt}`); fs.mkdirSync(dir, { recursive: true });
     const { W, H, BAND } = await captions(fmt, dir), APPH = H - BAND;

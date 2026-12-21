@@ -1,8 +1,8 @@
-/* Banner final (end card) comun tuturor episoadelor: node social/house/render/endcard.cjs <next-teaser> [tag] → vid-house/endcard/end_{16x9,9x16}.mp4 (5 s, fade + zoom lent) */
+/* Banner final (end card) comun tuturor episoadelor: node social/house/render/endcard.cjs <next-teaser> [tag] [imagine-teaser] → vid-house/endcard/end_{16x9,9x16}.mp4 (5 s, fade + zoom lent) */
 const fs = require("fs"), path = require("path"), cp = require("child_process");
 let chromium; try { ({ chromium } = require("playwright")); } catch (e) { ({ chromium } = require("/opt/node-tools/node_modules/playwright")); }
 const ROOT = path.resolve(__dirname, "../../.."), OUT = path.join(ROOT, "vid-house", "endcard"); fs.mkdirSync(OUT, { recursive: true });
-const next = process.argv[2] || "", tag = process.argv[3] ? "_" + process.argv[3] : "";
+const next = process.argv[2] || "", tag = process.argv[3] ? "_" + process.argv[3] : "", nextImg = process.argv[4] && fs.existsSync(process.argv[4]) ? fs.readFileSync(process.argv[4]).toString("base64") : "";
 const QR = (() => { const m = { exports: {} }; new Function("module", "exports", fs.readFileSync(path.join(ROOT, "app/ebanist-qr.js"), "utf8"))(m, m.exports); return m.exports; })(), PLAY = "https://play.google.com/store/apps/details?id=com.domusrenov.ebanist";
 const qr = QR.svg(PLAY, { level: "M", border: 2 }).replace("<svg ", '<svg width="100%" height="100%" ');
 const mark = fs.readFileSync(path.join(ROOT, "app/icons/ebanist-mark.svg"), "utf8").replace(/width="[\d.]+" height="[\d.]+"/, 'width="100%" height="100%"');
@@ -17,9 +17,10 @@ const html = P => `<html><style>${CSS}*{margin:0;box-sizing:border-box}body{widt
 .mk{width:${P ? 170 : 120}px;height:${P ? 170 : 120}px;color:#C4B9A8}h1{font:400 ${P ? 96 : 76}px/1.08 F;max-width:${P ? 900 : 860}px}h1 i{color:#C4B9A8}
 .sub{font-size:${P ? 38 : 30}px;letter-spacing:.04em;color:#C4B9A8;max-width:${P ? 860 : 760}px;line-height:1.4}
 .r{display:flex;flex-direction:column;align-items:center;gap:${P ? 34 : 26}px}.bd{width:${P ? 520 : 400}px}.qr{width:${P ? 330 : 250}px;height:${P ? 330 : 250}px;border-radius:18px;overflow:hidden;background:#fff}
-.url{font:600 ${P ? 54 : 44}px I;letter-spacing:.03em}.sm{font-size:${P ? 30 : 24}px;color:#C4B9A8}.nx{font:italic 400 ${P ? 44 : 34}px F;color:#EAE4DA;opacity:.85}</style>
+.url{font:600 ${P ? 54 : 44}px I;letter-spacing:.03em}.sm{font-size:${P ? 30 : 24}px;color:#C4B9A8}.nx{font:italic 400 ${P ? 44 : 34}px F;color:#EAE4DA;opacity:.85}
+.nt{display:flex;align-items:center;gap:${P ? 28 : 22}px;margin-top:${P ? 6 : 2}px}.nt img{width:${P ? 300 : 230}px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:2px solid #C9A66B;box-shadow:0 8px 28px rgba(0,0,0,.45)}.nt .k{font:600 ${P ? 26 : 20}px I;letter-spacing:.14em;text-transform:uppercase;color:#C9A66B}</style>
 <div class="c"><div class="l"><div class="mk">${mark}</div><h1>Every piece you saw,<br><i>designed in Ebanist.</i></h1>
-<div class="sub">Parametric furniture · cut lists · hardware · 3D · client-ready plans</div>${next ? `<div class="nx">${next}</div>` : ""}</div>
+<div class="sub">Parametric furniture · cut lists · hardware · 3D · client-ready plans</div>${nextImg ? `<div class="nt"><img src="data:image/jpeg;base64,${nextImg}"><div><div class="k">Next episode</div><div class="nx">${next}</div></div></div>` : next ? `<div class="nx">${next}</div>` : ""}</div>
 <div class="r"><img class="bd" src="data:image/png;base64,${badge}"><div class="qr">${qr}</div><div class="url">ebanist.com</div><div class="sm">Free to try · scan to install</div></div></div></html>`;
 (async () => {
   const b = await chromium.launch({ executablePath: ["/usr/bin/google-chrome", "/opt/pw-browsers/chromium"].find(p => fs.existsSync(p)), args: ["--no-sandbox"] });
