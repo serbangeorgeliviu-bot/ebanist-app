@@ -2389,6 +2389,12 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
           <div class="f" id="rowCushion" style="display:none"><label data-i="fCushion" for="bCushion">Pernă tapițată (bancă)</label>
             <select id="bCushion"><option value="" data-i="cushNone">Fără</option><option value="1" data-i="cushYes">Cu pernă (L × 70 × P)</option></select></div>
           <p class="mini" id="hCushionP" data-i="hCushion" style="margin:-4px 0 6px;display:none">Adaugă un rând de accesoriu «Cuscino imbottito» (L × 70 × P) și îl desenează în 3D.</p>
+          <div class="f" id="rowFlute" style="display:none"><label data-i="fFlute" for="bFlute">Rigaturi pe ușă (frezate)</label>
+            <select id="bFlute"><option value="" data-i="fluteNone">Fără</option><option value="1" data-i="fluteYes">Cu rigaturi pe uși</option></select></div>
+          <div class="f2" id="rowFluteDim" style="display:none">
+            <div class="f"><label data-i="fFluteW" for="bFluteW">Lățime canal (mm)</label><input id="bFluteW" type="number" inputmode="numeric" min="3" max="40" placeholder="12"></div>
+            <div class="f"><label data-i="fFluteP" for="bFluteP">Pas (mm)</label><input id="bFluteP" type="number" inputmode="numeric" min="10" max="200" placeholder="30"></div></div>
+          <p class="mini" id="hFluteP" data-i="hFlute" style="margin:-4px 0 6px;display:none">Adaugă pe fiecare ușă plină un rând de lucrare «Rigatura anta» și o desenează în 3D.</p>
           <div class="f2" id="rowTblRound" style="display:none">
             <div class="f"><label data-i="fTblR" for="bTblR">Rază colțuri blat (mm)</label><input id="bTblR" type="number" inputmode="numeric" min="0" max="1000" placeholder="0"></div>
             <div class="f"><label data-i="fLegShape" for="bLegShape">Picioare</label>
@@ -5270,12 +5276,19 @@ Object.assign(I18N.pl,{"fTblR": "Promień rogów blatu (mm)", "fLegShape": "Nogi
 Object.assign(I18N.es,{"fTblR": "Radio de esquinas del tablero (mm)", "fLegShape": "Patas", "legSquare": "Cuadradas", "legRound": "Cilíndricas", "legFluted": "Cilíndricas acanaladas", "fLegD": "Diámetro de la pata (mm)", "hTblRound": "El tablero sigue siendo un rectángulo en la lista y en el plano de corte; el radio es una nota. Se ve redondeado en 3D. Con 0 el tablero es recto.", "wTableRoundUnsup_ext": "El radio de esquinas no se aplica a las mesas extensibles: el tablero sigue siendo rectangular.", "opsTableRoundNote": "Tablero con esquinas redondeadas: la pieza se corta rectangular y las esquinas se redondean después (fresadora o lijado). El radio es solo una nota, sin mecanizado."});
 /* D-261: pernă tapițată pe bancă */
 Object.assign(I18N.it,{"fCushion": "Cuscino imbottito (panca)", "cushNone": "Senza", "cushYes": "Con cuscino (L × 70 × P)", "wCushionUnsup_type": "Il cuscino si applica solo a un corpo standard: non è stato aggiunto.", "wCushionUnsup_hang": "Il cuscino non si mette su un corpo sospeso: non è stato aggiunto.", "wCushionUnsup_slope": "Il cuscino non si mette su un corpo con la sommità inclinata: non è stato aggiunto.", "wCushionUnsup_high": "Il corpo è troppo alto per una panca (massimo 600 mm): il cuscino non è stato aggiunto.", "hCushion": "Aggiunge una riga di accessorio «Cuscino imbottito» (L × 70 × P, bouclé) e lo disegna in 3D sopra il corpo. Non si taglia dal pannello e non ha prezzo: si ordina dal tappezziere. Solo per corpi standard bassi (fino a 600 mm)."});
+Object.assign(I18N.it,{"fFlute": "Scanalature sull'anta (fresate)", "fluteNone": "Senza", "fluteYes": "Con scanalature sulle ante", "fFluteW": "Larghezza canale (mm)", "fFluteP": "Passo (mm)", "hFlute": "Aggiunge a ogni anta piena una riga di lavorazione «Rigatura anta» (canali × larghezza / passo) e la disegna in 3D. Le misure dell'anta non cambiano: la fresatura si fa sulla faccia."});
 Object.assign(I18N.ro,{"fCushion": "Pernă tapițată (bancă)", "cushNone": "Fără", "cushYes": "Cu pernă (L × 70 × P)", "wCushionUnsup_type": "Perna se aplică numai la un corp standard: nu a fost adăugată.", "wCushionUnsup_hang": "Perna nu se pune pe un corp suspendat: nu a fost adăugată.", "wCushionUnsup_slope": "Perna nu se pune pe un corp cu partea de sus în pantă: nu a fost adăugată.", "wCushionUnsup_high": "Corpul e prea înalt pentru o bancă (maximum 600 mm): perna nu a fost adăugată.", "hCushion": "Adaugă un rând de accesoriu «Cuscino imbottito» (L × 70 × P, bouclé) și îl desenează în 3D deasupra corpului. Nu se taie din placă și nu are preț: se comandă la tapițer. Numai pentru corpuri standard joase (până la 600 mm)."});
+Object.assign(I18N.ro,{"fFlute": "Rigaturi pe ușă (frezate)", "fluteNone": "Fără", "fluteYes": "Cu rigaturi pe uși", "fFluteW": "Lățime canal (mm)", "fFluteP": "Pas (mm)", "hFlute": "Adaugă pe fiecare ușă plină un rând de lucrare «Rigatura anta» (canale × lățime / pas) și o desenează în 3D. Cotele ușii nu se schimbă: frezarea se face în fața ei."});
 Object.assign(I18N.en,{"fCushion": "Upholstered cushion (bench)", "cushNone": "None", "cushYes": "With cushion (L × 70 × D)", "wCushionUnsup_type": "The cushion applies to a standard cabinet only: it was not added.", "wCushionUnsup_hang": "The cushion cannot go on a wall-hung cabinet: it was not added.", "wCushionUnsup_slope": "The cushion cannot go on a cabinet with a sloped top: it was not added.", "wCushionUnsup_high": "The cabinet is too tall for a bench (600 mm at most): the cushion was not added.", "hCushion": "Adds an accessory line «Upholstered cushion» (L × 70 × D, bouclé) and draws it in 3D on top of the cabinet. It is not cut from board and has no price: order it from the upholsterer. Low standard cabinets only (up to 600 mm)."});
+Object.assign(I18N.en,{"fFlute": "Door flutes (milled)", "fluteNone": "None", "fluteYes": "With flutes on the doors", "fFluteW": "Groove width (mm)", "fFluteP": "Pitch (mm)", "hFlute": "Adds a work line «Rigatura anta» (grooves × width / pitch) for every solid door and draws it in 3D. The door size does not change: the milling is done in its face."});
 Object.assign(I18N.fr,{"fCushion": "Coussin rembourré (banc)", "cushNone": "Sans", "cushYes": "Avec coussin (L × 70 × P)", "wCushionUnsup_type": "Le coussin ne s'applique qu'à un caisson standard : il n'a pas été ajouté.", "wCushionUnsup_hang": "Le coussin ne se pose pas sur un caisson suspendu : il n'a pas été ajouté.", "wCushionUnsup_slope": "Le coussin ne se pose pas sur un caisson à dessus incliné : il n'a pas été ajouté.", "wCushionUnsup_high": "Le caisson est trop haut pour un banc (600 mm au maximum) : le coussin n'a pas été ajouté.", "hCushion": "Ajoute une ligne d'accessoire « Coussin rembourré » (L × 70 × P, bouclé) et le dessine en 3D sur le caisson. Il ne se découpe pas dans un panneau et n'a pas de prix : à commander chez le tapissier. Caissons standard bas seulement (jusqu'à 600 mm)."});
+Object.assign(I18N.fr,{"fFlute": "Cannelures sur la porte (fraisées)", "fluteNone": "Sans", "fluteYes": "Avec cannelures sur les portes", "fFluteW": "Largeur de rainure (mm)", "fFluteP": "Pas (mm)", "hFlute": "Ajoute à chaque porte pleine une ligne de travail « Rigatura anta » (rainures × largeur / pas) et la dessine en 3D. Les cotes de la porte ne changent pas : le fraisage se fait dans sa face."});
 Object.assign(I18N.de,{"fCushion": "Polsterkissen (Sitzbank)", "cushNone": "Ohne", "cushYes": "Mit Kissen (L × 70 × T)", "wCushionUnsup_type": "Das Kissen gilt nur für einen Standardkorpus: es wurde nicht hinzugefügt.", "wCushionUnsup_hang": "Das Kissen kommt nicht auf einen hängenden Korpus: es wurde nicht hinzugefügt.", "wCushionUnsup_slope": "Das Kissen kommt nicht auf einen Korpus mit geneigter Oberseite: es wurde nicht hinzugefügt.", "wCushionUnsup_high": "Der Korpus ist für eine Sitzbank zu hoch (höchstens 600 mm): das Kissen wurde nicht hinzugefügt.", "hCushion": "Fügt eine Zubehörzeile «Polsterkissen» (L × 70 × T, Bouclé) hinzu und zeichnet es in 3D auf den Korpus. Es wird nicht aus der Platte geschnitten und hat keinen Preis: beim Polsterer bestellen. Nur niedrige Standardkorpusse (bis 600 mm)."});
+Object.assign(I18N.de,{"fFlute": "Rillen auf der Tür (gefräst)", "fluteNone": "Ohne", "fluteYes": "Mit Rillen auf den Türen", "fFluteW": "Rillenbreite (mm)", "fFluteP": "Teilung (mm)", "hFlute": "Fügt jeder vollen Tür eine Arbeitszeile «Rigatura anta» (Rillen × Breite / Teilung) hinzu und zeichnet sie in 3D. Das Türmaß ändert sich nicht: gefräst wird in der Fläche."});
 Object.assign(I18N.pl,{"fCushion": "Poduszka tapicerowana (ławka)", "cushNone": "Brak", "cushYes": "Z poduszką (L × 70 × G)", "wCushionUnsup_type": "Poduszka dotyczy tylko korpusu standardowego: nie została dodana.", "wCushionUnsup_hang": "Poduszki nie kładzie się na korpusie wiszącym: nie została dodana.", "wCushionUnsup_slope": "Poduszki nie kładzie się na korpusie ze skośną górą: nie została dodana.", "wCushionUnsup_high": "Korpus jest za wysoki na ławkę (maksymalnie 600 mm): poduszka nie została dodana.", "hCushion": "Dodaje wiersz akcesorium «Poduszka tapicerowana» (L × 70 × G, bouclé) i rysuje ją w 3D na korpusie. Nie jest cięta z płyty i nie ma ceny: zamawia się u tapicera. Tylko niskie korpusy standardowe (do 600 mm)."});
+Object.assign(I18N.pl,{"fFlute": "Rowki na drzwiach (frezowane)", "fluteNone": "Bez", "fluteYes": "Z rowkami na drzwiach", "fFluteW": "Szerokość rowka (mm)", "fFluteP": "Rozstaw (mm)", "hFlute": "Dodaje do każdych pełnych drzwi wiersz pracy «Rigatura anta» (rowki × szerokość / rozstaw) i rysuje go w 3D. Wymiar drzwi się nie zmienia: frezuje się w ich licu."});
 Object.assign(I18N.es,{"fCushion": "Cojín tapizado (banco)", "cushNone": "Sin", "cushYes": "Con cojín (L × 70 × P)", "wCushionUnsup_type": "El cojín solo se aplica a un cuerpo estándar: no se ha añadido.", "wCushionUnsup_hang": "El cojín no se coloca sobre un cuerpo colgado: no se ha añadido.", "wCushionUnsup_slope": "El cojín no se coloca sobre un cuerpo con la parte superior inclinada: no se ha añadido.", "wCushionUnsup_high": "El cuerpo es demasiado alto para un banco (máximo 600 mm): no se ha añadido el cojín.", "hCushion": "Añade una línea de accesorio «Cojín tapizado» (L × 70 × P, bouclé) y lo dibuja en 3D sobre el cuerpo. No se corta del tablero y no tiene precio: se encarga al tapicero. Solo cuerpos estándar bajos (hasta 600 mm)."});
+Object.assign(I18N.es,{"fFlute": "Estrías en la puerta (fresadas)", "fluteNone": "Sin", "fluteYes": "Con estrías en las puertas", "fFluteW": "Ancho de ranura (mm)", "fFluteP": "Paso (mm)", "hFlute": "Añade a cada puerta maciza una línea de trabajo «Rigatura anta» (ranuras × ancho / paso) y la dibuja en 3D. La medida de la puerta no cambia: el fresado se hace en su cara."});
 Object.assign(I18N.it,{"pieceQtyBad": "Quantità non valida: serve un numero intero da 1 in su.", "setRange": "Valore fuori limiti: {f}. Controlla il campo prima di salvare."}); /* audit 18.12.2026 G-01/G-02 */
 Object.assign(I18N.ro,{"pieceQtyBad": "Cantitate invalidă: trebuie un număr întreg, minim 1.", "setRange": "Valoare în afara limitelor: {f}. Verifică câmpul înainte de salvare."}); /* audit 18.12.2026 G-01/G-02 */
 Object.assign(I18N.en,{"pieceQtyBad": "Invalid quantity: enter a whole number, 1 or more.", "setRange": "Value out of range: {f}. Check the field before saving."}); /* audit 18.12.2026 G-01/G-02 */
@@ -13722,6 +13735,7 @@ function deskRows(){
   $("rowDeskKbW").style.display=d&&$("bDeskKb").value?"":"none";
   $("rowTblExt").style.display=$("bTipo").value==="tavolo"?"":"none";
   $("rowCushion").style.display=$("hCushionP").style.display=$("bTipo").value==="standard"?"":"none";
+  $("rowFlute").style.display=$("hFluteP").style.display=$("bTipo").value==="standard"?"":"none"; $("rowFluteDim").style.display=$("bTipo").value==="standard"&&$("bFlute").value?"":"none";
   $("rowTblRound").style.display=$("hTblRoundP").style.display=$("bTipo").value==="tavolo"?"":"none"; $("rowLegD").style.display=$("bTipo").value==="tavolo"&&$("bLegShape").value?"":"none";
   $("rowDeskRet").style.display=d?"":"none"; $("rowDeskRetN").style.display=d&&$("bDeskRet").value?"":"none"; $("rowDeskRetLeg").style.display=d&&$("bDeskRet").value?"":"none";
   $("rowDeskShelf").style.display=d?"":"none";
@@ -13773,9 +13787,21 @@ function cushionFromForm(cfg){
   if(el.value==="1"&&$("bTipo").value==="standard") cfg.cushion=1; else delete cfg.cushion;
   return cfg;
 }
+/* D-263: rigaturi pe uși din Constructor. Aceleași câmpuri ca din «Din poză» (flute/fluteW/fluteP); valorile se limitează ca în addFlute. */
+function fluteFromForm(cfg){
+  const el=$("bFlute"); if(!el) return cfg;
+  if(el.value==="1"&&$("bTipo").value==="standard"){
+    cfg.flute=1;
+    const w=parseInt($("bFluteW").value,10), p=parseInt($("bFluteP").value,10);
+    const W=isFinite(w)&&w>0?Math.max(3,Math.min(40,w)):0;
+    if(W) cfg.fluteW=W; else delete cfg.fluteW;
+    if(isFinite(p)&&p>0) cfg.fluteP=Math.max((W||12)+4,Math.min(200,p)); else delete cfg.fluteP;
+  } else { delete cfg.flute; delete cfg.fluteW; delete cfg.fluteP; }
+  return cfg;
+}
 function cfgFromForm(){
   const v=(id,def)=>{const n=parseInt($(id).value,10);return isFinite(n)&&n>=0?n:def;};
-  return cushionFromForm(tableFromForm(glassFromForm(wineFromForm(tiltFromForm({name:$("bName").value.trim(), type:$("bTipo").value,
+  return fluteFromForm(cushionFromForm(tableFromForm(glassFromForm(wineFromForm(tiltFromForm({name:$("bName").value.trim(), type:$("bTipo").value,
     L:Math.max(100,v("bL",800)), L2:Math.max(300,v("bL2",900)),
     H:(()=>{ const sl=slopeFromForm(); return sl&&sl.h0>0&&sl.h1>0?Math.max(sl.h0,sl.h1):Math.max(100,v("bH",720)); })(),
     P:$("bTipo").value==="contur"?contDepth():(["lambriu","boiserie"].includes($("bTipo").value)?lamDepth():Math.max(100,v("bP",500))),
@@ -13856,7 +13882,7 @@ function cfgFromForm(){
        assolute, il modo dello schienale, gli arretramenti. Senza questa riga
        il primo tocco su un campo qualunque le cancellava in silenzio. */
     ...($("bTipo").value==="contur"?contCfg():{}),
-    ...cfgCarry(buildCfg)})))));
+    ...cfgCarry(buildCfg)}))))));
 }
 /* grosimea piesei cu contur = materialul corpului (informativ, ca adâncimea lambriului) */
 function contDepth(){ const m=matById($("bMatBody").value); return Math.max(1,m&&+m.th>0?+m.th:0); }
@@ -13958,6 +13984,7 @@ function syncBuildForm(){
   $("bBack").value=buildCfg.back?1:0; $("bHang").value=buildCfg.hang?1:0;
   $("bStepH").value=buildCfg.stepH||""; $("bStepP").value=buildCfg.stepP||"";
   $("bCushion").value=buildCfg.cushion?"1":"";
+  $("bFlute").value=buildCfg.flute?"1":""; $("bFluteW").value=buildCfg.flute&&buildCfg.fluteW>0?buildCfg.fluteW:""; $("bFluteP").value=buildCfg.flute&&buildCfg.fluteP>0?buildCfg.fluteP:"";
   $("bTblR").value=buildCfg.tableR>0?buildCfg.tableR:""; $("bLegShape").value=["round","fluted"].includes(buildCfg.legShape)?buildCfg.legShape:""; $("bLegD").value=buildCfg.legD>0?buildCfg.legD:"";
   $("bWineCols").value=buildCfg.wineCols>0&&buildCfg.wineRows>0?buildCfg.wineCols:""; $("bWineRows").value=buildCfg.wineCols>0&&buildCfg.wineRows>0?buildCfg.wineRows:"";
   buildObst=buildCfg.obstacles||[];
@@ -14945,7 +14972,7 @@ function renderBuild(){
   [60,350].forEach(ms=>setTimeout(()=>{ if(currentView!=="build") return; try{ if(gl3dOn()) window.GL3D.resize(); drawPreview(); }catch(e){} },ms));
   if(!buildFormReady){
     syncBuildForm();
-    ["bName","bTipo","bL","bL2","bH","bP","bAngL","bAngR","bMatBody","bMatFront","bMatBack","bPlinth","bTram","bShelves","bDrawers","bDoors","bBack","bHang","bFront","bSupport","bHandles","bShelfT","bBoxes","bCorner","bCornerKind","bHangGap","bShelfEven","bShelfStep","bShelfTilt","bShelfLip","bWineCols","bWineRows","bShelfMat","bBow","bRc","bOpen","bOpenDoor","bOpenDr","bLiftUp","bDeskKb","bDeskKbW","bDeskCab","bDeskPed","bDeskPedW","bDeskPedDr","bTblExt","bCushion","bTblR","bLegShape","bLegD","bDeskRet","bDeskRetLeg","bDeskRetL","bDeskRetW","bDeskShelf","bDeskShelfY","bDeskDrw","bDeskMod","bDeskModH","bBedDay","bBedFootH","bBedStor","bBedFrame","bBedMat","bBedFrameKg","bBedBox","bBedBoxN",
+    ["bName","bTipo","bL","bL2","bH","bP","bAngL","bAngR","bMatBody","bMatFront","bMatBack","bPlinth","bTram","bShelves","bDrawers","bDoors","bBack","bHang","bFront","bSupport","bHandles","bShelfT","bBoxes","bCorner","bCornerKind","bHangGap","bShelfEven","bShelfStep","bShelfTilt","bShelfLip","bWineCols","bWineRows","bShelfMat","bBow","bRc","bOpen","bOpenDoor","bOpenDr","bLiftUp","bDeskKb","bDeskKbW","bDeskCab","bDeskPed","bDeskPedW","bDeskPedDr","bTblExt","bCushion","bFlute","bFluteW","bFluteP","bTblR","bLegShape","bLegD","bDeskRet","bDeskRetLeg","bDeskRetL","bDeskRetW","bDeskShelf","bDeskShelfY","bDeskDrw","bDeskMod","bDeskModH","bBedDay","bBedFootH","bBedStor","bBedFrame","bBedMat","bBedFrameKg","bBedBox","bBedBoxN",
      "bDrawSys","bDrawDist","bDrawFH","bDrawZone","bDrawH","bDrawInset","bDrawPos","bStepH","bStepP"]
       .forEach(id=>{ $(id).addEventListener("input",drawPreview); $(id).addEventListener("change",drawPreview); });
     /* il pannello cassetti si ridisegna prima dell'anteprima: cambiando sistema
@@ -14988,7 +15015,7 @@ function renderBuild(){
     $("bSuspKg").addEventListener("input",drawPreview);
     $("bSuspPick").addEventListener("change",suspPickChange); $("bSupport").addEventListener("change",renderSuspPick); $("bTipo").addEventListener("change",renderSuspPick);
     $("bTipo").addEventListener("change",renderAbs);
-    ["bTipo","bDeskKb","bDeskPed","bBedStor","bDeskMod","bDeskRet"].forEach(id=>$(id).addEventListener("change",deskRows));
+    ["bTipo","bDeskKb","bDeskPed","bBedStor","bDeskMod","bDeskRet","bFlute"].forEach(id=>$(id).addEventListener("change",deskRows));
     $("bTipo").addEventListener("change",()=>{
       $("rowRc").style.display=($("bTipo").value==="raccordato")?"":"none";
       if($("bTipo").value==="raccordato"&&!$("bRc").value) $("bRc").value=80;
@@ -24011,12 +24038,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.169.0"; /* APP_VER-MARKER */
+const APP_VER="5.170.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v379";
+const SW_CACHE="ebanist-v380";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

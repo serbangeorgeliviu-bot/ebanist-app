@@ -7766,6 +7766,49 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("walkcam: capture fără cam e identic înainte/după; cu cam e determinist și diferit; cam invalid = eroare", r.same && r.det && r.diff && /invalid/.test(r.bad) && r.mod, JSON.stringify(r));
   }
 
+  head("Rigaturi pe uși din Constructor (D-263): formular, distinta, 3D");
+  {
+    const r = await pg.evaluate(async () => {
+      closeSheets(); const o = {};
+      const set = (id, v) => { $(id).value = v; };
+      set("bTipo", "standard"); deskRows();
+      o.vis = $("rowFlute").style.display === "" && $("rowFluteDim").style.display === "none";
+      set("bFlute", "1"); deskRows(); o.dim = $("rowFluteDim").style.display === "";
+      set("bFluteW", "10"); set("bFluteP", "40");
+      let c = cfgFromForm(); o.cfg = c.flute === 1 && c.fluteW === 10 && c.fluteP === 40;
+      set("bFluteP", "5"); c = cfgFromForm(); o.clampP = c.fluteP === 14;
+      set("bFluteW", "99"); set("bFluteP", ""); c = cfgFromForm(); o.clampW = c.fluteW === 40 && c.fluteP === undefined;
+      set("bFlute", ""); c = cfgFromForm(); o.off = c.flute === undefined && c.fluteW === undefined && c.fluteP === undefined;
+      set("bFlute", "1"); set("bFluteW", "12"); set("bFluteP", "30"); set("bTipo", "tavolo"); deskRows(); c = cfgFromForm();
+      o.type = c.flute === undefined && $("rowFlute").style.display === "none";
+      set("bTipo", "standard");
+      /* distinta: rândul apare numai cu flute; fără flute = identică */
+      const base = { ...PRESETS[Object.keys(PRESETS)[0]], name: "F", L: 900, H: 1800, doors: 2, front: "piena" };
+      const q0 = proj(); q0.pieces = []; q0.configs = {}; q0.layout = {};
+      generateInto(q0, base); const p0 = q0.pieces.slice(); o.plain = !p0.some(x => /Rigatura/.test(x.elemento));
+      const fl = { ...base, flute: 1, fluteW: 10, fluteP: 40 };
+      const q1 = proj(); q1.pieces = []; q1.configs = {}; q1.layout = {};
+      generateInto(q1, fl);
+      const row = q1.pieces.find(x => /^Rigatura anta/.test(x.elemento));
+      o.row = !!row && /×10\/40\)/.test(row.elemento);
+      const noId = L => JSON.stringify(L.map(x => { const y = { ...x }; delete y.id; return y; }));
+      o.rest = noId(q1.pieces.filter(x => !/Rigatura/.test(x.elemento))) === noId(p0);
+      /* 3D: cu flute lamele pe ușă, fără flute nu; schimbarea pasului schimbă imaginea */
+      const cap = cfg => { GL3D.render(cfg, { explode: 0 }); return GL3D.capture(cfg, { w: 320, h: 240 }).img; };
+      GL3D.set({ lux: false });
+      const a = cap(base); await new Promise(r => setTimeout(r, 700));
+      const b = cap(fl), b2 = cap(fl), d = cap({ ...fl, fluteP: 80 }), a2 = cap(base);
+      o.d3 = a !== b && b === b2 && b !== d && a === a2;
+      return o;
+    });
+    ok("flute: rând vizibil numai la corp standard, câmpul dimensiuni la bifă", r.vis && r.dim && r.type, JSON.stringify(r));
+    ok("flute: cfg din formular cu limite (pas ≥ canal+4, canal 3–40), fără bifă nu rămâne nimic", r.cfg && r.clampP && r.clampW && r.off, JSON.stringify(r));
+    ok("flute: rândul «Rigatura anta» numai cu flute, restul distintei identic", r.plain && r.row && r.rest, JSON.stringify(r));
+    ok("flute: 3D cu lamele, determinist, pasul schimbă imaginea, fără flute = ca înainte", r.d3, JSON.stringify(r));
+    const miss = await pg.evaluate(() => { const ks = ["fFlute", "fluteNone", "fluteYes", "fFluteW", "fFluteP", "hFlute"]; return ["ro","en","it","fr","de","pl","es"].filter(l => ks.some(k => !I18N[l][k])); });
+    ok("flute: textele nou în toate cele 7 limbi", miss.length === 0, JSON.stringify(miss));
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

@@ -3,6 +3,15 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.170.0 — 20 decembrie 2026
+
+**Rigaturi pe uși în Constructor, D-263.** Pe un corp `standard`, formularul are acum «Rigaturi pe ușă (frezate)» (Fără / Cu rigaturi pe uși) cu lățimea canalului (3–40 mm, implicit 12) și pasul (canal + 4 … 200 mm, implicit 30). Aceleași câmpuri `flute`/`fluteW`/`fluteP` ca din «Din poză» (D-227), deci distinta rămâne cea de dinainte: rândul de lucrare «Rigatura anta (n×w/pas)», cota ușii neatinsă.
+- `viewer3d.js`: cu `cfg.flute` ușile pline se desenează cu lamele (semi-cilindri, rază = (pas − canal)/2, la fiecare pas) și fără modul lux; semnătura modelului include rigaturile ca pieselor să se refacă la schimbare. Fără `cfg.flute`, modul lux rămâne 22 / 11 mm, neschimbat.
+- `index.html`: `fluteFromForm` (limite ca în `addFlute`), rând + câmpuri de dimensiuni, 6 chei I18N în 7 limbi. Intrare în Noutăți în 7 limbi.
+- Teste: blocul e2e «Rigaturi pe uși din Constructor» (formular, limite, distinta identică fără flute, 3D determinist).
+
+---
+
 ## 5.169.0 — 20 decembrie 2026
 
 **Cameră de plimbare în vizualizatorul 3D, D-262.** Pentru vizita ghidată a casei: `GL3D.capture(cfg, {cam:{eye:[x,y,z], target:[x,y,z], fov}})` (mm) și `GL3D.setCam(cam | null)` pun camera într-un punct, cu ținta și câmpul vizual date, în loc de orbită. Nu se schimbă nimic din ce vede utilizatorul: fără `cam` orbita e cea de dinainte (aceeași imagine, pixel cu pixel, verificată pe 5.168.0).

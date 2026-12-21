@@ -15,9 +15,9 @@ module.exports = function () {
     floorTone: 12822137,
     defaults: D,
     bodies: [
-      { cfg: { name: "H01 Bancă + dulap", L: 1200, H: 2700, P: 520, plinth: 100, doors: 2, shelves: 2, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, flute: 1, matFront: OAK, led: "top", ledSw: "hidden" }, at: at(0) },
+      { cfg: { name: "H01 Bancă + dulap", L: 1200, H: 2700, P: 520, plinth: 100, doors: 2, shelves: 2, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, flute: 1, fluteW: 4, fluteP: 22, matFront: OAK, led: "top", ledSw: "hidden" }, at: at(0) },
       { cfg: { name: "H02 Panou oglindă", L: 600, H: 2700, P: 360, plinth: 100, doors: 1, shelves: 0, mirror: 1 }, at: at(1200) },
-      { cfg: { name: "H03 Consolă", L: 1200, H: 450, P: 520, support: "sospeso", drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, flute: 1, matFront: OAK, top: "plin", edgeSeal: null }, at: at(1800, 800) },
+      { cfg: { name: "H03 Consolă", L: 1200, H: 450, P: 520, support: "sospeso", drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, flute: 1, fluteW: 4, fluteP: 22, matFront: OAK, top: "plin", edgeSeal: null }, at: at(1800, 800) },
       { cfg: { name: "H03b Nișă chei", L: 1200, H: 1100, P: 360, support: "sospeso", shelves: 1, led: "top", ledSw: "hidden" }, at: at(1800, 1400) },
       { cfg: { name: "H04 Dulap haine + pantofi", L: 1200, H: 2700, P: 600, plinth: 100, doors: 2, shelves: 3, hang: 1, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", flute: 0, matFront: SAND }, at: at(3000) }
     ],
