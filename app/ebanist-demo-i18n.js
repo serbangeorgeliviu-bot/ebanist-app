@@ -8,7 +8,7 @@ var DEMO_I18N = {
   "demoF_kbd": "Ripiano tastiera",
   "demoF_ceramic": "Ceramica 45°",
   "demoTitle": "Progetti demo",
-  "demoSub": "Tre arredi completi per vedere cosa sa fare Ebanist: 3D, luci, ante che si aprono, distinte. Si carica una copia: i tuoi progetti non si toccano.",
+  "demoSub": "Arredi completi per vedere cosa sa fare Ebanist: 3D, luci, ante che si aprono, distinte. Si carica una copia: i tuoi progetti non si toccano.",
   "demoOpen": "Apri",
   "demoNote": "La copia non conta nel limite dei progetti gratuiti. Finché non la rinomini o duplichi è un esempio; i documenti restano Pro.",
   "demoFail": "Impossibile caricare il progetto demo. Controlla la connessione.",
@@ -18,7 +18,12 @@ var DEMO_I18N = {
   "demoN_kitchen": "Cucina — isola e colonne",
   "demoD_kitchen": "Cucina a L con isola: colonne con nicchie per elettrodomestici, angolo con carosello, estraibili, ribalte con SERVO-DRIVE, piano in ceramica con giunto a 45°, gola e LED.",
   "demoN_bedroom": "Camera da letto e cabina armadio",
-  "demoD_bedroom": "Camera con cabina: armadio con ante scorrevoli e cassetti, ante pieghevoli, letto con contenitore a pistoni, boiserie e mensola con LED, scrivania con ripiano tastiera e passacavi."
+  "demoD_bedroom": "Camera con cabina: armadio con ante scorrevoli e cassetti, ante pieghevoli, letto con contenitore a pistoni, boiserie e mensola con LED, scrivania con ripiano tastiera e passacavi.",
+  "demoN_calma": "Calma Materica — Riviera 2027",
+  "demoD_calma": "12 stanze, una cartella per ciascuna: mobili di lusso 2027 dall'ingresso alla terrazza, con rigature, LED, vetro, bronzo e travertino. Si carica l'intera collezione: ogni stanza si apre come un progetto normale.",
+  "demoChipRooms": "12 stanze",
+  "demoChipFolders": "Cartelle per stanza",
+  "demoDoneColl": "Collezione caricata: {n}"
  },
  "ro": {
   "demoBtn": "Proiecte demo",
@@ -28,7 +33,7 @@ var DEMO_I18N = {
   "demoF_kbd": "Raft tastatură",
   "demoF_ceramic": "Ceramică 45°",
   "demoTitle": "Proiecte demo",
-  "demoSub": "Trei amenajări complete ca să vezi ce poate Ebanist: 3D, lumini, uși care se deschid, distinte. Se încarcă o copie: proiectele tale nu se ating.",
+  "demoSub": "Amenajări complete ca să vezi ce poate Ebanist: 3D, lumini, uși care se deschid, distinte. Se încarcă o copie: proiectele tale nu se ating.",
   "demoOpen": "Deschide",
   "demoNote": "Copia nu intră în limita proiectelor gratuite. Până o redenumești sau o duplici e un exemplu; documentele rămân Pro.",
   "demoFail": "Proiectul demo nu s-a putut încărca. Verifică conexiunea.",
@@ -38,7 +43,12 @@ var DEMO_I18N = {
   "demoN_kitchen": "Bucătărie — insulă și coloane",
   "demoD_kitchen": "Bucătărie în L cu insulă: coloane cu nișe pentru aparate, colț cu carusel, extractibile, clape cu SERVO-DRIVE, blat ceramic cu îmbinare la 45°, gola și LED.",
   "demoN_bedroom": "Dormitor și dressing",
-  "demoD_bedroom": "Dormitor cu dressing: dulap cu uși glisante și sertare, uși pliante, pat cu ladă ridicabilă pe pistoane, lambriu și raft cu LED, birou cu raft de tastatură și treceri de cablu."
+  "demoD_bedroom": "Dormitor cu dressing: dulap cu uși glisante și sertare, uși pliante, pat cu ladă ridicabilă pe pistoane, lambriu și raft cu LED, birou cu raft de tastatură și treceri de cablu.",
+  "demoN_calma": "Calma Materica — Riviera 2027",
+  "demoD_calma": "12 camere, câte un folder pentru fiecare: mobilier de lux 2027 de la hol până la terasă, cu rigaturi, LED, sticlă, bronz și travertin. Se încarcă întreaga colecție: fiecare cameră se deschide ca un proiect obișnuit.",
+  "demoChipRooms": "12 camere",
+  "demoChipFolders": "Foldere pe camere",
+  "demoDoneColl": "Colecție încărcată: {n}"
  },
  "en": {
   "demoBtn": "Demo projects",
@@ -48,7 +58,7 @@ var DEMO_I18N = {
   "demoF_kbd": "Keyboard shelf",
   "demoF_ceramic": "Ceramic 45°",
   "demoTitle": "Demo projects",
-  "demoSub": "Three complete interiors to see what Ebanist can do: 3D, lights, opening doors, cut lists. A copy is loaded: your own projects are never touched.",
+  "demoSub": "Complete interiors to see what Ebanist can do: 3D, lights, opening doors, cut lists. A copy is loaded: your own projects are never touched.",
   "demoOpen": "Open",
   "demoNote": "The copy does not count towards the free project limit. It stays an example until you rename or duplicate it; documents remain Pro.",
   "demoFail": "The demo project could not be loaded. Check your connection.",
@@ -58,7 +68,12 @@ var DEMO_I18N = {
   "demoN_kitchen": "Kitchen — island and tall units",
   "demoD_kitchen": "L-shaped kitchen with island: tall units with appliance niches, carousel corner, pull-outs, lift-ups with SERVO-DRIVE, ceramic worktop with a 45° mitre, gola and LED.",
   "demoN_bedroom": "Bedroom and walk-in wardrobe",
-  "demoD_bedroom": "Bedroom with dressing area: sliding-door wardrobe with drawers, folding doors, bed with gas-strut storage, fluted panel and LED shelf, desk with keyboard shelf and cable passes."
+  "demoD_bedroom": "Bedroom with dressing area: sliding-door wardrobe with drawers, folding doors, bed with gas-strut storage, fluted panel and LED shelf, desk with keyboard shelf and cable passes.",
+  "demoN_calma": "Calma Materica — Riviera 2027",
+  "demoD_calma": "12 rooms, one folder for each: 2027 luxury furniture from the entrance hall to the terrace, with fluting, LED, glass, bronze and travertine. The whole collection is loaded: each room opens like an ordinary project.",
+  "demoChipRooms": "12 rooms",
+  "demoChipFolders": "Folders by room",
+  "demoDoneColl": "Collection loaded: {n}"
  },
  "fr": {
   "demoBtn": "Projets démo",
@@ -68,7 +83,7 @@ var DEMO_I18N = {
   "demoF_kbd": "Tablette clavier",
   "demoF_ceramic": "Céramique 45°",
   "demoTitle": "Projets démo",
-  "demoSub": "Trois aménagements complets pour voir ce que fait Ebanist : 3D, lumières, portes qui s'ouvrent, listes de débit. Une copie est chargée : vos projets ne sont pas touchés.",
+  "demoSub": "Des aménagements complets pour voir ce que fait Ebanist : 3D, lumières, portes qui s'ouvrent, listes de débit. Une copie est chargée : vos projets ne sont pas touchés.",
   "demoOpen": "Ouvrir",
   "demoNote": "La copie ne compte pas dans la limite des projets gratuits. Elle reste un exemple tant que vous ne la renommez pas ni ne la dupliquez ; les documents restent Pro.",
   "demoFail": "Impossible de charger le projet démo. Vérifiez la connexion.",
@@ -78,7 +93,12 @@ var DEMO_I18N = {
   "demoN_kitchen": "Cuisine — îlot et colonnes",
   "demoD_kitchen": "Cuisine en L avec îlot : colonnes avec niches d'électroménager, angle à carrousel, tiroirs coulissants, abattants avec SERVO-DRIVE, plan de travail en céramique à coupe d'onglet 45°, gola et LED.",
   "demoN_bedroom": "Chambre et dressing",
-  "demoD_bedroom": "Chambre avec dressing : armoire à portes coulissantes et tiroirs, portes pliantes, lit avec coffre à vérins, panneau cannelé et étagère LED, bureau avec tablette clavier et passe-câbles."
+  "demoD_bedroom": "Chambre avec dressing : armoire à portes coulissantes et tiroirs, portes pliantes, lit avec coffre à vérins, panneau cannelé et étagère LED, bureau avec tablette clavier et passe-câbles.",
+  "demoN_calma": "Calma Materica — Riviera 2027",
+  "demoD_calma": "12 pièces, un dossier pour chacune : mobilier de luxe 2027 de l'entrée à la terrasse, avec cannelures, LED, verre, bronze et travertin. Toute la collection se charge : chaque pièce s'ouvre comme un projet ordinaire.",
+  "demoChipRooms": "12 pièces",
+  "demoChipFolders": "Dossiers par pièce",
+  "demoDoneColl": "Collection chargée : {n}"
  },
  "de": {
   "demoBtn": "Demo-Projekte",
@@ -88,7 +108,7 @@ var DEMO_I18N = {
   "demoF_kbd": "Tastaturauszug",
   "demoF_ceramic": "Keramik 45°",
   "demoTitle": "Demo-Projekte",
-  "demoSub": "Drei komplette Einrichtungen, um zu sehen, was Ebanist kann: 3D, Licht, sich öffnende Türen, Zuschnittlisten. Es wird eine Kopie geladen: Ihre eigenen Projekte bleiben unberührt.",
+  "demoSub": "Komplette Einrichtungen, um zu sehen, was Ebanist kann: 3D, Licht, sich öffnende Türen, Zuschnittlisten. Es wird eine Kopie geladen: Ihre eigenen Projekte bleiben unberührt.",
   "demoOpen": "Öffnen",
   "demoNote": "Die Kopie zählt nicht zum Limit der kostenlosen Projekte. Sie bleibt ein Beispiel, bis Sie sie umbenennen oder duplizieren; Dokumente bleiben Pro.",
   "demoFail": "Das Demo-Projekt konnte nicht geladen werden. Prüfen Sie die Verbindung.",
@@ -98,7 +118,12 @@ var DEMO_I18N = {
   "demoN_kitchen": "Küche — Insel und Hochschränke",
   "demoD_kitchen": "L-Küche mit Insel: Hochschränke mit Gerätenischen, Karussell-Eckschrank, Auszüge, Klappen mit SERVO-DRIVE, Keramik-Arbeitsplatte mit 45°-Gehrung, Gola und LED.",
   "demoN_bedroom": "Schlafzimmer und Ankleide",
-  "demoD_bedroom": "Schlafzimmer mit Ankleide: Schrank mit Schiebetüren und Schubladen, Falttüren, Bett mit Gasdruckfeder-Stauraum, geriffelte Paneele und LED-Regal, Schreibtisch mit Tastaturauszug und Kabeldurchlässen."
+  "demoD_bedroom": "Schlafzimmer mit Ankleide: Schrank mit Schiebetüren und Schubladen, Falttüren, Bett mit Gasdruckfeder-Stauraum, geriffelte Paneele und LED-Regal, Schreibtisch mit Tastaturauszug und Kabeldurchlässen.",
+  "demoN_calma": "Calma Materica — Riviera 2027",
+  "demoD_calma": "12 Räume, je ein Ordner: Luxusmöbel 2027 vom Eingang bis zur Terrasse, mit Rillen, LED, Glas, Bronze und Travertin. Die ganze Sammlung wird geladen: Jeder Raum öffnet sich wie ein gewöhnliches Projekt.",
+  "demoChipRooms": "12 Räume",
+  "demoChipFolders": "Ordner pro Raum",
+  "demoDoneColl": "Sammlung geladen: {n}"
  },
  "pl": {
   "demoBtn": "Projekty demo",
@@ -108,7 +133,7 @@ var DEMO_I18N = {
   "demoF_kbd": "Półka na klawiaturę",
   "demoF_ceramic": "Ceramika 45°",
   "demoTitle": "Projekty demo",
-  "demoSub": "Trzy kompletne aranżacje, żeby zobaczyć, co potrafi Ebanist: 3D, światło, otwierane drzwi, listy formatek. Ładuje się kopia: Twoje projekty pozostają nietknięte.",
+  "demoSub": "Kompletne aranżacje, żeby zobaczyć, co potrafi Ebanist: 3D, światło, otwierane drzwi, listy formatek. Ładuje się kopia: Twoje projekty pozostają nietknięte.",
   "demoOpen": "Otwórz",
   "demoNote": "Kopia nie wlicza się do limitu darmowych projektów. Pozostaje przykładem, dopóki jej nie zmienisz ani nie zduplikujesz; dokumenty nadal są w Pro.",
   "demoFail": "Nie udało się wczytać projektu demo. Sprawdź połączenie.",
@@ -118,7 +143,12 @@ var DEMO_I18N = {
   "demoN_kitchen": "Kuchnia — wyspa i zabudowa",
   "demoD_kitchen": "Kuchnia w kształcie L z wyspą: słupki z niszami na sprzęt, narożnik z karuzelą, wysuwane kosze, klapy z SERVO-DRIVE, blat ceramiczny łączony pod kątem 45°, gola i LED.",
   "demoN_bedroom": "Sypialnia i garderoba",
-  "demoD_bedroom": "Sypialnia z garderobą: szafa z drzwiami przesuwnymi i szufladami, drzwi składane, łóżko z pojemnikiem na siłownikach, panel ryflowany i półka LED, biurko z półką na klawiaturę i przepustami na kable."
+  "demoD_bedroom": "Sypialnia z garderobą: szafa z drzwiami przesuwnymi i szufladami, drzwi składane, łóżko z pojemnikiem na siłownikach, panel ryflowany i półka LED, biurko z półką na klawiaturę i przepustami na kable.",
+  "demoN_calma": "Calma Materica — Riviera 2027",
+  "demoD_calma": "12 pomieszczeń, po jednym folderze na każde: luksusowe meble 2027 od przedpokoju po taras, z rowkami, LED, szkłem, brązem i trawertynem. Ładuje się cała kolekcja: każde pomieszczenie otwiera się jak zwykły projekt.",
+  "demoChipRooms": "12 pomieszczeń",
+  "demoChipFolders": "Foldery wg pomieszczeń",
+  "demoDoneColl": "Wczytano kolekcję: {n}"
  },
  "es": {
   "demoBtn": "Proyectos demo",
@@ -128,7 +158,7 @@ var DEMO_I18N = {
   "demoF_kbd": "Bandeja de teclado",
   "demoF_ceramic": "Cerámica 45°",
   "demoTitle": "Proyectos demo",
-  "demoSub": "Tres ambientes completos para ver lo que hace Ebanist: 3D, luces, puertas que se abren, listas de corte. Se carga una copia: tus proyectos no se tocan.",
+  "demoSub": "Ambientes completos para ver lo que hace Ebanist: 3D, luces, puertas que se abren, listas de corte. Se carga una copia: tus proyectos no se tocan.",
   "demoOpen": "Abrir",
   "demoNote": "La copia no cuenta en el límite de proyectos gratuitos. Sigue siendo un ejemplo hasta que la renombres o la dupliques; los documentos siguen siendo Pro.",
   "demoFail": "No se pudo cargar el proyecto demo. Comprueba la conexión.",
@@ -138,7 +168,12 @@ var DEMO_I18N = {
   "demoN_kitchen": "Cocina — isla y columnas",
   "demoD_kitchen": "Cocina en L con isla: columnas con nichos para electrodomésticos, rincón con carrusel, extraíbles, abatibles con SERVO-DRIVE, encimera cerámica con inglete a 45°, gola y LED.",
   "demoN_bedroom": "Dormitorio y vestidor",
-  "demoD_bedroom": "Dormitorio con vestidor: armario de puertas correderas y cajones, puertas plegables, cama con canapé de pistones, panel acanalado y estante con LED, escritorio con bandeja de teclado y pasacables."
+  "demoD_bedroom": "Dormitorio con vestidor: armario de puertas correderas y cajones, puertas plegables, cama con canapé de pistones, panel acanalado y estante con LED, escritorio con bandeja de teclado y pasacables.",
+  "demoN_calma": "Calma Materica — Riviera 2027",
+  "demoD_calma": "12 estancias, una carpeta para cada una: mobiliario de lujo 2027 del recibidor a la terraza, con acanalados, LED, vidrio, bronce y travertino. Se carga toda la colección: cada estancia se abre como un proyecto normal.",
+  "demoChipRooms": "12 estancias",
+  "demoChipFolders": "Carpetas por estancia",
+  "demoDoneColl": "Colección cargada: {n}"
  }
 };
 if (typeof module === "object" && module.exports) module.exports = DEMO_I18N;

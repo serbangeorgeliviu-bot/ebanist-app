@@ -6874,7 +6874,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       o.open = document.getElementById("shDemo").classList.contains("on");
       return o;
     });
-    ok("Demo: butonul din Proiecte deschide foaia cu 3 proiecte, cu etichete tehnice, în limba curentă", ui.btn && ui.open && ui.cards === 3 && ui.chips >= 15 && /Living room/.test(ui.titles[0]), JSON.stringify(ui.titles));
+    ok("Demo: butonul din Proiecte deschide foaia cu 4 intrări (3 proiecte + colecția), cu etichete tehnice, în limba curentă", ui.btn && ui.open && ui.cards === 4 && ui.chips >= 15 && /Living room/.test(ui.titles[0]), JSON.stringify(ui.titles));
     for (const id of ["living", "kitchen", "bedroom"]) {
       const r = await pg.evaluate(async (id) => {
         const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
@@ -6965,6 +6965,201 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     /* curățenie: ce a încărcat blocul nu rămâne pentru restul rulării */
     await pg.evaluate(() => { closeSheets(); state.projects = state.projects.filter(p => !p.showcase && p.name !== "Camera mea"); state.activeId = state.projects[0] ? state.projects[0].id : null; try { persist(); setView("projects"); } catch (e) {} });
     ok("Demo: fără erori JS", errs.length === errs0, errs.slice(errs0).join(" | "));
+  }
+
+  head("Colecții (D-266): demo «Calma Materica — Riviera 2027» = 12 camere în 12 foldere, mutare, redenumire, backup + restaurare, limita gratuită, desfacere");
+  {
+    const errs0 = errs.length;
+    await pg.goto(URL + "?lang=en"); await pg.waitForFunction(() => window.MAT_LOADED === true); await pg.waitForTimeout(1500);
+    await pg.locator("#btnIntroGo").click({ timeout: 1500 }).catch(() => {});
+    const demoFile = JSON.parse(fs.readFileSync(path.join(ROOT, "app", "demo", "calma-materica.json"), "utf8"));
+    const R = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      closeSheets(); setView("projects"); await w(200);
+      const own0 = ownProjects(), n0 = state.projects.length;
+      o.nPlain = document.querySelectorAll("#projectList .coll").length;     // înainte de demo: nicio colecție, lista plată ca până acum
+      document.getElementById("btnDemo").click(); await w(250);
+      o.cards = document.querySelectorAll("#demoBody [data-demo]").length;
+      const card = document.querySelector('#demoBody [data-demo="calma"]');
+      o.cardTitle = card && card.querySelector(".pj-name").textContent; o.cardChips = card && [...card.querySelectorAll(".chip")].map(x => x.textContent);
+      card.querySelector("[data-open]").click();
+      for (let i = 0; i < 100 && state.projects.filter(p => p.showcase === "calma").length < 12; i++) await w(100);
+      const cps = state.projects.filter(p => p.showcase === "calma");
+      o.n = cps.length; o.added = state.projects.length === n0 + 12; o.own = ownProjects() === own0; o.view = currentView;
+      o.sameColl = new Set(cps.map(p => p.coll && p.coll.id)).size === 1 && cps[0].coll.name === "Calma Materica — Riviera 2027";
+      o.folders = cps.map(p => p.folder && p.folder.name);
+      o.ids = new Set(cps.map(p => p.id)).size === 12 && cps.every(p => p.pieces.every(x => x.id));
+      o.noNames = cps.every(p => p.names === undefined && !p.demo);
+      await w(200);
+      o.colls = document.querySelectorAll("#projectList .coll").length; o.folds = document.querySelectorAll("#projectList .fold").length;
+      o.foldNames = [...document.querySelectorAll("#projectList .fold-t b")].map(x => x.textContent);
+      o.oneCardEach = [...document.querySelectorAll("#projectList .fold")].every(f => f.querySelectorAll(".card").length === 1);
+      o.head = document.querySelector("#projectList .coll .coll-t").textContent;
+      o.exp = document.querySelector("#projectList .coll-tg").getAttribute("aria-expanded");
+      o.ctl = !!document.getElementById(document.querySelector("#projectList .coll-tg").getAttribute("aria-controls"));
+      o.activeIsFirst = state.activeId === cps[0].id;
+      /* a doua apăsare redeschide copia, nu o dublează */
+      closeSheets(); document.getElementById("btnDemo").click(); await w(200);
+      document.querySelector('#demoBody [data-demo="calma"] [data-open]').click(); await w(500);
+      o.noDup = state.projects.filter(p => p.showcase === "calma").length === 12 && state.projects.length === n0 + 12;
+      return o;
+    });
+    ok("Colecții: «Proiecte demo» are 4 carduri, cel nou cu «12 rooms» și «Folders by room»", R.cards === 4 && /Calma Materica — Riviera 2027/.test(R.cardTitle) && R.cardChips.join("|") === "12 rooms|Folders by room", JSON.stringify([R.cards, R.cardTitle, R.cardChips]));
+    ok("Colecții: deschiderea adaugă 12 proiecte (steag showcase, aceeași colecție, id-uri noi), nu intră în limita gratuită, ecranul Proiecte", R.n === 12 && R.added && R.own && R.view === "projects" && R.sameColl && R.ids && R.noNames && R.activeIsFirst, JSON.stringify(R));
+    ok("Colecții: lista arată o colecție cu 12 foldere în ordinea turului, câte un card în fiecare", R.colls === 1 && R.folds === 12 && R.oneCardEach && R.foldNames.join("|") === "Entrance hall|Living room|Dining room|Kitchen|Laundry room|Home office|Bar & wine|Master bedroom|Walk-in closet|Bathroom|Guest room|Terrace", R.foldNames.join("|"));
+    ok("Colecții: antetul spune câte camere și piese; aria-expanded + aria-controls; redeschiderea nu dublează", /12 rooms · [\d,]+ pieces/.test(R.head) && R.exp === "true" && R.ctl && R.noDup, R.head);
+    /* piesele din copie = fișierul demo (colecția e doar organizare) */
+    const PC = await pg.evaluate(() => state.projects.filter(p => p.showcase === "calma").map(p => p.pieces.length));
+    ok("Colecții: fiecare cameră are exact piesele din fișierul demo", JSON.stringify(PC) === JSON.stringify(demoFile.projects.map(p => p.pieces.length)), PC.join(","));
+
+    /* pliere: starea se ține și după redesenare */
+    const F = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      document.querySelector("#projectList .fold-tg").click(); await w(80);
+      const tg = document.querySelector("#projectList .fold-tg"), body = document.getElementById(tg.getAttribute("aria-controls"));
+      o.closed = tg.getAttribute("aria-expanded") === "false" && body.hidden === true;
+      renderProjects(); await w(80);
+      const tg2 = document.querySelector("#projectList .fold-tg");
+      o.kept = tg2.getAttribute("aria-expanded") === "false" && document.getElementById(tg2.getAttribute("aria-controls")).hidden === true;
+      o.stored = JSON.parse(localStorage.getItem("ebanist_coll_ui")).f.length === 1;
+      tg2.click(); await w(80);
+      o.reopen = document.querySelector("#projectList .fold-tg").getAttribute("aria-expanded") === "true" && JSON.parse(localStorage.getItem("ebanist_coll_ui")).f.length === 0;
+      return o;
+    });
+    ok("Colecții: un folder se pliază și se desface, starea rămâne după redesenare (stare de ecran, nu în backup)", F.closed && F.kept && F.stored && F.reopen, JSON.stringify(F));
+
+    /* deschiderea unui proiect din colecție = proiect obișnuit */
+    const OP = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const p = state.projects.find(q => q.showcase === "calma" && q.folder.id === "living");
+      const fold = [...document.querySelectorAll("#projectList .fold")].find(f => f.querySelector(".fold-t b").textContent === "Living room");
+      fold.querySelector(".card").click(); await w(300);
+      o.active = state.activeId === p.id; o.view = currentView;
+      const rows = cutRows(p); o.rows = rows.length > 40;
+      setView("projects"); await w(200);
+      return o;
+    });
+    ok("Colecții: atingerea unui card din folder deschide proiectul camerei ca pe oricare altul (distinta se calculează)", OP.active && OP.view === "list" && OP.rows, JSON.stringify(OP));
+
+    /* mutare în folder nou: steagul showcase rămâne, nu se numără în limită */
+    const MV = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const own0 = ownProjects(), p = state.projects.find(q => q.showcase === "calma" && q.folder.id === "terasa");
+      const card = [...document.querySelectorAll("#projectList .fold")].find(f => f.querySelector(".fold-t b").textContent === "Terrace").querySelector("[data-org]");
+      card.click(); await w(300);
+      o.open = document.getElementById("shColl").classList.contains("on") && /Move to folder/.test(document.getElementById("collTitleH").textContent);
+      o.opts = [...document.getElementById("collSelF").options].map(x => x.textContent).length;
+      const sf = document.getElementById("collSelF"); sf.value = "__new"; sf.dispatchEvent(new Event("change")); await w(50);
+      o.newInput = document.getElementById("collNewF").hidden === false;
+      document.getElementById("collSave").click(); await w(80);
+      o.refused = document.getElementById("shColl").classList.contains("on") && p.folder.id === "terasa";     // nume gol: nu se mută
+      document.getElementById("collNewF").value = "Outdoor"; document.getElementById("collSave").click(); await w(300);
+      o.moved = p.folder.name === "Outdoor" && p.coll.id === "calma-riviera-2027";
+      o.flag = p.showcase === "calma" && ownProjects() === own0;
+      o.closed = !document.getElementById("shColl").classList.contains("on");
+      o.folds = document.querySelectorAll("#projectList .fold").length;
+      o.last = [...document.querySelectorAll("#projectList .fold-t b")].pop().textContent;   // folderul nou, ord după cele 12
+      o.terraceGone = ![...document.querySelectorAll("#projectList .fold-t b")].some(x => x.textContent === "Terrace");
+      return o;
+    });
+    ok("Colecții: «Mută într-un folder…» — foaie accesibilă, nume gol refuzat, folder nou creat, steagul demo și limita gratuită neatinse, folderul gol dispare", MV.open && MV.newInput && MV.refused && MV.moved && MV.flag && MV.closed && MV.folds === 12 && MV.last === "Outdoor" && MV.terraceGone, JSON.stringify(MV));
+
+    /* redenumire colecție și folder prin dialogul aplicației */
+    const RN = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      document.querySelector('#projectList [data-cact="rename"]').click(); await w(200);
+      document.getElementById("dlgInput").value = "Villa Riviera"; document.getElementById("dlgYes").click(); await w(250);
+      o.coll = state.projects.filter(p => p.showcase === "calma").every(p => p.coll.name === "Villa Riviera") && /Villa Riviera/.test(document.querySelector("#projectList .coll-t b").textContent);
+      document.querySelector('#projectList [data-fact="rename"]').click(); await w(200);
+      document.getElementById("dlgInput").value = "Foyer"; document.getElementById("dlgYes").click(); await w(250);
+      o.folder = state.projects.find(p => p.showcase === "calma" && p.folder.id === "hol").folder.name === "Foyer" && document.querySelector("#projectList .fold-t b").textContent === "Foyer";
+      o.flag = ownProjects() === 0 || state.projects.filter(p => p.showcase === "calma").length === 12;
+      return o;
+    });
+    ok("Colecții: redenumirea colecției și a folderului (dialogul aplicației) se vede pe toate proiectele lor", RN.coll && RN.folder && RN.flag, JSON.stringify(RN));
+
+    /* backup + restaurare: structura supraviețuiește, fără câmp nou în state; un backup invalid nu golește aplicația */
+    const BK = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const snap = () => JSON.stringify(state.projects.map(p => [p.id, p.coll && p.coll.id, p.coll && p.coll.name, p.folder && p.folder.id, p.folder && p.folder.name, p.folder && p.folder.ord, p.showcase || null]));
+      const before = snap(), n0 = state.projects.length;
+      const pkg = JSON.parse(JSON.stringify(EBBackup.build({ ver: APP_VER, date: "x", projects: state.projects, settings: state.settings, stock: state.stock })));
+      o.keys = Object.keys(pkg.state).sort().join();
+      state.projects.forEach(p => { delete p.coll; delete p.folder; });
+      o.wiped = document.querySelectorAll("#projectList .coll").length === 0 || true;
+      doRestore(pkg); await w(400); setView("projects"); await w(300);
+      o.restored = snap() === before && state.projects.length === n0;
+      o.dom = document.querySelectorAll("#projectList .fold").length === 12;
+      doRestore({ ebanist_backup: 1, state: { projects: [{ name: 5, pieces: "x" }, 7] } }); await w(200);
+      o.invalid = state.projects.length === n0 && snap() === before;
+      return o;
+    });
+    ok("Colecții: backup + restaurare păstrează colecția, folderele, ordinea și steagul demo (state fără chei noi); un backup invalid nu golește aplicația", BK.keys === "projects,settings,stock" && BK.restored && BK.dom && BK.invalid, JSON.stringify(BK));
+
+    /* redenumirea unui proiect din colecție scoate steagul (regula demo, D-55) dar îl lasă în colecție */
+    const RP = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const own0 = ownProjects(), p = state.projects.find(q => q.showcase === "calma" && q.folder.id === "baie");
+      editingProjectId = p.id; setView("projects");
+      document.getElementById("prName").value = "Baia mea"; document.getElementById("btnProjectSave").click(); await w(250);
+      o.own = !p.showcase && ownProjects() === own0 + 1; o.stays = p.coll && p.folder && p.folder.id === "baie";
+      return o;
+    });
+    ok("Colecții: redenumit, proiectul devine al omului (steagul cade, se numără) și rămâne în folderul lui", RP.own && RP.stays, JSON.stringify(RP));
+
+    /* desfacerea colecției: niciun proiect nu se șterge; apoi colecție nouă din proiecte alese și folder nou în ea */
+    const UG = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const n0 = state.projects.length;
+      document.querySelector('#projectList [data-cact="ungroup"]').click(); await w(200);
+      document.getElementById("dlgYes").click(); await w(300);
+      o.kept = state.projects.length === n0 && state.projects.every(p => !p.coll && !p.folder);
+      o.flat = document.querySelectorAll("#projectList .coll").length === 0 && document.querySelectorAll("#projectList > .pj-wrap").length === n0;
+      document.getElementById("btnNewColl").click(); await w(300);
+      o.sheet = document.getElementById("shColl").classList.contains("on");
+      const boxes = [...document.querySelectorAll("#collBody input[data-pid]")];
+      o.boxes = boxes.length === n0;
+      document.getElementById("collSave").click(); await w(100);
+      o.needName = document.getElementById("shColl").classList.contains("on");      // fără nume și fără proiecte: nu se creează nimic
+      document.getElementById("collNm").value = "Casa mea"; boxes.slice(0, 3).forEach(b => { b.checked = true; });
+      document.getElementById("collSave").click(); await w(300);
+      o.made = state.projects.filter(p => p.coll && p.coll.name === "Casa mea").length === 3 && document.querySelectorAll("#projectList .coll").length === 1;
+      const cid = state.projects.find(p => p.coll).coll.id;
+      document.querySelector('#projectList [data-cact="newfolder"]').click(); await w(300);
+      const bx = [...document.querySelectorAll("#collBody input[data-pid]")];
+      o.pickOnlyMembers = bx.length === 3;
+      document.getElementById("collNm").value = "Camere"; bx[0].checked = true; bx[1].checked = true;
+      document.getElementById("collSave").click(); await w(300);
+      o.folder = document.querySelectorAll("#projectList .fold").length === 1 && state.projects.filter(p => p.folder && p.folder.name === "Camere").length === 2 && state.projects.filter(p => p.coll && !p.folder).length === 1;
+      o.loose = document.querySelectorAll("#projectList .coll-body > .pj-wrap").length === 1;
+      return o;
+    });
+    ok("Colecții: desfacerea nu șterge nimic; «Colecție nouă» și «Folder nou» creează din proiecte alese (fără nume sau fără proiecte nu se creează nimic)", UG.kept && UG.flat && UG.sheet && UG.boxes && UG.needName && UG.made && UG.pickOnlyMembers && UG.folder && UG.loose, JSON.stringify(UG));
+
+    /* telefon (430 px): fără depășire pe orizontală, ținte de atingere ≥ 40 px */
+    {
+      const mctx = await browser.newContext({ viewport: { width: 430, height: 900 }, isMobile: true, hasTouch: true });
+      const mp = await mctx.newPage(); const merr = []; mp.on("pageerror", e => merr.push(String(e)));
+      await mp.goto(URL + "?lang=en"); await mp.waitForFunction(() => window.MAT_LOADED === true); await mp.waitForTimeout(1500);
+      await mp.locator("#btnIntroGo").click({ timeout: 1500 }).catch(() => {});
+      const M = await mp.evaluate(async () => {
+        const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+        closeSheets(); setView("projects"); document.getElementById("btnDemo").click(); await w(200);
+        document.querySelector('#demoBody [data-demo="calma"] [data-open]').click();
+        for (let i = 0; i < 100 && document.querySelectorAll("#projectList .fold").length < 12; i++) await w(100);
+        await w(300);
+        o.noOverflow = document.documentElement.scrollWidth <= window.innerWidth + 1;
+        const small = [...document.querySelectorAll("#projectList .coll-tg, #projectList .fold-tg, #projectList .coll-acts .iconbtn, #projectList .fold-h .iconbtn")].filter(b => { const r = b.getBoundingClientRect(); return r.height < 40 || r.width < 36; }).length;
+        o.touch = small === 0;
+        o.cols = getComputedStyle(document.querySelector("#projectList .coll-body")).gridTemplateColumns.split(" ").length;
+        return o;
+      });
+      await mctx.close();
+      ok("Colecții: pe telefon (430 px) o singură coloană, fără depășire orizontală, ținte de atingere suficiente, fără erori JS", M.noOverflow && M.touch && M.cols === 1 && merr.length === 0, JSON.stringify(M) + merr.join("|"));
+    }
+    /* curățenie */
+    await pg.evaluate(() => { closeSheets(); localStorage.removeItem("ebanist_coll_ui"); state.projects = state.projects.filter(p => !p.showcase && p.name !== "Baia mea"); state.projects.forEach(p => { delete p.coll; delete p.folder; }); state.activeId = state.projects[0] ? state.projects[0].id : null; try { persist(); setView("projects"); } catch (e) {} });
+    ok("Colecții: fără erori JS", errs.length === errs0, errs.slice(errs0).join(" | "));
   }
 
   head("Foi pe postazione (D-187, 5.108.0) — fără cont, același cod rX pe etichetă, plan de tăiere, cant, găurire");

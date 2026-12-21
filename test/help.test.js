@@ -10,7 +10,7 @@ const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const H = new Function(read("app/ebanist-help.js") + "\nreturn globalThis.EBHelp;")();
-const APP = read("app/index.html") + read("app/ebanist-site-ui.js") + read("app/ebanist-survey-view-i18n.js");   /* etichetele modulului Șantier stau în ebanist-site-ui.js (D-192) */
+const APP = read("app/index.html") + read("app/ebanist-site-ui.js") + read("app/ebanist-survey-view-i18n.js") + read("app/ebanist-collections-i18n.js") + read("app/ebanist-demo-i18n.js");   /* D-266: etichetele colecțiilor și «Proiecte demo» stau în modulele lor de texte */   /* etichetele modulului Șantier stau în ebanist-site-ui.js (D-192) */
 const L7 = ["en", "ro", "it", "fr", "de", "pl", "es"];
 
 test("limbile sunt cele 7 ale aplicației", () => assert.deepStrictEqual(H.LANGS, L7));

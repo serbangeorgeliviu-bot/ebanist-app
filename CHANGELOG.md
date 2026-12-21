@@ -3,6 +3,19 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.173.0 — 21 decembrie 2026
+
+**Colecții de proiecte: proiect mare → foldere → proiectele camerelor, D-266.** Organizare nouă în lista de proiecte, pentru lucrări cu multe camere (o casă întreagă). Numai organizare: geometria, distinta, devizul și documentele unui proiect nu știu de colecție; un proiect din colecție se deschide și se calculează ca oricare altul.
+- Model: două câmpuri pe proiect, `coll {id, name}` și `folder {id, name, ord}`; colecțiile și folderele rezultă din proiecte (nu există container gol: un folder rămas fără proiecte dispare). Un proiect fără câmpurile noi = ca înainte. Fiindcă stau pe proiect, supraviețuiesc singure backup-ului, restaurării, importului/exportului JSON și sincronizării (fără modificări în `EBBackup.build`/`doRestore`); `EBSanitize.project` le curăță la intrare (id simplu, nume text, folder fără colecție șters).
+- `app/ebanist-collections.js` (pur, `EBColl`) + `ebanist-collections-i18n.js` (7 limbi): grupare în ordinea listei, ordinea folderelor (`ord`, ordinea turului la demo), rezumat (camere, proiecte, piese), mutare, redenumire colecție/folder, desfacere, colecție/folder nou din proiecte alese.
+- Lista de proiecte: vedere arborescentă pliabilă (antet de colecție cu număr de camere și piese, foldere cu numele camerei, carduri compacte); butoane «Mută într-un folder…» pe fiecare proiect, «Colecție nouă» în bara de sus, «Folder nou», «Redenumește», «Desface colecția» pe antet. Ce a închis omul se ține local (`ebanist_coll_ui`), nu intră în backup. Proiectele fără colecție rămân ca înainte.
+- **Demo nou «Calma Materica — Riviera 2027»** în «Proiecte demo»: cele 12 camere (hol, living, sufragerie, bucătărie, spălătorie, birou, bar și vinuri, dormitor, walk-in closet, baie, cameră oaspeți, terasă), fiecare în folderul ei, în ordinea turului. Un singur fișier `app/demo/calma-materica.json`, produs de `node tools/calma-build.cjs` din specificațiile `social/lux/specs/*-calma.cjs` (aceleași controale ca la demo-urile existente, instantaneu în `test/golden/calma.json`). Copiile poartă `showcase` și nu intră în limita gratuită; redeschiderea nu le dublează. Mutarea între foldere nu scoate steagul (e reorganizare, nu schimbarea exemplului); redenumirea și duplicarea îl scot, ca la orice demo.
+- Duplicarea unui proiect îi păstrează folderul; ștergerea ultimului proiect dintr-un folder scoate folderul.
+- Ajutor: subiect nou «Colecții» în 7 limbi; intrare în Noutăți în 7 limbi.
+- Teste: `test/collections.test.js`, `showcase.test.js` actualizat (4 demo-uri), blocul e2e «Colecții».
+
+---
+
 ## 5.171.1 — 21 decembrie 2026
 
 Textele de ajutor de la «Detalii de hol» și «Rigaturi pe ușă» nu mai citează în română/engleză/franceză/germană/poloneză/spaniolă numele italienești ale rândurilor din distinctă («Gancio appendiabiti», «Rigatura anta»), ci numele tradus din fiecare limbă. Italiana rămâne neschimbată.

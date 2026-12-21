@@ -1628,6 +1628,42 @@ input,select,textarea{border-radius:12px;background:var(--field);border-color:va
 .pj-th.ic{background:var(--raised);color:var(--faint)}
 .pj-th.ic svg{width:30px!important;height:30px;padding:0}
 .pj-stat span svg{width:11px;height:11px;margin-right:4px;vertical-align:-1px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* D-266: colecții de proiecte (colecție → foldere → proiecte) */
+#projectList>.coll{grid-column:1/-1;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:6px 4px 8px;margin:0 0 6px}
+.coll-h,.fold-h{display:flex;align-items:center;gap:4px}
+.coll-tg,.fold-tg{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;color:inherit;cursor:pointer;font:inherit;border-radius:12px}
+.coll-tg{min-height:60px;padding:6px 8px}
+.fold-tg{min-height:44px;padding:4px 6px;gap:8px}
+.coll-tg:hover,.fold-tg:hover{background:var(--raised)}
+.coll-tg:focus-visible,.fold-tg:focus-visible,.coll-acts .iconbtn:focus-visible,.fold-h .iconbtn:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.coll-chev{flex:none;width:18px;height:18px;color:var(--faint);transition:transform .18s}
+.coll-tg[aria-expanded="false"] .coll-chev,.fold-tg[aria-expanded="false"] .coll-chev{transform:rotate(-90deg)}
+.coll-ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--gold-tint);color:var(--gold-ink)}
+.coll-ic svg{width:24px;height:24px}
+.coll-t{min-width:0;display:block}
+.coll-t b{display:block;font-family:var(--font-disp);font-size:19px;font-weight:600;letter-spacing:.2px;overflow-wrap:anywhere;line-height:1.2}
+.coll-t i{display:block;font-style:normal;color:var(--muted);font-size:13px;margin-top:1px}
+.coll-acts{display:flex;flex:none;gap:2px;padding-right:4px}
+.coll-acts .iconbtn,.fold-h .iconbtn{width:44px;height:44px}
+.coll-acts .iconbtn svg,.fold-h .iconbtn svg{width:19px;height:19px}
+.coll-body{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px 14px;padding:4px 10px 4px}
+.coll-body[hidden],.fold-body[hidden]{display:none}
+.fold{min-width:0}
+.fold-t{min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.fold-t b{font-size:15px;font-weight:700}
+.fold-t i{font-style:normal;color:var(--muted);font-size:12.5px}
+.fold .coll-chev{width:16px;height:16px}
+.fold-body .pj-wrap{margin-bottom:0}
+.pj-compact .pj-next,.pj-compact .pj-add{display:none}
+.pj-compact .pj-th{width:52px;height:52px;border-radius:12px}
+.pj-compact .pj-name{font-size:16px;line-height:1.25}
+.pj-compact .prog,.pj-compact .prog+.mini{display:none}
+.coll-pick{display:grid;gap:2px;max-height:38vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px}
+.coll-pick label{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 8px;border-radius:9px;font-size:14.5px;letter-spacing:0;text-transform:none;color:var(--text);font-weight:500;margin:0;cursor:pointer}
+.coll-pick label:hover{background:var(--raised)}
+.coll-pick input{width:20px;height:20px;flex:none;accent-color:var(--gold)}
+.coll-pick span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){ .coll-body{grid-template-columns:1fr;padding:2px 6px 2px} .coll-t b{font-size:17px} .coll-acts .iconbtn{width:40px} .coll-ic{width:40px;height:40px} .coll-tg{gap:8px} }
 /* liste grupate, ca în Setări: un rând pe acțiune, cu săgeată */
 #v-summary .grp-body .btnrow{flex-direction:column;flex-wrap:nowrap;gap:0;margin:4px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 #v-summary .grp-body .btnrow .btn{flex:none;width:100%;min-height:48px;justify-content:flex-start;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:transparent!important}
@@ -2048,6 +2084,10 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
       <button class="btn" id="btnDemo">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>
         <span data-i="demoBtn">Progetti demo</span>
+      </button>
+      <button class="btn" id="btnNewColl">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6M9 14h6"/></svg>
+        <span data-i="collNew">Nuova collezione</span>
       </button>
       <button class="btn" id="btnDrawCalc">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M10 7h4M10 17h4"/></svg>
@@ -3113,6 +3153,14 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   <div class="btnrow" style="margin-top:12px"><button class="btn" id="demoClose" data-i="cancel">Annulla</button></div>
 </div>
 
+<!-- D-266: colecții de proiecte (ebanist-collections.js, pur): mută proiectul în colecție/folder, colecție nouă, folder nou. Conținutul foii se construiește în collSheet(). -->
+<div class="sheet" id="shColl" role="dialog" aria-modal="true" aria-labelledby="collTitleH">
+  <div class="sheet-grip"></div>
+  <h3 id="collTitleH"></h3>
+  <div id="collBody"></div>
+  <div class="btnrow" style="margin-top:12px"><button class="btn red" id="collSave" data-i="save">Salva</button><button class="btn" id="collCancel" data-i="cancel">Annulla</button></div>
+</div>
+
 <!-- D-232: «La circular» (ebanist-saw.js, pur): ecran întreg, contrast mare, o piesă după alta în ordinea tăierilor. Starea (ce s-a tăiat) stă pe proiect, în p.saw; nu atinge piesele. -->
 <div class="sheet" id="shSaw" role="dialog" aria-modal="true" aria-labelledby="sawTitleH">
   <h3 id="sawTitleH" class="sr-only" data-i="sawTitle">La circular</h3>
@@ -3767,6 +3815,7 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-hwfit.js"></script>
 <script src="./ebanist-hwfit-i18n.js"></script>
 <script src="./ebanist-demo-i18n.js"></script>
+<script src="./ebanist-collections-i18n.js"></script>
 <script src="./ebanist-drawcalc-i18n.js"></script>
 <script src="./ebanist-photoai-i18n.js"></script>
 <script src="./ebanist-photoai.js"></script>
@@ -3776,6 +3825,7 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-transport-i18n.js"></script>
 <script src="./ebanist-transport.js"></script>
 <script src="./ebanist-demo.js"></script>
+<script src="./ebanist-collections.js"></script>
 <script src="./ebanist-hwui-i18n.js"></script>
 <script src="./ebanist-hwui.js"></script>
 <script src="./ebanist-lift-data.js"></script>
@@ -5355,6 +5405,7 @@ if(typeof HWINDEX_I18N!=="undefined") for(const L of Object.keys(HWINDEX_I18N)) 
 if(typeof HWFIT_I18N!=="undefined") for(const L of Object.keys(HWFIT_I18N)) Object.assign(I18N[L],HWFIT_I18N[L]);
 if(typeof HWUI_I18N!=="undefined") for(const L of Object.keys(HWUI_I18N)) Object.assign(I18N[L],HWUI_I18N[L]);
 if(typeof DEMO_I18N!=="undefined") for(const L of Object.keys(DEMO_I18N)) Object.assign(I18N[L],DEMO_I18N[L]);   // FAZA T: «Proiecte demo»
+if(typeof COLL_I18N!=="undefined") for(const L of Object.keys(COLL_I18N)) Object.assign(I18N[L],COLL_I18N[L]);   // D-266: colecții de proiecte (colecție → foldere → proiecte)
 if(typeof DRAWCALC_I18N!=="undefined") for(const L of Object.keys(DRAWCALC_I18N)) Object.assign(I18N[L],DRAWCALC_I18N[L]);   // D-222: calculator de sertare
 if(typeof PHOTOAI_I18N!=="undefined") for(const L of Object.keys(PHOTOAI_I18N)) Object.assign(I18N[L],PHOTOAI_I18N[L]);   // D-226: din poză, cu AI-ul tău
 if(typeof SLOPE_I18N!=="undefined") for(const L of Object.keys(SLOPE_I18N)) Object.assign(I18N[L],SLOPE_I18N[L]);   // D-224: calculator de pante
@@ -7354,8 +7405,10 @@ function renderProjects(){
     box.innerHTML=`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><p>${esc(t("noProjects"))}</p></div>`;
     return;
   }
-  for(const p of state.projects){
-    const tot=computeTotals(p);
+  const tc=new Map(), totOf=p=>{ let v=tc.get(p); if(!v){ v=computeTotals(p); tc.set(p,v); } return v; };
+  /* cardul unui proiect: același în lista plată și în colecții (compact = fără „pasul următor” și fără butoanele de adăugare, ca 12 camere să încapă pe un ecran) */
+  const mkCard=(p,compact)=>{
+    const tot=totOf(p);
     const mods=new Set(p.pieces.map(x=>x.modulo)).size;
     const donePz=p.pieces.reduce((s,x)=>s+(x.done&&!isAccPiece(x)?x.pz:0),0);
     const pct=tot.panelPcs?Math.round(donePz/tot.panelPcs*100):0;
@@ -7366,7 +7419,7 @@ function renderProjects(){
       dl=` · <span style="color:${col};font-weight:600">⏳ ${days} ${esc(t("daysLeft"))}</span>`;
     }
     const div=document.createElement("div");
-    div.className="card"+(p.id===state.activeId?" pj-active":"");
+    div.className="card"+(p.id===state.activeId?" pj-active":"")+(compact?" pj-compact":"");
     const th=projThumb(p);
     div.innerHTML=`
       <div class="row">
@@ -7377,6 +7430,7 @@ function renderProjects(){
         </div>
         ${p.id===state.activeId?`<span class="tag-active">${esc(t("active"))}</span>`:""}
         ${shareMap[p.id]?`<span class="tag-active" style="background:#e6efe8;color:#0E3B2A">${esc(ta("shBadge"))} · ${esc(shRoleLabel(shareMap[p.id].role))}</span>`:""}
+        <button class="iconbtn" data-org title="${esc(t("collMoveBtn"))}" aria-label="${esc(t("collMoveBtn"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
         <button class="iconbtn" data-edit title="${esc(t("editProject"))}" aria-label="${esc(t("editProject"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button>
       </div>
       <div class="pj-stats">
@@ -7395,6 +7449,7 @@ function renderProjects(){
       if(Date.now()-pjSwipedAt<400) return;                       // atingerea de la sfârșitul glisării nu deschide proiectul
       if(wrap.classList.contains("pj-open")){ closeSwipe(); return; }
       if(e.target.closest("[data-edit]")){openProjectEditor(p.id);return;}
+      if(e.target.closest("[data-org]")){collSheet({mode:"move",id:p.id});return;}
       const act=()=>{ state.activeId=p.id; listQ=""; listMatF=""; $("listSearch").value=""; persist(); };
       const nx=e.target.closest("[data-next]");
       if(nx){ act(); const v=nx.dataset.next; if(v==="build"){ buildCfg={...PRESETS.armadio,name:""}; if(buildFormReady)syncBuildForm(); } setView(v); return; }
@@ -7425,9 +7480,144 @@ function renderProjects(){
       if(dx<-84){ div.style.transform="translateX(-168px)"; wrap.classList.add("pj-open"); } else closeSwipe();
     };
     div.addEventListener("pointerup",endSwipe); div.addEventListener("pointercancel",endSwipe);
-    box.appendChild(wrap);
+    return wrap;
+  };
+  for(const it of EBColl.group(state.projects).items){
+    if(it.type==="proj"){ box.appendChild(mkCard(it.p,false)); continue; }
+    box.appendChild(collBlock(it,mkCard,totOf));
   }
 }
+
+/* ===== COLECȚII DE PROIECTE (D-266, ebanist-collections.js pur): colecție → foldere → proiecte; numai organizare, proiectul se deschide și se calculează ca oricare altul ===== */
+const COLL_UI_KEY="ebanist_coll_ui";   /* numai ce a închis omul (implicit totul e deschis); stare de ecran, nu intră în backup */
+function collUi(){ try{ const o=JSON.parse(localStorage.getItem(COLL_UI_KEY)||"{}"); return {c:Array.isArray(o.c)?o.c:[],f:Array.isArray(o.f)?o.f:[]}; }catch(e){ return {c:[],f:[]}; } }
+function collUiSet(kind,key,closed){ const u=collUi(), a=u[kind], i=a.indexOf(key); if(closed&&i<0) a.push(key); if(!closed&&i>=0) a.splice(i,1); try{ localStorage.setItem(COLL_UI_KEY,JSON.stringify(u)); }catch(e){} }
+const CI={
+  chev:'<svg class="coll-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  stack:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M7 4h9"/></svg>',
+  pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>',
+  fadd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6M9 14h6"/></svg>',
+  out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13"/><path d="M10 11l4 4M14 11l-4 4"/></svg>'
+};
+function collFmt(n){ return Math.round(n).toLocaleString(state.lang==="ro"?"ro-RO":state.lang==="it"?"it-IT":state.lang==="fr"?"fr-FR":state.lang==="de"?"de-DE":state.lang==="pl"?"pl-PL":state.lang==="es"?"es-ES":"en-US"); }
+function collMeta(g,pcs){
+  const nF=g.folders.length;
+  const a=nF?(nF===1?t("collRoom1"):t("collRooms").replace("{n}",nF)):(g.projects.length===1?t("collProject1"):t("collProjects").replace("{n}",g.projects.length));
+  return a+" · "+t("collPieces").replace("{n}",collFmt(pcs));
+}
+function collToggle(btn,body,kind,key){
+  const open=btn.getAttribute("aria-expanded")!=="true";
+  btn.setAttribute("aria-expanded",open?"true":"false"); body.hidden=!open; collUiSet(kind,key,!open);
+}
+function collBlock(g,mkCard,totOf){
+  const u=collUi(), pcsOf=p=>totOf(p).panelPcs;
+  const sm=EBColl.summary(g,pcsOf), sec=document.createElement("section"); sec.className="coll";
+  const bid="collb-"+(collBlock.n=(collBlock.n||0)+1), open=u.c.indexOf(g.id)<0;
+  const ab=(k)=>`${esc(t(k))}`;
+  sec.innerHTML=`<div class="coll-h"><button type="button" class="coll-tg" aria-expanded="${open}" aria-controls="${bid}" aria-label="${esc(t("collOpenAria").replace("{n}",g.name))}">
+      ${CI.chev}<span class="coll-ic">${CI.stack}</span><span class="coll-t"><b>${esc(g.name)}</b><i>${esc(collMeta(g,sm.pieces))}</i></span></button>
+    <div class="coll-acts">
+      <button type="button" class="iconbtn" data-cact="rename" title="${ab("collRename")}" aria-label="${ab("collRename")}">${CI.pen}</button>
+      <button type="button" class="iconbtn" data-cact="newfolder" title="${ab("collNewFolder")}" aria-label="${ab("collNewFolder")}">${CI.fadd}</button>
+      <button type="button" class="iconbtn" data-cact="ungroup" title="${ab("collUngroup")}" aria-label="${ab("collUngroup")}">${CI.out}</button></div></div>
+    <div class="coll-body" id="${bid}"${open?"":" hidden"}></div>`;
+  const body=sec.querySelector(".coll-body"), tg=sec.querySelector(".coll-tg");
+  tg.addEventListener("click",()=>collToggle(tg,body,"c",g.id));
+  sec.querySelector('[data-cact="rename"]').addEventListener("click",async()=>{
+    const v=await promptDlg(t("collRenameColl"),g.name); if(v==null) return;
+    if(!EBColl.renameColl(state.projects,g.id,v)){ toast(t("collNeedName")); return; }
+    persist(); renderProjects();
+  });
+  sec.querySelector('[data-cact="newfolder"]').addEventListener("click",()=>collSheet({mode:"newFolder",coll:g.id}));
+  sec.querySelector('[data-cact="ungroup"]').addEventListener("click",async()=>{
+    if(!await confirmDlg(t("collUngroupAsk").replace("{n}",g.name))) return;
+    EBColl.ungroup(state.projects,g.id); persist(); renderProjects(); toast(t("collRemoved"));
+  });
+  g.loose.forEach(p=>body.appendChild(mkCard(p,true)));
+  g.folders.forEach(fo=>{
+    const key=g.id+"/"+fo.id, fid="collf-"+(collBlock.m=(collBlock.m||0)+1), fopen=u.f.indexOf(key)<0;
+    const fs=fo.projects.reduce((a,p)=>a+pcsOf(p),0);
+    const fsec=document.createElement("section"); fsec.className="fold";
+    fsec.innerHTML=`<div class="fold-h"><button type="button" class="fold-tg" aria-expanded="${fopen}" aria-controls="${fid}" aria-label="${esc(t("collFolderAria").replace("{n}",fo.name))}">
+        ${CI.chev}<span class="fold-t"><b>${esc(fo.name)}</b><i>${esc((fo.projects.length===1?t("collProject1"):t("collProjects").replace("{n}",fo.projects.length))+" · "+t("collPieces").replace("{n}",collFmt(fs)))}</i></span></button>
+      <button type="button" class="iconbtn" data-fact="rename" title="${ab("collRename")}" aria-label="${ab("collRename")}">${CI.pen}</button></div>
+      <div class="fold-body" id="${fid}"${fopen?"":" hidden"}></div>`;
+    const fb=fsec.querySelector(".fold-body"), ft=fsec.querySelector(".fold-tg");
+    ft.addEventListener("click",()=>collToggle(ft,fb,"f",key));
+    fsec.querySelector('[data-fact="rename"]').addEventListener("click",async()=>{
+      const v=await promptDlg(t("collRenameFolder"),fo.name); if(v==null) return;
+      if(!EBColl.renameFolder(state.projects,g.id,fo.id,v)){ toast(t("collNeedName")); return; }
+      persist(); renderProjects();
+    });
+    fo.projects.forEach(p=>fb.appendChild(mkCard(p,true)));
+    body.appendChild(fsec);
+  });
+  return sec;
+}
+/* foaia «Mută în folder…» / «Colecție nouă» / «Folder nou»: totul trece prin EBColl (pur); un container gol nu există, deci colecția/folderul nou se creează din proiecte alese */
+let collCtx=null;
+function collPickHtml(list){
+  return `<div class="f"><label>${esc(t("collPick"))}</label><div class="coll-pick">${list.map(p=>`<label><input type="checkbox" data-pid="${esc(p.id)}"><span>${esc(p.name)}</span></label>`).join("")}</div></div>`;
+}
+function collSheet(o){
+  const body=$("collBody"), title=$("collTitleH"), nm=EBColl.names(state.projects);
+  collCtx=o;
+  if(o.mode==="move"){
+    const p=state.projects.find(q=>q.id===o.id); if(!p) return;
+    const cur=EBColl.collOf(p), curF=EBColl.folderOf(p);
+    title.textContent=t("collMoveTitle");
+    body.innerHTML=`<p class="mini" style="margin:0 0 12px;font-weight:600">${esc(p.name)}</p>
+      <div class="f"><label for="collSelC">${esc(t("collFieldColl"))}</label><select id="collSelC"><option value="">${esc(t("collNone"))}</option>${nm.colls.map(c=>`<option value="${esc(c.id)}"${cur&&cur.id===c.id?" selected":""}>${esc(c.name)}</option>`).join("")}<option value="__new">${esc(t("collOptNewColl"))}</option></select>
+        <input id="collNewC" maxlength="80" autocomplete="off" placeholder="${esc(t("collName"))}" aria-label="${esc(t("collOptNewColl"))}" style="margin-top:8px" hidden></div>
+      <div class="f" id="collFWrap"><label for="collSelF">${esc(t("collFieldFolder"))}</label><select id="collSelF"></select>
+        <input id="collNewF" maxlength="80" autocomplete="off" placeholder="${esc(t("collName"))}" aria-label="${esc(t("collOptNewFolder"))}" style="margin-top:8px" hidden></div>`;
+    const sc=$("collSelC"), sf=$("collSelF"), nc=$("collNewC"), nf=$("collNewF");
+    const fill=()=>{
+      const cv=sc.value; nc.hidden=cv!=="__new"; $("collFWrap").hidden=cv==="";
+      const fl=(cv&&cv!=="__new"&&nm.folders[cv])||[];
+      sf.innerHTML=`<option value="">${esc(t("collNoFolder"))}</option>`+fl.map(f=>`<option value="${esc(f.id)}"${cur&&curF&&cur.id===cv&&curF.id===f.id?" selected":""}>${esc(f.name)}</option>`).join("")+`<option value="__new">${esc(t("collOptNewFolder"))}</option>`;
+      nf.hidden=sf.value!=="__new";
+    };
+    sc.addEventListener("change",()=>{ fill(); if(!nc.hidden) nc.focus(); });
+    sf.addEventListener("change",()=>{ nf.hidden=sf.value!=="__new"; if(!nf.hidden) nf.focus(); });
+    fill();
+  }else if(o.mode==="newColl"){
+    const list=state.projects.filter(p=>!EBColl.collOf(p));
+    if(!list.length){ toast(t("collNoneToPick")); return; }
+    title.textContent=t("collNew");
+    body.innerHTML=`<div class="f"><label for="collNm">${esc(t("collFieldColl"))}</label><input id="collNm" maxlength="80" autocomplete="off" placeholder="${esc(t("collName"))}"></div>`+collPickHtml(list);
+  }else if(o.mode==="newFolder"){
+    const c=nm.colls.find(x=>x.id===o.coll); if(!c) return;
+    const list=state.projects.filter(p=>{ const k=EBColl.collOf(p); return k&&k.id===o.coll; });
+    title.textContent=t("collNewFolderIn").replace("{n}",c.name);
+    body.innerHTML=`<div class="f"><label for="collNm">${esc(t("collFieldFolder"))}</label><input id="collNm" maxlength="80" autocomplete="off" placeholder="${esc(t("collName"))}"></div>`+collPickHtml(list);
+  }else return;
+  openSheet("shColl");
+  setTimeout(()=>{ try{ const i=$("collNm")||$("collSelC"); if(i) i.focus({preventScroll:true}); }catch(e){} },60);
+}
+$("collCancel").addEventListener("click",closeSheets);
+$("collSave").addEventListener("click",()=>{
+  const o=collCtx; if(!o) return;
+  const ids=[...$("collBody").querySelectorAll("input[data-pid]:checked")].map(x=>x.dataset.pid);
+  let r={ok:false,reason:"name"}, msg="";
+  if(o.mode==="move"){
+    const p=state.projects.find(q=>q.id===o.id); if(!p){ closeSheets(); return; }
+    const cv=$("collSelC").value, fv=$("collSelF").value;
+    const dest={coll:cv===""?null:cv==="__new"?{name:$("collNewC").value}:{id:cv}};
+    if(dest.coll&&fv!=="") dest.folder=fv==="__new"?{name:$("collNewF").value}:{id:fv};
+    r=EBColl.moveTo(state.projects,p,dest,{uid});
+    msg=r.ok?(dest.coll?t("collMoved").replace("{n}",(EBColl.folderOf(p)||EBColl.collOf(p)).name):t("collRemoved")):"";
+  }else if(o.mode==="newColl"){
+    if(!ids.length){ toast(t("collNeedProjects")); return; }
+    r=EBColl.newCollection(state.projects,$("collNm").value,ids,{uid}); msg=r.ok?t("collMoved").replace("{n}",EBColl.str($("collNm").value)):"";
+  }else if(o.mode==="newFolder"){
+    if(!ids.length){ toast(t("collNeedProjects")); return; }
+    r=EBColl.newFolder(state.projects,o.coll,$("collNm").value,ids,{uid}); msg=r.ok?t("collMoved").replace("{n}",EBColl.str($("collNm").value)):"";
+  }
+  if(!r.ok){ toast(t(r.reason==="empty"?"collNeedProjects":"collNeedName")); return; }
+  persist(); closeSheets(); render(); toast(msg);
+});
+$("btnNewColl").addEventListener("click",()=>{ if(!state.projects.length){ toast(t("collEmpty")); return; } collSheet({mode:"newColl"}); });
 
 /* etichetta cota corta + angoli, es. "/1163 ∠84°" */
 function angTag(x){
@@ -8171,13 +8361,14 @@ $("btnImport").addEventListener("click",()=>$("fileInput").click());
 function demoSheet(){
   $("demoBody").innerHTML=EBDemo.list().map(d=>`<div class="card" data-demo="${d.id}"><div class="pj-name">${esc(t("demoN_"+d.id))}</div>
     <p class="mini" style="margin:6px 0">${esc(t("demoD_"+d.id))}</p>
-    <div style="display:flex;flex-wrap:wrap;gap:6px">${d.feat.map(f=>`<span class="chip sm">${esc(demoFeat(f))}</span>`).join("")}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">${(d.collection?[t("demoChipRooms"),t("demoChipFolders")]:d.feat.map(demoFeat)).map(f=>`<span class="chip sm">${esc(f)}</span>`).join("")}</div>
     <button class="btn red sm" data-open style="margin-top:10px">${esc(t("demoOpen"))}</button></div>`).join("");
   $("demoBody").querySelectorAll("[data-demo]").forEach(c=>c.querySelector("[data-open]").addEventListener("click",()=>demoLoad(c.dataset.demo)));
   openSheet("shDemo");
 }
 async function demoLoad(id){
   const d=EBDemo.get(id); if(!d) return;
+  if(d.collection) return demoLoadColl(d);
   let p=EBDemo.existing(state.projects,id);
   if(!p){
     let json; try{ const r=await fetch(d.file); if(!r.ok) throw new Error("http "+r.status); json=await r.json(); }catch(e){ toast(t("demoFail")); return; }
@@ -8185,6 +8376,17 @@ async function demoLoad(id){
     state.projects.unshift(p);
   }
   state.activeId=p.id; persist(); closeSheets(); setView("build"); toast(t("demoDone").replace("{n}",p.name));
+}
+/* colecția demo (D-266): 12 proiecte într-un singur fișier, fiecare cu `coll`/`folder`; copiile nu se numără în limita gratuită (steagul showcase), redeschiderea nu le dublează */
+async function demoLoadColl(d){
+  let have=EBDemo.existingAll(state.projects,d.id), cn="";
+  if(!have.length){
+    let json; try{ const r=await fetch(d.file); if(!r.ok) throw new Error("http "+r.status); json=await r.json(); }catch(e){ toast(t("demoFail")); return; }
+    have=EBDemo.prepareCollection(json,{lang:state.lang,uid,names:state.projects.map(q=>q.name),today:new Date().toISOString().slice(0,10)});
+    state.projects.unshift(...have);
+  }
+  cn=(EBColl.collOf(have[0])||{}).name||t("demoN_"+d.id);
+  state.activeId=have[0].id; persist(); closeSheets(); setView("projects"); render(); toast(t("demoDoneColl").replace("{n}",cn));
 }
 $("btnDemo").addEventListener("click",demoSheet);
 /* ===== DIN POZĂ, CU AI-UL TĂU (D-226, ebanist-photoai.js): promptul îl scrie aplicația, răspunsul trece prin aiNormCfg, construirea e Pro ===== */
@@ -24123,12 +24325,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.171.1"; /* APP_VER-MARKER */
+const APP_VER="5.173.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v382";
+const SW_CACHE="ebanist-v384";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

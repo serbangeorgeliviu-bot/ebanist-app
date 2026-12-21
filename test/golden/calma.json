@@ -1,0 +1,347 @@
+{
+ "hol": {
+  "bodies": 8,
+  "cutRows": 66,
+  "panelPieces": 99,
+  "operations": 664,
+  "sheets": 102,
+  "hwLines": 47,
+  "hwQty": 166,
+  "hwFree": 0,
+  "netto": 4161.63,
+  "buildWarn": {},
+  "auditBlocking": 0,
+  "auditWarn": 2,
+  "opsWarn": {
+   "opsOpenNoDrill": 2
+  },
+  "hwTypes": {
+   "minifix": 88,
+   "tassello": 88,
+   "cerniera": 29,
+   "maniglia": 3,
+   "ledh": 6,
+   "pushdunit": 4,
+   "led": 2,
+   "leddim": 2,
+   "guida": 18
+  },
+  "roomMods": 8,
+  "cutHash": "8afa414a36cb1ed5"
+ },
+ "living": {
+  "bodies": 15,
+  "cutRows": 67,
+  "panelPieces": 121,
+  "operations": 916,
+  "sheets": 120,
+  "hwLines": 46,
+  "hwQty": 230,
+  "hwFree": 0,
+  "netto": 3901.57,
+  "buildWarn": {},
+  "auditBlocking": 0,
+  "auditWarn": 6,
+  "opsWarn": {
+   "opsOpenNoDrill": 6
+  },
+  "hwTypes": {
+   "minifix": 96,
+   "tassello": 96,
+   "pushdunit": 12,
+   "guida": 24,
+   "cerniera": 24,
+   "reggipiano": 56,
+   "led": 2,
+   "leddim": 2
+  },
+  "roomMods": 15,
+  "cutHash": "43a1549165661827"
+ },
+ "sufragerie": {
+  "bodies": 7,
+  "cutRows": 56,
+  "panelPieces": 93,
+  "operations": 442,
+  "sheets": 78,
+  "hwLines": 46,
+  "hwQty": 143,
+  "hwFree": 0,
+  "netto": 2832.62,
+  "buildWarn": {},
+  "auditBlocking": 0,
+  "auditWarn": 6,
+  "opsWarn": {
+   "opsGlassNoDrill": 2,
+   "opsOpenNoDrill": 3,
+   "opsWineNoDrill": 1
+  },
+  "hwTypes": {
+   "minifix": 48,
+   "tassello": 48,
+   "cerniera": 22,
+   "led": 2,
+   "leddim": 2,
+   "guida": 16,
+   "pushdunit": 6
+  },
+  "roomMods": 7,
+  "cutHash": "daf275af42d09715"
+ },
+ "bucatarie": {
+  "bodies": 12,
+  "cutRows": 77,
+  "panelPieces": 147,
+  "operations": 1032,
+  "sheets": 146,
+  "hwLines": 46,
+  "hwQty": 296,
+  "hwFree": 0,
+  "netto": 6308.84,
+  "buildWarn": {},
+  "auditBlocking": 0,
+  "auditWarn": 3,
+  "opsWarn": {
+   "opsOpenNoDrill": 3
+  },
+  "hwTypes": {
+   "minifix": 72,
+   "tassello": 72,
+   "cerniera": 52,
+   "reggipiano": 48,
+   "guida": 44,
+   "led": 2,
+   "leddim": 2,
+   "pushdunit": 6
+  },
+  "roomMods": 12,
+  "cutHash": "c3ef5d8b905cf8c6"
+ },
+ "spalatorie": {
+  "bodies": 7,
+  "cutRows": 43,
+  "panelPieces": 69,
+  "operations": 585,
+  "sheets": 69,
+  "hwLines": 46,
+  "hwQty": 163,
+  "hwFree": 0,
+  "netto": 2960.94,
+  "buildWarn": {},
+  "auditBlocking": 0,
+  "auditWarn": 3,
+  "opsWarn": {
+   "opsOpenNoDrill": 2,
+   "opsNoHingePanel": 2
+  },
+  "hwTypes": {
+   "minifix": 48,
+   "tassello": 48,
+   "cerniera": 37,
+   "reggipiano": 40,
+   "pushdunit": 4,
+   "guida": 8,
+   "led": 1,
+   "leddim": 1
+  },
+  "roomMods": 7,
+  "cutHash": "37da82693e23baf2"
+ },
+ "birou": {
+  "bodies": 6,
+  "cutRows": 56,
+  "panelPieces": 101,
+  "operations": 672,
+  "sheets": 77,
+  "hwLines": 47,
+  "hwQty": 207,
+  "hwFree": 0,
+  "netto": 3712.55,
+  "buildWarn": {},
+  "auditBlocking": 0,
+  "auditWarn": 3,
+  "opsWarn": {
+   "opsOpenNoDrill": 2,
+   "opsNoHingePanel": 1
+  },
+  "hwTypes": {
+   "minifix": 40,
+   "tassello": 40,
+   "pushdunit": 4,
+   "cerniera": 46,
+   "led": 3,
+   "leddim": 3,
+   "guida": 14,
+   "reggipiano": 52
+  },
+  "roomMods": 6,
+  "cutHash": "b27142e3a6318bb5"
+ },
+ "bar": {
+  "bodies": 9,
+  "cutRows": 57,
+  "panelPieces": 195,
+  "operations": 612,
+  "sheets": 188,
+  "hwLines": 46,
+  "hwQty": 178,
+  "hwFree": 0,
+  "netto": 5244.07,
+  "buildWarn": {},
+  "auditBlocking": 0,
+  "auditWarn": 6,
+  "opsWarn": {
+   "opsWineNoDrill": 2,
+   "opsOpenNoDrill": 4
+  },
+  "hwTypes": {
+   "minifix": 48,
+   "tassello": 48,
+   "cerniera": 40,
+   "led": 2,
+   "leddim": 2,
+   "pushdunit": 8,
+   "guida": 16,
+   "reggipiano": 24
+  },
+  "roomMods": 9,
+  "cutHash": "efef80e2567b44f9"
+ },
+ "dormitor": {
+  "bodies": 8,
+  "cutRows": 61,
+  "panelPieces": 94,
+  "operations": 746,
+  "sheets": 90,
+  "hwLines": 46,
+  "hwQty": 261.2,
+  "hwFree": 0,
+  "netto": 3860.42,
+  "buildWarn": {},
+  "auditBlocking": 0,
+  "auditWarn": 0,
+  "opsWarn": {},
+  "hwTypes": {
+   "minifix": 56,
+   "tassello": 56,
+   "cerniera": 42,
+   "led": 1,
+   "leddim": 1,
+   "guida": 18,
+   "reggipiano": 48
+  },
+  "roomMods": 8,
+  "cutHash": "02546c3cab48c37e"
+ },
+ "dressing": {
+  "bodies": 10,
+  "cutRows": 74,
+  "panelPieces": 150,
+  "operations": 1076,
+  "sheets": 145,
+  "hwLines": 46,
+  "hwQty": 282,
+  "hwFree": 0,
+  "netto": 5547.88,
+  "buildWarn": {},
+  "auditBlocking": 0,
+  "auditWarn": 4,
+  "opsWarn": {
+   "opsTiltNoDrill": 18,
+   "opsOpenNoDrill": 2
+  },
+  "hwTypes": {
+   "minifix": 80,
+   "tassello": 80,
+   "cerniera": 58,
+   "reggipiano": 84,
+   "led": 1,
+   "leddim": 1,
+   "guida": 22,
+   "pushdunit": 6
+  },
+  "roomMods": 10,
+  "cutHash": "5e41886adef891fe"
+ },
+ "baie": {
+  "bodies": 7,
+  "cutRows": 45,
+  "panelPieces": 69,
+  "operations": 582,
+  "sheets": 72,
+  "hwLines": 46,
+  "hwQty": 151,
+  "hwFree": 0,
+  "netto": 2122.09,
+  "buildWarn": {},
+  "auditBlocking": 0,
+  "auditWarn": 3,
+  "opsWarn": {
+   "opsOpenNoDrill": 3
+  },
+  "hwTypes": {
+   "minifix": 80,
+   "tassello": 68,
+   "pushdunit": 6,
+   "guida": 12,
+   "cerniera": 16,
+   "led": 3,
+   "leddoor": 3,
+   "reggipiano": 16
+  },
+  "roomMods": 7,
+  "cutHash": "7a5f5461c2b7a9e3"
+ },
+ "oaspeti": {
+  "bodies": 5,
+  "cutRows": 49,
+  "panelPieces": 86,
+  "operations": 412,
+  "sheets": 44,
+  "hwLines": 47,
+  "hwQty": 197,
+  "hwFree": 0,
+  "netto": 2690.73,
+  "buildWarn": {},
+  "auditBlocking": 0,
+  "auditWarn": 0,
+  "opsWarn": {},
+  "hwTypes": {
+   "minifix": 24,
+   "tassello": 24,
+   "cerniera": 30,
+   "reggipiano": 32,
+   "guida": 8
+  },
+  "roomMods": 5,
+  "cutHash": "991a93e620b5532a"
+ },
+ "terasa": {
+  "bodies": 7,
+  "cutRows": 38,
+  "panelPieces": 51,
+  "operations": 340,
+  "sheets": 52,
+  "hwLines": 46,
+  "hwQty": 107,
+  "hwFree": 0,
+  "netto": 1678.7,
+  "buildWarn": {},
+  "auditBlocking": 0,
+  "auditWarn": 2,
+  "opsWarn": {
+   "opsOpenNoDrill": 2
+  },
+  "hwTypes": {
+   "minifix": 48,
+   "tassello": 48,
+   "pushdunit": 3,
+   "cerniera": 12,
+   "led": 2,
+   "leddim": 2,
+   "guida": 6
+  },
+  "roomMods": 7,
+  "cutHash": "68e9afeb3cb63331"
+ }
+}
