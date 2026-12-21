@@ -186,7 +186,7 @@ describe("Fișierul demo: 12 camere, câte un folder, în ordinea turului", () =
   test("numele modulelor rămân în engleză (nu se traduc)", () => {
     const names = FILE.projects.flatMap(p => Object.keys(p.configs));
     assert.ok(names.some(n => /^H01a Column/.test(n)) || names.some(n => /Column/.test(n)));
-    assert.ok(names.filter(n => !/cascadă/.test(n)).every(n => !/[ăîșțâ]/i.test(n)), "niciun nume de modul în română (în afară de panoul cascadă, numit de wtApply)");
+    assert.ok(names.every(n => !/[ăîșțâ]/i.test(n)), "niciun nume de modul în română (panourile waterfall poartă wfLbl în engleză)");
   });
   test("instantaneul de referință (test/golden/calma.json): 12 camere, 0 erori blocante, rândurile = piesele din fișier", () => {
     const G = JSON.parse(fs.readFileSync(path.join(__dirname, "golden", "calma.json"), "utf8"));

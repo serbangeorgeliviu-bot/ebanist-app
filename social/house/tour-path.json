@@ -3802,14 +3802,14 @@
      "id": "EP08-K11",
      "t": 35.5,
      "eye": [
-      10420,
+      8366,
       4550,
-      7050
+      8424
      ],
      "target": [
-      8420,
+      9800,
       3650,
-      7050
+      7420
      ],
      "fov": 40,
      "kind": "detail",
@@ -3820,14 +3820,14 @@
      "id": "EP08-K12",
      "t": 39.5,
      "eye": [
-      10300,
+      8452,
       4550,
-      7050
+      8364
      ],
      "target": [
-      8420,
+      9800,
       3650,
-      7050
+      7420
      ],
      "fov": 37,
      "kind": "detail-hold",
@@ -4070,7 +4070,7 @@
      "text": "Upholstered bench cushion",
      "vo": "A bench at the foot of the room, with a cushion.",
      "sfx": "fabric press",
-     "fact": "Z01 1500×420×420 cushion:1 (D-261), doors:2, front Beige sabbia"
+     "fact": "Z01 1500×420×440 cushion:1 (D-261), doors:2, front Beige sabbia"
     },
     {
      "t0": 39.5,

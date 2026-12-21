@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.180.0 — 21 decembrie 2026
+
+**Mărunțișuri.** Numele panourilor de cascadă ale unui blat pot fi date în altă limbă (`wfLbl`, opțional, fără interfață): demo-urile bucătărie și bar au «waterfall L/R» în loc de «cascadă sx/dx». Fără `wfLbl` numele rămâne cel de dinainte. Demo-ul Dormitor: banca de dressing la piciorul patului (ușile ei băteau în pat). Distinta, devizul și geometria neatinse.
+
 ## 5.179.0 — 21 decembrie 2026
 
 **Numerele pieselor în vederea 3D, D-273.** Butonul nou «Numere piese» din bara vizorului 3D desenează pe fiecare piesă numărul din lista de piese, foaia de montaj și etichete (cerc verde, ca pe foaia A3). Numerele sunt copiii grupului piesei: urmează «Vedere explodată», ușile și sertarele deschise, iar cutiile sertarelor poartă numărul frontalului. Utile la montaj: privești modelul explodat și vezi ce număr are fiecare panou, fără să cauți în foaie.

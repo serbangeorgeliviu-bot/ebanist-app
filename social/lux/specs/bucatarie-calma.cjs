@@ -25,7 +25,7 @@ module.exports = function () {
       isl("I02 Centre island", 1067, 2066),
       isl("I03 Island end", 1067, 3133)
     ],
-    /* blat insulă: travertinul de 50 mm nu e în catalogul de blaturi (nu există piatră) → cuarț 20 mm ca stand-in; cascadă pe ambele capete + surplus 300 pentru scaune */
-    worktops: [{ name: "Island worktop", mods: ["I01 Sink island", "I02 Centre island", "I03 Island end"], mat: "blat_quartz_20", waterfall: "both", overhang: 300 }]
+    /* blat insulă: travertinul de 50 mm nu e în catalogul de blaturi (nu există piatră) → cuarț 20 mm ca stand-in; waterfall pe ambele capete + surplus 300 pentru scaune */
+    worktops: [{ name: "Island worktop", mods: ["I01 Sink island", "I02 Centre island", "I03 Island end"], mat: "blat_quartz_20", waterfall: "both", overhang: 300, wfLbl: { sx: "waterfall L", dx: "waterfall R" } }]
   };
 };

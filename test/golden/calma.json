@@ -219,7 +219,7 @@
   "hwLines": 46,
   "hwQty": 261.2,
   "hwFree": 0,
-  "netto": 3860.42,
+  "netto": 3864.27,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 0,
@@ -234,7 +234,7 @@
    "reggipiano": 48
   },
   "roomMods": 8,
-  "cutHash": "02546c3cab48c37e"
+  "cutHash": "e993fec4bb4cf57c"
  },
  "dressing": {
   "bodies": 10,

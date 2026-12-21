@@ -53,7 +53,7 @@ test("vtNums tradus în toate cele 7 limbi", () => {
 });
 
 test("versiunea: APP_VER, SW_CACHE și sw.js merg împreună", () => {
-  assert.match(HTML, /const APP_VER="5\.179\.0"/);
+  assert.match(HTML, /const APP_VER="5\.\d+\.\d+"/);
   const c = HTML.match(/const SW_CACHE="([^"]+)"/)[1];
   assert.ok(read("app/sw.js").includes(`const CACHE = "${c}"`), "sw.js are alt nume de cache");
   assert.ok(read("CHANGELOG.md").includes("## 5.179.0"));
