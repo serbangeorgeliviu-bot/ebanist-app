@@ -97,3 +97,28 @@ describe("butonul manual «Evaluează Ebanist în Google Play» (D-181, 5.100.0)
     for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"]) assert.match(SRC, new RegExp("I18N\\." + l + ",\\{rateApp:\"[^\"]*(Google Play)[^\"]*\"\\}"), l);
   });
 });
+
+describe("cartea de invitație după un proiect terminat (D-259, 5.164.1)", () => {
+  const SRC = fs.readFileSync(path.join(__dirname, "..", "app", "index.html"), "utf8");
+  test("rvAsk arată cartea, nu mai cheamă direct dialogul Google", () => {
+    const a = SRC.indexOf("function rvAsk()"), b = SRC.indexOf("function rvCard()");
+    assert.ok(a > 0 && b > a);
+    const body = SRC.slice(a, b);
+    assert.match(body, /rvCard\(\);/); assert.doesNotMatch(body, /requestReview/);
+  });
+  test("«Evaluează» deschide pagina din Play și se măsoară (rv_yes); «Nu acum» doar închide", () => {
+    assert.match(SRC, /EBFunnel\.send\("rv_yes"\)/);
+    assert.match(SRC, /EbanistAndroid\.rateStore\(\); else EbanistAndroid\.requestReview\(\)/);
+  });
+  test("fără filtrare după părere și fără recompensă: textul nu întreabă «îți place»", () => {
+    for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"]) {
+      const m = SRC.match(new RegExp("Object\\.assign\\(I18N\\." + l + ",\\{rvCardT:\"[^\"]+\",rvCardB:\"([^\"]+)\",rvCardY:\"[^\"]+\",rvCardN:\"[^\"]+\"\\}\\)"));
+      assert.ok(m, l);
+      assert.doesNotMatch(m[1], /\?|gratis|free|premiu|gratuit/i, l);
+    }
+  });
+  test("rv_yes e în lista clientului și a serverului", () => {
+    for (const f of ["app/ebanist-funnel.js", "netlify/functions/_funnel.js"])
+      assert.match(fs.readFileSync(path.join(__dirname, "..", f), "utf8"), /"rv_btn", "rv_yes"/, f);
+  });
+});

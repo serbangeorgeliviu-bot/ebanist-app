@@ -29,7 +29,7 @@
   };
 
   var RELEASES = [
-    { v: "5.164.1", date: "2026-12-22", t: {
+    { v: "5.164.2", date: "2026-12-22", t: {
       en: { title: "Links on what you share", items: ["In the free version, the camera JPG now carries a small ebanist.com mark, and the watermark on printed documents is a clickable link in the saved PDF. A project invitation now includes the link to open the app. Pro: clean images, as before."] },
       ro: { title: "Linkuri pe ce trimiți", items: ["În versiunea gratuită, JPG-ul din cameră poartă o mică semnătură ebanist.com, iar filigranul documentelor e un link apăsabil în PDF-ul salvat. Invitația la un proiect include acum linkul de deschidere a aplicației. Pro: imagini curate, ca până acum."] },
       it: { title: "Link su ciò che condividi", items: ["Nella versione gratuita il JPG della fotocamera porta una piccola firma ebanist.com e la filigrana dei documenti è un link cliccabile nel PDF salvato. L'invito a un progetto ora include il link per aprire l'app. Pro: immagini pulite, come prima."] },
@@ -37,6 +37,15 @@
       de: { title: "Links in dem, was du teilst", items: ["In der kostenlosen Version trägt das Kamera-JPG eine kleine Signatur ebanist.com, und das Wasserzeichen der Dokumente ist im gespeicherten PDF ein anklickbarer Link. Die Einladung zu einem Projekt enthält jetzt den Link zum Öffnen der App. Pro: saubere Bilder wie bisher."] },
       es: { title: "Enlaces en lo que compartes", items: ["En la versión gratuita, el JPG de la cámara lleva una pequeña firma ebanist.com y la marca de agua de los documentos es un enlace pulsable en el PDF guardado. La invitación a un proyecto incluye ahora el enlace para abrir la app. Pro: imágenes limpias, como antes."] },
       pl: { title: "Linki w tym, co udostępniasz", items: ["W wersji darmowej JPG z kamery ma małą sygnaturę ebanist.com, a znak wodny dokumentów jest klikalnym linkiem w zapisanym PDF. Zaproszenie do projektu zawiera teraz link do otwarcia aplikacji. Pro: czyste obrazy, jak dotąd."] }
+    } },
+    { v: "5.164.1", date: "2026-12-22", t: {
+      en: { title: "A short thank-you after a finished project", items: ["After a few finished jobs, Ebanist now shows a small card asking whether you want to rate the app on Google Play. One tap opens the page, “Not now” closes it; it never blocks your work and never comes back right away."] },
+      ro: { title: "Un mic mulțumesc după un proiect terminat", items: ["După câteva lucrări terminate, Ebanist arată acum un card mic în care te întreabă dacă vrei să evaluezi aplicația în Google Play. O atingere deschide pagina, «Nu acum» îl închide; nu îți oprește lucrul și nu revine imediat."] },
+      it: { title: "Un piccolo grazie dopo un progetto finito", items: ["Dopo alcuni lavori finiti, Ebanist mostra ora una piccola scheda che chiede se vuoi valutare l'app su Google Play. Un tocco apre la pagina, «Non ora» la chiude; non blocca il lavoro e non ritorna subito."] },
+      fr: { title: "Un petit merci après un projet terminé", items: ["Après quelques chantiers terminés, Ebanist affiche maintenant une petite carte pour vous proposer d'évaluer l'application sur Google Play. Un appui ouvre la page, « Pas maintenant » la ferme ; elle ne bloque pas votre travail et ne revient pas tout de suite."] },
+      de: { title: "Ein kleines Dankeschön nach einem fertigen Projekt", items: ["Nach einigen fertigen Aufträgen zeigt Ebanist jetzt eine kleine Karte und fragt, ob du die App bei Google Play bewerten möchtest. Ein Tipp öffnet die Seite, „Nicht jetzt“ schließt sie; sie stört die Arbeit nicht und kommt nicht gleich wieder."] },
+      pl: { title: "Małe podziękowanie po skończonym projekcie", items: ["Po kilku skończonych pracach Ebanist pokazuje małą kartę z pytaniem, czy chcesz ocenić aplikację w Google Play. Jedno dotknięcie otwiera stronę, „Nie teraz” zamyka kartę; nie blokuje pracy i nie wraca od razu."] },
+      es: { title: "Un pequeño gracias tras un proyecto terminado", items: ["Tras unos trabajos terminados, Ebanist muestra ahora una tarjeta pequeña que pregunta si quieres valorar la app en Google Play. Un toque abre la página, «Ahora no» la cierra; no bloquea tu trabajo y no vuelve enseguida."] }
     } },
     { v: "5.163.0", date: "2026-12-21", t: {
       en: { title: "Sign in with Google or Apple", items: ["In Account you can now continue with Google or Apple, no password to remember. Same account, same projects: if you already had one with the same email, it is the same account. Email and password still work."] },

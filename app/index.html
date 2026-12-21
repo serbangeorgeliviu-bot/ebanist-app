@@ -801,6 +801,9 @@ table.t tr:last-child td{border-bottom:none}
 .hp-foot a{color:var(--grn);font-weight:600}
 .cat-ph{display:flex;align-items:center;gap:10px;margin-top:6px}
 .cat-ph img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex:none}
+.rv-card{position:fixed;left:12px;right:12px;bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;z-index:71;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;box-shadow:var(--sh-3);padding:14px 16px}
+.rv-card b{display:block;font-size:15px;margin-bottom:4px}.rv-card p{margin:0 0 12px;font-size:13px;color:var(--text-2,var(--text));opacity:.85}
+.rv-card .rv-row{display:flex;gap:8px;justify-content:flex-end}
 .toast{pointer-events:none;position:fixed;left:50%;bottom:calc(var(--nav-h) + 20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
   background:var(--raised);border:1px solid var(--line);border-left:3px solid var(--gold);color:var(--text);box-shadow:var(--sh-3);
   padding:11px 18px;border-radius:10px;font-size:14px;z-index:70;opacity:0;transition:.25s;white-space:nowrap;max-width:92vw;
@@ -4812,6 +4815,13 @@ Object.assign(I18N.fr,{rateApp:"Évaluer Ebanist sur Google Play"});
 Object.assign(I18N.de,{rateApp:"Ebanist bei Google Play bewerten"});
 Object.assign(I18N.pl,{rateApp:"Oceń Ebanist w Google Play"});
 Object.assign(I18N.es,{rateApp:"Valorar Ebanist en Google Play"});
+Object.assign(I18N.it,{rvCardT:"Progetto finito. Grazie di usare Ebanist!",rvCardB:"Una valutazione su Google Play ci aiuta a raggiungere altri artigiani.",rvCardY:"Valuta",rvCardN:"Non ora"});
+Object.assign(I18N.ro,{rvCardT:"Proiect terminat. Mulțumim că folosești Ebanist!",rvCardB:"O evaluare în Google Play ne ajută să ajungem la alți meseriași.",rvCardY:"Evaluează",rvCardN:"Nu acum"});
+Object.assign(I18N.en,{rvCardT:"Project done. Thanks for using Ebanist!",rvCardB:"A rating on Google Play helps us reach other cabinetmakers.",rvCardY:"Rate",rvCardN:"Not now"});
+Object.assign(I18N.fr,{rvCardT:"Projet terminé. Merci d'utiliser Ebanist !",rvCardB:"Un avis sur Google Play nous aide à toucher d'autres artisans.",rvCardY:"Évaluer",rvCardN:"Pas maintenant"});
+Object.assign(I18N.de,{rvCardT:"Projekt fertig. Danke, dass Sie Ebanist nutzen!",rvCardB:"Eine Bewertung bei Google Play hilft uns, weitere Tischler zu erreichen.",rvCardY:"Bewerten",rvCardN:"Nicht jetzt"});
+Object.assign(I18N.pl,{rvCardT:"Projekt gotowy. Dziękujemy za korzystanie z Ebanist!",rvCardB:"Ocena w Google Play pomaga nam dotrzeć do innych stolarzy.",rvCardY:"Oceń",rvCardN:"Nie teraz"});
+Object.assign(I18N.es,{rvCardT:"Proyecto terminado. ¡Gracias por usar Ebanist!",rvCardB:"Una valoración en Google Play nos ayuda a llegar a otros carpinteros.",rvCardY:"Valorar",rvCardN:"Ahora no"});
 Object.assign(I18N.it,{"bkKeysAsk": "Vuoi includere nel backup anche le chiavi (assistente AI e Pro)? Vengono salvate cifrate, con una password che scegli ora. Senza la password le chiavi non si possono più leggere.", "bkKeysYes": "Sì, con password", "bkKeysNo": "No, senza chiavi", "bkPwNew": "Scegli una password per le chiavi (almeno 6 caratteri). Ricordala: non si può recuperare.", "bkPwAsk": "Questo backup contiene chiavi cifrate. Scrivi la password per ripristinarle.", "bkPw1": "Password", "bkPw2": "Ripeti la password", "bkPwShort": "La password ha meno di 6 caratteri. Il backup viene fatto senza chiavi.", "bkPwDiff": "Le password non coincidono. Il backup viene fatto senza chiavi.", "bkPwBad": "Password errata.", "bkKeysFail": "Non è stato possibile cifrare o leggere le chiavi. I progetti non sono interessati.", "bkKeysSkipped": "Le chiavi non sono state ripristinate. I progetti sono stati ripristinati.", "bkKeysDone": "Chiavi ripristinate: {n}.", "bkKeysNone": "Le chiavi erano già su questo dispositivo.", "bkLicFail": "Il codice Pro non si è potuto attivare ora (niente rete?). Puoi attivarlo da Pro → codice."});
 Object.assign(I18N.ro,{"bkKeysAsk": "Vrei să incluzi în backup și cheile (asistentul AI și Pro)? Se salvează criptat, cu o parolă pe care o alegi acum. Fără parolă, cheile nu se mai pot citi.", "bkKeysYes": "Da, cu parolă", "bkKeysNo": "Nu, fără chei", "bkPwNew": "Alege o parolă pentru chei (minimum 6 caractere). Ține-o minte: nu se poate recupera.", "bkPwAsk": "Backup-ul conține chei criptate. Scrie parola ca să le repui.", "bkPw1": "Parola", "bkPw2": "Repetă parola", "bkPwShort": "Parola are sub 6 caractere. Backup-ul se face fără chei.", "bkPwDiff": "Parolele nu coincid. Backup-ul se face fără chei.", "bkPwBad": "Parolă greșită.", "bkKeysFail": "Cheile nu s-au putut cripta sau citi. Proiectele nu sunt afectate.", "bkKeysSkipped": "Cheile nu au fost repuse. Proiectele au fost restaurate.", "bkKeysDone": "Chei repuse: {n}.", "bkKeysNone": "Cheile erau deja pe acest dispozitiv.", "bkLicFail": "Codul Pro nu s-a putut activa acum (fără rețea?). Îl poți activa din Pro → cod."});
 Object.assign(I18N.en,{"bkKeysAsk": "Include your keys (AI assistant and Pro) in the backup? They are saved encrypted, with a password you choose now. Without the password the keys cannot be read.", "bkKeysYes": "Yes, with a password", "bkKeysNo": "No, without keys", "bkPwNew": "Choose a password for the keys (at least 6 characters). Remember it: it cannot be recovered.", "bkPwAsk": "This backup contains encrypted keys. Enter the password to restore them.", "bkPw1": "Password", "bkPw2": "Repeat the password", "bkPwShort": "The password is shorter than 6 characters. The backup is made without keys.", "bkPwDiff": "The passwords do not match. The backup is made without keys.", "bkPwBad": "Wrong password.", "bkKeysFail": "The keys could not be encrypted or read. Your projects are not affected.", "bkKeysSkipped": "The keys were not restored. Your projects were restored.", "bkKeysDone": "Keys restored: {n}.", "bkKeysNone": "The keys were already on this device.", "bkLicFail": "The Pro code could not be activated now (no network?). You can activate it from Pro → code."});
@@ -6547,7 +6557,28 @@ function rvAsk(){
   }
   EBReview.save(EBReview.asked(st,now));
   EBFunnel.send("rv_ask");
-  try{ EbanistAndroid.requestReview(); }catch(e){}
+  rvCard();
+}
+/* D-259 — cartea de după un proiect terminat: o invitație neutră, aceeași pentru toți (fără „îți place?”, fără recompensă, politica Play).
+   „Evaluează” deschide pagina din Play (rateStore, sigur), nu dialogul cu cotă al Google; „Nu acum” o închide. Cererea e deja numărată. */
+function rvCard(){
+  if(document.getElementById("rvCard")) return;
+  const d=document.createElement("div"); d.id="rvCard"; d.className="rv-card"; d.setAttribute("role","dialog");
+  const h=document.createElement("b"); h.textContent=t("rvCardT");
+  const p=document.createElement("p"); p.textContent=t("rvCardB");
+  const row=document.createElement("div"); row.className="rv-row";
+  const no=document.createElement("button"); no.className="btn sm ghost"; no.textContent=t("rvCardN");
+  const yes=document.createElement("button"); yes.className="btn sm red"; yes.textContent=t("rvCardY");
+  const close=()=>{ clearTimeout(d._t); d.remove(); };
+  no.addEventListener("click",close);
+  yes.addEventListener("click",()=>{
+    close(); try{ EBFunnel.send("rv_yes"); }catch(e){}
+    try{
+      if(typeof EbanistAndroid.rateStore==="function") EbanistAndroid.rateStore(); else EbanistAndroid.requestReview();
+    }catch(e){}
+  });
+  row.append(no,yes); d.append(h,p,row); document.body.appendChild(d);
+  d._t=setTimeout(close,45000);
 }
 
 /* ---- il cancello ----
@@ -23739,12 +23770,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.164.1"; /* APP_VER-MARKER */
+const APP_VER="5.164.2"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v376";
+const SW_CACHE="ebanist-v377";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

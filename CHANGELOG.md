@@ -3,13 +3,23 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
-## 5.164.1 — 22 decembrie 2026
+## 5.164.2 — 22 decembrie 2026
 
 **Linkuri cu sursă în ce iese din aplicație (D-262).**
 - **Filigranul documentelor gratuite** e acum un link real: «ebanist.com — versiune gratuită» deschide `ebanist.com` cu `utm_source=doc`, deci rămâne apăsabil în PDF-ul salvat din browser. Textul tipărit nu se schimbă.
 - **JPG-ul «În camera ta»** primește, numai în versiunea gratuită, o semnătură discretă «ebanist.com» în colțul din dreapta jos. Pro: imagine curată, ca până acum.
 - **Invitația la proiect partajat** adaugă pe rândul al doilea linkul de instalare (`ebanist.com/app/`, cu sursă), ca persoana invitată să poată deschide aplicația direct.
 - Pentru cei care deschid linkurile, sursa intră în pâlnia anonimă (`src`, D-262).
+
+---
+
+## 5.164.1 — 22 decembrie 2026
+
+**Invitație de evaluare după un proiect terminat (D-259).** Când regulile din 5.163.1 spun că e momentul, aplicația arată un card mic, nu dialogul Google direct: «Proiect terminat. Mulțumim că folosești Ebanist!» + «Evaluează» / «Nu acum».
+- «Evaluează» deschide pagina aplicației în Play (`rateStore`, sigur; dialogul Google are cotă și poate să nu apară); «Nu acum» închide. Se închide singur după 45 s. Cererea se numără la afișare, deci nu revine înainte de 30 de zile.
+- Aceeași invitație pentru toți: fără «îți place?», fără recompensă (politica Play). Textele în 7 limbi.
+- Eveniment nou în pâlnie: `rv_yes` (clientul și serverul). Se compară cu `rv_ask`.
+- Test: `node --test review.test.js funnel.test.mjs`.
 
 ---
 
