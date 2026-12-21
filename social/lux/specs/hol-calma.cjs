@@ -12,7 +12,8 @@
  *   - H03: consolă ridicată la 200 (corp H600 → fața de sus la 800, blatul de 45 → 845); panoul din spate travertin rigat P360 cu nișa cheilor la 1280…1640, LED sus.
  *   - H04: dulap 700 (2 uși plate, mâner vertical 1000 la rost) + pantofar 500×2600×360 cu 5 extractibile rigate (ÎN IMAGINE: 5 clapete basculante — mecanismul nu există în Ebanist).
  * Nu e copiat fidel (vezi D-264): clapetele basculante, mitra desenată în 3D (e doar dată în rând), reflexele/iluminarea AI, pardoseala. */
-const NUC = "egger_h1714_st19_18", SAND = "egger_u156_st9_18", OAK = "egger_h1181_st37_18", TRAV = "egger_f037_st76_18", BRONZE = "egger_u989_st9_18";
+/* D-268: culorile din clipul hol (EP01), materiale `gen_*` din catalog (eșantionate); Egger rămâne pentru soclul bronz */
+const NUC = "gen_noce_scuro_18", SAND = "gen_sand_greige_18", OAK = "gen_rovere_fumo_18", TRAV = "gen_travertino_lamelle_18", BRONZE = "egger_u989_st9_18";
 module.exports = function () {
   const D = { type: "standard", matBody: NUC, matFront: SAND, matBack: NUC, matZoccolo: BRONZE, tram: 0, drawers: 0, doors: 0, shelves: 0, back: 1, hang: 0, plinth: 100, support: "zoccolo", handles: "push", shelfType: "fisso", edgeSeal: null };
   const at = (from, lift) => ({ wall: "w1", from, lift });

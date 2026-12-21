@@ -19,7 +19,7 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  var VERSION = 1;
+  var VERSION = 2;
 
   /* ------------------------------------------------------------------ zgomot determinist, periodic */
   function hash(ix, iy, seed) {                     /* 32 de biți → [0,1) */
@@ -54,13 +54,16 @@
   var PALETTE = {
     wall:        0xddd7cb,   /* perete și plafon: alb cald, ușor mat */
     ceiling:     0xf0ebe0,
-    oak:         0xbba07c,   /* stejar deschis, tonul de bază al parchetului (texturii i se aplică fibra) */
+    oak:         0xa89272,   /* stejar deschis, tonul de bază al parchetului (texturii i se aplică fibra) */
     travertine:  0xd8cab3,   /* travertin honed, ton cald */
-    walnutTint:  0.86,       /* luminozitatea (HSL) peste culoarea catalogului pentru nuc */
-    walnutSat:   0.60,       /* saturația (HSL): nucul din clipuri e brun-închis, nu roșcat */
+    walnut:      0x5d4a3f,   /* nucul din clipuri (cadrul A, eșantion) — baza către care se trage orice lemn închis din catalog */
+    walnutMix:   0.85,       /* cât din culoarea catalogului se înlocuiește cu nucul din clip (restul rămâne culoarea materialului) */
+    walnutTint:  0.86,
+    walnutSat:   0.60,
     matteTint:   0.80,       /* tinta unită mată (sand-greige): luminozitate și saturație față de catalog */
     matteSat:    0.70,
     greigeRough: 0.88,       /* sand-greige: mat */
+    fabric:      0xa99f8d,   /* perna băncii: țesătură crem */
     ledColor:    0xffb267,   /* LED 2700 K */
     ledHalo:     0xffa957,
     bg:          [0xf1ece2, 0xe4ddd0, 0xcfc6b6]   /* fundal fără cameră: de sus în jos */
@@ -75,6 +78,8 @@
     env:      0.5,
     /* direcția cheii față de centrul scenei, în multipli de „size” (x spre dreapta, y în sus, z spre cameră): vine din STÂNGA, la ~25° peste orizont */
     keyDir:   [-1.7, 0.95, 1.25],
+    win:      { color: 0xffeedd, intensity: 1.2, angle: 0.95, penumbra: 1 },   /* lumina ferestrei laterale: SpotLight fără umbre, decay 0 (D-268) */
+    winDir:   [-1.9, 0.35, 0.55],
     ledLight: 0.55,           /* factor peste intensitatea luminilor punctuale ale LED-urilor (schematic: 1) */
     ledGlow:  1.0,           /* opacitatea haloului aditiv */
     ledEmis:  6.0,           /* emisivul benzii aprinse (schematic: 3,2) */
@@ -97,10 +102,13 @@
   function texSize(prof) { return prof === "lite" ? 512 : 768; }
 
   /* ------------------------------------------------------------------ catalog → fel de material */
+  var VISUALS = ["travertine", "walnut", "matte"];
   /* info = intrarea din matById: { id, label, c:"#rrggbb", tx:"solid"|"wood"|"gloss"|"mirror", grana }. Întoarce un fel sau null (= se desenează ca în schematic). */
   function classify(info) {
     if (!info) return null;
     var id = String(info.id || ""), lab = String(info.label || info.nome || "");
+    /* D-268: atributul `visual` din catalog (D-42) hotărăște singur; «none» = se desenează ca în schematic */
+    if (info.visual) return VISUALS.indexOf(info.visual) >= 0 ? info.visual : null;
     if (info.tx === "gloss" || info.tx === "mirror") return null;
     if (info.grana === "stone" || /travert/i.test(id) || /travert/i.test(lab)) return "travertine";
     if (info.grana === "walnut" || /noce|nuc|walnut|noyer|nussb|orzech|nogal/i.test(id + " " + lab)) return "walnut";
@@ -172,38 +180,40 @@
     return { w: size, h: size, data: d, tileMm: M * HB_CELL_MM, kind: "oak-herringbone" };
   }
 
-  /* Travertin: strate orizontale lungi, ușor ondulate (vene), pori scurți orizontali, nori de ton. Albedo în gama crem; periodic pe tile.
-     Aceeași textură merge pe panou (față) și pe blat (sus): proiecția triplanară a vizorului o așază. */
+  /* Travertin (v2, D-268): ca în clipurile Veo — benzi FINE, orizontale, paralele, de ton bej cald aproape uniform; contrast mic (~±5 % luminanță), nori tonali blânzi,
+     pori mici, rari, alungiți pe orizontală, și foarte puține linii de venă subțiri. Fără valuri mari (v1 avea vene groase, ondulate ca lemnul).
+     Câmpuri alungite pe orizontală (o singură celulă în u la cele fine): fiecare strat variază în v, nu în u. Albedo ~ #d4c6ad; periodic pe tile. */
   function travertine(size, seed) {
     size = size || 1024; seed = seed == null ? 23 : seed;
     var T = blank(size), d = T.data, N = 256;
-    /* câmpuri alungite pe orizontală (puține celule în u, multe în v): vene subțiri neregulate, benzi late, nori de ton */
-    var lineF = field(N, 1, 26, 3, seed), bandF = field(N, 1, 8, 2, seed + 5), cloudF = field(N, 3, 2, 4, seed + 11), warpF = field(N, 2, 3, 2, seed + 17);
-    var light = rgb(0xe6dccb), mid = rgb(0xcdbfa6), dark = rgb(0xab9a7e), pore = rgb(0x85705a);
+    var fineF = field(N, 1, 96, 2, seed), midF = field(N, 1, 34, 2, seed + 5), bandF = field(N, 1, 7, 2, seed + 9), cloudF = field(N, 2, 3, 3, seed + 11),
+        warpF = field(N, 2, 2, 2, seed + 17), lineF = field(N, 1, 60, 1, seed + 23), tintF = field(N, 1, 5, 2, seed + 29);
+    var base = rgb(0xd6cab7), warm = rgb(0xc8b79d), pore = rgb(0xa09078);
     for (var py = 0; py < size; py++) {
       var v = py / size;
       for (var pxl = 0; pxl < size; pxl++) {
         var u = pxl / size;
-        var vw = v + (fget(warpF, N, u, v) - 0.5) * 0.05;
-        var l1 = 1 - smooth(0, 0.07, Math.abs(fget(lineF, N, u, vw) - 0.5));            /* vene subțiri */
-        var l2 = smooth(0.52, 0.85, fget(bandF, N, u, vw));                              /* benzi late */
-        var cloud = fget(cloudF, N, u, v);
-        var k = clamp(0.30 + l1 * 0.50 + l2 * 0.30 + (cloud - 0.5) * 0.55, 0, 1);       /* 0 = deschis, 1 = închis */
-        /* pori: celule înguste de-a lungul benzii, rari */
-        var qx = Math.floor(u * 384), qy = Math.floor(v * 1024), ph = hash(qx, qy, seed + 77);
-        var pz = ph > 0.9955 ? (0.5 + 0.5 * hash(qx, qy, seed + 78)) : 0;
-        var c0 = k < 0.5 ? light : mid, c1 = k < 0.5 ? mid : dark, t = k < 0.5 ? k * 2 : (k - 0.5) * 2;
-        var fine = (hash(pxl, py, seed + 3) - 0.5) * 0.025;
+        var vw = v + (fget(warpF, N, u, v) - 0.5) * 0.010;                         /* ondulare lentă, ~4–5 mm: benzile rămân aproape drepte */
+        var f1 = fget(fineF, N, u, vw) - 0.5, f2 = fget(midF, N, u, vw) - 0.5, f3 = fget(bandF, N, u, vw) - 0.5, cl = fget(cloudF, N, u, v) - 0.5;
+        var tone = f1 * 0.50 + f2 * 0.62 + f3 * 0.70 + cl * 0.22;                  /* ~[-0.5, 0.5] */
+        var ln = 1 - smooth(0, 0.012, Math.abs(fget(lineF, N, u, vw) - 0.5));       /* linii subțiri de venă, rare și slabe */
+        var lum = 1 + tone * 0.13 - ln * 0.04;
+        var wt = clamp(0.5 - tone * 1.3 + (fget(tintF, N, u, vw) - 0.5) * 0.5, 0, 1);   /* benzile mai închise sunt și mai calde */
+        /* pori: celule înguste (6–8 px pe orizontală, 1–2 pe verticală), cam 1 la 300 */
+        var qx = Math.floor(u * 160), qy = Math.floor(v * 700), ph = hash(qx, qy, seed + 77);
+        var pz = ph > 0.994 ? (0.35 + 0.65 * hash(qx, qy, seed + 78)) : 0;
+        var edge = pz ? smooth(0, 0.5, Math.abs(((u * 160) % 1) - 0.5) * 2 < 0.9 ? 1 : 0) : 0;
+        var fine = (hash(pxl, py, seed + 3) - 0.5) * 0.018;
         var i = (py * size + pxl) * 4;
         for (var ch = 0; ch < 3; ch++) {
-          var col = mix(c0[ch], c1[ch], t) * (1 + fine);
-          col = mix(col, pore[ch], pz * 0.8);
+          var col = mix(base[ch], warm[ch], wt * 0.55) * lum * (1 + fine);
+          col = mix(col, pore[ch], pz * 0.34 * (edge || 1));
           d[i + ch] = px8(col);
         }
         d[i + 3] = 255;
       }
     }
-    return { w: size, h: size, data: d, tileMm: 1400, kind: "travertine" };
+    return { w: size, h: size, data: d, tileMm: 950, kind: "travertine" };
   }
 
   /* Tencuială: factor de luminanță ≈ 0,93–1,0 (gri), mottling fin + puncte rare; pe același canal citește vizorul și relieful. */
@@ -231,10 +241,16 @@
     return [b.cx + k[0] * b.size, b.cy + k[1] * b.size, b.cz + k[2] * b.size];
   }
 
+  /* poziția ferestrei (m): în stânga și puțin spre cameră, la înălțimea ochiului */
+  function windowPosition(b) {
+    var k = LIGHT.winDir;
+    return [b.cx + k[0] * b.size, b.cy + k[1] * b.size, b.cz + k[2] * b.size];
+  }
+
   return {
     VERSION: VERSION, PALETTE: PALETTE, LIGHT: LIGHT, HB_K: HB_K, HB_M: HB_M, HB_CELL_MM: HB_CELL_MM,
-    profile: profile, texSize: texSize, classify: classify, keyPosition: keyPosition,
+    profile: profile, texSize: texSize, classify: classify, keyPosition: keyPosition, windowPosition: windowPosition,
     floorHerringbone: floorHerringbone, travertine: travertine, plaster: plaster,
-    hash: hash, vnoise: vnoise, fbm: fbm
+    hash: hash, vnoise: vnoise, fbm: fbm, VISUALS: VISUALS
   };
 });
