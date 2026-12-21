@@ -7817,7 +7817,7 @@ $("btnProjectSave").addEventListener("click",()=>{
     if(!gateNewProject()) return;
     const p={id:uid(),name,client,deadline,phone,notes,hours,date:new Date().toISOString().slice(0,10),pieces:[],geomVersion:GEOM_VERSION};state.projects.unshift(p);state.activeId=p.id;
     askPersist();          // primo progetto salvato: si chiede la memoria protetta
-    try{ EBFunnel.once("first_project"); }catch(e){}   /* D-260: o dată pe dispozitiv, cu sursa primei vizite */
+    try{ EBFunnel.once("first_project"); }catch(e){}   /* D-262: o dată pe dispozitiv, cu sursa primei vizite */
   }
   persist(); closeSheets(); render(); toast(t("saved"));
 });

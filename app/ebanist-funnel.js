@@ -20,7 +20,7 @@
                și codul articolului din catalog. O singură dată pe sesiune și articol.
                Nu pleacă: cantitatea, cotele, numele proiectului, articolele adăugate de om.
 
-     first_project / first_3d / first_doc   (D-260) prima dată pe dispozitiv: primul proiect
+     first_project / first_3d / first_doc   (D-262) prima dată pe dispozitiv: primul proiect
                creat sau importat, primul 3D afișat, primul document tipărit. Poartă `src`.
      open      poartă acum și `src` (direct, tiktok, instagram, youtube, facebook, site, play, app, other).
 
@@ -40,7 +40,7 @@
   "use strict";
 
   var EVENTS = ["open", "pw_shown", "pw_buy", "pro_on", "rv_ask", "pw_unavail", "pw_fail", "hw_use", "doc_sample", "rv_btn", "first_project", "first_3d", "first_doc"];
-  var SRCEV = ["open", "first_project", "first_3d", "first_doc"];   // evenimentele care poartă sursa (D-260)
+  var SRCEV = ["open", "first_project", "first_3d", "first_doc"];   // evenimentele care poartă sursa (D-262)
   var SRC = ["direct", "tiktok", "instagram", "youtube", "facebook", "site", "play", "app", "other"];   // sursa primei vizite: categorie, nu id
   var SRC_KEY = "ebanist_src", ONCE_PREFIX = "ebanist_fx_";
   var WHY = ["projects", "pdf", "lab", "jpg", "doc", "offer", "client", "part", "nest", "export", "room", "photo", "saw", "plain"];
@@ -124,7 +124,7 @@
     return false;
   }
 
-  /* D-260: de unde a venit omul la PRIMA vizită. Se citește `utm_source` din
+  /* D-262: de unde a venit omul la PRIMA vizită. Se citește `utm_source` din
      adresă, se ține minte prima valoare (nu se rescrie), iar în evenimente
      pleacă numai categoria din listă — nu adresa, nu parametrii, nu un id. */
   function srcFrom(v) {
