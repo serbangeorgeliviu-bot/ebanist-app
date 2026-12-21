@@ -6533,13 +6533,18 @@ function rvGood(){
   if(!rvCan()||atelierMode()) return;
   EBReview.save(EBReview.good(EBReview.load()));
   clearTimeout(RV.timer);
+  RV.tries=0;
   RV.timer=setTimeout(rvAsk,EBReview.CFG.delayMs);
 }
 function rvAsk(){
   const now=Date.now(), st=EBReview.load();
   const d=EBReview.due(st,now,{can:rvCan(),paywall:RV.paywall,
     busy:!!document.querySelector(".sheet.on"),hidden:!!document.hidden});
-  if(!d.ok) return;
+  /* D-258: o foaie deschisă sau aplicația în fundal nu mai pierde momentul — se reîncearcă la 20 s, de cel mult 6 ori */
+  if(!d.ok){
+    if(d.why==="busy"&&(RV.tries||0)<EBReview.CFG.retryMax){ RV.tries=(RV.tries||0)+1; clearTimeout(RV.timer); RV.timer=setTimeout(rvAsk,EBReview.CFG.retryMs); }
+    return;
+  }
   EBReview.save(EBReview.asked(st,now));
   EBFunnel.send("rv_ask");
   try{ EbanistAndroid.requestReview(); }catch(e){}
@@ -23722,7 +23727,7 @@ const APP_VER="5.164.0"; /* APP_VER-MARKER */
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v374";
+const SW_CACHE="ebanist-v375";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

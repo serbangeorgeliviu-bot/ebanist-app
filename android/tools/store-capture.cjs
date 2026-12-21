@@ -5,6 +5,7 @@
    ecran primește o bandă cu titlul în limba lui. Ieșire în android/store:
      <limbă>/images/phoneScreenshots/01…07.png   1080×1920
      <limbă>/images/featureGraphic/feature.png   1024×500
+     <limbă>/images/{sevenInch,tenInch}Screenshots/01…05.png   1920×1200 (TABLET=1, D-258)
    Rulare, din rădăcina repo-ului:
      python3 -m http.server 8765 &
      NODE_PATH=/opt/node-tools/node_modules node android/tools/store-capture.cjs [en-US ro it-IT fr-FR]
@@ -17,6 +18,7 @@ const GL = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swifts
 /* Fixture local, numai în browserul de captură: arată ecranele Pro așa cum le vede un abonat. */
 const PRO = () => localStorage.setItem("ebanist_lic", JSON.stringify({ kind: "play", key: "capture-fixture", status: "active", activated: true, checkedAt: Date.now() }));
 const APPLANG = { "en-US": "en", ro: "ro", "it-IT": "it", "fr-FR": "fr", "de-DE": "de", "es-ES": "es", "pl-PL": "pl" };
+const TABLET = process.env.TABLET === "1";
 const LANGS = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(APPLANG);
 
 /* titluri pe ecran: fiecare spune ce primește omul, nu numele ecranului */
@@ -84,11 +86,61 @@ async function feature(b, shotPath, lang, out) {
   await c.close();
 }
 
+/* D-258 — tabletă (7" și 10"): aceleași ecrane, pe un viewport 1280×800, cu titlul în limba listării. 1920×1200, 16:10. */
+async function tablet(b, lang) {
+  const c = await b.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.5, hasTouch: true });
+  await c.addInitScript(PRO);
+  const p = await c.newPage();
+  p.on("pageerror", e => console.log("  pageerror", e.message));
+  await p.goto(`${BASE}/app/?lang=${lang}`); await p.waitForTimeout(2000);
+  await p.click("#btnIntroGo").catch(() => {});
+  await p.evaluate(() => { window.print = () => {}; });
+  await p.click('[data-view="projects"]'); await p.click("#btnNewProject"); await p.waitForTimeout(400);
+  await p.fill("#prName", "Wardrobe W1000"); await p.fill("#prClient", "Atelier demo");
+  await p.click("#btnProjectSave"); await p.waitForTimeout(600);
+  await p.click('[data-view="build"]'); await p.waitForTimeout(900);
+  await p.evaluate(() => { const s = document.getElementById("bMatFront"); s.value = "nogal_victoria_19"; s.dispatchEvent(new Event("change", { bubbles: true })); });
+  await p.waitForTimeout(700);
+  await p.click("#btnGenerate"); await p.waitForTimeout(1200);
+  return { c, p };
+}
+async function composeTablet(b, shotPath, caption, out) {
+  const img = "data:image/png;base64," + fs.readFileSync(shotPath).toString("base64");
+  const c = await b.newContext({ viewport: { width: 1920, height: 1200 }, deviceScaleFactor: 1 });
+  const p = await c.newPage();
+  await p.setContent(`<body style="margin:0;width:1920px;height:1200px;background:linear-gradient(160deg,#0E3B2A,#0a2a1e);font-family:${FONT};overflow:hidden;position:relative">
+    <div style="position:absolute;left:80px;right:80px;top:30px;height:150px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:62px;font-weight:700;letter-spacing:-1px">${caption}</div>
+    <div style="position:absolute;left:240px;top:200px;width:1440px;height:900px;border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);border:5px solid #D4AF37"><img src="${img}" style="width:100%;display:block"></div></body>`);
+  await p.waitForTimeout(300);
+  await p.screenshot({ path: out });
+  await c.close();
+}
+async function tabletSet(b, L, tmp) {
+  const { c, p } = await tablet(b, APPLANG[L]);
+  const raw = [];
+  const shot = async (name) => { const f = `${tmp}/${L}-tab-${name}.png`; await p.screenshot({ path: f }); raw.push(f); };
+  await p.click('[data-view="build"]'); await p.waitForTimeout(5500); await shot("1-form");
+  await p.click("#btnOpen3d"); await p.waitForTimeout(2000);
+  await p.click("#btnExplode").catch(() => {}); await p.waitForTimeout(2200); await shot("2-3d");
+  await p.click('[data-view="list"]'); await p.waitForTimeout(1200); await shot("3-list");
+  await p.click('[data-view="summary"]'); await p.waitForTimeout(1200); await shot("4-summary");
+  await p.click('[data-view="build"]').catch(() => {}); await p.waitForTimeout(700);
+  await p.click("#btnClient").catch(() => {}); await p.waitForTimeout(3000); await shot("5-client");
+  await c.close();
+  const cap = [T[L][0], T[L][1], T[L][2], T[L][4], T[L][6]];
+  for (const dir of ["sevenInchScreenshots", "tenInchScreenshots"]) {
+    const d = path.join(ROOT, "android/store", L, "images", dir);
+    fs.mkdirSync(d, { recursive: true });
+    for (let i = 0; i < raw.length; i++) await composeTablet(b, raw[i], cap[i], path.join(d, String(i + 1).padStart(2, "0") + ".png"));
+  }
+}
+
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || "/opt/pw-browsers/chromium", args: GL });
   const tmp = process.env.TMPDIR_CAP || "/tmp/ebanist-play-cap"; fs.mkdirSync(tmp, { recursive: true });
   for (const L of LANGS) {
     console.log("==", L);
+    if (TABLET) { await tabletSet(b, L, tmp); continue; }
     const base = path.join(ROOT, "android/store", L, "images");
     fs.mkdirSync(path.join(base, "phoneScreenshots"), { recursive: true });
     fs.mkdirSync(path.join(base, "featureGraphic"), { recursive: true });

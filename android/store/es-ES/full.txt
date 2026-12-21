@@ -1,6 +1,6 @@
 Ebanist es una app de diseño de muebles a medida y lista de despiece para carpinteros, ebanistas y montadores de cocinas y armarios. Diseñas el mueble en el móvil, directamente en la obra, y obtienes la lista de despiece, las etiquetas de las piezas, la hoja de montaje y el presupuesto del mismo modelo, el mismo día.
 
-Nacida en un taller real de reformas y mobiliario. Cada regla de la app fue antes un error que hubo que evitar en un trabajo real.
+Gratis sin límite de tiempo: 1 proyecto, los 22 tipos de mueble, 3D y despiece. Sin cuenta, sin anuncios, sin conexión. Nacida en un taller real.
 
 QUÉ HACE EBANIST
 • 22 tipologías paramétricas: armario, vestidor, mueble bajo, mueble bajo con cajones, mueble alto, columna, librería, cómoda, muebles de esquina, puertas correderas, mueble de TV, escritorio, mesa, cama y otras
