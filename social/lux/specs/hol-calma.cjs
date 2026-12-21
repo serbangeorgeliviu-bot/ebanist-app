@@ -28,10 +28,10 @@ module.exports = function () {
     defaults: D,
     bodies: [
       /* H01a: coloana din stânga (280, est) cu ușa înaltă rigată și mânerul vertical bronz îngropat (1000, est) */
-      { cfg: { name: "H01a Coloană", L: 280, H: 2700, P: 520, doors: 1, ...FL, matFront: OAK, handles: "maniglia", hwSel: { man: "gen_edgerec1000_bronze" }, ledRuns: LED_PLINTH }, at: at(0) },
+      { cfg: { name: "H01a Column", L: 280, H: 2700, P: 520, doors: 1, ...FL, matFront: OAK, handles: "maniglia", hwSel: { man: "gen_edgerec1000_bronze" }, ledRuns: LED_PLINTH }, at: at(0) },
       /* H01b: nișa băncii (920, est): setto central numai sub bancă (2 sertare rigate, push), raft-șezut 442 (față sus 460) cu perna de 70, 5 cârlige la 1500, spate rigat,
          raft 2132 sub dulăpiorul de sus (2 uși H550) cu banda LED dedesubt */
-      { cfg: { name: "H01b Bancă + dulap", L: 920, H: 2700, P: 520, ...FL, matFront: OAK, drawerSys: "legrabox", hwSel: TIPON,
+      { cfg: { name: "H01b Bench + cabinet", L: 920, H: 2700, P: 520, ...FL, matFront: OAK, drawerSys: "legrabox", hwSel: TIPON,
           partitions: [
             { type: "setto", x: 451, yStart: 118, yEnd: 442 },
             { type: "ripiano", y: 442, span: "full" },
@@ -41,16 +41,16 @@ module.exports = function () {
             { x: 461, y: 2150, w: 459, h: 550, hinge: "right", handle: "none" }],
           drawerBlocks: [{ col: 1, yStart: 118, yEnd: 442, n: 1 }, { col: 2, yStart: 118, yEnd: 442, n: 1 }],
           cushion: 1, cushionY: 460, hooks: 5, hookY: 1500, fluteBack: 1, fluteDrawers: 1, led: "top", ledSw: "hidden", ledAt: 2132, ledRuns: LED_PLINTH }, at: at(280) },
-      { cfg: { name: "H02 Panou oglindă", L: 600, H: 2700, P: 360, doors: 1, matFront: "specchio_6", mirrorFrame: 20, ledRuns: LED_PLINTH }, at: at(1200) },
+      { cfg: { name: "H02 Mirror panel", L: 600, H: 2700, P: 360, doors: 1, matFront: "specchio_6", mirrorFrame: 20, ledRuns: LED_PLINTH }, at: at(1200) },
       /* H03a: panoul de travertin stă DEASUPRA consolei (corpul ei intră până la 520, panoul are 360): jos la 850 (5 mm peste blatul de 845), cote locale (y = 0 la fața de jos a corpului) */
-      { cfg: { name: "H03a Panou travertin", L: 1200, H: 1850, P: 360, plinth: 0, support: "sospeso", ...FL, matFront: TRAV,
+      { cfg: { name: "H03a Travertine panel", L: 1200, H: 1850, P: 360, plinth: 0, support: "sospeso", ...FL, matFront: TRAV,
           partitions: [{ type: "ripiano", y: 412, span: "full" }, { type: "ripiano", y: 790, span: "full" }],
           fronts: [{ x: 0, y: 0, w: 1200, h: 412, hinge: "left", handle: "none" }, { x: 0, y: 808, w: 1200, h: 1042, hinge: "left", handle: "none" }],
           led: "top", ledSw: "hidden", ledAt: 790 }, at: at(1800, 850) },
-      { cfg: { name: "H03 Consolă", L: 1200, H: 600, P: 520, plinth: 0, support: "sospeso", drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", hwSel: TIPON, ...FL, fluteDrawers: 1, matFront: OAK, top: "plin", ledRuns: [{ on: "under" }] }, at: at(1800, 200) },
-      { cfg: { name: "H04 Dulap haine", L: 700, H: 2700, P: 600, doors: 2, hang: 1, flute: 0, partitions: [{ type: "ripiano", y: 1700, span: "full" }, { type: "ripiano", y: 2000, span: "full" }, { type: "ripiano", y: 2300, span: "full" }], handles: "maniglia", hwSel: { man: "gen_edgerec1000_bronze" }, matFront: SAND, ledRuns: LED_PLINTH }, at: at(3000) },
-      { cfg: { name: "H04b Pantofar", L: 500, H: 2600, P: 360, ...FL, matFront: OAK, drawerSys: "legno", drawerBlocks: [{ col: 1, yStart: 118, yEnd: 2582, n: 5 }], fluteDrawers: 1, ledRuns: LED_PLINTH }, at: at(3700) }
+      { cfg: { name: "H03 Console", L: 1200, H: 600, P: 520, plinth: 0, support: "sospeso", drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", hwSel: TIPON, ...FL, fluteDrawers: 1, matFront: OAK, top: "plin", ledRuns: [{ on: "under" }] }, at: at(1800, 200) },
+      { cfg: { name: "H04 Coat cabinet", L: 700, H: 2700, P: 600, doors: 2, hang: 1, flute: 0, partitions: [{ type: "ripiano", y: 1700, span: "full" }, { type: "ripiano", y: 2000, span: "full" }, { type: "ripiano", y: 2300, span: "full" }], handles: "maniglia", hwSel: { man: "gen_edgerec1000_bronze" }, matFront: SAND, ledRuns: LED_PLINTH }, at: at(3000) },
+      { cfg: { name: "H04b Shoe cabinet", L: 500, H: 2600, P: 360, ...FL, matFront: OAK, drawerSys: "legno", drawerBlocks: [{ col: 1, yStart: 118, yEnd: 2582, n: 5 }], fluteDrawers: 1, ledRuns: LED_PLINTH }, at: at(3700) }
     ],
-    worktops: [{ name: "Blat consolă", mods: ["H03 Consolă"], mat: "blat_travertin_45", ovF: 20, ovS: 0, edgeMitre: "all" }]
+    worktops: [{ name: "Console top", mods: ["H03 Console"], mat: "blat_travertin_45", ovF: 20, ovS: 0, edgeMitre: "all" }]
   };
 };
