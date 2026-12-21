@@ -1039,7 +1039,7 @@ function boot(canvas) {
 
   R = { renderer, scene, camera, key, fill, rim, hemi, ground, contact, root, canvas, dark,
         pieces: new Map(), model: null, sig: "", need: true, raf: 0,
-        st: { explode: 0, open: 0, mode: "real", hw: false, holes: false, dims: false, sel: null, iso: false, edges: true, ledOn: true, render: false },
+        st: { explode: 0, open: 0, mode: "real", hw: false, holes: false, dims: false, sel: null, iso: false, edges: true, ledOn: true, render: false, nums: false },
         cam: { yaw: .46, pitch: .30, zoom: 1, cx: 0, cy: 0, cz: 0, rad: 1 }, bounds: null, full: null };
   return R;
 }
@@ -2094,6 +2094,44 @@ function buildDims(model) {
   R.dims.add(ls);
 }
 
+/* ===== numerele pieselor în 3D (D-273): aceleași numere ca în lista de piese, foaia de montaj și etichetele; doar desen, nimic din ele nu intră în
+   piese, distinctă sau geometrie. Fiecare număr e un sprite copil al grupului piesei, deci urmează explozia, ușile și sertarele. ===== */
+const NUM_CACHE = new Map();
+function numTexture(n) {
+  const k = String(n); let t = NUM_CACHE.get(k); if (t) return t;
+  const cv = document.createElement("canvas"); cv.width = cv.height = 128; const g = cv.getContext("2d");
+  g.beginPath(); g.arc(64, 64, 58, 0, Math.PI * 2); g.fillStyle = "#0e3b2a"; g.fill(); g.lineWidth = 7; g.strokeStyle = "#fff"; g.stroke();
+  g.fillStyle = "#fff"; g.font = "700 " + (k.length > 2 ? 52 : k.length > 1 ? 64 : 76) + "px 'Barlow Condensed', Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(k, 64, 68);
+  t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; NUM_CACHE.set(k, t); return t;
+}
+/* piesele care primesc număr: ca în foaia de montaj (cutiile sertarelor poartă numărul frontalului) */
+function numPieces(model) {
+  return model && model.ops ? model.ops.pieces.filter(pc => pc.n != null && !/^cassetto_(fianco|fondo)$/.test(pc.role || "")) : [];
+}
+function clearNums() {
+  if (!R.numSprites) return;
+  R.numSprites.forEach(sp => { if (sp.parent) sp.parent.remove(sp); sp.material.dispose(); });
+  R.numSprites = null; R.numsSig = null;
+}
+function buildNums() {
+  if (R.numsSig === R.sig && R.numSprites && R.numSprites.every(sp => R.pieces.get(sp.userData.P.pk) === sp.userData.P)) return;
+  clearNums();
+  R.numSprites = []; R.numsSig = R.sig;
+  const sz = 0.034 * 2 * Math.tan(R.camera.fov * Math.PI / 360);   /* ≈ 3,4 % din înălțimea cadrului, ca în foaia de montaj */
+  numPieces(R.model).forEach(pc => {
+    const P = R.pieces.get(String(pc.pk)); if (!P) return;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: numTexture(pc.n), depthTest: false, transparent: true, sizeAttenuation: false }));
+    sp.position.set((pc.min[0] + pc.max[0]) / 2 * MM, (pc.min[1] + pc.max[1]) / 2 * MM, (pc.min[2] + pc.max[2]) / 2 * MM);
+    sp.scale.set(sz, sz, 1); sp.renderOrder = 12; sp.userData.P = P; sp.userData.n = pc.n;
+    P.g.add(sp); R.numSprites.push(sp);
+  });
+}
+function syncNums() {
+  if (!R.st.nums) { if (R.numSprites) R.numSprites.forEach(sp => { sp.visible = false; }); return; }
+  buildNums();
+  R.numSprites.forEach(sp => { sp.visible = sp.userData.P.g.visible; });
+}
+
 /* Un pezzo e segnalato se la sua riga di distinta e fra quelle che la
    chiusura del gabarito (D-43) nomina in un guasto. */
 function isFlagged(P) {
@@ -2254,6 +2292,7 @@ function applyState() {
   (R.pistons || []).forEach(K => { K.body.visible = K.rod.visible = K.P.g.visible && K.A.g.visible; });
   (R.links || []).forEach(L => { L.m.visible = (st.hw || hwMode || (!!sel && L.rel.indexOf(sel) >= 0)) && L.P.g.visible && L.A.g.visible; if (L.ends) L.ends.forEach(e => { e.visible = L.m.visible; }); });
   if (R.dims) R.dims.visible = !!st.dims && !(st.explode > 0.01) && !(st.iso && sel);
+  syncNums();
   fadeWalls();
   updateLed();
   R.need = true; kick();
@@ -3100,6 +3139,8 @@ const GL3D = {
   renderProfile() { return this.ok ? rProfile() : "off"; },
   renderInfo() { return R ? { on: !!R.st.render, profile: R.rprof || null, tex: RTEX.size, ceil: !!R.ceil, ceilVisible: !!(R.ceil && R.ceil.visible), floorHerringbone: !!(R.floor && R.floor.material.map && RSTYLE) } : null; },
   moodInfo() { return R ? { warm: !!R.st.warm, key: R.key.color.getHex(), exposure: R.renderer.toneMappingExposure } : null; },
+  /* numerele pieselor în 3D (D-273): câte sunt desenate și câte se văd acum (pentru UI și teste) */
+  numsInfo() { return R ? { on: !!R.st.nums, n: R.numSprites ? R.numSprites.length : 0, shown: R.numSprites ? R.numSprites.filter(sp => sp.visible).length : 0, list: R.numSprites ? R.numSprites.map(sp => sp.userData.n) : [] } : null; },
   dimsInfo() { return R && R.dims ? { visible: R.dims.visible, labels: R.dims.children.filter(c => c.isSprite).length, spec: R.dimSpec } : null; },
   snapshot() { if (!this.ok) return null; renderScene(); return R.canvas.toDataURL("image/png"); },
   theme() { if (!this.ok) return; R.dark = isDark(); R.scene.background = gradientBg(R.dark, !!R.st.lux, !!R.st.render);
@@ -3122,7 +3163,7 @@ const GL3D = {
       const walk = walkNorm(o.cam);   /* o.cam: {eye,target,fov} în mm; fără el, orbita ca înainte */
       this.render(cfg, { explode: o.explode || 0 });
       Object.assign(R.st, { mode: o.mode || "real", hw: !!o.hw, holes: !!o.holes, open: !!o.open,
-        sel: null, iso: false, dims: false, warm: !!o.warm, edges: o.edges !== false, explode: o.explode || 0 });
+        sel: null, iso: false, dims: false, nums: !!o.nums, warm: !!o.warm, edges: o.edges !== false, explode: o.explode || 0 });
       if (o.led != null) R.st.ledOn = !!o.led;   /* clipuri și poze de prezentare: lumina aprinsă/stinsă și atmosfera caldă se cer explicit; documentele nu trec nimic = neschimbat */
       setTargets(R.boxes); applyState();
       if (V) { V.yaw = o.yaw != null ? o.yaw : .62; V.pitch = o.pitch != null ? o.pitch : .36; V.zoom = o.zoom || 1; }

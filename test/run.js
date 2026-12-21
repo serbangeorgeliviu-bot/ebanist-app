@@ -8172,6 +8172,35 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     }
   }
 
+  /* numerele pieselor în 3D (D-273, 5.179.0): butonul, sprite-urile pe piese, explozia, documentele neutre */
+  {
+    const d = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      if (!(window.GL3D && GL3D.ok)) return { fara_gl: true };
+      setView("build"); asmSel = "x"; /* un singur modul: în vederea camerei întregi ops.pieces e gol */ buildCfg = { ...PRESETS.armadio, doors: 2, drawers: 0 }; syncBuildForm(); draw3D(); await w(700); studioSync();
+      GL3D.set({ nums: false, explode: 0 }); await w(100);
+      const btn = document.getElementById("btnNums3d"), pcs = GL3D.model().ops.pieces.filter(pc => pc.n != null && !/^cassetto_(fianco|fondo)$/.test(pc.role || "")).length;
+      o.exista = !!btn && !btn.disabled; o.implicit = GL3D.numsInfo().on === false && GL3D.numsInfo().shown === 0;
+      btn.click(); await w(400); let i = GL3D.numsInfo();
+      o.pcs = pcs; o.i = { on: i.on, n: i.n, shown: i.shown, cls: btn.classList.contains("on") };
+      o.pornit = i.on && btn.classList.contains("on") && i.n === pcs && i.shown === pcs && i.n > 3;
+      o.unice = new Set(i.list).size === i.n;
+      GL3D.set({ explode: 1 }); await w(200); o.explodat = GL3D.numsInfo().shown === pcs;
+      const c = GL3D.capture(buildCfg, { w: 300, h: 240 }); o.cap = !!c && !!c.img;
+      o.docNeutru = o.cap && GL3D.state.nums === true;   /* captura nu desenează numerele (nums:false în captură), iar după ea starea utilizatorului se reface */
+      GL3D.set({ explode: 0 }); btn.click(); await w(150); o.oprit = GL3D.numsInfo().on === false && GL3D.numsInfo().shown === 0 && !btn.classList.contains("on");
+      o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => I18N[l].vtNums);
+      return o;
+    });
+    if (d.fara_gl) ok("numere piese 3D: sărit (fără WebGL)", true);
+    else {
+      const J = JSON.stringify(d);
+      ok("numere piese 3D: butonul există, numerele sunt oprite implicit", d.exista && d.implicit, J);
+      ok("numere piese 3D: porniți, fiecare piesă numerotată primește un număr unic, și în vederea explodată", d.pornit && d.unice && d.explodat, J);
+      ok("numere piese 3D: captura documentului rămâne neutră, starea utilizatorului se reface, butonul le oprește; 7 limbi", d.docNeutru && d.oprit && d.i18n, J);
+    }
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();
