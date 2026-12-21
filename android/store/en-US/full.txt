@@ -1,6 +1,6 @@
 Ebanist is a cabinet design and cut list app for cabinetmakers, joiners, and kitchen and wardrobe fitters. You design the unit on your phone, right on site, and get the cut list, part labels, assembly sheet and quote from the same model, the same day.
 
-Built in a real renovation and furniture workshop. Every rule in the app was first a mistake we had to avoid on a real job.
+Free with no time limit: 1 project, all 22 furniture types, 3D and the cut list on screen. No account, no ads, works offline. Built in a real workshop: every rule here was first a mistake we had to avoid on a job.
 
 WHAT EBANIST DOES
 • 22 parametric furniture types: wardrobe, walk-in closet, base unit, drawer unit, wall unit, tall unit, bookcase, chest of drawers, corner units, sliding doors, TV unit, desk, table, bed and more

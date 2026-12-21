@@ -1,6 +1,6 @@
 Ebanist est une application de conception de meubles sur mesure et de fiche de débit pour ébénistes, menuisiers agenceurs et poseurs de cuisines et de dressings. Vous concevez le meuble sur votre téléphone, sur le chantier, et vous obtenez la fiche de débit, les étiquettes des pièces, la fiche de montage et le devis à partir du même modèle, le jour même.
 
-Née dans un vrai atelier de rénovation et d'agencement. Chaque règle de l'application a d'abord été une erreur à éviter sur un vrai chantier.
+Gratuite sans limite de durée : 1 projet, les 22 types de meubles, 3D et fiche de débit. Sans compte, sans pub, hors ligne. Née dans un vrai atelier.
 
 CE QUE FAIT EBANIST
 • 22 types de meubles paramétriques : armoire, dressing, meuble bas, meuble à tiroirs, meuble haut, colonne, bibliothèque, commode, meubles d'angle, portes coulissantes, meuble TV, bureau, table, lit et d'autres

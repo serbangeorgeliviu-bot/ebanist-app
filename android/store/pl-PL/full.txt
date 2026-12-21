@@ -1,6 +1,6 @@
 Ebanist to aplikacja do projektowania mebli na wymiar i listy formatek dla stolarzy, meblarzy i monterów kuchni oraz szaf. Projektujesz mebel w telefonie, wprost na budowie, i dostajesz z jednego modelu listę formatek, etykiety elementów, instrukcję montażu i ofertę, jeszcze tego samego dnia.
 
-Powstała w prawdziwym warsztacie remontów i mebli. Każda reguła w aplikacji była najpierw błędem, którego trzeba było uniknąć przy prawdziwej pracy.
+Za darmo bez limitu czasu: 1 projekt, wszystkie 22 typy mebli, 3D i lista formatek na ekranie. Bez konta, bez reklam, działa offline. Powstała w prawdziwym warsztacie: każda reguła była najpierw błędem do uniknięcia przy pracy.
 
 CO ROBI EBANIST
 • 22 parametrycznych typów mebli: szafa, garderoba, szafka dolna, szafka z szufladami, szafka wisząca, słupek, regał, komoda, szafki narożne, drzwi przesuwne, szafka RTV, biurko, stół, łóżko i inne

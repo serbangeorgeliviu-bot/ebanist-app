@@ -14,6 +14,17 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.163.1 — 21 decembrie 2026
+
+**Cererea de recenzie în Google Play vine mai devreme (D-258) și pagina din Play primește capturi de tabletă.** Pe Play: 3 cereri de recenzie și zero recenzii, pentru că cei mai mulți utilizatori deschid aplicația o singură dată.
+- Regulile din `ebanist-review.js`: cel puțin 30 de minute de la prima pornire (nu o zi), 1 sesiune (nu 2), **2 momente bune** (nu 1), 30 de zile între cereri (nu 45), cel mult 5 în viață (nu 4). Niciodată după ecranul Pro în aceeași sesiune.
+- Dacă momentul pică când o foaie e deschisă sau aplicația e în fundal, cererea se reîncearcă la 20 s, de cel mult 6 ori (înainte se pierdea).
+- Pagina Play: capturi de tabletă 7" și 10" (5 ecrane, 1920×1200, `TABLET=1 node android/tools/store-capture.cjs`), descrierile încep cu «gratuit, fără limită de timp», listare nouă `es-419` (America Latină).
+- Fără intrare în Noutăți: nu schimbă ce vede utilizatorul, ci când e rugat să evalueze.
+- Test: `node --test review.test.js play-listing.test.mjs`.
+
+---
+
 ## 5.163.0 — 21 decembrie 2026
 
 **Conectare cu Google și Apple (D-256).** În foaia Cont, deasupra emailului și parolei, apar «Continuă cu Google» și «Continuă cu Apple».

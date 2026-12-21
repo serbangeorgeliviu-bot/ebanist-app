@@ -6,13 +6,15 @@
    să cerem?" — pură, fără DOM, ca să se poată proba în node.
 
    Regula, pe scurt: cerem după ce omul a reușit ceva, nu cât timp e
-   blocat. Toate condițiile trebuie să fie adevărate deodată:
+   blocat. Toate condițiile trebuie să fie adevărate deodată
+   (D-258: relaxate; cu D-128 cererea se declanșase de 3 ori și zero recenzii,
+   pentru că cei mai mulți utilizatori deschid aplicația o dată și nu mai revin):
 
-     • a trecut cel puțin o zi de la prima pornire (nu în prima sesiune);
-     • cel puțin 2 sesiuni (a revenit, nu a trecut o dată);
-     • cel puțin 1 „moment bun" de la ultima cerere (un corp generat,
-       un document ieșit, o ofertă semnată);
-     • cel puțin 45 de zile de la ultima cerere, cel mult 4 cereri în viață
+     • au trecut cel puțin 30 de minute de la prima pornire (nu la deschidere);
+     • cel puțin 1 sesiune (și a doua, dacă nu s-a ajuns la 2 momente bune);
+     • cel puțin 2 „momente bune" de la ultima cerere (un corp generat,
+       un document ieșit, o ofertă semnată) — omul a lucrat, nu a trecut;
+     • cel puțin 30 de zile de la ultima cerere, cel mult 5 cereri în viață
        (Google oricum limitează singur cât de des arată dialogul);
      • în sesiunea asta n-a văzut ecranul Pro (nu cerem 5 stele cuiva pe
        care tocmai l-am oprit din lucru);
@@ -30,8 +32,8 @@
   "use strict";
 
   var KEY = "ebanist_review";
-  var DAY = 864e5;
-  var CFG = { minDays: 1, minSessions: 2, minGood: 1, gapDays: 45, maxAsks: 4, delayMs: 2500 };
+  var DAY = 864e5, MIN = 6e4;
+  var CFG = { minMinutes: 30, minSessions: 1, minGood: 2, gapDays: 30, maxAsks: 5, delayMs: 2500, retryMs: 20000, retryMax: 6 };
 
   function num(v) { v = Number(v); return isFinite(v) && v >= 0 ? v : 0; }
 
@@ -71,7 +73,7 @@
     if (!ctx.can) return { ok: false, why: "no-bridge" };
     if (ctx.paywall) return { ok: false, why: "paywall" };
     if (ctx.busy || ctx.hidden) return { ok: false, why: "busy" };
-    if (!s.first || now - s.first < CFG.minDays * DAY) return { ok: false, why: "young" };
+    if (!s.first || now - s.first < CFG.minMinutes * MIN) return { ok: false, why: "young" };
     if (s.sessions < CFG.minSessions) return { ok: false, why: "sessions" };
     if (s.good < CFG.minGood) return { ok: false, why: "good" };
     if (s.asks >= CFG.maxAsks) return { ok: false, why: "max" };

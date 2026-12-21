@@ -1,6 +1,6 @@
 Ebanist ist eine Möbelplaner-App mit Zuschnittliste für Tischler, Schreiner und Monteure von Küchen und Schränken. Sie planen das Möbel auf dem Telefon, direkt auf der Baustelle, und erhalten Zuschnittliste, Teileetiketten, Montageanleitung und Angebot aus demselben Modell, noch am selben Tag.
 
-Entstanden in einer echten Werkstatt für Renovierung und Möbelbau. Jede Regel der App war zuerst ein Fehler, den wir bei einem echten Auftrag vermeiden mussten.
+Kostenlos ohne Zeitlimit: 1 Projekt, alle 22 Möbeltypen, 3D und Zuschnittliste. Ohne Konto, ohne Werbung, auch offline. Entstanden in einer echten Werkstatt.
 
 WAS EBANIST KANN
 • 22 parametrische Möbeltypen: Schrank, Ankleide, Unterschrank, Schubladenunterschrank, Hängeschrank, Hochschrank, Bücherregal, Kommode, Eckschränke, Schiebetüren, TV-Möbel, Schreibtisch, Tisch, Bett und weitere

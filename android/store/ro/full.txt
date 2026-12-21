@@ -1,6 +1,6 @@
 Ebanist este o aplicație de proiectare mobilă la comandă și listă de debitare pentru tâmplari, ebeniști și montatori de bucătării și dressinguri. Proiectezi corpul pe telefon, direct în șantier, și obții lista de debitare, etichetele pieselor, fișa de montaj și oferta din același model, în aceeași zi.
 
-Făcută într-un atelier real de renovări și mobilier. Fiecare regulă din aplicație a fost întâi o greșeală pe care a trebuit s-o evităm pe o lucrare reală.
+Gratuită, fără limită de timp: 1 proiect, toate cele 22 de tipuri de mobilă, 3D și lista de debitare pe ecran. Fără cont, fără reclame, merge offline. Făcută într-un atelier real: fiecare regulă a fost întâi o greșeală de evitat pe o lucrare.
 
 CE FACE EBANIST
 • 22 tipologii parametrice: dulap, dressing, corp bază, corp cu sertare, corp suspendat, coloană, bibliotecă, comodă, colțare, uși glisante, comodă TV, birou, masă, pat și altele
