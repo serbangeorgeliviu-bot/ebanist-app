@@ -9,6 +9,12 @@ paths = [
   '''^app/config/license-keys\.js$''',
   '''^package-lock\.json$''',
   '''^test/package-lock\.json$''',
+  # Fals-pozitive (21.12.2026): chei de catalog feronerie (`"key":"het_quadro_v6"`), date publice din broșuri.
+  '''^app/ebanist-[a-z-]+-data\.js$''',
+  '''^tools/hw-data/.*\.(json|py)$''',
+  # Etichetă HKDF și potrivire de câmp, nu secret; fișierul nu mai există pe main, dar rămâne în istoric.
+  '''^app/ebanist-biometric\.js$''',
+  '''^app/ebanist-hwui\.js$''',
 ]
 regexes = [
   '''sb_publishable_[A-Za-z0-9_-]+''',
