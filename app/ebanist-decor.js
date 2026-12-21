@@ -64,7 +64,9 @@
     lamp:     { w: 350, d: 350, h: 1500, on: "floor", c: "cream" },
     tlamp:    { w: 250, d: 250, h: 450, on: "top", c: "cream" },
     cushion:  { w: 450, d: 130, h: 450, on: "top", c: "sage" },
-    blanket:  { w: 1300, d: 500, h: 110, on: "top", c: "sand" }
+    blanket:  { w: 1300, d: 500, h: 110, on: "top", c: "sand" },
+    chair:    { w: 480, d: 540, h: 880, on: "floor", c: "sand" },
+    pendant:  { w: 1800, d: 80, h: 2700, on: "floor", c: "bronze" }
   };
   var TYPES = Object.keys(CATALOG);
 
@@ -75,7 +77,7 @@
   function C(p, d, m, c, rot) { return { s: "cyl", p: p, d: d, m: m, c: c || "main", rot: rot || null }; }
   function S(p, d, m, c, rot) { return { s: "sph", p: p, d: d, m: m, c: c || "main", rot: rot || null }; }
   /* tonuri fixe, ca în clipuri */
-  var LEAF = "#5f6f48", LEAF2 = "#76845a", PAPER = "#f1e6d0", BARK = "#6b5440", METAL = "#6f5a3d", BOOK2 = "#d9cdb6", BOOK3 = "#3d3a36";
+  var OAKL = "#a98a63", LEAF = "#5f6f48", LEAF2 = "#76845a", PAPER = "#f1e6d0", BARK = "#6b5440", METAL = "#6f5a3d", BOOK2 = "#d9cdb6", BOOK3 = "#3d3a36";
 
   function prims(t) {
     switch (t) {
@@ -122,6 +124,16 @@
         S([0, 62, 0], [60, 62, 60], "cer"), C([0, 190, 0], [12, 12, 140], "metal", METAL),
         C([0, 330, 0], [78, 118, 150], "paper", PAPER)];
       case "cushion": return [B([0, 225, 0], [450, 450, 120], "fab", "main", 44, [-12, 0, 0])];
+      case "chair": return [
+        C([-195, 225, -205], [10, 8, 450], "wood", OAKL), C([195, 225, -205], [10, 8, 450], "wood", OAKL),
+        C([-195, 225, 200], [10, 8, 450], "wood", OAKL), C([195, 225, 200], [10, 8, 450], "wood", OAKL),
+        B([0, 492, 0], [470, 84, 500], "fab", "main", 32),
+        B([0, 710, -228], [450, 380, 62], "fab", "main", 34, [-9, 0, 0])];
+      /* lustră liniară: bară 1800 × 70 la 1700 mm de la pardoseală (≈ 950 mm peste blatul unei mese), două tije până la tavanul de 2700 mm; la alt tavan tijele rămân cele de aici (estimare) */
+      case "pendant": return [
+        C([-700, 2225, 0], [3, 3, 950], "metal", METAL), C([700, 2225, 0], [3, 3, 950], "metal", METAL),
+        B([0, 1740, 0], [1800, 40, 76], "metal", "main", 8),
+        B([0, 1716, 0], [1760, 8, 58], "paper", PAPER)];
       case "blanket": return [
         B([0, 28, 0], [1300, 56, 500], "fab", "main", 18), B([40, 80, 6], [1160, 46, 440], "fab", "acc", 16, [0, 3, 0])];
     }

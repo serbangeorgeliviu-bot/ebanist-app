@@ -1037,12 +1037,14 @@ function carcassAO(boxes) {
    toată lățimea, ca pivotul să rămână cel al ușii; sticla primește `glassOf` = placa ușii și urmează ușa la deschidere (setTargets). Distinta, ops și
    documentele nu se ating (cutiile din buildModule rămân cele de dinainte). Uși rotite în cameră (pc neortogonal) rămân plăci. */
 function expandGlassFrames(boxes) {
-  const glass = boxes.filter(b => (b.kind === "g" && b.role === "vetro" || b.role === "pannello_anta") && isRectPC(b.pc));
+  /* în cameră cutiile nu mai au `role`/`sub`, ci `rmRole`; ușa e un front fără `sub` (D-271): același desen ramă + sticlă și acolo */
+  const rl = q => q.role || q.rmRole;
+  const glass = boxes.filter(b => (b.kind === "g" && rl(b) === "vetro" || rl(b) === "pannello_anta") && isRectPC(b.pc));
   if (!glass.length) return boxes;
   const out = [], inside = (g, b) => g.x0 >= b.x0 - 1 && g.x1 <= b.x1 + 1 && g.y0 >= b.y0 - 1 && g.y1 <= b.y1 + 1 && g.z0 >= b.z0 - 1 && g.z1 <= b.z1 + 1 && g.rmMod === b.rmMod;
   const used = new Set();
   boxes.forEach(b => {
-    if (b.kind === "f" && b.sub === "door" && isRectPC(b.pc) && !b.frameOf) {
+    if (b.kind === "f" && (b.sub === "door" || (!b.sub && b.rmRole === "frontale")) && isRectPC(b.pc) && !b.frameOf) {
       const gs = glass.filter(g => inside(g, b));
       if (gs.length === 1) {
         const g = gs[0]; used.add(g);
@@ -2829,6 +2831,8 @@ const GL3D = {
   /* D-269: decor și ambient fără refacerea modelului (editare pe loc din panou) */
   decor(list, sel) { if (!R || !R.room) return; setDecor(list, sel); kick(); },
   look(look) { if (!R || !R.room) return; setLook(look); kick(); },
+  /* D-271: câte fâșii de ramă și câte sticle de ușă se desenează (audit: ușa cu ramă + sticlă în cameră, nu placă plină) */
+  glassInfo() { let f = 0, g = 0; if (R && R.pieces) for (const P of R.pieces.values()) for (const b of P.boxes || []) { if (b.frameOf) f++; if (b.glassOf) g++; } return { frames: f, glass: g }; },
   decorInfo() { return R && R.decorG ? { n: R.decorG.children.filter(c => c.userData.decorId).length, sel: R.decorG.children.filter(c => c.userData.selBox).length } : { n: 0, sel: 0 }; },
   model() { return R ? R.model : null; },
   /* ieșirea din camera 3D: fără podea, cu umbra de contact la loc */

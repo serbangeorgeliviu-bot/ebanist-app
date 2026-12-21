@@ -14,7 +14,7 @@
 "use strict";
 
 var LEG_D = { def: 70, min: 40, max: 120 };      // mm; 70 = piciorul pătrat de dinainte
-var FLUTES = { n: 12, depth: 0.045, est: true };  // caneluri pe circumferință; adâncimea = 4,5 % din diametru (vizualizare)
+var FLUTES = { n: 16, depth: 0.07, est: true };  // caneluri pe circumferință (16); adâncimea = 7 % din diametru, ca să se vadă în Render (vizualizare)
 var ARC_SEG = 10;                                 // segmente pe sfert de cerc, în poligonul 3D
 var r1 = function (v) { return Math.round((+v) * 10) / 10; };
 

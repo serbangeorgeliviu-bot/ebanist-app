@@ -8055,6 +8055,32 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     }
   }
 
+  head("Ușă de sticlă în camera 3D (D-271): ramă din patru fâșii + sticla în ea, distinta neatinsă");
+  {
+    const d = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      if (!(window.GL3D && GL3D.ok)) return { fara_gl: true };
+      closeSheets(); document.getElementById("btnDemo").click(); await w(200);
+      document.querySelector('#demoBody [data-demo="living"] [data-open]').click();
+      for (let i = 0; i < 60 && !state.projects.some(p => p.showcase === "living"); i++) await w(100);
+      const p = state.projects.find(x => x.showcase === "living"); state.activeId = p.id; closeSheets(); setView("build"); await w(500);
+      const sg = () => JSON.stringify(Object.keys(p.configs).map(n => { const sp = { pieces: [], configs: {} }; generateInto(sp, JSON.parse(JSON.stringify(p.configs[n]))); return sp.pieces.map(x => [x.elemento, x.lung, x.larg, x.pz]); }));
+      const s0 = sg();
+      const doors = roomBoxes().filter(b => b.kind === "g" && b.rmRole === "vetro").length;
+      o.hasGlass = doors > 0;
+      GL3D.capture({ matBody: state.settings.matBody, matFront: state.settings.matFront }, { w: 160, h: 90, edges: false }); await w(500);
+      const gi = GL3D.glassInfo();
+      o.frames = gi.frames === 4 * doors && gi.glass === doors; o.gi = gi; o.doors = doors;
+      o.dist = sg() === s0;
+      return o;
+    });
+    if (d.fara_gl) ok("ușă de sticlă în cameră: sărit (fără WebGL)", true);
+    else {
+      ok("camera 3D: cutiile de sticlă ale ușilor există în demo", d.hasGlass === true, JSON.stringify(d));
+      ok("ușa vetro în cameră: 4 fâșii de ramă + sticla în ea (nu placă plină)", d.frames === true, JSON.stringify(d));
+      ok("ramă + sticlă: distinta neschimbată", d.dist === true);
+    }
+  }
   head("Decor și ambient (D-269): panou, obiecte, ambient, Render în proiect, distinta neatinsă");
   {
     const d = await pg.evaluate(async () => {

@@ -3,6 +3,15 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.178.0 — 21 decembrie 2026
+
+**Sufragerie «Calma Materica» (episodul 3): aplicația se potrivește cu metapromptul, D-271.** Numai desen; distinta și devizul unui proiect existent nu se schimbă.
+- **Uși cu ramă în camera 3D:** în «Camera în 3D» cutiile nu mai au `role`/`sub`, ci `rmRole`, deci ușile `vetro` (vitrine) și `shaker` rămâneau plăci pline, iar sticla era îngropată. `expandGlassFrames` (viewer3d.js) recunoaște acum și ușa din cameră: ramă din patru fâșii cu sticla/panoul în ea, transparentă în Render și în vederea normală; sticla rafturilor și LED-ul de sus se văd prin ea.
+- **Decor: «scaun tapițat» (`chair`) și «lustră liniară» (`pendant`)**, 7 limbi; lustra are tijele până la tavanul de 2700 mm (estimare la alt tavan). 15 tipuri în catalog.
+- **Masă:** picioarele cilindrice riflate au 16 caneluri, adâncime 7 % din diametru (erau 12 × 4,5 %), vizibile în Render. Cotele nu se schimbă; blatul rămâne dreptunghiul L×P în distinctă.
+- **Spec lux `sufragerie-calma`:** blat stejar masiv 40 mm (`blat_stejar_40`), rama vitrinelor 45 mm (`frameW`), caneluri și pe fața sertarelor bufetului (`fluteDrawers`), 8 scaune, lustră, vază și bol pe masă, obiecte în vitrine și pe bufet (`decor`).
+- Noutăți 5.178.0 în 7 limbi. Teste: `test/decor.test.js` (+1), e2e «Ușă de sticlă în cameră».
+
 ## 5.176.0 — 21 decembrie 2026
 
 **Decor și ambient editabile, Render peste tot, D-269 (etapa 2).** Tot ce se vedea numai în clipuri e acum în aplicație, pentru orice proiect.

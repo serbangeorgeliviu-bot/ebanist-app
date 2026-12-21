@@ -61,6 +61,8 @@ async function main() {
     const sn = spec.names || {};
     const long = Object.fromEntries(LANGS.map((l, k) => [l, k < 3 ? sn[l] : room.n[k - 3] + " — " + SUFFIX]));
     LANGS.forEach(l => { if (!long[l]) throw new Error(room.id + ": lipsește numele " + l); });
+    if (spec.demoDecor && spec.decor) out.decor = JSON.parse(JSON.stringify(spec.decor));   /* D-271: decorul e în demo numai la camerele care îl cer (sufragerie: scaune, lustră); doar desen */
+    if (spec.demoDecor && spec.look) out.look = JSON.parse(JSON.stringify(spec.look));
     out.names = long; delete out.name;
     out.room = { id: room.id, ord: i + 1, names: Object.fromEntries(LANGS.map((l, k) => [l, room.f[k]])) };
     projects.push(out);
