@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.163.0", date: "2026-12-21", t: {
+      en: { title: "Sign in with Google or Apple", items: ["In Account you can now continue with Google or Apple, no password to remember. Same account, same projects: if you already had one with the same email, it is the same account. Email and password still work."] },
+      ro: { title: "Conectare cu Google sau Apple", items: ["În Cont poți continua acum cu Google sau Apple, fără parolă de ținut minte. Același cont, aceleași proiecte: dacă aveai deja unul cu același email, e același cont. Emailul și parola merg în continuare."] },
+      it: { title: "Accedi con Google o Apple", items: ["In Account ora puoi continuare con Google o Apple, senza password da ricordare. Stesso account, stessi progetti: se ne avevi già uno con la stessa email, è lo stesso account. Email e password funzionano ancora."] },
+      fr: { title: "Connexion avec Google ou Apple", items: ["Dans Compte, vous pouvez maintenant continuer avec Google ou Apple, sans mot de passe à retenir. Même compte, mêmes projets : si vous en aviez déjà un avec le même email, c'est le même compte. Email et mot de passe fonctionnent toujours."] },
+      de: { title: "Anmelden mit Google oder Apple", items: ["Unter Konto kannst du jetzt mit Google oder Apple weitermachen, ohne Passwort. Dasselbe Konto, dieselben Projekte: Hattest du schon eines mit derselben E-Mail, ist es dasselbe Konto. E-Mail und Passwort funktionieren weiterhin."] },
+      pl: { title: "Logowanie przez Google lub Apple", items: ["W Koncie możesz teraz kontynuować przez Google lub Apple, bez hasła do zapamiętania. To samo konto, te same projekty: jeśli miałeś już konto z tym samym e-mailem, to jest to samo konto. E-mail i hasło nadal działają."] },
+      es: { title: "Inicia sesión con Google o Apple", items: ["En Cuenta ya puedes continuar con Google o Apple, sin contraseña que recordar. Misma cuenta, mismos proyectos: si ya tenías una con el mismo correo, es la misma cuenta. El correo y la contraseña siguen funcionando."] }
+    } },
     { v: "5.162.0", date: "2026-12-19", t: {
       en: { title: "Hardware and part names in your language", items: ["A few hardware names (Festool DOMINO connectors, Hettich Actro 5D) and the filler panel were shown in Romanian in every language. They now follow the app language."] },
       ro: { title: "Nume de feronerie și piese în limba ta", items: ["Câteva nume de feronerie (conectorii Festool DOMINO, Hettich Actro 5D) și panoul de completare apăreau în română în orice limbă. Acum urmează limba aplicației."] },
