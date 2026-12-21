@@ -21,17 +21,17 @@ module.exports = function () {
     floorTone: 12822137,
     defaults: D,
     bodies: [
-      low("B01 Bază 1", 1033, 0), low("B02 Bază 2", 1033, 1033), low("B03 Bază 3", 1034, 2066),
-      low("B04 Bază 4", 1033, 3100), low("B05 Bază 5", 1033, 4133), low("B06 Bază 6", 1034, 5166),
-      lowD("D01 Dulap stânga", 1000, 0), upD("D02 Dulap stânga sus", 1000, 0),
-      lib("L01 Bibliotecă stânga", 1000),
-      lib("L02 Bibliotecă dreapta", 4500),
-      lowD("D03 Dulap dreapta", 1000, 5200), upD("D04 Dulap dreapta sus", 1000, 5200)
+      low("B01 Base 1", 1033, 0), low("B02 Base 2", 1033, 1033), low("B03 Base 3", 1034, 2066),
+      low("B04 Base 4", 1033, 3100), low("B05 Base 5", 1033, 4133), low("B06 Base 6", 1034, 5166),
+      lowD("D01 Cabinet left", 1000, 0), upD("D02 Left upper cabinet", 1000, 0),
+      lib("L01 Bookcase left", 1000),
+      lib("L02 Bookcase right", 4500),
+      lowD("D03 Cabinet right", 1000, 5200), upD("D04 Right upper cabinet", 1000, 5200)
     ],
     worktops: [
-      { name: "Worktop 1", mods: ["B01 Bază 1", "B02 Bază 2"], mat: "blat_quartz_20" },
-      { name: "Worktop 2", mods: ["B03 Bază 3", "B04 Bază 4"], mat: "blat_quartz_20" },
-      { name: "Worktop 3", mods: ["B05 Bază 5", "B06 Bază 6"], mat: "blat_quartz_20" }
+      { name: "Worktop 1", mods: ["B01 Base 1", "B02 Base 2"], mat: "blat_quartz_20" },
+      { name: "Worktop 2", mods: ["B03 Base 3", "B04 Base 4"], mat: "blat_quartz_20" },
+      { name: "Worktop 3", mods: ["B05 Base 5", "B06 Base 6"], mat: "blat_quartz_20" }
     ]
   };
 };

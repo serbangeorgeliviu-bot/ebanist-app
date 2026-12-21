@@ -15,13 +15,13 @@ module.exports = function () {
     floorTone: 12822137,
     defaults: D,
     bodies: [
-      col("L01 Dulap mături", { doors: 2, shelves: 3 }, 0),
-      col("L02 Nișă aparate", { doors: 1, shelves: 2 }, 800),
-      col("L03 Coșuri rufe", Object.assign({ doors: 2, shelves: 2, hang: 1, drawers: 2 }, dr), 1600),
+      col("L01 Broom cabinet", { doors: 2, shelves: 3 }, 0),
+      col("L02 Appliance niche", { doors: 1, shelves: 2 }, 800),
+      col("L03 Laundry baskets", Object.assign({ doors: 2, shelves: 2, hang: 1, drawers: 2 }, dr), 1600),
       { cfg: Object.assign({ name: "B01 Basket folding", L: 900, H: 750, P: 600, plinth: 100, drawers: 2, flute: 1, matFront: OAK }, dr), at: { wall: "w1", from: 2400 } },
       { cfg: { name: "B02 Under sink", L: 900, H: 750, P: 600, plinth: 100, doors: 2, shelves: 1, flute: 1, matFront: OAK }, at: { wall: "w1", from: 3300 } },
       { cfg: { name: "U01 Upper", L: 1800, H: 700, P: 360, support: "sospeso", doors: 4, shelves: 2, led: "top", ledSw: "hidden" }, at: { wall: "w1", from: 2400, lift: 1500 } }
     ],
-    worktops: [{ name: "Folding worktop", mods: ["B01 Pliere coșuri", "B02 Sub chiuvetă"], mat: "blat_quartz_20" }]
+    worktops: [{ name: "Folding worktop", mods: ["B01 Basket folding", "B02 Under sink"], mat: "blat_quartz_20" }]
   };
 };

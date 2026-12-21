@@ -16,9 +16,9 @@ module.exports = function () {
     floorTone: 12822137,
     defaults: D,
     bodies: [
-      vanity("B01 Mască stânga", 0), vanity("B02 Mască centru", 800), vanity("B03 Mască dreapta", 1600),
-      mirror("M01 Oglindă 1", 0), mirror("M02 Oglindă 2", 800), mirror("M03 Oglindă 3", 1600),
-      { cfg: { name: "L01 Column lenjerie", L: 600, H: 2400, P: 400, support: "zoccolo", plinth: 100, doors: 2, shelves: 4, shelfType: "mobile", matFront: SAND }, at: { wall: "w1", from: 2700 } }
+      vanity("B01 Vanity left", 0), vanity("B02 Centre vanity", 800), vanity("B03 Vanity right", 1600),
+      mirror("M01 Mirror 1", 0), mirror("M02 Mirror 2", 800), mirror("M03 Mirror 3", 1600),
+      { cfg: { name: "L01 Linen column", L: 600, H: 2400, P: 400, support: "zoccolo", plinth: 100, doors: 2, shelves: 4, shelfType: "mobile", matFront: SAND }, at: { wall: "w1", from: 2700 } }
     ],
     worktops: []
   };

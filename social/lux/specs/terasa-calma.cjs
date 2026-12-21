@@ -23,6 +23,6 @@ module.exports = function () {
       { cfg: { name: "P01 Planter", L: 600, H: 900, P: 600, plinth: 100, shelves: 0, matFront: SAND }, at: at(4200) },
       { cfg: { name: "R01 Floating shelf", L: 2200, H: 60, P: 320, support: "sospeso", matBody: NUC, matFront: NUC, led: "top", ledSw: "hidden" }, at: at(0, 1500) }
     ],
-    worktops: [{ name: "Sideboard worktop", mods: ["T01 Bufet 1", "T02 Bufet 2"], mat: "blat_quartz_20" }]
+    worktops: [{ name: "Sideboard worktop", mods: ["T01 Sideboard 1", "T02 Sideboard 2"], mat: "blat_quartz_20" }]
   };
 };

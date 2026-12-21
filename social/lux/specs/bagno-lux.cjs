@@ -29,7 +29,7 @@ module.exports = function (i) {
       { cfg: { name: "A3 Double console", L: 1800, H: 520, P: 500, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, top: "plin" }, at: { wall: "w1", off: 40, from: 650, lift: SUS } },
       /* două dulapuri cu oglindă și LED, suspendate deasupra */
       { cfg: { name: "A4 Mirror left", L: 800, H: 800, P: 150, doors: 1, shelves: 1, mirror: 1, led: "top", ledSw: "door" }, at: { wall: "w1", off: 40, from: 780, lift: 1300 } },
-      { cfg: { name: "A5 Mirror dreapta", L: 800, H: 800, P: 150, doors: 1, shelves: 1, mirror: 1, led: "top", ledSw: "door" }, at: { wall: "w1", off: 40, from: 1660, lift: 1300 } },
+      { cfg: { name: "A5 Mirror right", L: 800, H: 800, P: 150, doors: 1, shelves: 1, mirror: 1, led: "top", ledSw: "door" }, at: { wall: "w1", off: 40, from: 1660, lift: 1300 } },
       /* raft luminos deasupra oglinzilor */
       { cfg: { name: "A6 Lit shelf", L: 1700, H: 160, P: 200, shelves: 0, led: "top", ledSw: "hidden", matBody: P.acc, matFront: P.acc, matBack: P.acc }, at: { wall: "w1", off: 40, from: 780, lift: 2200 } },
       /* turn deschis cu LED pentru prosoape și parfumuri */

@@ -17,12 +17,12 @@ module.exports = function () {
     defaults: D,
     bodies: [
       /* peretele de 6 module × 800 (fișa: C01–C06) */
-      wall("C01 Dulap flat", { doors: 2, shelves: 5, hang: 0, matFront: SAND }, 0),
-      wall("C02 Dulap canelat", { doors: 2, shelves: 4, matFront: OAK }, 800),
-      wall("C03 Vitrină", { doors: 2, front: "vetro", shelves: 3, led: "top", ledSw: "hidden", matFront: BRONZ }, 1600),
-      wall("C04 Bijuterii", { doors: 2, shelves: 3, drawers: 3, drawerSys: "legrabox", drawerDist: "uguali", matFront: OAK }, 2400),
-      wall("C05 Umerașe", { doors: 2, hang: 1, shelves: 2, matFront: OAK }, 3200),
-      wall("C06 Pantaloni", { doors: 2, shelves: 4, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", matFront: OAK }, 4000),
+      wall("C01 Flat cabinet", { doors: 2, shelves: 5, hang: 0, matFront: SAND }, 0),
+      wall("C02 Fluted cabinet", { doors: 2, shelves: 4, matFront: OAK }, 800),
+      wall("C03 Vitrine", { doors: 2, front: "vetro", shelves: 3, led: "top", ledSw: "hidden", matFront: BRONZ }, 1600),
+      wall("C04 Jewelry", { doors: 2, shelves: 3, drawers: 3, drawerSys: "legrabox", drawerDist: "uguali", matFront: OAK }, 2400),
+      wall("C05 Hangers", { doors: 2, hang: 1, shelves: 2, matFront: OAK }, 3200),
+      wall("C06 Trousers", { doors: 2, shelves: 4, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", matFront: OAK }, 4000),
       /* zona de pantofi 1200 × 2700 × 380: două module deschise de 600 (poliță înclinată nu există în aplicație → rafturi drepte) */
       { cfg: { name: "S1 Shoes 1", L: 600, H: 2600, P: 380, plinth: 100, shelves: 9, shelfTilt: 15, matFront: OAK }, at: { wall: "w3", from: 0 } },
       { cfg: { name: "S2 Shoes 2", L: 600, H: 2600, P: 380, plinth: 100, shelves: 9, shelfTilt: 15, matFront: OAK }, at: { wall: "w3", from: 600 } },

@@ -15,12 +15,12 @@ module.exports = function () {
     floorTone: 12822137,
     defaults: D,
     bodies: [
-      col("O01 Bibliotecă 1", 900, { doors: 2, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, shelves: 4, led: "top", ledSw: "hidden", matFront: SAND }, 0),
+      col("O01 Bookcase 1", 900, { doors: 2, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, shelves: 4, led: "top", ledSw: "hidden", matFront: SAND }, 0),
       { cfg: { name: "O02 Desk upper unit", L: 1400, H: 700, P: 360, support: "sospeso", doors: 3, shelves: 1, led: "top", ledSw: "hidden", matFront: SAND }, at: { wall: "w1", from: 900, lift: 2000 } },
       { cfg: { name: "O02 Desk", type: "scrivania", L: 1400, L2: 800, H: 750, P: 800, plinth: 0, back: 0, matBody: NUC, matFront: OAK, deskPed: "dx", deskPedW: 520, deskPedDr: 3, deskCable: 1 }, at: { wall: "w1", from: 900 } },
-      col("O03 Bibliotecă 2", 900, { doors: 2, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, shelves: 4, led: "top", ledSw: "hidden", matFront: SAND }, 2300),
-      col("O04 Dulap", 800, { doors: 2, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", shelves: 2, matFront: SAND }, 3200),
-      col("O05 Bancă lectură", 800, { doors: 2, drawers: 1, drawerSys: "legrabox", shelves: 2, matFront: OAK }, 4000)
+      col("O03 Bookcase 2", 900, { doors: 2, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", hwSel: { pushd: "blum_tipon_lbx_70" }, shelves: 4, led: "top", ledSw: "hidden", matFront: SAND }, 2300),
+      col("O04 Cabinet", 800, { doors: 2, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", shelves: 2, matFront: SAND }, 3200),
+      col("O05 Reading bench", 800, { doors: 2, drawers: 1, drawerSys: "legrabox", shelves: 2, matFront: OAK }, 4000)
     ],
     worktops: []
   };

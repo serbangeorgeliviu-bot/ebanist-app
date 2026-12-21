@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.171.1 — 21 decembrie 2026
+
+Textele de ajutor de la «Detalii de hol» și «Rigaturi pe ușă» nu mai citează în română/engleză/franceză/germană/poloneză/spaniolă numele italienești ale rândurilor din distinctă («Gancio appendiabiti», «Rigatura anta»), ci numele tradus din fiecare limbă. Italiana rămâne neschimbată.
+
 ## 5.171.0 — 21 decembrie 2026
 
 **Holul din video = holul din Ebanist, D-264.** Mobila din Setul 8 (hol) trebuie să fie ca în imaginea de referință; ce lipsea din model s-a adăugat, fiecare cu test. Toate sunt opționale: fără câmpurile noi distinta e cea de dinainte (amprentă în `hall.test.js`).

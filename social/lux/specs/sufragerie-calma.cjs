@@ -16,10 +16,10 @@ module.exports = function () {
     floorTone: 12822137,
     defaults: D,
     bodies: [
-      vit("V01 Vitrină stânga", 0),
-      buf("B01 Bufet 1", dr, 800), buf("B02 Bufet 2", dr, 1600), buf("B03 Bufet 3", dr, 2400),
-      buf("B04 Bufet vin", { doors: 1, shelves: 0, wineCols: 5, wineRows: 3, top: "plin" }, 3200),
-      vit("V02 Vitrină dreapta", 4000),
+      vit("V01 Vitrine left", 0),
+      buf("B01 Sideboard 1", dr, 800), buf("B02 Sideboard 2", dr, 1600), buf("B03 Sideboard 3", dr, 2400),
+      buf("B04 Wine sideboard", { doors: 1, shelves: 0, wineCols: 5, wineRows: 3, top: "plin" }, 3200),
+      vit("V02 Vitrine right", 4000),
       { cfg: { name: "M1 Dining table", type: "tavolo", L: 2600, L2: 1100, H: 750, P: 1100, plinth: 0, back: 0, matBody: OAK, tableR: 150, legShape: "fluted", legD: 90 }, at: { wall: "w1", from: 1100, off: 1800 } }
     ],
     worktops: []

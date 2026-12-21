@@ -4,11 +4,13 @@
 <text x="60" y="54" font-size="12" fill="#6b5f52">mm-exact layout · rooms and sizes from the 12 furniture sets · red dashed line = tour route EP01 → EP12 · living room (Set 1) is provisional</text>
 <text x="60" y="94" font-size="15" fill="#4B382A" font-weight="700">GROUND FLOOR</text>
 <rect x="133.6" y="123.8" width="193.2" height="138.0" fill="#E6DECF"/>
-<rect x="271.6" y="237.9" width="55.2" height="23.9" fill="#C9B79C" fill-opacity="0.85" stroke="#7A634E" stroke-width=".4"/>
+<rect x="313.9" y="237.9" width="12.9" height="23.9" fill="#C9B79C" fill-opacity="0.85" stroke="#7A634E" stroke-width=".4"/>
+<rect x="271.6" y="237.9" width="42.3" height="23.9" fill="#C9B79C" fill-opacity="0.85" stroke="#7A634E" stroke-width=".4"/>
 <rect x="244.0" y="245.2" width="27.6" height="16.6" fill="#C9B79C" fill-opacity="0.85" stroke="#7A634E" stroke-width=".4"/>
-<rect x="188.8" y="237.9" width="55.2" height="23.9" fill="#C9B79C" fill-opacity="0.45" stroke="#7A634E" stroke-width=".4"/>
 <rect x="188.8" y="245.2" width="55.2" height="16.6" fill="#C9B79C" fill-opacity="0.45" stroke="#7A634E" stroke-width=".4"/>
-<rect x="133.6" y="234.2" width="55.2" height="27.6" fill="#C9B79C" fill-opacity="0.85" stroke="#7A634E" stroke-width=".4"/>
+<rect x="188.8" y="237.9" width="55.2" height="23.9" fill="#C9B79C" fill-opacity="0.85" stroke="#7A634E" stroke-width=".4"/>
+<rect x="156.6" y="234.2" width="32.2" height="27.6" fill="#C9B79C" fill-opacity="0.85" stroke="#7A634E" stroke-width=".4"/>
+<rect x="133.6" y="245.2" width="23.0" height="16.6" fill="#C9B79C" fill-opacity="0.85" stroke="#7A634E" stroke-width=".4"/>
 <rect x="331.4" y="123.8" width="285.2" height="230.0" fill="#EAE4DA"/>
 <rect x="331.4" y="123.8" width="47.5" height="23.9" fill="#C9B79C" fill-opacity="0.85" stroke="#7A634E" stroke-width=".4"/>
 <rect x="378.9" y="123.8" width="47.5" height="23.9" fill="#C9B79C" fill-opacity="0.85" stroke="#7A634E" stroke-width=".4"/>

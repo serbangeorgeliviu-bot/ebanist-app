@@ -129,88 +129,88 @@
      "id": "EP01-K07",
      "t": 16.5,
      "eye": [
-      5200,
+      5060,
       1550,
       280
      ],
      "target": [
-      5200,
+      5060,
       1500,
       2480
      ],
      "fov": 42,
      "kind": "detail",
-     "body": "H01 Bancă + dulap",
+     "body": "H01b Bench + cabinet",
      "callout": "Milled flutes · smoked oak"
     },
     {
      "id": "EP01-K08",
      "t": 20.5,
      "eye": [
-      5200,
+      5060,
       1550,
       412
      ],
      "target": [
-      5200,
+      5060,
       1500,
       2480
      ],
      "fov": 39,
      "kind": "detail-hold",
-     "body": "H01 Bancă + dulap"
+     "body": "H01b Bench + cabinet"
     },
     {
      "id": "EP01-K09",
      "t": 23.5,
      "eye": [
-      5200,
+      5060,
       1350,
       680
      ],
      "target": [
-      5200,
+      5060,
       600,
       2480
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "H01 Bancă + dulap",
+     "body": "H01b Bench + cabinet",
      "callout": "Push-to-open drawers. No handles."
     },
     {
      "id": "EP01-K10",
      "t": 27.5,
      "eye": [
-      5200,
+      5060,
       1350,
       788
      ],
      "target": [
-      5200,
+      5060,
       600,
       2480
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "H01 Bancă + dulap"
+     "body": "H01b Bench + cabinet"
     },
     {
      "id": "EP01-K11",
      "t": 35.5,
      "eye": [
       3400,
-      1550,
-      480
+      1350,
+      580
      ],
      "target": [
       3400,
-      1000,
+      700,
       2480
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "H03 Consolă",
+     "body": "H03 Console",
      "callout": "Floating console · 800 mm up"
     },
     {
@@ -218,17 +218,17 @@
      "t": 39.5,
      "eye": [
       3400,
-      1550,
-      600
+      1350,
+      694
      ],
      "target": [
       3400,
-      1000,
+      700,
       2480
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "H03 Consolă"
+     "body": "H03 Console"
     },
     {
      "id": "EP01-K13",
@@ -245,7 +245,7 @@
      ],
      "fov": 42,
      "kind": "detail",
-     "body": "H03b Nișă chei",
+     "body": "H03a Travertine panel",
      "callout": "Key niche · hidden LED"
     },
     {
@@ -263,7 +263,7 @@
      ],
      "fov": 39,
      "kind": "detail-hold",
-     "body": "H03b Nișă chei"
+     "body": "H03a Travertine panel"
     },
     {
      "id": "EP01-K15",
@@ -280,7 +280,7 @@
      ],
      "fov": 45,
      "kind": "detail",
-     "body": "H02 Panou oglindă",
+     "body": "H02 Mirror panel",
      "callout": "Full-height mirror panel"
     },
     {
@@ -298,42 +298,42 @@
      ],
      "fov": 42,
      "kind": "detail-hold",
-     "body": "H02 Panou oglindă"
+     "body": "H02 Mirror panel"
     },
     {
      "id": "EP01-K17",
      "t": 61.5,
      "eye": [
-      3743,
+      3993,
       1550,
       561
      ],
      "target": [
-      2200,
+      2450,
       1400,
       2400
      ],
      "fov": 45,
      "kind": "detail",
-     "body": "H04 Dulap haine + pantofi",
+     "body": "H04 Coat cabinet",
      "callout": "Rail · 3 shelves · 2 drawers"
     },
     {
      "id": "EP01-K18",
      "t": 65.5,
      "eye": [
-      3650,
+      3900,
       1550,
       672
      ],
      "target": [
-      2200,
+      2450,
       1400,
       2400
      ],
      "fov": 42,
      "kind": "detail-hold",
-     "body": "H04 Dulap haine + pantofi"
+     "body": "H04 Coat cabinet"
     },
     {
      "id": "EP01-K19",
@@ -430,7 +430,7 @@
      "t1": 20.5,
      "kind": "detail",
      "key": "EP01-K07",
-     "body": "H01 Bancă + dulap",
+     "body": "H01b Bench + cabinet",
      "text": "Milled flutes · smoked oak",
      "vo": "Smoked oak fronts with milled flutes, catching the light at every angle.",
      "sfx": "soft wood-grain brush, light click",
@@ -441,7 +441,7 @@
      "t1": 27.5,
      "kind": "detail",
      "key": "EP01-K09",
-     "body": "H01 Bancă + dulap",
+     "body": "H01b Bench + cabinet",
      "text": "Push-to-open drawers. No handles.",
      "vo": "Two drawers with push-to-open. Press once, and they glide out.",
      "sfx": "soft push, Legrabox glide, felt close",
@@ -463,7 +463,7 @@
      "t1": 39.5,
      "kind": "detail",
      "key": "EP01-K11",
-     "body": "H03 Consolă",
+     "body": "H03 Console",
      "text": "Floating console · 800 mm up",
      "vo": "A console that floats eighty centimeters above the floor.",
      "sfx": "airy whoosh, key set down",
@@ -474,11 +474,11 @@
      "t1": 46.5,
      "kind": "detail",
      "key": "EP01-K13",
-     "body": "H03b Nișă chei",
+     "body": "H03a Travertine panel",
      "text": "Key niche · hidden LED",
      "vo": "Above it, a niche for keys with a light you never see.",
      "sfx": "LED switch-on shimmer",
-     "fact": "H03b 1200×1100×360 suspended at +1400, shelves:1, led:top ledSw:hidden"
+     "fact": "H03b 1200×1100×360 upperpended at +1400, shelves:1, led:top ledSw:hidden"
     },
     {
      "t0": 46.5,
@@ -496,7 +496,7 @@
      "t1": 58.5,
      "kind": "detail",
      "key": "EP01-K15",
-     "body": "H02 Panou oglindă",
+     "body": "H02 Mirror panel",
      "text": "Full-height mirror panel",
      "vo": "A mirror panel, floor to ceiling, doubling the space.",
      "sfx": "glass tick, room tone opens up",
@@ -507,7 +507,7 @@
      "t1": 65.5,
      "kind": "detail",
      "key": "EP01-K17",
-     "body": "H04 Dulap haine + pantofi",
+     "body": "H04 Coat cabinet",
      "text": "Rail · 3 shelves · 2 drawers",
      "vo": "The coat cabinet: a hanging rail, three shelves and two drawers.",
      "sfx": "hanger slide, door soft-close",
@@ -670,7 +670,7 @@
      ],
      "fov": 45,
      "kind": "detail",
-     "body": "B03 Bază 3",
+     "body": "B03 Base 3",
      "callout": "Wall-hung base · full length"
     },
     {
@@ -688,7 +688,7 @@
      ],
      "fov": 42,
      "kind": "detail-hold",
-     "body": "B03 Bază 3"
+     "body": "B03 Base 3"
     },
     {
      "id": "EP02-K09",
@@ -705,7 +705,7 @@
      ],
      "fov": 38,
      "kind": "detail",
-     "body": "B02 Bază 2",
+     "body": "B02 Base 2",
      "callout": "Fluted walnut fronts"
     },
     {
@@ -723,7 +723,7 @@
      ],
      "fov": 35,
      "kind": "detail-hold",
-     "body": "B02 Bază 2"
+     "body": "B02 Base 2"
     },
     {
      "id": "EP02-K11",
@@ -740,7 +740,7 @@
      ],
      "fov": 50,
      "kind": "detail",
-     "body": "L01 Bibliotecă stânga",
+     "body": "L01 Bookcase left",
      "callout": "Open shelves · hidden LED"
     },
     {
@@ -758,7 +758,7 @@
      ],
      "fov": 47,
      "kind": "detail-hold",
-     "body": "L01 Bibliotecă stânga"
+     "body": "L01 Bookcase left"
     },
     {
      "id": "EP02-K13",
@@ -775,7 +775,7 @@
      ],
      "fov": 48,
      "kind": "detail",
-     "body": "D01 Dulap stânga",
+     "body": "D01 Cabinet left",
      "callout": "Tall cabinet · flat sand-greige"
     },
     {
@@ -793,7 +793,7 @@
      ],
      "fov": 45,
      "kind": "detail-hold",
-     "body": "D01 Dulap stânga"
+     "body": "D01 Cabinet left"
     },
     {
      "id": "EP02-K15",
@@ -810,7 +810,7 @@
      ],
      "fov": 45,
      "kind": "detail",
-     "body": "D04 Dulap dreapta sus",
+     "body": "D04 Right upper cabinet",
      "callout": "Upper doors · 420 mm tall"
     },
     {
@@ -828,7 +828,7 @@
      ],
      "fov": 42,
      "kind": "detail-hold",
-     "body": "D04 Dulap dreapta sus"
+     "body": "D04 Right upper cabinet"
     },
     {
      "id": "EP02-K17",
@@ -845,7 +845,7 @@
      ],
      "fov": 50,
      "kind": "detail",
-     "body": "L02 Bibliotecă dreapta",
+     "body": "L02 Bookcase right",
      "callout": "Mirrored by the right side"
     },
     {
@@ -863,7 +863,7 @@
      ],
      "fov": 47,
      "kind": "detail-hold",
-     "body": "L02 Bibliotecă dreapta"
+     "body": "L02 Bookcase right"
     },
     {
      "id": "EP02-K19",
@@ -960,7 +960,7 @@
      "t1": 20.5,
      "kind": "detail",
      "key": "EP02-K07",
-     "body": "B03 Bază 3",
+     "body": "B03 Base 3",
      "text": "Wall-hung base · full length",
      "vo": "Six wall-hung modules run the full length of the wall, as one long line.",
      "sfx": "low sub-bass swell, soft slide",
@@ -971,7 +971,7 @@
      "t1": 27.5,
      "kind": "detail",
      "key": "EP02-K09",
-     "body": "B02 Bază 2",
+     "body": "B02 Base 2",
      "text": "Fluted walnut fronts",
      "vo": "Fluted walnut fronts, milled into the board.",
      "sfx": "wood tap, brush across grooves",
@@ -993,7 +993,7 @@
      "t1": 39.5,
      "kind": "detail",
      "key": "EP02-K11",
-     "body": "L01 Bibliotecă stânga",
+     "body": "L01 Bookcase left",
      "text": "Open shelves · hidden LED",
      "vo": "Open bookcases, seven hundred wide, four shelves each, lit from above.",
      "sfx": "LED shimmer on",
@@ -1004,7 +1004,7 @@
      "t1": 46.5,
      "kind": "detail",
      "key": "EP02-K13",
-     "body": "D01 Dulap stânga",
+     "body": "D01 Cabinet left",
      "text": "Tall cabinet · flat sand-greige",
      "vo": "At each end, a tall cabinet in flat sand-greige.",
      "sfx": "door soft-close",
@@ -1026,7 +1026,7 @@
      "t1": 58.5,
      "kind": "detail",
      "key": "EP02-K15",
-     "body": "D04 Dulap dreapta sus",
+     "body": "D04 Right upper cabinet",
      "text": "Upper doors · 420 mm tall",
      "vo": "Above them, a second pair of doors, only forty-two centimeters tall.",
      "sfx": "two soft clicks",
@@ -1037,7 +1037,7 @@
      "t1": 65.5,
      "kind": "detail",
      "key": "EP02-K17",
-     "body": "L02 Bibliotecă dreapta",
+     "body": "L02 Bookcase right",
      "text": "Mirrored by the right side",
      "vo": "And everything repeats, mirrored, on the right.",
      "sfx": "mirror-swipe whoosh",
@@ -1200,7 +1200,7 @@
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "M1 Masă dining",
+     "body": "M1 Dining table",
      "callout": "Rounded corners · R150"
     },
     {
@@ -1218,7 +1218,7 @@
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "M1 Masă dining"
+     "body": "M1 Dining table"
     },
     {
      "id": "EP03-K09",
@@ -1235,7 +1235,7 @@
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "M1 Masă dining",
+     "body": "M1 Dining table",
      "callout": "Fluted legs · Ø90 mm"
     },
     {
@@ -1253,7 +1253,7 @@
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "M1 Masă dining"
+     "body": "M1 Dining table"
     },
     {
      "id": "EP03-K11",
@@ -1270,7 +1270,7 @@
      ],
      "fov": 46,
      "kind": "detail",
-     "body": "V01 Vitrină stânga",
+     "body": "V01 Vitrine left",
      "callout": "Glass shelves · 8 mm"
     },
     {
@@ -1288,7 +1288,7 @@
      ],
      "fov": 43,
      "kind": "detail-hold",
-     "body": "V01 Vitrină stânga"
+     "body": "V01 Vitrine left"
     },
     {
      "id": "EP03-K13",
@@ -1305,7 +1305,7 @@
      ],
      "fov": 42,
      "kind": "detail",
-     "body": "B02 Bufet 2",
+     "body": "B02 Sideboard 2",
      "callout": "Floating sideboard · +150 mm"
     },
     {
@@ -1323,7 +1323,7 @@
      ],
      "fov": 39,
      "kind": "detail-hold",
-     "body": "B02 Bufet 2"
+     "body": "B02 Sideboard 2"
     },
     {
      "id": "EP03-K15",
@@ -1340,7 +1340,7 @@
      ],
      "fov": 38,
      "kind": "detail",
-     "body": "B04 Bufet vin",
+     "body": "B04 Wine sideboard",
      "callout": "Wine rack · 5 × 3 bottles"
     },
     {
@@ -1358,7 +1358,7 @@
      ],
      "fov": 35,
      "kind": "detail-hold",
-     "body": "B04 Bufet vin"
+     "body": "B04 Wine sideboard"
     },
     {
      "id": "EP03-K17",
@@ -1375,7 +1375,7 @@
      ],
      "fov": 46,
      "kind": "detail",
-     "body": "V02 Vitrină dreapta",
+     "body": "V02 Vitrine right",
      "callout": "Hidden LED on top edge"
     },
     {
@@ -1393,7 +1393,7 @@
      ],
      "fov": 43,
      "kind": "detail-hold",
-     "body": "V02 Vitrină dreapta"
+     "body": "V02 Vitrine right"
     },
     {
      "id": "EP03-K19",
@@ -1490,7 +1490,7 @@
      "t1": 20.5,
      "kind": "detail",
      "key": "EP03-K07",
-     "body": "M1 Masă dining",
+     "body": "M1 Dining table",
      "text": "Rounded corners · R150",
      "vo": "The table has softly rounded corners, a hundred and fifty millimeter radius.",
      "sfx": "wood tap, low pad swell",
@@ -1501,7 +1501,7 @@
      "t1": 27.5,
      "kind": "detail",
      "key": "EP03-K09",
-     "body": "M1 Masă dining",
+     "body": "M1 Dining table",
      "text": "Fluted legs · Ø90 mm",
      "vo": "Its legs are fluted cylinders, ninety millimeters across.",
      "sfx": "knuckle knock on wood",
@@ -1523,7 +1523,7 @@
      "t1": 39.5,
      "kind": "detail",
      "key": "EP03-K11",
-     "body": "V01 Vitrină stânga",
+     "body": "V01 Vitrine left",
      "text": "Glass shelves · 8 mm",
      "vo": "In the glass cabinet, eight millimeter glass shelves.",
      "sfx": "glass ting, LED on",
@@ -1534,7 +1534,7 @@
      "t1": 46.5,
      "kind": "detail",
      "key": "EP03-K13",
-     "body": "B02 Bufet 2",
+     "body": "B02 Sideboard 2",
      "text": "Floating sideboard · +150 mm",
      "vo": "The sideboards float, with fluted fronts and push-to-open drawers.",
      "sfx": "drawer glide",
@@ -1556,7 +1556,7 @@
      "t1": 58.5,
      "kind": "detail",
      "key": "EP03-K15",
-     "body": "B04 Bufet vin",
+     "body": "B04 Wine sideboard",
      "text": "Wine rack · 5 × 3 bottles",
      "vo": "One of them is a wine cabinet: five columns, three rows.",
      "sfx": "cork pop, bottle clink",
@@ -1567,7 +1567,7 @@
      "t1": 65.5,
      "kind": "detail",
      "key": "EP03-K17",
-     "body": "V02 Vitrină dreapta",
+     "body": "V02 Vitrine right",
      "text": "Hidden LED on top edge",
      "vo": "And a light, tucked into the top edge, to finish the evening.",
      "sfx": "LED shimmer on, room tone warms",
@@ -1729,7 +1729,7 @@
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "I02 Insulă mijloc",
+     "body": "I02 Centre island",
      "callout": "Waterfall edge · both ends"
     },
     {
@@ -1747,7 +1747,7 @@
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "I02 Insulă mijloc"
+     "body": "I02 Centre island"
     },
     {
      "id": "EP04-K09",
@@ -1764,7 +1764,7 @@
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "I02 Insulă mijloc",
+     "body": "I02 Centre island",
      "callout": "300 mm seating overhang"
     },
     {
@@ -1782,7 +1782,7 @@
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "I02 Insulă mijloc"
+     "body": "I02 Centre island"
     },
     {
      "id": "EP04-K11",
@@ -1799,7 +1799,7 @@
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "I01 Insulă chiuvetă",
+     "body": "I01 Sink island",
      "callout": "Push-to-open drawers"
     },
     {
@@ -1817,7 +1817,7 @@
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "I01 Insulă chiuvetă"
+     "body": "I01 Sink island"
     },
     {
      "id": "EP04-K13",
@@ -1834,7 +1834,7 @@
      ],
      "fov": 44,
      "kind": "detail",
-     "body": "K02 Cămară 1",
+     "body": "K02 Pantry 1",
      "callout": "Pantry: 5 deep drawers"
     },
     {
@@ -1852,7 +1852,7 @@
      ],
      "fov": 41,
      "kind": "detail-hold",
-     "body": "K02 Cămară 1"
+     "body": "K02 Pantry 1"
     },
     {
      "id": "EP04-K15",
@@ -1869,7 +1869,7 @@
      ],
      "fov": 42,
      "kind": "detail",
-     "body": "K03 Nișă hotă",
+     "body": "K03 Hood niche",
      "callout": "Hidden LED over hob zone"
     },
     {
@@ -1887,7 +1887,7 @@
      ],
      "fov": 39,
      "kind": "detail-hold",
-     "body": "K03 Nișă hotă"
+     "body": "K03 Hood niche"
     },
     {
      "id": "EP04-K17",
@@ -1904,7 +1904,7 @@
      ],
      "fov": 45,
      "kind": "detail",
-     "body": "K01 Frigider integrat",
+     "body": "K01 Integrated fridge",
      "callout": "Integrated fridge column"
     },
     {
@@ -1922,7 +1922,7 @@
      ],
      "fov": 42,
      "kind": "detail-hold",
-     "body": "K01 Frigider integrat"
+     "body": "K01 Integrated fridge"
     },
     {
      "id": "EP04-K19",
@@ -1939,7 +1939,7 @@
      ],
      "fov": 42,
      "kind": "detail",
-     "body": "K05 Cuptor și espressor",
+     "body": "K05 Oven and espresso",
      "callout": "Sealed edges · wet-zone ready"
     },
     {
@@ -1957,7 +1957,7 @@
      ],
      "fov": 39,
      "kind": "detail-hold",
-     "body": "K05 Cuptor și espressor"
+     "body": "K05 Oven and espresso"
     },
     {
      "id": "EP04-K21",
@@ -2046,7 +2046,7 @@
      "t1": 20.5,
      "kind": "detail",
      "key": "EP04-K07",
-     "body": "I02 Insulă mijloc",
+     "body": "I02 Centre island",
      "text": "Waterfall edge · both ends",
      "vo": "The worktop folds down both ends of the island, in a waterfall.",
      "sfx": "stone knock, low swell",
@@ -2057,7 +2057,7 @@
      "t1": 27.5,
      "kind": "detail",
      "key": "EP04-K09",
-     "body": "I02 Insulă mijloc",
+     "body": "I02 Centre island",
      "text": "300 mm seating overhang",
      "vo": "Three hundred millimeters of overhang, enough to sit at.",
      "sfx": "chair slide (soft), cup set down",
@@ -2079,7 +2079,7 @@
      "t1": 39.5,
      "kind": "detail",
      "key": "EP04-K11",
-     "body": "I01 Insulă chiuvetă",
+     "body": "I01 Sink island",
      "text": "Push-to-open drawers",
      "vo": "Drawers on every island module, push-to-open.",
      "sfx": "soft push, Legrabox glide",
@@ -2090,7 +2090,7 @@
      "t1": 46.5,
      "kind": "detail",
      "key": "EP04-K13",
-     "body": "K02 Cămară 1",
+     "body": "K02 Pantry 1",
      "text": "Pantry: 5 deep drawers",
      "vo": "The pantry units hold five drawers each.",
      "sfx": "five quick drawer glides",
@@ -2101,7 +2101,7 @@
      "t1": 53.5,
      "kind": "detail",
      "key": "EP04-K15",
-     "body": "K03 Nișă hotă",
+     "body": "K03 Hood niche",
      "text": "Hidden LED over hob zone",
      "vo": "A hidden light on top of the hood niche.",
      "sfx": "LED shimmer on",
@@ -2123,7 +2123,7 @@
      "t1": 65.5,
      "kind": "detail",
      "key": "EP04-K17",
-     "body": "K01 Frigider integrat",
+     "body": "K01 Integrated fridge",
      "text": "Integrated fridge column",
      "vo": "At the left end, a column that hides the fridge.",
      "sfx": "fridge hum, soft door",
@@ -2134,7 +2134,7 @@
      "t1": 72.5,
      "kind": "detail",
      "key": "EP04-K19",
-     "body": "K05 Cuptor și espressor",
+     "body": "K05 Oven and espresso",
      "text": "Sealed edges · wet-zone ready",
      "vo": "Edges are sealed against moisture, where the kitchen works hardest.",
      "sfx": "water drip, glass tick",
@@ -2285,7 +2285,7 @@
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "B01 Pliere coșuri",
+     "body": "B01 Basket folding",
      "callout": "Folding counter · fluted oak"
     },
     {
@@ -2303,7 +2303,7 @@
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "B01 Pliere coșuri"
+     "body": "B01 Basket folding"
     },
     {
      "id": "EP05-K09",
@@ -2320,7 +2320,7 @@
      ],
      "fov": 44,
      "kind": "detail",
-     "body": "L03 Coșuri rufe",
+     "body": "L03 Laundry baskets",
      "callout": "Laundry baskets · 2 drawers"
     },
     {
@@ -2338,7 +2338,7 @@
      ],
      "fov": 41,
      "kind": "detail-hold",
-     "body": "L03 Coșuri rufe"
+     "body": "L03 Laundry baskets"
     },
     {
      "id": "EP05-K11",
@@ -2355,7 +2355,7 @@
      ],
      "fov": 42,
      "kind": "detail",
-     "body": "U01 Suprior",
+     "body": "U01 Upper",
      "callout": "4 doors · hidden LED"
     },
     {
@@ -2373,7 +2373,7 @@
      ],
      "fov": 39,
      "kind": "detail-hold",
-     "body": "U01 Suprior"
+     "body": "U01 Upper"
     },
     {
      "id": "EP05-K13",
@@ -2390,7 +2390,7 @@
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "B02 Sub chiuvetă",
+     "body": "B02 Under sink",
      "callout": "Under-sink cabinet · sealed edges"
     },
     {
@@ -2408,7 +2408,7 @@
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "B02 Sub chiuvetă"
+     "body": "B02 Under sink"
     },
     {
      "id": "EP05-K15",
@@ -2425,7 +2425,7 @@
      ],
      "fov": 46,
      "kind": "detail",
-     "body": "L01 Dulap mături",
+     "body": "L01 Broom cabinet",
      "callout": "Tall broom cabinet · 3 shelves"
     },
     {
@@ -2443,7 +2443,7 @@
      ],
      "fov": 43,
      "kind": "detail-hold",
-     "body": "L01 Dulap mături"
+     "body": "L01 Broom cabinet"
     },
     {
      "id": "EP05-K17",
@@ -2532,18 +2532,18 @@
      "t1": 20.5,
      "kind": "detail",
      "key": "EP05-K07",
-     "body": "B01 Pliere coșuri",
+     "body": "B01 Basket folding",
      "text": "Folding counter · fluted oak",
      "vo": "A folding counter with fluted oak drawer fronts.",
      "sfx": "drawer glide, fabric fold",
-     "fact": "B01 900×750×600, drawers:2, flute:1, front Rovere Halifax tabacco; worktop 'Blat pliere' 20 mm quartz stand-in"
+     "fact": "B01 900×750×600, drawers:2, flute:1, front Rovere Halifax tabacco; worktop 'Folding worktop' 20 mm quartz stand-in"
     },
     {
      "t0": 20.5,
      "t1": 27.5,
      "kind": "detail",
      "key": "EP05-K09",
-     "body": "L03 Coșuri rufe",
+     "body": "L03 Laundry baskets",
      "text": "Laundry baskets · 2 drawers",
      "vo": "Two deep drawers for baskets, a hanging rail above.",
      "sfx": "deep drawer glide, hanger click",
@@ -2565,18 +2565,18 @@
      "t1": 39.5,
      "kind": "detail",
      "key": "EP05-K11",
-     "body": "U01 Suprior",
+     "body": "U01 Upper",
      "text": "4 doors · hidden LED",
      "vo": "Four doors up high, and a light you never see.",
      "sfx": "LED shimmer on, door clicks",
-     "fact": "U01 1800×700×360 suspended lift 1500, doors:4 shelves:2 led:top ledSw:hidden"
+     "fact": "U01 1800×700×360 upperpended lift 1500, doors:4 shelves:2 led:top ledSw:hidden"
     },
     {
      "t0": 39.5,
      "t1": 46.5,
      "kind": "detail",
      "key": "EP05-K13",
-     "body": "B02 Sub chiuvetă",
+     "body": "B02 Under sink",
      "text": "Under-sink cabinet · sealed edges",
      "vo": "Under the sink, edges are sealed against water.",
      "sfx": "water drip, soft door",
@@ -2598,7 +2598,7 @@
      "t1": 58.5,
      "kind": "detail",
      "key": "EP05-K15",
-     "body": "L01 Dulap mături",
+     "body": "L01 Broom cabinet",
      "text": "Tall broom cabinet · 3 shelves",
      "vo": "At the end, a tall cabinet for brooms and supplies.",
      "sfx": "door soft-close",
@@ -2749,7 +2749,7 @@
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "O02 Birou",
+     "body": "O02 Desk",
      "callout": "Pedestal · 3 drawers"
     },
     {
@@ -2767,7 +2767,7 @@
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "O02 Birou"
+     "body": "O02 Desk"
     },
     {
      "id": "EP06-K09",
@@ -2784,7 +2784,7 @@
      ],
      "fov": 38,
      "kind": "detail",
-     "body": "O02 Birou",
+     "body": "O02 Desk",
      "callout": "Cable pass-through · Ø60"
     },
     {
@@ -2802,7 +2802,7 @@
      ],
      "fov": 35,
      "kind": "detail-hold",
-     "body": "O02 Birou"
+     "body": "O02 Desk"
     },
     {
      "id": "EP06-K11",
@@ -2819,7 +2819,7 @@
      ],
      "fov": 42,
      "kind": "detail",
-     "body": "O02 Corp sus birou",
+     "body": "O02 Desk upper unit",
      "callout": "Upper units · hidden LED"
     },
     {
@@ -2837,7 +2837,7 @@
      ],
      "fov": 39,
      "kind": "detail-hold",
-     "body": "O02 Corp sus birou"
+     "body": "O02 Desk upper unit"
     },
     {
      "id": "EP06-K13",
@@ -2854,7 +2854,7 @@
      ],
      "fov": 48,
      "kind": "detail",
-     "body": "O01 Bibliotecă 1",
+     "body": "O01 Bookcase 1",
      "callout": "Bookcase · doors, drawers, LED"
     },
     {
@@ -2872,7 +2872,7 @@
      ],
      "fov": 45,
      "kind": "detail-hold",
-     "body": "O01 Bibliotecă 1"
+     "body": "O01 Bookcase 1"
     },
     {
      "id": "EP06-K15",
@@ -2889,7 +2889,7 @@
      ],
      "fov": 48,
      "kind": "detail",
-     "body": "O03 Bibliotecă 2",
+     "body": "O03 Bookcase 2",
      "callout": "Mirrored on the right"
     },
     {
@@ -2907,7 +2907,7 @@
      ],
      "fov": 45,
      "kind": "detail-hold",
-     "body": "O03 Bibliotecă 2"
+     "body": "O03 Bookcase 2"
     },
     {
      "id": "EP06-K17",
@@ -2924,7 +2924,7 @@
      ],
      "fov": 46,
      "kind": "detail",
-     "body": "O05 Bancă lectură",
+     "body": "O05 Reading bench",
      "callout": "Reading bench · smoked oak"
     },
     {
@@ -2942,7 +2942,7 @@
      ],
      "fov": 43,
      "kind": "detail-hold",
-     "body": "O05 Bancă lectură"
+     "body": "O05 Reading bench"
     },
     {
      "id": "EP06-K19",
@@ -3039,7 +3039,7 @@
      "t1": 20.5,
      "kind": "detail",
      "key": "EP06-K07",
-     "body": "O02 Birou",
+     "body": "O02 Desk",
      "text": "Pedestal · 3 drawers",
      "vo": "The desk stands on a pedestal with three drawers.",
      "sfx": "drawer glide ×3",
@@ -3050,7 +3050,7 @@
      "t1": 27.5,
      "kind": "detail",
      "key": "EP06-K09",
-     "body": "O02 Birou",
+     "body": "O02 Desk",
      "text": "Cable pass-through · Ø60",
      "vo": "A sixty-millimeter hole keeps the cables out of sight.",
      "sfx": "rubber grommet tick",
@@ -3072,18 +3072,18 @@
      "t1": 39.5,
      "kind": "detail",
      "key": "EP06-K11",
-     "body": "O02 Corp sus birou",
+     "body": "O02 Desk upper unit",
      "text": "Upper units · hidden LED",
      "vo": "Above the desk, three doors and a hidden light.",
      "sfx": "LED shimmer on",
-     "fact": "O02 Corp sus 1400×700×360 sospeso lift 2000 doors:3 shelves:1 led:top"
+     "fact": "O02 Corp upper 1400×700×360 sospeso lift 2000 doors:3 shelves:1 led:top"
     },
     {
      "t0": 39.5,
      "t1": 46.5,
      "kind": "detail",
      "key": "EP06-K13",
-     "body": "O01 Bibliotecă 1",
+     "body": "O01 Bookcase 1",
      "text": "Bookcase · doors, drawers, LED",
      "vo": "On the left, a bookcase with doors, drawers and a light.",
      "sfx": "door click, soft glide",
@@ -3105,7 +3105,7 @@
      "t1": 58.5,
      "kind": "detail",
      "key": "EP06-K15",
-     "body": "O03 Bibliotecă 2",
+     "body": "O03 Bookcase 2",
      "text": "Mirrored on the right",
      "vo": "The same on the right, to frame the desk.",
      "sfx": "mirror-swipe whoosh",
@@ -3116,7 +3116,7 @@
      "t1": 65.5,
      "kind": "detail",
      "key": "EP06-K17",
-     "body": "O05 Bancă lectură",
+     "body": "O05 Reading bench",
      "text": "Reading bench · smoked oak",
      "vo": "Finally, a reading bench in smoked oak.",
      "sfx": "wood tap, page turn",
@@ -3278,7 +3278,7 @@
      ],
      "fov": 46,
      "kind": "detail",
-     "body": "W01 Vitrină vinuri 1",
+     "body": "W01 Wine vitrine 1",
      "callout": "Bottle rack · 7 × 10"
     },
     {
@@ -3296,7 +3296,7 @@
      ],
      "fov": 43,
      "kind": "detail-hold",
-     "body": "W01 Vitrină vinuri 1"
+     "body": "W01 Wine vitrine 1"
     },
     {
      "id": "EP07-K09",
@@ -3313,7 +3313,7 @@
      ],
      "fov": 44,
      "kind": "detail",
-     "body": "W02 Vitrină vinuri 2",
+     "body": "W02 Wine vitrine 2",
      "callout": "Glass door · bronze frame"
     },
     {
@@ -3331,7 +3331,7 @@
      ],
      "fov": 41,
      "kind": "detail-hold",
-     "body": "W02 Vitrină vinuri 2"
+     "body": "W02 Wine vitrine 2"
     },
     {
      "id": "EP07-K11",
@@ -3348,7 +3348,7 @@
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "I01 Tejghea bar",
+     "body": "I01 Bar counter",
      "callout": "Bar island · waterfall edge"
     },
     {
@@ -3366,7 +3366,7 @@
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "I01 Tejghea bar"
+     "body": "I01 Bar counter"
     },
     {
      "id": "EP07-K13",
@@ -3383,7 +3383,7 @@
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "I01 Tejghea bar",
+     "body": "I01 Bar counter",
      "callout": "3 push-to-open drawers"
     },
     {
@@ -3401,7 +3401,7 @@
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "I01 Tejghea bar"
+     "body": "I01 Bar counter"
     },
     {
      "id": "EP07-K15",
@@ -3418,7 +3418,7 @@
      ],
      "fov": 44,
      "kind": "detail",
-     "body": "B03 Bar accesorii",
+     "body": "B03 Bar accessories",
      "callout": "Accessories · smoked oak front"
     },
     {
@@ -3436,7 +3436,7 @@
      ],
      "fov": 41,
      "kind": "detail-hold",
-     "body": "B03 Bar accesorii"
+     "body": "B03 Bar accessories"
     },
     {
      "id": "EP07-K17",
@@ -3525,7 +3525,7 @@
      "t1": 20.5,
      "kind": "detail",
      "key": "EP07-K07",
-     "body": "W01 Vitrină vinuri 1",
+     "body": "W01 Wine vitrine 1",
      "text": "Bottle rack · 7 × 10",
      "vo": "Seven columns by ten rows: seventy bottles in each cabinet.",
      "sfx": "bottle clink, cork pop",
@@ -3536,7 +3536,7 @@
      "t1": 27.5,
      "kind": "detail",
      "key": "EP07-K09",
-     "body": "W02 Vitrină vinuri 2",
+     "body": "W02 Wine vitrine 2",
      "text": "Glass door · bronze frame",
      "vo": "Behind a glass door with a bronze frame.",
      "sfx": "glass tick, LED on",
@@ -3558,18 +3558,18 @@
      "t1": 39.5,
      "kind": "detail",
      "key": "EP07-K11",
-     "body": "I01 Tejghea bar",
+     "body": "I01 Bar counter",
      "text": "Bar island · waterfall edge",
      "vo": "In the center, a bar island with a waterfall edge.",
      "sfx": "stone knock, ice clink",
-     "fact": "I01 2600×1050×700 + worktop 'Blat tejghea' waterfall:both overhang:300 (D-259)"
+     "fact": "I01 2600×1050×700 + worktop 'Counter worktop' waterfall:both overhang:300 (D-259)"
     },
     {
      "t0": 39.5,
      "t1": 46.5,
      "kind": "detail",
      "key": "EP07-K13",
-     "body": "I01 Tejghea bar",
+     "body": "I01 Bar counter",
      "text": "3 push-to-open drawers",
      "vo": "Three drawers, push-to-open, on the service side.",
      "sfx": "drawer glide ×3",
@@ -3591,7 +3591,7 @@
      "t1": 58.5,
      "kind": "detail",
      "key": "EP07-K15",
-     "body": "B03 Bar accesorii",
+     "body": "B03 Bar accessories",
      "text": "Accessories · smoked oak front",
      "vo": "The accessories unit, in smoked oak.",
      "sfx": "soft door, glass set down",
@@ -3743,7 +3743,7 @@
      ],
      "fov": 46,
      "kind": "detail",
-     "body": "B01 Pat king",
+     "body": "B01 King bed",
      "callout": "King bed · 1800 × 2200"
     },
     {
@@ -3761,7 +3761,7 @@
      ],
      "fov": 43,
      "kind": "detail-hold",
-     "body": "B01 Pat king"
+     "body": "B01 King bed"
     },
     {
      "id": "EP08-K09",
@@ -3778,7 +3778,7 @@
      ],
      "fov": 38,
      "kind": "detail",
-     "body": "N01 Noptieră stânga",
+     "body": "N01 Nightstand left",
      "callout": "Floating nightstands · Gola"
     },
     {
@@ -3796,7 +3796,7 @@
      ],
      "fov": 35,
      "kind": "detail-hold",
-     "body": "N01 Noptieră stânga"
+     "body": "N01 Nightstand left"
     },
     {
      "id": "EP08-K11",
@@ -3813,7 +3813,7 @@
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "Z01 Bancă dressing",
+     "body": "Z01 Dressing bench",
      "callout": "Upholstered bench cushion"
     },
     {
@@ -3831,7 +3831,7 @@
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "Z01 Bancă dressing"
+     "body": "Z01 Dressing bench"
     },
     {
      "id": "EP08-K13",
@@ -3848,7 +3848,7 @@
      ],
      "fov": 46,
      "kind": "detail",
-     "body": "W01 Dulap 1",
+     "body": "W01 Cabinet 1",
      "callout": "Wardrobe · rail, 2 drawers, LED"
     },
     {
@@ -3866,7 +3866,7 @@
      ],
      "fov": 43,
      "kind": "detail-hold",
-     "body": "W01 Dulap 1"
+     "body": "W01 Cabinet 1"
     },
     {
      "id": "EP08-K15",
@@ -3883,7 +3883,7 @@
      ],
      "fov": 46,
      "kind": "detail",
-     "body": "W02 Dulap 2",
+     "body": "W02 Cabinet 2",
      "callout": "Three drawers · three shelves"
     },
     {
@@ -3901,7 +3901,7 @@
      ],
      "fov": 43,
      "kind": "detail-hold",
-     "body": "W02 Dulap 2"
+     "body": "W02 Cabinet 2"
     },
     {
      "id": "EP08-K17",
@@ -3918,7 +3918,7 @@
      ],
      "fov": 46,
      "kind": "detail",
-     "body": "W03 Dulap 3",
+     "body": "W03 Cabinet 3",
      "callout": "Flat sand-greige · 4 shelves"
     },
     {
@@ -3936,7 +3936,7 @@
      ],
      "fov": 43,
      "kind": "detail-hold",
-     "body": "W03 Dulap 3"
+     "body": "W03 Cabinet 3"
     },
     {
      "id": "EP08-K19",
@@ -4033,7 +4033,7 @@
      "t1": 20.5,
      "kind": "detail",
      "key": "EP08-K07",
-     "body": "B01 Pat king",
+     "body": "B01 King bed",
      "text": "King bed · 1800 × 2200",
      "vo": "A king-size bed, one point eight by two point two meters.",
      "sfx": "linen rustle, pad swell",
@@ -4044,7 +4044,7 @@
      "t1": 27.5,
      "kind": "detail",
      "key": "EP08-K09",
-     "body": "N01 Noptieră stânga",
+     "body": "N01 Nightstand left",
      "text": "Floating nightstands · Gola",
      "vo": "Nightstands float, with a Gola handle profile.",
      "sfx": "soft drawer glide",
@@ -4066,7 +4066,7 @@
      "t1": 39.5,
      "kind": "detail",
      "key": "EP08-K11",
-     "body": "Z01 Bancă dressing",
+     "body": "Z01 Dressing bench",
      "text": "Upholstered bench cushion",
      "vo": "A bench at the foot of the room, with a cushion.",
      "sfx": "fabric press",
@@ -4077,7 +4077,7 @@
      "t1": 46.5,
      "kind": "detail",
      "key": "EP08-K13",
-     "body": "W01 Dulap 1",
+     "body": "W01 Cabinet 1",
      "text": "Wardrobe · rail, 2 drawers, LED",
      "vo": "Wardrobes with a hanging rail, two drawers and a light.",
      "sfx": "door soft-close, LED on",
@@ -4099,7 +4099,7 @@
      "t1": 58.5,
      "kind": "detail",
      "key": "EP08-K15",
-     "body": "W02 Dulap 2",
+     "body": "W02 Cabinet 2",
      "text": "Three drawers · three shelves",
      "vo": "The next one is all drawers and shelves.",
      "sfx": "drawer glides ×3",
@@ -4110,7 +4110,7 @@
      "t1": 65.5,
      "kind": "detail",
      "key": "EP08-K17",
-     "body": "W03 Dulap 3",
+     "body": "W03 Cabinet 3",
      "text": "Flat sand-greige · 4 shelves",
      "vo": "And one flat sand-greige wardrobe, for contrast.",
      "sfx": "door click",
@@ -4272,7 +4272,7 @@
      ],
      "fov": 46,
      "kind": "detail",
-     "body": "S1 Pantofi 1",
+     "body": "S1 Shoes 1",
      "callout": "Tilted shelves · 15° · 9 levels"
     },
     {
@@ -4290,7 +4290,7 @@
      ],
      "fov": 43,
      "kind": "detail-hold",
-     "body": "S1 Pantofi 1"
+     "body": "S1 Shoes 1"
     },
     {
      "id": "EP09-K09",
@@ -4307,7 +4307,7 @@
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "I02 Insulă bijuterii",
+     "body": "I02 Jewelry island",
      "callout": "Island: 3 push-to-open drawers"
     },
     {
@@ -4325,7 +4325,7 @@
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "I02 Insulă bijuterii"
+     "body": "I02 Jewelry island"
     },
     {
      "id": "EP09-K11",
@@ -4342,7 +4342,7 @@
      ],
      "fov": 44,
      "kind": "detail",
-     "body": "C03 Vitrină",
+     "body": "C03 Vitrine",
      "callout": "Glass vitrine · bronze frame · LED"
     },
     {
@@ -4360,7 +4360,7 @@
      ],
      "fov": 41,
      "kind": "detail-hold",
-     "body": "C03 Vitrină"
+     "body": "C03 Vitrine"
     },
     {
      "id": "EP09-K13",
@@ -4377,7 +4377,7 @@
      ],
      "fov": 44,
      "kind": "detail",
-     "body": "C04 Bijuterii",
+     "body": "C04 Jewelry",
      "callout": "Jewelry drawers · 3 + 3 shelves"
     },
     {
@@ -4395,7 +4395,7 @@
      ],
      "fov": 41,
      "kind": "detail-hold",
-     "body": "C04 Bijuterii"
+     "body": "C04 Jewelry"
     },
     {
      "id": "EP09-K15",
@@ -4412,7 +4412,7 @@
      ],
      "fov": 46,
      "kind": "detail",
-     "body": "C05 Umerașe",
+     "body": "C05 Hangers",
      "callout": "Hanging rail · 2 shelves"
     },
     {
@@ -4430,7 +4430,7 @@
      ],
      "fov": 43,
      "kind": "detail-hold",
-     "body": "C05 Umerașe"
+     "body": "C05 Hangers"
     },
     {
      "id": "EP09-K17",
@@ -4447,7 +4447,7 @@
      ],
      "fov": 46,
      "kind": "detail",
-     "body": "C06 Pantaloni",
+     "body": "C06 Trousers",
      "callout": "Trouser module · 4 shelves · 2 drawers"
     },
     {
@@ -4465,7 +4465,7 @@
      ],
      "fov": 43,
      "kind": "detail-hold",
-     "body": "C06 Pantaloni"
+     "body": "C06 Trousers"
     },
     {
      "id": "EP09-K19",
@@ -4562,7 +4562,7 @@
      "t1": 20.5,
      "kind": "detail",
      "key": "EP09-K07",
-     "body": "S1 Pantofi 1",
+     "body": "S1 Shoes 1",
      "text": "Tilted shelves · 15° · 9 levels",
      "vo": "Nine tilted shelves per tower, fifteen degrees each.",
      "sfx": "shoe set down ×3",
@@ -4573,7 +4573,7 @@
      "t1": 27.5,
      "kind": "detail",
      "key": "EP09-K09",
-     "body": "I02 Insulă bijuterii",
+     "body": "I02 Jewelry island",
      "text": "Island: 3 push-to-open drawers",
      "vo": "The island: three drawers on each side, push-to-open.",
      "sfx": "drawer glide ×3, jewelry tick",
@@ -4595,7 +4595,7 @@
      "t1": 39.5,
      "kind": "detail",
      "key": "EP09-K11",
-     "body": "C03 Vitrină",
+     "body": "C03 Vitrine",
      "text": "Glass vitrine · bronze frame · LED",
      "vo": "A glass vitrine with a bronze frame and a hidden light.",
      "sfx": "glass tick, LED on",
@@ -4606,7 +4606,7 @@
      "t1": 46.5,
      "kind": "detail",
      "key": "EP09-K13",
-     "body": "C04 Bijuterii",
+     "body": "C04 Jewelry",
      "text": "Jewelry drawers · 3 + 3 shelves",
      "vo": "Next to it, drawers for jewelry, and shelves behind the doors.",
      "sfx": "soft glide ×3",
@@ -4628,7 +4628,7 @@
      "t1": 58.5,
      "kind": "detail",
      "key": "EP09-K15",
-     "body": "C05 Umerașe",
+     "body": "C05 Hangers",
      "text": "Hanging rail · 2 shelves",
      "vo": "A full hanging module for dresses and coats.",
      "sfx": "hanger slide",
@@ -4639,7 +4639,7 @@
      "t1": 65.5,
      "kind": "detail",
      "key": "EP09-K17",
-     "body": "C06 Pantaloni",
+     "body": "C06 Trousers",
      "text": "Trouser module · 4 shelves · 2 drawers",
      "vo": "And a module for trousers, with two drawers underneath.",
      "sfx": "drawer glide",
@@ -4801,7 +4801,7 @@
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "B02 Mască centru",
+     "body": "B02 Centre vanity",
      "callout": "Floating vanity · +280 mm"
     },
     {
@@ -4819,7 +4819,7 @@
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "B02 Mască centru"
+     "body": "B02 Centre vanity"
     },
     {
      "id": "EP10-K09",
@@ -4836,7 +4836,7 @@
      ],
      "fov": 36,
      "kind": "detail",
-     "body": "B02 Mască centru",
+     "body": "B02 Centre vanity",
      "callout": "Fluted oak · sealed edges"
     },
     {
@@ -4854,7 +4854,7 @@
      ],
      "fov": 33,
      "kind": "detail-hold",
-     "body": "B02 Mască centru"
+     "body": "B02 Centre vanity"
     },
     {
      "id": "EP10-K11",
@@ -4871,7 +4871,7 @@
      ],
      "fov": 42,
      "kind": "detail",
-     "body": "M02 Oglindă 2",
+     "body": "M02 Mirror 2",
      "callout": "Mirror cabinets · LED on opening"
     },
     {
@@ -4889,7 +4889,7 @@
      ],
      "fov": 39,
      "kind": "detail-hold",
-     "body": "M02 Oglindă 2"
+     "body": "M02 Mirror 2"
     },
     {
      "id": "EP10-K13",
@@ -4906,7 +4906,7 @@
      ],
      "fov": 46,
      "kind": "detail",
-     "body": "M01 Oglindă 1",
+     "body": "M01 Mirror 1",
      "callout": "Three cabinets · 800 mm each"
     },
     {
@@ -4924,7 +4924,7 @@
      ],
      "fov": 43,
      "kind": "detail-hold",
-     "body": "M01 Oglindă 1"
+     "body": "M01 Mirror 1"
     },
     {
      "id": "EP10-K15",
@@ -4941,7 +4941,7 @@
      ],
      "fov": 46,
      "kind": "detail",
-     "body": "L01 Coloană lenjerie",
+     "body": "L01 Linen column",
      "callout": "Linen column · 2400 mm tall"
     },
     {
@@ -4959,7 +4959,7 @@
      ],
      "fov": 43,
      "kind": "detail-hold",
-     "body": "L01 Coloană lenjerie"
+     "body": "L01 Linen column"
     },
     {
      "id": "EP10-K17",
@@ -5048,7 +5048,7 @@
      "t1": 20.5,
      "kind": "detail",
      "key": "EP10-K07",
-     "body": "B02 Mască centru",
+     "body": "B02 Centre vanity",
      "text": "Floating vanity · +280 mm",
      "vo": "A vanity hung two hundred eighty millimeters above the floor.",
      "sfx": "airy whoosh, drawer glide",
@@ -5059,7 +5059,7 @@
      "t1": 27.5,
      "kind": "detail",
      "key": "EP10-K09",
-     "body": "B02 Mască centru",
+     "body": "B02 Centre vanity",
      "text": "Fluted oak · sealed edges",
      "vo": "Fluted oak fronts with edges sealed against water.",
      "sfx": "water drip, wood tap",
@@ -5081,7 +5081,7 @@
      "t1": 39.5,
      "kind": "detail",
      "key": "EP10-K11",
-     "body": "M02 Oglindă 2",
+     "body": "M02 Mirror 2",
      "text": "Mirror cabinets · LED on opening",
      "vo": "Mirror cabinets whose light turns on as the door opens.",
      "sfx": "door open, LED switch-on",
@@ -5092,7 +5092,7 @@
      "t1": 46.5,
      "kind": "detail",
      "key": "EP10-K13",
-     "body": "M01 Oglindă 1",
+     "body": "M01 Mirror 1",
      "text": "Three cabinets · 800 mm each",
      "vo": "Three of them, side by side, two shelves inside each.",
      "sfx": "door soft-close",
@@ -5114,7 +5114,7 @@
      "t1": 58.5,
      "kind": "detail",
      "key": "EP10-K15",
-     "body": "L01 Coloană lenjerie",
+     "body": "L01 Linen column",
      "text": "Linen column · 2400 mm tall",
      "vo": "And a tall linen column in flat sand-greige.",
      "sfx": "door soft-close",
@@ -5265,7 +5265,7 @@
      ],
      "fov": 42,
      "kind": "detail",
-     "body": "B01 Pat",
+     "body": "B01 Bed",
      "callout": "Bed with 2 side drawers"
     },
     {
@@ -5283,7 +5283,7 @@
      ],
      "fov": 39,
      "kind": "detail-hold",
-     "body": "B01 Pat"
+     "body": "B01 Bed"
     },
     {
      "id": "EP11-K09",
@@ -5300,7 +5300,7 @@
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "D01 Birou",
+     "body": "D01 Desk",
      "callout": "Desk with drawer under top"
     },
     {
@@ -5318,7 +5318,7 @@
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "D01 Birou"
+     "body": "D01 Desk"
     },
     {
      "id": "EP11-K11",
@@ -5335,7 +5335,7 @@
      ],
      "fov": 38,
      "kind": "detail",
-     "body": "D01 Birou",
+     "body": "D01 Desk",
      "callout": "Cable pass-through · Ø60"
     },
     {
@@ -5353,7 +5353,7 @@
      ],
      "fov": 35,
      "kind": "detail-hold",
-     "body": "D01 Birou"
+     "body": "D01 Desk"
     },
     {
      "id": "EP11-K13",
@@ -5370,7 +5370,7 @@
      ],
      "fov": 46,
      "kind": "detail",
-     "body": "G02 Dulap 2",
+     "body": "G02 Cabinet 2",
      "callout": "Rail · 2 shelves · 2 drawers"
     },
     {
@@ -5388,7 +5388,7 @@
      ],
      "fov": 43,
      "kind": "detail-hold",
-     "body": "G02 Dulap 2"
+     "body": "G02 Cabinet 2"
     },
     {
      "id": "EP11-K15",
@@ -5405,7 +5405,7 @@
      ],
      "fov": 46,
      "kind": "detail",
-     "body": "G01 Dulap 1",
+     "body": "G01 Cabinet 1",
      "callout": "Flat sand-greige · 4 shelves"
     },
     {
@@ -5423,7 +5423,7 @@
      ],
      "fov": 43,
      "kind": "detail-hold",
-     "body": "G01 Dulap 1"
+     "body": "G01 Cabinet 1"
     },
     {
      "id": "EP11-K17",
@@ -5519,7 +5519,7 @@
      "t1": 20.5,
      "kind": "detail",
      "key": "EP11-K07",
-     "body": "B01 Pat",
+     "body": "B01 Bed",
      "text": "Bed with 2 side drawers",
      "vo": "A single bed with two drawers on the side.",
      "sfx": "drawer glide ×2",
@@ -5530,7 +5530,7 @@
      "t1": 27.5,
      "kind": "detail",
      "key": "EP11-K09",
-     "body": "D01 Birou",
+     "body": "D01 Desk",
      "text": "Desk with drawer under top",
      "vo": "A desk with a drawer under the top.",
      "sfx": "drawer glide, pen set down",
@@ -5552,7 +5552,7 @@
      "t1": 39.5,
      "kind": "detail",
      "key": "EP11-K11",
-     "body": "D01 Birou",
+     "body": "D01 Desk",
      "text": "Cable pass-through · Ø60",
      "vo": "And a pass-through for the cables.",
      "sfx": "rubber grommet tick",
@@ -5563,7 +5563,7 @@
      "t1": 46.5,
      "kind": "detail",
      "key": "EP11-K13",
-     "body": "G02 Dulap 2",
+     "body": "G02 Cabinet 2",
      "text": "Rail · 2 shelves · 2 drawers",
      "vo": "Wardrobe: a hanging rail, two shelves and two drawers.",
      "sfx": "hanger slide",
@@ -5585,7 +5585,7 @@
      "t1": 58.5,
      "kind": "detail",
      "key": "EP11-K15",
-     "body": "G01 Dulap 1",
+     "body": "G01 Cabinet 1",
      "text": "Flat sand-greige · 4 shelves",
      "vo": "Next to it, plain shelves, four of them.",
      "sfx": "door click",
@@ -5747,7 +5747,7 @@
      ],
      "fov": 42,
      "kind": "detail",
-     "body": "T01 Bufet 1",
+     "body": "T01 Sideboard 1",
      "callout": "Buffet · drawers · hidden LED"
     },
     {
@@ -5765,7 +5765,7 @@
      ],
      "fov": 39,
      "kind": "detail-hold",
-     "body": "T01 Bufet 1"
+     "body": "T01 Sideboard 1"
     },
     {
      "id": "EP12-K09",
@@ -5782,7 +5782,7 @@
      ],
      "fov": 42,
      "kind": "detail",
-     "body": "S01 Bancă 1",
+     "body": "S01 Bench 1",
      "callout": "Benches with cushions"
     },
     {
@@ -5800,7 +5800,7 @@
      ],
      "fov": 39,
      "kind": "detail-hold",
-     "body": "S01 Bancă 1"
+     "body": "S01 Bench 1"
     },
     {
      "id": "EP12-K11",
@@ -5817,7 +5817,7 @@
      ],
      "fov": 44,
      "kind": "detail",
-     "body": "R01 Raft flotant",
+     "body": "R01 Floating shelf",
      "callout": "Floating shelf · 2200 mm · LED"
     },
     {
@@ -5835,7 +5835,7 @@
      ],
      "fov": 41,
      "kind": "detail-hold",
-     "body": "R01 Raft flotant"
+     "body": "R01 Floating shelf"
     },
     {
      "id": "EP12-K13",
@@ -5852,7 +5852,7 @@
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "P01 Jardinieră",
+     "body": "P01 Planter",
      "callout": "Planter module · sand-greige"
     },
     {
@@ -5870,7 +5870,7 @@
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "P01 Jardinieră"
+     "body": "P01 Planter"
     },
     {
      "id": "EP12-K15",
@@ -5887,7 +5887,7 @@
      ],
      "fov": 38,
      "kind": "detail",
-     "body": "T02 Bufet 2",
+     "body": "T02 Sideboard 2",
      "callout": "Sealed edges for outdoors"
     },
     {
@@ -5905,7 +5905,7 @@
      ],
      "fov": 35,
      "kind": "detail-hold",
-     "body": "T02 Bufet 2"
+     "body": "T02 Sideboard 2"
     },
     {
      "id": "EP12-K17",
@@ -6001,18 +6001,18 @@
      "t1": 20.5,
      "kind": "detail",
      "key": "EP12-K07",
-     "body": "T01 Bufet 1",
+     "body": "T01 Sideboard 1",
      "text": "Buffet · drawers · hidden LED",
      "vo": "A buffet with two doors, drawers and a hidden light.",
      "sfx": "drawer glide, LED on",
-     "fact": "T01 1100×650×600 doors:2 drawers:2 legrabox led:top; worktop 'Blat bufet' 20 mm quartz stand-in"
+     "fact": "T01 1100×650×600 doors:2 drawers:2 legrabox led:top; worktop 'Sideboard worktop' 20 mm quartz stand-in"
     },
     {
      "t0": 20.5,
      "t1": 27.5,
      "kind": "detail",
      "key": "EP12-K09",
-     "body": "S01 Bancă 1",
+     "body": "S01 Bench 1",
      "text": "Benches with cushions",
      "vo": "Two benches, topped with cushions.",
      "sfx": "fabric press",
@@ -6034,7 +6034,7 @@
      "t1": 39.5,
      "kind": "detail",
      "key": "EP12-K11",
-     "body": "R01 Raft flotant",
+     "body": "R01 Floating shelf",
      "text": "Floating shelf · 2200 mm · LED",
      "vo": "A floating shelf, two point two meters long, with a light.",
      "sfx": "LED shimmer on",
@@ -6045,7 +6045,7 @@
      "t1": 46.5,
      "kind": "detail",
      "key": "EP12-K13",
-     "body": "P01 Jardinieră",
+     "body": "P01 Planter",
      "text": "Planter module · sand-greige",
      "vo": "At the end, a planter module in sand-greige.",
      "sfx": "leaf rustle",
@@ -6067,7 +6067,7 @@
      "t1": 58.5,
      "kind": "detail",
      "key": "EP12-K15",
-     "body": "T02 Bufet 2",
+     "body": "T02 Sideboard 2",
      "text": "Sealed edges for outdoors",
      "vo": "Edges are sealed against moisture, which matters outdoors.",
      "sfx": "light wind, wood tap",

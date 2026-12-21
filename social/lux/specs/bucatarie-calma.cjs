@@ -15,17 +15,17 @@ module.exports = function () {
     floorTone: 12822137,
     defaults: D,
     bodies: [
-      wall("K01 Frigider integrat", { doors: 2, shelves: 2, matFront: SAND }, 0),
-      wall("K02 Cămară 1", { doors: 2, drawers: 5, drawerSys: "legrabox", drawerDist: "uguali", shelves: 2, matFront: OAK }, 800),
-      wall("K03 Nișă hotă", { doors: 2, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", shelves: 2, led: "top", ledSw: "hidden", matFront: SAND }, 1600),
-      wall("K04 Nișă plită", { doors: 2, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", shelves: 2, matFront: SAND }, 2400),
-      wall("K05 Cuptor și espressor", { doors: 2, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", shelves: 2, matFront: OAK }, 3200),
-      wall("K06 Cămară 2", { doors: 2, drawers: 5, drawerSys: "legrabox", drawerDist: "uguali", shelves: 2, led: "top", ledSw: "hidden", matFront: SAND }, 4000),
-      isl("I01 Insulă chiuvetă", 1066, 1000),
-      isl("I02 Insulă mijloc", 1067, 2066),
-      isl("I03 Insulă capăt", 1067, 3133)
+      wall("K01 Integrated fridge", { doors: 2, shelves: 2, matFront: SAND }, 0),
+      wall("K02 Pantry 1", { doors: 2, drawers: 5, drawerSys: "legrabox", drawerDist: "uguali", shelves: 2, matFront: OAK }, 800),
+      wall("K03 Hood niche", { doors: 2, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", shelves: 2, led: "top", ledSw: "hidden", matFront: SAND }, 1600),
+      wall("K04 Hob niche", { doors: 2, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", shelves: 2, matFront: SAND }, 2400),
+      wall("K05 Oven and espresso", { doors: 2, drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", shelves: 2, matFront: OAK }, 3200),
+      wall("K06 Pantry 2", { doors: 2, drawers: 5, drawerSys: "legrabox", drawerDist: "uguali", shelves: 2, led: "top", ledSw: "hidden", matFront: SAND }, 4000),
+      isl("I01 Sink island", 1066, 1000),
+      isl("I02 Centre island", 1067, 2066),
+      isl("I03 Island end", 1067, 3133)
     ],
     /* blat insulă: travertinul de 50 mm nu e în catalogul de blaturi (nu există piatră) → cuarț 20 mm ca stand-in; cascadă pe ambele capete + surplus 300 pentru scaune */
-    worktops: [{ name: "Island worktop", mods: ["I01 Insulă chiuvetă", "I02 Insulă mijloc", "I03 Insulă capăt"], mat: "blat_quartz_20", waterfall: "both", overhang: 300 }]
+    worktops: [{ name: "Island worktop", mods: ["I01 Sink island", "I02 Centre island", "I03 Island end"], mat: "blat_quartz_20", waterfall: "both", overhang: 300 }]
   };
 };
