@@ -14,6 +14,16 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ---
 
+## 5.163.2 — 21 decembrie 2026
+
+**Invitație de evaluare după un proiect terminat (D-259).** Când regulile din 5.163.1 spun că e momentul, aplicația arată un card mic, nu dialogul Google direct: «Proiect terminat. Mulțumim că folosești Ebanist!» + «Evaluează» / «Nu acum».
+- «Evaluează» deschide pagina aplicației în Play (`rateStore`, sigur; dialogul Google are cotă și poate să nu apară); «Nu acum» închide. Se închide singur după 45 s. Cererea se numără la afișare, deci nu revine înainte de 30 de zile.
+- Aceeași invitație pentru toți: fără «îți place?», fără recompensă (politica Play). Textele în 7 limbi.
+- Eveniment nou în pâlnie: `rv_yes` (clientul și serverul). Se compară cu `rv_ask`.
+- Test: `node --test review.test.js funnel.test.mjs`.
+
+---
+
 ## 5.163.1 — 21 decembrie 2026
 
 **Cererea de recenzie în Google Play vine mai devreme (D-258) și pagina din Play primește capturi de tabletă.** Pe Play: 3 cereri de recenzie și zero recenzii, pentru că cei mai mulți utilizatori deschid aplicația o singură dată.

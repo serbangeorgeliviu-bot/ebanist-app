@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.163.2", date: "2026-12-21", t: {
+      en: { title: "A short thank-you after a finished project", items: ["After a few finished jobs, Ebanist now shows a small card asking whether you want to rate the app on Google Play. One tap opens the page, “Not now” closes it; it never blocks your work and never comes back right away."] },
+      ro: { title: "Un mic mulțumesc după un proiect terminat", items: ["După câteva lucrări terminate, Ebanist arată acum un card mic în care te întreabă dacă vrei să evaluezi aplicația în Google Play. O atingere deschide pagina, «Nu acum» îl închide; nu îți oprește lucrul și nu revine imediat."] },
+      it: { title: "Un piccolo grazie dopo un progetto finito", items: ["Dopo alcuni lavori finiti, Ebanist mostra ora una piccola scheda che chiede se vuoi valutare l'app su Google Play. Un tocco apre la pagina, «Non ora» la chiude; non blocca il lavoro e non ritorna subito."] },
+      fr: { title: "Un petit merci après un projet terminé", items: ["Après quelques chantiers terminés, Ebanist affiche maintenant une petite carte pour vous proposer d'évaluer l'application sur Google Play. Un appui ouvre la page, « Pas maintenant » la ferme ; elle ne bloque pas votre travail et ne revient pas tout de suite."] },
+      de: { title: "Ein kleines Dankeschön nach einem fertigen Projekt", items: ["Nach einigen fertigen Aufträgen zeigt Ebanist jetzt eine kleine Karte und fragt, ob du die App bei Google Play bewerten möchtest. Ein Tipp öffnet die Seite, „Nicht jetzt“ schließt sie; sie stört die Arbeit nicht und kommt nicht gleich wieder."] },
+      pl: { title: "Małe podziękowanie po skończonym projekcie", items: ["Po kilku skończonych pracach Ebanist pokazuje małą kartę z pytaniem, czy chcesz ocenić aplikację w Google Play. Jedno dotknięcie otwiera stronę, „Nie teraz” zamyka kartę; nie blokuje pracy i nie wraca od razu."] },
+      es: { title: "Un pequeño gracias tras un proyecto terminado", items: ["Tras unos trabajos terminados, Ebanist muestra ahora una tarjeta pequeña que pregunta si quieres valorar la app en Google Play. Un toque abre la página, «Ahora no» la cierra; no bloquea tu trabajo y no vuelve enseguida."] }
+    } },
     { v: "5.163.0", date: "2026-12-21", t: {
       en: { title: "Sign in with Google or Apple", items: ["In Account you can now continue with Google or Apple, no password to remember. Same account, same projects: if you already had one with the same email, it is the same account. Email and password still work."] },
       ro: { title: "Conectare cu Google sau Apple", items: ["În Cont poți continua acum cu Google sau Apple, fără parolă de ținut minte. Același cont, aceleași proiecte: dacă aveai deja unul cu același email, e același cont. Emailul și parola merg în continuare."] },
