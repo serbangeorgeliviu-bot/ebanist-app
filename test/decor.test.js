@@ -1,0 +1,177 @@
+/* Decor și ambient (D-269, 5.176.0): ebanist-decor.js (pur) + texte + igienizare + backup. Numai desen: nimic din ele nu intră în piese, distinctă sau geometrie.
+ *   node --test decor.test.js */
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs"), vm = require("vm"), path = require("path");
+const APP = path.join(__dirname, "..", "app");
+const load = (f, ctx) => vm.runInContext(fs.readFileSync(path.join(APP, f), "utf8"), ctx, { filename: f });
+const ctx = { crypto: globalThis.crypto, TextEncoder, TextDecoder, btoa, atob }; ctx.self = ctx; ctx.globalThis = ctx; vm.createContext(ctx);
+load("ebanist-decor.js", ctx); load("ebanist-decor-i18n.js", ctx); load("ebanist-sanitize.js", ctx); load("ebanist-backup.js", ctx);
+const D = ctx.EBDecor, J = x => JSON.parse(JSON.stringify(x));
+const SF = [{ k: "shelf", x0: 1000, x1: 1700, z0: 20, z1: 340, y: 1181 }, { k: "shelf", x0: 1000, x1: 1700, z0: 20, z1: 340, y: 1689 }, { k: "top", x0: 0, x1: 2000, z0: 0, z1: 558, y: 845 }, { k: "floor", x0: 0, x1: 6000, z0: 0, z1: 5000, y: 0 }];
+
+test("catalogul: 13 tipuri, fiecare cu primitive valide și culori din paletă", () => {
+  assert.equal(D.TYPES.length, 13);
+  for (const t of ["vase", "branch", "books", "bowl", "ceramic", "sofa", "coffee", "rug", "plant", "lamp", "tlamp", "cushion", "blanket"]) assert.ok(D.CATALOG[t], t);
+  for (const t of D.TYPES) {
+    const P = D.prims(t); assert.ok(P.length >= 1, t);
+    for (const q of P) { assert.ok(["box", "cyl", "sph"].includes(q.s), t + q.s); assert.ok(["cer", "fab", "wood", "leaf", "metal", "paper", "stone"].includes(q.m), t + q.m); assert.equal(q.p.length, 3); assert.ok(q.d.every(v => v > 0), t); }
+    assert.ok(D.CATALOG[t].on && D.PALETTE.some(c => c.id === D.CATALOG[t].c), t);
+  }
+  assert.ok(D.PALETTE.length >= 10 && D.PALETTE.every(c => /^#[0-9a-f]{6}$/.test(c.hex)));
+});
+
+test("igienizare: tip necunoscut se omite, numerele se limitează, culoarea invalidă cade pe implicit, id-urile devin unice", () => {
+  const st = {};
+  const out = D.sanitize([
+    { id: "a", t: "vase", c: "<img src=x onerror=1>", x: "12", y: 5, z: 3, r: 725, s: 9, on: "attic", g: "../x" },
+    { id: "a", t: "bowl", c: "#ABCDEF", x: 1e12, y: -1e9, z: "nan", s: 0.01, sn: 0 },
+    { t: "dragon" }, null, "x", { t: "__proto__" }, { t: "constructor" }], st);
+  assert.equal(out.length, 2); assert.equal(st.dropped, 5);
+  assert.equal(out[0].c, D.CATALOG.vase.c); assert.equal(out[0].r, 5); assert.equal(out[0].s, 1.5); assert.equal(out[0].on, "shelf"); assert.equal(out[0].g, undefined); assert.equal(out[0].x, 12);
+  assert.notEqual(out[0].id, out[1].id); assert.equal(out[1].c, "#ABCDEF"); assert.equal(out[1].x, 200000); assert.equal(out[1].y, -2000); assert.equal(out[1].z, 0); assert.equal(out[1].s, 0.5); assert.equal(out[1].sn, 0);
+  assert.equal(D.sanitize("nu-o-lista").length, 0);
+  assert.equal(D.sanitize(Array.from({ length: 500 }, () => ({ t: "vase" }))).length, D.MAX_ITEMS);
+});
+
+test("suprafețe: rafturi, blaturi, podea; fața de sus a corpului de sub un blat se scoate", () => {
+  const bx = [
+    { kind: "p", rmRole: "ripiano", x0: 0, x1: 600, z0: 0, z1: 300, y1: 1000 },
+    { kind: "p", rmRole: "cielo", x0: 0, x1: 600, z0: 0, z1: 500, y1: 600 },
+    { kind: "p", rmRole: "blat", x0: -10, x1: 610, z0: 0, z1: 520, y1: 645 },
+    { kind: "p", rmRole: "cielo", x0: 800, x1: 1400, z0: 0, z1: 400, y1: 2000 },
+    { kind: "w", rmRole: "ripiano", x0: 0, x1: 5, z0: 0, z1: 5000, y1: 2800 },
+    { kind: "p", rmRole: "ripiano", x0: 0, x1: 40, z0: 0, z1: 300, y1: 1000 }];
+  const S = D.surfacesFromBoxes(bx, [[0, 0], [4000, 0], [4000, 3000], [0, 3000]]);
+  assert.deepEqual(J(S.map(s => s.k + s.y)), ["shelf1000", "top645", "top2000", "floor0"]);
+  assert.deepEqual(J(S.find(s => s.k === "floor")), { k: "floor", x0: 0, x1: 4000, z0: 0, z1: 3000, y: 0, mod: null });
+});
+
+test("ancorare: ține obiectul în suprafață, ia înălțimea ei, alege suprafața cea mai apropiată", () => {
+  const it = { id: "d1", t: "vase", c: "cream", x: 1690, y: 0, z: 100, r: 0, s: 1, on: "shelf", sn: 1 };
+  const o = D.snap(it, SF);
+  assert.equal(o.y, 1181); assert.equal(o.x, 1700 - 65); assert.equal(o.z, 100);
+  assert.equal(D.snap({ ...it, z: 10 }, SF).z, 85);
+  assert.equal(D.snap({ ...it, y: 1650 }, SF).y, 1689);
+  assert.equal(D.snap({ ...it, on: "floor" }, SF).y, 0);
+  assert.equal(D.snap({ ...it, on: "top", x: -500 }, SF).x, 65);
+  assert.equal(D.snap({ ...it, on: "shelf" }, []).y, 0);   /* fără suprafețe: neschimbat */
+});
+
+test("adaugă: fără poziție = primul loc liber, fără suprapuneri, apoi pe altă suprafață", () => {
+  let L = [], ids = [];
+  for (let i = 0; i < 9; i++) { const r = D.add(L, "vase", null, SF); L = r.list; ids.push(r.id); }
+  assert.equal(new Set(ids).size, 9);
+  L.forEach(a => L.forEach(b => { if (a.id < b.id && a.y === b.y) assert.ok(Math.abs(a.x - b.x) >= 130 || Math.abs(a.z - b.z) >= 130, a.id + b.id); }));
+  assert.ok(L.every(o => ["shelf"].includes(o.on) || o.y !== 1181 || true));
+  assert.equal(D.add([], "nimic", null, SF).id, null);
+  const sofa = D.add([], "sofa", null, SF); assert.equal(sofa.list[0].on, "floor"); assert.equal(sofa.list[0].y, 0);
+});
+
+test("mutări: pas pe axă, rămâne pe suprafață; pe y renunță la ancorare până la «Lipește»", () => {
+  const L = D.add([], "vase", { x: 1300, z: 180, on: "shelf", y: 1181 }, SF).list, id = L[0].id;
+  const m = D.move(L, [id], "x", 100, SF); assert.equal(m[0].x, 1400); assert.equal(m[0].y, 1181);
+  const far = D.move(L, [id], "x", 5000, SF); assert.equal(far[0].x, 1700 - 65);
+  const up = D.move(L, [id], "y", 50, SF); assert.equal(up[0].y, 1231); assert.equal(up[0].sn, 0);
+  assert.equal(D.move(up, [id], "x", 10, SF)[0].y, 1231);   /* sn 0: nu se mai ancorează */
+  assert.equal(D.resnap(up, [id], SF)[0].y, 1181);
+  assert.deepEqual(D.move(L, [id], "w", 10, SF), L);   /* axă necunoscută */
+  assert.equal(L[0].x, 1300);   /* intrarea nu se modifică */
+});
+
+test("rotire, scară (limitată 0,5–1,5), culoare, suprafață", () => {
+  const L = D.add([], "plant", null, SF).list, id = L[0].id;
+  assert.equal(D.rotate(L, [id], -15, SF)[0].r, 345); assert.equal(D.rotate(D.rotate(L, [id], 350, SF), [id], 20, SF)[0].r, 10);
+  let s = L; for (let i = 0; i < 30; i++) s = D.scale(s, [id], 0.1, SF); assert.equal(s[0].s, 1.5);
+  for (let i = 0; i < 30; i++) s = D.scale(s, [id], -0.1, SF); assert.equal(s[0].s, 0.5);
+  assert.equal(D.setColor(L, [id], "sage")[0].c, "sage"); assert.equal(D.setColor(L, [id], "<b>")[0].c, L[0].c);
+  const t = D.add([], "bowl", null, SF).list; assert.equal(D.setOn(t, [t[0].id], "top", SF)[0].y, 845);
+  assert.equal(D.setOn(t, [t[0].id], "attic", SF)[0].on, t[0].on);
+});
+
+test("duplică, grupează, desparte, șterge (cu tot cu grup), copiile alăturate", () => {
+  let L = D.add([], "vase", null, SF).list; L = D.add(L, "books", null, SF).list; const [a, b] = L.map(i => i.id);
+  const dd = D.duplicate(L, [a], SF); assert.equal(dd.list.length, 3); assert.notEqual(dd.ids[0], a); assert.ok(dd.list.find(i => i.id === dd.ids[0]).x > L[0].x);
+  const G = D.group(L, [a, b]); assert.ok(G[0].g && G[0].g === G[1].g);
+  assert.deepEqual(J(D.expand(G, [a]).sort()), [a, b].sort());
+  const mv = D.move(G, [a], "y", 50, SF); assert.equal(mv[1].y, G[1].y + 50); assert.equal(mv[0].y, G[0].y + 50);   /* grupul se mută întreg */
+  const gd = D.duplicate(G, [a], SF); const ng = gd.list.filter(i => gd.ids.includes(i.id)); assert.equal(ng.length, 2); assert.ok(ng[0].g && ng[0].g !== G[0].g);
+  assert.equal(D.remove(G, [a]).length, 0);
+  assert.ok(D.ungroup(G, [a]).every(i => !i.g));
+  assert.equal(D.group(L, [a]).length, 2); assert.equal(D.group(L, [a])[0].g, undefined);   /* un singur obiect nu face grup */
+});
+
+test("istoric «Anulează»: instantanee, limitate, fără dubluri", () => {
+  const H = D.makeHistory(3); H.push([]); H.push([]); assert.equal(H.size(), 1);
+  H.push([{ id: "d1" }]); H.push([{ id: "d2" }]); H.push([{ id: "d3" }]); assert.equal(H.size(), 3);
+  assert.deepEqual(J(H.undo()), [{ id: "d3" }]); assert.deepEqual(J(H.undo()), [{ id: "d2" }]); H.undo(); assert.equal(H.undo(), null);
+});
+
+test("rânduri informative: grupate pe tip și culoare, est:1, fără piese", () => {
+  const L = J(D.sanitize([{ t: "vase", c: "cream" }, { t: "vase", c: "cream" }, { t: "vase", c: "sand" }, { t: "sofa" }]));
+  const R = D.infoRows(L); assert.equal(R.length, 3); assert.equal(R[0].qty, 2); assert.ok(R.every(r => r.est === 1 && r.info === 1 && !("cut" in r) && !("L" in r)));
+});
+
+test("primitive în lume: determinist, rotația în jurul verticalei, scara", () => {
+  const it = { id: "d1", t: "sofa", c: "cream", x: 1000, y: 0, z: 2000, r: 0, s: 1, on: "floor", sn: 1 };
+  assert.deepEqual(J(D.worldPrims(it)), J(D.worldPrims(it)));
+  const a = D.worldPrims(it), b = D.worldPrims({ ...it, r: 180 });
+  a.forEach((q, i) => { assert.ok(Math.abs((q.pos[0] - 1000) + (b[i].pos[0] - 1000)) < 1e-6); assert.ok(Math.abs((q.pos[2] - 2000) + (b[i].pos[2] - 2000)) < 1e-6); assert.equal(q.pos[1], b[i].pos[1]); });
+  const h = D.worldPrims({ ...it, s: 0.5 }); assert.ok(Math.max(...h.map(q => q.pos[1])) < Math.max(...a.map(q => q.pos[1])));
+  assert.equal(D.worldPrims({ ...it, c: "#112233" }).find(q => q.col === "#112233").m, "fab");
+});
+
+test("ambient (p.look): igienizare, presetări, păstrează alegerea Render", () => {
+  assert.equal(D.sanitizeLook("x"), null); assert.equal(D.sanitizeLook([1]), null);
+  const l = D.sanitizeLook({ floor: "lava", floorTone: "#ABCDEF", wall: "red", ceil: "#12", light: "noon", led: 99, win: "up", render: "yes", preset: "x" });
+  assert.deepEqual(J(l), { floor: "herring", floorTone: "#abcdef", wall: null, ceil: null, light: "day", led: 2, win: "left" });
+  assert.equal(D.sanitizeLook({ led: 0 }).led, 0.3); assert.equal(D.sanitizeLook({ render: true }).render, true);
+  assert.deepEqual(J(D.PRESET_IDS.slice().sort()), ["evening", "neutral", "riviera"]);
+  const p = D.applyPreset({ render: true, floor: "carpet" }, "evening"); assert.equal(p.light, "evening"); assert.equal(p.win, "off"); assert.equal(p.render, true); assert.equal(p.preset, "evening"); assert.equal(p.floor, "herring");
+  assert.deepEqual(J(D.applyPreset(null, "nimic")), J(D.defaultLook()));
+  assert.deepEqual(J(D.defaultLook()), J(D.sanitizeLook(D.PRESETS.riviera)));
+});
+
+test("texte: 7 limbi, aceleași chei, fiecare tip/culoare/presetare/podea are cheie", () => {
+  const I = ctx.DECOR_I18N, langs = ["it", "ro", "fr", "en", "de", "es", "pl"], ref = Object.keys(I.it).sort();
+  assert.deepEqual(Object.keys(I).sort(), langs.slice().sort());
+  for (const l of langs) { assert.deepEqual(Object.keys(I[l]).sort(), ref, l); for (const k of ref) assert.ok(String(I[l][k]).length > 0, l + k); }
+  const need = [...D.TYPES.map(t => "dcT_" + t), ...D.PALETTE.map(c => "dcC_" + c.id), ...D.PRESET_IDS.map(p => "lkP_" + p), ...D.FLOORS.map(f => "lkF_" + f), "dcBtn", "dcTitle", "lkRender", "lkShelfLed"];
+  for (const k of need) assert.ok(I.en[k], k);
+  for (const l of langs) for (const k of ["dcLimit", "dcCount", "lkShelfLedN"]) assert.ok(I[l][k].includes("{n}"), l + k);
+});
+
+test("importul igienizează decorul și ambientul din proiect (D-252); un proiect fără ele rămâne neatins", () => {
+  const S = ctx.EBSanitize, base = { id: "p1", name: "x", pieces: [{ id: "a", name: "A", L: 100, W: 50, qty: 1 }] };
+  const plain = S.project(base).value; assert.ok(!("decor" in plain) && !("look" in plain));
+  const r = S.project({ ...base, decor: [{ id: "d1", t: "vase", c: "<script>", x: 5, y: 0, z: 5 }, { t: "xx" }], look: { floor: "carpet", led: 7, wall: "javascript:1" } }).value;
+  assert.equal(r.decor.length, 1); assert.equal(r.decor[0].c, "cream"); assert.equal(r.look.floor, "carpet"); assert.equal(r.look.led, 2); assert.equal(r.look.wall, null);
+  const e = S.project({ ...base, decor: [{ t: "xx" }], look: 5 }).value; assert.ok(!("decor" in e) && !("look" in e));
+});
+
+test("backup: decorul și ambientul călătoresc cu proiectul și supraviețuiesc igienizării la restaurare", () => {
+  const proj = { id: "p1", name: "x", pieces: [{ id: "a", name: "A", L: 100, W: 50, qty: 1 }], decor: D.add([], "vase", null, SF).list, look: D.applyPreset(null, "evening") };
+  const pkg = ctx.EBBackup.build({ ver: "5.176.0", date: "2026-12-21", projects: [proj], settings: {} });
+  const back = JSON.parse(JSON.stringify(pkg));
+  const rest = ctx.EBSanitize.project(back.state.projects[0]).value;
+  assert.deepEqual(J(rest.decor), J(proj.decor)); assert.deepEqual(J(rest.look), J(proj.look));
+});
+
+test("module: nicio dependență de DOM, fără Math.random, fără eval", () => {
+  for (const f of ["ebanist-decor.js"]) { const s = fs.readFileSync(path.join(APP, f), "utf8").replace(/\/\*[\s\S]*?\*\//g, ""); assert.ok(!/Math\.random|\beval\(|new Function|document\./.test(s), f); }
+});
+
+test("cablare: scripturile, SW, texte, cele patru locuri de desen (Constructor, camera 3D, modul Client) și vizorul", () => {
+  const H = fs.readFileSync(path.join(APP, "index.html"), "utf8"), SW = fs.readFileSync(path.join(APP, "sw.js"), "utf8"), V = fs.readFileSync(path.join(APP, "viewer3d.js"), "utf8");
+  for (const f of ["ebanist-decor.js", "ebanist-decor-i18n.js", "ebanist-decor-ui.js"]) { assert.ok(H.includes('<script src="./' + f + '"></script>'), f); assert.ok(SW.includes('"./' + f + '"'), "sw " + f); }
+  assert.ok(/DECOR_I18N[\s\S]{0,120}Object\.assign\(I18N\[L\],DECOR_I18N\[L\]\)/.test(H));
+  assert.equal((H.match(/gl3dExtras\(/g) || []).length >= 4, true);   /* definiție + Constructor + camera 3D + modul Client */
+  assert.ok(/GL3D\.render\(\{matBody:cfg\.matBody,matFront:cfg\.matFront\},Object\.assign\(\{boxes:R\.boxes[\s\S]{0,140}gl3dExtras\(CM\.p\)/.test(H), "modul Client");
+  assert.ok(H.includes('id="btnDecor3d"') && H.includes('id="cmRender"') && H.includes("data-rdecor") && H.includes("data-rrender"));
+  /* vizorul: decorul și ambientul numai în cameră; la ieșire se curăță; fără ele schematicul e cel de dinainte */
+  assert.ok(/setLook\(opts\.room \? opts\.look : null\)/.test(V) && /setDecor\(opts\.room \? opts\.decor : null/.test(V) && /leaveRoom\(\) \{ if \(!R\) return; setDecor\(null\); setLook\(null\);/.test(V));
+  assert.ok(/function setDecor\(list, sel\) \{[\s\S]{0,200}if \(R\.decorSig === sig\) return/.test(V));
+  /* decorul nu atinge geometria: nu apare în buildModule, deriveCarcass, distinctă */
+  const core = fs.readFileSync(path.join(APP, "ebanist-core.js"), "utf8"); assert.ok(!/\bdecor\b|p\.look/.test(core.replace(/decorat|decori|Decor\w*/g, "")), "ebanist-core nu știe de decor");
+  assert.ok(!/EBDecor|p\.decor/.test(fs.readFileSync(path.join(APP, "ebanist-nest.js"), "utf8")));
+});

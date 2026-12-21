@@ -180,6 +180,69 @@
     return { w: size, h: size, data: d, tileMm: M * HB_CELL_MM, kind: "oak-herringbone" };
   }
 
+
+  /* Podele pentru ambient (D-269): parchet drept, travertin în plăci, beton, mochetă. Toate periodice, deterministe (hash cu seed fix), tonuri neutre
+     (culoarea se aplică în vizor ca multiplicator, ca la spic). `tileMm` = latura repetiției, în mm. */
+  function floorStraight(size, seed) {
+    size = size || 1024; seed = seed == null ? 23 : seed;
+    var T = blank(size), d = T.data, rows = 8, rh = size / rows, gw = Math.max(64, Math.round(size / 2)), gh = Math.max(16, Math.round(rh)), GR = [];
+    for (var q = 0; q < 6; q++) GR.push(plankGrain(gw, gh, seed + q * 11));
+    for (var py = 0; py < size; py++) {
+      var row = Math.floor(py / rh), across = (py - row * rh) / rh, off = hash(row, 3, seed) * 0.5;
+      for (var pxl = 0; pxl < size; pxl++) {
+        var u = pxl / size + off; u -= Math.floor(u);
+        var pl = Math.floor(u * 2), along = u * 2 - pl;               /* două planșe pe rând și pe repetiție */
+        var r1 = hash(row, pl, seed + 5), r2 = hash(row, pl, seed + 17);
+        var G = GR[Math.floor(r2 * 6) % 6], fib = G[Math.min(gh - 1, Math.floor(across * gh)) * gw + Math.min(gw - 1, Math.floor(along * gw))];
+        var tone = 0.87 + (r1 - 0.5) * 0.12 + (fib - 0.5) * 0.24, warm = 0.03 + (r2 - 0.5) * 0.04;
+        var em = Math.min(Math.min(along * 0.5, (1 - along) * 0.5) * 2 * 0.08, Math.min(across, 1 - across));
+        var joint = 1 - smooth(0.0, 0.05, Math.min(Math.min(across, 1 - across), Math.min(along, 1 - along) * 0.2));
+        var lum = tone * (1 - 0.45 * joint);
+        var i = (py * size + pxl) * 4;
+        d[i] = px8(255 * lum * (1 + warm)); d[i + 1] = px8(255 * lum * (1 + warm * 0.2)); d[i + 2] = px8(255 * lum * (1 - warm * 0.9)); d[i + 3] = 255;
+      }
+    }
+    return { w: size, h: size, data: d, tileMm: 960, kind: "oak-straight" };
+  }
+  function floorTile(size, seed) {
+    var T = travertine(size, seed == null ? 41 : seed), d = T.data, n = size, half = n / 2, jw = Math.max(2, Math.round(n / 300));
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+      var dx = Math.min(x % half, half - (x % half)), dy = Math.min(y % half, half - (y % half));
+      var j = 1 - smooth(0, jw, Math.min(dx, dy)); if (j <= 0) continue;
+      var i = (y * n + x) * 4, k = 1 - 0.38 * j; d[i] = px8(d[i] * k); d[i + 1] = px8(d[i + 1] * k); d[i + 2] = px8(d[i + 2] * k);
+      var k2 = hash(Math.floor(x / half), Math.floor(y / half), 9) * 0.06; d[i] = px8(d[i] * (1 + k2)); d[i + 1] = px8(d[i + 1] * (1 + k2)); d[i + 2] = px8(d[i + 2] * (1 + k2));
+    }
+    T.tileMm = 1000; T.kind = "travertine-tile"; return T;
+  }
+  function floorConcrete(size, seed) {
+    size = size || 1024; seed = seed == null ? 51 : seed;
+    var T = blank(size), d = T.data, F1 = field(size, 4, 4, 4, seed), F2 = field(size, 24, 24, 2, seed + 3);
+    for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
+      var u = x / size, v = y / size, c = fget(F1, size, u, v), f = fget(F2, size, u, v), pore = hash(x, y, seed + 9) > 0.992 ? 0.1 : 0;
+      var lum = 0.78 + (c - 0.5) * 0.16 + (f - 0.5) * 0.06 - pore, i = (y * size + x) * 4;
+      d[i] = px8(255 * lum * 1.01); d[i + 1] = px8(255 * lum); d[i + 2] = px8(255 * lum * 0.97); d[i + 3] = 255;
+    }
+    return { w: size, h: size, data: d, tileMm: 1200, kind: "concrete" };
+  }
+  function floorCarpet(size, seed) {
+    size = size || 512; seed = seed == null ? 61 : seed;
+    var T = blank(size), d = T.data, F = field(size, 6, 6, 3, seed);
+    for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
+      var fib = hash(x, y, seed), cl = fget(F, size, x / size, y / size);
+      var lum = 0.8 + (fib - 0.5) * 0.2 + (cl - 0.5) * 0.08, i = (y * size + x) * 4;
+      d[i] = px8(255 * lum); d[i + 1] = px8(255 * lum * 0.985); d[i + 2] = px8(255 * lum * 0.95); d[i + 3] = 255;
+    }
+    return { w: size, h: size, data: d, tileMm: 600, kind: "carpet" };
+  }
+  /* culoarea de bază (multiplicator) și rugozitatea fiecărui tip de podea, în vizor */
+  var FLOOR_LOOK = {
+    herring:  { color: 0xa89272, rough: 0.46, clear: 0.22 },
+    straight: { color: 0xa89272, rough: 0.5,  clear: 0.18 },
+    tile:     { color: 0xf1ebe0, rough: 0.34, clear: 0.3 },
+    concrete: { color: 0xd9d4cb, rough: 0.55, clear: 0.1 },
+    carpet:   { color: 0xb9b0a0, rough: 0.97, clear: 0 }
+  };
+
   /* Travertin (v2, D-268): ca în clipurile Veo — benzi FINE, orizontale, paralele, de ton bej cald aproape uniform; contrast mic (~±5 % luminanță), nori tonali blânzi,
      pori mici, rari, alungiți pe orizontală, și foarte puține linii de venă subțiri. Fără valuri mari (v1 avea vene groase, ondulate ca lemnul).
      Câmpuri alungite pe orizontală (o singură celulă în u la cele fine): fiecare strat variază în v, nu în u. Albedo ~ #d4c6ad; periodic pe tile. */
@@ -236,21 +299,21 @@
 
   /* ------------------------------------------------------------------ pozițiile cheii față de limitele scenei */
   /* b = { cx, cy, cz, size } (m) → poziția luminii direcționale (m) */
-  function keyPosition(b) {
-    var k = LIGHT.keyDir;
-    return [b.cx + k[0] * b.size, b.cy + k[1] * b.size, b.cz + k[2] * b.size];
+  function keyPosition(b, side) {
+    var k = LIGHT.keyDir, sg = side === "right" ? -1 : 1;   /* D-269: fereastra poate fi și în dreapta */
+    return [b.cx + sg * k[0] * b.size, b.cy + k[1] * b.size, b.cz + k[2] * b.size];
   }
 
   /* poziția ferestrei (m): în stânga și puțin spre cameră, la înălțimea ochiului */
-  function windowPosition(b) {
-    var k = LIGHT.winDir;
-    return [b.cx + k[0] * b.size, b.cy + k[1] * b.size, b.cz + k[2] * b.size];
+  function windowPosition(b, side) {
+    var k = LIGHT.winDir, sg = side === "right" ? -1 : 1;
+    return [b.cx + sg * k[0] * b.size, b.cy + k[1] * b.size, b.cz + k[2] * b.size];
   }
 
   return {
     VERSION: VERSION, PALETTE: PALETTE, LIGHT: LIGHT, HB_K: HB_K, HB_M: HB_M, HB_CELL_MM: HB_CELL_MM,
     profile: profile, texSize: texSize, classify: classify, keyPosition: keyPosition, windowPosition: windowPosition,
-    floorHerringbone: floorHerringbone, travertine: travertine, plaster: plaster,
+    floorHerringbone: floorHerringbone, floorStraight: floorStraight, floorTile: floorTile, floorConcrete: floorConcrete, floorCarpet: floorCarpet, FLOOR_LOOK: FLOOR_LOOK, travertine: travertine, plaster: plaster,
     hash: hash, vnoise: vnoise, fbm: fbm, VISUALS: VISUALS
   };
 });

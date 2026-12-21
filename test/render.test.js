@@ -185,3 +185,28 @@ test("ledShelves: cheie în Constructor (7 limbi), flag în cameră, desen numai
   assert.ok(/out\[k\]\.rmLs=1/.test(html)); assert.ok(/ledShelvesOf\(P\)/.test(viewer));
   assert.ok(/ledShelves/.test(html.match(/const CFG_CARRY=[^\n]*/)[0]));
 });
+
+/* ===== D-269 (5.176.0): podele pentru ambient (p.look) ===== */
+test("podele noi (parchet drept, travertin în plăci, beton, mochetă): dimensiuni, opace, deterministe, tonuri în limite", () => {
+  const F = { floorStraight: [198, 24], floorTile: [200, 30], floorConcrete: [200, 14], floorCarpet: [205, 18] };
+  for (const [k, [m0, tol]] of Object.entries(F)) {
+    const a = E[k](128), b = E[k](128);
+    assert.equal(a.w, 128); assert.equal(a.data.length, 128 * 128 * 4); assert.ok(a.tileMm >= 600 && a.tileMm <= 1200, k);
+    assert.equal(sha(a), sha(b), k + " determinist");
+    for (let i = 3; i < a.data.length; i += 4) assert.equal(a.data[i], 255);
+    const mu = mean(a), lum = (mu[0] + mu[1] + mu[2]) / 3; assert.ok(Math.abs(lum - m0) < tol + 12, k + " luminanță " + lum.toFixed(0));
+  }
+  assert.notEqual(sha(E.floorStraight(128)), sha(E.floorHerringbone(128)));
+});
+test("podele: fiecare tip din ambient are aspect (FLOOR_LOOK) și aceleași nume ca în EBDecor", () => {
+  const DK = {}; DK.self = DK; vm.createContext(DK); vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "app", "ebanist-decor.js"), "utf8"), DK);
+  assert.equal(JSON.stringify(Object.keys(E.FLOOR_LOOK).sort()), JSON.stringify(DK.EBDecor.FLOORS.slice().sort()));
+  for (const v of Object.values(E.FLOOR_LOOK)) { assert.ok(v.color > 0 && v.rough >= 0.3 && v.rough <= 1 && v.clear >= 0 && v.clear <= 0.4); }
+});
+test("fereastra din dreapta oglindește cheia și fereastra (x), fără să atingă y și z", () => {
+  const b = { cx: 1, cy: 2, cz: 3, size: 4 };
+  const l = E.windowPosition(b), r = E.windowPosition(b, "right"), kl = E.keyPosition(b), kr = E.keyPosition(b, "right");
+  assert.equal(l[0] - 1, -(r[0] - 1)); assert.equal(l[1], r[1]); assert.equal(l[2], r[2]);
+  assert.equal(kl[0] - 1, -(kr[0] - 1)); assert.equal(kl[1], kr[1]);
+  assert.equal(JSON.stringify(E.windowPosition(b, "left")), JSON.stringify(l));
+});

@@ -2161,6 +2161,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
           <button class="vtb" id="btnHoles3d" data-ti="vtHoles" title="Fori"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="7" r="2.2"/><circle cx="7" cy="17" r="2.2"/><circle cx="17" cy="17" r="3.4"/></svg><span data-i="vtHoles">Fori</span></button>
           <button class="vtb" id="btnLed3d" data-ti="vtLed" title="Lumină LED" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16"/><path d="M6 12l-1.5 3M12 12v4M18 12l1.5 3"/></svg></button>
           <button class="vtb" id="btnWarm3d" data-ti="vtWarm" title="Luce calda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></button>
+          <button class="vtb" id="btnDecor3d" data-ti="dcBtn" title="Decor" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v3l-3 4v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9l-3-4V3"/></svg></button>
           <button class="vtb" id="btnRender3d" data-ti="vtRenderT" title="Render"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/><path d="M12 4v-1M17.5 6l.8-.8M6.5 6l-.8-.8"/></svg><span data-i="vtRender">Render</span></button>
           <button class="vtb" id="btnAsm3d" data-ti="vtAsm" title="Montaj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg></button>
           <button class="vtb" id="btnRec3d" data-ti="vtRec" title="Video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></button>
@@ -3068,6 +3069,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
         <button class="vtb" data-cmview="iso"><span data-i="cmIso">3/4</span></button>
         <button class="vtb" id="cmAsm"><span data-i="cmAsm">Montaj</span></button>
         <button class="vtb" id="cmRoom" hidden><span id="cmRoomLbl"></span></button>
+        <button class="vtb" id="cmRender" hidden aria-pressed="false"><span data-i="lkRenderBtn">Render</span></button>
       </div>
     </div>
     <div class="cm-panel" id="cmPanel"></div>
@@ -3912,6 +3914,10 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-glassshelf.js"></script>
 <script src="./ebanist-defects-i18n.js"></script>
 <script src="./ebanist-defects.js"></script>
+<!-- D-269: decor și ambient (p.decor, p.look): modul pur + texte + panou. Numai desen; nu intră în distinctă, deviz sau piese. -->
+<script src="./ebanist-decor.js"></script>
+<script src="./ebanist-decor-i18n.js"></script>
+<script src="./ebanist-decor-ui.js"></script>
 <script src="./ebanist-csv-i18n.js"></script>
 <script src="./ebanist-csv.js"></script>
 <script src="./ebanist-sheet.js"></script>
@@ -5455,7 +5461,8 @@ if(typeof PHOTOAI_I18N!=="undefined") for(const L of Object.keys(PHOTOAI_I18N)) 
 if(typeof SLOPE_I18N!=="undefined") for(const L of Object.keys(SLOPE_I18N)) Object.assign(I18N[L],SLOPE_I18N[L]);   // D-224: calculator de pante
 if(typeof TRANSPORT_I18N!=="undefined") for(const L of Object.keys(TRANSPORT_I18N)) Object.assign(I18N[L],TRANSPORT_I18N[L]);   // D-237: transport și acces
 if(typeof SAW_I18N!=="undefined") for(const L of Object.keys(SAW_I18N)) Object.assign(I18N[L],SAW_I18N[L]);   // D-232: «La circular»
-if(typeof DEFECTS_I18N!=="undefined") for(const L of Object.keys(DEFECTS_I18N)) Object.assign(I18N[L],DEFECTS_I18N[L]);   // D-233: zone de defect pe coală
+if(typeof DEFECTS_I18N!=="undefined") for(const L of Object.keys(DEFECTS_I18N)) Object.assign(I18N[L],DEFECTS_I18N[L]);
+if(typeof DECOR_I18N!=="undefined") for(const L of Object.keys(DECOR_I18N)) Object.assign(I18N[L],DECOR_I18N[L]);   // D-269: decor și ambient   // D-233: zone de defect pe coală
 if(typeof CSV_I18N!=="undefined") for(const L of Object.keys(CSV_I18N)) Object.assign(I18N[L],CSV_I18N[L]);   // D-234: import CSV/TSV
 /* U.17 — textele unităților de colț / scoase / mecanisme: în ebanist-corner-i18n.js (7 limbi), aici doar se adaugă în I18N */
 if(typeof CORNER_I18N==="object") Object.keys(I18N).forEach(l=>Object.assign(I18N[l],CORNER_I18N[l]||CORNER_I18N.it));
@@ -12516,12 +12523,13 @@ function asmDraw(){
       window.GL3D.set({mode:"real",hw:false,holes:false,dims:false,edges:false,open:false,explode:0});
     }
     const RL=roomLayout(), floor=RL.frames.map(f=>{ const q=toRoom(f,0,0,0); return [q.x,q.y]; });
-    window.GL3D.render(cfg,{boxes:bx,room:{floor,tone:(proj()||{}).floorTone},leds:roomLeds()});
+    window.GL3D.render(cfg,Object.assign({boxes:bx,room:{floor,tone:lookTone(proj())},leds:roomLeds()},gl3dExtras())); lookStyleApply(proj());
   } else render3D($("svg3d"),cfg,ROOM_VIEW,{boxes:bx,real:true,solidFronts:true});
+  { const bd=$("btnDecor3d"); if(bd) bd.hidden=!gl3dOn(); }
   return true;
 }
 function asmLeave(){
-  if(!ASM_ON) return; ASM_ON=false;
+  if(!ASM_ON) return; ASM_ON=false; { const bd=$("btnDecor3d"); if(bd) bd.hidden=true; try{ EBDecorUI.close(); }catch(e){} }
   if(window.GL3D&&window.GL3D.leaveRoom) window.GL3D.leaveRoom();
   if(asmSaved){ Object.assign(VIEW,asmSaved.view); window.GL3D.set(Object.assign({},asmSaved.st,{sel:null,iso:false})); asmSaved=null; }
 }
@@ -13182,9 +13190,8 @@ function studioInit(){
   $("btnLed3d").addEventListener("click",()=>{ if(!gl3dOn())return; window.GL3D.set({ledOn:!window.GL3D.state.ledOn}); studioSync(); });
   $("btnWarm3d").addEventListener("click",()=>{ if(!gl3dOn())return; window.GL3D.set({warm:!window.GL3D.state.warm}); studioSync(); });
   /* «Render» (D-267): stil de randare, nu geometrie; previzualizarea pe ecran e gratuită (D-55). Pe dispozitive slabe: simplificat sau deloc */
-  $("btnRender3d").addEventListener("click",()=>{ if(!gl3dOn())return; const G=window.GL3D, on=!G.state.render;
-    if(on){ const pf=G.renderProfile(); if(pf==="off"){ toast(t("vtRenderOff")); return; } if(pf==="lite") toast(t("vtRenderLite")); }
-    G.set({render:on}); if(on&&!G.state.render) toast(t("vtRenderOff")); studioSync(); });
+  $("btnRender3d").addEventListener("click",()=>{ if(!gl3dOn())return; lookRender(!window.GL3D.state.render); });
+  $("btnDecor3d").addEventListener("click",()=>{ if(EBDecorUI.isOpen()) EBDecorUI.close(); else EBDecorUI.open("decor"); });
   window.addEventListener("gl3d-render-off",e=>{ if(e.detail&&e.detail.reason==="slow") toast(t("vtRenderSlow")); studioSync(); });
   /* montajul animat (gratuit: se vede pe ecran) și video-ul lui (Pro: e un export) */
   $("btnAsm3d").addEventListener("click",async()=>{ if(!gl3dOn())return;
@@ -13549,7 +13556,7 @@ function cmRoomRender(){
     roomOpen=CM.open?1:0; roomSel=null;
     const bx=roomBoxes(); if(!bx||!bx.length) return null;
     const RL=roomLayout(), floor=RL.frames.map(f=>{ const q=toRoom(f,0,0,0); return [q.x,q.y]; });
-    return {boxes:bx,floor,tone:p.floorTone,leds:roomLeds(),n:RL.mods.length};
+    return {boxes:bx,floor,tone:lookTone(p),leds:roomLeds(),n:RL.mods.length};
   }catch(e){ console.warn(e); return null; }
   finally{ p.configs=cf0; p.survey=sv0; p.layout=lay0; roomOpen=ro0; roomSel=rs0; }
 }
@@ -13557,13 +13564,14 @@ function cmDraw(){
   const cfg=CM.cur?cmCfg(CM.cur):null; if(!cfg) return;
   if(gl3dOn()&&CM.scene==="room"){
     const R=cmRoomRender();
-    if(R){ window.GL3D.set({open:false}); window.GL3D.render({matBody:cfg.matBody,matFront:cfg.matFront},{boxes:R.boxes,room:{floor:R.floor,tone:R.tone},leds:R.leds}); return; }
+    if(R){ window.GL3D.set({open:false}); window.GL3D.render({matBody:cfg.matBody,matFront:cfg.matFront},Object.assign({boxes:R.boxes,room:{floor:R.floor,tone:R.tone},leds:R.leds},gl3dExtras(CM.p))); lookStyleApply(CM.p); return; }
     CM.scene="body"; cmSceneUi();
   }
-  if(gl3dOn()){ window.GL3D.render(cfg,{explode:0}); window.GL3D.set({open:CM.open}); }
+  if(gl3dOn()){ window.GL3D.render(cfg,{explode:0}); window.GL3D.set({open:CM.open}); lookStyleApply(CM.p); }
   else render3D($("cmSvg"),cfg,null,{});
 }
 function cmSceneUi(){
+  { const rb=$("cmRender"); if(rb){ rb.hidden=!gl3dOn(); const on=!!(gl3dOn()&&window.GL3D.state.render); rb.classList.toggle("on",on); rb.setAttribute("aria-pressed",on?"true":"false"); } }
   const b=$("cmRoom"); if(!b) return;
   b.hidden=!gl3dOn()||!CM.mods.length;
   const sh=$("cmShare"); if(sh){ sh.hidden=!gl3dOn()||!CM.mods.length||!CM.price; const l=ts("prSend"); sh.title=l; sh.setAttribute("aria-label",l); }
@@ -13777,7 +13785,7 @@ async function cmSendCard(){
   try{ await document.fonts.ready; }catch(e){}
   const P=CM.price, order=[CM.cur].concat(CM.mods.filter(n=>n!==CM.cur)).slice(0,4), caps=[];
   for(const n of order){ const c=cmCfg(n); if(!c) continue;
-    const r=window.GL3D.capture(c,{w:900,h:900,yaw:.62,pitch:.3,edges:false,warm:true}); if(r&&r.img) caps.push(await cmLoad(r.img)); }
+    const r=window.GL3D.capture(c,Object.assign({w:900,h:900,yaw:.62,pitch:.3,edges:false,warm:true},CM.p&&CM.p.look&&CM.p.look.render?{style:"render"}:{})); if(r&&r.img) caps.push(await cmLoad(r.img)); }
   cmDraw();                                               // capture() lasă scena pe ultimul corp: se reface
   const allRows=cmRows(P), rows=allRows.slice(0,6), more=allRows.length-rows.length, W=1080, M=60, cols=caps.length>1?2:1, cell=cols===2?(W-2*M-24)/2:W-2*M, ch=cols===2?cell:Math.round(cell*0.72);
   const imgRows=Math.max(1,Math.ceil(caps.length/cols)), imgH=imgRows*ch+(imgRows-1)*24;
@@ -13948,6 +13956,7 @@ function clientInit(){
     if(CM.on&&CM.spin) window.GL3D.spin(true); });
   $("cmShare").addEventListener("click",cmSend);
   $("cmRoom").addEventListener("click",()=>{ CM.scene=CM.scene==="room"?"body":"room"; cmSceneUi(); cmDraw(); });
+  $("cmRender").addEventListener("click",()=>{ lookRender(!window.GL3D.state.render); $("cmRender").setAttribute("aria-pressed",window.GL3D.state.render?"true":"false"); });
   $("cmSpin").addEventListener("click",()=>{ CM.spin=!CM.spin; $("cmSpin").classList.toggle("on",CM.spin); if(gl3dOn()) window.GL3D.spin(CM.spin); });
   document.querySelectorAll("[data-cmview]").forEach(b=>b.addEventListener("click",()=>{ CM.spin=false; $("cmSpin").classList.remove("on");
     if(gl3dOn()){ window.GL3D.spin(false); window.GL3D.view(b.dataset.cmview); } else cmDraw(); }));
@@ -19967,16 +19976,74 @@ function renderRoomChips(){
   const el=$("room3dChips"); if(!el) return;
   const RL=roomLayout(); const names=RL?RL.mods.map(m=>m.name):[];
   /* deschide toate ușile și sertarele direct din vizorul 3D al camerei (D-183), nu numai din butonul de la releveu */
-  const openChip=names.length?`<button class="chip sm${roomOpen?" on":""}" data-ro="1">${esc(ts("room3dOpenAll"))}</button>`:"";
+  const gl=gl3dOn()&&names.length, rOn=gl&&window.GL3D.state.render;
+  const openChip=(names.length?`<button class="chip sm${roomOpen?" on":""}" data-ro="1">${esc(ts("room3dOpenAll"))}</button>`:"")
+    +(gl?`<button class="chip sm${rOn?" on":""}" data-rrender="1" aria-pressed="${rOn?"true":"false"}">${esc(t("lkRenderBtn"))}</button><button class="chip sm" data-rdecor="1">${esc(t("dcBtn"))}</button>`:"");
+  const wireX=()=>{ const r=el.querySelector("[data-rrender]"), d=el.querySelector("[data-rdecor]");
+    if(r) r.addEventListener("click",()=>{ lookRender(!window.GL3D.state.render); renderRoomChips(); });
+    if(d) d.addEventListener("click",()=>{ if(EBDecorUI.isOpen()) EBDecorUI.close(); else EBDecorUI.open("decor"); }); };
   const wireOpen=()=>{ const b=el.querySelector("[data-ro]"); if(!b) return; b.addEventListener("click",()=>{
     roomOpen=roomOpen?0:1; const o=$("btnRoomOpen"); if(o) o.classList.toggle("on",!!roomOpen); renderPlan(); drawRoom3D(); }); };
-  if(names.length<2){ el.innerHTML=openChip; wireOpen(); return; }
+  if(names.length<2){ el.innerHTML=openChip; wireOpen(); wireX(); return; }
   if(roomSel&&roomSel!=="__filler"&&names.indexOf(roomSel)<0) roomSel=null;
   el.innerHTML=openChip+[["",ts("room3dAll")]].concat(names.map(n=>[n,n]),[["__filler",ts("room3dFillers")]])
     .map(([v,l])=>`<button class="chip sm${(roomSel||"")===v?" on":""}" data-rs="${esc(v)}">${esc(l)}</button>`).join("");
   el.querySelectorAll("[data-rs]").forEach(b=>b.addEventListener("click",()=>{ roomSel=b.dataset.rs||null; drawRoom3D(); }));
-  wireOpen();
+  wireOpen(); wireX();
 }
+/* ===== D-269: decor și ambient (p.decor, p.look). Numai desen; fără piese, fără distinctă, fără geometrie. ===== */
+/* tonul podelei: cel din ambient dacă e ales, altfel cel de dinainte (p.floorTone) */
+function lookTone(p){ return p?p.floorTone:undefined; }
+/* ce primește vizorul din proiect: obiectele de decor (cu selecția panoului) și ambientul; un proiect fără ele nu trimite nimic */
+function gl3dExtras(p){
+  p=p||proj(); const o={}; if(!p||!window.EBDecor) return o;
+  if(Array.isArray(p.decor)&&p.decor.length){ o.decor=p.decor; const sl=window.EBDecorUI&&EBDecorUI.selection(); if(sl&&sl.length) o.decorSel=sl; }
+  if(p.look) o.look=p.look;
+  return o;
+}
+/* stilul Render ales pentru proiect: se aplică la intrarea în vizor numai dacă proiectul are alegerea scrisă */
+function lookStyleApply(p){
+  try{ if(!gl3dOn()||!p||!p.look||typeof p.look.render!=="boolean") return; const G=window.GL3D;
+    if(!!G.state.render===p.look.render) return;
+    if(p.look.render&&G.renderProfile()==="off") return;
+    G.set({render:p.look.render}); studioSync(); }catch(e){}
+}
+function lookRenderSave(on){
+  const p=proj(); if(!p||!window.EBDecor) return;
+  p.look=window.EBDecor.sanitizeLook(Object.assign({},p.look||window.EBDecor.defaultLook(),{render:!!on})); persist();
+}
+/* un singur loc pentru pornirea/oprirea stilului Render (butonul din bara 3D, panoul Decor, modul Client) și pentru ținerea alegerii în proiect */
+function lookRender(on){
+  if(!gl3dOn()) return; const G=window.GL3D;
+  if(on){ const pf=G.renderProfile(); if(pf==="off"){ toast(t("vtRenderOff")); return; } if(pf==="lite") toast(t("vtRenderLite")); }
+  G.set({render:on}); if(on&&!G.state.render){ toast(t("vtRenderOff")); return; }
+  lookRenderSave(!!G.state.render); studioSync();
+  try{ const b=$("cmRender"); if(b) b.classList.toggle("on",!!G.state.render); }catch(e){}
+  try{ EBDecorUI.refresh(); }catch(e){}
+}
+function decorSurfaces(){
+  const bx=roomBoxes(); if(!bx||!bx.length) return [];
+  const RL=roomLayout(); const floor=RL.frames.map(f=>{ const q=toRoom(f,0,0,0); return [q.x,q.y]; });
+  return window.EBDecor.surfacesFromBoxes(bx,floor);
+}
+function shelfMods(){
+  const RL=roomLayout(), out=[]; if(!RL) return out;
+  RL.mods.forEach(m=>{ try{ if(buildModule(m.cfg).boxes.some(b=>b.role==="ripiano")) out.push(m.name); }catch(e){} });
+  return out;
+}
+function gl3dRedrawRoom(){
+  if(typeof CM!=="undefined"&&CM.on){ cmDraw(); return; }
+  if(ROOM_GL) drawRoom3D(); else if(ASM_ON) asmDraw();
+}
+if(window.EBDecorUI&&window.EBDecor) EBDecorUI.init({
+  t:k=>t(k), esc:esc, proj:proj, persist:()=>persist(), toast:toast,
+  surfaces:decorSurfaces,
+  glDecor:(l,s)=>{ if(gl3dOn()) window.GL3D.decor(l,s); },
+  glLook:l=>{ if(gl3dOn()) window.GL3D.look(l); },
+  setRender:lookRender, renderOn:()=>!!(gl3dOn()&&window.GL3D.state.render),
+  shelf:()=>{ const p=proj(), ns=shelfMods(); return {n:ns.length,on:ns.filter(n=>p&&p.configs&&p.configs[n]&&p.configs[n].ledShelves).length}; },
+  setShelfLed:on=>{ const p=proj(); if(!p||!p.configs) return; shelfMods().forEach(n=>{ const c=p.configs[n]; if(!c) return; if(on) c.ledShelves=1; else delete c.ledShelves; }); persist(); gl3dRedrawRoom(); }
+});
 /* benzile LED ale corpurilor din cameră, în coordonatele camerei (pentru GL3D.render, opts.leds): capătul A, capătul B, înălțimea, fața corpului (n), senzor pe ușă */
 function roomLeds(){
   const RL=roomLayout(), p=proj(), out=[]; if(!RL||!p) return out;
@@ -21384,6 +21451,7 @@ function roomGLAttach(){
 }
 function roomGLDetach(){
   if(!ROOM_GL) return;
+  try{ EBDecorUI.close(); }catch(e){}
   ROOM_GL=false;
   $("vp3d").insertBefore($("gl3d"),$("vp3d").firstChild);
   $("room3dGL").style.display="none"; $("svgRoom3D").style.display="block";
@@ -21400,7 +21468,7 @@ function drawRoom3D(){
   const RL=roomLayout();
   if(roomGLAttach()){
     const floor=RL.frames.map(f=>{ const q=toRoom(f,0,0,0); return [q.x,q.y]; });
-    window.GL3D.render(cfg,{boxes:bx,room:{floor,tone:(proj()||{}).floorTone},leds:roomLeds()});
+    window.GL3D.render(cfg,Object.assign({boxes:bx,room:{floor,tone:lookTone(proj())},leds:roomLeds()},gl3dExtras())); lookStyleApply(proj());
   } else {
     el.style.display="block"; $("room3dGL").style.display="none";
     render3D(el,cfg,ROOM_VIEW,{boxes:bx,real:true,solidFronts:true});
@@ -24424,12 +24492,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.175.0"; /* APP_VER-MARKER */
+const APP_VER="5.176.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v387";
+const SW_CACHE="ebanist-v388";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

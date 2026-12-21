@@ -20,7 +20,16 @@ module.exports = function () {
   const LED_PLINTH = [{ on: "plinth" }];
   const TIPON = { pushd: "blum_tipon_lbx_70" };
   const FL = { flute: 1, fluteW: 4, fluteP: 22 };
+
+  /* D-269: decorul din clipul H: consola cu vază, bol și plantă, nișa travertin. Doar desen. */
+  const DC = (id, t, c, x, y, z, o) => Object.assign({ id, t, c, x, y, z, r: 0, s: 1, on: y === 0 ? "floor" : y === 845 ? "top" : "shelf", sn: 1 }, o || {});
+  const decor = [
+    DC("d1", "ceramic", "olive", 2100, 845, 470), DC("d2", "bowl", "charcoal", 2520, 845, 470),
+    DC("d3", "branch", "sage", 2830, 845, 460, { s: 0.8 }),
+    DC("d4", "ceramic", "stone", 2150, 1280, 170), DC("d5", "bowl", "sand", 2600, 1280, 170)
+  ];
   return {
+    decor,
     id: "hol-calma", names: { ro: "Hol de intrare — Calma Materica", it: "Ingresso — Calma Materica", en: "Entrance hall — Calma Materica" },
     name: "Hol Calma Materica",
     survey: { walls: [{ id: "w1", len: 4200, angle: 90, bow: null }, { id: "w2", len: 3000, angle: 90, bow: null }, { id: "w3", len: 4200, angle: 90, bow: null }, { id: "w4", len: 3000, angle: 90, bow: null }], heights: [2800, 2800, 2800, 2800], obstacles: [] },
