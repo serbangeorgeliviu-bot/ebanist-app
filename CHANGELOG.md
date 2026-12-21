@@ -3,6 +3,19 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.172.0 — 21 decembrie 2026
+
+**Peretele media din living = peretele media din Ebanist, D-265.** Clipurile episodului 2 arată un panou de travertin cu televizor pe perete și un șemineu pe bioetanol într-o nișă; ele nu existau în aplicație. Acum există, opționale (fără câmpurile noi distinta e cea de dinainte, amprentă în `media.test.js`).
+- `ebanist-media.js` (pur, `EBMedia`): `tv` (diagonală 32–86 inch, 16:9, centrat, `tvY` de la fața de jos a corpului, implicit 600) și `fireplace` (+ `fireW` 600–2000, implicit 1300; `fireH` 200–600, implicit 330): nișa e golul lăsat între fronturile unui corp `standard` cu cote absolute (D-56); în ea se pun căptușeala de bronz (3 plăci), arzătorul și flacăra. Rânduri-accesoriu «Televisore a muro», «Caminetto a bioetanolo», «Rivestimento nicchia camino» cu `est:1`, fără găuri, `verificat:false`; ce nu are loc = avertisment `mediaUnsupported` (`range`, `overlap`, `nofront`, `noback`, `blocked`, `shallow`), nu piesă mutată. Televizorul e decor de proiectare; arzătorul și distanțele de siguranță se verifică cu aparatul real.
+- Constructor: 5 câmpuri (televizor, înălțime TV, șemineu, lățime și înălțime nișă), 15 chei I18N în 7 limbi, `EL_I18N`/`ACC_I18N`, schema AI. Intrare în Noutăți în 7 limbi.
+- `viewer3d.js`: materiale noi `__tv` (sticlă neagră) și `__flame` (emisivă, schematic); căptușeala în bronz.
+- Catalog: mâner profil îngropat bronz închis 300 mm (`gen_edgerec300_bronze`, finisaj `__bronzedk`, est), cel din clipul A. Materiale noi, culori eșantionate din cadrele clipului A (est): `gen_noce_scuro_18` (#5F4331), `gen_sand_greige_18` (#B3A894), `gen_travertino_pannello_18` (#CBBBA0, grană piatră) și blatul `blat_travertin_warm_45` (#D8CEBC, 45 mm).
+- `reveal` 10–40 mm (EBMedia): bandă închisă pe muchia de sus a fronturilor de sus (rostul întunecat de sub blat din clipul C), fără rând în distinctă; `nofront`/`range` = avertisment.
+- Specificația `living-calma` refăcută după clipurile Veo: peretele media are 5300 mm (dulap 1000 + bibliotecă 700 + panou 1900 + bibliotecă 700 + dulap 1000), baza 6 × 883, blat travertin 45 mm, LED sub bază, mâner bronz pe dulapurile înalte, panoul de travertin cu nișă și TV de 58". Neacoperit: halou luminos în spatele panoului, LED sub fiecare raft în biblioteci (modelul are o bandă sub tavan), venele travertinului ca textură în 3D, parchetul în spic și pereții camerei. Clipul B contrazice clipul A (dulapul stâng până în pardoseală); modelul urmează A + C.
+- Teste: `test/media.test.js`.
+
+---
+
 ## 5.171.1 — 21 decembrie 2026
 
 Textele de ajutor de la «Detalii de hol» și «Rigaturi pe ușă» nu mai citează în română/engleză/franceză/germană/poloneză/spaniolă numele italienești ale rândurilor din distinctă («Gancio appendiabiti», «Rigatura anta»), ci numele tradus din fiecare limbă. Italiana rămâne neschimbată.

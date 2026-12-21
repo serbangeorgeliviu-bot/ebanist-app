@@ -2,7 +2,9 @@
  * regenerat cu `node social/lux/lux-build.cjs hol-calma`; vid-lux/ e ignorat de git):
  *   builder — Constructor, modulul H04 Coat cabinet: câmpul «Door flutes (milled)» Fără → Cu rigaturi, pasul 30 → 60; 3D-ul întreg se reface live
  *   part    — Piese: lista de tăiere derulată până la «Door push» (H01b) → butonul «Holes» → foaia piesei cu găurile
- * Folosire: node social/house/render/app-scenes.cjs <16x9|9x16> [builder,part] [outDir]
+ *   base    — (EP02, living-calma) Constructor, modulul B03 Base 3: «Drawer-front flutes» Fără → Cu rigaturi pe sertare, pasul 22 → 44; 3D-ul întreg se reface live
+ *   explode — (EP02, living-calma) Constructor, L01 Bookcase left: butonul «Exploded view» din bara viewer-ului, piesele se desfac
+ * Folosire: node social/house/render/app-scenes.cjs <16x9|9x16> [builder,part,base,explode] [outDir]
  * Format 16:9: viewport 1440×705 (aranjamentul de PC cu 3 coloane), deviceScaleFactor 4/3 → exact 1920×940 pixeli nativi (fără redimensionare).
  * Format 9:16: viewport de telefon 430×690, DSF 1080/430 → 1080×1733 pixeli nativi (UI real de telefon, nu desktop micșorat).
  * Sub cadru rămâne loc pentru banda de text (compose-ep01.cjs o adaugă; textul nu acoperă niciodată UI-ul).
@@ -13,7 +15,8 @@ const L = require("./app-lib.cjs");
 const fmt = process.argv[2] || "16x9", which = (process.argv[3] || "builder,part").split(","), OUT = path.resolve(process.argv[4] || path.join(L.ROOT, "vid-house", "app"));
 fs.mkdirSync(OUT, { recursive: true });
 const P = fmt === "9x16" ? { w: 430, h: 690, dpr: 1080 / 430, W: 1080, H: 1732, cur: 17 } : { w: 1440, h: 705, dpr: 4 / 3, W: 1920, H: 940, cur: 26 };
-const DURS = { builder: 4.6, part: 4.2 };
+const DURS = { builder: 4.6, part: 4.2, base: 4.6, explode: 4.2 };
+const SCENE_PROJ = { builder: "hol-calma", part: "hol-calma", base: "living-calma", explode: "living-calma" };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 let RUN0 = 0n; const TAPS = [];   /* momentele atingerilor (s de la începutul înregistrării) pentru sunetul de clic */
 
@@ -42,7 +45,49 @@ async function tap(pg, x, y, ms = 600) {
 const center = async (pg, sel) => { const b = await pg.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, sel); if (!b) throw new Error("lipsește " + sel); return b; };
 const smoothScroll = async (pg, y, ms) => { await pg.evaluate(([y, ms]) => new Promise(res => { const s = scrollY, t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; scrollTo(0, s + (y - s) * e); k < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); }), [y, ms]); };
 
+/* aranjarea Constructorului pentru o scenă cu un câmp de formular: viewer-ul 3D întreg, grupul deschis, câmpul adus sub viewer (telefon) sau în vârful formularului (PC) */
+async function layoutBuilder(pg, module, rowId) {
+  await pg.evaluate(m => { openBuilder(m); GL3D.set({ dims: false }); }, module); await wait(2600);
+  await pg.evaluate(() => { const g = document.getElementById("grpFr"); if (g) g.open = true; GL3D.resize(); }); await wait(500);
+  if (fmt === "9x16") {
+    await pg.addStyleTag({ content: "#bldView{position:sticky;top:60px;z-index:30}#vp3d.vp{height:225px!important;min-height:0!important}#bldView .chips,#bldView #buildAsm{display:none!important}" });
+    await pg.evaluate(() => { GL3D.resize(); }); await wait(600);
+    for (let k = 0; k < 4; k++) { await pg.evaluate(id => { const r = document.getElementById(id), vb = document.getElementById("bldView").getBoundingClientRect().bottom; document.documentElement.style.scrollBehavior = "auto"; window.scrollTo(0, scrollY + r.getBoundingClientRect().top - (vb + 14)); }, rowId); await wait(450); }
+  } else {
+    await pg.evaluate(id => {
+      const r = document.getElementById(id), f = r.closest(".bld-form"); const fr = f.getBoundingClientRect(), rr = r.getBoundingClientRect(); f.scrollTop += rr.top - fr.top - 50;
+      scrollTo(0, scrollY + document.querySelector(".bld-steps").getBoundingClientRect().top - 66);
+    }, rowId); await wait(1000);
+  }
+}
+const setVal = (pg, id, v) => pg.evaluate(([id, v]) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); }, [id, v]);
+
 const SCENES = {
+  /* EP02: B03 Base 3 — «Drawer-front flutes»: None → With flutes on drawers, Pitch 22 → 44 */
+  async base(pg) {
+    await layoutBuilder(pg, "B03 Base 3", "rowFlute");
+    await setVal(pg, "bFluteDrw", ""); await wait(900);
+    await cursorInit(pg);
+    return async () => {
+      const [sx, sy] = await center(pg, "#bFluteDrw"); if (process.env.DBG) { console.log("sel", sx, sy); await pg.screenshot({ path: process.env.DBG }); }
+      await moveTo(pg, sx + 80, sy + 120, 1); await wait(200);
+      await tap(pg, sx, sy, 650); await setVal(pg, "bFluteDrw", "1"); await wait(900);
+      const [qx, qy] = await center(pg, "#bFluteP");
+      await tap(pg, qx, qy, 650); await pg.evaluate(() => { const e = document.getElementById("bFluteP"); e.focus({ preventScroll: true }); e.value = ""; }); await pg.keyboard.type("44", { delay: 110 }); await pg.evaluate(() => document.activeElement.blur()); await wait(800);
+      await wait(700);
+    };
+  },
+  /* EP02: L01 Bookcase left — butonul «Exploded view» al viewer-ului */
+  async explode(pg) {
+    await layoutBuilder(pg, "L01 Bookcase left", "rowFlute");
+    await pg.evaluate(() => { document.getElementById("vp3d").scrollIntoView({ block: "nearest" }); }); await wait(300);
+    await cursorInit(pg);
+    return async () => {
+      const [sx, sy] = await center(pg, "#btnExplode"); if (process.env.DBG) { console.log("sel", sx, sy); await pg.screenshot({ path: process.env.DBG }); }
+      await moveTo(pg, sx - 120, sy + 120, 1); await wait(300);
+      await tap(pg, sx, sy, 700); await wait(2600);
+    };
+  },
   /* Constructor: H04 Coat cabinet (3D-ul întreg), grupul «Fronts and support» deschis; Door flutes: None → With flutes, Pitch 30 → 60 */
   async builder(pg) {
     await pg.evaluate(() => { openBuilder("H04 Coat cabinet"); GL3D.set({ dims: false }); }); await wait(2600);
@@ -89,7 +134,7 @@ const SCENES = {
 (async () => {
   for (const name of which) {
     const A = await L.open({ w: P.w, h: P.h, dpr: P.dpr }); const pg = A.pg;
-    await L.loadHall(pg);
+    await L.loadProject(pg, SCENE_PROJ[name] || "hol-calma");
     const run = await SCENES[name](pg);
     await wait(500);
     const rec = await recorder(A.ctx, pg);

@@ -433,6 +433,41 @@
    },
    "texture": "solid",
    "fonte": "fișa Set08 hol (travertin honed 45 mm, #EAE4DA); formatul plăcii e estimare"
+  },
+  {
+   "id": "blat_travertin_warm_45",
+   "nome": "Top travertino honed 45 mm, tono caldo (rif. clip)",
+   "nome_i18n": {
+    "it": "Top travertino honed 45 mm, tono caldo (rif. clip)",
+    "ro": "Blat travertin honed 45 mm, ton cald (ref. clip)",
+    "en": "Honed travertine worktop 45 mm, warm tone (clip ref.)",
+    "fr": "Plan travertin adouci 45 mm, ton chaud (réf. clip)",
+    "de": "Arbeitsplatte Travertin geschliffen 45 mm, warmer Ton (Clip-Ref.)",
+    "pl": "Blat z trawertynu szlifowanego 45 mm, ciepły odcień (ref. klipu)",
+    "es": "Encimera de travertino pulido mate 45 mm, tono cálido (ref. clip)"
+   },
+   "codice": null,
+   "fornitore": "—",
+   "spessore": 45,
+   "famiglia": "pietra",
+   "finitura": "melaminico",
+   "colore_hex": "#D8CEBC",
+   "colore_verificato": false,
+   "texture_url": null,
+   "bordo_abs": {
+    "disponibile": false,
+    "spessori": [],
+    "codice": null
+   },
+   "prezzo_mq": null,
+   "attivo": true,
+   "formato": {
+    "L": 3000,
+    "l": 1400
+   },
+   "fonte": "eșantionat din cadrul A al clipului Veo EP02 (21.12.2026), culoare estimată; de confruntat cu mostra reală",
+   "grana": "stone",
+   "texture": "solid"
   }
  ]
 }
