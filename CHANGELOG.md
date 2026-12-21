@@ -3,6 +3,16 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.164.1 — 22 decembrie 2026
+
+**Linkuri cu sursă în ce iese din aplicație (D-262).**
+- **Filigranul documentelor gratuite** e acum un link real: «ebanist.com — versiune gratuită» deschide `ebanist.com` cu `utm_source=doc`, deci rămâne apăsabil în PDF-ul salvat din browser. Textul tipărit nu se schimbă.
+- **JPG-ul «În camera ta»** primește, numai în versiunea gratuită, o semnătură discretă «ebanist.com» în colțul din dreapta jos. Pro: imagine curată, ca până acum.
+- **Invitația la proiect partajat** adaugă pe rândul al doilea linkul de instalare (`ebanist.com/app/`, cu sursă), ca persoana invitată să poată deschide aplicația direct.
+- Pentru cei care deschid linkurile, sursa intră în pâlnia anonimă (`src`, D-262).
+
+---
+
 ## 5.164.0 — 22 decembrie 2026
 
 **Măsurare pentru creștere (D-262; fără schimbări vizibile pentru utilizator).** Pâlnia anonimă (D-104) primește trei evenimente noi, o singură dată pe dispozitiv: `first_project` (primul proiect creat, importat sau din CSV), `first_3d` (primul 3D afișat) și `first_doc` (primul document tipărit). `open` și acestea poartă acum `src`, categoria primei vizite, din `utm_source` (direct, tiktok, instagram, youtube, facebook, site, play, app, other), ținută minte la prima vizită; nu pleacă adresa, parametrii sau vreun id. Rezumatul serverului are `bySrc`. Butoanele site-ului către aplicație poartă `utm_source=site`.

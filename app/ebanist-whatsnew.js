@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.164.1", date: "2026-12-22", t: {
+      en: { title: "Links on what you share", items: ["In the free version, the camera JPG now carries a small ebanist.com mark, and the watermark on printed documents is a clickable link in the saved PDF. A project invitation now includes the link to open the app. Pro: clean images, as before."] },
+      ro: { title: "Linkuri pe ce trimiți", items: ["În versiunea gratuită, JPG-ul din cameră poartă o mică semnătură ebanist.com, iar filigranul documentelor e un link apăsabil în PDF-ul salvat. Invitația la un proiect include acum linkul de deschidere a aplicației. Pro: imagini curate, ca până acum."] },
+      it: { title: "Link su ciò che condividi", items: ["Nella versione gratuita il JPG della fotocamera porta una piccola firma ebanist.com e la filigrana dei documenti è un link cliccabile nel PDF salvato. L'invito a un progetto ora include il link per aprire l'app. Pro: immagini pulite, come prima."] },
+      fr: { title: "Des liens sur ce que vous partagez", items: ["Dans la version gratuite, le JPG de la caméra porte une petite signature ebanist.com et le filigrane des documents est un lien cliquable dans le PDF enregistré. L'invitation à un projet contient maintenant le lien pour ouvrir l'application. Pro : images propres, comme avant."] },
+      de: { title: "Links in dem, was du teilst", items: ["In der kostenlosen Version trägt das Kamera-JPG eine kleine Signatur ebanist.com, und das Wasserzeichen der Dokumente ist im gespeicherten PDF ein anklickbarer Link. Die Einladung zu einem Projekt enthält jetzt den Link zum Öffnen der App. Pro: saubere Bilder wie bisher."] },
+      es: { title: "Enlaces en lo que compartes", items: ["En la versión gratuita, el JPG de la cámara lleva una pequeña firma ebanist.com y la marca de agua de los documentos es un enlace pulsable en el PDF guardado. La invitación a un proyecto incluye ahora el enlace para abrir la app. Pro: imágenes limpias, como antes."] },
+      pl: { title: "Linki w tym, co udostępniasz", items: ["W wersji darmowej JPG z kamery ma małą sygnaturę ebanist.com, a znak wodny dokumentów jest klikalnym linkiem w zapisanym PDF. Zaproszenie do projektu zawiera teraz link do otwarcia aplikacji. Pro: czyste obrazy, jak dotąd."] }
+    } },
     { v: "5.163.0", date: "2026-12-21", t: {
       en: { title: "Sign in with Google or Apple", items: ["In Account you can now continue with Google or Apple, no password to remember. Same account, same projects: if you already had one with the same email, it is the same account. Email and password still work."] },
       ro: { title: "Conectare cu Google sau Apple", items: ["În Cont poți continua acum cu Google sau Apple, fără parolă de ținut minte. Același cont, aceleași proiecte: dacă aveai deja unul cu același email, e același cont. Emailul și parola merg în continuare."] },
