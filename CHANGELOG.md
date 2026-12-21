@@ -3,6 +3,17 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.163.0 — 21 decembrie 2026
+
+**Conectare cu Google și Apple (D-256).** În foaia Cont, deasupra emailului și parolei, apar «Continuă cu Google» și «Continuă cu Apple».
+- Butoanele se arată **numai pentru furnizorii activați în Supabase** (aplicația citește `/auth/v1/settings`): până se activează, nu se vede nimic nou, fără erori. Offline rămân emailul și parola.
+- Același email confirmat = același cont Supabase, deci aceleași proiecte; `/api/pro-account` leagă Pro după adresa confirmată, ca până acum. Apple cu «ascunde emailul» dă o adresă `privaterelay`: un mesaj o dată pe dispozitiv spune că Pro plătit pe site nu se leagă singur.
+- Android: WebView-ul nu poate arăta paginile Google (`disallowed_useragent`); linkul iese în browser (`shouldOverrideUrlLoading`, neschimbat) și întoarcerea pe `ebanist.com/app/` redeschide aplicația prin App Link. Nu cere `.aab` nou.
+- Modul nou `app/ebanist-auth.js` (pur, în service worker); texte în `AUTH_I18N`, 7 limbi; intrare în Noutăți.
+- Test: `node --test auth.test.js`.
+
+---
+
 ## 5.162.1 — 20 decembrie 2026
 
 **Contorul de feronerie nu mai numără proiectele demo (D-255).** Numai telemetrie, nimic nou pentru utilizator.
