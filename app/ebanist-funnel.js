@@ -20,6 +20,10 @@
                și codul articolului din catalog. O singură dată pe sesiune și articol.
                Nu pleacă: cantitatea, cotele, numele proiectului, articolele adăugate de om.
 
+     first_project / first_3d / first_doc   (D-260) prima dată pe dispozitiv: primul proiect
+               creat sau importat, primul 3D afișat, primul document tipărit. Poartă `src`.
+     open      poartă acum și `src` (direct, tiktok, instagram, youtube, facebook, site, play, app, other).
+
    Ce NU pleacă niciodată: IP, user agent, id de dispozitiv, e-mail,
    cheia de licență, numele proiectului, nicio cifră din proiect. Singurul
    lucru care leagă două evenimente e un id aleator de 8 caractere,
@@ -35,7 +39,10 @@
 (function (global) {
   "use strict";
 
-  var EVENTS = ["open", "pw_shown", "pw_buy", "pro_on", "rv_ask", "pw_unavail", "pw_fail", "hw_use", "doc_sample", "rv_btn"];
+  var EVENTS = ["open", "pw_shown", "pw_buy", "pro_on", "rv_ask", "pw_unavail", "pw_fail", "hw_use", "doc_sample", "rv_btn", "first_project", "first_3d", "first_doc"];
+  var SRCEV = ["open", "first_project", "first_3d", "first_doc"];   // evenimentele care poartă sursa (D-260)
+  var SRC = ["direct", "tiktok", "instagram", "youtube", "facebook", "site", "play", "app", "other"];   // sursa primei vizite: categorie, nu id
+  var SRC_KEY = "ebanist_src", ONCE_PREFIX = "ebanist_fx_";
   var WHY = ["projects", "pdf", "lab", "jpg", "doc", "offer", "client", "part", "nest", "export", "room", "photo", "saw", "plain"];
   var PLAT = ["play", "web"];
   var PLAN = ["monthly", "yearly", "founders"];
@@ -76,6 +83,7 @@
     if (name === "pw_unavail") rec.code = pick(CODE, x.code) || "empty";
     if (name === "pw_fail") rec.code = pick(FAILCODE, x.code) || "error";
     if (name === "pw_unavail" || name === "pw_fail") { var rc = rcOf(x.rc); if (rc) rec.rc = rc; }
+    if (SRCEV.indexOf(name) >= 0) rec.src = pick(SRC, x.src) || "direct";
     if (name === "hw_use") {
       var b = pick(BRAND, x.brand), f = typeof x.fam === "string" && SLUG.test(x.fam) ? x.fam : null, a = typeof x.art === "string" && SLUG.test(x.art) ? x.art : null;
       if (!b || !f || !a) return null;
@@ -116,9 +124,35 @@
     return false;
   }
 
+  /* D-260: de unde a venit omul la PRIMA vizită. Se citește `utm_source` din
+     adresă, se ține minte prima valoare (nu se rescrie), iar în evenimente
+     pleacă numai categoria din listă — nu adresa, nu parametrii, nu un id. */
+  function srcFrom(v) {
+    v = String(v == null ? "" : v).toLowerCase().replace(/[^a-z0-9_-]/g, "");
+    if (!v) return undefined;
+    if (v === "tiktok" || v === "tt") return "tiktok";
+    if (v === "instagram" || v === "ig") return "instagram";
+    if (v === "youtube" || v === "yt") return "youtube";
+    if (v === "facebook" || v === "fb") return "facebook";
+    if (v === "site" || v === "ebanist" || v === "web" || v === "blog") return "site";
+    if (v === "play" || v === "googleplay") return "play";
+    if (v === "app") return "app";
+    return "other";
+  }
+  function srcOf() {
+    var stored;
+    try { stored = pick(SRC, global.localStorage.getItem(SRC_KEY)); } catch (e) {}
+    if (stored) return stored;
+    var cur;
+    try { cur = srcFrom(new global.URLSearchParams(global.location.search).get("utm_source")); } catch (e) {}
+    if (cur) { try { global.localStorage.setItem(SRC_KEY, cur); } catch (e) {} return cur; }
+    return "direct";
+  }
+
   function send(name, extra) {
     if (off()) return false;
     var x = Object.assign({ plat: platform() }, extra || {});
+    if (SRCEV.indexOf(name) >= 0 && !x.src) x.src = srcOf();
     if (name === "pro_on" && !(x.why && x.plan)) {
       var last = recall();
       if (last) { x.why = x.why || last.why; x.plan = x.plan || last.plan; }
@@ -138,5 +172,16 @@
     } catch (e) { return false; }
   }
 
-  global.EBFunnel = { EVENTS: EVENTS, WHY: WHY, PLAT: PLAT, PLAN: PLAN, KIND: KIND, CODE: CODE, FAILCODE: FAILCODE, RC: RC, BRAND: BRAND, clean: clean, send: send };
+  /* O singură dată pe dispozitiv: steagul din localStorage e doar „făcut",
+     nu un identificator. Fără localStorage nu se trimite (n-am ști că a mai fost). */
+  function once(name) {
+    try {
+      if (global.localStorage.getItem(ONCE_PREFIX + name)) return false;
+      if (!send(name)) return false;
+      global.localStorage.setItem(ONCE_PREFIX + name, "1");
+      return true;
+    } catch (e) { return false; }
+  }
+
+  global.EBFunnel = { SRC: SRC, srcFrom: srcFrom, once: once, EVENTS: EVENTS, WHY: WHY, PLAT: PLAT, PLAN: PLAN, KIND: KIND, CODE: CODE, FAILCODE: FAILCODE, RC: RC, BRAND: BRAND, clean: clean, send: send };
 })(typeof globalThis !== "undefined" ? globalThis : this);
