@@ -28,6 +28,12 @@ export const pickTracks = (tracks) => (tracks || []).flatMap((t) => (t.releases 
   fraction: r.userFraction ?? null, codes: (r.versionCodes || []).map(Number),
 })));
 
+/* Play dă uneori drept nume doar codul („12”). Pentru codul din build.gradle punem versionName. */
+export function nameTracks(tracks, gradle) {
+  const code = Number(/versionCode\s+(\d+)/.exec(gradle)?.[1]), name = /versionName\s+"([^"]+)"/.exec(gradle)?.[1];
+  return tracks.map((t) => (name && /^\d+$/.test(t.name) && t.codes.includes(code) ? { ...t, name } : t));
+}
+
 async function main() {
   const e = process.env;
   const sa = JSON.parse(await readFile(e.PLAY_SA_FILE, "utf8"));
@@ -38,6 +44,7 @@ async function main() {
   let tracks;
   try { tracks = pickTracks((await c.get("track-uri", "/edits/" + id + "/tracks")).tracks); }
   finally { await c.drop(id); }
+  try { tracks = nameTracks(tracks, await readFile("android/app/build.gradle", "utf8")); } catch (err) { /* rămâne numele din Play */ }
   const r = await c.get("recenzii", "/reviews?maxResults=100&translationLanguage=ro");
   const out = { at: Date.now(), tracks, reviews: mergeReviews(old.reviews, (r.reviews || []).map(pickReview)) };
   await writeFile(e.STATUS_FILE, JSON.stringify(out) + "\n");
