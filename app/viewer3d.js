@@ -427,6 +427,8 @@ function materialBase(key) {
   } else if (key === "__glass") {
     m = new THREE.MeshPhysicalMaterial({ color: 0xe8f2f6, roughness: .03, metalness: 0,
       transmission: .9, thickness: .004, ior: 1.5, transparent: true, opacity: .42, side: THREE.DoubleSide });
+  } else if (key === "__glassclear") {   /* D-274: sticla limpede a ușii din profil de aluminiu */
+    m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .02, metalness: 0, transparent: true, opacity: .1, envMapIntensity: .6, side: THREE.FrontSide, depthWrite: false });
   } else if (key === "__wall") {
     m = new THREE.MeshStandardMaterial({ color: 0xd8d2c6, roughness: .95, metalness: 0, side: THREE.DoubleSide });
   } else if (key === "__fabric") {
@@ -820,6 +822,10 @@ function decorMat(m, col) {
   else if (m === "paper") mat = new THREE.MeshStandardMaterial({ color: c, roughness: .9, metalness: 0, emissive: c, emissiveIntensity: .2, side: THREE.DoubleSide });
   else if (m === "leaf") mat = new THREE.MeshStandardMaterial({ color: c, roughness: .72, metalness: 0, emissive: c, emissiveIntensity: .10, side: THREE.DoubleSide });
   else if (m === "stone") mat = new THREE.MeshStandardMaterial({ color: c, roughness: .55, metalness: 0 });
+  else if (m === "glass") mat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .04, metalness: 0, transparent: true, opacity: .2, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false });
+  else if (m === "bottle") mat = new THREE.MeshStandardMaterial({ color: 0x0c100d, roughness: .32, metalness: 0, envMapIntensity: .25, side: THREE.DoubleSide });
+  else if (m === "sheer") mat = new THREE.MeshStandardMaterial({ color: c, roughness: 1, metalness: 0, emissive: c, emissiveIntensity: .18, transparent: true, opacity: .9 });
+  else if (m === "sky") mat = new THREE.MeshBasicMaterial({ color: c });
   else if (m === "soil") mat = new THREE.MeshStandardMaterial({ color: c, roughness: 1, metalness: 0 });
   else mat = new THREE.MeshStandardMaterial({ color: c, roughness: .7, metalness: 0 });
   DECOR_MAT.set(k, mat); return mat;
@@ -919,6 +925,7 @@ const GHOST = () => MAT_CACHE.get("__ghost") || (MAT_CACHE.set("__ghost", new TH
    D-41), apoi regula veche din geo3d pentru cutiile fără rol. */
 function keyOf(b, cfg) {
   if (b.kind === "w") return "__wall";
+  if (b.matId === "__glassclear") return "__glassclear";   // D-274: sticla limpede a ușii din profil de aluminiu
   if (b.kind === "g" || b.role === "vetro") return "__glass";
   const rl0 = b.role || b.rmRole;
   if (rl0 === "cuscino") return "__fabric";   // D-261: pernă tapițată pe bancă (bouclé), nu metal (în cameră rolul vine ca `rmRole`)
@@ -2270,7 +2277,7 @@ function applyState() {
     luxFlutes(P, (!!st.lux || !!(R.cfg && R.cfg.flute) || !!(P.boxes[0] && ((P.boxes[0].rmFl && P.boxes[0].rmFl.on) || P.boxes[0].flb))) && !ghost); luxShelfLed(P, (!!st.lux || (st.render && st.ledOn && ledShelvesOf(P))) && !ghost);
     const flagged = !ghost && isFlagged(P);
     P.meshes.forEach(m => {
-      const glass = m.userData.key === "__glass";
+      const glass = m.userData.key === "__glass" || m.userData.key === "__glassclear";
       m.material = ghost ? (glass ? GHOST() : GHOST()) : flagged && !glass ? FLAG() : m.userData.base;
       if (st.lux && !ghost && !flagged && (P.role || (P.boxes[0] && P.boxes[0].rmRole)) === "maniglia") m.material = materialFor("__brass");
       m.castShadow = !ghost && !glass && !m.userData.wall;
@@ -2995,7 +3002,7 @@ const GL3D = {
     const v = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
     const rc = new THREE.Raycaster(); rc.setFromCamera(v, R.camera);
     const list = [];
-    for (const P of R.pieces.values()) if (P.g.visible) P.meshes.forEach(m => { if (m.userData.key !== "__glass") list.push(m); });
+    for (const P of R.pieces.values()) if (P.g.visible) P.meshes.forEach(m => { if (m.userData.key !== "__glass" && m.userData.key !== "__glassclear") list.push(m); });
     R.scene.updateMatrixWorld(true);
     const hit = rc.intersectObjects(list, false)[0];
     return hit ? hit.object.userData.pk : null;

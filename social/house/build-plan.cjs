@@ -9,7 +9,7 @@ const R = (id, name, set, spec, floor, x, z, rot, extra) => Object.assign({ id, 
 const layout = [
   R("hall", "Entrance hall", 8, "hol-calma", 0, 1600, 0, 180),
   R("living", "Living room", 1, "living-calma", 0, 5900, 0, 0),
-  R("dining", "Dining room", 5, "sufragerie-calma", 0, 12200, 0, 0),
+  R("dining", "Dining room", 5, "sufragerie-previz", 0, 12200, 0, 0),
   R("kitchen", "Kitchen", 4, "bucatarie-calma", 0, 17100, 0, 0),
   R("laundry", "Laundry room", 11, "spalatorie-calma", 0, 17200, 4300, 180),
   R("office", "Home office", 6, "birou-calma", 0, 12300, 4300, 0),

@@ -10,12 +10,12 @@ load("ebanist-decor.js", ctx); load("ebanist-decor-i18n.js", ctx); load("ebanist
 const D = ctx.EBDecor, J = x => JSON.parse(JSON.stringify(x));
 const SF = [{ k: "shelf", x0: 1000, x1: 1700, z0: 20, z1: 340, y: 1181 }, { k: "shelf", x0: 1000, x1: 1700, z0: 20, z1: 340, y: 1689 }, { k: "top", x0: 0, x1: 2000, z0: 0, z1: 558, y: 845 }, { k: "floor", x0: 0, x1: 6000, z0: 0, z1: 5000, y: 0 }];
 
-test("catalogul: 16 tipuri, fiecare cu primitive valide și culori din paletă", () => {
-  assert.equal(D.TYPES.length, 16);
+test("catalogul: 25 de tipuri, fiecare cu primitive valide și culori din paletă", () => {
+  assert.equal(D.TYPES.length, 25);
   for (const t of ["vase", "branch", "books", "bookrow", "bowl", "ceramic", "sofa", "coffee", "rug", "plant", "lamp", "tlamp", "cushion", "blanket", "chair", "pendant"]) assert.ok(D.CATALOG[t], t);
   for (const t of D.TYPES) {
     const P = D.prims(t); assert.ok(P.length >= 1, t);
-    for (const q of P) { assert.ok(["box", "cyl", "sph", "lathe", "leaf", "pillow"].includes(q.s), t + q.s); assert.ok(["cer", "fab", "wood", "leaf", "metal", "paper", "stone", "soil"].includes(q.m), t + q.m); if (q.s === "lathe") assert.ok(D.PROFILES[q.pr] && D.PROFILES[q.pr].length >= 4, t + " profil"); assert.equal(q.p.length, 3); assert.ok(q.d.every(v => v > 0), t); }
+    for (const q of P) { assert.ok(["box", "cyl", "sph", "lathe", "leaf", "pillow"].includes(q.s), t + q.s); assert.ok(["cer", "fab", "wood", "leaf", "metal", "paper", "stone", "soil", "glass", "bottle", "sheer", "sky"].includes(q.m), t + q.m); if (q.s === "lathe") assert.ok(D.PROFILES[q.pr] && D.PROFILES[q.pr].length >= 4, t + " profil"); assert.equal(q.p.length, 3); assert.ok(q.d.every(v => v > 0), t); }
     assert.ok(D.CATALOG[t].on && D.PALETTE.some(c => c.id === D.CATALOG[t].c), t);
   }
   assert.ok(D.PALETTE.length >= 10 && D.PALETTE.every(c => /^#[0-9a-f]{6}$/.test(c.hex)));

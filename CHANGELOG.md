@@ -3,6 +3,15 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.181.0 — 22 decembrie 2026
+
+**Sufragerie «Calma Materica»: proiectul este identic cu clipul episodului 3, D-274.** Toate opțiunile sunt noi și opționale: un corp fără ele dă aceeași distinctă ca înainte.
+- **Ușă din profil de aluminiu cu sticlă limpede** (Constructor, la «Telaio + vetro»: bronz închis sau negru): profil 20 mm și mâner-profil ca accesorii (estimări), ușile stau între laterale, deasupra sertarului. Balamalele rămân cele din deviz; găurirea cadrului nu se generează.
+- **Portsticlă pe jumătate, cu lise festonate**, compatibilă cu sertarul de jos la ușa de aluminiu; **rafturi la cote date** și rafturi lângă portsticlă.
+- **Placă de perete (alzatina)** la blat, din materialul blatului; material nou «blat din nuc masiv 40 mm».
+- **Decor nou:** pahare de vin, pahare, decantor, sticle culcate, farfurii, scaun cu cadru de lemn, lustră scurtă, perdea, perete vitrat (7 limbi).
+- Demo «Calma Materica»: sufrageria refăcută (vitrine 1000 mm, bufet suspendat 4 × 780 cu uși riflate și gola, blat și perete de travertin, poliță de nuc, masă de stejar).
+
 ## 5.180.0 — 21 decembrie 2026
 
 **Mărunțișuri.** Numele panourilor de cascadă ale unui blat pot fi date în altă limbă (`wfLbl`, opțional, fără interfață): demo-urile bucătărie și bar au «waterfall L/R» în loc de «cascadă sx/dx». Fără `wfLbl` numele rămâne cel de dinainte. Demo-ul Dormitor: banca de dressing la piciorul patului (ușile ei băteau în pat). Distinta, devizul și geometria neatinse.

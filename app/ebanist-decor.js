@@ -67,7 +67,16 @@
     cushion:  { w: 400, d: 130, h: 400, on: "top", c: "sage" },
     blanket:  { w: 1300, d: 500, h: 110, on: "top", c: "sand" },
     chair:    { w: 480, d: 540, h: 880, on: "floor", c: "sand" },
-    pendant:  { w: 1800, d: 80, h: 2700, on: "floor", c: "bronze" }
+    pendant:  { w: 1800, d: 80, h: 2700, on: "floor", c: "bronze" },
+    wineglasses: { w: 260, d: 90, h: 230, on: "shelf", c: "white" },
+    tumblers: { w: 250, d: 90, h: 100, on: "shelf", c: "white" },
+    decanter: { w: 170, d: 170, h: 290, on: "shelf", c: "white" },
+    bottles:  { w: 500, d: 300, h: 82, on: "shelf", c: "ink" },
+    plates:   { w: 250, d: 250, h: 70, on: "shelf", c: "white" },
+    chairwood: { w: 520, d: 560, h: 830, on: "floor", c: "cream" },
+    pendantshort: { w: 1500, d: 60, h: 2700, on: "floor", c: "ink" },
+    curtain:  { w: 420, d: 130, h: 2650, on: "floor", c: "cream" },
+    glazing:  { w: 2400, d: 60, h: 2450, on: "floor", c: "ink" }
   };
   var TYPES = Object.keys(CATALOG);
 
@@ -78,6 +87,10 @@
     ceramic:[[0, 0], [32, 0], [48, 12], [65, 64], [63, 116], [44, 166], [27, 192], [24, 204], [31, 211], [27, 214], [19, 206], [0, 200]],
     bowl:   [[0, 0], [30, 0], [38, 5], [66, 20], [100, 44], [117, 64], [120, 70], [114, 70], [110, 62], [92, 42], [60, 22], [0, 14]],
     pot:    [[0, 0], [60, 0], [68, 8], [76, 70], [84, 190], [90, 252], [92, 262], [84, 262], [78, 246], [0, 232]],
+    wineglass: [[0, 0], [33, 0], [33, 3], [5, 7], [4, 96], [8, 104], [28, 126], [37, 160], [35, 196], [30, 230], [28.5, 230], [33, 192], [34, 162], [26, 130], [0, 112]],
+    tumbler: [[0, 0], [34, 0], [36, 4], [40, 100], [37, 100], [33, 12], [0, 12]],
+    decanter: [[0, 0], [58, 0], [78, 14], [84, 52], [66, 100], [24, 138], [18, 196], [20, 250], [34, 288], [31, 288], [16, 250], [14, 196], [20, 142], [60, 100], [76, 54], [0, 16]],
+    wine: [[0, 0], [38, 0], [40, 8], [40, 190], [34, 218], [16, 238], [14, 292], [16, 296], [16, 302], [0, 302]],
     lampbase: [[0, 0], [26, 0], [46, 16], [58, 48], [50, 90], [18, 118], [9, 126], [0, 126]],
     plate:  [[0, 0], [60, 0], [64, 4], [118, 14], [124, 18], [118, 18], [60, 8], [0, 6]],
     jug:    [[0, 0], [34, 0], [46, 8], [50, 60], [42, 118], [30, 150], [30, 170], [38, 180], [0, 176]]
@@ -207,6 +220,43 @@
         C([-700, 2225, 0], [3, 3, 950], "metal", METAL), C([700, 2225, 0], [3, 3, 950], "metal", METAL),
         B([0, 1740, 0], [1800, 40, 76], "metal", "main", 8),
         B([0, 1716, 0], [1760, 8, 58], "paper", PAPER)];
+      case "wineglasses": return [-90, 0, 90].map(function (x, i) { return Lt([x, 0, i === 1 ? -14 : 6], "wineglass", "glass"); });
+      case "tumblers": return [-84, 0, 84].map(function (x, i) { return Lt([x, 0, i === 1 ? 10 : -6], "tumbler", "glass"); });
+      case "decanter": return [Lt([0, 0, 0], "decanter", "glass")];
+      case "bottles": {   /* cinci sticle culcate, cu gâtul spre cameră (+z); pas 100 mm — pentru portsticlă */
+        var bt = [], cap = ["#c9a45a", "#8e2f35", "#d8d2c4", "#2a2a2a", "#8e2f35"];
+        [-200, -100, 0, 100, 200].forEach(function (x, i) {
+          bt.push({ s: "lathe", pr: "wine", p: [x, 41, -150], d: [1, 1, 1], m: "bottle", c: "main", rot: [90, 0, 0] });
+          bt.push(C([x, 41, 158], [16.5, 16.5, 22], "metal", cap[i], [90, 0, 0]));
+        });
+        return bt;
+      }
+      case "plates": { var pl = [], k; for (k = 0; k < 5; k++) pl.push(Lt([0, k * 11, 0], "plate", "cer")); return pl; }
+      case "chairwood": {   /* scaun cu cadru de stejar, șezut subțire și spătar curbat tapițate (spătarul spre -z) */
+        var W = "#b08d63", ch = [];
+        [[-205, -200, -5], [205, -200, -5]].forEach(function (l) { ch.push(C([l[0], 225, l[1]], [20, 13, 455], "wood", W, [l[2], 0, 0])); ch.push(C([l[0], 610, l[1] - 24], [16, 20, 330], "wood", W, [-5, 0, 0])); });
+        [[-205, 200, 5], [205, 200, 5]].forEach(function (l) { ch.push(C([l[0], 210, l[1]], [19, 12, 425], "wood", W, [l[2], 0, 0])); });
+        ch.push(B([0, 420, 0], [456, 34, 456], "wood", W, 10));
+        ch.push(B([0, 466, 8], [468, 60, 470], "fab", "main", 26));
+        ch.push(B([0, 692, -226], [440, 270, 46], "fab", "main", 40, [-7, 0, 0]));
+        return ch;
+      }
+      /* lustră liniară scurtă: bară 1500 × 40 la 1885 mm, fire la ±245 mm până la tavanul de 2700 mm (cote de desen) */
+      case "pendantshort": return [
+        C([-245, 2302, 0], [1.6, 1.6, 796], "metal", "main"), C([245, 2302, 0], [1.6, 1.6, 796], "metal", "main"),
+        B([0, 1885, 0], [1500, 38, 52], "metal", "main", 8),
+        B([0, 1862, 0], [1470, 8, 40], "paper", PAPER)];
+      case "curtain": {   /* perdea în falduri: cilindri alternați în adâncime, de la pardoseală până la șină */
+        var cu = [], q;
+        for (q = 0; q < 9; q++) cu.push(C([-184 + q * 46, 1325, q % 2 ? 22 : -22], [27, 34, 2646], "sheer", "main"));
+        return cu;
+      }
+      case "glazing": {   /* perete vitrat cu tocuri subțiri închise și exterior luminos (spatele spre -z) */
+        var gz = [B([0, 1225, -10], [2400, 2450, 8], "sky", "#eef2ee")];
+        [-1185, -395, 395, 1185].forEach(function (x) { gz.push(B([x, 1225, 8], [44, 2450, 44], "metal", "main", 3)); });
+        [22, 2428].forEach(function (y) { gz.push(B([0, y, 8], [2400, 44, 44], "metal", "main", 3)); });
+        return gz;
+      }
       case "blanket": return [
         B([0, 28, 0], [1300, 56, 500], "fab", "main", 18), B([40, 80, 6], [1160, 46, 440], "fab", "acc", 16, [0, 3, 0]),
         B([40, 106, 6], [1100, 4, 380], "fab", "main", 2, [0, 3, 0])];

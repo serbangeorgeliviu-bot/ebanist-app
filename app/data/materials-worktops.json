@@ -470,6 +470,44 @@
    "grana": "stone",
    "texture": "solid",
    "visual": "travertine"
-  }
- ]
+  },
+    {
+      "id": "blat_noce_40",
+      "nome": "Top noce massello 40 mm",
+      "nome_i18n": {
+        "it": "Top noce massello 40 mm",
+        "ro": "Blat nuc masiv 40 mm",
+        "en": "Solid walnut worktop 40 mm",
+        "fr": "Plan noyer massif 40 mm",
+        "de": "Massivholz-Arbeitsplatte Nussbaum 40 mm",
+        "pl": "Blat z litego orzecha 40 mm",
+        "es": "Encimera de nogal macizo 40 mm"
+      },
+      "codice": null,
+      "fornitore": "—",
+      "spessore": 40,
+      "famiglia": "legno",
+      "finitura": "melaminico",
+      "colore_hex": "#6E4F38",
+      "colore_verificato": false,
+      "texture_url": null,
+      "bordo_abs": {
+        "disponibile": true,
+        "spessori": [
+          1,
+          2
+        ],
+        "codice": null
+      },
+      "prezzo_mq": null,
+      "attivo": true,
+      "formato": {
+        "L": 2500,
+        "l": 640
+      },
+      "texture": "solid",
+      "visual": "walnut",
+      "fonte": "decor D-274 (polița de nuc din clipul EP03); culoare și format: estimări"
+    }
+  ]
 }

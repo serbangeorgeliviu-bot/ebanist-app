@@ -2334,6 +2334,14 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
         </div>
         <div class="f" id="rowShelfMat" style="display:none"><label data-i="fShelfMat" for="bShelfMat">Ripiani in vetro</label>
           <select id="bShelfMat"><option value="" data-i="shGlassNone">Pannello (come il corpo)</option><option value="vetro_chiaro_8" data-i="shGlassClear">Vetro chiaro 8 mm</option><option value="vetro_fume_8" data-i="shGlassSmoke">Vetro fumé 8 mm</option></select></div>
+        <div class="f2" id="rowWineZone">
+          <div class="f"><label data-i="fWineZone" for="bWineZone">Portabottiglie: posizione</label><select id="bWineZone"><option value="" data-i="wzFull">Tutta la larghezza</option><option value="left" data-i="wzLeft">Metà sinistra</option><option value="right" data-i="wzRight">Metà destra</option></select></div>
+          <div class="f"><label data-i="fWineStyle" for="bWineStyle">Portabottiglie: tipo</label><select id="bWineStyle"><option value="" data-i="wsGrid">Griglia</option><option value="scallop" data-i="wsScallop">Listelli sagomati</option></select></div>
+        </div>
+        <div class="f2" id="rowShelfAt">
+          <div class="f"><label data-i="fShelfAt" for="bShelfAt">Ripiani a quote (mm da terra)</label><input id="bShelfAt" type="text" inputmode="numeric" placeholder="690, 960, 1230"></div>
+          <div class="f"><label data-i="fWineShelfAt" for="bWineShelfAt">Ripiani accanto al portabottiglie</label><input id="bWineShelfAt" type="text" inputmode="numeric" placeholder="690, 960"></div>
+        </div>
         <p class="mini" data-i="hWine" style="margin:-4px 0 6px">0 = nessun portabottiglie. Colonne e file insieme: griglia di bottiglie sdraiate in basso, i ripiani stanno sopra.</p>
         <div class="f2">
           <div class="f"><label data-i="fHang" for="bHang">Asta appendiabiti</label>
@@ -2405,6 +2413,8 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
           <div class="f"><label data-i="fDoorsN" for="bDoors">Ante</label><input id="bDoors" type="number" inputmode="numeric" min="0" max="8"></div>
           <div class="f"><label data-i="fFront" for="bFront">Frontale</label>
             <select id="bFront"><option value="piena" data-i="frontFull">Pieno</option><option value="vetro" data-i="frontGlass">Telaio + vetro</option><option value="shaker" data-i="frontShaker">Telaio + pannello (Shaker)</option><option value="curvo" data-i="frontCurved">Bombato</option></select></div>
+          <div class="f" id="rowAlu" style="display:none"><label data-i="fAlu" for="bAlu">Telaio in alluminio</label>
+            <select id="bAlu"><option value="" data-i="aluNone">No (telaio in pannello)</option><option value="bronze" data-i="aluBronze">Bronzo scuro</option><option value="black" data-i="aluBlack">Nero</option></select></div>
           <div class="f" id="rowBedStor" style="display:none"><label data-i="fBedStor" for="bBedStor">Depozitare sub pat</label>
             <select id="bBedStor"><option value="" data-i="deskKbNone">Fără</option><option value="boxes" data-i="bedStorBoxes">Cutii pe rotile</option><option value="drawers" data-i="bedStorDrawers">Sertare laterale</option><option value="lift" data-i="bedStorLift">Ladă ridicabilă cu piston</option></select></div>
           <div id="rowBedLift" style="display:none">
@@ -5341,12 +5351,19 @@ Object.assign(I18N.de,{"fShelfTilt": "Geneigter Boden (°)", "fShelfLip": "Ansch
 Object.assign(I18N.pl,{"fShelfTilt": "Półka pochylona (°)", "fShelfLip": "Ogranicznik (mm)", "hShelfTilt": "0 = półki proste. Od 5 do 30°: przednia krawędź jest niżej (szafka na buty). Ogranicznik to listwa z przodu; minimalny rozstaw półek jest przeliczany.", "wTiltUnsup_type": "Półka pochylona jest tylko w korpusach standardowych: półki zostają proste.", "wTiltUnsup_ang": "Przy pochyłych ściankach (kąt) półka pochylona nie ma zastosowania: półki zostają proste.", "wTiltUnsup_hang": "W sekcjach z drążkiem półka pochylona nie ma zastosowania: półki zostają proste.", "wTiltUnsup_layout": "Przy wymiarach bezwzględnych (przegrody lub półki na wymiar) półka pochylona nie ma zastosowania: półki zostają proste.", "wTiltUnsup_slope": "Przy pochyłej górze półka pochylona nie ma zastosowania: półki zostają proste.", "wTiltClear": "{n} odstępów między pochylonymi półkami jest za mały: {have} mm, potrzeba co najmniej {need} mm (szacunek). Półki nie są przesuwane.", "wTiltFront": "Ogranicznik pochylonych półek wystaje {mm} mm poza głębokość korpusu.", "opsTiltNoDrill": "Półka pochylona: wiercenie nie jest generowane (podpory do ustalenia na prawdziwej części)."});
 Object.assign(I18N.es,{"fShelfTilt": "Estante inclinado (°)", "fShelfLip": "Tope (mm)", "hShelfTilt": "0 = estantes rectos. De 5 a 30°: el borde delantero queda más bajo (zapatero). El tope es el listón delantero; la separación mínima entre estantes se recalcula.", "wTiltUnsup_type": "El estante inclinado solo existe en cuerpos estándar: los estantes quedan rectos.", "wTiltUnsup_ang": "Con paredes inclinadas (ángulo) el estante inclinado no se aplica: los estantes quedan rectos.", "wTiltUnsup_hang": "En secciones con barra de colgar el estante inclinado no se aplica: los estantes quedan rectos.", "wTiltUnsup_layout": "Con cotas absolutas (divisiones o estantes a medida) el estante inclinado no se aplica: los estantes quedan rectos.", "wTiltUnsup_slope": "Con techo inclinado el estante inclinado no se aplica: los estantes quedan rectos.", "wTiltClear": "{n} separaciones entre estantes inclinados son demasiado estrechas: {have} mm, hacen falta al menos {need} mm (estimación). Los estantes no se mueven.", "wTiltFront": "El tope de los estantes inclinados sobresale {mm} mm de la profundidad del cuerpo.", "opsTiltNoDrill": "Estante inclinado: el taladrado no se genera (apoyos por definir en la pieza real)."});
 /* D-257: portsticlă (rastel de vin) */
+Object.assign(I18N.it,{"fWineZone": "Portabottiglie: posizione", "fWineStyle": "Portabottiglie: tipo", "wzFull": "Tutta la larghezza", "wzLeft": "Metà sinistra", "wzRight": "Metà destra", "wsGrid": "Griglia", "wsScallop": "Listelli sagomati", "fShelfAt": "Ripiani a quote (mm da terra)", "fWineShelfAt": "Ripiani accanto al portabottiglie", "fAlu": "Telaio anta in alluminio", "aluNone": "No (telaio in pannello)", "aluBronze": "Bronzo scuro", "aluBlack": "Nero"});
 Object.assign(I18N.it,{"fWineCols": "Portabottiglie: colonne", "fWineRows": "Portabottiglie: file", "hWine": "0 = nessun portabottiglie. Colonne e file insieme: griglia di bottiglie sdraiate in basso, i ripiani stanno sopra. Cella = 80 mm + gioco (stima). Se non entra, il mobile non si genera.", "wWineUnsup_type": "Il portabottiglie esiste solo nei corpi standard: viene ignorato.", "wWineUnsup_ang": "Con pareti inclinate (angolo) il portabottiglie non si applica: viene ignorato.", "wWineUnsup_hang": "Con la barra appendiabiti il portabottiglie non si applica: viene ignorato.", "wWineUnsup_layout": "Con quote assolute (setti o ripiani a quota) il portabottiglie non si applica: viene ignorato.", "wWineUnsup_slope": "Con il piano inclinato il portabottiglie non si applica: viene ignorato.", "wWineUnsup_sections": "Con più sezioni (tramezzi) il portabottiglie non si applica: viene ignorato.", "wWineUnsup_drawers": "Con i cassetti nel corpo il portabottiglie non si applica: viene ignorato.", "opsWineNoDrill": "Portabottiglie: la foratura non è generata (unione da definire sul pezzo reale)."});
+Object.assign(I18N.ro,{"fWineZone": "Portsticlă: poziție", "fWineStyle": "Portsticlă: tip", "wzFull": "Toată lățimea", "wzLeft": "Jumătatea stângă", "wzRight": "Jumătatea dreaptă", "wsGrid": "Grilă", "wsScallop": "Lise festonate", "fShelfAt": "Rafturi la cote (mm de la pardoseală)", "fWineShelfAt": "Rafturi lângă portsticlă", "fAlu": "Ușă cu ramă de aluminiu", "aluNone": "Nu (ramă din panou)", "aluBronze": "Bronz închis", "aluBlack": "Negru"});
 Object.assign(I18N.ro,{"fWineCols": "Portsticlă: coloane", "fWineRows": "Portsticlă: rânduri", "hWine": "0 = fără portsticlă. Coloane și rânduri împreună: grilă de sticle culcate jos, rafturile stau deasupra. Celulă = 80 mm + joc (estimare). Dacă nu încape, corpul nu se generează.", "wWineUnsup_type": "Portsticla există numai la corpurile standard: se ignoră.", "wWineUnsup_ang": "Cu pereți înclinați (unghi) portsticla nu se aplică: se ignoră.", "wWineUnsup_hang": "Cu bară de umerașe portsticla nu se aplică: se ignoră.", "wWineUnsup_layout": "Cu cote absolute (despărțituri sau rafturi la cotă) portsticla nu se aplică: se ignoră.", "wWineUnsup_slope": "Cu tavan înclinat portsticla nu se aplică: se ignoră.", "wWineUnsup_sections": "Cu mai multe secțiuni (despărțitoare) portsticla nu se aplică: se ignoră.", "wWineUnsup_drawers": "Cu sertare în corp portsticla nu se aplică: se ignoră.", "opsWineNoDrill": "Portsticlă: găurirea nu se generează (îmbinarea se stabilește pe piesa reală)."});
+Object.assign(I18N.en,{"fWineZone": "Wine rack: position", "fWineStyle": "Wine rack: type", "wzFull": "Full width", "wzLeft": "Left half", "wzRight": "Right half", "wsGrid": "Grid", "wsScallop": "Scalloped rails", "fShelfAt": "Shelves at heights (mm from floor)", "fWineShelfAt": "Shelves beside the wine rack", "fAlu": "Aluminium door frame", "aluNone": "No (board frame)", "aluBronze": "Dark bronze", "aluBlack": "Black"});
 Object.assign(I18N.en,{"fWineCols": "Wine rack: columns", "fWineRows": "Wine rack: rows", "hWine": "0 = no wine rack. Columns and rows together: a grid of lying bottles at the bottom, the shelves sit above it. Cell = 80 mm + clearance (estimate). If it does not fit, the cabinet is not generated.", "wWineUnsup_type": "The wine rack exists only in standard cabinets: it is ignored.", "wWineUnsup_ang": "With slanted walls (angle) the wine rack does not apply: it is ignored.", "wWineUnsup_hang": "With a hanging rail the wine rack does not apply: it is ignored.", "wWineUnsup_layout": "With absolute dimensions (partitions or shelves at a height) the wine rack does not apply: it is ignored.", "wWineUnsup_slope": "With a sloped top the wine rack does not apply: it is ignored.", "wWineUnsup_sections": "With several sections (dividers) the wine rack does not apply: it is ignored.", "wWineUnsup_drawers": "With drawers in the cabinet the wine rack does not apply: it is ignored.", "opsWineNoDrill": "Wine rack: drilling is not generated (joint to be defined on the real piece)."});
+Object.assign(I18N.fr,{"fWineZone": "Range-bouteilles : position", "fWineStyle": "Range-bouteilles : type", "wzFull": "Toute la largeur", "wzLeft": "Moitié gauche", "wzRight": "Moitié droite", "wsGrid": "Grille", "wsScallop": "Traverses festonnées", "fShelfAt": "Tablettes aux cotes (mm depuis le sol)", "fWineShelfAt": "Tablettes à côté du range-bouteilles", "fAlu": "Cadre de porte en aluminium", "aluNone": "Non (cadre en panneau)", "aluBronze": "Bronze foncé", "aluBlack": "Noir"});
 Object.assign(I18N.fr,{"fWineCols": "Range-bouteilles : colonnes", "fWineRows": "Range-bouteilles : rangées", "hWine": "0 = pas de range-bouteilles. Colonnes et rangées ensemble : une grille de bouteilles couchées en bas, les étagères sont au-dessus. Cellule = 80 mm + jeu (estimation). Si elle ne tient pas, le caisson n'est pas généré.", "wWineUnsup_type": "Le range-bouteilles n'existe que dans les caissons standard : il est ignoré.", "wWineUnsup_ang": "Avec des parois inclinées (angle) le range-bouteilles ne s'applique pas : il est ignoré.", "wWineUnsup_hang": "Avec une tringle à vêtements le range-bouteilles ne s'applique pas : il est ignoré.", "wWineUnsup_layout": "Avec des cotes absolues (cloisons ou étagères à une cote) le range-bouteilles ne s'applique pas : il est ignoré.", "wWineUnsup_slope": "Avec un plafond incliné le range-bouteilles ne s'applique pas : il est ignoré.", "wWineUnsup_sections": "Avec plusieurs sections (cloisons) le range-bouteilles ne s'applique pas : il est ignoré.", "wWineUnsup_drawers": "Avec des tiroirs dans le caisson le range-bouteilles ne s'applique pas : il est ignoré.", "opsWineNoDrill": "Range-bouteilles : le perçage n'est pas généré (assemblage à définir sur la pièce réelle)."});
+Object.assign(I18N.de,{"fWineZone": "Weinregal: Position", "fWineStyle": "Weinregal: Art", "wzFull": "Ganze Breite", "wzLeft": "Linke Hälfte", "wzRight": "Rechte Hälfte", "wsGrid": "Raster", "wsScallop": "Gewellte Leisten", "fShelfAt": "Böden auf Höhe (mm ab Boden)", "fWineShelfAt": "Böden neben dem Weinregal", "fAlu": "Alu-Türrahmen", "aluNone": "Nein (Rahmen aus Platte)", "aluBronze": "Dunkelbronze", "aluBlack": "Schwarz"});
 Object.assign(I18N.de,{"fWineCols": "Weinregal: Spalten", "fWineRows": "Weinregal: Reihen", "hWine": "0 = kein Weinregal. Spalten und Reihen zusammen: ein Raster liegender Flaschen unten, die Böden liegen darüber. Zelle = 80 mm + Spiel (Schätzung). Passt es nicht, wird der Korpus nicht erzeugt.", "wWineUnsup_type": "Das Weinregal gibt es nur in Standardkorpussen: es wird ignoriert.", "wWineUnsup_ang": "Bei schrägen Wänden (Winkel) gilt das Weinregal nicht: es wird ignoriert.", "wWineUnsup_hang": "Mit Kleiderstange gilt das Weinregal nicht: es wird ignoriert.", "wWineUnsup_layout": "Mit absoluten Maßen (Trennwände oder Böden auf Höhe) gilt das Weinregal nicht: es wird ignoriert.", "wWineUnsup_slope": "Mit geneigter Decke gilt das Weinregal nicht: es wird ignoriert.", "wWineUnsup_sections": "Mit mehreren Abschnitten (Trennwänden) gilt das Weinregal nicht: es wird ignoriert.", "wWineUnsup_drawers": "Mit Schubladen im Korpus gilt das Weinregal nicht: es wird ignoriert.", "opsWineNoDrill": "Weinregal: Bohrungen werden nicht erzeugt (Verbindung am realen Teil festlegen)."});
+Object.assign(I18N.pl,{"fWineZone": "Stojak na wino: położenie", "fWineStyle": "Stojak na wino: rodzaj", "wzFull": "Cała szerokość", "wzLeft": "Lewa połowa", "wzRight": "Prawa połowa", "wsGrid": "Siatka", "wsScallop": "Falowane listwy", "fShelfAt": "Półki na wysokościach (mm od podłogi)", "fWineShelfAt": "Półki obok stojaka na wino", "fAlu": "Aluminiowa rama drzwi", "aluNone": "Nie (rama z płyty)", "aluBronze": "Ciemny brąz", "aluBlack": "Czarny"});
 Object.assign(I18N.pl,{"fWineCols": "Stojak na wino: kolumny", "fWineRows": "Stojak na wino: rzędy", "hWine": "0 = bez stojaka na wino. Kolumny i rzędy razem: siatka leżących butelek na dole, półki leżą nad nią. Komórka = 80 mm + luz (szacunek). Jeśli się nie mieści, korpus nie jest generowany.", "wWineUnsup_type": "Stojak na wino jest tylko w korpusach standardowych: jest pomijany.", "wWineUnsup_ang": "Przy ukośnych ścianach (kąt) stojak na wino nie ma zastosowania: jest pomijany.", "wWineUnsup_hang": "Z drążkiem na ubrania stojak na wino nie ma zastosowania: jest pomijany.", "wWineUnsup_layout": "Przy wymiarach bezwzględnych (przegrody lub półki na wysokości) stojak na wino nie ma zastosowania: jest pomijany.", "wWineUnsup_slope": "Przy pochylonym wierzchu stojak na wino nie ma zastosowania: jest pomijany.", "wWineUnsup_sections": "Przy kilku sekcjach (przegrodach) stojak na wino nie ma zastosowania: jest pomijany.", "wWineUnsup_drawers": "Przy szufladach w korpusie stojak na wino nie ma zastosowania: jest pomijany.", "opsWineNoDrill": "Stojak na wino: wiercenie nie jest generowane (połączenie do ustalenia na prawdziwej części)."});
+Object.assign(I18N.es,{"fWineZone": "Botellero: posición", "fWineStyle": "Botellero: tipo", "wzFull": "Todo el ancho", "wzLeft": "Mitad izquierda", "wzRight": "Mitad derecha", "wsGrid": "Rejilla", "wsScallop": "Listones festoneados", "fShelfAt": "Estantes a alturas (mm desde el suelo)", "fWineShelfAt": "Estantes junto al botellero", "fAlu": "Marco de puerta de aluminio", "aluNone": "No (marco de tablero)", "aluBronze": "Bronce oscuro", "aluBlack": "Negro"});
 Object.assign(I18N.es,{"fWineCols": "Botellero: columnas", "fWineRows": "Botellero: filas", "hWine": "0 = sin botellero. Columnas y filas juntas: una rejilla de botellas tumbadas abajo, los estantes quedan encima. Celda = 80 mm + holgura (estimación). Si no cabe, el mueble no se genera.", "wWineUnsup_type": "El botellero solo existe en cuerpos estándar: se ignora.", "wWineUnsup_ang": "Con paredes inclinadas (ángulo) el botellero no se aplica: se ignora.", "wWineUnsup_hang": "Con barra de colgar el botellero no se aplica: se ignora.", "wWineUnsup_layout": "Con cotas absolutas (tabiques o estantes a una cota) el botellero no se aplica: se ignora.", "wWineUnsup_slope": "Con tapa inclinada el botellero no se aplica: se ignora.", "wWineUnsup_sections": "Con varias secciones (tabiques) el botellero no se aplica: se ignora.", "wWineUnsup_drawers": "Con cajones en el cuerpo el botellero no se aplica: se ignora.", "opsWineNoDrill": "Botellero: el taladrado no se genera (unión por definir en la pieza real)."});
 /* D-258: rafturi de sticlă (vitrină) */
 Object.assign(I18N.it,{"fShelfMat": "Ripiani in vetro", "shGlassNone": "Pannello (come il corpo)", "shGlassClear": "Vetro chiaro 8 mm", "shGlassSmoke": "Vetro fumé 8 mm", "hShelfMat": "Solo nelle vetrine (anta telaio + vetro). Gli stessi ripiani diventano vetro su 4 reggipiano, ordinato al vetraio: nessun bordo, nessuna foratura.", "wGlassUnsup_front": "I ripiani in vetro esistono solo con le ante telaio + vetro: restano ripiani in pannello.", "wGlassUnsup_type": "I ripiani in vetro esistono solo nei corpi standard: restano ripiani in pannello.", "wGlassUnsup_fixed": "Il vetro poggia su reggipiano: con ripiani fissi non si applica, restano ripiani in pannello.", "wGlassUnsup_tilt": "Con i ripiani inclinati il vetro non si applica: restano ripiani in pannello.", "wGlassUnsup_ang": "Con pareti inclinate (angolo) il vetro non si applica: restano ripiani in pannello.", "wGlassUnsup_layout": "Con quote assolute il vetro non si applica: restano ripiani in pannello.", "wGlassUnsup_catalog": "Il vetro scelto non è nel catalogo: restano ripiani in pannello.", "opsGlassNoDrill": "Ripiani in vetro: i fori dei reggipiano nei fianchi non sono generati (quote da definire sul pezzo reale)."});
@@ -6162,6 +6179,7 @@ const ACC_I18N={
   "Accessorio — vetro temperato chiaro 8mm":{ro:"Accesoriu — sticlă securizată transparentă 8 mm",en:"Accessory — clear tempered glass 8 mm",fr:"Accessoire — verre trempé clair 8 mm",de:"Zubehör — Klarglas ESG 8 mm",pl:"Akcesorium — szkło hartowane bezbarwne 8 mm",es:"Accesorio — vidrio templado transparente 8 mm"},
   "Accessorio — vetro temperato fumé 8mm":{ro:"Accesoriu — sticlă securizată fumurie 8 mm",en:"Accessory — smoked tempered glass 8 mm",fr:"Accessoire — verre trempé fumé 8 mm",de:"Zubehör — Rauchglas ESG 8 mm",pl:"Akcesorium — szkło hartowane dymione 8 mm",es:"Accesorio — vidrio templado ahumado 8 mm"},
   "Accessorio — reggipiano ripiano vetro":{ro:"Accesoriu — pin raft sticlă",en:"Accessory — glass shelf pin",fr:"Accessoire — taquet d'étagère en verre",de:"Zubehör — Glasbodenträger",pl:"Akcesorium — wspornik półki szklanej",es:"Accesorio — soporte de estante de vidrio"},
+  "Accessorio — profilo in alluminio per anta":{ro:"Accesoriu — profil de aluminiu pentru ușă",en:"Accessory — aluminium door profile",fr:"Accessoire — profil de porte aluminium",de:"Zubehör — Alu-Türprofil",pl:"Akcesorium — profil aluminiowy do drzwi",es:"Accesorio — perfil de aluminio para puerta"},
   "Accessorio — vetro temperato 4mm":{ro:"Accesoriu — sticlă securizată 4 mm",en:"Accessory — tempered glass 4 mm",fr:"Accessoire — verre trempé 4 mm",de:"Zubehör — Einscheibensicherheitsglas 4 mm",pl:"Akcesorium — szkło hartowane 4 mm",es:"Accesorio — vidrio templado 4 mm"},
   "Accessorio — gamba legno massello 70×70":{ro:"Accesoriu — picior lemn masiv 70×70",en:"Accessory — solid wood leg 70×70",fr:"Accessoire — pied bois massif 70×70",de:"Zubehör — Massivholzbein 70×70",pl:"Akcesorium — noga z litego drewna 70×70",es:"Accesorio — pata de madera maciza 70×70"},
   "Accessorio — doga faggio curvata 68mm":{ro:"Accesoriu — șipcă fag curbată 68 mm",en:"Accessory — curved beech slat 68 mm",fr:"Accessoire — latte hêtre cintrée 68 mm",de:"Zubehör — gebogene Buchenlatte 68 mm",pl:"Akcesorium — wygięta listwa bukowa 68 mm",es:"Accesorio — lama de haya curvada 68 mm"}
@@ -9151,6 +9169,8 @@ const MAT_PIED_CADRU="Accessorio — piedino cadru (Häfele 637.42)";
    suporturilor de soclu. Generice, de confirmat în atelier. */
 const SOC_FRAME={gap:8,pitch:600,verificat:false};
 const MAT_VETRO="Accessorio — vetro temperato 4mm";
+const MAT_ALU="Accessorio — profilo in alluminio per anta";
+const ALU_W=20, ALU_T=20, ALU_PULL=210;      /* D-274: profil de ușă 20 × 20 mm și mâner-profil 210 mm (estimări) */
 const FRAME_MIN_FIELD=60;      /* D-210: câmpul liber minim al ușii cu ramă (mm); sub el ușa rămâne plină, cu avertisment */
 const SHAKER_GROOVE=8;         /* D-210: cât intră panoul în canalul ramei, pe fiecare latură (mm) */
 const MAT_FLUTE="Lavorazione — rigatura anta (frezatura)";   // D-227: ușă rigată (fluted): canale frezate în fața ușii pline, la CNC sau la freza de atelier; nu schimbă cotele ușii
@@ -9876,6 +9896,7 @@ function buildCore(cfg){
   const L=cfg.L,H=TPx?Math.min(+TPx.h0,+TPx.h1):cfg.H,P=cfg.P;
   const support=cfg.support||"zoccolo", front=cfg.front||"piena";
   const shelfFix=cfg.shelfType==="fisso", push=cfg.handles==="push";
+  const ALU=!!cfg.aluFrame&&cfg.front==="vetro"&&cfg.doors>0&&(!cfg.type||cfg.type==="standard");   // D-274
   const pl=support==="sospeso"?0:(cfg.plinth||0);
   /* ---- LE GROSSEZZE VENGONO DAI MATERIALI, RUOLO PER RUOLO ----
      `cfg.matBack||"pfl3"` e `(backMat&&backMat.th)||3` erano due reti di
@@ -10389,21 +10410,30 @@ function buildCore(cfg){
      cote absolute, pantă, mai multe secțiuni sau sertare: se spune, nu se tace. O grilă care nu are loc = eroare, nu piesă mutată. Fără `wineCols`/`wineRows` nimic din ce urmează nu se atinge. */
   const WNon=(typeof EBWine==="object"&&EBWine)?EBWine.on(cfg):false;
   const wineBlock=WNon?EBWine.blocker({type:cfg.type||"standard",ang:isAng(angL)||isAng(angR),
-    hang:secIdx.some(si=>{ const m=secMode(si); return m==="hang"||m==="hangShelf"; }),layout:!!PT,slope:!!SL,sections:n>1,drawers:dSecs.length>0||cfg.drawers>0}):null;
+    hang:secIdx.some(si=>{ const m=secMode(si); return m==="hang"||m==="hangShelf"; }),layout:!!PT,slope:!!SL,sections:n>1,drawers:(dSecs.length>0||cfg.drawers>0)&&!ALU}):null;
   const WON=WNon&&!wineBlock;
   let WG=null;
+  /* D-274: portsticla pe jumătate (`wineZone`) și lisă festonată (`wineStyle:"scallop"`, fără despărțitoare); sub ea, placa de deasupra sertarelor (ușa din profil de aluminiu) */
+  const WZ=WON&&(cfg.wineZone==="left"||cfg.wineZone==="right")?cfg.wineZone:null;
+  const WSC=WON&&cfg.wineStyle==="scallop";
+  const wineW=WZ?Math.floor((secW-tR)/2):secW;
+  const aluDrw=ALU&&dPlan&&dPlan.ok&&!dInner;
+  const aluY=aluDrw?dPlan.top+DRAW_GAP:intY0;          // fața de jos a ușii din profil
+  const wineY0=aluDrw?aluY+tR:intY0;
   if(WON){
-    const wc=EBWine.colsOf(cfg), wr=EBWine.rowsOf(cfg), fe=EBWine.fit(wc,wr,secW,intH,intD,tR);
+    const wc=EBWine.colsOf(cfg), wr=EBWine.rowsOf(cfg), fe=EBWine.fit(wc,wr,wineW,intH-(wineY0-intY0),intD,tR,WSC);
     if(fe){
       const need=Math.ceil(fe.need-1e-9), have=Math.floor(fe.have+1e-9);
       throw new Error("Portsticlă: "+(fe.k==="width"?`${wc} coloane de sticle cer cel puțin ${need} mm între laterale (sunt ${have} mm)`
         :fe.k==="height"?`${wr} rânduri de sticle cer cel puțin ${need} mm înălțime liberă (sunt ${have} mm)`
         :`adâncimea utilă de ${have} mm e sub minimul de ${need} mm pentru sticle`));
     }
-    WG=EBWine.geom(wc,wr,secW,tR);
+    WG=EBWine.geom(wc,wr,wineW,tR);
+    if(WSC) WG.rackH+=EBWine.RAIL_H.mm+16;   /* D-274: lisa festonată goală de sub placa de sus */
   }
   let shSqueeze=0;
-  const shBot=WON?intY0+WG.rackH:intY0;
+  const SAT=(!PT&&Array.isArray(cfg.shelfAt))?cfg.shelfAt.map(Number).filter(v=>v>0&&isFinite(v)).sort((a,b)=>a-b):[];
+  const shBot=WON&&!WZ?wineY0+WG.rackH:(aluDrw?wineY0:intY0);
   /* posizioni decise PRIMA: con passo fisso può entrarne meno di quanti chiesti,
      e allora si taglia il numero invece di infilarli nella zona dell'asta. */
   const shCache={};
@@ -10426,6 +10456,11 @@ function buildCore(cfg){
     const tHalf=TON?TG.env.h/2:tR/2;
     const lim=top-tHalf-2, out=[];
     const MINCLR=60;                     // luce minima fra due ripiani: sotto non ci sta niente
+    if(SAT.length){   /* D-274: rafturi la cote date (mm de la pardoseală, axa raftului); ce nu are loc se omite și se spune (shMissing) */
+      const lo=WON&&WZ?wineY0+WG.rackH+tR:bot+tHalf;
+      SAT.forEach(y=>{ if(y>=lo-0.01&&y<=lim+0.01) out.push(y); });
+      return (shCache[ck]=out);
+    }
     for(let i=1;i<=cfg.shelves;i++){
       const y=even?bot+(top-bot)*i/(cfg.shelves+1):bot+i*step;
       if(y>lim) break;
@@ -10457,7 +10492,7 @@ function buildCore(cfg){
   const gsBlock=GSid?(!GSmat?"catalog":EBGlassShelf.blocker({front:cfg.front||"piena",type:cfg.type||"standard",fixed:shelfFix,tilt:TON,ang:isAng(angL)||isAng(angR),layout:!!PT})):null;
   const GSON=!!GSid&&!gsBlock&&shelfSecs.length>0;
   const GL_TH=GSON?+GSmat.th:0;
-  const shMissing=cfg.shelves>0&&(shelfSecs.length||TON)?cfg.shelves-shYs.length:0;   /* D-256: la raftul înclinat, un corp prea jos nu mai pierde rafturile în tăcere */
+  const shMissing=cfg.shelves>0&&(shelfSecs.length||TON)?(SAT.length?SAT.length:cfg.shelves)-shYs.length:0;   /* D-256: la raftul înclinat, un corp prea jos nu mai pierde rafturile în tăcere */
   if(shelfSecs.length){
     const shName=TON?"Ripiano inclinato":(shelfFix?"Ripiano fisso":"Ripiano mobile"), play=shelfFix?0:G.in.clearance_ripiano;
     const shSpan=G.ripiano_D;
@@ -10504,7 +10539,7 @@ function buildCore(cfg){
       shelfYs(secMode(si),si).forEach(y=>{
         if(TON){ tiltShelf(sx0+g,sx0+secW-g,y); tiltN++; return; }
         /* sticla: cutie «g» (semitransparentă), centrată în secțiune, aceeași lățime/adâncime ca rândul; același y central ca raftul de panou */
-        if(GSON){ bxRole="ripiano_vetro"; const gx=(secW-gD.lung)/2; bx(sx0+gx,sx0+gx+gD.lung,y-GL_TH/2,y+GL_TH/2,intZ0,intZ0+gD.larg,"g"); glassN++; return; }
+        if(GSON){ bxRole="ripiano_vetro"; const gx=(secW-gD.lung)/2; bx(sx0+gx,sx0+gx+gD.lung,y-GL_TH/2,y+GL_TH/2,intZ0,intZ0+gD.larg,"g"); if(ALU) boxes[boxes.length-1].matId="__glassclear"; glassN++; return; }
         bx(sx0+g,sx0+secW-g,y-tR/2,y+tR/2,intZ0,P-20,"p",secOL(si),-secOR(si)); }); });
     if(GSON&&glassN>0) add("Reggipiano ripiano vetro",EBGlassShelf.PIN.len,EBGlassShelf.PIN.d,EBGlassShelf.pins(glassN),"",MAT_GLASSPIN,{role:"accessorio",est:1});
     /* accesoriile raftului înclinat: câte un opritor pe raft și două liste (câte una pe fiecare lateral); nu intră în m² de panouri, `est` până se măsoară pe șantier */
@@ -10514,14 +10549,42 @@ function buildCore(cfg){
     }
   }
   /* portsticlă (D-257): separatoare orizontale + despărțitoare verticale, panouri din materialul rafturilor; pozițiile sunt relative la baza interioară și la fața stângă */
-  if(WON){
+  /* D-274: placa de deasupra sertarului, sub ușile din profil */
+  if(aluDrw){ add("Ripiano fisso sopra cassetti",Math.floor(secW),intD-ALU_T,1,"1L",null,{role:"ripiano",flush:true});
+    bxRole="ripiano"; bx(tF,tF+Math.floor(secW),aluY,wineY0,intZ0,intZ0+intD-ALU_T,"p"); }
+  if(WON&&(WSC||WZ)){
+    const wr=EBWine.rowsOf(cfg), wc=EBWine.colsOf(cfg), ww=Math.floor(wineW), H0=wineY0, rh=WG.rackH, sx=WZ==="right"?tF+secW-ww:tF, pitch=WG.cellH+tR, railH=EBWine.RAIL_H.mm;
+    const zF=Math.min(intZ0+intD-ALU_T,P-20), zB=intZ0+40;
+    add("Ripiano portabottiglie",ww,zF-intZ0,1,"1L",null,{role:"portabottiglie_o"});
+    if(WZ) add("Montante portabottiglie",rh,zF-intZ0,1,"1L",null,{role:"portabottiglie_v"});
+    bxRole="portabottiglie_o"; bx(sx,sx+ww,H0+rh,H0+rh+tR,intZ0,zF,"p");
+    if(WZ){ bxRole="portabottiglie_v"; const vx=WZ==="left"?sx+ww:sx-tR; bx(vx,vx+tR,H0,H0+rh,intZ0,zF,"p"); }
+    if(WSC){
+      add("Listello portabottiglie sagomato",ww,railH,2*(wr+1),"1L",null,{role:"portabottiglie_o"});
+      for(let r=0;r<=wr;r++){ const y=H0+r*pitch, polys=EBWine.scallop(sx,sx+ww,y,y+railH,wc);
+        [[zF-tR,zF],[zB,zB+tR]].forEach(q=>{ polys.forEach((pts,k)=>{ const xs=pts.map(v=>v[0]), ys=pts.map(v=>v[1]); if(k>0) bxSame=true; bxRole="portabottiglie_o"; bx(Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys),q[0],q[1],"p"); if(k>0) boxes[boxes.length-1].vp={ax:"x",pts}; }); }); }
+    }else{
+      add("Separatore portabottiglie",ww,intD,WG.nH-1,"1L",null,{role:"portabottiglie_o"});
+      bxRole="portabottiglie_o"; WG.hSep.slice(0,-1).forEach(s=>bx(sx,sx+ww,H0+s.y0,H0+s.y1,intZ0,zF,"p"));
+    }
+    /* rafturile din jumătatea liberă, la cotele cerute (`wineShelfAt`, de la pardoseală) */
+    if(WZ&&Array.isArray(cfg.wineShelfAt)){
+      const hx0=WZ==="left"?tF+ww+tR:tF, hw=Math.floor(secW-ww-tR), ys=cfg.wineShelfAt.map(Number).filter(y=>y>H0+tR&&y<intY1-40);
+      if(ys.length&&hw>100){
+        if(GSmat){ const d=EBGlassShelf.dims(hw,intD,0); add("Ripiano vetro",d.lung,d.larg,ys.length,"",GL_MAT[GSid],{role:"accessorio",est:1});
+          bxRole="ripiano_vetro"; ys.forEach(y=>{ bx(hx0+(hw-d.lung)/2,hx0+(hw+d.lung)/2,y-(+GSmat.th)/2,y+(+GSmat.th)/2,intZ0,intZ0+d.larg,"g"); if(ALU) boxes[boxes.length-1].matId="__glassclear"; });
+          add("Reggipiano ripiano vetro",EBGlassShelf.PIN.len,EBGlassShelf.PIN.d,EBGlassShelf.pins(ys.length),"",MAT_GLASSPIN,{role:"accessorio",est:1}); }
+        else{ add("Ripiano mobile",hw,intD,ys.length,"1L",null,{role:"ripiano",flush:true,ys:ys.slice()}); bxRole="ripiano"; ys.forEach(y=>bx(hx0,hx0+hw,y-tR/2,y+tR/2,intZ0,P-20,"p")); }
+      }
+    }
+  }else if(WON){
     const sx0=tF, hw=Math.floor(secW), gW=(secW-hw)/2;
     add("Separatore portabottiglie",hw,intD,WG.nH,"1L",null,{role:"portabottiglie_o"});
     if(WG.nV>0) add("Divisorio portabottiglie",WG.cellH,intD,WG.nV,"1L",null,{role:"portabottiglie_v"});
     bxRole="portabottiglie_o";
-    WG.hSep.forEach(s=>bx(sx0+gW,sx0+gW+hw,intY0+s.y0,intY0+s.y1,intZ0,P-20,"p"));
+    WG.hSep.forEach(s=>bx(sx0+gW,sx0+gW+hw,wineY0+s.y0,wineY0+s.y1,intZ0,P-20,"p"));
     bxRole="portabottiglie_v";
-    WG.vSep.forEach(s=>bx(sx0+s.x0,sx0+s.x1,intY0+s.y0,intY0+s.y1,intZ0,P-20,"p"));
+    WG.vSep.forEach(s=>bx(sx0+s.x0,sx0+s.x1,wineY0+s.y0,wineY0+s.y1,intZ0,P-20,"p"));
   }
   // asta appendiabiti (accessorio, non entra nei m² dei pannelli)
   if(hangSecs.length){
@@ -10842,7 +10905,21 @@ function buildCore(cfg){
         const fr=Math.max(45,Math.min(120,+cfg.frameW||70));
         const frameOk=isFrameFront&&aH>300&&aW>250&&(aW-2*fr)>=FRAME_MIN_FIELD&&(aH-2*fr)>=FRAME_MIN_FIELD;
         if(isFrameFront&&!frameOk) frameNarrow=1;
-        if(frameOk&&front==="vetro"){
+        if(ALU){
+          /* D-274 — ușă din profil de aluminiu cu sticlă, ÎNTRE laterale (inset), deasupra sertarului: profil și geam comandate (accesorii), mâner-profil pe montantul dinspre rost.
+             Lățimea profilului și mânerul: estimări. Balamalele rămân cele din deviz; găurirea cadrului nu se generează. */
+          const nD=Math.max(1,cfg.doors), x0=tF+2, x1=L-tF-2, w=(x1-x0-3*(nD-1))/nD, y0=aluY, h=intY1-2-y0, pw=ALU_W, fin=cfg.aluFin==="black"?"__blackmetal":"__bronzedk";
+          if(!(w>150&&h>300)) doorSkip=cfg.doors; else{
+          add("Profilo anta in alluminio (verticale)",h,pw,2*nD,"",MAT_ALU,{role:"accessorio",est:1});
+          add("Profilo anta in alluminio (orizzontale)",w,pw,2*nD,"",MAT_ALU,{role:"accessorio",est:1});
+          add("Vetro anta",h-2*pw+12,w-2*pw+12,nD,"",MAT_VETRO,{role:"accessorio"});
+          add("Maniglia profilo per anta in alluminio",ALU_PULL,12,nD,"",MAT_ALU,{role:"accessorio",est:1});
+          for(let i=0;i<nD;i++){ const x=x0+i*(w+3), hg=dHinge(cfg,i)||(nD===1?"left":(i<nD/2?"left":"right"));
+            bxRole="frontale"; bx(x,x+w,y0,y0+h,P-ALU_T,P,"f",0,0,"door"); boxes[boxes.length-1].hinge=hg; boxes[boxes.length-1].matId=fin; boxes[boxes.length-1].alu=1;
+            const px=hg==="left"?x+w-13:x+3, pc=Math.min(y0+h-ALU_PULL/2-20,Math.max(y0+ALU_PULL/2+20,y0+ (+cfg.aluPullY>0?+cfg.aluPullY:760)));
+            bxSame=true; bx(px,px+10,pc-ALU_PULL/2,pc+ALU_PULL/2,P,P+14,"f",0,0,"door"); boxes[boxes.length-1].role="maniglia"; boxes[boxes.length-1].hinge=hg; boxes[boxes.length-1].matId="__blackmetal";
+            bxRole="vetro"; bx(x+pw,x+w-pw,y0+pw,y0+h-pw,P-ALU_T+4,P-ALU_T+8,"g"); boxes[boxes.length-1].matId="__glassclear"; } }
+        }else if(frameOk&&front==="vetro"){
           add("Montante anta vetro"+hsfx,aH,fr,2*cfg.doors,"2L+2C",null,{role:"frontale"});
           add("Traversa anta vetro",aW-2*fr,fr,2*cfg.doors,"2C",null,{role:"traversa"});
           add("Vetro anta",aH-2*fr+30,aW-2*fr+30,cfg.doors,"",MAT_VETRO,{role:"accessorio"});
@@ -11595,6 +11672,12 @@ function buildModuleCore(cfg){
     /* PANOUL DE CASCADĂ (D-259): placa verticală de la capătul blatului, de la pardoseală, mitrată la 45° în sus. Rândul poartă lungimea pe muchia
        exterioară (cea lungă, până la fața de sus a plăcii), `bevel:{top:45}`; cutia 3D stă sub placă (de la pardoseală până la fața ei de jos),
        cu grosimea pe x. Nu se găurește (în ops, `blat` se prelucrează numai cu grosimea pe y) și nu are decupaje. */
+    if(cfg.splash){   /* D-274: placa de pe perete deasupra blatului (alzatina), din același material */
+      const H=+cfg.splash.H;
+      if(!(H>=40)) throw new Error("Blat: placa de pe perete cere cel puțin 40 mm înălțime");
+      const o={elemento:"Alzatina",lung:Math.round(L),larg:Math.round(H),pz:1,bordo:(takesEdge(cfg,"Alzatina","blat"))?"1L":"",mat:mB.label,role:"blat",axis_mapping:{lung:"L",larg:"H",sp:"P"},sp:th};
+      return {pieces:[o],boxes:[{x0:0,x1:L,y0:0,y1:H,z0:0,z1:th,kind:"p",role:"blat",pk:1}]};
+    }
     if(cfg.wf){
       const H=+cfg.wf.H;
       if(!(H>th)) throw new Error("Blat cascadă: înălțimea trebuie să fie mai mare decât grosimea plăcii");
@@ -12867,6 +12950,12 @@ Object.assign(EL_I18N.de,{"Blat": "Arbeitsplatte", "Anta curva (rotund)": "Gebog
 Object.assign(EL_I18N.pl,{"Blat": "Blat", "Anta curva (rotund)": "Drzwi gięte (okrągłe)", "Anta (racordato)": "Drzwi (łączone)"});
 Object.assign(EL_I18N.es,{"Blat": "Encimera", "Anta curva (rotund)": "Puerta curva (redondo)", "Anta (racordato)": "Puerta (curva)"});
 /* D-259: panoul de cascadă al blatului */
+Object.assign(EL_I18N.ro,{"Alzatina":"Placă de perete (alzatina)","Ripiano fisso sopra cassetti":"Raft fix peste sertare","Ripiano portabottiglie":"Poliță portsticlă","Montante portabottiglie":"Montant portsticlă","Listello portabottiglie sagomato":"Lisă portsticlă festonată","Profilo anta in alluminio (verticale)":"Profil ușă aluminiu (vertical)","Profilo anta in alluminio (orizzontale)":"Profil ușă aluminiu (orizontal)","Maniglia profilo per anta in alluminio":"Mâner-profil pentru ușa de aluminiu"});
+Object.assign(EL_I18N.en,{"Alzatina":"Backsplash","Ripiano fisso sopra cassetti":"Fixed shelf above drawers","Ripiano portabottiglie":"Bottle rack top","Montante portabottiglie":"Bottle rack upright","Listello portabottiglie sagomato":"Scalloped bottle rail","Profilo anta in alluminio (verticale)":"Aluminium door profile (upright)","Profilo anta in alluminio (orizzontale)":"Aluminium door profile (rail)","Maniglia profilo per anta in alluminio":"Profile handle for aluminium door"});
+Object.assign(EL_I18N.fr,{"Alzatina":"Crédence","Ripiano fisso sopra cassetti":"Tablette fixe au-dessus des tiroirs","Ripiano portabottiglie":"Dessus du porte-bouteilles","Montante portabottiglie":"Montant du porte-bouteilles","Listello portabottiglie sagomato":"Traverse porte-bouteilles festonnée","Profilo anta in alluminio (verticale)":"Profil de porte aluminium (montant)","Profilo anta in alluminio (orizzontale)":"Profil de porte aluminium (traverse)","Maniglia profilo per anta in alluminio":"Poignée profil pour porte aluminium"});
+Object.assign(EL_I18N.de,{"Alzatina":"Wandpaneel (Rückwand)","Ripiano fisso sopra cassetti":"Fester Boden über den Schubladen","Ripiano portabottiglie":"Deckel Flaschenregal","Montante portabottiglie":"Seite Flaschenregal","Listello portabottiglie sagomato":"Gewellte Flaschenleiste","Profilo anta in alluminio (verticale)":"Alu-Türprofil (senkrecht)","Profilo anta in alluminio (orizzontale)":"Alu-Türprofil (waagerecht)","Maniglia profilo per anta in alluminio":"Profilgriff für Alutür"});
+Object.assign(EL_I18N.pl,{"Alzatina":"Panel ścienny nad blatem","Ripiano fisso sopra cassetti":"Półka stała nad szufladami","Ripiano portabottiglie":"Wieniec stojaka na butelki","Montante portabottiglie":"Bok stojaka na butelki","Listello portabottiglie sagomato":"Falowana listwa na butelki","Profilo anta in alluminio (verticale)":"Profil drzwi aluminiowy (pionowy)","Profilo anta in alluminio (orizzontale)":"Profil drzwi aluminiowy (poziomy)","Maniglia profilo per anta in alluminio":"Uchwyt profilowy do drzwi aluminiowych"});
+Object.assign(EL_I18N.es,{"Alzatina":"Copete","Ripiano fisso sopra cassetti":"Estante fijo sobre los cajones","Ripiano portabottiglie":"Tapa del botellero","Montante portabottiglie":"Lateral del botellero","Listello portabottiglie sagomato":"Listón botellero festoneado","Profilo anta in alluminio (verticale)":"Perfil de puerta de aluminio (vertical)","Profilo anta in alluminio (orizzontale)":"Perfil de puerta de aluminio (horizontal)","Maniglia profilo per anta in alluminio":"Tirador perfil para puerta de aluminio"});
 Object.assign(EL_I18N.ro,{"Blat cascadă": "Blat cascadă"});
 Object.assign(EL_I18N.en,{"Blat cascadă": "Waterfall panel"});
 Object.assign(EL_I18N.fr,{"Blat cascadă": "Chute de plan (waterfall)"});
@@ -14138,6 +14227,18 @@ function wineFromForm(cfg){
   if(c>0&&r>0){ cfg.wineCols=c; cfg.wineRows=r; } else { delete cfg.wineCols; delete cfg.wineRows; }
   return cfg;
 }
+/* D-274: cote de raft, portsticlă pe jumătate / festonată, ușă din profil de aluminiu. Gol = câmpul nu există (distinta de dinainte) */
+function listMm(v){ return String(v||"").split(/[,;\s]+/).map(Number).filter(n=>n>0&&n<=6000).slice(0,12); }
+function vitrineFromForm(cfg){
+  if(!$("bShelfAt")) return cfg;
+  const std=$("bTipo").value==="standard", a=listMm($("bShelfAt").value), w=listMm($("bWineShelfAt").value), z=$("bWineZone").value, st=$("bWineStyle").value, al=$("bAlu").value;
+  if(std&&a.length) cfg.shelfAt=a; else delete cfg.shelfAt;
+  if(std&&w.length&&z) cfg.wineShelfAt=w; else delete cfg.wineShelfAt;
+  if(std&&cfg.wineCols>0&&z) cfg.wineZone=z; else delete cfg.wineZone;
+  if(std&&cfg.wineCols>0&&st==="scallop") cfg.wineStyle=st; else delete cfg.wineStyle;
+  if(std&&al&&$("bFront").value==="vetro"){ cfg.aluFrame=1; if(al==="black") cfg.aluFin="black"; else delete cfg.aluFin; } else { delete cfg.aluFrame; delete cfg.aluFin; delete cfg.aluPullY; }
+  return cfg;
+}
 function tableFromForm(cfg){
   const r=$("bTblR"), sh=$("bLegShape"), d=$("bLegD"); if(!r||!sh||!d||typeof EBTable!=="object"||!EBTable) return cfg;
   const tav=$("bTipo").value==="tavolo";
@@ -14184,7 +14285,7 @@ function mediaFromForm(cfg){
 }
 function cfgFromForm(){
   const v=(id,def)=>{const n=parseInt($(id).value,10);return isFinite(n)&&n>=0?n:def;};
-  return mediaFromForm(hallFromForm(fluteFromForm(cushionFromForm(tableFromForm(glassFromForm(wineFromForm(tiltFromForm({name:$("bName").value.trim(), type:$("bTipo").value,
+  return vitrineFromForm(mediaFromForm(hallFromForm(fluteFromForm(cushionFromForm(tableFromForm(glassFromForm(wineFromForm(tiltFromForm({name:$("bName").value.trim(), type:$("bTipo").value,
     L:Math.max(100,v("bL",800)), L2:Math.max(300,v("bL2",900)),
     H:(()=>{ const sl=slopeFromForm(); return sl&&sl.h0>0&&sl.h1>0?Math.max(sl.h0,sl.h1):Math.max(100,v("bH",720)); })(),
     P:$("bTipo").value==="contur"?contDepth():(["lambriu","boiserie"].includes($("bTipo").value)?lamDepth():Math.max(100,v("bP",500))),
@@ -14266,7 +14367,7 @@ function cfgFromForm(){
        assolute, il modo dello schienale, gli arretramenti. Senza questa riga
        il primo tocco su un campo qualunque le cancellava in silenzio. */
     ...($("bTipo").value==="contur"?contCfg():{}),
-    ...cfgCarry(buildCfg)}))))))));
+    ...cfgCarry(buildCfg)})))))))));
 }
 /* grosimea piesei cu contur = materialul corpului (informativ, ca adâncimea lambriului) */
 function contDepth(){ const m=matById($("bMatBody").value); return Math.max(1,m&&+m.th>0?+m.th:0); }
@@ -14296,7 +14397,7 @@ function contSync(redraw){
   contStore(); renderContParts();
   if(redraw) drawPreview();
 }
-const CFG_CARRY=LAYOUT_KEYS.concat(FIT_KEYS,["ledShelves","backMode","geom","edgeSeal","mirror","edgeOv","flute","fluteW","fluteP","shelfTilt","shelfLip","wineCols","wineRows","shelfMat","tableR","legShape","legD","cushion","cushionY","ledAt","hooks","hookY","fluteBack","fluteDrawers","mirrorFrame","tv","tvY","fireplace","fireW","fireH","reveal"]);
+const CFG_CARRY=LAYOUT_KEYS.concat(FIT_KEYS,["ledShelves","backMode","geom","edgeSeal","mirror","edgeOv","flute","fluteW","fluteP","shelfTilt","shelfLip","wineCols","wineRows","shelfMat","shelfAt","wineShelfAt","wineZone","wineStyle","aluFrame","aluFin","aluPullY","tableR","legShape","legD","cushion","cushionY","ledAt","hooks","hookY","fluteBack","fluteDrawers","mirrorFrame","tv","tvY","fireplace","fireW","fireH","reveal"]);
 function cfgCarry(src){
   const o={}; if(!src) return o;
   CFG_CARRY.forEach(k=>{ const v=src[k];
@@ -14331,6 +14432,9 @@ function syncBuildForm(){
   $("rowBow").style.display=($("bFront").value==="curvo")?"":"none";
   $("bFrameW").value=buildCfg.frameW||""; $("rowFrameW").style.display=(["vetro","shaker"].includes($("bFront").value))?"":"none";
   $("bShelfMat").value=buildCfg.shelfMat||""; $("rowShelfMat").style.display=($("bFront").value==="vetro")?"":"none";
+  $("bAlu").value=buildCfg.aluFrame?(buildCfg.aluFin==="black"?"black":"bronze"):""; $("rowAlu").style.display=($("bFront").value==="vetro")?"":"none";
+  $("bShelfAt").value=Array.isArray(buildCfg.shelfAt)?buildCfg.shelfAt.join(", "):""; $("bWineShelfAt").value=Array.isArray(buildCfg.wineShelfAt)?buildCfg.wineShelfAt.join(", "):"";
+  $("bWineZone").value=buildCfg.wineZone||""; $("bWineStyle").value=buildCfg.wineStyle||"";
   $("bRc").value=buildCfg.rcorner||"";
   $("rowRc").style.display=($("bTipo").value==="raccordato")?"":"none";
   $("bOpen").value=buildCfg.rOpen||""; $("bOpenDoor").value=buildCfg.rDoor?"1":""; $("bOpenDr").value=buildCfg.rDrawers||""; renderOpenRow(buildCfg.type);
@@ -15431,7 +15535,7 @@ function renderBuild(){
     $("bFront").addEventListener("change",()=>{
       $("rowBow").style.display=($("bFront").value==="curvo")?"":"none";
       $("rowFrameW").style.display=(["vetro","shaker"].includes($("bFront").value))?"":"none";
-      $("rowShelfMat").style.display=($("bFront").value==="vetro")?"":"none";
+      $("rowShelfMat").style.display=($("bFront").value==="vetro")?"":"none"; $("rowAlu").style.display=($("bFront").value==="vetro")?"":"none";
       if($("bFront").value==="curvo"&&!$("bBow").value) $("bBow").value=40;
       drawPreview();
     });
@@ -20455,6 +20559,7 @@ function wtSegName(wt,r,sg){ return r.segments.length===1?wt.name:wt.name+" "+sg
 function wtSig(wt,r){
   const base=[r.mods,wt.ovF,wt.ovS,wt.through,wt.cutouts,wt.mat,wt.joint||"butt",wt.joints||[]];
   /* D-259: câmpurile noi intră în amprentă numai când există (blatul de dinainte rămâne «la zi») */
+  if(+wt.splash>0) base.push("splash",+wt.splash);
   if(wt.waterfall||(+wt.overhang>0)) base.push(wt.waterfall||null,+wt.overhang||0,wt.overhangSide==="front"?"front":"back");
   if(wt.edgeMitre==="front"||wt.edgeMitre==="all") base.push("em:"+wt.edgeMitre);   /* D-264: numai când există */
   return JSON.stringify(base);
@@ -20484,6 +20589,11 @@ function wtApply(p,wt){
     if(wt.edgeMitre==="front"||wt.edgeMitre==="all") cfg.edgeMitre=wt.edgeMitre;   /* D-264 */
     generateInto(p,cfg);
     layout()[name]={wall:sg.wall,from:sg.from,off:sg.off||0,lift:sg.y,rot:0};
+    if(+wt.splash>0){   /* D-274 */
+      const sn=name+" · "+((wt.wfLbl&&wt.wfLbl.splash)||"alzatina"); names.push(sn);
+      generateInto(p,{name:sn,type:"blat",L:sg.L,P:+(matById(wt.mat)||{}).th||20,matBody:wt.mat,matFront:wt.mat,matBack:wt.mat,bordo:"1L",splash:{H:+wt.splash},wt:wt.id});
+      layout()[sn]={wall:sg.wall,from:sg.from,off:0,lift:sg.y+(+(matById(wt.mat)||{}).th||0),rot:0};
+    }
   });
   /* panourile de cascadă (D-259): module `blat` verticale, de la pardoseală, în afara corpului */
   (r.waterfalls||[]).forEach(wp=>{
@@ -20564,6 +20674,7 @@ function renderWorktops(RL){
         <div class="f"><label>${esc(ts("wtWaterfall"))}</label><select data-wi="${wi}" data-wsel="waterfall">${[["","wtWfNone"],["sx","wtWfSx"],["dx","wtWfDx"],["both","wtWfBoth"]].map(([v,k])=>`<option value="${v}"${(wt.waterfall||"")===v?" selected":""}>${esc(ts(k))}</option>`).join("")}</select></div>
         <div class="f"><label>${esc(ts("wtOverhang"))}</label><input data-wi="${wi}" data-wf="overhang" type="number" inputmode="numeric" min="0" value="${wt.overhang==null?"":wt.overhang}"></div>
       </div>
+      <div class="f"><label>${esc(ts("wtSplash"))}</label><input data-wi="${wi}" data-wf="splash" type="number" inputmode="numeric" min="0" value="${wt.splash==null?"":wt.splash}"></div>
       ${+wt.overhang>0?`<div class="f"><label>${esc(ts("wtOverhangSide"))}</label><select data-wi="${wi}" data-wsel="overhangSide"><option value="back"${wt.overhangSide!=="front"?" selected":""}>${esc(ts("wtOvBack"))}</option><option value="front"${wt.overhangSide==="front"?" selected":""}>${esc(ts("wtOvFront"))}</option></select></div>`:""}
       ${wt.waterfall?`<div class="mini">${esc(ts("wtWfHint"))}</div>`:""}
       ${joints?`<div class="mini" style="margin:6px 0 2px">${esc(ts("wtCorner"))}</div><div class="chips">${joints}</div><div class="f" style="margin-top:6px"><label>${esc(ts("wtJointType"))}</label><select data-wi="${wi}" data-wj="1"><option value="butt"${wt.joint!=="mitre"?" selected":""}>${esc(ts("wtJointButt"))}</option><option value="mitre"${wt.joint==="mitre"?" selected":""}>${esc(ts("wtJointMitre"))}</option></select></div>`:""}
@@ -23241,7 +23352,7 @@ function aiContext(mode){
     const c=cfgFromForm(), keep={};
     ["name","type","L","L2","H","P","matBody","matFront","matBack","plinth","tram","shelves","drawers",
      "doors","back","hang","boxes","front","support","handles","shelfType","corner","cornerKind","top","topRailW","golaH","golaC","golaType","razaR","razaCorner",
-     "angL","angR","hangGap","shelfEven","shelfStep","shelfTilt","shelfLip","wineCols","wineRows","tableR","legShape","legD","cushion","hooks","hookY","fluteBack","fluteDrawers","mirrorFrame","tv","tvY","fireplace","fireW","fireH","reveal","cushionY","shelfMat","secMode","secDrawers","secDrawerH","secDrawerNL","secPull",
+     "angL","angR","hangGap","shelfEven","shelfStep","shelfTilt","shelfLip","wineCols","wineRows","shelfAt","wineShelfAt","wineZone","wineStyle","aluFrame","aluFin","aluPullY","tableR","legShape","legD","cushion","hooks","hookY","fluteBack","fluteDrawers","mirrorFrame","tv","tvY","fireplace","fireW","fireH","reveal","cushionY","shelfMat","secMode","secDrawers","secDrawerH","secDrawerNL","secPull",
      "drawerSys","drawerDist","drawerFH","drawerZone","drawerH","drawerInset","drawerPos",
      "backMode","partitions","fronts","depthProfile","customCuts","drawerBlocks","backCols","backCutouts","backRails","fillers"].forEach(k=>{ if(c[k]!=null) keep[k]=c[k]; });
     if(c.geom&&c.geom.setback_ripiano!=null) keep.shelfSetback=c.geom.setback_ripiano;
@@ -24503,12 +24614,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.180.0"; /* APP_VER-MARKER */
+const APP_VER="5.181.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v390";
+const SW_CACHE="ebanist-v391";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

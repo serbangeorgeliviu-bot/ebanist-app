@@ -39,7 +39,7 @@ module.exports = [
   ambience: "soft room tone, faint fabric and wood textures",
   notModelled: ["LED under each bookcase shelf (one strip under the ceiling)", "light halo behind the travertine panel", "travertine veining as a 3D texture", "herringbone parquet and room walls in the app view", "TV frame detail"] },
 
-{ ep: 3, room: "dining", title: "The Dining Room", set: 5, spec: "sufragerie-calma",
+{ ep: 3, room: "dining", title: "The Dining Room", set: 5, spec: "sufragerie-previz",
   hook: { callout: "A table 2.6 metres long.", vo: "A table for long dinners.", target: { lx: 2400, lz: 2350, y: 750 } },
   enter: { callout: "Dining room · 4.8 × 4.2 m", vo: "Welcome to the dining room." },
   pan: [{ lx: 400, lz: 0, y: 1500, callout: "Glass cabinets, bronze frames" }, { lx: 2400, lz: 0, y: 1000, callout: "4 floating sideboards" }, { lx: 4400, lz: 0, y: 1500 }],

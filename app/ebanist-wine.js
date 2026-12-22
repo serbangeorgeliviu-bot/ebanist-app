@@ -68,16 +68,29 @@ function geom(cols, rows, W, t) {
   return { cellW: cW, cellH: cH, rackH: rows * (cH + t), hSep: hSep, vSep: vSep, nH: hSep.length, nV: vSep.length };
 }
 
-function fit(cols, rows, W, H, D, t) {
+function fit(cols, rows, W, H, D, t, rail) {
   if (D < MIN_DEPTH.mm - 0.05) return { k: "depth", need: MIN_DEPTH.mm, have: D };
-  var needW = cols * minCellW() + (cols - 1) * t;
+  var needW = cols * minCellW() + (rail ? 0 : (cols - 1) * t);
   if (W < needW - 0.05) return { k: "width", need: needW, have: W };
   var needH = rows * (cellH() + t);
   if (H < needH - 0.05) return { k: "height", need: needH, have: H };
   return null;
 }
 
+/* D-274: lisa festonată = o bază (dreptunghi) + dinți convecși între `n` scobituri egale pe muchia de sus, în care stau sticlele. Întoarce poligoane CONVEXE în planul x-y
+   (vizorul 3D face din fiecare o prismă): primul e baza. */
+var RAIL_H = { mm: 34, est: true };
+function scallop(x0, x1, y0, y1, n) {
+  var w = (x1 - x0) / n, r = Math.min(w / 2 - 6, BOTTLE_D.mm / 2) * 0.82, dp = Math.min(y1 - y0 - 8, 20), mid = y1 - dp, out = [[[x0, y0], [x1, y0], [x1, mid], [x0, mid]]], i;
+  for (i = 0; i <= n; i++) {
+    var a = i === 0 ? x0 : x0 + (i - 0.5) * w + r, b = i === n ? x1 : x0 + (i + 0.5) * w - r;
+    out.push([[a - (i === 0 ? 0 : 8), mid], [b + (i === n ? 0 : 8), mid], [b - (i === n ? 0 : 3), y1], [a + (i === 0 ? 0 : 3), y1]]);
+  }
+  return out;
+}
+
 root.EBWine = {
+  RAIL_H: RAIL_H, scallop: scallop,
   COLS_MAX: COLS_MAX, ROWS_MAX: ROWS_MAX, BOTTLE_D: BOTTLE_D, JOC: JOC, MIN_DEPTH: MIN_DEPTH,
   colsOf: colsOf, rowsOf: rowsOf, on: on, blocker: blocker, geom: geom, fit: fit, emit: r1
 };
