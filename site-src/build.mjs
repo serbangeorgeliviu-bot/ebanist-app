@@ -34,6 +34,9 @@ const GUIDES = fs.readdirSync(path.join(SRC, "guides")).filter(f => f.endsWith("
   .sort((a, b) => b.date.localeCompare(a.date) || (a.rank ?? 99) - (b.rank ?? 99) || a.slug.localeCompare(b.slug));
 const tplHelp = read("help.html");
 const tplCut = read("cutlist.html");
+/* pagini de serie (D-262): site-src/series/<slug>.json — unde aterizează cine vine dintr-un clip; butonul deschide un proiect demo din aplicație */
+const tplSerie = read("serie.html");
+const SERIES = fs.readdirSync(path.join(SRC, "series")).filter(f => f.endsWith(".json")).sort().map(f => ({ slug: f.slice(0, -5), file: `series/${f}`, ...JSON.parse(read(`series/${f}`)) }));
 /* ajutorul: conținutul e al aplicației (app/ebanist-help.js), nu al site-ului — o singură sursă (D-109) */
 const EBHelp = new Function(fs.readFileSync(path.join(ROOT, "app/ebanist-help.js"), "utf8") + "\nreturn globalThis.EBHelp;")();
 const pieces = JSON.parse(read("data/wardrobe-pieces.json"));
@@ -351,6 +354,22 @@ function blogTeaser(L) {
   }).join("\n      ");
 }
 
+/* ---------- pagini de serie ---------- */
+const serieHome = (l, slug) => `${l === cfg.DEFAULT_LANG ? "" : "/" + l}/serie/${slug}/`;
+const serieUrl = (l, slug) => cfg.SITE_URL + serieHome(l, slug);
+function serieBlocks(L, g) {
+  const c = g[L], u = l => serieUrl(l, g.slug), h = l => serieHome(l, g.slug);
+  const v = g.video[L] || g.video.default;
+  const body = c.points.map((x, i) => `<div class="blog-item"><span class="mono">${String(i + 1).padStart(2, "0")}</span><div><h2 class="case-h2">${esc(x.h)}</h2><p>${esc(x.p)}</p></div></div>`).join("\n      ");
+  const jsonld = JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", name: c.title, description: c.desc, inLanguage: L, url: u(L), isPartOf: { "@type": "WebSite", name: "Ebanist", url: cfg.SITE_URL } }).replace(/</g, "\\u003c");
+  return { url: u(L), hreflang: hreflang(u), langlinks: langLinks(L, h), langpick: langPick(L, h), jsonld,
+    stitle: esc(c.title), sdesc: esc(c.desc), skicker: esc(c.kicker), sh: esc(c.h), slead: esc(c.lead), sbody: body,
+    sbtn: esc(c.btn), snote: esc(c.note), sotherBtn: esc(c.blank), scta: esc(c.cta),
+    sdemo: `${cfg.APP_URL}?lang=${L}&demo=${g.demo}&utm_source=site&utm_medium=web&utm_campaign=${g.slug}`,
+    sapp: `${cfg.APP_URL}?lang=${L}&utm_source=site&utm_medium=web&utm_campaign=${g.slug}`,
+    svideo: `<figure class="wrap blog-hero-img is-vid"><video controls autoplay muted loop playsinline preload="metadata" poster="${v.poster}" aria-label="${esc(c.h)}"><source src="${v.src}" type="video/mp4"></video></figure>` };
+}
+
 /* ---------- randare ---------- */
 const ICO_IG = "<svg class=\"soc-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.3\" cy=\"6.7\" r=\".6\" fill=\"currentColor\"/></svg>", ICO_FB = "<svg class=\"soc-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M13.6 21v-7.6h2.6l.4-3.1h-3V8.4c0-.9.3-1.5 1.6-1.5h1.6V4.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3.1h2.7V21z\"/></svg>";
 function render(L, tplSrc = tpl, mode = null) {
@@ -370,6 +389,8 @@ function render(L, tplSrc = tpl, mode = null) {
     helpTopicsH: esc(EBHelp.ui(L).topics), helpFaqH: esc(EBHelp.ui(L).faq), helpContactH: esc(EBHelp.ui(L).contact), og: "og-" + L + ".jpg" });
   if (mode === "cut") Object.assign(blocks, { url: cutUrl(L), hreflang: hreflang(cutUrl), langlinks: langLinks(L, cutHome), langpick: langPick(L, cutHome), jsonld: cutJsonld(L), og: "og-" + L + ".jpg" });
   if (guide) Object.assign(blocks, guideBlocks(L, guide), { og: "blog-whats-new.jpg" });
+  const serie = typeof mode === "string" && mode.startsWith("serie:") ? SERIES.find(g => g.slug === mode.slice(6)) : null;
+  if (serie) Object.assign(blocks, serieBlocks(L, serie), { og: "og-" + L + ".jpg" });
   if (mode === "blogIdx") Object.assign(blocks, { url: blogUrl(L), hreflang: hreflang(blogUrl), langlinks: langLinks(L, blogHome), langpick: langPick(L, blogHome), jsonld: blogJsonld(L) });
   return stripHtmlComments(tplSrc.replace(/\{\{([@a-zA-Z0-9_.:-]+)\}\}/g, (m, key, off, src) => {
     let v;
@@ -405,6 +426,12 @@ for (const L of cfg.LANGS) {
     const o = path.join(OUT, guideHome(L, g.slug).slice(1), "index.html");
     fs.mkdirSync(path.dirname(o), { recursive: true });
     fs.writeFileSync(o, render(L, tplGuide, "guide:" + g.slug));
+    console.log("✓", path.relative(OUT, o));
+  }
+  for (const g of SERIES) {
+    const o = path.join(OUT, serieHome(L, g.slug).slice(1), "index.html");
+    fs.mkdirSync(path.dirname(o), { recursive: true });
+    fs.writeFileSync(o, render(L, tplSerie, "serie:" + g.slug));
     console.log("✓", path.relative(OUT, o));
   }
   for (const [dir, src, md] of [[blogHome(L), tplBlogIdx, "blogIdx"], [postHome(L), tplPost, "post"], [post5Home(L), tplPost5, "post5"], [post6Home(L), tplPost6, "post6"], [helpHome(L), tplHelp, "help"], [cutHome(L), tplCut, "cut"]]) {
@@ -453,6 +480,10 @@ for (const l of cfg.LANGS) urls.push(`  <url><loc>${post6Url(l)}</loc><lastmod>$
 for (const g of GUIDES) {
   const gl = lmod(["guide.html", g.file]), ga = g.langs.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${guideUrl(l, g.slug)}"/>`).join("\n") + xdef(guideUrl(g.langs.includes(cfg.DEFAULT_LANG) ? cfg.DEFAULT_LANG : g.langs[0], g.slug));
   for (const l of g.langs) urls.push(`  <url><loc>${guideUrl(l, g.slug)}</loc><lastmod>${gl}</lastmod><priority>0.8</priority>\n${ga}\n  </url>`);
+}
+for (const g of SERIES) {
+  const sl = lmod(["serie.html", g.file]), sa = cfg.LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${serieUrl(l, g.slug)}"/>`).join("\n") + xdef(serieUrl(cfg.DEFAULT_LANG, g.slug));
+  for (const l of cfg.LANGS) urls.push(`  <url><loc>${serieUrl(l, g.slug)}</loc><lastmod>${sl}</lastmod><priority>0.7</priority>\n${sa}\n  </url>`);
 }
 for (const [p, pr] of [["/app/", "0.8"], ["/privacy.html", "0.3"], ["/stergere-cont.html", "0.3"], ["/termeni.html", "0.3"], ["/rambursare.html", "0.3"]])
   urls.push(`  <url><loc>${cfg.SITE_URL}${p}</loc><lastmod>${LM.legal}</lastmod><priority>${pr}</priority></url>`);

@@ -1,0 +1,192 @@
+{
+ "demo": "kitchen",
+ "video": {
+  "default": {
+   "src": "/site/video/ebanist-montaj.mp4",
+   "poster": "/site/video/poster-montaj.webp"
+  },
+  "it": {
+   "src": "/site/video/ebanist-cucina-it.mp4",
+   "poster": "/site/video/poster-cucina.webp"
+  },
+  "en": {
+   "src": "/site/video/ebanist-ep1-en.mp4",
+   "poster": "/site/video/poster-ep1.webp"
+  }
+ },
+ "en": {
+  "title": "From cabinet to cut list: open a real kitchen in Ebanist",
+  "desc": "Open a ready kitchen project in the browser: 3D, cut list and drilling for every panel. No account.",
+  "kicker": "The workshop series",
+  "h": "A wrong millimetre costs a panel",
+  "lead": "Open a ready kitchen, tap any unit and see its panels, sizes and holes before you cut.",
+  "btn": "Open the example kitchen",
+  "note": "No account. Opens in your browser; your own projects are not touched.",
+  "cta": "Check the next panel before you cut it",
+  "blank": "Start an empty project",
+  "points": [
+   {
+    "h": "Every panel has its size",
+    "p": "The cut list follows the 3D model: change a width and the parts change with it."
+   },
+   {
+    "h": "Holes drawn per part",
+    "p": "Hinges, runners and connectors appear on the panel they belong to. Check the sizes against your hardware before drilling."
+   },
+   {
+    "h": "What is free",
+    "p": "Look at the 3D and the list on screen for free. Printing and exporting documents is Pro, with one free sample page with a watermark."
+   }
+  ]
+ },
+ "ro": {
+  "title": "De la corp la lista de debitare: deschide o bucătărie în Ebanist",
+  "desc": "Deschide în browser un proiect de bucătărie gata făcut: 3D, listă de debitare și găuri pe fiecare piesă. Fără cont.",
+  "kicker": "Seria de atelier",
+  "h": "Un milimetru greșit costă o placă",
+  "lead": "Deschide o bucătărie gata făcută, atinge orice corp și vezi piesele, cotele și găurile înainte să tai.",
+  "btn": "Deschide bucătăria-exemplu",
+  "note": "Fără cont. Se deschide în browser; proiectele tale nu sunt atinse.",
+  "cta": "Verifică piesa următoare înainte s-o tai",
+  "blank": "Începe un proiect gol",
+  "points": [
+   {
+    "h": "Fiecare piesă are cota ei",
+    "p": "Lista de debitare urmează modelul 3D: schimbi o lățime și se schimbă piesele."
+   },
+   {
+    "h": "Găurile, pe fiecare piesă",
+    "p": "Balamalele, glisierele și conectorii apar pe placa de care țin. Compară cotele cu feroneria ta înainte de găurit."
+   },
+   {
+    "h": "Ce e gratuit",
+    "p": "3D-ul și lista le vezi gratuit pe ecran. Tipărirea și exportul documentelor sunt Pro, cu o foaie gratuită de probă cu filigran."
+   }
+  ]
+ },
+ "it": {
+  "title": "Dal mobile alla distinta: apri una cucina vera in Ebanist",
+  "desc": "Apri nel browser un progetto di cucina pronto: 3D, distinta di taglio e forature su ogni pannello. Senza account.",
+  "kicker": "La serie di bottega",
+  "h": "Un millimetro sbagliato costa un pannello",
+  "lead": "Apri una cucina pronta, tocca un mobile e vedi pannelli, quote e fori prima di tagliare.",
+  "btn": "Apri la cucina di esempio",
+  "note": "Senza account. Si apre nel browser; i tuoi progetti non vengono toccati.",
+  "cta": "Controlla il prossimo pannello prima di tagliarlo",
+  "blank": "Inizia un progetto vuoto",
+  "points": [
+   {
+    "h": "Ogni pannello ha la sua quota",
+    "p": "La distinta segue il modello 3D: cambi una larghezza e cambiano i pezzi."
+   },
+   {
+    "h": "I fori, pezzo per pezzo",
+    "p": "Cerniere, guide e giunzioni compaiono sul pannello giusto. Confronta le quote con la tua ferramenta prima di forare."
+   },
+   {
+    "h": "Cosa è gratis",
+    "p": "3D e distinta si guardano gratis a schermo. Stampare ed esportare i documenti è Pro, con una pagina di prova gratuita con filigrana."
+   }
+  ]
+ },
+ "fr": {
+  "title": "Du meuble à la liste de débit : ouvrez une cuisine dans Ebanist",
+  "desc": "Ouvrez dans le navigateur un projet de cuisine prêt : 3D, liste de débit et perçages sur chaque panneau. Sans compte.",
+  "kicker": "La série atelier",
+  "h": "Un millimètre faux coûte un panneau",
+  "lead": "Ouvrez une cuisine prête, touchez un meuble et voyez panneaux, cotes et perçages avant de couper.",
+  "btn": "Ouvrir la cuisine d’exemple",
+  "note": "Sans compte. S’ouvre dans le navigateur ; vos projets ne sont pas touchés.",
+  "cta": "Vérifiez le prochain panneau avant de le couper",
+  "blank": "Commencer un projet vide",
+  "points": [
+   {
+    "h": "Chaque panneau a sa cote",
+    "p": "La liste de débit suit le modèle 3D : changez une largeur, les pièces changent."
+   },
+   {
+    "h": "Les perçages, pièce par pièce",
+    "p": "Charnières, coulisses et assemblages apparaissent sur le bon panneau. Comparez les cotes à votre quincaillerie avant de percer."
+   },
+   {
+    "h": "Ce qui est gratuit",
+    "p": "La 3D et la liste se consultent gratuitement à l’écran. Imprimer et exporter les documents est Pro, avec une page d’essai gratuite filigranée."
+   }
+  ]
+ },
+ "de": {
+  "title": "Vom Korpus zur Zuschnittliste: eine echte Küche in Ebanist öffnen",
+  "desc": "Fertiges Küchenprojekt im Browser öffnen: 3D, Zuschnittliste und Bohrungen für jede Platte. Ohne Konto.",
+  "kicker": "Die Werkstatt-Serie",
+  "h": "Ein falscher Millimeter kostet eine Platte",
+  "lead": "Öffnen Sie eine fertige Küche, tippen Sie einen Schrank an und sehen Sie Teile, Maße und Bohrungen vor dem Zuschnitt.",
+  "btn": "Beispielküche öffnen",
+  "note": "Ohne Konto. Öffnet im Browser; Ihre Projekte bleiben unberührt.",
+  "cta": "Prüfen Sie die nächste Platte vor dem Schnitt",
+  "blank": "Leeres Projekt beginnen",
+  "points": [
+   {
+    "h": "Jedes Teil hat sein Maß",
+    "p": "Die Zuschnittliste folgt dem 3D-Modell: Breite ändern, Teile ändern sich."
+   },
+   {
+    "h": "Bohrungen pro Teil",
+    "p": "Scharniere, Auszüge und Verbinder stehen auf der richtigen Platte. Vergleichen Sie die Maße vor dem Bohren mit Ihren Beschlägen."
+   },
+   {
+    "h": "Was kostenlos ist",
+    "p": "3D und Liste sehen Sie kostenlos am Bildschirm. Drucken und Exportieren ist Pro, mit einer kostenlosen Probeseite mit Wasserzeichen."
+   }
+  ]
+ },
+ "es": {
+  "title": "Del mueble al despiece: abre una cocina real en Ebanist",
+  "desc": "Abre en el navegador un proyecto de cocina listo: 3D, despiece y taladros en cada panel. Sin cuenta.",
+  "kicker": "La serie de taller",
+  "h": "Un milímetro mal cuesta un tablero",
+  "lead": "Abre una cocina lista, toca un mueble y mira piezas, medidas y taladros antes de cortar.",
+  "btn": "Abrir la cocina de ejemplo",
+  "note": "Sin cuenta. Se abre en el navegador; tus proyectos no se tocan.",
+  "cta": "Revisa la próxima pieza antes de cortarla",
+  "blank": "Empezar un proyecto vacío",
+  "points": [
+   {
+    "h": "Cada panel tiene su medida",
+    "p": "El despiece sigue al modelo 3D: cambias un ancho y cambian las piezas."
+   },
+   {
+    "h": "Los taladros, pieza a pieza",
+    "p": "Bisagras, guías y conectores aparecen en el panel correcto. Compara las medidas con tus herrajes antes de taladrar."
+   },
+   {
+    "h": "Qué es gratis",
+    "p": "El 3D y la lista se ven gratis en pantalla. Imprimir y exportar documentos es Pro, con una página de prueba gratuita con marca de agua."
+   }
+  ]
+ },
+ "pl": {
+  "title": "Od korpusu do listy cięcia: otwórz kuchnię w Ebanist",
+  "desc": "Otwórz w przeglądarce gotowy projekt kuchni: 3D, lista cięcia i otwory na każdej płycie. Bez konta.",
+  "kicker": "Seria warsztatowa",
+  "h": "Jeden błędny milimetr kosztuje płytę",
+  "lead": "Otwórz gotową kuchnię, dotknij korpusu i zobacz części, wymiary i otwory przed cięciem.",
+  "btn": "Otwórz przykładową kuchnię",
+  "note": "Bez konta. Otwiera się w przeglądarce; Twoje projekty pozostają nietknięte.",
+  "cta": "Sprawdź następną płytę, zanim ją przetniesz",
+  "blank": "Zacznij pusty projekt",
+  "points": [
+   {
+    "h": "Każda płyta ma swój wymiar",
+    "p": "Lista cięcia idzie za modelem 3D: zmieniasz szerokość, zmieniają się części."
+   },
+   {
+    "h": "Otwory na każdej części",
+    "p": "Zawiasy, prowadnice i łączniki są na właściwej płycie. Porównaj wymiary ze swoimi okuciami przed wierceniem."
+   },
+   {
+    "h": "Co jest darmowe",
+    "p": "3D i listę obejrzysz za darmo na ekranie. Druk i eksport dokumentów to Pro, z darmową stroną próbną ze znakiem wodnym."
+   }
+  ]
+ }
+}

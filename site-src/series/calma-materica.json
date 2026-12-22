@@ -1,0 +1,184 @@
+{
+ "demo": "living",
+ "video": {
+  "default": {
+   "src": "/site/video/ebanist-montaj.mp4",
+   "poster": "/site/video/poster-montaj.webp"
+  }
+ },
+ "en": {
+  "title": "Calma Materica: the render that can be built",
+  "desc": "Open a TV wall in Ebanist: what you see in 3D is made of real panels, with a cut list. No account.",
+  "kicker": "Calma Materica",
+  "h": "What you see can be built",
+  "lead": "The room in the render is made of panels with real sizes. Open the TV wall and turn it around.",
+  "btn": "Open the TV wall",
+  "note": "No account. Opens in your browser; your own projects are not touched.",
+  "cta": "From the picture to the panels",
+  "blank": "Start an empty project",
+  "points": [
+   {
+    "h": "Real panels, not a picture",
+    "p": "Each unit in the 3D has a cut list with sizes in millimetres."
+   },
+   {
+    "h": "Hardware in the model",
+    "p": "Lift-up doors, TV lift and drawers are placed with their mechanisms; check them against the maker’s sheet."
+   },
+   {
+    "h": "For client and maker",
+    "p": "The client sees the room, the maker sees the parts, from the same project."
+   }
+  ]
+ },
+ "ro": {
+  "title": "Calma Materica: randarea care se poate construi",
+  "desc": "Deschide un perete TV în Ebanist: ce vezi în 3D e făcut din piese reale, cu listă de debitare. Fără cont.",
+  "kicker": "Calma Materica",
+  "h": "Ce vezi se poate construi",
+  "lead": "Camera din randare e făcută din plăci cu cote reale. Deschide peretele TV și rotește-l.",
+  "btn": "Deschide peretele TV",
+  "note": "Fără cont. Se deschide în browser; proiectele tale nu sunt atinse.",
+  "cta": "De la imagine la piese",
+  "blank": "Începe un proiect gol",
+  "points": [
+   {
+    "h": "Piese reale, nu o poză",
+    "p": "Fiecare corp din 3D are lista de debitare cu cote în milimetri."
+   },
+   {
+    "h": "Feroneria în model",
+    "p": "Ușile ridicabile, liftul TV și sertarele au mecanismele lor; verifică-le cu fișa producătorului."
+   },
+   {
+    "h": "Pentru client și meșter",
+    "p": "Clientul vede camera, meșterul vede piesele, din același proiect."
+   }
+  ]
+ },
+ "it": {
+  "title": "Calma Materica: il render che si può costruire",
+  "desc": "Apri una parete TV in Ebanist: ciò che vedi in 3D è fatto di pannelli veri, con la distinta. Senza account.",
+  "kicker": "Calma Materica",
+  "h": "Quello che vedi si può costruire",
+  "lead": "La stanza del render è fatta di pannelli con quote vere. Apri la parete TV e ruotala.",
+  "btn": "Apri la parete TV",
+  "note": "Senza account. Si apre nel browser; i tuoi progetti non vengono toccati.",
+  "cta": "Dall’immagine ai pannelli",
+  "blank": "Inizia un progetto vuoto",
+  "points": [
+   {
+    "h": "Pannelli veri, non una foto",
+    "p": "Ogni mobile in 3D ha la sua distinta con quote in millimetri."
+   },
+   {
+    "h": "La ferramenta nel modello",
+    "p": "Ante a ribalta, alza-TV e cassetti hanno i loro meccanismi; controllali sulla scheda del produttore."
+   },
+   {
+    "h": "Per cliente e falegname",
+    "p": "Il cliente vede la stanza, il falegname vede i pezzi, dallo stesso progetto."
+   }
+  ]
+ },
+ "fr": {
+  "title": "Calma Materica : le rendu qui se construit",
+  "desc": "Ouvrez un mur TV dans Ebanist : ce que vous voyez en 3D est fait de vrais panneaux, avec liste de débit. Sans compte.",
+  "kicker": "Calma Materica",
+  "h": "Ce que vous voyez peut être construit",
+  "lead": "La pièce du rendu est faite de panneaux aux vraies cotes. Ouvrez le mur TV et tournez-le.",
+  "btn": "Ouvrir le mur TV",
+  "note": "Sans compte. S’ouvre dans le navigateur ; vos projets ne sont pas touchés.",
+  "cta": "De l’image aux panneaux",
+  "blank": "Commencer un projet vide",
+  "points": [
+   {
+    "h": "De vrais panneaux, pas une image",
+    "p": "Chaque meuble en 3D a sa liste de débit en millimètres."
+   },
+   {
+    "h": "La quincaillerie dans le modèle",
+    "p": "Portes relevables, élévateur TV et tiroirs ont leurs mécanismes ; vérifiez-les avec la fiche du fabricant."
+   },
+   {
+    "h": "Pour le client et l’artisan",
+    "p": "Le client voit la pièce, l’artisan voit les pièces à couper, dans le même projet."
+   }
+  ]
+ },
+ "de": {
+  "title": "Calma Materica: das Rendering, das man bauen kann",
+  "desc": "TV-Wand in Ebanist öffnen: Was Sie in 3D sehen, besteht aus echten Platten mit Zuschnittliste. Ohne Konto.",
+  "kicker": "Calma Materica",
+  "h": "Was Sie sehen, lässt sich bauen",
+  "lead": "Der Raum im Rendering besteht aus Platten mit echten Maßen. Öffnen Sie die TV-Wand und drehen Sie sie.",
+  "btn": "TV-Wand öffnen",
+  "note": "Ohne Konto. Öffnet im Browser; Ihre Projekte bleiben unberührt.",
+  "cta": "Vom Bild zu den Teilen",
+  "blank": "Leeres Projekt beginnen",
+  "points": [
+   {
+    "h": "Echte Platten statt Bild",
+    "p": "Jeder Schrank im 3D hat seine Zuschnittliste in Millimetern."
+   },
+   {
+    "h": "Beschläge im Modell",
+    "p": "Klappen, TV-Lift und Schubladen haben ihre Mechanik; prüfen Sie sie anhand des Herstellerblatts."
+   },
+   {
+    "h": "Für Kunde und Schreiner",
+    "p": "Der Kunde sieht den Raum, der Schreiner die Teile, aus demselben Projekt."
+   }
+  ]
+ },
+ "es": {
+  "title": "Calma Materica: el render que se puede construir",
+  "desc": "Abre una pared de TV en Ebanist: lo que ves en 3D son paneles reales, con despiece. Sin cuenta.",
+  "kicker": "Calma Materica",
+  "h": "Lo que ves se puede construir",
+  "lead": "La habitación del render está hecha de paneles con medidas reales. Abre la pared de TV y gírala.",
+  "btn": "Abrir la pared de TV",
+  "note": "Sin cuenta. Se abre en el navegador; tus proyectos no se tocan.",
+  "cta": "De la imagen a las piezas",
+  "blank": "Empezar un proyecto vacío",
+  "points": [
+   {
+    "h": "Paneles reales, no una foto",
+    "p": "Cada mueble en 3D tiene su despiece con medidas en milímetros."
+   },
+   {
+    "h": "Los herrajes en el modelo",
+    "p": "Puertas elevables, elevador de TV y cajones llevan sus mecanismos; compruébalos con la ficha del fabricante."
+   },
+   {
+    "h": "Para cliente y carpintero",
+    "p": "El cliente ve la habitación y el carpintero ve las piezas, desde el mismo proyecto."
+   }
+  ]
+ },
+ "pl": {
+  "title": "Calma Materica: wizualizacja, którą da się zbudować",
+  "desc": "Otwórz ścianę TV w Ebanist: to, co widzisz w 3D, to prawdziwe płyty z listą cięcia. Bez konta.",
+  "kicker": "Calma Materica",
+  "h": "To, co widzisz, da się zbudować",
+  "lead": "Pokój z wizualizacji składa się z płyt o prawdziwych wymiarach. Otwórz ścianę TV i obróć ją.",
+  "btn": "Otwórz ścianę TV",
+  "note": "Bez konta. Otwiera się w przeglądarce; Twoje projekty pozostają nietknięte.",
+  "cta": "Od obrazu do części",
+  "blank": "Zacznij pusty projekt",
+  "points": [
+   {
+    "h": "Prawdziwe płyty, nie obrazek",
+    "p": "Każdy mebel w 3D ma listę cięcia w milimetrach."
+   },
+   {
+    "h": "Okucia w modelu",
+    "p": "Klapy, winda TV i szuflady mają swoje mechanizmy; sprawdź je z kartą producenta."
+   },
+   {
+    "h": "Dla klienta i stolarza",
+    "p": "Klient widzi pokój, stolarz widzi części, z tego samego projektu."
+   }
+  ]
+ }
+}

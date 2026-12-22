@@ -3,6 +3,11 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.164.5 — pagini de serie (D-262)
+
+- `ebanist.com/<limbă>/serie/atelier` și `/serie/calma-materica` (7 limbi): video, trei puncte și un buton care deschide proiectul-exemplu fără cont.
+- Aplicația acceptă `?demo=kitchen|living|bedroom`; copia nu atinge proiectele utilizatorului și nu intră în limita gratuită.
+
 ## 5.164.4 — 22 decembrie 2026
 
 **Sursa clipului ajunge până în aplicație (D-262).** Cine vine pe site dintr-un link cu `utm_source` (ex. `?utm_source=tiktok&utm_campaign=bio`) păstrează sursa și campania pe butoanele către aplicație, în loc de `site`. Fără parametru, linkurile rămân `utm_source=site`. Nu se scrie niciun cookie.
