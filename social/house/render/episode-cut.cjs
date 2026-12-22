@@ -4,7 +4,7 @@
  * Configurarea unui episod (social/house/render/episodes/epNN.json) — vezi ep02.json ca model:
  *   { "id":"EP02", "tag":"ep02", "out":"EP02_v2", "teaser":"Next: the dining room →", "xf":0.5,
  *     "music":{ "bpm":120, "rise":2.0, "drop":4.0, "fills":[12.5,21.0], "seed":7 },          ← ep-music.py (hits/end/dur se calculează din montaj)
- *     "segments":[ {k:"ai", src:"ep02/EP02_veo_A_wide.mp4", ss:0, d:2.0, spd:2.0, text:"…", zoom:[1,1.08], pan:[430,760]},   ← clip AI (spd = accelerare; zoom = împingere lentă 16:9; pan = panoramare în decupajul 3:4 de la 9:16)
+ *     "segments":[ {k:"ai", src:"ep02/EP02_veo_A_wide.mp4", ss:0, d:2.0, spd:2.0, text:"…", zoom:[1,1.08], pan:[430,760]},   ← clip AI (spd = accelerare; zoom = împingere lentă 16:9; pan = panoramare în decupajul 3:4 de la 9:16; cw9 = lățimea decupajului la 9:16, implicit 810 din 1920)
  *                  {k:"app", scene:"x_explode", d:3.5, text:"…"},                                                         ← scenă din aplicație (scene-rec.cjs), text pe bandă SEPARATĂ sub cadru
  *                  {k:"end", d:4.5} ],                                                                                  ← banner (endcard.cjs): QR + Google Play + site + teaser, încrucișat `xf` s cu segmentul de dinainte
  *     "teaser":"Next: the dining room →", "teaserImg":"ep03/next.jpg"  ← „teaser următor” pe banner: text și, opțional, o imagine (cale în vid-house/) afișată ca fișă mică «Next episode»
@@ -107,11 +107,11 @@ if (flag("check")) check();
         const [z0, z1] = s.zoom || [1, 1.06];
         f.push(`${base}setpts=(PTS-STARTPTS)/${spd},fps=${FPS},scale=2880:1620:flags=lanczos,unsharp=5:5:0.5:5:5:0,zoompan=z='${z0}+(${z1 - z0})*on/${N}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=${FPS},setsar=1,format=yuv420p[a${i}]`);
       } else if (s.k === "ai") {
-        const cw = 810, [x0, x1] = s.pan || [430, 760];
+        const cw = s.cw9 || 810, [x0, x1] = s.pan || [430, 760], fh = 2 * Math.round(540 * W / cw), fy = 240 + Math.round((1440 - fh) / 2);   /* cw9 = decupaj mai lat la 9:16 (un perete întreg), centrat pe fundalul neclar */
         f.push(`${base}setpts=(PTS-STARTPTS)/${spd},fps=${FPS},scale=1920:1080:flags=lanczos,unsharp=5:5:0.5:5:5:0,split[s1_${i}][s2_${i}]`);
         f.push(`[s1_${i}]scale=-2:${H},crop=${W}:${H},boxblur=34:6,eq=brightness=-0.12:saturation=0.9[bg${i}]`);
-        f.push(`[s2_${i}]crop=w=${cw}:h=1080:x='${x0}+(${x1}-${x0})*t/${s.d}':y=0,scale=${W}:1440:flags=lanczos[fg${i}]`);
-        f.push(`[bg${i}][fg${i}]overlay=0:240,setsar=1,format=yuv420p[a${i}]`);
+        f.push(`[s2_${i}]crop=w=${cw}:h=1080:x='${x0}+(${x1}-${x0})*t/${s.d}':y=0,scale=${W}:${fh}:flags=lanczos[fg${i}]`);
+        f.push(`[bg${i}][fg${i}]overlay=0:${fy},setsar=1,format=yuv420p[a${i}]`);
       } else if (s.k === "app") f.push(`${base}fps=${FPS},setpts=PTS-STARTPTS,setsar=1,pad=${W}:${H}:0:0:color=0x17130f,format=yuv420p[a${i}]`);
       else f.push(`${base}fps=${FPS},setpts=PTS-STARTPTS,scale=${W}:${H},setsar=1,format=yuv420p[a${i}]`);
       if (s.png) {
