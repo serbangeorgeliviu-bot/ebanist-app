@@ -469,3 +469,42 @@ describe("D-262: sursa și primele evenimente", () => {
     for (const n of ["first_project", "first_3d", "first_doc"]) assert.ok(html.includes('EBFunnel.once("' + n + '")'), n);
   });
 });
+
+describe("D-262: retenție fără id persistent", () => {
+  const mk = (store, extra = {}) => {
+    const sent = [];
+    const g = client(Object.assign({
+      navigator: { sendBeacon: (u, b) => { sent.push(JSON.parse(b.p[0])); return true; } },
+      localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } }
+    }, extra));
+    return { g, sent };
+  };
+  const D = 864e5, T = Date.UTC(2026, 11, 22);
+  test("prima deschidere → first_open o singură dată; a doua în aceeași zi nu trimite nimic", () => {
+    const store = {};
+    let t = mk(store); assert.ok(t.g.EBFunnel.retention(false, T)); assert.strictEqual(t.sent[0].e, "first_open");
+    t = mk(store); assert.strictEqual(t.g.EBFunnel.retention(false, T + 3600e3), false); assert.strictEqual(t.sent.length, 0);
+  });
+  test("după 1, 7, 30 de zile: ret_d1, ret_d7, ret_d30, fiecare o dată", () => {
+    const store = {}; mk(store).g.EBFunnel.retention(false, T);
+    let t = mk(store); t.g.EBFunnel.retention(false, T + 1 * D); assert.deepStrictEqual(t.sent.map(x => x.e), ["ret_d1"]);
+    t = mk(store); t.g.EBFunnel.retention(false, T + 1.5 * D); assert.strictEqual(t.sent.length, 0);
+    t = mk(store); t.g.EBFunnel.retention(false, T + 40 * D); assert.deepStrictEqual(t.sent.map(x => x.e), ["ret_d7", "ret_d30"]);
+  });
+  test("dispozitiv cu date vechi: nici first_open, nici întoarceri", () => {
+    const store = {}; let t = mk(store);
+    assert.strictEqual(t.g.EBFunnel.retention(true, T), false);
+    t = mk(store); t.g.EBFunnel.retention(true, T + 40 * D); assert.strictEqual(t.sent.length, 0);
+  });
+  test("serverul acceptă evenimentele; rezumatul dă rate de întoarcere pe sursă; fără id persistent în corp", () => {
+    const now = Date.UTC(2026, 11, 22);
+    const k = (e, s) => F.keyOf(F.clean({ e, s, src: "tiktok", plat: "web" }), now, "x" + s);
+    const S = F.summarize([k("first_open", "a"), k("first_open", "b"), k("first_open", "c"), k("first_open", "d"), k("ret_d1", "e")]);
+    assert.strictEqual(S.retention.tiktok.first_open, 4);
+    assert.strictEqual(S.retention.tiktok.d1_pct, 25);
+    assert.deepStrictEqual(Object.keys(F.clean({ e: "ret_d7", s: "a", src: "tiktok" })).sort(), ["e", "plat", "s", "src"]);
+  });
+  test("aplicația cheamă retention() la pornire", () => {
+    assert.ok(fs.readFileSync(path.join(here, "..", "app", "index.html"), "utf8").includes("EBFunnel.retention(ownProjects()>0)"));
+  });
+});

@@ -12,8 +12,8 @@
    aplicației; nu se combină cu nimic altceva.
    ===================================================================== */
 
-export const EVENTS = ["open", "pw_shown", "pw_buy", "pro_on", "rv_ask", "pw_unavail", "pw_fail", "hw_use", "doc_sample", "rv_btn", "rv_yes", "first_project", "first_3d", "first_doc"];
-export const SRCEV = ["open", "first_project", "first_3d", "first_doc"];   // evenimentele care poartă sursa (D-262)
+export const EVENTS = ["open", "pw_shown", "pw_buy", "pro_on", "rv_ask", "pw_unavail", "pw_fail", "hw_use", "doc_sample", "rv_btn", "rv_yes", "first_project", "first_3d", "first_doc", "first_open", "ret_d1", "ret_d7", "ret_d30"];
+export const SRCEV = ["open", "first_project", "first_3d", "first_doc", "first_open", "ret_d1", "ret_d7", "ret_d30"];   // evenimentele care poartă sursa (D-262)
 export const SRC = ["direct", "tiktok", "instagram", "youtube", "facebook", "site", "play", "app", "other"];
 export const WHY = ["projects", "pdf", "lab", "jpg", "doc", "offer", "client", "part", "nest", "export", "room", "photo", "saw", "plain"];
 export const PLAT = ["play", "web"];
@@ -137,6 +137,13 @@ export function summarize(keys) {
   for (const k of Object.keys(codeSess)) out.byCode[k].sessions = codeSess[k].size;
   for (const k of Object.keys(rcSess)) (out.byRc[k] || out.byFail[k]).sessions = rcSess[k].size;
   for (const k of Object.keys(srcSess)) { const [sr, ev] = k.split("|"); out.bySrc[sr][ev].sessions = srcSess[k].size; }
+  const fo = {}, rt = { d1: 0, d7: 0, d30: 0 };   // D-262: întoarcere față de prima deschidere (sesiune = o deschidere)
+  for (const sr of Object.keys(out.bySrc)) {
+    const B = out.bySrc[sr], n = (B.first_open || {}).events || 0;
+    fo[sr] = { first_open: n };
+    for (const d of ["d1", "d7", "d30"]) { const c = (B["ret_" + d] || {}).events || 0; fo[sr]["ret_" + d] = c; fo[sr][d + "_pct"] = pct(c, n); rt[d] += c; }
+  }
+  out.retention = fo;
   for (const b of Object.keys(brandSess)) {
     out.byBrand[b].sessions = brandSess[b].b.size;
     for (const f of Object.keys(brandSess[b].f)) out.byBrand[b].families[f].sessions = brandSess[b].f[f].size;

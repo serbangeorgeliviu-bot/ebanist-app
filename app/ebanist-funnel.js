@@ -25,6 +25,9 @@
                creat sau importat, primul 3D afișat, primul document tipărit. Poartă `src`.
      open      poartă acum și `src` (direct, tiktok, instagram, youtube, facebook, site, play, app, other).
 
+     first_open / ret_d1 / ret_d7 / ret_d30   (D-262) prima deschidere a dispozitivului și prima
+               întoarcere după ≥ 1, 7, 30 de zile; fără id persistent (data primei deschideri stă local).
+
    Ce NU pleacă niciodată: IP, user agent, id de dispozitiv, e-mail,
    cheia de licență, numele proiectului, nicio cifră din proiect. Singurul
    lucru care leagă două evenimente e un id aleator de 8 caractere,
@@ -40,8 +43,8 @@
 (function (global) {
   "use strict";
 
-  var EVENTS = ["open", "pw_shown", "pw_buy", "pro_on", "rv_ask", "pw_unavail", "pw_fail", "hw_use", "doc_sample", "rv_btn", "rv_yes", "first_project", "first_3d", "first_doc"];
-  var SRCEV = ["open", "first_project", "first_3d", "first_doc"];   // evenimentele care poartă sursa (D-262)
+  var EVENTS = ["open", "pw_shown", "pw_buy", "pro_on", "rv_ask", "pw_unavail", "pw_fail", "hw_use", "doc_sample", "rv_btn", "rv_yes", "first_project", "first_3d", "first_doc", "first_open", "ret_d1", "ret_d7", "ret_d30"];
+  var SRCEV = ["open", "first_project", "first_3d", "first_doc", "first_open", "ret_d1", "ret_d7", "ret_d30"];   // evenimentele care poartă sursa (D-262)
   var SRC = ["direct", "tiktok", "instagram", "youtube", "facebook", "site", "play", "app", "other"];   // sursa primei vizite: categorie, nu id
   var SRC_KEY = "ebanist_src", ONCE_PREFIX = "ebanist_fx_";
   var WHY = ["projects", "pdf", "lab", "jpg", "doc", "offer", "client", "part", "nest", "export", "room", "photo", "saw", "plain"];
@@ -184,5 +187,28 @@
     } catch (e) { return false; }
   }
 
-  global.EBFunnel = { SRC: SRC, srcFrom: srcFrom, once: once, EVENTS: EVENTS, WHY: WHY, PLAT: PLAT, PLAN: PLAN, KIND: KIND, CODE: CODE, FAILCODE: FAILCODE, RC: RC, BRAND: BRAND, clean: clean, send: send };
+  /* D-262: retenția fără id persistent. Dispozitivul ține minte local data
+     primei deschideri (nu pleacă nicăieri); la fiecare deschidere trimite
+     «ret_dN» o singură dată, prima oară când s-au scurs ≥ N zile de la
+     prima deschidere (N = 1, 7, 30). Cohorta = `first_open`. `existing` =
+     dispozitivul avea deja date înainte de acest cod: nu e o primă
+     deschidere, deci nu se numără nici ca întoarcere. */
+  var T0_KEY = "ebanist_t0", RET = [["ret_d1", 1], ["ret_d7", 7], ["ret_d30", 30]];
+  function retention(existing, now) {
+    try {
+      var ls = global.localStorage, t = now || Date.now(), t0 = parseInt(ls.getItem(T0_KEY) || "", 10);
+      if (!isFinite(t0)) {
+        ls.setItem(T0_KEY, String(t));
+        if (existing) { RET.forEach(function (r) { ls.setItem(ONCE_PREFIX + r[0], "1"); }); return false; }
+        return send("first_open");
+      }
+      var days = Math.floor((t - t0) / 864e5), sent = false;
+      RET.forEach(function (r) {
+        if (days >= r[1] && !ls.getItem(ONCE_PREFIX + r[0]) && send(r[0])) { ls.setItem(ONCE_PREFIX + r[0], "1"); sent = true; }
+      });
+      return sent;
+    } catch (e) { return false; }
+  }
+
+  global.EBFunnel = { retention: retention, SRC: SRC, srcFrom: srcFrom, once: once, EVENTS: EVENTS, WHY: WHY, PLAT: PLAT, PLAN: PLAN, KIND: KIND, CODE: CODE, FAILCODE: FAILCODE, RC: RC, BRAND: BRAND, clean: clean, send: send };
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -3,6 +3,13 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.164.3 — 22 decembrie 2026
+
+**Retenția, măsurată fără identificator (D-262; fără schimbări vizibile).** Pâlnia anonimă primește `first_open` (prima deschidere a dispozitivului) și `ret_d1`/`ret_d7`/`ret_d30` (prima întoarcere după cel puțin 1, 7, 30 de zile, o singură dată fiecare). Data primei deschideri stă numai în dispozitiv; nu pleacă niciun id persistent. Dispozitivele care aveau deja proiecte nu se numără ca prime deschideri. Rezumatul serverului are `retention` pe sursă, cu procentele de întoarcere. Respectă «Statistici anonime».
+- Test: `cd test && node --test funnel.test.mjs`.
+
+---
+
 ## 5.164.2 — 22 decembrie 2026
 
 **Linkuri cu sursă în ce iese din aplicație (D-262).**
