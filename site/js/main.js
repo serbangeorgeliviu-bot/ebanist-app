@@ -301,3 +301,20 @@
     });
   }, { rootMargin: "120px" }).observe(v);
 })();
+
+/* D-262: sursa ajunge până în aplicație. Cine vine pe site dintr-un clip (utm_source=tiktok etc.)
+   păstrează sursa pe butoanele către aplicație, în loc de «site». Numai valori simple, din adresă. */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), src = (q.get("utm_source") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
+    if (!src || src === "site") return;
+    var camp = (q.get("utm_campaign") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
+    document.querySelectorAll('a[href^="/app/"]').forEach(function (a) {
+      var u = new URL(a.getAttribute("href"), location.origin);
+      u.searchParams.set("utm_source", src);
+      u.searchParams.set("utm_medium", "social");
+      if (camp) u.searchParams.set("utm_campaign", camp);
+      a.setAttribute("href", u.pathname + u.search);
+    });
+  } catch (e) {}
+})();
