@@ -1,6 +1,6 @@
 # Vizualizările pentru widgetul de pe telefon (social/views-status.mjs).
 # Scrie views.json pe ramura `views-status`, care nu conține altceva.
-# Secret opțional: WINDSOR_API_KEY (TikTok).
+# Secrete opționale: WINDSOR_API_KEY (TikTok), META_PAGE_TOKEN (Instagram, Facebook), THREADS_TOKEN.
 name: views-status
 
 on:
@@ -33,6 +33,8 @@ jobs:
       - name: Cifre
         env:
           WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           STATUS_FILE: ${{ runner.temp }}/out/views.json
         run: node social/views-status.mjs
       - name: Publică
