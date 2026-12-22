@@ -85,6 +85,29 @@
     ledEmis:  6.0,           /* emisivul benzii aprinse (schematic: 3,2) */
     ledRange: 2.8            /* raza luminii punctuale, în metri (schematic: 2,0) */
   };
+  /* D-275: gradarea «cinematică» (p.look.grade = "cine"), opțională: lumină de ambianță mai joasă și mai caldă, cheie mai puternică,
+     nuc mai închis, travertin cu vene mai apăsate, LED-uri mai vizibile. Fără câmp, valorile de mai sus rămân neschimbate. */
+  var LIGHT_CINE = {
+    key:      { color: 0xffe0bb, intensity: 1.7 },
+    hemi:     { sky: 0xfff0de, ground: 0x98846b, intensity: 0.62 },
+    fill:     { color: 0xffe2c2, intensity: 0.24 },
+    exposure: 0.76,
+    env:      0.36,
+    keyDir:   LIGHT.keyDir,
+    win:      { color: 0xffe4c6, intensity: 1.35, angle: 0.95, penumbra: 1 },
+    winDir:   LIGHT.winDir,
+    ledLight: 1.25,
+    ledGlow:  1.25,
+    ledEmis:  9.0,
+    ledRange: 2.8,
+    ledColor: 0xffc691,
+    ledBead:  9,              /* înălțimea desenată a benzii, mm (altfel 1) */
+    ledHaloMm: 190,           /* lățimea haloului pe fața de dedesubt, mm (altfel 70) */
+    ledSetback: 90,           /* cât se retrage banda de sus față de poziția din model, mm */
+    wallWash: 0.8,           /* opacitatea luminii de pe perete sub banda de sub corp (altfel nu se desenează) */
+    vignette: 0.34
+  };
+  var CINE = { walnut: 0x554437, walnutMix: 0.93, veinBold: 1.2 };
 
   /* ------------------------------------------------------------------ dispozitiv */
   /* env: { webgl2:bool, deviceMemory:GB|null, cores:int|null, mobile:bool }.
@@ -253,6 +276,7 @@
     size = size || 1024; seed = seed == null ? 23 : seed; opt = opt || {};
     var vein = clamp(opt.vein == null ? 1 : +opt.vein, 0, 2); if (!(vein === vein)) vein = 1;
     seed += ((opt.variant | 0) * 1013);
+    var bold = opt.bold > 0 ? +opt.bold : 1;              /* D-275: venele mai apăsate în gradarea «cinematică» (1 = textura de dinainte) */
     var T = blank(size), d = T.data, N = 128, F1 = 13, F2 = 31, F3 = 79;   /* strate mari, medii, fine pe tile */
     var warpA = field(N, 2, 2, 3, seed), warpB = field(N, 2, 4, 2, seed + 3), warpC = field(N, 3, 9, 2, seed + 7),
         maskA = field(N, 3, 2, 3, seed + 11), maskB = field(N, 5, 3, 2, seed + 13), maskC = field(N, 4, 4, 2, seed + 17),
@@ -279,7 +303,7 @@
         var l1 = line(s1, 0.05) * m1, l2 = line(s2, 0.07) * m2, l3 = line(s3, 0.12) * m3;
         var t1 = band(tb1, F1, s1) - 0.5, t2 = band(tb2, F2, s2) - 0.5, cl = fget(cloudF, N, u, v) - 0.5;
         var tn = t1 * 0.95 + t2 * 0.45 + cl * 0.5;                          /* ~[-0.7, 0.7] */
-        var lum = 1 + vein * (tn * 0.12 - l1 * 0.060 - l2 * 0.040 - l3 * 0.030);
+        var lum = 1 + vein * (tn * 0.12 - l1 * 0.060 - l2 * 0.040 - l3 * 0.030) * bold;
         var wt = clamp(0.5 - tn * 0.9 + (fget(tintF, N, u, v) - 0.5) * 0.7, 0, 1), lt = clamp(tn * 1.2, 0, 1);
         /* pori alungiți pe direcția stratului: celule în (u, s2) */
         var ux = u * PQ, qx = Math.floor(ux), s5 = s2 * 5, qs = Math.floor(s5), ph = pt[(((qs % PS) + PS) % PS) * PQ + (qx % PQ)];
@@ -290,7 +314,7 @@
         for (var ch = 0; ch < 3; ch++) {
           var col = mix(base[ch], warm[ch], wt * 0.5);
           col = mix(col, lite[ch], lt * 0.35);
-          col = mix(col, dark[ch], clamp(vein * (l1 * 0.20 + l2 * 0.10), 0, 0.6));
+          col = mix(col, dark[ch], clamp(vein * bold * (l1 * 0.20 + l2 * 0.10), 0, 0.6));
           col *= lum * (1 + gr);
           col = mix(col, pore[ch], pz * 0.36);
           d[i + ch] = px8(col);
@@ -333,7 +357,7 @@
   }
 
   return {
-    VERSION: VERSION, PALETTE: PALETTE, LIGHT: LIGHT, HB_K: HB_K, HB_M: HB_M, HB_CELL_MM: HB_CELL_MM,
+    VERSION: VERSION, PALETTE: PALETTE, LIGHT: LIGHT, LIGHT_CINE: LIGHT_CINE, CINE: CINE, HB_K: HB_K, HB_M: HB_M, HB_CELL_MM: HB_CELL_MM,
     profile: profile, texSize: texSize, classify: classify, keyPosition: keyPosition, windowPosition: windowPosition,
     floorHerringbone: floorHerringbone, floorStraight: floorStraight, floorTile: floorTile, floorConcrete: floorConcrete, floorCarpet: floorCarpet, FLOOR_LOOK: FLOOR_LOOK, travertine: travertine, plaster: plaster,
     hash: hash, vnoise: vnoise, fbm: fbm, VISUALS: VISUALS

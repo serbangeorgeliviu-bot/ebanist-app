@@ -208,3 +208,11 @@ test("D-272: viewerul are flacăra (înghețată în capturi/teste) și panoul d
   assert.ok(/FLAME_T0/.test(V) && /prefers-reduced-motion/.test(V) && /attachFlame/.test(V));
   assert.ok(/sz-min/.test(U) && /dc-grip/.test(U) && /dcVein/.test(U));
 });
+
+test("D-275: gradarea «cinematică» e opțională și se păstrează numai dacă e cerută", () => {
+  assert.equal("grade" in D.sanitizeLook({ render: true }), false);
+  assert.equal("grade" in D.sanitizeLook({ grade: "x" }), false);
+  assert.equal(D.sanitizeLook({ grade: "cine" }).grade, "cine");
+  assert.equal(D.applyPreset({ grade: "cine" }, "evening").grade, "cine");
+  assert.equal("grade" in D.applyPreset(D.defaultLook(), "riviera"), false);
+});

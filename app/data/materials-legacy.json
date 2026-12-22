@@ -962,6 +962,44 @@
    "visual": "walnut"
   },
   {
+   "id": "gen_noce_scuro_36",
+   "nome": "Noce scuro 36 mm (2×18)",
+   "nome_i18n": {
+    "it": "Noce scuro 36 mm (2×18)",
+    "ro": "Nuc închis 36 mm (2×18)",
+    "en": "Dark walnut 36 mm (2×18)",
+    "fr": "Noyer foncé 36 mm (2×18)",
+    "de": "Nussbaum dunkel 36 mm (2×18)",
+    "pl": "Ciemny orzech 36 mm (2×18)",
+    "es": "Nogal oscuro 36 mm (2×18)"
+   },
+   "codice": null,
+   "fornitore": "—",
+   "spessore": 36,
+   "famiglia": "legno",
+   "finitura": "melaminico",
+   "colore_hex": "#5F4331",
+   "colore_verificato": false,
+   "texture_url": null,
+   "bordo_abs": {
+    "disponibile": true,
+    "spessori": [
+     0.8,
+     2
+    ],
+    "codice": null
+   },
+   "prezzo_mq": null,
+   "attivo": true,
+   "formato": {
+    "L": 2800,
+    "l": 2070
+   },
+   "fonte": "eșantionat din cadrul A al clipului Veo EP02 (21.12.2026), culoare estimată; de confruntat cu mostra reală",
+   "grana": "walnut",
+   "visual": "walnut"
+  },
+  {
    "id": "gen_sand_greige_18",
    "nome": "Sand-greige opaco (rif. clip) 18 mm",
    "nome_i18n": {

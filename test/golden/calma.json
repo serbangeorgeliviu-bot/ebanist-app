@@ -70,7 +70,7 @@
   "hwLines": 46,
   "hwQty": 134.68,
   "hwFree": 0,
-  "netto": 3142.4,
+  "netto": 3102.64,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 3,
@@ -89,7 +89,7 @@
    "ledh": 5
   },
   "roomMods": 11,
-  "cutHash": "1825c2ee96c4d5cb"
+  "cutHash": "10fa04b6666d3a53"
  },
  "bucatarie": {
   "bodies": 12,

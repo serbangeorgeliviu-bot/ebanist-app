@@ -514,6 +514,7 @@
     o.vein = Math.round(num(l.vein, 0, 2, 1) * 10) / 10;                     /* D-272: intensitatea vinaturii travertinului (0 = aproape uni, 2 = foarte marcată) */
     o.flame = FLAMES.indexOf(l.flame) >= 0 ? l.flame : "anim";               /* D-272: flacăra șemineului: animată sau statică */
     if (typeof l.render === "boolean") o.render = l.render;
+    if (l.grade === "cine") o.grade = "cine";                                  /* D-275: gradarea «cinematică» a stilului Render; fără câmp = lumina de dinainte */
     if (PRESET_IDS.indexOf(l.preset) >= 0) o.preset = l.preset;
     return o;
   }
@@ -521,6 +522,7 @@
     if (!PRESETS[id]) return sanitizeLook(look) || defaultLook();
     var o = Object.assign({}, PRESETS[id], { preset: id });
     if (look && typeof look.render === "boolean") o.render = look.render;
+    if (look && look.grade === "cine") o.grade = "cine";
     return sanitizeLook(o);
   }
   function defaultLook() { return sanitizeLook(PRESETS.riviera); }

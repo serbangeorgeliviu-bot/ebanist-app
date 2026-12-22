@@ -3,6 +3,13 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.182.0 — 22 decembrie 2026
+
+**«Lumină cinematică» în stilul Render și rame de nuc late, D-275.** Opțional: un proiect fără opțiune arată și are distinta ca înainte.
+- **Camera în 3D → Decor → Ambient:** buton nou «Lumină cinematică» (`p.look.grade`): lumină mai contrastată și mai caldă, nuc mai închis, vene de travertin mai apăsate, banda LED din vitrine vizibilă (desenată retrasă), lumină pe peretele de sub corpurile suspendate, pahare și perdele translucide, priveliște de terasă în spatele peretelui vitrat.
+- **Material nou** «Nuc închis 36 mm (2×18)» (culoare și format estimate, neverificate).
+- Demo «Calma Materica»: vitrinele sufrageriei au carcasa de 36 mm (piesele și distinta sunt de 36 mm), scaunele au altă nuanță.
+
 ## 5.181.0 — 22 decembrie 2026
 
 **Sufragerie «Calma Materica»: proiectul este identic cu clipul episodului 3, D-274.** Toate opțiunile sunt noi și opționale: un corp fără ele dă aceeași distinctă ca înainte.

@@ -1,13 +1,13 @@
 /* Set de lux 5 — SUFRAGERIE „Calma Materica”, identică cu clipul EP03 (D-274). Date, nu cod.
  * Perete 6100: margine 490 + vitrină 1000 + nișă 3120 (4 × bufet 780 suspendat) + vitrină 1000 + margine 490.
- * Vitrine: carcasă de nuc, 2 uși din profil de aluminiu cu sticlă între laterale, rafturi de sticlă, LED, sertar de nuc jos; în dreapta, jumătatea stângă jos: portsticlă festonată 5 × 5.
+ * Vitrine: carcasă de nuc de 36 mm (ramele late din clip; piesa e groasă și în distinctă), 2 uși din profil de aluminiu cu sticlă între laterale, rafturi de sticlă, LED, sertar de nuc jos; în dreapta, jumătatea stângă jos: portsticlă festonată 5 × 5.
  * Bufet: stejar riflat, 3 coloane × 2 sertare cu gola + coloana a patra cu două uși inegale (1/3 + 2/3), blat și placă de perete din travertin, poliță lungă de nuc.
  * Masa: stejar 2300 × 1100, colțuri ușor rotunjite, picioare riflate Ø110. Scaunele, lustra și obiectele sunt DECOR (doar desen). */
-const NUC = "egger_h1714_st19_18", SAND = "egger_u156_st9_18", OAK = "egger_h1181_st37_18", TRAV = "blat_travertin_45";
+const NUC = "egger_h1714_st19_18", NUC36 = "gen_noce_scuro_36", SAND = "egger_u156_st9_18", OAK = "egger_h1181_st37_18", TRAV = "blat_travertin_45";
 module.exports = function () {
   const D = { type: "standard", matBody: NUC, matFront: OAK, matBack: NUC, tram: 0, drawers: 0, doors: 0, shelves: 0, back: 1, hang: 0, plinth: 0, support: "zoccolo", handles: "push", shelfType: "mobile", edgeSeal: null };
   const M = 490, VW = 1000, BW = 780, NX = M + VW;
-  const VIT = { L: VW, H: 2650, P: 500, plinth: 80, doors: 2, front: "vetro", aluFrame: 1, shelfMat: "vetro_chiaro_8", drawers: 1, drawerSys: "legrabox", drawerFH: 318, led: "top", ledSw: "hidden", matFront: NUC };
+  const VIT = { matBody: NUC36, matRipiano: NUC, L: VW, H: 2650, P: 500, plinth: 80, doors: 2, front: "vetro", aluFrame: 1, shelfMat: "vetro_chiaro_8", drawers: 1, drawerSys: "legrabox", drawerFH: 318, led: "top", ledSw: "hidden", matFront: NUC };
   const vit = (n, extra, from) => ({ cfg: Object.assign({ name: n }, VIT, extra), at: { wall: "w1", from } });
   const buf = (n, extra, from, w) => ({ cfg: Object.assign({ name: n, L: w || BW, H: 600, P: 500, support: "sospeso", flute: 1, fluteW: 4, fluteP: 22, top: "plin", ledRuns: [{ on: "under" }] }, extra), at: { wall: "w1", from, lift: 340 } });
   const dr = { drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", handles: "gola", fluteDrawers: 1 };
@@ -16,9 +16,9 @@ module.exports = function () {
   const TT = 750, SB = 985, LS = 1740, TZ = 2240 + 550;
   const R0 = NX + 4 * BW;              /* stânga vitrinei din dreapta */
   const decor = [
-    DC("c1", "chairwood", "cream", CX - 633, 0, 3450, { r: 180 }), DC("c2", "chairwood", "cream", CX, 0, 3450, { r: 180 }), DC("c3", "chairwood", "cream", CX + 626, 0, 3450, { r: 180 }),
-    DC("c4", "chairwood", "cream", CX - 620, 0, 2130), DC("c5", "chairwood", "cream", CX + 53, 0, 2130), DC("c6", "chairwood", "cream", CX + 616, 0, 2130),
-    DC("c7", "chairwood", "cream", CX - 1330, 0, TZ, { r: 90 }), DC("c8", "chairwood", "cream", CX + 1330, 0, TZ, { r: 270 }),
+    DC("c1", "chairwood", "stone", CX - 633, 0, 3450, { r: 180 }), DC("c2", "chairwood", "stone", CX, 0, 3450, { r: 180 }), DC("c3", "chairwood", "stone", CX + 626, 0, 3450, { r: 180 }),
+    DC("c4", "chairwood", "stone", CX - 620, 0, 2130), DC("c5", "chairwood", "stone", CX + 53, 0, 2130), DC("c6", "chairwood", "stone", CX + 616, 0, 2130),
+    DC("c7", "chairwood", "stone", CX - 1330, 0, TZ, { r: 90 }), DC("c8", "chairwood", "stone", CX + 1330, 0, TZ, { r: 270 }),
     DC("p1", "pendantshort", "ink", CX, 0, TZ),
     DC("t1", "branch", "cream", CX - 158, TT, TZ, { on: "top" }), DC("t2", "bowl", "sand", CX + 158, TT, TZ, { on: "top" }),
     /* perdele și pereți vitrați în lateral, ca în clip */
@@ -53,7 +53,7 @@ module.exports = function () {
     survey: { walls: [{ id: "w1", len: 6100, angle: 90, bow: null }, { id: "w2", len: 4200, angle: 90, bow: null }, { id: "w3", len: 6100, angle: 90, bow: null }, { id: "w4", len: 4200, angle: 90, bow: null }], heights: [2700, 2700, 2700, 2700], obstacles: [] },
     settings: { matBody: NUC, matFront: OAK, matBack: NUC },
     floorTone: 12822137,
-    look: { floor: "herring", floorTone: "#b79f7c", wall: "#c9c0ae", ceil: "#e8e2d4", light: "day", led: 1.8, win: "left", vein: 2, flame: "anim", render: true },
+    look: { floor: "herring", floorTone: "#b79f7c", wall: "#c9c0ae", ceil: "#e8e2d4", light: "day", led: 1.8, win: "left", vein: 2, flame: "anim", render: true, grade: "cine" },
     defaults: D,
     bodies: [
       vit("V01 Vitrine left", { shelves: SH.length, shelfAt: SH }, M),
