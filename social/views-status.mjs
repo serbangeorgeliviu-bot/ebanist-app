@@ -1,6 +1,8 @@
 /* Vizualizările ultimelor clipuri, într-un fișier mic pentru widgetul de pe telefon.
    Folosit de .github/workflows/views-status.yml. YouTube din feedul public;
-   TikTok prin Windsor, numai dacă există secretul WINDSOR_API_KEY.
+   TikTok prin Windsor (secretul WINDSOR_API_KEY), Instagram și Facebook prin
+   Graph API (META_PAGE_TOKEN), Threads prin API-ul lui (THREADS_TOKEN). Fără
+   secret, sursa lipsește.
    O sursă care cade își păstrează cifrele din rularea precedentă. */
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
@@ -33,9 +35,63 @@ export function fromWindsor(d) {
   })));
 }
 
-async function get(url) {
-  const r = await fetch(url, { signal: AbortSignal.timeout(60000) });
-  if (!r.ok) throw new Error("HTTP " + r.status); // fără URL: poate purta cheia
+/* Meta: cifra unei postări vine din insights, ca values[0].value sau total_value.value. */
+export const insight = (d) => {
+  const m = d?.data?.[0], v = m?.values?.[0]?.value ?? m?.total_value?.value;
+  return v == null ? null : Number(v);
+};
+
+export const fromPosts = (posts, base = "") => newest((posts || []).map((x) => ({
+  id: x.id, at: Date.parse(x.timestamp || x.created_time || ""),
+  url: String(x.permalink || x.permalink_url || "").startsWith("/") ? base + x.permalink_url : x.permalink || x.permalink_url || null,
+})));
+
+async function withViews(list, read) {
+  const out = [];
+  let error = null;
+  for (const v of list) {
+    let views = null;
+    try { views = insight(await read(v.id)); } catch (err) { error = err; }
+    out.push({ at: v.at, views, url: v.url });
+  }
+  if (error && out.every((v) => v.views === null)) throw error; // nicio cifră: spunem de ce
+  return out;
+}
+
+export function metaSources(token, threads) {
+  const api = async (host, path, key) => (await get("https://" + host + "/" + path, { Authorization: "Bearer " + key })).json();
+  const out = {};
+  if (token) {
+    const fb = (path) => api("graph.facebook.com", path, token);
+    out.instagram = async () => {
+      const me = await fb("me?fields=instagram_business_account");
+      const ig = me.instagram_business_account?.id;
+      if (!ig) throw new Error("pagina nu are un cont Instagram profesional legat");
+      const media = (await fb(ig + "/media?fields=id,timestamp,permalink,media_type&limit=15")).data;
+      return withViews(fromPosts((media || []).filter((m) => m.media_type === "VIDEO")), (id) => fb(id + "/insights?metric=views"));
+    };
+    out.facebook = async () => {
+      const reels = (await fb("me/video_reels?fields=id,created_time,permalink_url&limit=8")).data;
+      return withViews(fromPosts(reels, "https://www.facebook.com"), (id) => fb(id + "/video_insights?metric=blue_reels_play_count"));
+    };
+  }
+  if (threads) {
+    const th = (path) => api("graph.threads.net/v1.0", path, threads);
+    out.threads = async () => {
+      const posts = (await th("me/threads?fields=id,timestamp,permalink,media_type&limit=15")).data;
+      return withViews(fromPosts((posts || []).filter((m) => m.media_type === "VIDEO")), (id) => th(id + "/insights?metric=views"));
+    };
+  }
+  return out;
+}
+
+async function get(url, headers) {
+  const r = await fetch(url, { headers, signal: AbortSignal.timeout(60000) });
+  if (!r.ok) { // fără URL: poate purta cheia
+    let why = "";
+    try { why = (await r.json()).error?.message || ""; } catch (err) { /* fără corp */ }
+    throw new Error("HTTP " + r.status + (url.includes("api_key") ? "" : " " + why.slice(0, 200)));
+  }
   return r;
 }
 
@@ -45,7 +101,9 @@ async function main() {
   try { old = JSON.parse(await readFile(e.STATUS_FILE, "utf8")); } catch (err) { /* prima rulare */ }
   const sources = { youtube: async () => fromYouTube(await (await get(FEED)).text()) };
   if (e.WINDSOR_API_KEY) sources.tiktok = async () => fromWindsor(await (await get("https://connectors.windsor.ai/tiktok_organic?date_preset=last_30dT&fields=video_create_datetime,video_views_count,video_share_url&api_key=" + encodeURIComponent(e.WINDSOR_API_KEY))).json());
-  const out = { at: Date.now(), youtube: old.youtube || null, tiktok: old.tiktok || null };
+  Object.assign(sources, metaSources(e.META_PAGE_TOKEN, e.THREADS_TOKEN));
+  const out = { at: Date.now() };
+  for (const name of ["youtube", "tiktok", "instagram", "facebook", "threads"]) out[name] = old[name] || null;
   let failed = 0;
   for (const [name, read] of Object.entries(sources)) {
     try { out[name] = { at: Date.now(), list: await read() }; console.log(name + ": " + out[name].list.length + " clipuri"); }
