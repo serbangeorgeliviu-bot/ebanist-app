@@ -1,0 +1,312 @@
+{
+ "note": "Taste de cameră EP01 recadrate după randări reale (holul are doar 2,5 m între ușă și corpuri: tastele din tour-path.json priveau de prea aproape și nu arătau peretele de mobilier). Aceleași id-uri și aceleași momente t ca în tour-path.json (textele și ferestrele app nu se mută); mm, X est, Y sus, Z sud; fov vertical pe 16:9.",
+ "keys": [
+  {
+   "id": "EP01-K01",
+   "t": 0,
+   "eye": [
+    3750,
+    1500,
+    180
+   ],
+   "target": [
+    3350,
+    1250,
+    2700
+   ],
+   "fov": 66
+  },
+  {
+   "id": "EP01-K02",
+   "t": 1.95,
+   "eye": [
+    3750,
+    1500,
+    400
+   ],
+   "target": [
+    3350,
+    1250,
+    2700
+   ],
+   "fov": 62
+  },
+  {
+   "id": "EP01-K03",
+   "t": 2,
+   "eye": [
+    3700,
+    1560,
+    160
+   ],
+   "target": [
+    3600,
+    1350,
+    2400
+   ],
+   "fov": 64,
+   "cut": true
+  },
+  {
+   "id": "EP01-K04",
+   "t": 6,
+   "eye": [
+    3700,
+    1520,
+    800
+   ],
+   "target": [
+    4900,
+    1250,
+    2480
+   ],
+   "fov": 62
+  },
+  {
+   "id": "EP01-K05",
+   "t": 8.5,
+   "eye": [
+    3700,
+    1520,
+    800
+   ],
+   "target": [
+    3500,
+    1300,
+    2480
+   ],
+   "fov": 62
+  },
+  {
+   "id": "EP01-K06",
+   "t": 11,
+   "eye": [
+    3700,
+    1520,
+    800
+   ],
+   "target": [
+    2300,
+    1300,
+    2480
+   ],
+   "fov": 62
+  },
+  {
+   "id": "EP01-K07",
+   "t": 16.5,
+   "eye": [
+    5000,
+    1500,
+    1250
+   ],
+   "target": [
+    5200,
+    1500,
+    2480
+   ],
+   "fov": 54
+  },
+  {
+   "id": "EP01-K08",
+   "t": 20.5,
+   "eye": [
+    5100,
+    1450,
+    1450
+   ],
+   "target": [
+    5200,
+    1400,
+    2480
+   ],
+   "fov": 50
+  },
+  {
+   "id": "EP01-K09",
+   "t": 23.5,
+   "eye": [
+    5300,
+    1000,
+    1350
+   ],
+   "target": [
+    5200,
+    600,
+    2480
+   ],
+   "fov": 50
+  },
+  {
+   "id": "EP01-K10",
+   "t": 27.5,
+   "eye": [
+    5250,
+    950,
+    1480
+   ],
+   "target": [
+    5200,
+    550,
+    2480
+   ],
+   "fov": 46
+  },
+  {
+   "id": "EP01-K11",
+   "t": 35.5,
+   "eye": [
+    3400,
+    1350,
+    1300
+   ],
+   "target": [
+    3400,
+    1000,
+    2480
+   ],
+   "fov": 52
+  },
+  {
+   "id": "EP01-K12",
+   "t": 39.5,
+   "eye": [
+    3450,
+    1400,
+    1400
+   ],
+   "target": [
+    3400,
+    1100,
+    2480
+   ],
+   "fov": 48
+  },
+  {
+   "id": "EP01-K13",
+   "t": 42.5,
+   "eye": [
+    3400,
+    1550,
+    1300
+   ],
+   "target": [
+    3400,
+    1900,
+    2640
+   ],
+   "fov": 52
+  },
+  {
+   "id": "EP01-K14",
+   "t": 46.5,
+   "eye": [
+    3450,
+    1550,
+    1400
+   ],
+   "target": [
+    3400,
+    1900,
+    2640
+   ],
+   "fov": 48
+  },
+  {
+   "id": "EP01-K15",
+   "t": 54.5,
+   "eye": [
+    4300,
+    1500,
+    700
+   ],
+   "target": [
+    4300,
+    1400,
+    2640
+   ],
+   "fov": 70
+  },
+  {
+   "id": "EP01-K16",
+   "t": 58.5,
+   "eye": [
+    4300,
+    1500,
+    900
+   ],
+   "target": [
+    4300,
+    1400,
+    2640
+   ],
+   "fov": 66
+  },
+  {
+   "id": "EP01-K17",
+   "t": 61.5,
+   "eye": [
+    2300,
+    1500,
+    500
+   ],
+   "target": [
+    2200,
+    1400,
+    2400
+   ],
+   "fov": 68
+  },
+  {
+   "id": "EP01-K18",
+   "t": 65.5,
+   "eye": [
+    2300,
+    1500,
+    750
+   ],
+   "target": [
+    2200,
+    1400,
+    2400
+   ],
+   "fov": 62
+  },
+  {
+   "id": "EP01-K19",
+   "t": 74.2,
+   "eye": [
+    4750,
+    1550,
+    1500
+   ],
+   "target": [
+    5850,
+    1300,
+    1500
+   ],
+   "fov": 62
+  }
+ ],
+ "openAt": [
+  {
+   "mod": "H01 Bancă + dulap",
+   "t": 24.5,
+   "d": 0.45,
+   "note": "sertarele cu push-to-open ies (roomOpen din „Camera în 3D”): dizolvare scurtă peste starea închisă",
+   "until": 34.5,
+   "untilD": 0.4
+  },
+  {
+   "mod": "H04 Dulap haine + pantofi",
+   "t": 60.4,
+   "d": 0.45,
+   "note": "ușile și sertarele deschise: bară, 3 rafturi, 2 sertare"
+  }
+ ],
+ "flutes": [
+  11,
+  38
+ ],
+ "flutesNote": "lamelele (modul lux, D-242) se desenează numai între aceste momente: de departe produc moiré; H01 (cfg.flute=1) e în planul apropiat la 13,5–36 s"
+}

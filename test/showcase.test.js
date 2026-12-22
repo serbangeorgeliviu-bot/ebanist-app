@@ -17,13 +17,15 @@ const LANGS = ["it", "ro", "en", "fr", "de", "pl", "es"];
 const ctx = { console }; ctx.globalThis = ctx; vm.createContext(ctx);
 ["ebanist-demo.js", "ebanist-demo-i18n.js"].forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
 const EBDemo = vm.runInContext("EBDemo", ctx), DEMO_I18N = JSON.parse(JSON.stringify(vm.runInContext("DEMO_I18N", ctx)));
-const ids = JSON.parse(JSON.stringify(EBDemo.list())).map(d => d.id);
+const allDemos = JSON.parse(JSON.stringify(EBDemo.list()));
+const ids = allDemos.filter(d => !d.collection).map(d => d.id);   /* cele trei proiecte unice; colecția «calma» (D-266) are testele ei în collections.test.js */
 const load = id => JSON.parse(rd("demo/" + id + ".json"));
 const GOLD = JSON.parse(fs.readFileSync(path.join(__dirname, "golden", "showcase.json"), "utf8"));
 
 describe("Fișierele demo", () => {
   test("trei proiecte, câte un fișier, cu numele în 7 limbi", () => {
     assert.deepEqual(ids, ["living", "kitchen", "bedroom"]);
+    assert.deepEqual(allDemos.map(d => d.id), ["living", "kitchen", "bedroom", "calma"], "patru intrări în «Proiecte demo»: trei proiecte + colecția");
     for (const id of ids) {
       const p = load(id);
       assert.equal(p.showcase, id); assert.ok(!p.demo); assert.ok(!p.id, "id-ul se pune la încărcare");
@@ -96,7 +98,7 @@ describe("Textele și intrarea în aplicație", () => {
       for (const k of ref) assert.ok(String(DEMO_I18N[L][k]).trim().length > 2, L + "." + k);
       assert.ok(/\{n\}/.test(DEMO_I18N[L].demoDone), L);
     }
-    for (const id of ids) { assert.ok(ref.includes("demoN_" + id)); assert.ok(ref.includes("demoD_" + id)); }
+    for (const id of allDemos.map(d => d.id)) { assert.ok(ref.includes("demoN_" + id)); assert.ok(ref.includes("demoD_" + id)); }
   });
   test("index.html: butonul, foaia, scripturile, îmbinarea textelor; sw.js ține scripturile în SHELL", () => {
     const h = rd("index.html"), sw = rd("sw.js");

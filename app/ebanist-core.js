@@ -92,7 +92,7 @@ var PANEL_DEFAULTS = { panelL: 2800, panelW: 2070, decor_directional: false };
 var ROLES = ["fianco", "fianco_sx", "fianco_dx", "base", "cielo", "base_cielo", "traversa_cielo",
              "schienale", "ripiano", "frontale", "cassetto_fianco", "cassetto_fondo",
              "cassetto_frontale", "divisorio", "zoccolo", "traversa", "blat", "accessorio",
-             "traversa_spate", "filler", "raft_tast", "raft_sub", "somiera_lat", "somiera_cap", "somiera_pan", "cutie_front", "cutie_lat", "cutie_fond", "pannello_anta"];
+             "traversa_spate", "filler", "raft_tast", "raft_sub", "somiera_lat", "somiera_cap", "somiera_pan", "cutie_front", "cutie_lat", "cutie_fond", "pannello_anta", "portabottiglie_o", "portabottiglie_v"];
 
 /* Perche esiste `fianco` accanto a `fianco_sx`/`fianco_dx`, e `base_cielo`
    accanto a `base`/`cielo`: una RIGA di distinta non e un pezzo, e un
@@ -119,6 +119,8 @@ var ROLE_AXES = {
   schienale:         { lung: "L", larg: "H", sp: "P" },
   pannello_anta:     { lung: "H", larg: "L", sp: "P" },   /* panoul ușii cu ramă (D-210): din materialul spatelui */
   ripiano:           { lung: "L", larg: "P", sp: "H" },
+  portabottiglie_o:  { lung: "L", larg: "P", sp: "H" },   /* portsticlă (D-257): separator orizontal */
+  portabottiglie_v:  { lung: "H", larg: "P", sp: "L" },   /* portsticlă: despărțitor vertical între celule */
   lamela:            { lung: "H", larg: "L", sp: "P" },
   rama_montant:      { lung: "H", larg: "L", sp: "P" },   /* boiserie: montant vertical al ramei */
   rama_traversa:     { lung: "L", larg: "H", sp: "P" },
@@ -1232,7 +1234,9 @@ function validateInvariants(corpo, pieces, geometry, opts) {
   /* --- i ripiani -------------------------------------------------------- */
   /* un ripiano `flush` (quello che chiude il gradino) va a filo di
      proposito: la retrasare non lo riguarda. */
-  var ripAny = closureRow(rows.filter(function (r) { return !r.flush; }), "ripiano");
+  /* D-256: il ripiano INCLINATO ha `larg` = profondità lungo la pendenza (d/cosθ,
+     più lungo di P_int): non passa da I6/I7, ha la sua regola I6t qui sotto. */
+  var ripAny = closureRow(rows.filter(function (r) { return !r.flush && !r.tilt; }), "ripiano");
   if (ripAny) {
     var Pr = alongAxis(ripAny, "P"), Lr = alongAxis(ripAny, "L");
     if (Pr != null)
@@ -1260,6 +1264,19 @@ function validateInvariants(corpo, pieces, geometry, opts) {
           joc_mobil: G.jocuri && G.jocuri.joc_ripiano },
         "Polița nu are jocul declarat: fie freacă în laterale, fie joacă în gol.",
         ripAny.nomi);
+  }
+
+  /* D-256: ripiano inclinato — la proiezione orizzontale della pendenza
+     (larg·cosθ) deve essere la profondità del ripiano, `ripiano_D`. */
+  var tiltRows = rows.filter(function (r) { return r.role === "ripiano" && r.tilt && !r.flush; });
+  if (tiltRows.length) {
+    var tr0 = tiltRows[0], thr = +tr0.tilt.deg * Math.PI / 180;
+    var proj = (+tr0.larg) * Math.cos(thr);
+    rule("I6t", "larg_ripiano_inclinato * cos(θ) == ripiano_D",
+      Math.abs(proj - (+G.ripiano_D)) <= 1,
+      { larg: +tr0.larg, deg: +tr0.tilt.deg, proiezione: Math.round(proj * 10) / 10, ripiano_D: G.ripiano_D },
+      "Polița înclinată nu are adâncimea declarată: proiecția pantei nu e adâncimea poliței.",
+      tr0.nomi);
   }
 
   /* --- ogni pezzo: cote possibili, e grossezza = quella del suo materiale */
@@ -1313,7 +1330,7 @@ function validateInvariants(corpo, pieces, geometry, opts) {
 var ROLE_SP_KEY = {
   fianco: "sp_fianco", fianco_sx: "sp_fianco", fianco_dx: "sp_fianco",
   base: "sp_base", cielo: "sp_cielo", base_cielo: "sp_base", traversa_cielo: "sp_cielo",
-  schienale: "sp_schienale", pannello_anta: "sp_schienale", ripiano: "sp_ripiano", divisorio: "sp_divisorio",
+  schienale: "sp_schienale", pannello_anta: "sp_schienale", ripiano: "sp_ripiano", portabottiglie_o: "sp_ripiano", portabottiglie_v: "sp_ripiano", divisorio: "sp_divisorio",
   zoccolo: "sp_zoccolo", frontale: "sp_frontale", traversa: "sp_frontale", blat: "sp_fianco",
   traversa_spate: "sp_fianco", filler: "sp_frontale", raft_tast: "sp_ripiano", raft_sub: "sp_ripiano", somiera_lat: "sp_fianco", somiera_cap: "sp_fianco", somiera_pan: "sp_ripiano", cutie_front: "sp_frontale", cutie_lat: "sp_fianco", cutie_fond: "sp_fianco",
   cassetto_frontale: "sp_frontale", cassetto_fianco: "sp_fianco",
@@ -1322,7 +1339,7 @@ var ROLE_SP_KEY = {
 var ROLE_MAT_OF = {
   fianco: "fianco", fianco_sx: "fianco", fianco_dx: "fianco",
   base: "base", cielo: "cielo", base_cielo: "base", traversa_cielo: "cielo", schienale: "schienale", pannello_anta: "schienale",
-  ripiano: "ripiano", divisorio: "divisorio", zoccolo: "zoccolo",
+  ripiano: "ripiano", portabottiglie_o: "ripiano", portabottiglie_v: "ripiano", divisorio: "divisorio", zoccolo: "zoccolo",
   frontale: "frontale", traversa: "frontale", cassetto_frontale: "frontale", blat: "fianco",
   traversa_spate: "fianco", filler: "frontale", raft_tast: "ripiano", raft_sub: "ripiano", somiera_lat: "fianco", somiera_cap: "fianco", somiera_pan: "ripiano", cutie_front: "frontale", cutie_lat: "fianco", cutie_fond: "fianco",
   cassetto_fianco: "fianco", cassetto_fondo: "fianco"

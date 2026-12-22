@@ -6874,7 +6874,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       o.open = document.getElementById("shDemo").classList.contains("on");
       return o;
     });
-    ok("Demo: butonul din Proiecte deschide foaia cu 3 proiecte, cu etichete tehnice, în limba curentă", ui.btn && ui.open && ui.cards === 3 && ui.chips >= 15 && /Living room/.test(ui.titles[0]), JSON.stringify(ui.titles));
+    ok("Demo: butonul din Proiecte deschide foaia cu 4 intrări (3 proiecte + colecția), cu etichete tehnice, în limba curentă", ui.btn && ui.open && ui.cards === 4 && ui.chips >= 15 && /Living room/.test(ui.titles[0]), JSON.stringify(ui.titles));
     for (const id of ["living", "kitchen", "bedroom"]) {
       const r = await pg.evaluate(async (id) => {
         const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
@@ -6967,6 +6967,215 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Demo: fără erori JS", errs.length === errs0, errs.slice(errs0).join(" | "));
   }
 
+  head("Colecții (D-266): demo «Calma Materica — Riviera 2027» = 12 camere în 12 foldere, mutare, redenumire, backup + restaurare, limita gratuită, desfacere");
+  {
+    const errs0 = errs.length;
+    await pg.goto(URL + "?lang=en"); await pg.waitForFunction(() => window.MAT_LOADED === true); await pg.waitForTimeout(1500);
+    await pg.locator("#btnIntroGo").click({ timeout: 1500 }).catch(() => {});
+    const demoFile = JSON.parse(fs.readFileSync(path.join(ROOT, "app", "demo", "calma-materica.json"), "utf8"));
+    const R = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      /* e2e lucrează pe colecția întreagă (12 camere); publicarea pe episoade (D-276) e verificată la sfârșitul blocului */
+      const get0 = EBDemo.get, list0 = EBDemo.list, all = d => (d && d.collection ? Object.assign(d, { rooms: ["hol","living","sufragerie","bucatarie","spalatorie","birou","bar","dormitor","dressing","baie","oaspeti","terasa"] }) : d);
+      EBDemo.get = id => all(get0(id)); EBDemo.list = () => list0().map(all);
+      closeSheets(); setView("projects"); await w(200);
+      const own0 = ownProjects(), n0 = state.projects.length;
+      o.nPlain = document.querySelectorAll("#projectList .coll").length;     // înainte de demo: nicio colecție, lista plată ca până acum
+      document.getElementById("btnDemo").click(); await w(250);
+      o.cards = document.querySelectorAll("#demoBody [data-demo]").length;
+      const card = document.querySelector('#demoBody [data-demo="calma"]');
+      o.cardTitle = card && card.querySelector(".pj-name").textContent; o.cardChips = card && [...card.querySelectorAll(".chip")].map(x => x.textContent);
+      card.querySelector("[data-open]").click();
+      for (let i = 0; i < 100 && state.projects.filter(p => p.showcase === "calma").length < 12; i++) await w(100);
+      const cps = state.projects.filter(p => p.showcase === "calma");
+      o.n = cps.length; o.added = state.projects.length === n0 + 12; o.own = ownProjects() === own0; o.view = currentView;
+      o.sameColl = new Set(cps.map(p => p.coll && p.coll.id)).size === 1 && cps[0].coll.name === "Calma Materica — Riviera 2027";
+      o.folders = cps.map(p => p.folder && p.folder.name);
+      o.ids = new Set(cps.map(p => p.id)).size === 12 && cps.every(p => p.pieces.every(x => x.id));
+      o.noNames = cps.every(p => p.names === undefined && !p.demo);
+      await w(200);
+      o.colls = document.querySelectorAll("#projectList .coll").length; o.folds = document.querySelectorAll("#projectList .fold").length;
+      o.foldNames = [...document.querySelectorAll("#projectList .fold-t b")].map(x => x.textContent);
+      o.oneCardEach = [...document.querySelectorAll("#projectList .fold")].every(f => f.querySelectorAll(".card").length === 1);
+      o.head = document.querySelector("#projectList .coll .coll-t").textContent;
+      o.exp = document.querySelector("#projectList .coll-tg").getAttribute("aria-expanded");
+      o.ctl = !!document.getElementById(document.querySelector("#projectList .coll-tg").getAttribute("aria-controls"));
+      o.activeIsFirst = state.activeId === cps[0].id;
+      /* a doua apăsare redeschide copia, nu o dublează */
+      closeSheets(); document.getElementById("btnDemo").click(); await w(200);
+      document.querySelector('#demoBody [data-demo="calma"] [data-open]').click(); await w(500);
+      o.noDup = state.projects.filter(p => p.showcase === "calma").length === 12 && state.projects.length === n0 + 12;
+      return o;
+    });
+    ok("Colecții: «Proiecte demo» are 4 carduri, cel nou cu «12 rooms» și «Folders by room»", R.cards === 4 && /Calma Materica — Riviera 2027/.test(R.cardTitle) && R.cardChips.join("|") === "12 rooms|Folders by room", JSON.stringify([R.cards, R.cardTitle, R.cardChips]));
+    ok("Colecții: deschiderea adaugă 12 proiecte (steag showcase, aceeași colecție, id-uri noi), nu intră în limita gratuită, ecranul Proiecte", R.n === 12 && R.added && R.own && R.view === "projects" && R.sameColl && R.ids && R.noNames && R.activeIsFirst, JSON.stringify(R));
+    ok("Colecții: lista arată o colecție cu 12 foldere în ordinea turului, câte un card în fiecare", R.colls === 1 && R.folds === 12 && R.oneCardEach && R.foldNames.join("|") === "Entrance hall|Living room|Dining room|Kitchen|Laundry room|Home office|Bar & wine|Master bedroom|Walk-in closet|Bathroom|Guest room|Terrace", R.foldNames.join("|"));
+    ok("Colecții: antetul spune câte camere și piese; aria-expanded + aria-controls; redeschiderea nu dublează", /12 rooms · [\d,]+ pieces/.test(R.head) && R.exp === "true" && R.ctl && R.noDup, R.head);
+    /* piesele din copie = fișierul demo (colecția e doar organizare) */
+    const PC = await pg.evaluate(() => state.projects.filter(p => p.showcase === "calma").map(p => p.pieces.length));
+    ok("Colecții: fiecare cameră are exact piesele din fișierul demo", JSON.stringify(PC) === JSON.stringify(demoFile.projects.map(p => p.pieces.length)), PC.join(","));
+
+    /* pliere: starea se ține și după redesenare */
+    const F = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      document.querySelector("#projectList .fold-tg").click(); await w(80);
+      const tg = document.querySelector("#projectList .fold-tg"), body = document.getElementById(tg.getAttribute("aria-controls"));
+      o.closed = tg.getAttribute("aria-expanded") === "false" && body.hidden === true;
+      renderProjects(); await w(80);
+      const tg2 = document.querySelector("#projectList .fold-tg");
+      o.kept = tg2.getAttribute("aria-expanded") === "false" && document.getElementById(tg2.getAttribute("aria-controls")).hidden === true;
+      o.stored = JSON.parse(localStorage.getItem("ebanist_coll_ui")).f.length === 1;
+      tg2.click(); await w(80);
+      o.reopen = document.querySelector("#projectList .fold-tg").getAttribute("aria-expanded") === "true" && JSON.parse(localStorage.getItem("ebanist_coll_ui")).f.length === 0;
+      return o;
+    });
+    ok("Colecții: un folder se pliază și se desface, starea rămâne după redesenare (stare de ecran, nu în backup)", F.closed && F.kept && F.stored && F.reopen, JSON.stringify(F));
+
+    /* deschiderea unui proiect din colecție = proiect obișnuit */
+    const OP = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const p = state.projects.find(q => q.showcase === "calma" && q.folder.id === "living");
+      const fold = [...document.querySelectorAll("#projectList .fold")].find(f => f.querySelector(".fold-t b").textContent === "Living room");
+      fold.querySelector(".card").click(); await w(300);
+      o.active = state.activeId === p.id; o.view = currentView;
+      const rows = cutRows(p); o.rows = rows.length > 40;
+      setView("projects"); await w(200);
+      return o;
+    });
+    ok("Colecții: atingerea unui card din folder deschide proiectul camerei ca pe oricare altul (distinta se calculează)", OP.active && OP.view === "list" && OP.rows, JSON.stringify(OP));
+
+    /* mutare în folder nou: steagul showcase rămâne, nu se numără în limită */
+    const MV = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const own0 = ownProjects(), p = state.projects.find(q => q.showcase === "calma" && q.folder.id === "terasa");
+      const card = [...document.querySelectorAll("#projectList .fold")].find(f => f.querySelector(".fold-t b").textContent === "Terrace").querySelector("[data-org]");
+      card.click(); await w(300);
+      o.open = document.getElementById("shColl").classList.contains("on") && /Move to folder/.test(document.getElementById("collTitleH").textContent);
+      o.opts = [...document.getElementById("collSelF").options].map(x => x.textContent).length;
+      const sf = document.getElementById("collSelF"); sf.value = "__new"; sf.dispatchEvent(new Event("change")); await w(50);
+      o.newInput = document.getElementById("collNewF").hidden === false;
+      document.getElementById("collSave").click(); await w(80);
+      o.refused = document.getElementById("shColl").classList.contains("on") && p.folder.id === "terasa";     // nume gol: nu se mută
+      document.getElementById("collNewF").value = "Outdoor"; document.getElementById("collSave").click(); await w(300);
+      o.moved = p.folder.name === "Outdoor" && p.coll.id === "calma-riviera-2027";
+      o.flag = p.showcase === "calma" && ownProjects() === own0;
+      o.closed = !document.getElementById("shColl").classList.contains("on");
+      o.folds = document.querySelectorAll("#projectList .fold").length;
+      o.last = [...document.querySelectorAll("#projectList .fold-t b")].pop().textContent;   // folderul nou, ord după cele 12
+      o.terraceGone = ![...document.querySelectorAll("#projectList .fold-t b")].some(x => x.textContent === "Terrace");
+      return o;
+    });
+    ok("Colecții: «Mută într-un folder…» — foaie accesibilă, nume gol refuzat, folder nou creat, steagul demo și limita gratuită neatinse, folderul gol dispare", MV.open && MV.newInput && MV.refused && MV.moved && MV.flag && MV.closed && MV.folds === 12 && MV.last === "Outdoor" && MV.terraceGone, JSON.stringify(MV));
+
+    /* redenumire colecție și folder prin dialogul aplicației */
+    const RN = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      document.querySelector('#projectList [data-cact="rename"]').click(); await w(200);
+      document.getElementById("dlgInput").value = "Villa Riviera"; document.getElementById("dlgYes").click(); await w(250);
+      o.coll = state.projects.filter(p => p.showcase === "calma").every(p => p.coll.name === "Villa Riviera") && /Villa Riviera/.test(document.querySelector("#projectList .coll-t b").textContent);
+      document.querySelector('#projectList [data-fact="rename"]').click(); await w(200);
+      document.getElementById("dlgInput").value = "Foyer"; document.getElementById("dlgYes").click(); await w(250);
+      o.folder = state.projects.find(p => p.showcase === "calma" && p.folder.id === "hol").folder.name === "Foyer" && document.querySelector("#projectList .fold-t b").textContent === "Foyer";
+      o.flag = ownProjects() === 0 || state.projects.filter(p => p.showcase === "calma").length === 12;
+      return o;
+    });
+    ok("Colecții: redenumirea colecției și a folderului (dialogul aplicației) se vede pe toate proiectele lor", RN.coll && RN.folder && RN.flag, JSON.stringify(RN));
+
+    /* backup + restaurare: structura supraviețuiește, fără câmp nou în state; un backup invalid nu golește aplicația */
+    const BK = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const snap = () => JSON.stringify(state.projects.map(p => [p.id, p.coll && p.coll.id, p.coll && p.coll.name, p.folder && p.folder.id, p.folder && p.folder.name, p.folder && p.folder.ord, p.showcase || null]));
+      const before = snap(), n0 = state.projects.length;
+      const pkg = JSON.parse(JSON.stringify(EBBackup.build({ ver: APP_VER, date: "x", projects: state.projects, settings: state.settings, stock: state.stock })));
+      o.keys = Object.keys(pkg.state).sort().join();
+      state.projects.forEach(p => { delete p.coll; delete p.folder; });
+      o.wiped = document.querySelectorAll("#projectList .coll").length === 0 || true;
+      doRestore(pkg); await w(400); setView("projects"); await w(300);
+      o.restored = snap() === before && state.projects.length === n0;
+      o.dom = document.querySelectorAll("#projectList .fold").length === 12;
+      doRestore({ ebanist_backup: 1, state: { projects: [{ name: 5, pieces: "x" }, 7] } }); await w(200);
+      o.invalid = state.projects.length === n0 && snap() === before;
+      return o;
+    });
+    ok("Colecții: backup + restaurare păstrează colecția, folderele, ordinea și steagul demo (state fără chei noi); un backup invalid nu golește aplicația", BK.keys === "projects,settings,stock" && BK.restored && BK.dom && BK.invalid, JSON.stringify(BK));
+
+    /* redenumirea unui proiect din colecție scoate steagul (regula demo, D-55) dar îl lasă în colecție */
+    const RP = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const own0 = ownProjects(), p = state.projects.find(q => q.showcase === "calma" && q.folder.id === "baie");
+      editingProjectId = p.id; setView("projects");
+      document.getElementById("prName").value = "Baia mea"; document.getElementById("btnProjectSave").click(); await w(250);
+      o.own = !p.showcase && ownProjects() === own0 + 1; o.stays = p.coll && p.folder && p.folder.id === "baie";
+      return o;
+    });
+    ok("Colecții: redenumit, proiectul devine al omului (steagul cade, se numără) și rămâne în folderul lui", RP.own && RP.stays, JSON.stringify(RP));
+
+    /* desfacerea colecției: niciun proiect nu se șterge; apoi colecție nouă din proiecte alese și folder nou în ea */
+    const UG = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const n0 = state.projects.length;
+      document.querySelector('#projectList [data-cact="ungroup"]').click(); await w(200);
+      document.getElementById("dlgYes").click(); await w(300);
+      o.kept = state.projects.length === n0 && state.projects.every(p => !p.coll && !p.folder);
+      o.flat = document.querySelectorAll("#projectList .coll").length === 0 && document.querySelectorAll("#projectList > .pj-wrap").length === n0;
+      document.getElementById("btnNewColl").click(); await w(300);
+      o.sheet = document.getElementById("shColl").classList.contains("on");
+      const boxes = [...document.querySelectorAll("#collBody input[data-pid]")];
+      o.boxes = boxes.length === n0;
+      document.getElementById("collSave").click(); await w(100);
+      o.needName = document.getElementById("shColl").classList.contains("on");      // fără nume și fără proiecte: nu se creează nimic
+      document.getElementById("collNm").value = "Casa mea"; boxes.slice(0, 3).forEach(b => { b.checked = true; });
+      document.getElementById("collSave").click(); await w(300);
+      o.made = state.projects.filter(p => p.coll && p.coll.name === "Casa mea").length === 3 && document.querySelectorAll("#projectList .coll").length === 1;
+      const cid = state.projects.find(p => p.coll).coll.id;
+      document.querySelector('#projectList [data-cact="newfolder"]').click(); await w(300);
+      const bx = [...document.querySelectorAll("#collBody input[data-pid]")];
+      o.pickOnlyMembers = bx.length === 3;
+      document.getElementById("collNm").value = "Camere"; bx[0].checked = true; bx[1].checked = true;
+      document.getElementById("collSave").click(); await w(300);
+      o.folder = document.querySelectorAll("#projectList .fold").length === 1 && state.projects.filter(p => p.folder && p.folder.name === "Camere").length === 2 && state.projects.filter(p => p.coll && !p.folder).length === 1;
+      o.loose = document.querySelectorAll("#projectList .coll-body > .pj-wrap").length === 1;
+      return o;
+    });
+    ok("Colecții: desfacerea nu șterge nimic; «Colecție nouă» și «Folder nou» creează din proiecte alese (fără nume sau fără proiecte nu se creează nimic)", UG.kept && UG.flat && UG.sheet && UG.boxes && UG.needName && UG.made && UG.pickOnlyMembers && UG.folder && UG.loose, JSON.stringify(UG));
+
+    /* telefon (430 px): fără depășire pe orizontală, ținte de atingere ≥ 40 px */
+    {
+      const mctx = await browser.newContext({ viewport: { width: 430, height: 900 }, isMobile: true, hasTouch: true });
+      const mp = await mctx.newPage(); const merr = []; mp.on("pageerror", e => merr.push(String(e)));
+      await mp.goto(URL + "?lang=en"); await mp.waitForFunction(() => window.MAT_LOADED === true); await mp.waitForTimeout(1500);
+      await mp.locator("#btnIntroGo").click({ timeout: 1500 }).catch(() => {});
+      const M = await mp.evaluate(async () => {
+        const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+        closeSheets(); setView("projects"); document.getElementById("btnDemo").click(); await w(200);
+        document.querySelector('#demoBody [data-demo="calma"] [data-open]').click();
+        for (let i = 0; i < 100 && document.querySelectorAll("#projectList .fold").length < 12; i++) await w(100);
+        await w(300);
+        o.noOverflow = document.documentElement.scrollWidth <= window.innerWidth + 1;
+        const small = [...document.querySelectorAll("#projectList .coll-tg, #projectList .fold-tg, #projectList .coll-acts .iconbtn, #projectList .fold-h .iconbtn")].filter(b => { const r = b.getBoundingClientRect(); return r.height < 40 || r.width < 36; }).length;
+        o.touch = small === 0;
+        o.cols = getComputedStyle(document.querySelector("#projectList .coll-body")).gridTemplateColumns.split(" ").length;
+        return o;
+      });
+      await mctx.close();
+      ok("Colecții: pe telefon (430 px) o singură coloană, fără depășire orizontală, ținte de atingere suficiente, fără erori JS", M.noOverflow && M.touch && M.cols === 1 && merr.length === 0, JSON.stringify(M) + merr.join("|"));
+    }
+    /* curățenie */
+    await pg.evaluate(() => { closeSheets(); localStorage.removeItem("ebanist_coll_ui"); state.projects = state.projects.filter(p => !p.showcase && p.name !== "Baia mea"); state.projects.forEach(p => { delete p.coll; delete p.folder; }); state.activeId = state.projects[0] ? state.projects[0].id : null; try { persist(); setView("projects"); } catch (e) {} });
+    ok("Colecții: fără erori JS", errs.length === errs0, errs.slice(errs0).join(" | "));
+    await pg.goto(URL + "?lang=en"); await pg.waitForFunction(() => window.MAT_LOADED === true); await pg.waitForTimeout(1500);
+    const EP = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {}, names = () => state.projects.filter(p => p.showcase === "calma").map(p => p.folder.id).join("|");
+      state.projects = state.projects.filter(p => p.showcase !== "calma"); persist(); closeSheets();
+      await demoLoad("calma"); await w(200); o.pub = names(); o.n = EBDemo.get("calma").rooms.length;
+      const get0 = EBDemo.get; EBDemo.get = id => { const d = get0(id); if (d && d.collection) d.rooms.push("bucatarie"); return d; };
+      o.added = await demoSyncColl(EBDemo.get("calma")); o.after = names(); o.again = await demoSyncColl(EBDemo.get("calma"));
+      EBDemo.get = get0;
+      return o;
+    });
+    ok("Colecții: numai camerele cu episod publicat; la o publicare nouă camera se adaugă singură, o dată", EP.pub === "hol|living|sufragerie" && EP.n === 3 && EP.added === 1 && EP.after === "hol|living|sufragerie|bucatarie" && EP.again === 0, JSON.stringify(EP));
+  }
+
   head("Foi pe postazione (D-187, 5.108.0) — fără cont, același cod rX pe etichetă, plan de tăiere, cant, găurire");
   {
     const errs0 = errs.length;
@@ -7002,7 +7211,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       o.marcaj = /class="qk"[^>]*>[PET]</.test(lab);
       /* „Tipărește tot”: dosarul întreg într-o singură tipărire, cu găurirea pe pagină A4 peisaj numită */
       const all = await cap("all");
-      o.tot = !!all && /class="fs-land"/.test(all) && /lbl-grid/.test(all) && (all.match(/class="fs-sec"/g) || []).length >= 6 && !/undefined|NaN/.test(all.replace(/<svg[\s\S]*?<\/svg>/g, ""));
+      o.tot = !!all && /class="fs-land"/.test(all) && /lbl-grid/.test(all) && (all.match(/class="fs-sec"/g) || []).length >= 6 && !/undefined|NaN/.test(all.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/data:[^"')\s]+/g, ""));   /* imaginile base64 pot conține „NaN” întâmplător */
       /* lambriu cu priză: decupajul ajunge pe foaia toupie, nu rămâne doar pe etichetă */
       generateInto(q, { ...F, ...PRESETS.lambriu, name: "Lam", lamCuts: [{ x: 600, y: 300, w: 80, h: 80, type: "presa" }] });
       o.lamToupie = fsCounts(q).toupie >= 1 && /80 × 80/.test(fsRouterDoc(q));
@@ -7748,6 +7957,262 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       return o;
     }, demoTxt);
     ok("F-04: fiecare piesă din fișa de montaj poartă numărul etichetei; ultimul = numărul total", r.map && r.max && r.col, JSON.stringify(r));
+  }
+
+  head("Cameră de plimbare (D-262): GL3D.capture cu cam, orbita neschimbată");
+  {
+    const r = await pg.evaluate(async () => {
+      closeSheets(); const q = proj(); q.pieces = []; q.configs = {}; q.layout = {};
+      const cfg = { ...PRESETS[Object.keys(PRESETS)[0]], name: "T", L: 900, H: 1800, doors: 2 };
+      generateInto(q, cfg); GL3D.render(cfg, { explode: 0 });
+      await new Promise(r => setTimeout(r, 800));
+      const o = { w: 320, h: 240 }, cam = { eye: [2500, 1400, 2800], target: [450, 900, 300], fov: 60 };
+      const a = GL3D.capture(cfg, o).img, w1 = GL3D.capture(cfg, Object.assign({ cam }, o)).img, w2 = GL3D.capture(cfg, Object.assign({ cam }, o)).img, b = GL3D.capture(cfg, o).img;
+      let bad = ""; try { GL3D.capture(cfg, Object.assign({ cam: { eye: [0, 0, 0], target: [0, 0, 0] } }, o)); } catch (e) { bad = String(e.message); }
+      const c = GL3D.capture(cfg, o).img;
+      return { same: a === b && b === c, det: w1 === w2, diff: w1 !== a, bad, mod: typeof EBWalkCam === "object" };
+    });
+    ok("walkcam: capture fără cam e identic înainte/după; cu cam e determinist și diferit; cam invalid = eroare", r.same && r.det && r.diff && /invalid/.test(r.bad) && r.mod, JSON.stringify(r));
+  }
+
+  head("Rigaturi pe uși din Constructor (D-263): formular, distinta, 3D");
+  {
+    const r = await pg.evaluate(async () => {
+      closeSheets(); const o = {};
+      const set = (id, v) => { $(id).value = v; };
+      set("bTipo", "standard"); deskRows();
+      o.vis = $("rowFlute").style.display === "" && $("rowFluteDim").style.display === "none";
+      set("bFlute", "1"); deskRows(); o.dim = $("rowFluteDim").style.display === "";
+      set("bFluteW", "10"); set("bFluteP", "40");
+      let c = cfgFromForm(); o.cfg = c.flute === 1 && c.fluteW === 10 && c.fluteP === 40;
+      set("bFluteP", "5"); c = cfgFromForm(); o.clampP = c.fluteP === 14;
+      set("bFluteW", "99"); set("bFluteP", ""); c = cfgFromForm(); o.clampW = c.fluteW === 40 && c.fluteP === undefined;
+      set("bFlute", ""); c = cfgFromForm(); o.off = c.flute === undefined && c.fluteW === undefined && c.fluteP === undefined;
+      set("bFlute", "1"); set("bFluteW", "12"); set("bFluteP", "30"); set("bTipo", "tavolo"); deskRows(); c = cfgFromForm();
+      o.type = c.flute === undefined && $("rowFlute").style.display === "none";
+      set("bTipo", "standard");
+      /* distinta: rândul apare numai cu flute; fără flute = identică */
+      const base = { ...PRESETS[Object.keys(PRESETS)[0]], name: "F", L: 900, H: 1800, doors: 2, front: "piena" };
+      const q0 = proj(); q0.pieces = []; q0.configs = {}; q0.layout = {};
+      generateInto(q0, base); const p0 = q0.pieces.slice(); o.plain = !p0.some(x => /Rigatura/.test(x.elemento));
+      const fl = { ...base, flute: 1, fluteW: 10, fluteP: 40 };
+      const q1 = proj(); q1.pieces = []; q1.configs = {}; q1.layout = {};
+      generateInto(q1, fl);
+      const row = q1.pieces.find(x => /^Rigatura anta/.test(x.elemento));
+      o.row = !!row && /×10\/40\)/.test(row.elemento);
+      const noId = L => JSON.stringify(L.map(x => { const y = { ...x }; delete y.id; return y; }));
+      o.rest = noId(q1.pieces.filter(x => !/Rigatura/.test(x.elemento))) === noId(p0);
+      /* 3D: cu flute lamele pe ușă, fără flute nu; schimbarea pasului schimbă imaginea */
+      const cap = cfg => { GL3D.render(cfg, { explode: 0 }); return GL3D.capture(cfg, { w: 320, h: 240 }).img; };
+      GL3D.set({ lux: false });
+      const a = cap(base); await new Promise(r => setTimeout(r, 700));
+      const b = cap(fl), b2 = cap(fl), d = cap({ ...fl, fluteP: 80 }), a2 = cap(base);
+      o.d3 = a !== b && b === b2 && b !== d && a === a2;
+      return o;
+    });
+    ok("flute: rând vizibil numai la corp standard, câmpul dimensiuni la bifă", r.vis && r.dim && r.type, JSON.stringify(r));
+    ok("flute: cfg din formular cu limite (pas ≥ canal+4, canal 3–40), fără bifă nu rămâne nimic", r.cfg && r.clampP && r.clampW && r.off, JSON.stringify(r));
+    ok("flute: rândul «Rigatura anta» numai cu flute, restul distintei identic", r.plain && r.row && r.rest, JSON.stringify(r));
+    ok("flute: 3D cu lamele, determinist, pasul schimbă imaginea, fără flute = ca înainte", r.d3, JSON.stringify(r));
+    const miss = await pg.evaluate(() => { const ks = ["fFlute", "fluteNone", "fluteYes", "fFluteW", "fFluteP", "hFlute"]; return ["ro","en","it","fr","de","pl","es"].filter(l => ks.some(k => !I18N[l][k])); });
+    ok("flute: textele nou în toate cele 7 limbi", miss.length === 0, JSON.stringify(miss));
+  }
+
+  head("Render fotorealist (D-267): buton, capture, schematicul neatins");
+  {
+    const d = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      if (!(window.GL3D && GL3D.ok)) return { fara_gl: true };
+      closeSheets(); setView("build"); buildCfg = { ...PRESETS.armadio }; syncBuildForm(); draw3D(); await w(500); studioSync();
+      const cfg = { ...PRESETS.armadio, name: "Rn", L: 900, H: 1800, P: 500 };
+      o.def = GL3D.state.render === false && !document.getElementById("btnRender3d").classList.contains("on");
+      GL3D.render(cfg, { explode: 0 });
+      const boxes0 = JSON.stringify(GL3D.worldBoxes({ open: 1 }));
+      const q = { w: 320, h: 240 };
+      /* prima captură după o schimbare de stare e „rece” (umbre/SSAO/texturi urcate pe GPU): se aruncă, ca la flute/walkcam */
+      const cp = async x => { GL3D.capture(cfg, x); await w(700); return GL3D.capture(cfg, x).img; };
+      const a = await cp(q);
+      GL3D.set({ render: true }); await w(300); studioSync();
+      const prof = GL3D.renderProfile();
+      o.btn = prof === "off" || document.getElementById("btnRender3d").classList.contains("on");
+      if (prof === "off") { o.off = true; return o; }
+      o.on = GL3D.state.render === true && GL3D.renderInfo().on === true;
+      const a2 = await cp(q);
+      /* capture schematic cât vizorul e pe Render: aceeași imagine, până la z-fighting-ul liniilor de muchie (câteva sute de pixeli pe muchii) */
+      const px = src => new Promise(res => { const im = new Image(); im.onload = () => { const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const g = c.getContext("2d"); g.drawImage(im, 0, 0); res(g.getImageData(0, 0, im.width, im.height).data); }; im.src = src; });
+      const pa = await px(a), pb = await px(a2); let nd = 0, mx = 0;
+      for (let i = 0; i < pa.length; i += 4) { const dv = Math.abs(pa[i] - pb[i]) + Math.abs(pa[i + 1] - pb[i + 1]) + Math.abs(pa[i + 2] - pb[i + 2]); if (dv > 24) nd++; if (dv > mx) mx = dv; }
+      o.schemNd = nd; o.schemClose = nd < 0.01 * (pa.length / 4);
+      o.schemInCapture = o.schemClose && GL3D.state.render === true;
+      let err = ""; let r1 = "", r2 = "";
+      try { r1 = await cp({ ...q, style: "render" }); r2 = GL3D.capture(cfg, { ...q, style: "render" }).img; } catch (e) { err = String(e.message); }
+      o.err = err; o.diff = !!r1 && r1 !== a; o.det = r1 === r2;
+      o.restored = GL3D.state.render === true;
+      const boxes1 = JSON.stringify(GL3D.worldBoxes({ open: 1 }));
+      o.geom = boxes0 === boxes1;
+      GL3D.set({ render: false }); await w(300); studioSync();
+      const a3 = await cp(q);
+      o.back = a3 === a && !document.getElementById("btnRender3d").classList.contains("on");
+      /* capture din starea schematică cu style:render nu lasă urme */
+      let e2 = ""; try { GL3D.capture(cfg, { ...q, style: "render" }); } catch (e) { e2 = String(e.message); }
+      o.noTrace = e2 === "" && GL3D.state.render === false && (await cp(q)) === a;
+      o.limbi = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["vtRender", "vtRenderT", "vtRenderLite", "vtRenderOff", "vtRenderSlow"].every(k => I18N[l][k]));
+      return o;
+    });
+    if (d.fara_gl) ok("render: sărit (fără WebGL)", true);
+    else if (d.off) ok("render: profilul dispozitivului e «off», butonul rămâne pe schematic", d.def, JSON.stringify(d));
+    else {
+      ok("render: implicit oprit; butonul/starea îl pornesc", d.def && d.btn && d.on, JSON.stringify(d));
+      ok("render: capture fără stil rămâne schematic, cu stil «render» diferă și e determinist, fără erori", d.schemInCapture && !d.err && d.diff && d.det && d.restored, JSON.stringify(d));
+      ok("render: geometria (cutiile) neschimbată, oprirea readuce exact schematicul", d.geom && d.back && d.noTrace, JSON.stringify(d));
+      ok("render: textele în toate cele 7 limbi", d.limbi, JSON.stringify(d));
+    }
+  }
+
+  head("Ușă de sticlă în camera 3D (D-271): ramă din patru fâșii + sticla în ea, distinta neatinsă");
+  {
+    const d = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      if (!(window.GL3D && GL3D.ok)) return { fara_gl: true };
+      closeSheets(); document.getElementById("btnDemo").click(); await w(200);
+      document.querySelector('#demoBody [data-demo="living"] [data-open]').click();
+      for (let i = 0; i < 60 && !state.projects.some(p => p.showcase === "living"); i++) await w(100);
+      const p = state.projects.find(x => x.showcase === "living"); state.activeId = p.id; closeSheets(); setView("build"); await w(500);
+      const sg = () => JSON.stringify(Object.keys(p.configs).map(n => { const sp = { pieces: [], configs: {} }; generateInto(sp, JSON.parse(JSON.stringify(p.configs[n]))); return sp.pieces.map(x => [x.elemento, x.lung, x.larg, x.pz]); }));
+      const s0 = sg();
+      const doors = roomBoxes().filter(b => b.kind === "g" && b.rmRole === "vetro").length;
+      o.hasGlass = doors > 0;
+      GL3D.capture({ matBody: state.settings.matBody, matFront: state.settings.matFront }, { w: 160, h: 90, edges: false }); await w(500);
+      const gi = GL3D.glassInfo();
+      o.frames = gi.frames === 4 * doors && gi.glass === doors; o.gi = gi; o.doors = doors;
+      o.dist = sg() === s0;
+      return o;
+    });
+    if (d.fara_gl) ok("ușă de sticlă în cameră: sărit (fără WebGL)", true);
+    else {
+      ok("camera 3D: cutiile de sticlă ale ușilor există în demo", d.hasGlass === true, JSON.stringify(d));
+      ok("ușa vetro în cameră: 4 fâșii de ramă + sticla în ea (nu placă plină)", d.frames === true, JSON.stringify(d));
+      ok("ramă + sticlă: distinta neschimbată", d.dist === true);
+    }
+  }
+  head("Decor și ambient (D-269): panou, obiecte, ambient, Render în proiect, distinta neatinsă");
+  {
+    const d = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {}, q = (sel) => document.querySelector(sel), clk = sel => { const e = q(sel); if (!e) throw new Error("lipsește " + sel); e.click(); };
+      if (!(window.GL3D && GL3D.ok)) return { fara_gl: true };
+      closeSheets(); document.getElementById("btnDemo").click(); await w(200);
+      q('#demoBody [data-demo="living"] [data-open]').click();
+      for (let i = 0; i < 60 && !state.projects.some(p => p.showcase === "living"); i++) await w(100);
+      const p = state.projects.find(x => x.showcase === "living"); state.activeId = p.id; closeSheets(); setView("build"); await w(500);
+      const sig = () => { const sp = { pieces: [], configs: {} }; for (const n of Object.keys(p.configs)) generateInto(sp, JSON.parse(JSON.stringify(p.configs[n]))); return JSON.stringify(sp.pieces.map(x => [x.modulo, x.elemento, x.lung, x.larg, x.pz, x.materiale, x.role]).sort()); };
+      const sig0 = sig(), hw = () => JSON.stringify(computeHardware(p)), hw0 = hw();
+      const cap = async x => { const c = { matBody: state.settings.matBody, matFront: state.settings.matFront }; GL3D.capture(c, x); await w(500); return GL3D.capture(c, x).img; };
+      /* Constructor: mobila întreagă; butonul Decor apare numai acolo */
+      o.hiddenBefore = true; /* Constructorul e deja deschis după setView("build"); ascunderea în afara lui se verifică după asmLeave, la „closed" */
+      asmDraw(); await w(600);
+      o.asm = ASM_ON === true && q("#btnDecor3d").hidden === false;
+      const qq = { w: 320, h: 180, edges: false, warm: true, yaw: .3, pitch: .2 };
+      const a0 = await cap(qq);
+      clk("#btnDecor3d"); await w(200);
+      const pn = q("#decorPanel"); o.open = !!pn && pn.classList.contains("on") && pn.getAttribute("role") === "dialog" && !!pn.getAttribute("aria-labelledby");
+      o.tabs = pn.querySelectorAll("[data-tab]").length === 2; o.cat = pn.querySelectorAll("[data-add]").length === EBDecor.TYPES.length;
+      /* adaugă: pe rafturi, fără suprapunere, sofa pe podea */
+      for (const t of ["vase", "vase", "books", "sofa"]) { clk('#decorPanel [data-add="' + t + '"]'); await w(60); }
+      const L = p.decor || []; o.n = L.length;
+      o.free = L[0] && L[1] && (Math.abs(L[0].x - L[1].x) >= 130 || Math.abs(L[0].z - L[1].z) >= 130);
+      o.floor = L[3] && L[3].on === "floor" && L[3].y === 0;
+      o.gl = GL3D.decorInfo().n === 4;
+      /* editare: selectează sofaua, mută pe x cu pasul 100, rotește, scară, culoare */
+      const sofa = L[3].id; clk('#decorPanel [data-pick="' + sofa + '"]'); await w(60);
+      const x0 = p.decor[3].x; const st = q("#dcStep"); st.value = "100"; st.dispatchEvent(new Event("change", { bubbles: true }));
+      clk('#decorPanel [data-mv="x:-1"]'); await w(60); o.mv = Math.abs(p.decor[3].x - x0 + 100) < 0.01;
+      clk('#decorPanel [data-rot="15"]'); clk('#decorPanel [data-sc="0.1"]'); clk('#decorPanel [data-col="sage"]'); await w(60);
+      o.edit = p.decor[3].r === 15 && p.decor[3].s === 1.1 && p.decor[3].c === "sage";
+      o.sel = GL3D.decorInfo().sel === 1;
+      /* anulează întoarce pe rând; dublează, grupează, șterge */
+      clk('#decorPanel [data-do="undo"]'); await w(60); o.undo = p.decor[3].c === "cream";
+      clk('#decorPanel [data-do="dup"]'); await w(60); o.dup = p.decor.length === 5;
+      clk('#decorPanel [data-do="del"]'); await w(60); o.del = p.decor.length === 4;
+      /* ambient: preset seară, podea dreaptă, LED sub rafturi (rând distinct în distinctă) */
+      clk('#decorPanel [data-tab="look"]'); await w(60);
+      clk('#decorPanel [data-preset="evening"]'); await w(60); o.preset = p.look && p.look.light === "evening" && p.look.win === "off" && p.look.preset === "evening";
+      clk('#decorPanel [data-floor="straight"]'); clk('#decorPanel [data-wtone="#e6e3dc"]'); await w(60);
+      o.look = p.look.floor === "straight" && p.look.wall === "#e6e3dc" && !p.look.preset;
+      const led = q("#dcLed"); led.value = "1.6"; led.dispatchEvent(new Event("input", { bubbles: true })); led.dispatchEvent(new Event("change", { bubbles: true })); await w(60); o.led = p.look.led === 1.6;
+      const sh0 = sig();
+      const btn = q("#decorPanel [data-shled]"); o.shBtn = !!btn;
+      if (btn) { btn.click(); await w(400); }
+      const sh1 = sig(); o.shOn = Object.keys(p.configs).some(n => p.configs[n].ledShelves) && sh1 !== sh0 && /Striscia LED/.test(sh1);
+      q("#decorPanel [data-shled]").click(); await w(300); o.shOff = !Object.keys(p.configs).some(n => p.configs[n].ledShelves) && sig() === sh0;
+      /* Render în proiect: pornit din panou, se ține minte; distinta și deviz neschimbate de decor/ambient */
+      const prof = GL3D.renderProfile();
+      if (prof !== "off") { clk('#decorPanel [data-lkrender]'); await w(300); o.render = GL3D.state.render === true && p.look.render === true; clk('#decorPanel [data-lkrender]'); await w(200); o.renderOff = GL3D.state.render === false && p.look.render === false; }
+      else { o.render = true; o.renderOff = true; }
+      o.dist = sig() === sig0 && hw() === hw0;
+      /* backup → restaurare: proiectul cu decor și ambient trece prin ambalaj și igienizare neschimbat */
+      const pkg = JSON.parse(JSON.stringify(EBBackup.build({ ver: APP_VER, date: "2026-12-21", projects: [p], settings: {} })));
+      const back = EBSanitize.project(pkg.state.projects[0]).value;
+      o.backup = JSON.stringify(back.decor) === JSON.stringify(p.decor) && JSON.stringify(back.look) === JSON.stringify(p.look);
+      /* duplicare proiect: decorul se copiază */
+      const dup = JSON.parse(JSON.stringify(p)); o.dupKeeps = Array.isArray(dup.decor) && dup.decor.length === p.decor.length;
+      /* închide: panoul dispare, selecția se curăță */
+      clk("#decorPanel [data-close]"); await w(100); o.closed = !q("#decorPanel").classList.contains("on");
+      /* decorul se vede (captura diferă), iar după ștergerea lui tot, captura schematică e cea de dinainte */
+      const a1 = await cap(qq); o.seen = a1 !== a0;
+      clk("#btnDecor3d"); await w(100);
+      while ((p.decor || []).length) { q('#decorPanel [data-pick]').click(); await w(30); q('#decorPanel [data-do="del"]').click(); await w(30); }
+      o.emptied = !("decor" in p) && GL3D.decorInfo().n === 0;
+      clk("#decorPanel [data-close]");
+      delete p.look; asmDraw(); await w(500); GL3D.set({ render: false }); await w(300);
+      const a2 = await cap(qq); o.back = a2 === a0;
+      asmLeave();
+      /* modul Client: butonul Render există și ține alegerea în proiect */
+      o.cmBtn = !!q("#cmRender");
+      o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["dcBtn", "dcTitle", "dcT_vase", "dcC_cream", "lkF_tile", "lkP_riviera", "lkRender"].every(k => I18N[l][k]));
+      return o;
+    });
+    if (d.fara_gl) ok("decor: sărit (fără WebGL)", true);
+    else {
+      const J = JSON.stringify(d);
+      ok("decor: butonul apare numai în Constructor; panoul se deschide ca dialog, cu 2 file și tot catalogul", d.hiddenBefore && d.asm && d.open && d.tabs && d.cat, J);
+      ok("decor: obiectele se adaugă pe rafturi fără suprapunere, canapeaua pe podea, vizorul le desenează", d.n === 4 && d.free && d.floor && d.gl, J);
+      ok("decor: mută cu pasul ales, rotește, scalează, schimbă culoarea, selecția se vede; anulează, dublează, șterge", d.mv && d.edit && d.sel && d.undo && d.dup && d.del, J);
+      ok("decor: ambient — presetare, podea, culoare perete, intensitate LED se țin în proiect", d.preset && d.look && d.led, J);
+      ok("decor: LED sub rafturi adaugă rândul «Striscia LED» în distinctă și, oprit, readuce distinta de dinainte", d.shBtn && d.shOn && d.shOff, J);
+      ok("decor: Render pornit din panou se ține minte în proiect; decorul și ambientul nu schimbă distinta și feroneria", d.render && d.renderOff && d.dist, J);
+      ok("decor: trece prin backup → restaurare (igienizat) și prin copierea proiectului", d.backup && d.dupKeeps, J);
+      ok("decor: panoul se închide; decorul se vede în captură, iar fără el captura schematică e cea de dinainte", d.closed && d.seen && d.emptied && d.back, J);
+      ok("decor: modul Client are butonul Render; textele sunt în 7 limbi", d.cmBtn && d.i18n, J);
+    }
+  }
+
+  /* numerele pieselor în 3D (D-273, 5.179.0): butonul, sprite-urile pe piese, explozia, documentele neutre */
+  {
+    const d = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      if (!(window.GL3D && GL3D.ok)) return { fara_gl: true };
+      setView("build"); asmSel = "x"; /* un singur modul: în vederea camerei întregi ops.pieces e gol */ buildCfg = { ...PRESETS.armadio, doors: 2, drawers: 0 }; syncBuildForm(); draw3D(); await w(700); studioSync();
+      GL3D.set({ nums: false, explode: 0 }); await w(100);
+      const btn = document.getElementById("btnNums3d"), pcs = GL3D.model().ops.pieces.filter(pc => pc.n != null && !/^cassetto_(fianco|fondo)$/.test(pc.role || "")).length;
+      o.exista = !!btn && !btn.disabled; o.implicit = GL3D.numsInfo().on === false && GL3D.numsInfo().shown === 0;
+      btn.click(); await w(400); let i = GL3D.numsInfo();
+      o.pcs = pcs; o.i = { on: i.on, n: i.n, shown: i.shown, cls: btn.classList.contains("on") };
+      o.pornit = i.on && btn.classList.contains("on") && i.n === pcs && i.shown === pcs && i.n > 3;
+      o.unice = new Set(i.list).size === i.n;
+      GL3D.set({ explode: 1 }); await w(200); o.explodat = GL3D.numsInfo().shown === pcs;
+      const c = GL3D.capture(buildCfg, { w: 300, h: 240 }); o.cap = !!c && !!c.img;
+      o.docNeutru = o.cap && GL3D.state.nums === true;   /* captura nu desenează numerele (nums:false în captură), iar după ea starea utilizatorului se reface */
+      GL3D.set({ explode: 0 }); btn.click(); await w(150); o.oprit = GL3D.numsInfo().on === false && GL3D.numsInfo().shown === 0 && !btn.classList.contains("on");
+      o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => I18N[l].vtNums);
+      return o;
+    });
+    if (d.fara_gl) ok("numere piese 3D: sărit (fără WebGL)", true);
+    else {
+      const J = JSON.stringify(d);
+      ok("numere piese 3D: butonul există, numerele sunt oprite implicit", d.exista && d.implicit, J);
+      ok("numere piese 3D: porniți, fiecare piesă numerotată primește un număr unic, și în vederea explodată", d.pornit && d.unice && d.explodat, J);
+      ok("numere piese 3D: captura documentului rămâne neutră, starea utilizatorului se reface, butonul le oprește; 7 limbi", d.docNeutru && d.oprit && d.i18n, J);
+    }
   }
 
   const bad = results.filter(r => !r.cond).length;

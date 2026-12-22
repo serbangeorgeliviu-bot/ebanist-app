@@ -3,6 +3,229 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.183.0 — 22 decembrie 2026
+
+**«Calma Materica — Riviera 2027» ajunge la utilizatori, cu o cameră pe episod (D-276).** Prima publicare a versiunilor 5.165–5.182 împreună cu 5.163–5.164 de pe `main` (cele două intrări din serie cu numerele 5.163.0 și 5.164.0 sunt renumerotate 5.164.6 și 5.164.7).
+- În «Proiecte demo», colecția are numai camerele cu episod publicat: Hol, Living, Sufragerie (`rooms` în `ebanist-demo.js`). La un episod nou se adaugă un id acolo.
+- Cine are deja colecția primește camera nouă singur, la pornire sau la redeschidere (`demoOrd`, `EBDemo.newRooms`); o cameră ștearsă de el nu revine.
+- Pagina `/serie/calma-materica` deschide colecția.
+- Test: `node --test collections.test.js showcase.test.js`.
+
+---
+
+## 5.182.0 — 22 decembrie 2026
+
+**«Lumină cinematică» în stilul Render și rame de nuc late, D-275.** Opțional: un proiect fără opțiune arată și are distinta ca înainte.
+- **Camera în 3D → Decor → Ambient:** buton nou «Lumină cinematică» (`p.look.grade`): lumină mai contrastată și mai caldă, nuc mai închis, vene de travertin mai apăsate, banda LED din vitrine vizibilă (desenată retrasă), lumină pe peretele de sub corpurile suspendate, pahare și perdele translucide, priveliște de terasă în spatele peretelui vitrat.
+- **Material nou** «Nuc închis 36 mm (2×18)» (culoare și format estimate, neverificate).
+- Demo «Calma Materica»: vitrinele sufrageriei au carcasa de 36 mm (piesele și distinta sunt de 36 mm), scaunele au altă nuanță.
+
+## 5.181.0 — 22 decembrie 2026
+
+**Sufragerie «Calma Materica»: proiectul este identic cu clipul episodului 3, D-274.** Toate opțiunile sunt noi și opționale: un corp fără ele dă aceeași distinctă ca înainte.
+- **Ușă din profil de aluminiu cu sticlă limpede** (Constructor, la «Telaio + vetro»: bronz închis sau negru): profil 20 mm și mâner-profil ca accesorii (estimări), ușile stau între laterale, deasupra sertarului. Balamalele rămân cele din deviz; găurirea cadrului nu se generează.
+- **Portsticlă pe jumătate, cu lise festonate**, compatibilă cu sertarul de jos la ușa de aluminiu; **rafturi la cote date** și rafturi lângă portsticlă.
+- **Placă de perete (alzatina)** la blat, din materialul blatului; material nou «blat din nuc masiv 40 mm».
+- **Decor nou:** pahare de vin, pahare, decantor, sticle culcate, farfurii, scaun cu cadru de lemn, lustră scurtă, perdea, perete vitrat (7 limbi).
+- Demo «Calma Materica»: sufrageria refăcută (vitrine 1000 mm, bufet suspendat 4 × 780 cu uși riflate și gola, blat și perete de travertin, poliță de nuc, masă de stejar).
+
+## 5.180.0 — 21 decembrie 2026
+
+**Mărunțișuri.** Numele panourilor de cascadă ale unui blat pot fi date în altă limbă (`wfLbl`, opțional, fără interfață): demo-urile bucătărie și bar au «waterfall L/R» în loc de «cascadă sx/dx». Fără `wfLbl` numele rămâne cel de dinainte. Demo-ul Dormitor: banca de dressing la piciorul patului (ușile ei băteau în pat). Distinta, devizul și geometria neatinse.
+
+## 5.179.0 — 21 decembrie 2026
+
+**Numerele pieselor în vederea 3D, D-273.** Butonul nou «Numere piese» din bara vizorului 3D desenează pe fiecare piesă numărul din lista de piese, foaia de montaj și etichete (cerc verde, ca pe foaia A3). Numerele sunt copiii grupului piesei: urmează «Vedere explodată», ușile și sertarele deschise, iar cutiile sertarelor poartă numărul frontalului. Utile la montaj: privești modelul explodat și vezi ce număr are fiecare panou, fără să cauți în foaie.
+- Doar desen: nimic nu intră în piese, distinctă, deviz sau geometrie; documentele (`GL3D.capture`) rămân neutre, numerele apar numai la cerere (`o.nums`).
+- `GL3D.set({nums:true})`, `GL3D.numsInfo()` pentru clipuri și teste; nume de buton în 7 limbi, Noutăți 5.179.0.
+- Teste: `test/nums3d.test.js`.
+
+## 5.178.0 — 21 decembrie 2026
+
+**Sufragerie «Calma Materica» (episodul 3): aplicația se potrivește cu metapromptul, D-271.** Numai desen; distinta și devizul unui proiect existent nu se schimbă.
+- **Uși cu ramă în camera 3D:** în «Camera în 3D» cutiile nu mai au `role`/`sub`, ci `rmRole`, deci ușile `vetro` (vitrine) și `shaker` rămâneau plăci pline, iar sticla era îngropată. `expandGlassFrames` (viewer3d.js) recunoaște acum și ușa din cameră: ramă din patru fâșii cu sticla/panoul în ea, transparentă în Render și în vederea normală; sticla rafturilor și LED-ul de sus se văd prin ea.
+- **Decor: «scaun tapițat» (`chair`) și «lustră liniară» (`pendant`)**, 7 limbi; lustra are tijele până la tavanul de 2700 mm (estimare la alt tavan). 15 tipuri în catalog.
+- **Masă:** picioarele cilindrice riflate au 16 caneluri, adâncime 7 % din diametru (erau 12 × 4,5 %), vizibile în Render. Cotele nu se schimbă; blatul rămâne dreptunghiul L×P în distinctă.
+- **Spec lux `sufragerie-calma`:** blat stejar masiv 40 mm (`blat_stejar_40`), rama vitrinelor 45 mm (`frameW`), caneluri și pe fața sertarelor bufetului (`fluteDrawers`), 8 scaune, lustră, vază și bol pe masă, obiecte în vitrine și pe bufet (`decor`).
+- Noutăți 5.178.0 în 7 limbi. Teste: `test/decor.test.js` (+1), e2e «Ușă de sticlă în cameră».
+
+## 5.177.0 — 21 decembrie 2026
+
+**Render și Decor mai aproape de clipuri, D-272 (etapa 3).** Numai prezentare: geometria, distinta, devizul și `deriveCarcass` neatinse; un proiect fără decor dă aceeași distinctă ca înainte.
+- **Travertin cu vene ondulate** (`EBRender.travertine`, v3): vene care se unduiesc (deformare de domeniu), straturi la trei frecvențe, pori alungiți moi; variație între plăci (`variant`) și intensitate reglabilă (`look.vein` 0–2, cursor «Vene» în Ambient). Determinist, periodic.
+- **Flacără de bioetanol** (`fiamma`): limbi de foc cu degrade și halou, animată (~24 fps, se oprește sub `prefers-reduced-motion`, în capturi și teste) sau statică (`look.flame` = `anim`/`still`).
+- **Decor mai detaliat, tot procedural, fără biblioteci:** vază și boluri strunjite (profil rotit, `lathe`), cărți cu cotor colorat, rând de cărți (tip nou `bookrow`), ramură cu frunze, plantă cu ghiveci și frunze în spirală, perne moi, canapea cu cusături, picioare și soclu. O plasă îmbinată pe material pentru fiecare obiect.
+- **Cadre:** planta și pernele din prim-plan sunt la scară mai mică; holul are un cadru mai strâns.
+- **Telefon:** panoul Decor e o foaie jos, pliabilă (mică / mijlocie / mare), cu mâner tras cu degetul, care lasă 3D-ul vizibil.
+- Teste: `decor.test.js`, `render.test.js` (+ vene, variante, cusătură, profiluri, flacără).
+
+## 5.176.0 — 21 decembrie 2026
+
+**Decor și ambient editabile, Render peste tot, D-269 (etapa 2).** Tot ce se vedea numai în clipuri e acum în aplicație, pentru orice proiect.
+- **Panou «Decor»** în Constructor (`ebanist-decor.js` pur + `-ui` + `-i18n`, 7 limbi): 13 tipuri (vază, ramură în vază, cărți, bol, obiect ceramic, canapea cu 3 locuri, măsuță, covor, plantă, lampă de podea și de masă, perne, pătură), 12 culori, lipire pe raft/blat/podea, mutare pe axe cu pas (10/50/100/250 mm), rotire, scalare 0,5–1,5, duplicare, ștergere, grupuri, anulare. Date în `p.decor`; intră în backup, duplicare și sincronizare, igienizat la import (D-252).
+- **Ambient** (`p.look`): tip și ton de pardoseală (spic, drept, gresie, beton, mochetă), culoare pereți și tavan, lumină de zi sau de seară, intensitate LED, partea ferestrei, LED sub rafturi, presetări «Riviera caldă», «Neutru», «Seară».
+- **Render peste tot** unde apare 3D-ul: Constructor, camera 3D (chip-uri Render și Decor) și modul Client (numai stilul; «În camera ta» și fișa piesei rămân ca înainte). Alegerea se păstrează în proiect.
+- Decorul nu intră în distinctă, ofertă sau geometrie: doar rânduri informative `est:1`, fără piese de tăiat; `deriveCarcass` neatins. Un proiect fără `decor`/`look` e identic cu cel de dinainte.
+- Ajutor: subiect nou «Decor și ambient» în 7 limbi; Noutăți 5.176.0.
+- Teste: `test/decor.test.js` (17), `test/render.test.js` (+3), blocul e2e «Decor și ambient (D-269)».
+
+## 5.175.0 — 21 decembrie 2026
+
+**Render mai aproape de clipuri, D-268 (etapa 1).** Același stil «Render», dar travertinul, nucul, lumina și LED-ul urmează cadrele clipurilor Veo (living, hol), măsurate pe cadre (culori medii și deviație). Numai prezentare: geometria, cotele, distinta și devizul neatinse; un corp fără opțiunile noi = ca înainte.
+- **Travertin fin** (`EBRender.travertine`, v2): benzi orizontale paralele, subtile, ton bej cald, contrast ≤ 7 % din medie, pori mici rari; fără vene groase ondulate. Tile 950 mm. Determinist, periodic.
+- **Nuc închis**: culoarea catalogului se trage către nucul din clip (`PALETTE.walnut`, amestec 0,85); lamelele (caneluri) primesc umbră (`receiveShadow`) și se opresc sub rostul întunecat de sub blat (dispar «dinții» negri); rostul e bronz-brun, nu negru; ocluzia de ecran mai moale în Render.
+- **Catalog (D-42): atributul `visual`** (`travertine` | `walnut` | `matte` | `none`) pe materialele din `app/data/*.json`, pasat prin `matFromCatalog`/`matToCatalog`; Render îl citește înaintea regulii vechi. Materiale noi selectabile: «Stejar afumat (rif. clip)» `gen_rovere_fumo_18` și «Travertin deschis, lamele (rif. clip)» `gen_travertino_lamelle_18`; referințele vechi rămân rezolvabile. Holul din seria de clipuri folosește materialele din clip.
+- **Lumină**: lumina ferestrei din stânga (SpotLight fără umbre, gradient pe pereți), vignetă ușoară la capture, LED sub corp = bandă continuă caldă pe podea (fără pete de lumini punctuale), oglindă cu reflexie neutră caldă, pernă de bancă rotunjită, din țesătură crem (`pillowGeom`).
+- **LED sub fiecare raft** (`cfg.ledShelves`, Constructor → «LED sub fiecare raft»): un rând-accesoriu «Striscia LED» (rafturi × lățime interioară), banda se desenează în Render pe corpurile deschise; fără opțiune = distinta de dinainte. Bibliotecile din living o au, ca în clip.
+- Teste: `test/render.test.js` (travertin v2, `visual`, catalog, `ledShelves`).
+
+## 5.174.0 — 21 decembrie 2026
+
+**Render fotorealist în vederea 3D, D-267.** Stil opțional «Render» în vizualizator, numai prezentare: geometria, cotele, distinta și devizul nu știu de el; stilul schematic rămâne cel implicit și neatins. Țintă: aspectul clipurilor Veo «Calma Materica» (aceeași familie vizuală, nu fotorealism perfect).
+- `app/ebanist-render.js` (pur, `EBRender`, fără aleator, fără `eval`): paletă și lumini, profilul dispozitivului (`off`/`lite`/`full`), clasificarea materialelor din catalog (travertin, nuc, mat greige), texturi procedurale deterministe și repetabile: parchet de stejar în spic, travertin cu straturi și pori, tencuială.
+- `viewer3d.js`, cârlige mici: materiale `renderMaterial` (travertin triplanar, nuc și mat desaturate, pereți din tencuială, LED emisiv), pardoseală în spic, tavan alb vizibil numai când camera e în cameră, lumină cheie caldă din stânga + ambient, fundal cald, LED care luminează cu adevărat (halou, lumină punctuală, reflexie pe pardoseală sub bază), muchiile ascunse, lamelele rigaturilor fără SSAO (fără moiré).
+- Buton **Render** în bara vederii 3D; `GL3D.set({render:true})`, `GL3D.capture(cfg,{style:"render"})` (fără `style` un capture rămâne schematic), `GL3D.renderProfile()`, `GL3D.renderInfo()`.
+- Dispozitiv slab: profil `lite` (texturi 512) sau `off` (rămâne schematicul, cu mesaj); revenire automată la schematic dacă timpul de cadru depășește 70 ms vreme îndelungată.
+- Gratuit: previzualizarea pe ecran; exportul de imagine rămâne sub `proGate` existent.
+- Ajutor: subiect nou «Render» în 7 limbi; intrare în Noutăți în 7 limbi; 5 chei I18N în 7 limbi.
+- Instrument: `social/lux/render-still.cjs` (capturi schematic/render, cameră liberă). Teste: `test/render.test.js`, blocul e2e «Render fotorealist».
+
+## 5.173.0 — 21 decembrie 2026
+
+**Colecții de proiecte: proiect mare → foldere → proiectele camerelor, D-266.** Organizare nouă în lista de proiecte, pentru lucrări cu multe camere (o casă întreagă). Numai organizare: geometria, distinta, devizul și documentele unui proiect nu știu de colecție; un proiect din colecție se deschide și se calculează ca oricare altul.
+- Model: două câmpuri pe proiect, `coll {id, name}` și `folder {id, name, ord}`; colecțiile și folderele rezultă din proiecte (nu există container gol: un folder rămas fără proiecte dispare). Un proiect fără câmpurile noi = ca înainte. Fiindcă stau pe proiect, supraviețuiesc singure backup-ului, restaurării, importului/exportului JSON și sincronizării (fără modificări în `EBBackup.build`/`doRestore`); `EBSanitize.project` le curăță la intrare (id simplu, nume text, folder fără colecție șters).
+- `app/ebanist-collections.js` (pur, `EBColl`) + `ebanist-collections-i18n.js` (7 limbi): grupare în ordinea listei, ordinea folderelor (`ord`, ordinea turului la demo), rezumat (camere, proiecte, piese), mutare, redenumire colecție/folder, desfacere, colecție/folder nou din proiecte alese.
+- Lista de proiecte: vedere arborescentă pliabilă (antet de colecție cu număr de camere și piese, foldere cu numele camerei, carduri compacte); butoane «Mută într-un folder…» pe fiecare proiect, «Colecție nouă» în bara de sus, «Folder nou», «Redenumește», «Desface colecția» pe antet. Ce a închis omul se ține local (`ebanist_coll_ui`), nu intră în backup. Proiectele fără colecție rămân ca înainte.
+- **Demo nou «Calma Materica — Riviera 2027»** în «Proiecte demo»: cele 12 camere (hol, living, sufragerie, bucătărie, spălătorie, birou, bar și vinuri, dormitor, walk-in closet, baie, cameră oaspeți, terasă), fiecare în folderul ei, în ordinea turului. Un singur fișier `app/demo/calma-materica.json`, produs de `node tools/calma-build.cjs` din specificațiile `social/lux/specs/*-calma.cjs` (aceleași controale ca la demo-urile existente, instantaneu în `test/golden/calma.json`). Copiile poartă `showcase` și nu intră în limita gratuită; redeschiderea nu le dublează. Mutarea între foldere nu scoate steagul (e reorganizare, nu schimbarea exemplului); redenumirea și duplicarea îl scot, ca la orice demo.
+- Duplicarea unui proiect îi păstrează folderul; ștergerea ultimului proiect dintr-un folder scoate folderul.
+- Ajutor: subiect nou «Colecții» în 7 limbi; intrare în Noutăți în 7 limbi.
+- Teste: `test/collections.test.js`, `showcase.test.js` actualizat (4 demo-uri), blocul e2e «Colecții».
+## 5.172.0 — 21 decembrie 2026
+
+**Peretele media din living = peretele media din Ebanist, D-265.** Clipurile episodului 2 arată un panou de travertin cu televizor pe perete și un șemineu pe bioetanol într-o nișă; ele nu existau în aplicație. Acum există, opționale (fără câmpurile noi distinta e cea de dinainte, amprentă în `media.test.js`).
+- `ebanist-media.js` (pur, `EBMedia`): `tv` (diagonală 32–86 inch, 16:9, centrat, `tvY` de la fața de jos a corpului, implicit 600) și `fireplace` (+ `fireW` 600–2000, implicit 1300; `fireH` 200–600, implicit 330): nișa e golul lăsat între fronturile unui corp `standard` cu cote absolute (D-56); în ea se pun căptușeala de bronz (3 plăci), arzătorul și flacăra. Rânduri-accesoriu «Televisore a muro», «Caminetto a bioetanolo», «Rivestimento nicchia camino» cu `est:1`, fără găuri, `verificat:false`; ce nu are loc = avertisment `mediaUnsupported` (`range`, `overlap`, `nofront`, `noback`, `blocked`, `shallow`), nu piesă mutată. Televizorul e decor de proiectare; arzătorul și distanțele de siguranță se verifică cu aparatul real.
+- Constructor: 5 câmpuri (televizor, înălțime TV, șemineu, lățime și înălțime nișă), 15 chei I18N în 7 limbi, `EL_I18N`/`ACC_I18N`, schema AI. Intrare în Noutăți în 7 limbi.
+- `viewer3d.js`: materiale noi `__tv` (sticlă neagră) și `__flame` (emisivă, schematic); căptușeala în bronz.
+- Catalog: mâner profil îngropat bronz închis 300 mm (`gen_edgerec300_bronze`, finisaj `__bronzedk`, est), cel din clipul A. Materiale noi, culori eșantionate din cadrele clipului A (est): `gen_noce_scuro_18` (#5F4331), `gen_sand_greige_18` (#B3A894), `gen_travertino_pannello_18` (#CBBBA0, grană piatră) și blatul `blat_travertin_warm_45` (#D8CEBC, 45 mm).
+- `reveal` 10–40 mm (EBMedia): bandă închisă pe muchia de sus a fronturilor de sus (rostul întunecat de sub blat din clipul C), fără rând în distinctă; `nofront`/`range` = avertisment.
+- Specificația `living-calma` refăcută după clipurile Veo: peretele media are 5300 mm (dulap 1000 + bibliotecă 700 + panou 1900 + bibliotecă 700 + dulap 1000), baza 6 × 883, blat travertin 45 mm, LED sub bază, mâner bronz pe dulapurile înalte, panoul de travertin cu nișă și TV de 58". Neacoperit: halou luminos în spatele panoului, LED sub fiecare raft în biblioteci (modelul are o bandă sub tavan), venele travertinului ca textură în 3D, parchetul în spic și pereții camerei. Clipul B contrazice clipul A (dulapul stâng până în pardoseală); modelul urmează A + C.
+- Teste: `test/media.test.js`.
+
+---
+
+## 5.171.1 — 21 decembrie 2026
+
+Textele de ajutor de la «Detalii de hol» și «Rigaturi pe ușă» nu mai citează în română/engleză/franceză/germană/poloneză/spaniolă numele italienești ale rândurilor din distinctă («Gancio appendiabiti», «Rigatura anta»), ci numele tradus din fiecare limbă. Italiana rămâne neschimbată.
+
+## 5.171.0 — 21 decembrie 2026
+
+**Holul din video = holul din Ebanist, D-264.** Mobila din Setul 8 (hol) trebuie să fie ca în imaginea de referință; ce lipsea din model s-a adăugat, fiecare cu test. Toate sunt opționale: fără câmpurile noi distinta e cea de dinainte (amprentă în `hall.test.js`).
+- `ebanist-hall.js` (pur, `EBHall`): `hooks`/`hookY` (cârlige de haine, rând «Gancio appendiabiti», cutii de bronz pe spate), `fluteBack` (spate rigat, rând de lucrare + `flb` pentru 3D), `fluteDrawers` (rigaturi pe fața sertarelor, cu `flute`), `mirrorFrame` (ramă de bronz pe ușa-oglindă: 2 rânduri de bare pe ușă, 6–60 mm). Ce nu are loc = avertisment `hallUnsupported`, nu piesă mutată. Dimensiunile cârligelor și ale ramei sunt `est`.
+- Pernă pe raft de șezut într-un corp înalt: `cushionY` (cota feței raftului); fără `cushionY` perna rămâne pe corpuri joase (D-261).
+- `ebanist-ops.js`: `ledAt` (banda LED sub raftul de la acea cotă, nu sub tavan) și `ledRuns [{on:"under"}]` (lumina de sub un corp suspendat).
+- Blat: `edgeMitre` `front`|`all` pune `bevel` 45° în rândul blatului (dată, 3D rămâne placa dreaptă); materiale noi `blat_travertin_45` (travertin honed 45 mm, #EAE4DA, fără cant) și `specchio_6` (oglindă 6 mm); mâner îngropat vertical `gen_edgerec1000_bronze` (est).
+- `viewer3d.js`/`index.html`: rigarea e a corpului din cameră (`rmFl`), nu a camerei; `flute:0` rămâne plat și în modul lux; rigaturi și pe sertare și pe spate; cârligele și rama în bronz; cuscino în cameră în material textil.
+- Constructor: câmpuri pentru cârlige, înălțime, spate rigat, rigaturi pe sertare, ramă oglindă; 15 chei I18N în 7 limbi, `EL_I18N`/`ACC_I18N`, schema AI. Intrare în Noutăți în 7 limbi.
+- Specificația `hol-calma` refăcută după imagine (0 abateri blocante). Neacoperit: clapetele basculante ale pantofarului (apar ca sertare extractibile), mitra desenată în 3D.
+- Teste: `test/hall.test.js` (12), `edgerec.test.js` actualizat.
+
+---
+
+## 5.170.0 — 20 decembrie 2026
+
+**Rigaturi pe uși în Constructor, D-263.** Pe un corp `standard`, formularul are acum «Rigaturi pe ușă (frezate)» (Fără / Cu rigaturi pe uși) cu lățimea canalului (3–40 mm, implicit 12) și pasul (canal + 4 … 200 mm, implicit 30). Aceleași câmpuri `flute`/`fluteW`/`fluteP` ca din «Din poză» (D-227), deci distinta rămâne cea de dinainte: rândul de lucrare «Rigatura anta (n×w/pas)», cota ușii neatinsă.
+- `viewer3d.js`: cu `cfg.flute` ușile pline se desenează cu lamele (semi-cilindri, rază = (pas − canal)/2, la fiecare pas) și fără modul lux; semnătura modelului include rigaturile ca pieselor să se refacă la schimbare. Fără `cfg.flute`, modul lux rămâne 22 / 11 mm, neschimbat.
+- `index.html`: `fluteFromForm` (limite ca în `addFlute`), rând + câmpuri de dimensiuni, 6 chei I18N în 7 limbi. Intrare în Noutăți în 7 limbi.
+- Teste: blocul e2e «Rigaturi pe uși din Constructor» (formular, limite, distinta identică fără flute, 3D determinist).
+
+---
+
+## 5.169.0 — 20 decembrie 2026
+
+**Cameră de plimbare în vizualizatorul 3D, D-262.** Pentru vizita ghidată a casei: `GL3D.capture(cfg, {cam:{eye:[x,y,z], target:[x,y,z], fov}})` (mm) și `GL3D.setCam(cam | null)` pun camera într-un punct, cu ținta și câmpul vizual date, în loc de orbită. Nu se schimbă nimic din ce vede utilizatorul: fără `cam` orbita e cea de dinainte (aceeași imagine, pixel cu pixel, verificată pe 5.168.0).
+- `ebanist-walkcam.js` (pur, `EBWalkCam`): `validate` (taste `{t, eye, target, fov}` strict crescătoare în `t`, fov 20–110, `eye` ≠ `target` cu cel puțin 1 mm, fără NaN), `sample(keys, t)` (traseu Catmull-Rom cu tangente pentru pași inegali, sau `smoothstep` / `linear`, pe segment prin `ease` sau global; fov cu smoothstep), `frames(keys, fps)`, `matView` / `matProj` / `project` (coloană-major), `toViewer(cam)` (fără `cam` → `null` = orbita; `cam` invalid → eroare, nu cădere tăcută pe orbită). Determinist, fără `eval`, fără timp real.
+- `viewer3d.js`: `stepCamera` are o singură ramură nouă, `if (R.walk) return stepWalk()`; formula orbitei e neatinsă. `capture()` fără `cam` rămâne pe orbită (chiar dacă `setCam` e activ) și reface starea și fov-ul de bază (34°) la sfârșit. Planurile de tăiere ale camerei de plimbare: 30 mm … 200 m (convenție).
+- Fără text nou în interfață, deci fără chei I18N și fără intrare în Noutăți. Teste: `cd test && node --test walkcam.test.js` + blocul e2e «Cameră de plimbare».
+
+---
+
+## 5.168.0 — 20 decembrie 2026
+
+**Pernă tapițată pe bancă, D-261.** `cfg.cushion` = 1 pe un corp `standard` jos (≤ 600 mm, pe pardoseală, fără pantă): rând-accesoriu «Cuscino imbottito» (L × 70 × P, bouclé, `est`) și o cutie 3D așezată pe corp. Pentru Setul 6 (bancă tapițată).
+- `ebanist-cushion.js` (pur, `EBCushion`): `check` (motivul pentru care perna nu se pune: `type` | `hang` | `slope` | `high`), `row`, `box`. `addCushion` în `buildModule` (index.html).
+- Perna **nu se taie din placă**, nu are cant, nu are preț în catalog (se comandă la tapițer) și **nu atinge** piesele corpului, închiderea, găurirea, devizul. În 3D e o cutie fără rând de piesă (`kind:"m"`, rol `cuscino`, pk 9100, ca aparatele din nișe), de la H la H + 70, deci nu se suprapune cu nimic; viewerul o desenează cu material de țesătură (`__fabric`). Ops o ignoră (nu e rol de panou).
+- Un corp nepotrivit (alt tip decât `standard`, suspendat, cu pantă, mai înalt de 600 mm) **nu primește pernă**: avertisment `cushionUnsupported`, nicio cotă mutată. Cele 70 mm și limita de 600 mm sunt convenții (`est`), nu din sursă.
+- Fără `cushion` distinta e cea de dinainte (hash pe cinci configurații, calculat pe 5.167.0).
+- Texte în 7 limbi (`I18N`, `EL_I18N`, `ACC_I18N`, schema AI, Noutăți). Test: `node --test cushion.test.js`.
+
+---
+
+## 5.167.0 — 20 decembrie 2026
+
+**Masă cu colțuri rotunjite și picioare cilindrice, D-260.** Pe `type:"tavolo"` (D-52/D-119): `cfg.tableR` (rază colțuri, mm, 0 … jumătatea laturii mici) și `cfg.legShape` = `round` | `fluted` cu `cfg.legD` (Ø picior, 40–120, implicit 70). Pentru Setul 5 (masă 2600×1100×750, r = 150).
+- `ebanist-table.js` (pur, `EBTable`): `fit` (raza maximă = min(L, P)/2; cu picioarele la 60 mm de margine, picioarele trebuie să rămână în blat), `topPoly` (contur cu arce, 10 segmente/colț), `legPoly` (cerc, 24 de laturi; riflat 96 cu caneluri, număr și adâncime = **estimări de vizualizare**, `est`).
+- **Distinta nu se schimbă:** blatul rămâne piesa dreptunghiulară L×P (planul de tăiere folosește dreptunghiul circumscris), raza e un rând-accesoriu «Raggio angoli» (R×R, 4 buc.) ca notă; rotunjirea se face după tăiere. Piciorul cilindric = rând-accesoriu «Gamba cilindrica» / «Gamba cilindrica riflata» (lemn masiv, înălțime = H − grosimea blatului, Ø); poziția picioarelor (60 mm de margine) neschimbată; scaunul de feronerie al picioarelor pătrate nu e remodelat pentru picior rotund.
+- 3D: cutia blatului primește contur poligonal (`pc`) cu `rr`, picioarele contur circular; viewerul le desenează ca prisme. În `ebanist-ops.js` `rr` ține piesa **dreaptă** (nu `curved`) și ridică nota `opsTableRoundNote` (nicio operație).
+- Raza prea mare sau picioare care ies din blat = **eroare** cu maximul (nu piesă mutată), tradusă prin `AU_PATS`. Cu `tableExt` raza se ignoră cu avertisment `wTableRoundUnsup_ext` (blatul în două jumătăți rămâne drept).
+- Fără câmpurile noi distinta e cea de dinainte (hash pe patru configurații, calculat pe 5.166.0).
+- Texte în 7 limbi (`I18N`, `EL_I18N`, `ACC_I18N`, schema AI, Noutăți). Test: `node --test table.test.js`.
+
+---
+
+## 5.166.0 — 20 decembrie 2026
+
+**Blat cu laterale în cascadă (waterfall) și surplus pentru scaune, D-259.** În cardul «Blat» din Releveu: «Cascadă (laterale verticale)» (`wt.waterfall` = `sx` | `dx` | `both`) și «Surplus pentru scaune (mm)» (`wt.overhang`, latura `wt.overhangSide` = `back` implicit | `front`). Pentru Setul 4 (bucătărie cu insulă, blat de travertin).
+- `ebanist-worktop.js` (pur): la capătul liber al lanțului de blat (`sx` = începutul primului segment, `dx` = sfârșitul ultimului) un panou vertical de aceeași grosime, mitrat la 45° cu placa, de la pardoseală. Panoul stă **în afara corpului**: placa se lungește cu grosimea lui (fața exterioară a panoului în plan cu capătul plăcii); nu are loc pe perete = **eroare** cu cotele, nu piesă mutată. Capătul cu cascadă nu are cant.
+- Surplusul: în spate mută începutul plăcii spre perete și adâncește placa (nu are loc = eroare), în față adâncește placa; peste `WORKTOP_DEFAULTS.overhang.max` = 300 mm (**estimare**, `verificat:false`) = avertisment «fără console». Cu oricare din ele blatul ține cont de distanța corpului față de perete (insulă): segmentul poartă `off`, adâncimea nu mai include acea distanță.
+- Distinta: panoul = rând «Blat cascadă» (rol `blat`, lungime = înălțimea corpului + grosimea plăcii, adică muchia lungă a mitrei, adâncimea plăcii, `bevel:{top:45}`), placa își poartă `bevel:{start|end:45}` ca date, fără să-și schimbe cotele. Grosimea vine din materialul blatului (D-41).
+- 3D: panoul = o cutie de la pardoseală până sub placă, grosimea pe x (mitra nu se desenează). Găurire: **nu se generează**; avertisment `opsWaterfallNoDrill`.
+- Fără `waterfall`/`overhang` rezultatul funcției și piesele blatului sunt cele de dinainte (hash pe șase intrări, calculat pe 5.165.0); blatul existent rămâne «la zi» (amprenta nu se schimbă).
+- Texte în 7 limbi (`ebanist-kitchen-i18n.js`, `I18N`, `EL_I18N`, Noutăți).
+- Test: `node --test waterfall.test.js`.
+
+---
+
+## 5.165.0 — 20 decembrie 2026
+
+**Rafturi de sticlă în vitrine, D-258.** În dialogul corpului, la ușile ramă + sticlă (`front:"vetro"`), «Rafturi din sticlă» (`cfg.shelfMat` = `vetro_chiaro_8` | `vetro_fume_8`): aceleași rafturi, la **aceleași înălțimi**, devin sticlă pe pini.
+- Catalog: `app/data/materials-glass.json` primește două sticle securizate de 8 mm (clară, fumurie; `uso:"ripiano"`, fără cant, fără preț — se completează de la sticlar). **Grosimea vine din catalog** (3D și rând), nu din cod.
+- `app/ebanist-glassshelf.js` (pur): id-urile permise, regulile de aplicare, lățimea = ca la raftul mobil (`floor(secW − joc)`), adâncimea = adâncimea utilă − 3 mm (**estimare**), 4 pini pe raft (Ø5 × 16, **estimare**).
+- Distinta: rând-accesoriu «Ripiano vetro» (comandat la sticlar, fără cant, fără `sp`, nu intră în m² de panouri) și «Reggipiano ripiano vetro» (4 pe raft, accesoriu). Fără `shelfMat` distinta e identică cu cea de dinainte (hash pe cinci configurații, la fel ca la portsticlă).
+- Nu se aplică (avertisment `shelfGlassUnsupported`, rafturile rămân din panou): alt front decât `vetro`, alt tip decât `standard`, rafturi fixe (sticla stă pe pini), rafturi înclinate, pereți înclinați, cote absolute, sticlă lipsă din catalog. Un id necunoscut se ignoră.
+- 3D: cutii semitransparente «g» (rol `ripiano_vetro`) de grosimea din catalog; închiderea și invarianții trec.
+- Găurire: **nu se generează** (nici pentru sticlă, nici găurile pinilor în laterale — cotele nu sunt din sursă); avertisment `opsGlassNoDrill`; nu se numără `reggipiano`.
+- `CFG_CARRY`, schema AI (enum), `EL_I18N` și `ACC_I18N` (6 limbi), 7 limbi în `I18N`; `ebanist-glassshelf.js` în `sw.js`.
+- Test: `node --test glassshelf.test.js`.
+
+---
+
+## 5.164.7 — 20 decembrie 2026
+
+**Portsticlă / rastel de vin, D-257.** În dialogul corpului, «Portsticlă: coloane» și «Portsticlă: rânduri» (câmpuri `cfg.wineCols`, `cfg.wineRows`; ambele > 0): jos în interior, pe toată lățimea secțiunii, o grilă de celule pentru sticle culcate; rafturile `cfg.shelves` stau deasupra ei. Pentru Setul 5 (sufragerie), corpul B04.
+- `app/ebanist-wine.js` (pur): celulă = diametrul sticlei 80 mm + joc 4 mm (**estimări**, `BOTTLE_D`, `JOC`), separator orizontal deasupra fiecărui rând, `(cols − 1) · rows` despărțitoare verticale; pozițiile sunt relative (de la baza interioară și fața stângă), grosimea e a materialului rafturilor (D-41).
+- Distinta: rânduri «Separatore portabottiglie» (rol nou `portabottiglie_o`) și «Divisorio portabottiglie» (`portabottiglie_v`), panouri cu cant pe muchia din față (`1L`); intră în numărul de piese. Fără `wineCols`/`wineRows` distinta e identică cu cea de dinainte (hash pe cinci configurații).
+- O grilă care nu încape (lățime, înălțime sau adâncime sub 250 mm, **estimare**) = **eroare** cu cotele necesare, nu piesă mutată. Alt tip decât `standard`, pereți înclinați, bară de umerașe, cote absolute, tavan înclinat, mai multe secțiuni sau sertare în corp: avertisment `wineRackUnsupported`, portsticla se ignoră.
+- 3D: o cutie pe piesă (pk propriu), cotele cutiilor = ale rândurilor.
+- Găurire: **nu se generează** (îmbinarea nu e verificată); avertisment `opsWineNoDrill`, piesele rămân în listă.
+- `CFG_CARRY`, schema AI, `EL_I18N` (6 limbi), 7 limbi în `I18N`, mesajele de eroare în `AU_PATS`; `ebanist-wine.js` în `sw.js`.
+- Test: `node --test wine.test.js`.
+
+---
+
+## 5.164.6 — 20 decembrie 2026
+
+**Raft înclinat (scarpieră), D-256.** În dialogul corpului, «Raft înclinat (°)» (0 = rafturi drepte, 5–30°) și «Opritor (mm)» (0–60, implicit 25): marginea din față a rafturilor e mai joasă, cu un opritor în față.
+- `app/ebanist-tilt.js` (pur): adâncimea pe pantă = d / cos θ, ridicarea = d · tan θ, pasul minim = ridicare + 60 mm (**estimare**, `TILT_MIN_CLEAR`), cele patru colțuri în planul (y, z).
+- Distinta: rânduri «Ripiano inclinato» (lățimea poliței drepte, `larg` = panta, fixe), «Fermo ripiano inclinato» (opritor, accesoriu) și «Listello di sostegno» (2 liste 20 × 20 pe raft, accesoriu, **estimare**). Rafturile se numără ca panouri, opritorul și listele ca accesorii; fără `shelfTilt` distinta e identică cu cea de dinainte.
+- Un pas sub minim dă avertisment (`shelfTiltClear`), nimic nu se mută; un corp prea scund pierde rafturile cu `shMissing`. Pereți înclinați, bară de umerașe, cote absolute, tavan înclinat sau alt tip decât `standard`: avertisment `shelfTiltUnsupported`, rafturile rămân drepte.
+- Închidere: regulă nouă **I6t** (`larg · cos θ` = adâncimea poliței, ±1 mm); rafturile înclinate ies din I6/I7.
+- 3D: cutia rafturilor poartă `tilt` + profilul `vp` (aceeași prismă ca ușa de pantă, D-86); lista și opritorul au același `pk` cu raftul.
+- Găurire: **nu se generează** găuri pentru rafturile înclinate (suporții nu sunt verificați); avertisment `opsTiltNoDrill`; nu se numără `reggipiano`.
+- Câmpuri noi în `CFG_CARRY`, în schema AI și în `EL_I18N` (6 limbi); 7 limbi în `I18N`.
+- Test: `node --test tilt.test.js`.
+
+---
+
 ## 5.164.5 — pagini de serie (D-262)
 
 - `ebanist.com/<limbă>/serie/atelier` și `/serie/calma-materica` (7 limbi): video, trei puncte și un buton care deschide proiectul-exemplu fără cont.

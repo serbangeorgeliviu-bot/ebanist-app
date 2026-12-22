@@ -1,0 +1,106 @@
+/* ebanist-hall.js — accesorii și detalii de hol/mudroom, logică PURĂ (D-264).
+   ---------------------------------------------------------------------
+   Fără DOM, fără stare. Se aplică după ce corpul e construit (`buildModule`), pe cutiile 3D și pe rândurile lui; nu mută nicio cotă și nu atinge
+   piesele corpului, închiderea, găurirea sau devizul. Fără câmpurile de mai jos corpul e cel de dinainte (hash în test).
+
+     cfg.hooks (1…12) + cfg.hookY (mm de la pardoseală, implicit 1500)   cârlige de haine, bronz, la distanțe egale pe lățimea interioară, pe spate
+     cfg.fluteBack = 1                                                    spatele rigat (lamele pe fața dinăuntru, ca fluteW/fluteP ale ușilor)
+     cfg.mirrorFrame (6…60 mm)                                            ramă de bronz pe fiecare ușă-oglindă (profil la metru, perimetrul ușii)
+
+   Toate sunt rânduri-accesoriu (se comandă sau se aplică, nu se taie din placă) + cutii 3D fără rând de piesă. Cotele marcate `est` (cârlig 16×70, ieșit
+   50 mm, rama 12 mm adâncime, înălțimea implicită 1500) sunt convenții de proiectare luate din imaginea de referință a setului, nu dintr-o broșură:
+   se confruntă cu articolul real înainte de comandă. Un corp care nu poate purta detaliul NU îl primește: avertisment cu motivul, nicio cotă mutată. */
+(function (root) {
+"use strict";
+
+var D = {
+  hook: { w: 16, h: 70, proj: 50, y: 1500, max: 12, est: true },
+  frame: { min: 6, max: 60, depth: 12, est: true },
+  flute: { w: 12, p: 30 }
+};
+
+function int(v) { var n = +v; return isFinite(n) ? Math.round(n) : 0; }
+function r1(v) { return Math.round(v * 10) / 10; }
+
+/* interiorul corpului din cutiile lui 3D: lățimea dintre laterale și fața dinăuntru a spatelui; null dacă nu se poate citi */
+function interior(boxes) {
+  var sides = (boxes || []).filter(function (b) { return b.kind === "p" && b.role === "fianco"; }).sort(function (a, b) { return a.x0 - b.x0; });
+  if (sides.length < 2) return null;
+  var xi0 = sides[0].x1, xi1 = sides[sides.length - 1].x0;
+  var back = (boxes || []).filter(function (b) { return b.kind === "p" && b.role === "schienale"; })[0] || null;
+  var base = (boxes || []).filter(function (b) { return b.kind === "p" && (b.role === "base" || b.role === "base_cielo"); }).sort(function (a, b) { return a.y0 - b.y0; })[0] || null;
+  var top = (boxes || []).filter(function (b) { return b.kind === "p" && (b.role === "cielo" || b.role === "base_cielo"); }).sort(function (a, b) { return b.y1 - a.y1; })[0] || null;
+  if (!(xi1 > xi0)) return null;
+  return { xi0: xi0, xi1: xi1, back: back, zb: back ? back.z1 : null, yBase: base ? base.y1 : 0, yTop: top ? top.y0 : null };
+}
+
+/* ---------------------------- cârlige ---------------------------- */
+function hooksOn(cfg) { return !!cfg && int(cfg.hooks) >= 1; }
+function hookY(cfg) { var v = +cfg.hookY; return v > 0 ? v : D.hook.y; }
+
+/* { rows, boxes, warn } | null. warn: "nohooks" motiv ("noback" | "range" | "blocked" | "count") */
+function hooks(cfg, boxes) {
+  if (!hooksOn(cfg)) return null;
+  var n = int(cfg.hooks);
+  if (n > D.hook.max) return { rows: [], boxes: [], warn: "count" };
+  var I = interior(boxes);
+  if (!I || I.zb == null) return { rows: [], boxes: [], warn: "noback" };
+  var y = hookY(cfg), y0 = y, y1 = y + D.hook.h;
+  if (!(y0 >= I.yBase + 50) || (I.yTop != null && !(y1 <= I.yTop - 20))) return { rows: [], boxes: [], warn: "range" };
+  var step = (I.xi1 - I.xi0) / n, out = [];
+  for (var i = 0; i < n; i++) {
+    var cx = I.xi0 + (i + 0.5) * step;
+    out.push({ x0: r1(cx - D.hook.w / 2), x1: r1(cx + D.hook.w / 2), y0: y0, y1: y1, z0: I.zb, z1: r1(I.zb + D.hook.proj), kind: "m", role: "gancio", pk: 9200 + i });
+  }
+  /* un cârlig care ar intra într-un raft sau într-un sertar: nu se desenează pe jumătate, corpul rămâne fără cârlige și avertizează */
+  var hit = (boxes || []).some(function (b) {
+    if (b.kind !== "p" && b.kind !== "f") return false;
+    if (b.role === "schienale" || b.role === "fianco" || b.role === "zoccolo") return false;
+    return out.some(function (h) { return b.x0 < h.x1 && b.x1 > h.x0 && b.y0 < h.y1 && b.y1 > h.y0 && b.z0 < h.z1 && b.z1 > h.z0; });
+  });
+  if (hit) return { rows: [], boxes: [], warn: "blocked" };
+  return { rows: [{ elemento: "Gancio appendiabiti", lung: D.hook.h, larg: D.hook.w, sp: D.hook.proj, pz: n, bordo: "", role: "accessorio", est: 1 }], boxes: out, warn: null };
+}
+
+/* ---------------------------- spate rigat ---------------------------- */
+function fluteBackOn(cfg) { var v = cfg && cfg.fluteBack; return v === 1 || v === true || v === "1"; }
+function fluteParams(cfg) {
+  var w = Math.max(3, Math.min(40, +cfg.fluteW || D.flute.w)), p = Math.max(w + 4, Math.min(200, +cfg.fluteP || D.flute.p));
+  return { w: w, p: p };
+}
+/* { row, back, params } | { warn } | null. `back` = cutia spatelui, căreia i se pune `flb` (pas și rază, pentru viewer) */
+function fluteBack(cfg, boxes) {
+  if (!fluteBackOn(cfg)) return null;
+  var back = (boxes || []).filter(function (b) { return b.kind === "p" && b.role === "schienale"; })[0];
+  if (!back) return { warn: "noback" };
+  var q = fluteParams(cfg), wd = back.x1 - back.x0, n = Math.max(1, Math.floor((wd - q.p) / q.p) + 1);
+  return { row: { elemento: "Rigatura schienale (" + n + "×" + q.w + "/" + q.p + ")", lung: r1(back.y1 - back.y0), larg: r1(wd), pz: 1, bordo: "", role: "accessorio" },
+           back: back, params: { pitch: q.p, r: (q.p - q.w) / 2 } };
+}
+
+/* ---------------------------- ramă oglindă ---------------------------- */
+/* { rows, boxes, warn } | null. Ramă pe fiecare ușă plină (kind f, sub door): patru bare pe marginea ușii, cu adâncimea convenției (est) */
+function mirrorFrame(cfg, boxes, doorRows) {
+  var w = cfg ? +cfg.mirrorFrame : 0;
+  if (!(w > 0)) return null;
+  if (w < D.frame.min || w > D.frame.max) return { rows: [], boxes: [], warn: "range" };
+  var doors = (boxes || []).filter(function (b) { return b.kind === "f" && b.role === "frontale" && (b.sub === "door" || !b.sub); });
+  if (!doors.length) return { rows: [], boxes: [], warn: "nodoor" };
+  var out = [], pk = 9300;
+  doors.forEach(function (d) {
+    var z0 = d.z1, z1 = d.z1 + D.frame.depth / 3;
+    [[d.x0, d.x1, d.y1 - w, d.y1], [d.x0, d.x1, d.y0, d.y0 + w], [d.x0, d.x0 + w, d.y0 + w, d.y1 - w], [d.x1 - w, d.x1, d.y0 + w, d.y1 - w]].forEach(function (q) {
+      out.push({ x0: r1(q[0]), x1: r1(q[1]), y0: r1(q[2]), y1: r1(q[3]), z0: z0, z1: r1(z1), kind: "m", role: "cornice", pk: pk++ });
+    });
+  });
+  /* două rânduri pe ușă: 2 bare orizontale (lățimea ușii) + 2 verticale (înălțimea − 2 × lățimea ramei). Rânduri de bare, nu perimetrul: bara nu depășește gabaritul corpului */
+  var rows = [];
+  doors.forEach(function (d) {
+    rows.push({ elemento: "Cornice specchio", lung: r1(d.x1 - d.x0), larg: w, sp: D.frame.depth, pz: 2, bordo: "", role: "accessorio", est: 1 });
+    rows.push({ elemento: "Cornice specchio", lung: r1(d.y1 - d.y0 - 2 * w), larg: w, sp: D.frame.depth, pz: 2, bordo: "", role: "accessorio", est: 1 });
+  });
+  return { rows: rows, boxes: out, warn: null };
+}
+
+root.EBHall = { D: D, interior: interior, hooksOn: hooksOn, hooks: hooks, fluteBackOn: fluteBackOn, fluteBack: fluteBack, fluteParams: fluteParams, mirrorFrame: mirrorFrame };
+})(typeof globalThis !== "undefined" ? globalThis : this);

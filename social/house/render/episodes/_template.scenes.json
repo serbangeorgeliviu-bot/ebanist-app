@@ -1,0 +1,507 @@
+{
+ "_doc": "Scenele șablonului: «{{…}}» se înlocuiesc de new-episode.cjs; camerele de zoom sunt pentru un perete de ~5 m (retușează yaw0/pitch0/zoom0 după un cadru de probă).",
+ "scenes": [
+  {
+   "id": "x_room",
+   "project": "{{PROJECT}}",
+   "module": "*",
+   "dur": 4.0,
+   "yaw0": 0.46,
+   "pitch0": 0.22,
+   "zoom0": 1.5,
+   "chips": false,
+   "tl": [
+    {
+     "t": 0.0,
+     "cam": {
+      "yaw": 0.34,
+      "pitch": 0.2,
+      "zoom": 1.58
+     },
+     "d": 1.0,
+     "ease": "io"
+    },
+    {
+     "t": 0.5,
+     "cur": "#btnOpen3d",
+     "d": 0.5
+    },
+    {
+     "t": 1.1,
+     "click": "#btnOpen3d"
+    },
+    {
+     "t": 1.1,
+     "js": "roomOpen=1; draw3D();"
+    },
+    {
+     "t": 1.12,
+     "cam": {
+      "zoom": 2.08
+     },
+     "d": 0.03,
+     "ease": "lin"
+    },
+    {
+     "t": 1.2,
+     "cam": {
+      "yaw": 0.2,
+      "pitch": 0.15,
+      "zoom": 2.12
+     },
+     "d": 2.6,
+     "ease": "io"
+    }
+   ],
+   "phone": {
+    "yaw0": 0.5,
+    "pitch0": 0.3,
+    "zoom0": 0.9,
+    "tl": [
+     {
+      "t": 0.0,
+      "cam": {
+       "yaw": 0.38,
+       "pitch": 0.28,
+       "zoom": 0.95
+      },
+      "d": 1.0,
+      "ease": "io"
+     },
+     {
+      "t": 0.5,
+      "cur": "#btnOpen3d",
+      "d": 0.5
+     },
+     {
+      "t": 1.1,
+      "click": "#btnOpen3d"
+     },
+     {
+      "t": 1.1,
+      "js": "roomOpen=1; draw3D();"
+     },
+     {
+      "t": 1.12,
+      "cam": {
+       "zoom": 1.28
+      },
+      "d": 0.03,
+      "ease": "lin"
+     },
+     {
+      "t": 1.2,
+      "cam": {
+       "yaw": 0.22,
+       "pitch": 0.2,
+       "zoom": 1.32
+      },
+      "d": 2.6,
+      "ease": "io"
+     }
+    ]
+   }
+  },
+  {
+   "id": "x_explode",
+   "project": "{{PROJECT}}",
+   "module": "{{MODULE}}",
+   "dur": 4.0,
+   "yaw0": 0.5,
+   "pitch0": 0.24,
+   "zoom0": 0.95,
+   "pre": [
+    "GL3D.set({dims:false})"
+   ],
+   "chips": false,
+   "tl": [
+    {
+     "t": 0.0,
+     "cur": "#btnDims3d",
+     "d": 0.4
+    },
+    {
+     "t": 0.45,
+     "click": "#btnDims3d"
+    },
+    {
+     "t": 0.45,
+     "cam": {
+      "yaw": 0.25,
+      "pitch": 0.2,
+      "zoom": 1.0
+     },
+     "d": 1.1,
+     "ease": "io"
+    },
+    {
+     "t": 1.45,
+     "cur": "#btnExplode",
+     "d": 0.35
+    },
+    {
+     "t": 1.8,
+     "click": "#btnExplode"
+    },
+    {
+     "t": 1.8,
+     "cam": {
+      "yaw": 0.62,
+      "pitch": 0.28,
+      "zoom": 0.82
+     },
+     "d": 1.5,
+     "ease": "io"
+    },
+    {
+     "t": 2.6,
+     "cur": "#btnNums3d",
+     "d": 0.4
+    },
+    {
+     "t": 3.0,
+     "click": "#btnNums3d"
+    },
+    {
+     "t": 3.0,
+     "cam": {
+      "yaw": 0.5,
+      "pitch": 0.3,
+      "zoom": 0.86
+     },
+     "d": 1.0,
+     "ease": "io"
+    }
+   ]
+  },
+  {
+   "id": "x_xray",
+   "project": "{{PROJECT}}",
+   "module": "{{MODULE}}",
+   "dur": 3.5,
+   "yaw0": 0.55,
+   "pitch0": 0.3,
+   "zoom0": 1.0,
+   "chips": false,
+   "tl": [
+    {
+     "t": 0.0,
+     "cur": "#btnHw3d",
+     "d": 0.4
+    },
+    {
+     "t": 0.45,
+     "click": "#btnHw3d"
+    },
+    {
+     "t": 0.45,
+     "cam": {
+      "yaw": 0.12,
+      "pitch": 0.22,
+      "zoom": 1.08
+     },
+     "d": 1.3,
+     "ease": "io"
+    },
+    {
+     "t": 1.55,
+     "cur": "#btnOpen3d",
+     "d": 0.35
+    },
+    {
+     "t": 1.9,
+     "click": "#btnOpen3d"
+    },
+    {
+     "t": 1.9,
+     "cam": {
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "zoom": 0.98
+     },
+     "d": 1.6,
+     "ease": "io"
+    }
+   ]
+  },
+  {
+   "id": "x_sheet",
+   "project": "{{PROJECT}}",
+   "view": "summary",
+   "sheet": "{{MODULE}}",
+   "dur": 4.0,
+   "tl": [
+    {
+     "t": 0,
+     "xf": {
+      "sel": "#__sheetbox",
+      "s": 1.0,
+      "fx": 0.5,
+      "fy": 0.5
+     },
+     "d": 0.01,
+     "ease": "io"
+    },
+    {
+     "t": 0.1,
+     "xf": {
+      "sel": "#__sheetbox",
+      "s": 1.05,
+      "fx": 0.5,
+      "fy": 0.5
+     },
+     "d": 0.6,
+     "ease": "io"
+    },
+    {
+     "t": 0.7,
+     "xf": {
+      "sel": "#__sheetbox",
+      "s": 1.62,
+      "fx": 0.27,
+      "fy": 0.4
+     },
+     "d": 1.0,
+     "ease": "io"
+    },
+    {
+     "t": 2.0,
+     "xf": {
+      "sel": "#__sheetbox",
+      "s": 1.8,
+      "fx": 0.76,
+      "fy": 0.36
+     },
+     "d": 1.0,
+     "ease": "io"
+    },
+    {
+     "t": 3.2,
+     "xf": {
+      "sel": "#__sheetbox",
+      "s": 1.0,
+      "fx": 0.5,
+      "fy": 0.5
+     },
+     "d": 0.7,
+     "ease": "io"
+    }
+   ],
+   "phone": {
+    "tl": [
+     {
+      "t": 0,
+      "xf": {
+       "sel": "#__sheetbox",
+       "s": 1.41,
+       "fx": 0.5,
+       "fy": 0.5,
+       "rot": -90
+      },
+      "d": 0.01,
+      "ease": "io"
+     },
+     {
+      "t": 0.8,
+      "xf": {
+       "sel": "#__sheetbox",
+       "s": 1.41,
+       "fx": 0.5,
+       "fy": 0.5,
+       "rot": -90
+      },
+      "d": 0.5,
+      "ease": "io"
+     },
+     {
+      "t": 0.9,
+      "xf": {
+       "sel": "#__sheetbox",
+       "s": 2.0,
+       "fx": 0.27,
+       "fy": 0.4
+      },
+      "d": 1.0,
+      "ease": "io"
+     },
+     {
+      "t": 2.2,
+      "xf": {
+       "sel": "#__sheetbox",
+       "s": 2.1,
+       "fx": 0.76,
+       "fy": 0.34
+      },
+      "d": 1.0,
+      "ease": "io"
+     },
+     {
+      "t": 3.3,
+      "xf": {
+       "sel": "#__sheetbox",
+       "s": 1.0,
+       "fx": 0.5,
+       "fy": 0.5
+      },
+      "d": 0.6,
+      "ease": "io"
+     }
+    ]
+   }
+  },
+  {
+   "id": "x_holes",
+   "project": "{{PROJECT}}",
+   "view": "list",
+   "dur": 3.0,
+   "pre": [
+    "(()=>{ const r=[...document.querySelectorAll('.pc')].find(r=>r.querySelector('.pc-ops')); if(r){ r.querySelector('.pc-ops').id='__ops'; r.id='__orow'; } })()"
+   ],
+   "tl": [
+    {
+     "t": 0.0,
+     "scroll": {
+      "sel": "#__orow",
+      "off": -260
+     },
+     "d": 0.9
+    },
+    {
+     "t": 0.5,
+     "cur": "#__ops",
+     "d": 0.5
+    },
+    {
+     "t": 1.15,
+     "click": "#__ops"
+    },
+    {
+     "t": 1.9,
+     "scroll": {
+      "inner": "#partBody",
+      "y": 420
+     },
+     "d": 1.0
+    }
+   ]
+  },
+  {
+   "id": "x_cutlist",
+   "project": "{{PROJECT}}",
+   "view": "list",
+   "dur": 2.5,
+   "tl": [
+    {
+     "t": 0.1,
+     "scroll": {
+      "y": 3600
+     },
+     "d": 2.2,
+     "ease": "io"
+    }
+   ]
+  },
+  {
+   "id": "x_nest",
+   "project": "{{PROJECT}}",
+   "view": "nest",
+   "dur": 3.0,
+   "tl": [
+    {
+     "t": 0.0,
+     "scroll": {
+      "y": 560
+     },
+     "d": 0.9,
+     "ease": "io"
+    },
+    {
+     "t": 1.0,
+     "scroll": {
+      "y": 1500
+     },
+     "d": 1.8,
+     "ease": "io"
+    }
+   ]
+  },
+  {
+   "id": "x_compare",
+   "project": "{{PROJECT}}",
+   "view": "list",
+   "dur": 4.5,
+   "compare": {
+    "cam": {
+     "eye": [
+      5700,
+      1700,
+      4700
+     ],
+     "target": [
+      2600,
+      1100,
+      0
+     ],
+     "fov": 62
+    },
+    "cam9": {
+     "eye": [
+      3100,
+      1500,
+      4850
+     ],
+     "target": [
+      3100,
+      1200,
+      0
+     ],
+     "fov": 78
+    }
+   },
+   "tl": [
+    {
+     "t": 0,
+     "ov": {
+      "wipe": 0,
+      "op": 1,
+      "zoom": 1.0
+     },
+     "d": 0.01
+    },
+    {
+     "t": 0.0,
+     "ov": {
+      "zoom": 1.04
+     },
+     "d": 2.6,
+     "ease": "lin"
+    },
+    {
+     "t": 0.5,
+     "ov": {
+      "wipe": 1
+     },
+     "d": 1.5,
+     "ease": "io"
+    },
+    {
+     "t": 2.5,
+     "ov": {
+      "op": 0,
+      "zoom": 1.06
+     },
+     "d": 0.7,
+     "ease": "io"
+    },
+    {
+     "t": 3.0,
+     "scroll": {
+      "y": 1500
+     },
+     "d": 1.4,
+     "ease": "io"
+    }
+   ]
+  }
+ ]
+}

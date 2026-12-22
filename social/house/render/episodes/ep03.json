@@ -1,0 +1,105 @@
+{
+ "id": "EP03",
+ "tag": "ep03",
+ "out": "EP03",
+ "teaser": "Next: the kitchen \u2192",
+ "xf": 0.5,
+ "scenesFile": "ep03.scenes.json",
+ "music": {
+  "bpm": 120,
+  "rise": 2.0,
+  "drop": 4.0,
+  "fills": [
+   11.5,
+   27.5
+  ],
+  "seed": 3
+ },
+ "segments": [
+  {
+   "k": "ai",
+   "src": "ep03/EP03_veo_30s.mp4",
+   "ss": 0,
+   "d": 2.0,
+   "spd": 2.5,
+   "text": "6.1 m. One dining wall.",
+   "zoom": [
+    1,
+    1.07
+   ],
+   "pan": [
+    210,
+    210
+   ],
+   "cw9": 1500
+  },
+  {
+   "k": "ai",
+   "src": "ep03/EP03_veo_30s.mp4",
+   "ss": 20,
+   "d": 2.0,
+   "spd": 1.5,
+   "text": "25 bottles. Now look inside.",
+   "zoom": [
+    1,
+    1.08
+   ],
+   "pan": [
+    860,
+    720
+   ]
+  },
+  {
+   "k": "app",
+   "scene": "x_room",
+   "d": 3.5,
+   "text": "One model. Every unit."
+  },
+  {
+   "k": "app",
+   "scene": "x_explode",
+   "d": 4.0,
+   "text": "Explode it. Number every part."
+  },
+  {
+   "k": "app",
+   "scene": "x_xray",
+   "d": 3.5,
+   "text": "See through it. Open it."
+  },
+  {
+   "k": "app",
+   "scene": "x_sheet",
+   "d": 4.0,
+   "text": "The assembly sheet, generated"
+  },
+  {
+   "k": "app",
+   "scene": "x_holes",
+   "d": 3.0,
+   "text": "Every hole mapped"
+  },
+  {
+   "k": "app",
+   "scene": "x_cutlist",
+   "d": 2.0,
+   "text": "Cut list, instantly."
+  },
+  {
+   "k": "app",
+   "scene": "x_nest",
+   "d": 3.0,
+   "text": "Cutting plan on every board"
+  },
+  {
+   "k": "app",
+   "scene": "x_compare",
+   "d": 4.5,
+   "text": "Render. 3D. Cut list."
+  },
+  {
+   "k": "end",
+   "d": 4.5
+  }
+ ]
+}

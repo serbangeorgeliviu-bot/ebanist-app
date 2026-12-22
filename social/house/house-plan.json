@@ -1,0 +1,1526 @@
+{
+ "name": "Villa Calma Materica",
+ "units": "mm",
+ "axes": "X east, Y up, Z south (plan y down); room origin = NW corner of footprint",
+ "floorHeight": 3200,
+ "wallThickness": {
+  "exterior": 200,
+  "interior": 100
+ },
+ "floors": [
+  {
+   "id": 0,
+   "name": "Ground floor",
+   "y": 0
+  },
+  {
+   "id": 1,
+   "name": "First floor",
+   "y": 3200
+  }
+ ],
+ "rooms": [
+  {
+   "id": "hall",
+   "name": "Entrance hall",
+   "set": 8,
+   "spec": "hol-calma",
+   "floor": 0,
+   "x": 1600,
+   "z": 0,
+   "rot": 180,
+   "w": 4200,
+   "d": 3000,
+   "h": 2800,
+   "furnitureSide": "S"
+  },
+  {
+   "id": "living",
+   "name": "Living room",
+   "set": 1,
+   "spec": "living-calma",
+   "floor": 0,
+   "x": 5900,
+   "z": 0,
+   "rot": 0,
+   "w": 6200,
+   "d": 5000,
+   "h": 2800,
+   "furnitureSide": "N"
+  },
+  {
+   "id": "dining",
+   "name": "Dining room",
+   "set": 5,
+   "spec": "sufragerie-previz",
+   "floor": 0,
+   "x": 12200,
+   "z": 0,
+   "rot": 0,
+   "w": 4800,
+   "d": 4200,
+   "h": 2700,
+   "furnitureSide": "N"
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "set": 4,
+   "spec": "bucatarie-calma",
+   "floor": 0,
+   "x": 17100,
+   "z": 0,
+   "rot": 0,
+   "w": 4800,
+   "d": 4200,
+   "h": 2700,
+   "furnitureSide": "N"
+  },
+  {
+   "id": "laundry",
+   "name": "Laundry room",
+   "set": 11,
+   "spec": "spalatorie-calma",
+   "floor": 0,
+   "x": 17200,
+   "z": 4300,
+   "rot": 180,
+   "w": 4200,
+   "d": 3200,
+   "h": 2800,
+   "furnitureSide": "S"
+  },
+  {
+   "id": "office",
+   "name": "Home office",
+   "set": 6,
+   "spec": "birou-calma",
+   "floor": 0,
+   "x": 12300,
+   "z": 4300,
+   "rot": 0,
+   "w": 4800,
+   "d": 4000,
+   "h": 2700,
+   "furnitureSide": "N"
+  },
+  {
+   "id": "bar",
+   "name": "Home bar & wine room",
+   "set": 10,
+   "spec": "bar-calma",
+   "floor": 0,
+   "x": 8000,
+   "z": 5100,
+   "rot": 180,
+   "w": 4200,
+   "d": 4200,
+   "h": 2800,
+   "furnitureSide": "S"
+  },
+  {
+   "id": "terrace",
+   "name": "Terrace lounge",
+   "set": 12,
+   "spec": "terasa-calma",
+   "floor": 0,
+   "x": 200,
+   "z": 5100,
+   "rot": 0,
+   "open": [
+    "S",
+    "W"
+   ],
+   "w": 4800,
+   "d": 3500,
+   "h": 2800,
+   "furnitureSide": "N"
+  },
+  {
+   "id": "stair_g",
+   "name": "Stair hall",
+   "set": null,
+   "spec": null,
+   "floor": 0,
+   "x": 5100,
+   "z": 5100,
+   "rot": 0,
+   "w": 2800,
+   "d": 5800,
+   "h": 2800,
+   "furnitureSide": null
+  },
+  {
+   "id": "bedroom",
+   "name": "Master bedroom",
+   "set": 2,
+   "spec": "dormitor-calma",
+   "floor": 1,
+   "x": 8000,
+   "z": 4700,
+   "rot": 180,
+   "w": 3600,
+   "d": 4600,
+   "h": 2800,
+   "furnitureSide": "S"
+  },
+  {
+   "id": "closet",
+   "name": "Walk-in closet",
+   "set": 3,
+   "spec": "dressing-calma",
+   "floor": 1,
+   "x": 11700,
+   "z": 4300,
+   "rot": 0,
+   "w": 4800,
+   "d": 3800,
+   "h": 2700,
+   "furnitureSide": "N"
+  },
+  {
+   "id": "bath",
+   "name": "Master bathroom",
+   "set": 7,
+   "spec": "baie-calma",
+   "floor": 1,
+   "x": 16600,
+   "z": 4300,
+   "rot": 0,
+   "w": 3400,
+   "d": 3000,
+   "h": 2700,
+   "furnitureSide": "N"
+  },
+  {
+   "id": "guest",
+   "name": "Guest room",
+   "set": 9,
+   "spec": "oaspeti-calma",
+   "floor": 1,
+   "x": 1000,
+   "z": 5100,
+   "rot": 0,
+   "w": 4000,
+   "d": 3500,
+   "h": 2800,
+   "furnitureSide": "N"
+  },
+  {
+   "id": "stair_u",
+   "name": "Upper landing",
+   "set": null,
+   "spec": null,
+   "floor": 1,
+   "x": 5100,
+   "z": 5100,
+   "rot": 0,
+   "w": 2800,
+   "d": 5800,
+   "h": 2800,
+   "furnitureSide": null
+  }
+ ],
+ "doors": [
+  {
+   "id": "D01",
+   "a": "hall",
+   "wall": "N",
+   "c": 3700,
+   "b": null,
+   "w": 1200,
+   "h": 2400,
+   "entrance": true,
+   "name": "Front door"
+  },
+  {
+   "id": "D02",
+   "a": "hall",
+   "wall": "E",
+   "c": 1500,
+   "b": "living",
+   "w": 900,
+   "h": 2100
+  },
+  {
+   "id": "D03",
+   "a": "living",
+   "wall": "E",
+   "c": 3500,
+   "b": "dining",
+   "w": 900,
+   "h": 2100
+  },
+  {
+   "id": "D04",
+   "a": "dining",
+   "wall": "E",
+   "c": 3500,
+   "b": "kitchen",
+   "w": 900,
+   "h": 2100
+  },
+  {
+   "id": "D05",
+   "a": "kitchen",
+   "wall": "S",
+   "c": 18000,
+   "b": "laundry",
+   "w": 900,
+   "h": 2100
+  },
+  {
+   "id": "D06",
+   "a": "laundry",
+   "wall": "W",
+   "c": 6000,
+   "b": "office",
+   "w": 900,
+   "h": 2100
+  },
+  {
+   "id": "D07",
+   "a": "office",
+   "wall": "W",
+   "c": 6000,
+   "b": "bar",
+   "w": 900,
+   "h": 2100
+  },
+  {
+   "id": "D08",
+   "a": "bar",
+   "wall": "W",
+   "c": 5900,
+   "b": "stair_g",
+   "w": 900,
+   "h": 2100
+  },
+  {
+   "id": "D09",
+   "a": "living",
+   "wall": "S",
+   "c": 6900,
+   "b": "stair_g",
+   "w": 900,
+   "h": 2100
+  },
+  {
+   "id": "D10",
+   "a": "stair_g",
+   "wall": "W",
+   "c": 6800,
+   "b": "terrace",
+   "w": 900,
+   "h": 2100
+  },
+  {
+   "id": "D11",
+   "a": "stair_u",
+   "wall": "E",
+   "c": 5800,
+   "b": "bedroom",
+   "w": 900,
+   "h": 2100
+  },
+  {
+   "id": "D12",
+   "a": "bedroom",
+   "wall": "E",
+   "c": 6300,
+   "b": "closet",
+   "w": 900,
+   "h": 2100
+  },
+  {
+   "id": "D13",
+   "a": "closet",
+   "wall": "E",
+   "c": 6000,
+   "b": "bath",
+   "w": 900,
+   "h": 2100
+  },
+  {
+   "id": "D14",
+   "a": "stair_u",
+   "wall": "W",
+   "c": 7950,
+   "b": "guest",
+   "w": 900,
+   "h": 2100
+  }
+ ],
+ "windows": [
+  {
+   "id": "W01",
+   "room": "hall",
+   "wall": "W",
+   "c": 1500,
+   "w": 1200,
+   "sill": 900,
+   "h": 1200
+  },
+  {
+   "id": "W02",
+   "room": "living",
+   "wall": "W",
+   "c": 4100,
+   "w": 1200,
+   "sill": 900,
+   "h": 1200
+  },
+  {
+   "id": "W03",
+   "room": "dining",
+   "wall": "N",
+   "c": 14600,
+   "w": 2000,
+   "sill": 1000,
+   "h": 1200
+  },
+  {
+   "id": "W04",
+   "room": "kitchen",
+   "wall": "E",
+   "c": 2100,
+   "w": 1800,
+   "sill": 900,
+   "h": 1300
+  },
+  {
+   "id": "W05",
+   "room": "laundry",
+   "wall": "E",
+   "c": 5900,
+   "w": 1000,
+   "sill": 1000,
+   "h": 1000
+  },
+  {
+   "id": "W06",
+   "room": "office",
+   "wall": "S",
+   "c": 14700,
+   "w": 2000,
+   "sill": 900,
+   "h": 1400
+  },
+  {
+   "id": "W07",
+   "room": "stair_g",
+   "wall": "W",
+   "c": 9600,
+   "w": 1200,
+   "sill": 600,
+   "h": 1800
+  },
+  {
+   "id": "W08",
+   "room": "stair_g",
+   "wall": "S",
+   "c": 6500,
+   "w": 1400,
+   "sill": 600,
+   "h": 1800
+  },
+  {
+   "id": "W09",
+   "room": "bedroom",
+   "wall": "N",
+   "c": 9800,
+   "w": 1400,
+   "sill": 1300,
+   "h": 900
+  },
+  {
+   "id": "W11",
+   "room": "closet",
+   "wall": "S",
+   "c": 13500,
+   "w": 1800,
+   "sill": 900,
+   "h": 1200
+  },
+  {
+   "id": "W12",
+   "room": "bath",
+   "wall": "E",
+   "c": 5800,
+   "w": 1200,
+   "sill": 900,
+   "h": 1200
+  },
+  {
+   "id": "W13",
+   "room": "guest",
+   "wall": "N",
+   "c": 4200,
+   "w": 1200,
+   "sill": 900,
+   "h": 1200
+  },
+  {
+   "id": "W14",
+   "room": "guest",
+   "wall": "W",
+   "c": 6850,
+   "w": 1400,
+   "sill": 900,
+   "h": 1200
+  },
+  {
+   "id": "W15",
+   "room": "guest",
+   "wall": "S",
+   "c": 2000,
+   "w": 1000,
+   "sill": 900,
+   "h": 1200
+  },
+  {
+   "id": "W16",
+   "room": "stair_u",
+   "wall": "W",
+   "c": 9600,
+   "w": 1200,
+   "sill": 600,
+   "h": 1800
+  },
+  {
+   "id": "W17",
+   "room": "stair_u",
+   "wall": "S",
+   "c": 6500,
+   "w": 1400,
+   "sill": 600,
+   "h": 1800
+  }
+ ],
+ "stairs": [
+  {
+   "id": "S1",
+   "name": "Main stair",
+   "fromRoom": "stair_g",
+   "toRoom": "stair_u",
+   "x0": 6900,
+   "z0": 6900,
+   "x1": 7900,
+   "z1": 10900,
+   "dir": "S",
+   "width": 1000,
+   "risers": 16,
+   "riser": 200,
+   "treads": 15,
+   "tread": 260,
+   "bottom": {
+    "floor": 0,
+    "x": 7400,
+    "z": 6800
+   },
+   "top": {
+    "floor": 1,
+    "x": 7400,
+    "z": 10900
+   },
+   "arrival": {
+    "floor": 1,
+    "x": 6300,
+    "z": 10600
+   },
+   "note": "Straight flight rising towards the south along the east side of the stair hall; the first-floor slab is open over it (void)."
+  }
+ ],
+ "voids": [
+  {
+   "floor": 1,
+   "x0": 6900,
+   "z0": 6900,
+   "x1": 7900,
+   "z1": 10900,
+   "for": "S1"
+  }
+ ],
+ "episodes": [
+  {
+   "ep": 1,
+   "set": 8,
+   "room": "hall"
+  },
+  {
+   "ep": 2,
+   "set": 1,
+   "room": "living"
+  },
+  {
+   "ep": 3,
+   "set": 5,
+   "room": "dining"
+  },
+  {
+   "ep": 4,
+   "set": 4,
+   "room": "kitchen"
+  },
+  {
+   "ep": 5,
+   "set": 11,
+   "room": "laundry"
+  },
+  {
+   "ep": 6,
+   "set": 6,
+   "room": "office"
+  },
+  {
+   "ep": 7,
+   "set": 10,
+   "room": "bar"
+  },
+  {
+   "ep": 8,
+   "set": 2,
+   "room": "bedroom"
+  },
+  {
+   "ep": 9,
+   "set": 3,
+   "room": "closet"
+  },
+  {
+   "ep": 10,
+   "set": 7,
+   "room": "bath"
+  },
+  {
+   "ep": 11,
+   "set": 9,
+   "room": "guest"
+  },
+  {
+   "ep": 12,
+   "set": 12,
+   "room": "terrace"
+  }
+ ],
+ "notes": [
+  "Stair hall and landing have no furniture set (circulation); their 2800 x 5800 mm size and the stair geometry are layout decisions, not taken from a spec.",
+  "The guest room sits above the ground-floor terrace footprint; the terrace is open to the south and west (railing).",
+  "Window and door positions are layout decisions, validated against the furniture footprints of each spec."
+ ],
+ "walls": [
+  {
+   "floor": 0,
+   "x0": 1600,
+   "x1": 5800,
+   "z0": -200,
+   "z1": 0,
+   "t": 200,
+   "kind": "ext",
+   "room": "hall",
+   "side": "N"
+  },
+  {
+   "floor": 0,
+   "z0": 0,
+   "z1": 3000,
+   "x0": 5800,
+   "x1": 5900,
+   "t": 100,
+   "kind": "int",
+   "room": "hall",
+   "side": "E"
+  },
+  {
+   "floor": 0,
+   "x0": 1600,
+   "x1": 5800,
+   "z0": 3000,
+   "z1": 3200,
+   "t": 200,
+   "kind": "ext",
+   "room": "hall",
+   "side": "S"
+  },
+  {
+   "floor": 0,
+   "z0": 0,
+   "z1": 3000,
+   "x0": 1400,
+   "x1": 1600,
+   "t": 200,
+   "kind": "ext",
+   "room": "hall",
+   "side": "W"
+  },
+  {
+   "floor": 0,
+   "x0": 5900,
+   "x1": 12100,
+   "z0": -200,
+   "z1": 0,
+   "t": 200,
+   "kind": "ext",
+   "room": "living",
+   "side": "N"
+  },
+  {
+   "floor": 0,
+   "z0": 4200,
+   "z1": 4300,
+   "x0": 12100,
+   "x1": 12300,
+   "t": 200,
+   "kind": "ext",
+   "room": "living",
+   "side": "E"
+  },
+  {
+   "floor": 0,
+   "z0": 4300,
+   "z1": 5000,
+   "x0": 12100,
+   "x1": 12300,
+   "t": 200,
+   "kind": "int",
+   "room": "living",
+   "side": "E"
+  },
+  {
+   "floor": 0,
+   "x0": 5900,
+   "x1": 7900,
+   "z0": 5000,
+   "z1": 5100,
+   "t": 100,
+   "kind": "int",
+   "room": "living",
+   "side": "S"
+  },
+  {
+   "floor": 0,
+   "x0": 7900,
+   "x1": 8000,
+   "z0": 5000,
+   "z1": 5200,
+   "t": 200,
+   "kind": "ext",
+   "room": "living",
+   "side": "S"
+  },
+  {
+   "floor": 0,
+   "z0": 3000,
+   "z1": 5000,
+   "x0": 5700,
+   "x1": 5900,
+   "t": 200,
+   "kind": "ext",
+   "room": "living",
+   "side": "W"
+  },
+  {
+   "floor": 0,
+   "x0": 12200,
+   "x1": 17000,
+   "z0": -200,
+   "z1": 0,
+   "t": 200,
+   "kind": "ext",
+   "room": "dining",
+   "side": "N"
+  },
+  {
+   "floor": 0,
+   "z0": 0,
+   "z1": 4200,
+   "x0": 17000,
+   "x1": 17100,
+   "t": 100,
+   "kind": "int",
+   "room": "dining",
+   "side": "E"
+  },
+  {
+   "floor": 0,
+   "x0": 12200,
+   "x1": 12300,
+   "z0": 4200,
+   "z1": 4400,
+   "t": 200,
+   "kind": "ext",
+   "room": "dining",
+   "side": "S"
+  },
+  {
+   "floor": 0,
+   "x0": 12300,
+   "x1": 17000,
+   "z0": 4200,
+   "z1": 4300,
+   "t": 100,
+   "kind": "int",
+   "room": "dining",
+   "side": "S"
+  },
+  {
+   "floor": 0,
+   "z0": 0,
+   "z1": 4200,
+   "x0": 12100,
+   "x1": 12200,
+   "t": 100,
+   "kind": "int",
+   "room": "dining",
+   "side": "W"
+  },
+  {
+   "floor": 0,
+   "x0": 17100,
+   "x1": 21900,
+   "z0": -200,
+   "z1": 0,
+   "t": 200,
+   "kind": "ext",
+   "room": "kitchen",
+   "side": "N"
+  },
+  {
+   "floor": 0,
+   "z0": 0,
+   "z1": 4200,
+   "x0": 21900,
+   "x1": 22100,
+   "t": 200,
+   "kind": "ext",
+   "room": "kitchen",
+   "side": "E"
+  },
+  {
+   "floor": 0,
+   "x0": 17100,
+   "x1": 17200,
+   "z0": 4200,
+   "z1": 4400,
+   "t": 200,
+   "kind": "ext",
+   "room": "kitchen",
+   "side": "S"
+  },
+  {
+   "floor": 0,
+   "x0": 17200,
+   "x1": 21400,
+   "z0": 4200,
+   "z1": 4300,
+   "t": 100,
+   "kind": "int",
+   "room": "kitchen",
+   "side": "S"
+  },
+  {
+   "floor": 0,
+   "x0": 21400,
+   "x1": 21900,
+   "z0": 4200,
+   "z1": 4400,
+   "t": 200,
+   "kind": "ext",
+   "room": "kitchen",
+   "side": "S"
+  },
+  {
+   "floor": 0,
+   "z0": 4300,
+   "z1": 7500,
+   "x0": 21400,
+   "x1": 21600,
+   "t": 200,
+   "kind": "ext",
+   "room": "laundry",
+   "side": "E"
+  },
+  {
+   "floor": 0,
+   "x0": 17200,
+   "x1": 21400,
+   "z0": 7500,
+   "z1": 7700,
+   "t": 200,
+   "kind": "ext",
+   "room": "laundry",
+   "side": "S"
+  },
+  {
+   "floor": 0,
+   "z0": 4300,
+   "z1": 7500,
+   "x0": 17100,
+   "x1": 17200,
+   "t": 100,
+   "kind": "int",
+   "room": "laundry",
+   "side": "W"
+  },
+  {
+   "floor": 0,
+   "x0": 17000,
+   "x1": 17100,
+   "z0": 4100,
+   "z1": 4300,
+   "t": 200,
+   "kind": "ext",
+   "room": "office",
+   "side": "N"
+  },
+  {
+   "floor": 0,
+   "z0": 7500,
+   "z1": 8300,
+   "x0": 17100,
+   "x1": 17300,
+   "t": 200,
+   "kind": "ext",
+   "room": "office",
+   "side": "E"
+  },
+  {
+   "floor": 0,
+   "x0": 12300,
+   "x1": 17100,
+   "z0": 8300,
+   "z1": 8500,
+   "t": 200,
+   "kind": "ext",
+   "room": "office",
+   "side": "S"
+  },
+  {
+   "floor": 0,
+   "z0": 5000,
+   "z1": 5100,
+   "x0": 12100,
+   "x1": 12300,
+   "t": 200,
+   "kind": "ext",
+   "room": "office",
+   "side": "W"
+  },
+  {
+   "floor": 0,
+   "x0": 8000,
+   "x1": 12100,
+   "z0": 5000,
+   "z1": 5100,
+   "t": 100,
+   "kind": "int",
+   "room": "bar",
+   "side": "N"
+  },
+  {
+   "floor": 0,
+   "x0": 12100,
+   "x1": 12200,
+   "z0": 4900,
+   "z1": 5100,
+   "t": 200,
+   "kind": "ext",
+   "room": "bar",
+   "side": "N"
+  },
+  {
+   "floor": 0,
+   "z0": 5100,
+   "z1": 8300,
+   "x0": 12200,
+   "x1": 12300,
+   "t": 100,
+   "kind": "int",
+   "room": "bar",
+   "side": "E"
+  },
+  {
+   "floor": 0,
+   "z0": 8300,
+   "z1": 9300,
+   "x0": 12200,
+   "x1": 12400,
+   "t": 200,
+   "kind": "ext",
+   "room": "bar",
+   "side": "E"
+  },
+  {
+   "floor": 0,
+   "x0": 8000,
+   "x1": 12200,
+   "z0": 9300,
+   "z1": 9500,
+   "t": 200,
+   "kind": "ext",
+   "room": "bar",
+   "side": "S"
+  },
+  {
+   "floor": 0,
+   "z0": 5100,
+   "z1": 9300,
+   "x0": 7900,
+   "x1": 8000,
+   "t": 100,
+   "kind": "int",
+   "room": "bar",
+   "side": "W"
+  },
+  {
+   "floor": 0,
+   "x0": 200,
+   "x1": 5000,
+   "z0": 4900,
+   "z1": 5100,
+   "t": 200,
+   "kind": "ext",
+   "room": "terrace",
+   "side": "N"
+  },
+  {
+   "floor": 0,
+   "x0": 200,
+   "x1": 5000,
+   "z0": 8600,
+   "z1": 8660,
+   "t": 60,
+   "kind": "rail",
+   "room": "terrace",
+   "side": "S"
+  },
+  {
+   "floor": 0,
+   "z0": 5100,
+   "z1": 8600,
+   "x0": 140,
+   "x1": 200,
+   "t": 60,
+   "kind": "rail",
+   "room": "terrace",
+   "side": "W"
+  },
+  {
+   "floor": 0,
+   "x0": 5100,
+   "x1": 5900,
+   "z0": 4900,
+   "z1": 5100,
+   "t": 200,
+   "kind": "ext",
+   "room": "stair_g",
+   "side": "N"
+  },
+  {
+   "floor": 0,
+   "z0": 9300,
+   "z1": 10900,
+   "x0": 7900,
+   "x1": 8100,
+   "t": 200,
+   "kind": "ext",
+   "room": "stair_g",
+   "side": "E"
+  },
+  {
+   "floor": 0,
+   "x0": 5100,
+   "x1": 7900,
+   "z0": 10900,
+   "z1": 11100,
+   "t": 200,
+   "kind": "ext",
+   "room": "stair_g",
+   "side": "S"
+  },
+  {
+   "floor": 0,
+   "z0": 5100,
+   "z1": 8600,
+   "x0": 5000,
+   "x1": 5100,
+   "t": 100,
+   "kind": "int",
+   "room": "stair_g",
+   "side": "W"
+  },
+  {
+   "floor": 0,
+   "z0": 8600,
+   "z1": 10900,
+   "x0": 4900,
+   "x1": 5100,
+   "t": 200,
+   "kind": "ext",
+   "room": "stair_g",
+   "side": "W"
+  },
+  {
+   "floor": 1,
+   "x0": 8000,
+   "x1": 11600,
+   "z0": 4500,
+   "z1": 4700,
+   "t": 200,
+   "kind": "ext",
+   "room": "bedroom",
+   "side": "N"
+  },
+  {
+   "floor": 1,
+   "z0": 4700,
+   "z1": 8100,
+   "x0": 11600,
+   "x1": 11700,
+   "t": 100,
+   "kind": "int",
+   "room": "bedroom",
+   "side": "E"
+  },
+  {
+   "floor": 1,
+   "z0": 8100,
+   "z1": 9300,
+   "x0": 11600,
+   "x1": 11800,
+   "t": 200,
+   "kind": "ext",
+   "room": "bedroom",
+   "side": "E"
+  },
+  {
+   "floor": 1,
+   "x0": 8000,
+   "x1": 11600,
+   "z0": 9300,
+   "z1": 9500,
+   "t": 200,
+   "kind": "ext",
+   "room": "bedroom",
+   "side": "S"
+  },
+  {
+   "floor": 1,
+   "z0": 4700,
+   "z1": 5100,
+   "x0": 7800,
+   "x1": 8000,
+   "t": 200,
+   "kind": "ext",
+   "room": "bedroom",
+   "side": "W"
+  },
+  {
+   "floor": 1,
+   "z0": 5100,
+   "z1": 9300,
+   "x0": 7900,
+   "x1": 8000,
+   "t": 100,
+   "kind": "int",
+   "room": "bedroom",
+   "side": "W"
+  },
+  {
+   "floor": 1,
+   "x0": 11700,
+   "x1": 16500,
+   "z0": 4100,
+   "z1": 4300,
+   "t": 200,
+   "kind": "ext",
+   "room": "closet",
+   "side": "N"
+  },
+  {
+   "floor": 1,
+   "z0": 7300,
+   "z1": 8100,
+   "x0": 16500,
+   "x1": 16700,
+   "t": 200,
+   "kind": "ext",
+   "room": "closet",
+   "side": "E"
+  },
+  {
+   "floor": 1,
+   "x0": 11700,
+   "x1": 16500,
+   "z0": 8100,
+   "z1": 8300,
+   "t": 200,
+   "kind": "ext",
+   "room": "closet",
+   "side": "S"
+  },
+  {
+   "floor": 1,
+   "z0": 4300,
+   "z1": 4700,
+   "x0": 11500,
+   "x1": 11700,
+   "t": 200,
+   "kind": "ext",
+   "room": "closet",
+   "side": "W"
+  },
+  {
+   "floor": 1,
+   "x0": 16600,
+   "x1": 20000,
+   "z0": 4100,
+   "z1": 4300,
+   "t": 200,
+   "kind": "ext",
+   "room": "bath",
+   "side": "N"
+  },
+  {
+   "floor": 1,
+   "z0": 4300,
+   "z1": 7300,
+   "x0": 20000,
+   "x1": 20200,
+   "t": 200,
+   "kind": "ext",
+   "room": "bath",
+   "side": "E"
+  },
+  {
+   "floor": 1,
+   "x0": 16600,
+   "x1": 20000,
+   "z0": 7300,
+   "z1": 7500,
+   "t": 200,
+   "kind": "ext",
+   "room": "bath",
+   "side": "S"
+  },
+  {
+   "floor": 1,
+   "z0": 4300,
+   "z1": 7300,
+   "x0": 16500,
+   "x1": 16600,
+   "t": 100,
+   "kind": "int",
+   "room": "bath",
+   "side": "W"
+  },
+  {
+   "floor": 1,
+   "x0": 1000,
+   "x1": 5000,
+   "z0": 4900,
+   "z1": 5100,
+   "t": 200,
+   "kind": "ext",
+   "room": "guest",
+   "side": "N"
+  },
+  {
+   "floor": 1,
+   "z0": 5100,
+   "z1": 8600,
+   "x0": 5000,
+   "x1": 5100,
+   "t": 100,
+   "kind": "int",
+   "room": "guest",
+   "side": "E"
+  },
+  {
+   "floor": 1,
+   "x0": 1000,
+   "x1": 5000,
+   "z0": 8600,
+   "z1": 8800,
+   "t": 200,
+   "kind": "ext",
+   "room": "guest",
+   "side": "S"
+  },
+  {
+   "floor": 1,
+   "z0": 5100,
+   "z1": 8600,
+   "x0": 800,
+   "x1": 1000,
+   "t": 200,
+   "kind": "ext",
+   "room": "guest",
+   "side": "W"
+  },
+  {
+   "floor": 1,
+   "x0": 5100,
+   "x1": 7900,
+   "z0": 4900,
+   "z1": 5100,
+   "t": 200,
+   "kind": "ext",
+   "room": "stair_u",
+   "side": "N"
+  },
+  {
+   "floor": 1,
+   "z0": 9300,
+   "z1": 10900,
+   "x0": 7900,
+   "x1": 8100,
+   "t": 200,
+   "kind": "ext",
+   "room": "stair_u",
+   "side": "E"
+  },
+  {
+   "floor": 1,
+   "x0": 5100,
+   "x1": 7900,
+   "z0": 10900,
+   "z1": 11100,
+   "t": 200,
+   "kind": "ext",
+   "room": "stair_u",
+   "side": "S"
+  },
+  {
+   "floor": 1,
+   "z0": 8600,
+   "z1": 10900,
+   "x0": 4900,
+   "x1": 5100,
+   "t": 200,
+   "kind": "ext",
+   "room": "stair_u",
+   "side": "W"
+  },
+  {
+   "floor": 0,
+   "x0": 1400,
+   "x1": 1600,
+   "z0": -200,
+   "z1": 0,
+   "t": 200,
+   "kind": "ext",
+   "room": "hall",
+   "side": "N"
+  },
+  {
+   "floor": 0,
+   "x0": 1400,
+   "x1": 1600,
+   "z0": 3000,
+   "z1": 3200,
+   "t": 200,
+   "kind": "ext",
+   "room": "hall",
+   "side": "S"
+  },
+  {
+   "floor": 0,
+   "x0": 21900,
+   "x1": 22100,
+   "z0": -200,
+   "z1": 0,
+   "t": 200,
+   "kind": "ext",
+   "room": "kitchen",
+   "side": "N"
+  },
+  {
+   "floor": 0,
+   "z0": 4200,
+   "z1": 4400,
+   "x0": 21900,
+   "x1": 22100,
+   "t": 200,
+   "kind": "ext",
+   "room": "kitchen",
+   "side": "E"
+  },
+  {
+   "floor": 0,
+   "z0": 7500,
+   "z1": 7700,
+   "x0": 21400,
+   "x1": 21600,
+   "t": 200,
+   "kind": "ext",
+   "room": "laundry",
+   "side": "E"
+  },
+  {
+   "floor": 0,
+   "z0": 8300,
+   "z1": 8500,
+   "x0": 17100,
+   "x1": 17300,
+   "t": 200,
+   "kind": "ext",
+   "room": "office",
+   "side": "E"
+  },
+  {
+   "floor": 0,
+   "z0": 9300,
+   "z1": 9500,
+   "x0": 12200,
+   "x1": 12400,
+   "t": 200,
+   "kind": "ext",
+   "room": "bar",
+   "side": "E"
+  },
+  {
+   "floor": 0,
+   "x0": 0,
+   "x1": 200,
+   "z0": 4900,
+   "z1": 5100,
+   "t": 200,
+   "kind": "ext",
+   "room": "terrace",
+   "side": "N"
+  },
+  {
+   "floor": 0,
+   "z0": 10900,
+   "z1": 11100,
+   "x0": 7900,
+   "x1": 8100,
+   "t": 200,
+   "kind": "ext",
+   "room": "stair_g",
+   "side": "E"
+  },
+  {
+   "floor": 0,
+   "x0": 4900,
+   "x1": 5100,
+   "z0": 10900,
+   "z1": 11100,
+   "t": 200,
+   "kind": "ext",
+   "room": "stair_g",
+   "side": "S"
+  },
+  {
+   "floor": 1,
+   "x0": 7800,
+   "x1": 8000,
+   "z0": 4500,
+   "z1": 4700,
+   "t": 200,
+   "kind": "ext",
+   "room": "bedroom",
+   "side": "N"
+  },
+  {
+   "floor": 1,
+   "z0": 9300,
+   "z1": 9500,
+   "x0": 11600,
+   "x1": 11800,
+   "t": 200,
+   "kind": "ext",
+   "room": "bedroom",
+   "side": "E"
+  },
+  {
+   "floor": 1,
+   "x0": 11500,
+   "x1": 11700,
+   "z0": 4100,
+   "z1": 4300,
+   "t": 200,
+   "kind": "ext",
+   "room": "closet",
+   "side": "N"
+  },
+  {
+   "floor": 1,
+   "z0": 8100,
+   "z1": 8300,
+   "x0": 16500,
+   "x1": 16700,
+   "t": 200,
+   "kind": "ext",
+   "room": "closet",
+   "side": "E"
+  },
+  {
+   "floor": 1,
+   "x0": 20000,
+   "x1": 20200,
+   "z0": 4100,
+   "z1": 4300,
+   "t": 200,
+   "kind": "ext",
+   "room": "bath",
+   "side": "N"
+  },
+  {
+   "floor": 1,
+   "z0": 7300,
+   "z1": 7500,
+   "x0": 20000,
+   "x1": 20200,
+   "t": 200,
+   "kind": "ext",
+   "room": "bath",
+   "side": "E"
+  },
+  {
+   "floor": 1,
+   "x0": 800,
+   "x1": 1000,
+   "z0": 4900,
+   "z1": 5100,
+   "t": 200,
+   "kind": "ext",
+   "room": "guest",
+   "side": "N"
+  },
+  {
+   "floor": 1,
+   "x0": 800,
+   "x1": 1000,
+   "z0": 8600,
+   "z1": 8800,
+   "t": 200,
+   "kind": "ext",
+   "room": "guest",
+   "side": "S"
+  },
+  {
+   "floor": 1,
+   "z0": 10900,
+   "z1": 11100,
+   "x0": 7900,
+   "x1": 8100,
+   "t": 200,
+   "kind": "ext",
+   "room": "stair_u",
+   "side": "E"
+  },
+  {
+   "floor": 1,
+   "x0": 4900,
+   "x1": 5100,
+   "z0": 10900,
+   "z1": 11100,
+   "t": 200,
+   "kind": "ext",
+   "room": "stair_u",
+   "side": "S"
+  }
+ ]
+}

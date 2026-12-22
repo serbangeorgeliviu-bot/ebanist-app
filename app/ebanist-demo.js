@@ -1,11 +1,12 @@
 /* Ebanist — FAZA T: proiectele demo («Proiecte demo» în lista de proiecte). PUR: fără DOM, fără stare.
  *
- * Cele trei fișiere din app/demo/*.json se produc cu `node tools/showcase-build.cjs` (specificațiile din tools/showcase/specs): corpurile trec prin generateInto, blatul prin wtApply,
+ * Cele trei fișiere living/kitchen/bedroom din app/demo se produc cu `node tools/showcase-build.cjs` (specificațiile din tools/showcase/specs): corpurile trec prin generateInto, blatul prin wtApply,
  * bucătăria prin EBKitchenUI.apply, poziția prin layout() — nicio piesă scrisă de mână. Aici: lista, copia și regula limitei gratuite.
  *
  *   EBDemo.list()                         → [{ id, file, feat:[etichete tehnice, ca în catalog] }]
  *   EBDemo.get(id)                        → intrarea sau null
  *   EBDemo.prepare(json, o)               → copia care se adaugă în state.projects:  o = { lang, uid, names:[nume existente], today }
+ *   EBDemo.prepareCollection(json, o)     → (D-266) lista proiectelor unei colecții demo, cu `coll`/`folder`; existingAll(projects, id) → toate copiile ei
  *   EBDemo.existing(projects, id)         → copia neatinsă (cu steagul `showcase`) a aceluiași demo, dacă există — se redeschide, nu se dublează
  *   EBDemo.counts(p)                      → true dacă proiectul intră în limita celor gratuite (nu e o copie demo neatinsă)
  *
@@ -21,7 +22,10 @@
   var LIST = [
     { id: "living", file: "demo/living.json", feat: ["AVENTOS SERVO-DRIVE", "Häfele E-Drive", "TV lift", "WingLine", "TIP-ON", "Legrabox", "LED"] },
     { id: "kitchen", file: "demo/kitchen.json", feat: ["Carousel corner", "AVENTOS SERVO-DRIVE", "Gola", "Legrabox", "Ceramic 45°", "LED"] },
-    { id: "bedroom", file: "demo/bedroom.json", feat: ["TopLine L", "WingLine", "Lift-up bed", "TIP-ON", "Keyboard shelf", "LED"] }
+    { id: "bedroom", file: "demo/bedroom.json", feat: ["TopLine L", "WingLine", "Lift-up bed", "TIP-ON", "Keyboard shelf", "LED"] },
+    /* o COLECȚIE (D-266): un singur fișier cu 12 proiecte (câte unul pe cameră), fiecare cu `folder`; la deschidere se adaugă copia întregii colecții */
+    /* `rooms` = camerele cu episod PUBLICAT (D-276): numai ele apar în aplicație; fișierul le ține pe toate 12. La fiecare episod nou se adaugă un id aici (în ordinea turului). */
+    { id: "calma", file: "demo/calma-materica.json", collection: true, feat: [], rooms: ["hol", "living", "sufragerie"] }
   ];
 
   /* Numele corpurilor din demo-uri (cheile `configs`/`layout`, `gen`/`modulo` din piese) sunt scrise o dată în fișierele JSON; la încărcare se traduc în limba aplicației.
@@ -107,10 +111,10 @@
     }
     walk(p); return map;
   }
-  function list() { return LIST.map(function (d) { return { id: d.id, file: d.file, feat: d.feat.slice() }; }); }
+  function list() { return LIST.map(function (d) { var o = { id: d.id, file: d.file, feat: d.feat.slice() }; if (d.collection) { o.collection = true; o.rooms = d.rooms.slice(); } return o; }); }
   function get(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) return list()[i]; return null; }
   function nameFor(json, lang) { var n = json && json.names; return (n && (n[lang] || n.en || n.ro)) || (json && json.name) || "Demo"; }
-  function prepare(json, o) {
+  function prepare(json, o, noRename) {
     o = o || {};
     var uid = typeof o.uid === "function" ? o.uid : function () { return "d" + Math.random().toString(36).slice(2, 11); };
     var p = JSON.parse(JSON.stringify(json));
@@ -119,10 +123,36 @@
     p.id = uid(); p.name = name; p.client = ""; p.date = o.today || p.date;
     (p.pieces || []).forEach(function (x) { x.id = uid(); x.done = 0; });
     p.showcase = json.showcase || null; delete p.names; delete p.demo;
-    renameBodies(p, o.lang || "en");
+    if (!noRename) renameBodies(p, o.lang || "en");
     return p;
   }
+  /* COLECȚIA demo (D-266): json = { id, showcase, coll:{id,names}, projects:[{names, room:{id,ord,names}, …proiect}] } → lista proiectelor de adăugat, în ordinea turului,
+   * fiecare cu `coll` și `folder` în limba cerută și cu steagul `showcase` (nu intră în limita gratuită). Numele modulelor rămân în engleză (nu trec prin renameBodies). */
+  function prepareCollection(json, o) {
+    o = o || {}; var lang = o.lang || "en", taken = (o.names || []).slice(), out = [];
+    var cn = nameFor(json.coll, lang);
+    (json.projects || []).forEach(function (src) {
+      if (o.rooms && src.room && o.rooms.indexOf(src.room.id) < 0) return;
+      var p = prepare(Object.assign({}, src, { showcase: json.showcase }), { lang: lang, uid: o.uid, names: taken, today: o.today }, true);
+      taken.push(p.name);
+      p.coll = { id: json.coll.id, name: cn };
+      delete p.room;
+      if (src.room) p.demoOrd = src.room.ord;
+      if (src.room) p.folder = { id: src.room.id, name: nameFor(src.room, lang), ord: src.room.ord };
+      out.push(p);
+    });
+    return out;
+  }
+  /* camerele publicate după ultima copie pe care o are omul (`demoOrd` = locul din tur, nu se schimbă la mutare): una ștearsă de el nu revine */
+  function newRooms(json, have, o) {
+    var last = 0; (have || []).forEach(function (p) { if (p && +p.demoOrd > last) last = +p.demoOrd; });
+    if (!last) return [];
+    var cn = have[0].coll && have[0].coll.name;
+    return prepareCollection(json, o).filter(function (p) { return p.demoOrd > last; }).map(function (p) { if (cn) p.coll.name = cn; return p; });
+  }
+  /* toate copiile neatinse ale colecției (cele care mai există) */
+  function existingAll(projects, id) { return (projects || []).filter(function (p) { return p && p.showcase === id; }); }
   function existing(projects, id) { for (var i = 0; i < (projects || []).length; i++) if (projects[i].showcase === id) return projects[i]; return null; }
   function counts(p) { return !(p && (p.demo || p.showcase)); }
-  return { list: list, get: get, prepare: prepare, existing: existing, counts: counts, nameFor: nameFor, bodyName: bodyName };
+  return { list: list, get: get, prepare: prepare, prepareCollection: prepareCollection, existingAll: existingAll, newRooms: newRooms, existing: existing, counts: counts, nameFor: nameFor, bodyName: bodyName };
 });

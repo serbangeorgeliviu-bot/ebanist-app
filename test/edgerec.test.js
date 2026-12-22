@@ -12,7 +12,7 @@ const html = fs.readFileSync(path.join(__dirname, "..", "app", "index.html"), "u
 const viewer = fs.readFileSync(path.join(__dirname, "..", "app", "viewer3d.js"), "utf8");
 
 test("catalog: trei articole edgeRec, cu nume în 7 limbi, estimate", () => {
-  const ids = ["gen_edgerec200_black", "gen_edgerec200_bronze", "gen_edgerec400_alu"];
+  const ids = ["gen_edgerec200_black", "gen_edgerec200_bronze", "gen_edgerec400_alu", "gen_edgerec1000_bronze"];
   for (const id of ids) {
     const i = html.indexOf('{id:"' + id + '"');
     assert.ok(i > 0, id);

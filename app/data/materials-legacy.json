@@ -922,6 +922,233 @@
     "l": 1300
    },
    "texture": "solid"
+  },
+  {
+   "id": "gen_noce_scuro_18",
+   "nome": "Noce scuro (rif. clip) 18 mm",
+   "nome_i18n": {
+    "it": "Noce scuro (rif. clip) 18 mm",
+    "ro": "Nuc închis (ref. clip) 18 mm",
+    "en": "Dark walnut (clip ref.) 18 mm",
+    "fr": "Noyer foncé (réf. clip) 18 mm",
+    "de": "Nussbaum dunkel (Clip-Ref.) 18 mm",
+    "pl": "Ciemny orzech (ref. klipu) 18 mm",
+    "es": "Nogal oscuro (ref. clip) 18 mm"
+   },
+   "codice": null,
+   "fornitore": "—",
+   "spessore": 18,
+   "famiglia": "legno",
+   "finitura": "melaminico",
+   "colore_hex": "#5F4331",
+   "colore_verificato": false,
+   "texture_url": null,
+   "bordo_abs": {
+    "disponibile": true,
+    "spessori": [
+     0.8,
+     2
+    ],
+    "codice": null
+   },
+   "prezzo_mq": null,
+   "attivo": true,
+   "formato": {
+    "L": 2800,
+    "l": 2070
+   },
+   "fonte": "eșantionat din cadrul A al clipului Veo EP02 (21.12.2026), culoare estimată; de confruntat cu mostra reală",
+   "grana": "walnut",
+   "visual": "walnut"
+  },
+  {
+   "id": "gen_noce_scuro_36",
+   "nome": "Noce scuro 36 mm (2×18)",
+   "nome_i18n": {
+    "it": "Noce scuro 36 mm (2×18)",
+    "ro": "Nuc închis 36 mm (2×18)",
+    "en": "Dark walnut 36 mm (2×18)",
+    "fr": "Noyer foncé 36 mm (2×18)",
+    "de": "Nussbaum dunkel 36 mm (2×18)",
+    "pl": "Ciemny orzech 36 mm (2×18)",
+    "es": "Nogal oscuro 36 mm (2×18)"
+   },
+   "codice": null,
+   "fornitore": "—",
+   "spessore": 36,
+   "famiglia": "legno",
+   "finitura": "melaminico",
+   "colore_hex": "#5F4331",
+   "colore_verificato": false,
+   "texture_url": null,
+   "bordo_abs": {
+    "disponibile": true,
+    "spessori": [
+     0.8,
+     2
+    ],
+    "codice": null
+   },
+   "prezzo_mq": null,
+   "attivo": true,
+   "formato": {
+    "L": 2800,
+    "l": 2070
+   },
+   "fonte": "eșantionat din cadrul A al clipului Veo EP02 (21.12.2026), culoare estimată; de confruntat cu mostra reală",
+   "grana": "walnut",
+   "visual": "walnut"
+  },
+  {
+   "id": "gen_sand_greige_18",
+   "nome": "Sand-greige opaco (rif. clip) 18 mm",
+   "nome_i18n": {
+    "it": "Sand-greige opaco (rif. clip) 18 mm",
+    "ro": "Sand-greige mat (ref. clip) 18 mm",
+    "en": "Matt sand-greige (clip ref.) 18 mm",
+    "fr": "Sand-greige mat (réf. clip) 18 mm",
+    "de": "Sand-Greige matt (Clip-Ref.) 18 mm",
+    "pl": "Matowy sand-greige (ref. klipu) 18 mm",
+    "es": "Sand-greige mate (ref. clip) 18 mm"
+   },
+   "codice": null,
+   "fornitore": "—",
+   "spessore": 18,
+   "famiglia": "tinta_unita",
+   "finitura": "melaminico",
+   "colore_hex": "#B3A894",
+   "colore_verificato": false,
+   "texture_url": null,
+   "bordo_abs": {
+    "disponibile": true,
+    "spessori": [
+     0.8,
+     2
+    ],
+    "codice": null
+   },
+   "prezzo_mq": null,
+   "attivo": true,
+   "formato": {
+    "L": 2800,
+    "l": 2070
+   },
+   "fonte": "eșantionat din cadrul A al clipului Veo EP02 (21.12.2026), culoare estimată; de confruntat cu mostra reală",
+   "visual": "matte"
+  },
+  {
+   "id": "gen_travertino_pannello_18",
+   "nome": "Travertino chiaro a pannello (rif. clip) 18 mm",
+   "nome_i18n": {
+    "it": "Travertino chiaro a pannello (rif. clip) 18 mm",
+    "ro": "Travertin deschis, panou (ref. clip) 18 mm",
+    "en": "Light travertine panel (clip ref.) 18 mm",
+    "fr": "Travertin clair en panneau (réf. clip) 18 mm",
+    "de": "Travertin hell als Platte (Clip-Ref.) 18 mm",
+    "pl": "Jasny trawertyn w płycie (ref. klipu) 18 mm",
+    "es": "Travertino claro en panel (ref. clip) 18 mm"
+   },
+   "codice": null,
+   "fornitore": "—",
+   "spessore": 18,
+   "famiglia": "pietra",
+   "finitura": "melaminico",
+   "colore_hex": "#CBBBA0",
+   "colore_verificato": false,
+   "texture_url": null,
+   "bordo_abs": {
+    "disponibile": true,
+    "spessori": [
+     0.8,
+     2
+    ],
+    "codice": null
+   },
+   "prezzo_mq": null,
+   "attivo": true,
+   "formato": {
+    "L": 2800,
+    "l": 2070
+   },
+   "fonte": "eșantionat din cadrul A al clipului Veo EP02 (21.12.2026), culoare estimată; de confruntat cu mostra reală",
+   "grana": "stone",
+   "visual": "travertine"
+  },
+  {
+   "id": "gen_rovere_fumo_18",
+   "nome": "Rovere affumicato rigato (rif. clip) 18 mm",
+   "nome_i18n": {
+    "it": "Rovere affumicato rigato (rif. clip) 18 mm",
+    "ro": "Stejar afumat (ref. clip) 18 mm",
+    "en": "Smoked oak (clip ref.) 18 mm",
+    "fr": "Chêne fumé (réf. clip) 18 mm",
+    "de": "Eiche geräuchert (Clip-Ref.) 18 mm",
+    "pl": "Dąb wędzony (ref. klipu) 18 mm",
+    "es": "Roble ahumado (ref. clip) 18 mm"
+   },
+   "codice": null,
+   "fornitore": "—",
+   "spessore": 18,
+   "famiglia": "legno",
+   "finitura": "melaminico",
+   "colore_hex": "#5E4A3C",
+   "colore_verificato": false,
+   "texture_url": null,
+   "bordo_abs": {
+    "disponibile": true,
+    "spessori": [
+     0.8,
+     2
+    ],
+    "codice": null
+   },
+   "prezzo_mq": null,
+   "attivo": true,
+   "formato": {
+    "L": 2800,
+    "l": 2070
+   },
+   "fonte": "eșantionat din cadrul hol al clipului Veo EP01 (21.12.2026), culoare estimată; de confruntat cu mostra reală",
+   "grana": "oak",
+   "visual": "walnut"
+  },
+  {
+   "id": "gen_travertino_lamelle_18",
+   "nome": "Travertino chiaro lamellare (rif. clip) 18 mm",
+   "nome_i18n": {
+    "it": "Travertino chiaro lamellare (rif. clip) 18 mm",
+    "ro": "Travertin deschis, lamele (ref. clip) 18 mm",
+    "en": "Light travertine slats (clip ref.) 18 mm",
+    "fr": "Travertin clair en lamelles (réf. clip) 18 mm",
+    "de": "Travertin hell, Lamellen (Clip-Ref.) 18 mm",
+    "pl": "Jasny trawertyn, lamele (ref. klipu) 18 mm",
+    "es": "Travertino claro en lamas (ref. clip) 18 mm"
+   },
+   "codice": null,
+   "fornitore": "—",
+   "spessore": 18,
+   "famiglia": "pietra",
+   "finitura": "melaminico",
+   "colore_hex": "#BDAE94",
+   "colore_verificato": false,
+   "texture_url": null,
+   "bordo_abs": {
+    "disponibile": true,
+    "spessori": [
+     0.8,
+     2
+    ],
+    "codice": null
+   },
+   "prezzo_mq": null,
+   "attivo": true,
+   "formato": {
+    "L": 2800,
+    "l": 2070
+   },
+   "fonte": "eșantionat din cadrul hol al clipului Veo EP01 (21.12.2026), culoare estimată; de confruntat cu mostra reală",
+   "grana": "stone",
+   "visual": "travertine"
   }
  ]
 }

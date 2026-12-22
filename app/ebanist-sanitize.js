@@ -130,6 +130,18 @@
     c.pieces = c.pieces.map(piece).filter(Boolean);
     ["id", "name", "client", "date", "deadline", "phone", "notes", "address"].forEach(function (k) { if (k in c) c[k] = text(c[k]); });
     if (c.hours != null) { var h = finite(c.hours); if (h == null) delete c.hours; else c.hours = h; }
+    /* D-266: colecție/folder (organizare): id simplu + nume text, altfel se scot; un folder fără colecție nu există */
+    var cid = function (v) { return typeof v === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(v); };
+    if (!isObj(c.coll) || !cid(c.coll.id) || !text(c.coll.name).trim()) { delete c.coll; delete c.folder; }
+    else {
+      c.coll = { id: c.coll.id, name: text(c.coll.name).trim().slice(0, 80) };
+      if (isObj(c.folder) && cid(c.folder.id) && text(c.folder.name).trim()) { var fo = finite(c.folder.ord); c.folder = { id: c.folder.id, name: text(c.folder.name).trim().slice(0, 80), ord: fo == null ? 1e6 : fo }; }
+      else delete c.folder;
+    }
+    /* D-269: decorul și ambientul camerei (numai desen): tipuri sigure, limite, ce nu se cunoaște se scoate */
+    var DK = global.EBDecor;
+    if ("decor" in c) { if (DK) { c.decor = DK.sanitize(c.decor); if (!c.decor.length) delete c.decor; } else if (!Array.isArray(c.decor)) delete c.decor; }
+    if ("look" in c) { var lk = DK ? DK.sanitizeLook(c.look) : (isObj(c.look) ? c.look : null); if (lk) c.look = lk; else delete c.look; }
     if (Array.isArray(c.offers)) c.offers = c.offers.map(offer).filter(Boolean);
     if (c.survey && typeof c.survey === "object") surveyNums(c.survey, 0);
     if (isObj(c.svPhotos)) {

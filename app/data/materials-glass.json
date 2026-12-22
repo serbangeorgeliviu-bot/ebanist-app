@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "fornitore": "(generic)",
- "aggiornato": "2026-11-23",
- "_nota": "Oglinzi și sticlă (D-182). Grosimea standard a oglinzii argintate: 4 mm; formatul și prețul se completează de la sticlar. Se comandă la sticlar, nu se taie din placă de atelier.",
+ "aggiornato": "2026-12-20",
+ "_nota": "Oglinzi și sticlă (D-182). Grosimea standard a oglinzii argintate: 4 mm; formatul și prețul se completează de la sticlar. Se comandă la sticlar, nu se taie din placă de atelier. Rafturile de sticlă 8 mm (D-258): grosimea e cea din catalog; formatul și prețul se completează de la sticlar (nu e o placă de atelier).",
  "materiali": [
   {
    "id": "specchio_4",
@@ -36,6 +36,100 @@
     "l": 2250
    },
    "texture": "mirror"
+  },
+  {
+   "id": "vetro_chiaro_8",
+   "nome": "Vetro temperato chiaro 8 mm",
+   "nome_i18n": {
+    "it": "Vetro temperato chiaro 8 mm",
+    "ro": "Sticlă securizată transparentă 8 mm",
+    "en": "Clear tempered glass 8 mm",
+    "fr": "Verre trempé clair 8 mm",
+    "de": "Klarglas ESG 8 mm",
+    "pl": "Szkło hartowane bezbarwne 8 mm",
+    "es": "Vidrio templado transparente 8 mm"
+   },
+   "codice": null,
+   "fornitore": "—",
+   "spessore": 8,
+   "famiglia": "lucido",
+   "finitura": "vetro",
+   "colore_hex": "#dfeaf0",
+   "colore_verificato": false,
+   "texture_url": null,
+   "bordo_abs": {
+    "disponibile": false,
+    "spessori": [],
+    "codice": null
+   },
+   "prezzo_mq": null,
+   "attivo": true,
+   "formato": null,
+   "uso": "ripiano"
+  },
+  {
+   "id": "vetro_fume_8",
+   "nome": "Vetro temperato fumé 8 mm",
+   "nome_i18n": {
+    "it": "Vetro temperato fumé 8 mm",
+    "ro": "Sticlă securizată fumurie 8 mm",
+    "en": "Smoked tempered glass 8 mm",
+    "fr": "Verre trempé fumé 8 mm",
+    "de": "Rauchglas ESG 8 mm",
+    "pl": "Szkło hartowane dymione 8 mm",
+    "es": "Vidrio templado ahumado 8 mm"
+   },
+   "codice": null,
+   "fornitore": "—",
+   "spessore": 8,
+   "famiglia": "lucido",
+   "finitura": "vetro",
+   "colore_hex": "#5a6168",
+   "colore_verificato": false,
+   "texture_url": null,
+   "bordo_abs": {
+    "disponibile": false,
+    "spessori": [],
+    "codice": null
+   },
+   "prezzo_mq": null,
+   "attivo": true,
+   "formato": null,
+   "uso": "ripiano"
+  },
+  {
+   "id": "specchio_6",
+   "nome": "Specchio temperato 6 mm",
+   "nome_i18n": {
+    "it": "Specchio temperato 6 mm",
+    "ro": "Oglindă securizată 6 mm",
+    "en": "Tempered mirror 6 mm",
+    "fr": "Miroir trempé 6 mm",
+    "de": "Spiegel gehärtet 6 mm",
+    "pl": "Lustro hartowane 6 mm",
+    "es": "Espejo templado 6 mm"
+   },
+   "codice": null,
+   "fornitore": "—",
+   "spessore": 6,
+   "famiglia": "lucido",
+   "finitura": "specchio",
+   "colore_hex": "#cfd8dc",
+   "colore_verificato": false,
+   "texture_url": null,
+   "bordo_abs": {
+    "disponibile": false,
+    "spessori": [],
+    "codice": null
+   },
+   "prezzo_mq": null,
+   "attivo": true,
+   "formato": {
+    "L": 3210,
+    "l": 2250
+   },
+   "texture": "mirror",
+   "fonte": "fișa Set08 hol (oglindă securizată 6 mm); formatul plăcii e estimare"
   }
  ]
 }

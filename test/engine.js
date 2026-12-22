@@ -74,6 +74,14 @@ function appEngine() {
   if (fs.existsSync(lam)) vm.runInContext(fs.readFileSync(lam, "utf8"), s, { filename: "ebanist-lambriu.js" });
   vm.runInContext(fs.readFileSync(path.join(APP, "ebanist-contour.js"), "utf8"), s, { filename: "ebanist-contour.js" });
   { const lf = path.join(APP, "ebanist-lift.js"); if (fs.existsSync(lf)) vm.runInContext(fs.readFileSync(lf, "utf8"), s, { filename: "ebanist-lift.js" }); }
+  { const tf = path.join(APP, "ebanist-tilt.js"); if (fs.existsSync(tf)) vm.runInContext(fs.readFileSync(tf, "utf8"), s, { filename: "ebanist-tilt.js" }); }
+  { const gf = path.join(APP, "ebanist-glassshelf.js"); if (fs.existsSync(gf)) vm.runInContext(fs.readFileSync(gf, "utf8"), s, { filename: "ebanist-glassshelf.js" }); }
+  { const wf = path.join(APP, "ebanist-wine.js"); if (fs.existsSync(wf)) vm.runInContext(fs.readFileSync(wf, "utf8"), s, { filename: "ebanist-wine.js" }); }
+  { const tb = path.join(APP, "ebanist-table.js"); if (fs.existsSync(tb)) vm.runInContext(fs.readFileSync(tb, "utf8"), s, { filename: "ebanist-table.js" }); }
+  { const cu = path.join(APP, "ebanist-cushion.js"); if (fs.existsSync(cu)) vm.runInContext(fs.readFileSync(cu, "utf8"), s, { filename: "ebanist-cushion.js" }); }
+  { const ha = path.join(APP, "ebanist-hall.js"); if (fs.existsSync(ha)) vm.runInContext(fs.readFileSync(ha, "utf8"), s, { filename: "ebanist-hall.js" }); }
+  { const ma = path.join(APP, "ebanist-media.js"); if (fs.existsSync(ma)) vm.runInContext(fs.readFileSync(ma, "utf8"), s, { filename: "ebanist-media.js" }); }
+  { const wk = path.join(APP, "ebanist-walkcam.js"); if (fs.existsSync(wk)) vm.runInContext(fs.readFileSync(wk, "utf8"), s, { filename: "ebanist-walkcam.js" }); }
   vm.runInContext(geometryOf(fs.readFileSync(path.join(APP, "index.html"), "utf8")), s, { filename: "app/index.html" });
   return (_app = s);
 }

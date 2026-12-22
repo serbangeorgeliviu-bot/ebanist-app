@@ -235,7 +235,7 @@ function jointId(input) {
 }
 function jointKind(input) { return JOINT_OF_ID[jointId(input)] || "minifix"; }
 
-var ORDER = ["fianco", "divisorio", "base", "cielo", "base_cielo", "traversa_cielo", "blat", "ripiano", "raft_tast", "raft_sub", "somiera_pan", "somiera_lat", "somiera_cap", "cutie_fond", "cutie_front", "cutie_lat", "schienale", "zoccolo", "traversa", "traversa_spate",
+var ORDER = ["fianco", "divisorio", "base", "cielo", "base_cielo", "traversa_cielo", "blat", "ripiano", "portabottiglie_o", "portabottiglie_v", "raft_tast", "raft_sub", "somiera_pan", "somiera_lat", "somiera_cap", "cutie_fond", "cutie_front", "cutie_lat", "schienale", "zoccolo", "traversa", "traversa_spate",
   "frontale", "cassetto_frontale", "cassetto_fianco", "cassetto_fondo", "rama_montant", "rama_traversa", "rama_camp", "contur", "filler"];
 var R1 = function (v) { return Math.round(v * 10) / 10; };   // 0,1 mm, UNA volta, in uscita
 var AX = ["x", "y", "z"];
@@ -244,7 +244,7 @@ var AX = ["x", "y", "z"];
 /* I PEZZI FISICI: le scatole con lo stesso `pk` sono un pezzo solo (un fianco
    intagliato a L sono due scatole). Si tengono solo i pannelli: il vetro, le
    parti metalliche del cassetto e la ferramenta non si forano qui. */
-var PANEL_ROLES = { fianco: 1, base: 1, cielo: 1, base_cielo: 1, traversa_cielo: 1, blat: 1, schienale: 1, ripiano: 1,
+var PANEL_ROLES = { fianco: 1, base: 1, cielo: 1, base_cielo: 1, traversa_cielo: 1, blat: 1, schienale: 1, ripiano: 1, portabottiglie_o: 1, portabottiglie_v: 1,
   frontale: 1, divisorio: 1, zoccolo: 1, traversa: 1, cassetto_frontale: 1,
   cassetto_fianco: 1, cassetto_fondo: 1,
   /* boiserie cu rame (D-97, D-100): ramele sunt panouri, panoul din câmp intră în canal */
@@ -256,6 +256,8 @@ var PANEL_ROLES = { fianco: 1, base: 1, cielo: 1, base_cielo: 1, traversa_cielo:
 
 function isRect(b) {
   if (!b.pc) return true;
+  /* blat de masă cu colțuri rotunjite (D-260): poligonul e doar plasa 3D, piesa se taie dreaptă (dreptunghiul circumscris) */
+  if (b.rr) return true;
   if (b.pc.length !== 4) return false;
   var q = b.pc;
   return Math.abs(q[0][0] - q[3][0]) < 0.5 && Math.abs(q[1][0] - q[2][0]) < 0.5;
@@ -272,7 +274,10 @@ function physicalPieces(boxes) {
     if (!isRect(b)) map[k].curved = true;
     /* panou pe pantă (D-86): conturul în planul vertical și, la tavanul înclinat, dimensiunile reale
        (lungime pe pantă, lățime, grosime), fiindcă cutia de gabarit nu le mai dă. */
-    if (b.vp) { map[k].sloped = true; if (b.dim) map[k].dim = b.dim; if (!map[k].vpPts) map[k].vpPts = b.vp.pts; }
+    /* D-256: ripiano inclinato — `vp` e doar plasa 3D; piesa taie dreapta, cu dimensiunile ei reale (`dim`) */
+    if (b.tilt) { map[k].tilt = b.tilt; if (b.dim) map[k].dim = b.dim; }
+    else if (b.vp) { map[k].sloped = true; if (b.dim) map[k].dim = b.dim; if (!map[k].vpPts) map[k].vpPts = b.vp.pts; }
+    if (b.rr) map[k].rr = b.rr;
     if (b.edgeH) map[k].edgeH = b.edgeH;
     if (b.cont) map[k].cont = b.cont;
     if (b.kb) map[k].kb = b.kb;
@@ -708,6 +713,23 @@ function generate1(input) {
               pieces: [], hw: [], warnings: [], joint: jointKind(input), jointId: JOINT_OF_ID[jointId(input)] ? jointId(input) : null };
   var pcs = physicalPieces(boxes);
   if (!pcs.length) return out;
+  /* D-256: ripiano inclinato — nu intra în găurire (fără suporți verificați): se scoate din `pcs` cât se găurește, apoi se pune la loc în listă */
+  var tiltPcs = pcs.filter(function (p) { return p.tilt; });
+  if (tiltPcs.length) {
+    pcs = pcs.filter(function (p) { return !p.tilt; });
+    tiltPcs.forEach(function (p) { out.warnings.push({ piece: p.pk, k: "opsTiltNoDrill" }); });
+  }
+  /* D-257: portsticla — separatoarele și despărțitoarele nu se găuresc (îmbinarea e de stabilit pe piesa reală): ies din `pcs` cât se găurește, apoi se pun la loc */
+  var winePcs = pcs.filter(function (p) { return p.role === "portabottiglie_o" || p.role === "portabottiglie_v"; });
+  if (winePcs.length) {
+    pcs = pcs.filter(function (p) { return p.role !== "portabottiglie_o" && p.role !== "portabottiglie_v"; });
+    out.warnings.push({ piece: winePcs[0].pk, k: "opsWineNoDrill" });
+  }
+  /* D-258: rafturile de sticlă (cutii «g», nu panouri) nu se găuresc: găurile pinilor în laterale nu se generează, cotele nu sunt din sursă */
+  var glassShelf = boxes.filter(function (b) { return b && b.role === "ripiano_vetro"; });
+  if (glassShelf.length) out.warnings.push({ piece: glassShelf[0].pk, k: "opsGlassNoDrill" });
+  /* D-260: blatul mesei cu colțuri rotunjite se taie drept; raza (frezare pe contur) nu e în operații */
+  pcs.forEach(function (p) { if (p.rr) out.warnings.push({ piece: p.pk, k: "opsTableRoundNote" }); });
   var byRole = function (r) { return pcs.filter(function (p) { return p.role === r; }); };
   var H = HW_DRILL;
   /* găurirea balamalei alese (ebanist-hinges.js, prin `hingeGeom(cfg)` din aplicație): cupă, dornuri, placuță. Fără alegere, cea din HW_DRILL. */
@@ -946,6 +968,14 @@ function generate1(input) {
   if (cfg && Array.isArray(cfg.ledRuns) && cfg.ledRuns.length) {
     var LGv = H.led, sidesV = pcs.filter(function (q) { return q.role === "fianco" && q.tAx === 0; }).sort(function (a, b) { return a.min[0] - b.min[0]; });
     cfg.ledRuns.forEach(function (r) {
+      if (r && r.on === "under") {   /* D-264: corp suspendat — lumina de sub corp, pe muchia din față a bazei (fără soclu); aceeași instanță `ledh`, deci același desen în cameră */
+        var bs = pcs.filter(function (q) { return q.role === "base" && q.tAx === 1 && !q.tbl && !q.sloped && !q.curved; }).sort(function (a2, b2) { return a2.min[1] - b2.min[1]; })[0];
+        if (!bs) return;
+        var lnU = +r.len > 0 ? +r.len : bs.max[0] - bs.min[0] - 40, xmU = (bs.min[0] + bs.max[0]) / 2;
+        if (!(lnU > 0) || lnU > bs.max[0] - bs.min[0] + 1e-6) return;
+        out.hw.push({ id: "hw_" + out.hw.length, type: "ledh", catalog: "emu_5220220", piece: bs.pk, w: [xmU, bs.min[1], bs.max[2] - 30], x0: xmU - lnU / 2, x1: xmU + lnU / 2, len: lnU, note: "Bandă LED 6×6 sub corp suspendat" });
+        return;
+      }
       if (r && r.on === "plinth") {   /* bandă orizontală sub corp, pe fața soclului (lumina de la podea); fără canal: banda se lipește */
         var zs = pcs.filter(function (q) { return q.role === "zoccolo"; })[0];
         if (!zs) return;
@@ -965,6 +995,10 @@ function generate1(input) {
   }
   if (cfg && cfg.led === "top") {
     var LG = H.led, ledTop = pcs.filter(function (q) { return q.role === "cielo" && q.tAx === 1 && !q.tbl && !q.sloped && !q.curved; })[0];
+    /* D-264: `ledAt` = cota (mm de la pardoseală) a feței de JOS a unui raft; banda LED stă sub acel raft (corp înalt, dulăpior de sus peste nișă), nu sub tavan.
+       Fără `ledAt` = banda sub cielo ca înainte. Un raft la cota aceea care nu există = niciun canal + avertisment `opsLedNoTop`. */
+    if (cfg.ledAt > 0) ledTop = pcs.filter(function (q) { return q.role === "ripiano" && q.tAx === 1 && !q.tbl && !q.sloped && !q.curved && Math.abs(q.min[1] - cfg.ledAt) < 1.5; })
+      .sort(function (a2, b2) { return (b2.max[0] - b2.min[0]) - (a2.max[0] - a2.min[0]); })[0];
     if (ledTop && ledTop.T > LG.d + 3) {
       var zHi = ledTop.max[2] - LG.from_front;
       ledTop.grooves.push({ lo: [ledTop.min[0], ledTop.min[1], zHi - LG.w], hi: [ledTop.max[0], ledTop.min[1] + LG.d, zHi],
@@ -1185,7 +1219,8 @@ function generate1(input) {
          x de la capatul din stanga, y de la muchia din fata. Cotele locasurilor
          sunt date nevalidate (WORKTOP_DEFAULTS.bolt, verificat:false). */
   byRole("blat").forEach(function (q) {
-    if (q.tAx !== 1) return;
+    /* panoul de cascadă (D-259) stă vertical (grosimea pe x): nu se găurește, se spune */
+    if (q.tAx !== 1) { out.warnings.push({ piece: q.pk, k: "opsWaterfallNoDrill" }); return; }
     var zFront = q.max[2];
     (cfg.pockets || []).forEach(function (k) {
       hole(q, 1, -1, [q.min[0] + k.x, q.min[1], zFront - k.y], k.dia, Math.max(1, q.T - (k.rest || 0)), null, "buzunar bulon blat");
@@ -1573,7 +1608,7 @@ function generate1(input) {
   /* l'ordine del foglio: prima la cassa, poi l'interno, poi i frontali —
      lo stesso ordine in cui si monta. Il numero del pezzo e la sua
      posizione qui: uguale nel 3D, nell'elenco e sulla scheda. */
-  out.pieces = pcs.map(function (p) { return localize(p); }).sort(function (a, b) {
+  out.pieces = pcs.concat(tiltPcs, winePcs).map(function (p) { return localize(p); }).sort(function (a, b) {
     var ka = typeof a.pk === "number" ? a.pk : 1e9, kb = typeof b.pk === "number" ? b.pk : 1e9;
     return (ORDER.indexOf(a.role) - ORDER.indexOf(b.role)) || (ka - kb) || (String(a.pk) < String(b.pk) ? -1 : 1);
   });
@@ -1793,6 +1828,7 @@ function localize(p) {
     operations: ops, preflight: warns
   };
   if (poly) { res.poly = poly; res.cut = cut; if (polyHoles.length) res.polyHoles = polyHoles; }
+  if (p.tilt) res.tilt = { deg: p.tilt.deg };
   if (p.sloped) res.sloped = true;      /* panou pe pantă (D-86): numai când e cazul, ca modelul vechi să rămână identic */
   return res;
 }
