@@ -1,0 +1,53 @@
+# Starea din Google Play pentru widgetul de pe telefon (android/tools/play-status.mjs).
+# Scrie status.json pe ramura `play-status`, care nu conține altceva.
+# Numai citire din Play; folosește secretul PLAY_SERVICE_ACCOUNT_JSON.
+name: play-status
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: play-status
+  cancel-in-progress: false
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+      - name: Fișierul precedent
+        run: |
+          mkdir "$RUNNER_TEMP/out"
+          if git fetch --depth 1 origin play-status; then
+            git show FETCH_HEAD:status.json > "$RUNNER_TEMP/out/status.json"
+          fi
+      - name: Play
+        env:
+          SA_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          umask 077
+          printf '%s' "$SA_JSON" > "$RUNNER_TEMP/play-sa.json"
+          PLAY_SA_FILE="$RUNNER_TEMP/play-sa.json" STATUS_FILE="$RUNNER_TEMP/out/status.json" node android/tools/play-status.mjs
+      - name: Șterge cheia
+        if: always()
+        run: rm -f "$RUNNER_TEMP/play-sa.json"
+      - name: Publică
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init -q -b play-status
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.json
+          git commit -qm "Stare Play [skip netlify]"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" play-status
