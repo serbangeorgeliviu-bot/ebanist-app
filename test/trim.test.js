@@ -45,12 +45,14 @@ test("cu zone de defect: piesa le ocolește și pe coala îndreptată", () => {
 });
 const E = appEngine(); E.state.settings = { matOvr: {}, matAdd: require("./golden/cases.js").CAT, panelL: 2800, panelW: 2070, kerf: 4, trim: 10 };
 const J = x => JSON.parse(JSON.stringify(x));
-test("6 picioare de la 900 mm, desenate la fel", () => {
+test("6 picioare de la 900 mm, 8 de la 1800, egal distanțate în 3D", () => {
   const base = { type: "standard", H: 720, P: 560, plinth: 100, support: "piedini", tram: 0, shelves: 1, drawers: 0, doors: 0, back: 1, matBody: "m19", matFront: "m19", matBack: "hdf3", front: "piena", shelfType: "mobile" };
-  for (const [L, n] of [[600, 4], [899, 4], [900, 6], [1200, 6], [1800, 6]]) {
+  for (const [L, n] of [[600, 4], [899, 4], [900, 6], [1200, 6], [1799, 6], [1800, 8], [2600, 8]]) {
     const r = J(E.buildModule({ ...base, L })), row = r.pieces.find(x => x.elemento === "Piedino regolabile"), b = r.boxes.filter(x => x.role === "piedino");
     assert.equal(row.pz, n, L); assert.equal(b.length, n);
-    if (n === 6) assert.equal(b.filter(x => Math.abs((x.x0 + x.x1) / 2 - L / 2) < .01).length, 2);
+    const xs = [...new Set(b.map(x => +((x.x0 + x.x1) / 2).toFixed(3)))].sort((p, q) => p - q); assert.equal(xs.length, n / 2);
+    assert.ok(Math.abs(xs[0] - 64) < .01 && Math.abs(xs[xs.length - 1] - (L - 64)) < .01);
+    xs.slice(1).forEach((x, i) => assert.ok(Math.abs(x - xs[i] - (L - 128) / (n / 2 - 1)) < .01, "distanțe egale"));
   }
 });
 test("piesa care oricum se taie în două încape pe placa îndreptată", () => {

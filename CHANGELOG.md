@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.191.0 — 23 decembrie 2026
+
+**8 picioare de la 1800 mm lățime (D-286).** Patru în față și patru în spate, egal distanțate; între 900 și 1799 mm rămân 6. Se văd în deviz, comandă, 3D, fișa de montaj și, la corpurile pe picioare, în distinctă. `GEOM_VERSION` 7: un proiect vechi arată diferența și se schimbă numai la acceptare (D-39).
+
 ## Server — 23 decembrie 2026 (aplicația rămâne 5.190.0)
 
 **Un e-mail după plată, „Cum merge cu Ebanist?” (D-285).** Cine a cumpărat Pro pe web primește, la cinci zile după plată, un singur mesaj de la George, în limba lui (în română, dacă adresa de facturare e din România), la care poate răspunde direct. Nu îl primește cine a anulat sau și-a primit banii înapoi. Pagina de confidențialitate spune ce date se folosesc.

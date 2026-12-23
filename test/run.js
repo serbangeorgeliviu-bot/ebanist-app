@@ -982,16 +982,16 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
     // il file sul server dice 7; quello caricato in pagina dice 6
     await sp.route(/ebanist-core\.js\?gv=/, route => route.fulfill({
       status: 200, contentType: "text/javascript",
-      body: "var GEOM_VERSION = 7; /* GEOM_VERSION-MARKER */"
+      body: "var GEOM_VERSION = 8; /* GEOM_VERSION-MARKER */"
     }));
     await sp.goto(URL);
     await sp.waitForTimeout(3300);
     await sp.evaluate(() => closeSheets());
     await sp.waitForTimeout(300);
 
-    ok("il motore locale si dichiara alla versione 6", await sp.evaluate(() => GEOM_VERSION) === 6);
+    ok("il motore locale si dichiara alla versione 7", await sp.evaluate(() => GEOM_VERSION) === 7);
     const remote = await sp.evaluate(() => checkGeomVersion());
-    ok("il verificatore vede la 7 sul server", remote === 7, "remote=" + remote);
+    ok("il verificatore vede la 8 sul server", remote === 8, "remote=" + remote);
     ok("la barra rossa compare e non si chiude da sola",
        await sp.evaluate(() => !!document.getElementById("geomStaleBar")));
     ok("l'esportazione e BLOCCATA", await sp.evaluate(() => exportAllowed() === false));
@@ -1008,7 +1008,7 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
     await sp.unroute(/ebanist-core\.js\?gv=/);
     await sp.route(/ebanist-core\.js\?gv=/, route => route.fulfill({
       status: 200, contentType: "text/javascript",
-      body: "var GEOM_VERSION = 6; /* GEOM_VERSION-MARKER */"
+      body: "var GEOM_VERSION = 7; /* GEOM_VERSION-MARKER */"
     }));
     await sp.evaluate(() => checkGeomVersion());
     ok("allineati, la barra sparisce", await sp.evaluate(() => !document.getElementById("geomStaleBar")));
@@ -8081,6 +8081,11 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       o.diff = d.length === 1 && d[0].vecchio.pz === 4 && d[0].nuovo.pz === 6;
       generateInto(p, { ...PRESETS.base, name: "Nou", L: 1200, support: "zoccolo", plinth: 100 }); o.mix = plinthFeet(p, "Nou") === 6 && plinthFeet(p, "Vechi") === 4 && geomDiff(p).length === 1;
       p.geomVersion = GEOM_VERSION; o.acc = plinthFeet(p, "Vechi") === 6 && geomDiff(p).length === 0;
+      /* D-286: 8 de la 1800; un proiect din 5.190.0 rămâne la 6 până acceptă */
+      p = mk(6); for (const [n, L] of [["A", 1799], ["B", 1800], ["C", 2400]]) generateInto(p, { ...PRESETS.base, name: n, L, tram: 2, support: "zoccolo", plinth: 100 });
+      const F = () => ["A", "B", "C"].map(n => plinthFeet(p, n)).join(); const nou = F(); for (const n in p.configs) delete p.configs[n].feetOk;
+      const vechi = F(), d8 = geomDiff(p).map(x => x.vecchio.pz + ">" + x.nuovo.pz).join(); for (const n in p.configs) p.configs[n].feetOk = 1; const f1 = F(); p.geomVersion = 5; const f15 = F(); for (const n in p.configs) delete p.configs[n].feetOk; const f5 = F();
+      p.geomVersion = GEOM_VERSION; o.f8 = [nou, vechi, d8, f1, f15, f5, F(), geomDiff(p).length].join(" ");
       o.i18n = ["en", "ro", "it", "fr", "de", "pl", "es"].every(l => ["fTrim", "trimHint", "trimDo", "trimNoL", "trimNoW", "trimNoLW"].every(k => I18N[l][k]));
       state.projects = keepP; state.activeId = keepA; state.lang = keepL; state.settings = JSON.parse(keepS); PRO = keepPro; persist(); render();
       return o;
@@ -8091,6 +8096,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Rost și PDF: îndreptarea e scrisă și desenată, cotele pornesc de la marginea îndreptată", r.txt && r.cut && r.doc, JSON.stringify(r));
     ok("O piesă de 2795 mm rămâne în plan, cu avertisment, nu dispare", r.full);
     ok("Proiect vechi: 4 picioare până la acceptare, iar diferența 4 → 6 e arătată", r.old === 4 && r.diff && r.mix && r.acc, JSON.stringify(r));
+    ok("Picioare: 8 de la 1800 mm; proiectul din 5.190.0 rămâne la 6 până la acceptare (D-286)", r.f8 === "6,8,8 6,6,6 6>8,6>8 6,6,6 6,6,6 4,4,4 6,8,8 0", r.f8);
     ok("Textele îndreptării sunt în toate cele 7 limbi", r.i18n);
   }
 

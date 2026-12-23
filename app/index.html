@@ -9426,8 +9426,11 @@ function ledKit(lenMm){ const m=lenMm/1000, w=m*LED.wpm, drv=Math.max(1,Math.cei
 const MAT_VENT="Accessorio — griglia di aerazione";
 const MAT_FOLD="Accessorio — sistema anta pieghevole";
 const MAT_PIED="Accessorio — piedino regolabile";
-/* D-284: de la 900 mm lățime, corpul stă pe 6 picioare (trei în față, trei în spate), altfel fundul se lasă la mijloc */
-const FEET_WIDE=900, feetN=L=>+L>=FEET_WIDE?6:4;
+/* D-284, D-286: 6 picioare de la 900 mm lățime, 8 de la 1800 (jumătate în față, jumătate în spate), altfel fundul se lasă la mijloc.
+   `gv` = regula cu care a fost generat corpul: sub 6 totdeauna 4, la 6 cel mult 6. `feetX` = centrele, egal distanțate. */
+const FEET_WIDE=900, FEET_WIDE8=1800;
+const feetN=(L,gv)=>{ const n=+L>=FEET_WIDE8?8:+L>=FEET_WIDE?6:4; return gv==null?n:gv<6?4:gv<7?Math.min(n,6):n; };
+const feetX=(L,e)=>{ const n=feetN(L)/2; return Array.from({length:n},(_,i)=>e+(L-2*e)*i/(n-1)); };
 const MAT_PIED_CADRU="Accessorio — piedino cadru (Häfele 637.42)";
 /* fâșia de soclu a cadrului (U.14, D-117): jocul față de pardoseală (Häfele MB 12.109: înălțimea soclului = H − 5…10 mm) și pasul
    suporturilor de soclu. Generice, de confirmat în atelier. */
@@ -10521,7 +10524,7 @@ function buildCore(cfg){
     if(cfg&&cfg.legs){
       bxRole="piedino";
       const R=25, fzB=30+(trOn?TR.P:0)+R, fzF=zz-tZ-R-5, zs=(fzF-fzB>=2*R)?[fzB,fzF]:[fzB];
-      for(const fx of feetN(L)>4?[tF+20+R,L/2,L-tF-20-R]:[tF+20+R,L-tF-20-R]) for(const fz of zs){
+      for(const fx of feetX(L,tF+20+R)) for(const fz of zs){
         const pc=Array.from({length:16},(_,i)=>{ const an=2*Math.PI*i/16; return [fx+R*Math.cos(an),fz+R*Math.sin(an)]; });
         boxes.push({x0:fx-R,x1:fx+R,y0:0,y1:pl,z0:fz-R,z1:fz+R,kind:"p",role:"piedino",pk:++bxPk,pc});
       }
@@ -10540,7 +10543,7 @@ function buildCore(cfg){
     /* i piedini dietro si spostano davanti al gradino: sotto il corpo c'e muro */
     const fzR=30+(trOn?TR.P:0);
     bxRole="piedino";
-    const fxs=feetN(L)>4?[tF+20,L/2-25,L-tF-70]:[tF+20,L-tF-70];
+    const fxs=feetX(L,tF+45).map(x=>x-25);
     for(const fz of [fzR,P-80]) for(const fx of fxs) bx(fx,fx+50,0,pl,fz,fz+50,"p");
   }
   if(!PT&&cfg.tram>0){
@@ -16135,7 +16138,7 @@ function generateInto(p,cfg){
   }
   p.pieces=p.pieces.filter(q=>!own(q)).concat(rows);
   p.configs=p.configs||{}; p.configs[cfg.name]=Object.assign({},cfg,{matStamp:stamp});
-  if(p.geomVersion&&p.geomVersion<6&&feetN(cfg.L)>4) p.configs[cfg.name].feetOk=1;   // corp generat acum într-un proiect vechi: regula de azi (plinthFeet)
+  if(p.geomVersion&&p.geomVersion<GEOM_VERSION&&Math.max(feetN(cfg.L),feetN(cfg.L2||0))>4) p.configs[cfg.name].feetOk=GEOM_VERSION;   // corp generat acum într-un proiect vechi: regula de azi (plinthFeet)
   return {pieces,rows};
 }
 $("btnGenerate").addEventListener("click",()=>{
@@ -20158,13 +20161,13 @@ function connRatio(cfg){
   if(_connC.size>200) _connC.clear();
   _connC.set(key,r); return r;
 }
-/* picioarele din spatele soclului: nu sunt rând în distinctă, se numără aici. Corpurile unui proiect vechi rămân la 4 până la
-   recalculare (D-39); unul generat acum (`feetOk`) are regula de azi, ca în 3D. */
+/* picioarele din spatele soclului: nu sunt rând în distinctă, se numără aici. Corpurile unui proiect vechi rămân la regula lui până la
+   recalculare (D-39); unul generat între timp poartă în `feetOk` versiunea regulii lui (1 = cea din 5.190.0). */
 function plinthFeet(p,mod,now){
   const C=p.configs||{}, c=C[mod]||C[(mod||"").replace(/ [AB]$/,"")];
-  if(!now&&p.geomVersion&&p.geomVersion<6&&!(c&&c.feetOk)) return 4;
   if(!c||(c.type&&c.type!=="standard"&&c.type!=="angolare")) return 4;
-  return feetN(!C[mod]&&/ B$/.test(mod)?c.L2:c.L);
+  const gv=now||!p.geomVersion?null:Math.max(p.geomVersion,c.feetOk===1?6:c.feetOk||0);
+  return feetN(!C[mod]&&/ B$/.test(mod)?c.L2:c.L,gv);
 }
 function computeHardware(p,S,byModule){
   S=S||state.settings;   // un apel fără setări (rezumatul pe materiale) citește pe cele din aplicație
@@ -25333,12 +25336,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.190.0"; /* APP_VER-MARKER */
+const APP_VER="5.191.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v400";
+const SW_CACHE="ebanist-v401";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

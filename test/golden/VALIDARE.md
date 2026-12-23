@@ -253,7 +253,7 @@ Interior: **L 1762 · H 352 · P 387** · spate scanalato · secțiune 872
 |---|---|---|---|---|---|---|---|
 | Fianco | fianco | H/P/L | **390** | **400** | 2 | 19 | 2L+2C |
 | Base / Cielo | base_cielo | L/P/H | **1762** | **400** | 2 | 19 | 1L |
-| Piedino regolabile | accessorio | — | **60** | **50** | 6 | — | — |
+| Piedino regolabile | accessorio | — | **60** | **50** | 8 | — | — |
 | Tramezzo | divisorio | H/P/L | **352** | **367** | 1 | 19 | 1L |
 | Frontale cassetto | cassetto_frontale | H/L/P | **386** | **897** | 2 | 19 | 2L+2C |
 | Fianco cassetto | cassetto_fianco | P/H/L | **350** | **341** | 4 | 19 | 1L |

@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.191.0", date: "2026-12-23", t: {
+      en: { title: "8 feet under very wide cabinets", items: ["Cabinets 1800 mm wide or more get 8 feet, evenly spaced: four in front, four at the back. From 900 to 1799 mm they keep 6. An older project shows you the difference and changes only when you accept."] },
+      ro: { title: "8 picioare la corpurile foarte late", items: ["Corpurile de la 1800 mm lățime au 8 picioare, egal distanțate: patru în față și patru în spate. Între 900 și 1799 mm rămân 6. Un proiect vechi îți arată diferența și se schimbă numai când accepți."] },
+      it: { title: "8 piedini sotto i mobili molto larghi", items: ["I mobili larghi 1800 mm o più hanno 8 piedini a distanza uguale: quattro davanti e quattro dietro. Da 900 a 1799 mm restano 6. Un progetto vecchio ti mostra la differenza e cambia solo quando accetti."] },
+      fr: { title: "8 pieds sous les meubles très larges", items: ["Les meubles de 1800 mm de large ou plus ont 8 pieds, à égale distance : quatre devant et quatre derrière. De 900 à 1799 mm, ils en gardent 6. Un ancien projet vous montre la différence et ne change que si vous acceptez."] },
+      de: { title: "8 Füße unter sehr breiten Schränken", items: ["Schränke ab 1800 mm Breite haben 8 Füße in gleichem Abstand: vier vorn und vier hinten. Von 900 bis 1799 mm bleiben es 6. Ein älteres Projekt zeigt den Unterschied und ändert sich erst, wenn Sie zustimmen."] },
+      pl: { title: "8 nóżek pod bardzo szerokimi szafkami", items: ["Szafki o szerokości od 1800 mm mają 8 nóżek w równych odstępach: cztery z przodu i cztery z tyłu. Od 900 do 1799 mm zostaje 6. Starszy projekt pokazuje różnicę i zmienia się dopiero, gdy ją zaakceptujesz."] },
+      es: { title: "8 patas bajo los muebles muy anchos", items: ["Los muebles de 1800 mm de ancho o más llevan 8 patas a la misma distancia: cuatro delante y cuatro detrás. De 900 a 1799 mm siguen siendo 6. Un proyecto antiguo te muestra la diferencia y solo cambia cuando aceptas."] }
+    } },
     { v: "5.190.0", date: "2026-12-23", t: {
       en: { title: "Board edge trim, and 6 feet under wide cabinets", items: ["The cutting plan now trims 10 mm off each side of a new board before the first part, because factory edges can be chipped. Change it in Settings, Panel & cutting; 0 turns it off. Some projects may need one more board.", "If a part needs the whole board, it stays in the plan with a warning.", "Cabinets 900 mm wide or more get 6 feet instead of 4. An older project shows you the difference and changes only when you accept."] },
       ro: { title: "Placa îndreptată și 6 picioare la corpurile late", items: ["Planul de tăiere scoate acum 10 mm de pe fiecare latură a plăcii noi, înainte de prima piesă, pentru că marginea din fabrică poate fi ciupită. Schimbi din Setări, Panou și debitare; 0 o oprește. Unele proiecte pot cere o placă în plus.", "Dacă o piesă are nevoie de toată placa, rămâne în plan, cu avertisment.", "Corpurile de la 900 mm lățime au 6 picioare în loc de 4. Un proiect vechi îți arată diferența și se schimbă numai când accepți."] },
