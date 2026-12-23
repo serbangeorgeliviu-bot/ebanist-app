@@ -1,0 +1,14 @@
+{
+  "_": "Cuvinte și texte corecte în mai multe limbi (audit-lang-report.cjs). Temeiul e lângă fiecare grupă; un cuvânt nou intră numai cu temei.",
+  "temei": {
+    "mărci": "nume de producător, produs sau serviciu: nu se traduc",
+    "cognate": "același cuvânt în limbile unde apare, verificat pe rând în dicționar (23.12.2026)",
+    "formate": "tip de fișier, unitate sau cod"
+  },
+  "words": [
+    "ebanist", "enterprise", "founders", "blum", "hettich", "häfele", "grass", "salice", "festool", "lamello", "clamex", "cabineo", "tenso", "bisco", "invis", "divario", "domino", "hawa", "concepta", "kesseböhmer", "lemans", "legrabox", "merivobox", "metabox", "tandembox", "tandem", "movento", "antaro", "aventos", "blumotion", "tip-on", "push-open", "push", "tip", "topline", "wingline", "avantech", "e-drive", "drive", "servo-drive", "egger", "dispano", "chatgpt", "claude", "gemini", "webgl", "whatsapp", "centro", "legno", "acapulco", "calma", "materica", "riviera", "cobra", "bronze", "cubanite", "steelbrush", "metallic", "inox", "confirmat", "minifix",
+    "render", "zoom", "iso", "front", "foto", "photo", "material", "telefon", "client", "cliente", "konto", "account", "element", "elemento", "system", "sistema", "start", "name", "notes", "documents", "montage", "type", "tipo", "typ", "punkt", "point", "punto", "obstacles", "optional", "complet", "completo", "incomplet", "incompleto", "korpus", "konfigurator", "apertura", "collection", "atelier", "gola", "auto", "live", "pro", "standard", "shaker", "horizontal", "vertical", "angle", "face", "marge", "abonnement", "pages", "vase", "superficie", "fondo", "ambiente", "gratis", "modules", "email", "beton", "textil", "uni", "metal",
+    "json", "csv", "dxf", "cix", "led", "abs"
+  ],
+  "strings": []
+}
