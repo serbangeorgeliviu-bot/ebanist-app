@@ -9426,7 +9426,7 @@ function ledKit(lenMm){ const m=lenMm/1000, w=m*LED.wpm, drv=Math.max(1,Math.cei
 const MAT_VENT="Accessorio — griglia di aerazione";
 const MAT_FOLD="Accessorio — sistema anta pieghevole";
 const MAT_PIED="Accessorio — piedino regolabile";
-/* D-284, D-286: 6 picioare de la 900 mm lățime, 8 de la 1800 (jumătate în față, jumătate în spate), altfel fundul se lasă la mijloc.
+/* D-284, D-287: 6 picioare de la 900 mm lățime, 8 de la 1800 (jumătate în față, jumătate în spate), altfel fundul se lasă la mijloc.
    `gv` = regula cu care a fost generat corpul: sub 6 totdeauna 4, la 6 cel mult 6. `feetX` = centrele, egal distanțate. */
 const FEET_WIDE=900, FEET_WIDE8=1800;
 const feetN=(L,gv)=>{ const n=+L>=FEET_WIDE8?8:+L>=FEET_WIDE?6:4; return gv==null?n:gv<6?4:gv<7?Math.min(n,6):n; };

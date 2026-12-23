@@ -5,7 +5,7 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ## 5.191.0 — 23 decembrie 2026
 
-**8 picioare de la 1800 mm lățime (D-286).** Patru în față și patru în spate, egal distanțate; între 900 și 1799 mm rămân 6. Se văd în deviz, comandă, 3D, fișa de montaj și, la corpurile pe picioare, în distinctă. `GEOM_VERSION` 7: un proiect vechi arată diferența și se schimbă numai la acceptare (D-39).
+**8 picioare de la 1800 mm lățime (D-287).** Patru în față și patru în spate, egal distanțate; între 900 și 1799 mm rămân 6. Se văd în deviz, comandă, 3D, fișa de montaj și, la corpurile pe picioare, în distinctă. `GEOM_VERSION` 7: un proiect vechi arată diferența și se schimbă numai la acceptare (D-39).
 
 ## Server — 23 decembrie 2026 (aplicația rămâne 5.190.0)
 

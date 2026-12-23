@@ -8076,12 +8076,12 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       p.pieces.push({ ...p.pieces.find(x => x.elemento === "Fianco"), id: uid(), modulo: "X", elemento: "Pannello", lung: 2795, larg: 500, pz: 1, man: 1 });
       const w1 = atDocSaw(p); o.full = w1.includes(esc(t("trimNoL").replace("{n}", "10"))) && !w1.includes(tat("docSawOver"));
       /* proiect vechi: 4 picioare la soclu până acceptă, iar diferența se vede */
-      p = mk(6); generateInto(p, { ...PRESETS.base, name: "Vechi", L: 1200, support: "zoccolo", plinth: 100 }); p.geomVersion = 5;
+      p = mk(GEOM_VERSION); generateInto(p, { ...PRESETS.base, name: "Vechi", L: 1200, support: "zoccolo", plinth: 100 }); p.geomVersion = 5;
       o.old = plinthFeet(p, "Vechi"); const d = geomDiff(p);
       o.diff = d.length === 1 && d[0].vecchio.pz === 4 && d[0].nuovo.pz === 6;
       generateInto(p, { ...PRESETS.base, name: "Nou", L: 1200, support: "zoccolo", plinth: 100 }); o.mix = plinthFeet(p, "Nou") === 6 && plinthFeet(p, "Vechi") === 4 && geomDiff(p).length === 1;
       p.geomVersion = GEOM_VERSION; o.acc = plinthFeet(p, "Vechi") === 6 && geomDiff(p).length === 0;
-      /* D-286: 8 de la 1800; un proiect din 5.190.0 rămâne la 6 până acceptă */
+      /* D-287: 8 de la 1800; un proiect din 5.190.0 rămâne la 6 până acceptă */
       p = mk(6); for (const [n, L] of [["A", 1799], ["B", 1800], ["C", 2400]]) generateInto(p, { ...PRESETS.base, name: n, L, tram: 2, support: "zoccolo", plinth: 100 });
       const F = () => ["A", "B", "C"].map(n => plinthFeet(p, n)).join(); const nou = F(); for (const n in p.configs) delete p.configs[n].feetOk;
       const vechi = F(), d8 = geomDiff(p).map(x => x.vecchio.pz + ">" + x.nuovo.pz).join(); for (const n in p.configs) p.configs[n].feetOk = 1; const f1 = F(); p.geomVersion = 5; const f15 = F(); for (const n in p.configs) delete p.configs[n].feetOk; const f5 = F();
@@ -8096,7 +8096,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Rost și PDF: îndreptarea e scrisă și desenată, cotele pornesc de la marginea îndreptată", r.txt && r.cut && r.doc, JSON.stringify(r));
     ok("O piesă de 2795 mm rămâne în plan, cu avertisment, nu dispare", r.full);
     ok("Proiect vechi: 4 picioare până la acceptare, iar diferența 4 → 6 e arătată", r.old === 4 && r.diff && r.mix && r.acc, JSON.stringify(r));
-    ok("Picioare: 8 de la 1800 mm; proiectul din 5.190.0 rămâne la 6 până la acceptare (D-286)", r.f8 === "6,8,8 6,6,6 6>8,6>8 6,6,6 6,6,6 4,4,4 6,8,8 0", r.f8);
+    ok("Picioare: 8 de la 1800 mm; proiectul din 5.190.0 rămâne la 6 până la acceptare (D-287)", r.f8 === "6,8,8 6,6,6 6>8,6>8 6,6,6 6,6,6 4,4,4 6,8,8 0", r.f8);
     ok("Textele îndreptării sunt în toate cele 7 limbi", r.i18n);
   }
 
