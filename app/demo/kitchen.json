@@ -4786,7 +4786,7 @@
     "start": false,
     "end": false
    },
-   "wt": "wtmpuu10g937s",
+   "wt": "wt0uf81sir4wi",
    "matStamp": "11ae0598"
   },
   "Kitchen worktop 1 B": {
@@ -4819,7 +4819,7 @@
     "start": false,
     "end": false
    },
-   "wt": "wtmpuu10g937s",
+   "wt": "wt0uf81sir4wi",
    "matStamp": "11ae0598"
   },
   "Island drawers": {
@@ -5088,7 +5088,7 @@
    "rot": 0
   }
  },
- "geomVersion": 4,
+ "geomVersion": 5,
  "survey": {
   "walls": [
    {
@@ -5150,21 +5150,21 @@
        "fridge": "fridge178"
       },
       "up": null,
-      "id": "h72lrml9356"
+      "id": "068azo9r4vu"
      },
      {
       "type": "t_oven",
       "w": 600,
       "opts": {},
       "up": null,
-      "id": "ez52ds19356"
+      "id": "kmvf70tr4vu"
      },
      {
       "type": "t_pull",
       "w": 450,
       "opts": {},
       "up": null,
-      "id": "4n88nh49356"
+      "id": "165kny6r4vu"
      },
      {
       "type": "n_dw",
@@ -5178,7 +5178,7 @@
         "h": 720
        }
       },
-      "id": "8o1ac8e9356"
+      "id": "t460i7tr4vu"
      },
      {
       "type": "b_sink",
@@ -5192,7 +5192,7 @@
         "h": 720
        }
       },
-      "id": "1y4o0ar9356"
+      "id": "jlrbscjr4vu"
      },
      {
       "type": "b_drawers",
@@ -5206,7 +5206,7 @@
         "h": 720
        }
       },
-      "id": "x6e7xb79356"
+      "id": "lc4fbfmr4vu"
      },
      {
       "type": "b_hobdr",
@@ -5221,7 +5221,7 @@
         "hood": "hood_chim90"
        }
       },
-      "id": "epsbdnf9356"
+      "id": "r1iqklmr4vu"
      },
      {
       "type": "c_l",
@@ -5235,7 +5235,7 @@
         "h": 720
        }
       },
-      "id": "oxugcl69356"
+      "id": "ia65r0tr4vu"
      }
     ]
    },
@@ -5253,7 +5253,7 @@
         "h": 720
        }
       },
-      "id": "o4i4f8g9356"
+      "id": "0axww6gr4vu"
      },
      {
       "type": "b_drdoor",
@@ -5265,7 +5265,7 @@
         "h": 720
        }
       },
-      "id": "p8hpakx9356"
+      "id": "3m3skv0r4vu"
      },
      {
       "type": "b_open",
@@ -5277,14 +5277,14 @@
         "h": 720
        }
       },
-      "id": "liazueu9356"
+      "id": "lawlejur4vu"
      },
      {
       "type": "t_pantry",
       "w": 600,
       "opts": {},
       "up": null,
-      "id": "bvkie2r9356"
+      "id": "jid79pmr4vu"
      }
     ]
    },
@@ -5320,12 +5320,12 @@
    "Open wall unit 2.2 ↑",
    "Wall unit with doors 2.3 ↑"
   ],
-  "sig": "[{\"workH\":900,\"bodyH\":720,\"wallBottom\":1450,\"wallH\":720,\"tallH\":2300,\"depthBase\":600,\"depthWall\":320,\"handles\":\"gola\",\"topT\":38,\"legs\":0,\"depthTall\":600},[[\"w1\",5850,90,[{\"type\":\"t_fridge\",\"w\":600,\"opts\":{\"fridge\":\"fridge178\"},\"up\":null,\"id\":\"h72lrml9356\"},{\"type\":\"t_oven\",\"w\":600,\"opts\":{},\"up\":null,\"id\":\"ez52ds19356\"},{\"type\":\"t_pull\",\"w\":450,\"opts\":{},\"up\":null,\"id\":\"4n88nh49356\"},{\"type\":\"n_dw\",\"w\":600,\"opts\":{\"appl\":\"dw60_total\"},\"up\":{\"type\":\"w_door\",\"opts\":{\"h\":720}},\"id\":\"8o1ac8e9356\"},{\"type\":\"b_sink\",\"w\":1000,\"opts\":{\"sink\":\"sink15\"},\"up\":{\"type\":\"w_glass\",\"opts\":{\"h\":720}},\"id\":\"1y4o0ar9356\"},{\"type\":\"b_drawers\",\"w\":800,\"opts\":{\"n\":3},\"up\":{\"type\":\"w_door\",\"opts\":{\"h\":720}},\"id\":\"x6e7xb79356\"},{\"type\":\"b_hobdr\",\"w\":900,\"opts\":{\"hob\":\"hob_ind90\",\"n\":3},\"up\":{\"type\":\"w_hoodspace\",\"opts\":{\"hood\":\"hood_chim90\"}},\"id\":\"epsbdnf9356\"},{\"type\":\"c_l\",\"w\":900,\"opts\":{\"mech\":\"carousel\"},\"up\":{\"type\":\"w_corner\",\"opts\":{\"h\":720}},\"id\":\"oxugcl69356\"}]],[\"w2\",4170,90,[{\"type\":\"b_drawers\",\"w\":800,\"opts\":{\"n\":3},\"up\":{\"type\":\"w_door\",\"opts\":{\"h\":720}},\"id\":\"o4i4f8g9356\"},{\"type\":\"b_drdoor\",\"w\":800,\"opts\":{},\"up\":{\"type\":\"w_open\",\"opts\":{\"h\":720}},\"id\":\"p8hpakx9356\"},{\"type\":\"b_open\",\"w\":450,\"opts\":{},\"up\":{\"type\":\"w_door\",\"opts\":{\"h\":720}},\"id\":\"liazueu9356\"},{\"type\":\"t_pantry\",\"w\":600,\"opts\":{},\"up\":null,\"id\":\"bvkie2r9356\"}]],[\"w3\",5850,90,[]],[\"w4\",4170,90,[]]],\"mitre\",\"blat_ceram_20\",[],\"egger_u899_st9_18\",\"egger_f187_st9_18\"]",
+  "sig": "[{\"workH\":900,\"bodyH\":720,\"wallBottom\":1450,\"wallH\":720,\"tallH\":2300,\"depthBase\":600,\"depthWall\":320,\"handles\":\"gola\",\"topT\":38,\"legs\":0,\"depthTall\":600},[[\"w1\",5850,90,[{\"type\":\"t_fridge\",\"w\":600,\"opts\":{\"fridge\":\"fridge178\"},\"up\":null,\"id\":\"068azo9r4vu\"},{\"type\":\"t_oven\",\"w\":600,\"opts\":{},\"up\":null,\"id\":\"kmvf70tr4vu\"},{\"type\":\"t_pull\",\"w\":450,\"opts\":{},\"up\":null,\"id\":\"165kny6r4vu\"},{\"type\":\"n_dw\",\"w\":600,\"opts\":{\"appl\":\"dw60_total\"},\"up\":{\"type\":\"w_door\",\"opts\":{\"h\":720}},\"id\":\"t460i7tr4vu\"},{\"type\":\"b_sink\",\"w\":1000,\"opts\":{\"sink\":\"sink15\"},\"up\":{\"type\":\"w_glass\",\"opts\":{\"h\":720}},\"id\":\"jlrbscjr4vu\"},{\"type\":\"b_drawers\",\"w\":800,\"opts\":{\"n\":3},\"up\":{\"type\":\"w_door\",\"opts\":{\"h\":720}},\"id\":\"lc4fbfmr4vu\"},{\"type\":\"b_hobdr\",\"w\":900,\"opts\":{\"hob\":\"hob_ind90\",\"n\":3},\"up\":{\"type\":\"w_hoodspace\",\"opts\":{\"hood\":\"hood_chim90\"}},\"id\":\"r1iqklmr4vu\"},{\"type\":\"c_l\",\"w\":900,\"opts\":{\"mech\":\"carousel\"},\"up\":{\"type\":\"w_corner\",\"opts\":{\"h\":720}},\"id\":\"ia65r0tr4vu\"}]],[\"w2\",4170,90,[{\"type\":\"b_drawers\",\"w\":800,\"opts\":{\"n\":3},\"up\":{\"type\":\"w_door\",\"opts\":{\"h\":720}},\"id\":\"0axww6gr4vu\"},{\"type\":\"b_drdoor\",\"w\":800,\"opts\":{},\"up\":{\"type\":\"w_open\",\"opts\":{\"h\":720}},\"id\":\"3m3skv0r4vu\"},{\"type\":\"b_open\",\"w\":450,\"opts\":{},\"up\":{\"type\":\"w_door\",\"opts\":{\"h\":720}},\"id\":\"lawlejur4vu\"},{\"type\":\"t_pantry\",\"w\":600,\"opts\":{},\"up\":null,\"id\":\"jid79pmr4vu\"}]],[\"w3\",5850,90,[]],[\"w4\",4170,90,[]]],\"mitre\",\"blat_ceram_20\",[],\"egger_u899_st9_18\",\"egger_f187_st9_18\"]",
   "err": null
  },
  "worktops": [
   {
-   "id": "wtmpuu10g937s",
+   "id": "wt0uf81sir4wi",
    "name": "Kitchen worktop 1",
    "mods": [
     "Dishwasher niche 1.4",

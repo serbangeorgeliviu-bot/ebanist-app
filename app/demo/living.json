@@ -863,7 +863,7 @@
    "modulo": "C4 Console drawers",
    "elemento": "Retro cassetto",
    "lung": 926,
-   "larg": 150,
+   "larg": 148,
    "pz": 3,
    "bordo": "1L",
    "role": "cassetto_fianco",
@@ -2436,7 +2436,7 @@
    "rot": 0
   }
  },
- "geomVersion": 4,
+ "geomVersion": 5,
  "survey": {
   "walls": [
    {

@@ -14,6 +14,7 @@ Cote și găuri:
 - **Rafturi, Minifix, diblu, mâner:** suporturile raftului stau la aceeași înălțime; adâncimea carcasei Minifix urmează grosimea plăcii; o gaură fără loc nu se mai dă, se spune.
 - **Fișa piesei (A4):** muchia cu cant e desenată la locul ei; colțurile în L și pantele au cotele reale; ce nu încape în tabel apare ca „+N”, nu dispare.
 - **Sertare din lemn:** avertisment când laterala e mai groasă decât admite glisiera Blum (16 mm la TANDEM și MOVENTO, 19 mm la TANDEM 19). Cota nu se schimbă.
+- **Corp din placă de 25 mm cu sertare din lemn pe glisiere ascunse:** caseta ar ieși mai lată decât golul. Sertarul nu mai apare în distinctă, iar aplicația spune de ce; merg un sistem cu laterale metalice sau glisiere laterale.
 
 Calcule:
 - Îmbinările din deviz, comandă și montaj sunt cele găurite, nu 4 pe piesă.
