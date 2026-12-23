@@ -6,14 +6,17 @@
   "operations": 664,
   "sheets": 102,
   "hwLines": 47,
-  "hwQty": 165,
+  "hwQty": 197,
   "hwFree": 0,
-  "netto": 4088.45,
-  "buildWarn": {},
+  "netto": 4102.41,
+  "buildWarn": {
+   "drawWarn:wDrawMoreSideTh": 1
+  },
   "auditBlocking": 0,
-  "auditWarn": 2,
+  "auditWarn": 3,
   "opsWarn": {
-   "opsOpenNoDrill": 2
+   "opsOpenNoDrill": 2,
+   "opsBothSides": 1
   },
   "hwTypes": {
    "minifix": 88,
@@ -27,7 +30,7 @@
    "guida": 18
   },
   "roomMods": 8,
-  "cutHash": "f6bcd86023edef61"
+  "cutHash": "2f169572e16e83ec"
  },
  "living": {
   "bodies": 16,
@@ -38,7 +41,7 @@
   "hwLines": 46,
   "hwQty": 255,
   "hwFree": 0,
-  "netto": 4387.15,
+  "netto": 4385.46,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 7,
@@ -59,7 +62,7 @@
    "leddim": 2
   },
   "roomMods": 16,
-  "cutHash": "d9e4dacfe2ca205d"
+  "cutHash": "8327a4483b34017b"
  },
  "sufragerie": {
   "bodies": 11,
@@ -68,9 +71,9 @@
   "operations": 524,
   "sheets": 85,
   "hwLines": 46,
-  "hwQty": 134.68,
+  "hwQty": 126.68,
   "hwFree": 0,
-  "netto": 2958.99,
+  "netto": 2943.24,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 3,
@@ -89,7 +92,7 @@
    "ledh": 5
   },
   "roomMods": 11,
-  "cutHash": "a5cc650ac14213f3"
+  "cutHash": "0ab2e699887b9b8f"
  },
  "bucatarie": {
   "bodies": 12,
@@ -100,7 +103,7 @@
   "hwLines": 46,
   "hwQty": 296,
   "hwFree": 0,
-  "netto": 5840.73,
+  "netto": 5840.17,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 3,
@@ -118,7 +121,7 @@
    "pushdunit": 6
   },
   "roomMods": 12,
-  "cutHash": "afb12c1b0b363684"
+  "cutHash": "b2e6922490166b1d"
  },
  "spalatorie": {
   "bodies": 7,
@@ -129,7 +132,7 @@
   "hwLines": 46,
   "hwQty": 163,
   "hwFree": 0,
-  "netto": 2875.6,
+  "netto": 2875.05,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 3,
@@ -148,7 +151,7 @@
    "leddim": 1
   },
   "roomMods": 7,
-  "cutHash": "c1fdca7b4f0da59f"
+  "cutHash": "aee21d9dca2e19d4"
  },
  "birou": {
   "bodies": 6,
@@ -157,9 +160,9 @@
   "operations": 672,
   "sheets": 77,
   "hwLines": 47,
-  "hwQty": 207,
+  "hwQty": 225,
   "hwFree": 0,
-  "netto": 3598.84,
+  "netto": 3606.58,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 3,
@@ -189,7 +192,7 @@
   "hwLines": 46,
   "hwQty": 178,
   "hwFree": 0,
-  "netto": 4906,
+  "netto": 4905.42,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 6,
@@ -208,7 +211,7 @@
    "reggipiano": 24
   },
   "roomMods": 9,
-  "cutHash": "9ca7096bb344bad8"
+  "cutHash": "fc1908cc64e64db9"
  },
  "dormitor": {
   "bodies": 8,
@@ -219,7 +222,7 @@
   "hwLines": 46,
   "hwQty": 261.2,
   "hwFree": 0,
-  "netto": 3696.56,
+  "netto": 3693.99,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 0,
@@ -245,7 +248,7 @@
   "hwLines": 46,
   "hwQty": 282,
   "hwFree": 0,
-  "netto": 5312.78,
+  "netto": 5312.46,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 4,
@@ -264,7 +267,7 @@
    "pushdunit": 6
   },
   "roomMods": 10,
-  "cutHash": "fb3a7c65534dfabd"
+  "cutHash": "a32cd5bfd1083d66"
  },
  "baie": {
   "bodies": 7,
@@ -275,7 +278,7 @@
   "hwLines": 46,
   "hwQty": 151,
   "hwFree": 0,
-  "netto": 2012.74,
+  "netto": 2011.99,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 3,
@@ -293,7 +296,7 @@
    "reggipiano": 16
   },
   "roomMods": 7,
-  "cutHash": "7b5e7fad63166793"
+  "cutHash": "2ebc4250542fa0fc"
  },
  "oaspeti": {
   "bodies": 5,
@@ -302,9 +305,9 @@
   "operations": 412,
   "sheets": 44,
   "hwLines": 47,
-  "hwQty": 197,
+  "hwQty": 208,
   "hwFree": 0,
-  "netto": 2620.16,
+  "netto": 2625.44,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 0,
@@ -328,7 +331,7 @@
   "hwLines": 46,
   "hwQty": 105,
   "hwFree": 0,
-  "netto": 1594.17,
+  "netto": 1593.23,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 2,
