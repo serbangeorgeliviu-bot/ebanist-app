@@ -70,7 +70,7 @@ function units(p) { return EBSite.units(p, (typeof isAccPiece === "function") ? 
 function save(p, s) { p.site = s; persist(); render(); }
 function photoCount(p) { return ((p.survey && p.survey.photos) || []).filter(function (x) { return x.kind === "site"; }).length; }
 function ck(i) { return (typeof t === "function" && t("mk" + i) !== "mk" + i) ? t("mk" + i) : "#" + i; }
-function dateStr(ts) { try { return new Date(ts).toISOString().slice(0, 10); } catch (e) { return ""; } }
+function dateStr(ts) { return typeof docDate === "function" ? docDate(ts) : String(ts || "").slice(0, 10); }
 
 var page = "home", pad = { drawn: false, last: null };
 

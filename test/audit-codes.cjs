@@ -56,7 +56,7 @@ const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURICom
         const L = print();
         if (L.length !== rows.length) bad("A etichete≠bucăți", tag, L.length + "/" + rows.length);
         /* CSV-ul de tăiere = distinta, rând cu rând */
-        { const c = buildCsv(p).split("\r\n").slice(1).filter(Boolean).map(z => z.split(";")), k2 = z => z.map(String).join("|"), A = c.map(z => k2(z.slice(0, 5))).sort(), B = p.pieces.map(z => k2([z.modulo, z.elemento, z.lung, z.larg, z.pz])).sort(); if (A.join() !== B.join()) bad("L CSV ≠ distintă", tag, A.filter(z => !B.includes(z)).slice(0, 2) + " / " + B.filter(z => !A.includes(z)).slice(0, 2)); }
+        { const c = buildCsv(p).split("\r\n").slice(1).filter(Boolean).map(z => z.split(";")), k2 = z => z.map(String).join("|"), A = c.map(z => k2(z.slice(0, 5))).sort(), B = p.pieces.map(z => k2([z.modulo, elName(z.elemento), z.lung, z.larg, z.pz])).sort(); if (A.join() !== B.join()) bad("L CSV ≠ distintă", tag, A.filter(z => !B.includes(z)).slice(0, 2) + " / " + B.filter(z => !A.includes(z)).slice(0, 2)); }
         /* numărul de balamale din deviz = câte se găuresc */
         { const cups = whole.reduce((a, q) => a + q.operations.filter(o => /tazza cerniera/.test(o.note || "")).length, 0), hw = Math.round(Object.values(computeHardware(p, state.settings, true).mods).reduce((a, m) => a + (m.hwCern || 0), 0)); if (cups && cups !== hw) bad("N balamale: deviz ≠ găuri", tag, `${hw} în deviz, ${cups} găurite ${cs}`); }
         const used = new Map(); out.pieces += phys.length;

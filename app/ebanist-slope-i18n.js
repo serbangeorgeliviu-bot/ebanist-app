@@ -2,7 +2,7 @@
 var SLOPE_I18N = {
  "it": {
   "slBtn": "Pendenze e sottoscala",
-  "slTitle": "Pendenze (sottoscala, mansarda)",
+  "slopeTitle": "Pendenze (sottoscala, mansarda)",
   "slSub": "Misura le due altezze, il calcolatore dà angolo e altezze lungo la pendenza. «Applica» le porta nel Costruttore: i pezzi li calcola il motore, come sempre.",
   "slAxis": "Direzione della pendenza",
   "slAxisX": "Sulla larghezza (sinistra → destra)",
@@ -26,7 +26,7 @@ var SLOPE_I18N = {
  },
  "ro": {
   "slBtn": "Pante și sub scară",
-  "slTitle": "Pante (sub scară, mansardă)",
+  "slopeTitle": "Pante (sub scară, mansardă)",
   "slSub": "Măsori cele două înălțimi, calculatorul dă unghiul și înălțimile pe lungimea pantei. «Aplică» le duce în Constructor: piesele le calculează motorul, ca întotdeauna.",
   "slAxis": "Direcția pantei",
   "slAxisX": "Pe lățime (stânga → dreapta)",
@@ -50,7 +50,7 @@ var SLOPE_I18N = {
  },
  "en": {
   "slBtn": "Slopes and under-stair",
-  "slTitle": "Slopes (under stairs, attic)",
+  "slopeTitle": "Slopes (under stairs, attic)",
   "slSub": "Measure the two heights; the calculator gives the angle and the heights along the slope. «Apply» sends them to the Builder: the engine still calculates the parts.",
   "slAxis": "Slope direction",
   "slAxisX": "Across the width (left → right)",
@@ -74,7 +74,7 @@ var SLOPE_I18N = {
  },
  "fr": {
   "slBtn": "Pentes et sous-escalier",
-  "slTitle": "Pentes (sous escalier, combles)",
+  "slopeTitle": "Pentes (sous escalier, combles)",
   "slSub": "Mesurez les deux hauteurs ; le calculateur donne l'angle et les hauteurs le long de la pente. «Appliquer» les envoie au Constructeur : le moteur calcule toujours les pièces.",
   "slAxis": "Sens de la pente",
   "slAxisX": "Sur la largeur (gauche → droite)",
@@ -98,7 +98,7 @@ var SLOPE_I18N = {
  },
  "de": {
   "slBtn": "Schrägen und Unter-der-Treppe",
-  "slTitle": "Schrägen (unter der Treppe, Dachboden)",
+  "slopeTitle": "Schrägen (unter der Treppe, Dachboden)",
   "slSub": "Beide Höhen messen; der Rechner liefert Winkel und Höhen entlang der Schräge. «Übernehmen» schickt sie in den Konstruktor: die Teile berechnet weiterhin die Engine.",
   "slAxis": "Richtung der Schräge",
   "slAxisX": "Über die Breite (links → rechts)",
@@ -122,7 +122,7 @@ var SLOPE_I18N = {
  },
  "pl": {
   "slBtn": "Skosy i pod schodami",
-  "slTitle": "Skosy (pod schodami, poddasze)",
+  "slopeTitle": "Skosy (pod schodami, poddasze)",
   "slSub": "Zmierz dwie wysokości; kalkulator poda kąt i wysokości wzdłuż skosu. «Zastosuj» przenosi je do Konstruktora: formatki nadal liczy silnik.",
   "slAxis": "Kierunek skosu",
   "slAxisX": "Na szerokości (lewo → prawo)",
@@ -146,7 +146,7 @@ var SLOPE_I18N = {
  },
  "es": {
   "slBtn": "Pendientes y bajo escalera",
-  "slTitle": "Pendientes (bajo escalera, buhardilla)",
+  "slopeTitle": "Pendientes (bajo escalera, buhardilla)",
   "slSub": "Mide las dos alturas; la calculadora da el ángulo y las alturas a lo largo de la pendiente. «Aplicar» las lleva al Constructor: el motor sigue calculando las piezas.",
   "slAxis": "Dirección de la pendiente",
   "slAxisX": "En el ancho (izquierda → derecha)",

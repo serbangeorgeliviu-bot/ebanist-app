@@ -255,7 +255,9 @@ function grainKind(hex) {
 }
 function grainApply(kind, m) {
   if (!GRAIN[kind]) {
-    const t = new THREE.TextureLoader().load("img/grain/" + kind + ".jpg", () => { R.need = true; kick(); });
+    const t = new THREE.TextureLoader().load("img/grain/" + kind + ".jpg", () => { t.dispose(); t.needsUpdate = true; R.need = true; kick(); });
+    /* până se descarcă fibra: media fibrei (232), nu negru (o fișă de montaj tipărită prima dată ieșea cu corpul negru) */
+    const ph = document.createElement("canvas"); ph.width = ph.height = 1; const pg = ph.getContext("2d"); pg.fillStyle = "rgb(232,232,232)"; pg.fillRect(0, 0, 1, 1); t.image = ph; t.needsUpdate = true;
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.anisotropy = ANISO;
     GRAIN[kind] = t;
   }

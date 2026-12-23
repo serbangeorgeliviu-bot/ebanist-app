@@ -147,10 +147,12 @@
   }
 
   /* CSV pentru debitare: un rând pe piesă */
-  function csv(parts, sep) {
-    sep = sep || ";";
-    var rows = [["tip", "lungime", "latime", "buc", "cant", "material"].join(sep)];
-    parts.forEach(function (p) { rows.push([p.k, r1(p.lung), r1(p.larg), p.pz, p.bordo, p.mat || ""].join(sep)); });
+  /* `lab` = {head:[6 titluri], kind:fn(k), mat:fn(m)} în limba aleasă; fără el, coloanele tehnice de dinainte */
+  function csv(parts, sep, lab) {
+    sep = sep || ";"; lab = lab || {};
+    var kn = lab.kind || String, mn = lab.mat || String;
+    var rows = [(lab.head || ["tip", "lungime", "latime", "buc", "cant", "material"]).join(sep)];
+    parts.forEach(function (p) { rows.push([kn(p.k), r1(p.lung), r1(p.larg), p.pz, p.bordo, p.mat ? mn(p.mat) : ""].join(sep)); });
     return rows.join("\n");
   }
 
