@@ -16135,6 +16135,7 @@ function generateInto(p,cfg){
   }
   p.pieces=p.pieces.filter(q=>!own(q)).concat(rows);
   p.configs=p.configs||{}; p.configs[cfg.name]=Object.assign({},cfg,{matStamp:stamp});
+  if(p.geomVersion&&p.geomVersion<6&&feetN(cfg.L)>4) p.configs[cfg.name].feetOk=1;   // corp generat acum într-un proiect vechi: regula de azi (plinthFeet)
   return {pieces,rows};
 }
 $("btnGenerate").addEventListener("click",()=>{
@@ -20157,10 +20158,11 @@ function connRatio(cfg){
   if(_connC.size>200) _connC.clear();
   _connC.set(key,r); return r;
 }
-/* picioarele din spatele soclului: nu sunt rând în distinctă, se numără aici. Un proiect vechi rămâne la 4 până acceptă recalcularea (D-39). */
+/* picioarele din spatele soclului: nu sunt rând în distinctă, se numără aici. Corpurile unui proiect vechi rămân la 4 până la
+   recalculare (D-39); unul generat acum (`feetOk`) are regula de azi, ca în 3D. */
 function plinthFeet(p,mod,now){
-  if(!now&&p.geomVersion&&p.geomVersion<6) return 4;
   const C=p.configs||{}, c=C[mod]||C[(mod||"").replace(/ [AB]$/,"")];
+  if(!now&&p.geomVersion&&p.geomVersion<6&&!(c&&c.feetOk)) return 4;
   if(!c||(c.type&&c.type!=="standard"&&c.type!=="angolare")) return 4;
   return feetN(!C[mod]&&/ B$/.test(mod)?c.L2:c.L);
 }

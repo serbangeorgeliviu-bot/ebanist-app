@@ -938,7 +938,7 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
 
     const d = await mp.evaluate(() => geomDiff(proj())
       .map(r => r.elemento + ": " + r.vecchio.lung + "×" + r.vecchio.larg + " → " + r.nuovo.lung + "×" + r.nuovo.larg));
-    ok("la differenza elenca SOLO le righe cambiate", d.length === 4, d.length + " righe su 6");
+    ok("la differenza elenca SOLO le righe cambiate (e i piedini dietro lo zoccolo, 4 → 6, D-284)", d.length === 5 && d.filter(x => /^Piedino regolabile/.test(x)).length === 1, d.length + " righe");
     ok("l'anta non cambia e non compare", !d.some(x => /^Anta/.test(x)));
 
     await mp.evaluate(() => geomDiffSheet());
@@ -7276,9 +7276,9 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       state.legsOk = 1; p.pieces = []; p.configs = {};
       return o;
     });
-    ok("Picioare: fără `legs` corpul e cel de dinainte (fără clipsuri, fără picioare 3D, 4 picioare în deviz)", r.sansLegs && r.soc0 === 0 && r.feet0 === 0 && r.pied0 === 4, JSON.stringify(r));
-    ok("Picioare: cu `legs` patru cilindri ø50 în 3D, în spatele soclului", r.legs && r.feet === 4 && r.round && r.behind, JSON.stringify(r));
-    ok("Picioare: distinta pieselor rămâne identică; picioarele din deviz tot 4", r.sameRows && r.pied1 === 4, JSON.stringify(r));
+    ok("Picioare: fără `legs` corpul e cel de dinainte (fără clipsuri, fără picioare 3D, 6 picioare în deviz la 1200 mm)", r.sansLegs && r.soc0 === 0 && r.feet0 === 0 && r.pied0 === 6, JSON.stringify(r));
+    ok("Picioare: cu `legs` șase cilindri ø50 în 3D la 1200 mm, în spatele soclului", r.legs && r.feet === 6 && r.round && r.behind, JSON.stringify(r));
+    ok("Picioare: distinta pieselor rămâne identică; picioarele din deviz tot 6, ca în 3D", r.sameRows && r.pied1 === 6, JSON.stringify(r));
     ok("Picioare: clipsurile soclului în deviz după regula fâșiei (lungime/600 + 1) și în fișa de montaj", r.soc1 === r.socExp && r.soc1 >= 2 && r.mont, JSON.stringify(r));
     ok("Picioare: fără erori JS", lerr.length === 0, lerr.join(" | ").slice(0, 200));
     await lctx.close();
@@ -8069,16 +8069,17 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       const pans = plan();
       o.t10 = pans.length > 0 && pans.every(b => b.trim.x === 10 && b.trim.y === 10 && b.rects.every(q => q.x >= 10 && q.y >= 10 && q.x + q.w <= b.L - 10 && q.y + q.h <= b.W - 10));
       setView("nest"); renderNest();
-      o.txt = document.querySelectorAll("#nestBody .trimln").length === pans.length && document.querySelectorAll("#nestBody .trimz").length === pans.length;
+      o.txt = document.querySelectorAll("#nestOut .trimln").length === pans.length && document.querySelectorAll("#nestOut .trimz").length === pans.length;
       const c0 = pans[0].cuts[0]; o.cut = cutAt(c0, pans[0], state.settings.kerf) === Math.round(c0.at - state.settings.kerf - 10);
       const doc = atDocSaw(p); o.doc = doc.includes(esc(t("trimDo").replace("{n}", "10"))) && !/undefined|NaN/.test(doc);
       /* piesa cât placa: rămâne în plan, cu avertisment */
       p.pieces.push({ ...p.pieces.find(x => x.elemento === "Fianco"), id: uid(), modulo: "X", elemento: "Pannello", lung: 2795, larg: 500, pz: 1, man: 1 });
       const w1 = atDocSaw(p); o.full = w1.includes(esc(t("trimNoL").replace("{n}", "10"))) && !w1.includes(tat("docSawOver"));
       /* proiect vechi: 4 picioare la soclu până acceptă, iar diferența se vede */
-      p = mk(5); generateInto(p, { ...PRESETS.base, name: "Vechi", L: 1200, support: "zoccolo", plinth: 100 }); p.geomVersion = 5;
+      p = mk(6); generateInto(p, { ...PRESETS.base, name: "Vechi", L: 1200, support: "zoccolo", plinth: 100 }); p.geomVersion = 5;
       o.old = plinthFeet(p, "Vechi"); const d = geomDiff(p);
       o.diff = d.length === 1 && d[0].vecchio.pz === 4 && d[0].nuovo.pz === 6;
+      generateInto(p, { ...PRESETS.base, name: "Nou", L: 1200, support: "zoccolo", plinth: 100 }); o.mix = plinthFeet(p, "Nou") === 6 && plinthFeet(p, "Vechi") === 4 && geomDiff(p).length === 1;
       p.geomVersion = GEOM_VERSION; o.acc = plinthFeet(p, "Vechi") === 6 && geomDiff(p).length === 0;
       o.i18n = ["en", "ro", "it", "fr", "de", "pl", "es"].every(l => ["fTrim", "trimHint", "trimDo", "trimNoL", "trimNoW", "trimNoLW"].every(k => I18N[l][k]));
       state.projects = keepP; state.activeId = keepA; state.lang = keepL; state.settings = JSON.parse(keepS); PRO = keepPro; persist(); render();
@@ -8089,7 +8090,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Planul de tăiere lasă 10 mm liberi pe fiecare latură; cu 0, planul e pe placa întreagă", r.t0 && r.t10);
     ok("Rost și PDF: îndreptarea e scrisă și desenată, cotele pornesc de la marginea îndreptată", r.txt && r.cut && r.doc, JSON.stringify(r));
     ok("O piesă de 2795 mm rămâne în plan, cu avertisment, nu dispare", r.full);
-    ok("Proiect vechi: 4 picioare până la acceptare, iar diferența 4 → 6 e arătată", r.old === 4 && r.diff && r.acc, JSON.stringify(r));
+    ok("Proiect vechi: 4 picioare până la acceptare, iar diferența 4 → 6 e arătată", r.old === 4 && r.diff && r.mix && r.acc, JSON.stringify(r));
     ok("Textele îndreptării sunt în toate cele 7 limbi", r.i18n);
   }
 
