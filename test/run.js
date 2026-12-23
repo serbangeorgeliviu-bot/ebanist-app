@@ -1617,6 +1617,20 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
     const r = await sp.evaluate(() => ({ pro: isPro(), kind: LIC && LIC.kind, key: LIC && LIC.key, email: LIC && LIC.email, url: location.search }));
     ok("al ritorno da Stripe il Pro si attiva da solo", r.pro && r.kind === "stripe" && r.key === "sub_1AbCdEfGhIjKlMn", JSON.stringify(r));
     ok("e l'indirizzo viene ripulito", r.url === "", r.url);
+    /* D-283: mulțumirea după plată, o singură dată */
+    await sp.waitForFunction(() => { const o = document.getElementById("dlgOverlay"); return o && o.classList.contains("on") && o.querySelector(".thx-sign"); }, null, { timeout: 15000 }).catch(() => {});
+    const thx = await sp.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), ov = document.getElementById("dlgOverlay"), on = () => !!ov && ov.classList.contains("on");
+      const o = { apare: on() && ov.textContent.includes(EBThanks.ui(state.lang).lead) };
+      if (o.apare) document.getElementById("dlgNo").click(); await w(200);
+      o.noutati = document.getElementById("shNews").classList.contains("on"); closeSheets();
+      await thxCheck(0); o.odata = !on();
+      licWrite(Object.assign({}, LIC, { expiresAt: new Date(Date.parse(LIC.expiresAt) + 30 * 864e5).toISOString() }));
+      await thxCheck(0); o.reinnoire = !on() && document.getElementById("toast").textContent === EBThanks.ui(state.lang).again;
+      return o;
+    });
+    ok("după plată apare mulțumirea, cu «Noutăți» care se deschide", thx.apare && thx.noutati, JSON.stringify(thx));
+    ok("mulțumirea nu se repetă, iar la reînnoire e numai un mesaj scurt", thx.odata && thx.reinnoire, JSON.stringify(thx));
     ok("all'API va solo l'id della sessione", calls.length >= 1 && calls[0].session === "cs_test_pagata12345" && Object.keys(calls[0]).length === 1, JSON.stringify(calls[0]));
     const s2 = await sp.evaluate(async () => {
       closeSheets(); openSheet("shSettings"); renderProSettings();

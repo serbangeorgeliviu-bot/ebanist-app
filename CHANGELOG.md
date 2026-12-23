@@ -3,6 +3,14 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.189.0 — 23 decembrie 2026
+
+**Mulțumirea pentru cine plătește (D-283).** Până acum, după plată apărea numai „Pro activ ✓”, două secunde.
+- La activarea Pro (web și Google Play) se deschide o dată un mesaj de la George: mulțumire, ce poți face acum, adresa la care îi scrii. În cele 7 limbi.
+- Cine are deja Pro plătit îl vede o dată, la următoarea deschidere.
+- La reînnoire (abonament nou sau dată mutată) apare un mesaj scurt, fără fereastră.
+- Codurile Pro oferite gratuit nu primesc mesajul.
+
 ## 5.188.0 — 23 decembrie 2026
 
 **Audit complet pe șase zone: găuri, cote, calcule, feronerie, interfață, documente (D-282).** Fiecare zonă a fost verificată separat, apoi toate împreună, cu simulări care refac corpul din distinctă și potrivesc găurile pereche.

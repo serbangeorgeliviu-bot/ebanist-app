@@ -915,6 +915,12 @@ hr.sep{border:none;border-top:1px solid var(--line);margin:16px 0}
 .dlg p{line-height:1.5}
 .dlg-row{display:flex;gap:8px;margin-top:18px}
 .dlg-row .btn{flex:1}
+.thx-lead{font-size:16px;font-weight:600;margin-bottom:8px}
+.thx-now{font-weight:600;margin-top:12px}
+.thx-list{list-style:none;padding:0;margin:6px 0 12px}
+.thx-list li{position:relative;padding:3px 0 3px 24px;line-height:1.45}
+.thx-list li::before{content:"✓";position:absolute;left:3px;color:var(--grn);font-weight:700}
+.thx-sign{margin-top:12px;font-style:italic}
 .pro-feats{list-style:none;padding:0;margin:0}
 .pro-feats li{position:relative;padding:7px 0 7px 26px;line-height:1.4;border-bottom:1px solid var(--line)}
 .pro-feats li:last-child{border-bottom:0}
@@ -3989,6 +3995,7 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-contour.js"></script>
 <script src="./ebanist-help.js"></script>
 <script src="./ebanist-whatsnew.js"></script>
+<script src="./ebanist-thanks.js"></script>
 <!-- Order Rail. Cale absolută: aceleași fișiere le încarcă și pagina de
      inbox și cea de comandă, care nu stau în /app/. Slug-ul se citește
      sincron — de el depinde dacă prima tipărire pune filigran. -->
@@ -6553,6 +6560,26 @@ function licWrite(lic){
   try{ EBStore.set("license",lic||null).catch(()=>{}); }catch(e){}
   refreshPro();
   licTokCheck();
+  thxSoon(1500);
+}
+/* D-283: mulțumirea pentru cine plătește (textele și regula: ebanist-thanks.js). Un singur loc pentru toate căile de activare
+   (Stripe, cod, cont, Play), chemat din licWrite, plus o dată la pornire, pentru cine plătea deja. Nu acoperă nimic: dacă e o foaie
+   sau un dialog deschis, mai așteaptă; dacă nu prinde momentul, rămâne pentru deschiderea următoare. */
+let thxT=0,thxOn=false;
+function thxSoon(ms,left){
+  if(!thxOn) return;                    // înainte de sfârșitul pornirii, limba și licența nu sunt încă așezate
+  clearTimeout(thxT); thxT=setTimeout(()=>thxCheck(left==null?20:left),ms);
+}
+async function thxCheck(left){
+  const T=window.EBThanks; if(!T||atelierMode()) return;
+  const lic=LIC, why=T.due(lic,T.load(),PRO); if(!why) return;
+  if(document.hidden||$("splash")||document.querySelector(".sheet.on,.dlg-ov.on")){ if(left>0) thxSoon(3000,left-1); return; }
+  T.save(lic);
+  const u=T.ui(state.lang);
+  if(why==="again"){ toast(u.again,5000); return; }
+  RV.paywall=true;                      // în sesiunea asta nu cerem și o recenzie
+  const news=await dialog({title:u.title,html:T.html(state.lang),ok:u.go,cancel:u.news,confirm:true,alt:true});
+  if(news==="alt") newsOpen();
 }
 /* D-248 faza (b): verifică jetonul semnat al licenței și ÎNREGISTREAZĂ rezultatul în lic.tok.
    Nu refuză pe nimeni și nu atinge proFrom(); orice eroare se ignoră. */
@@ -7149,7 +7176,7 @@ themeMeta();
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change",themeMeta);
 
 let currentView="projects";
-function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),2200);}
+function toast(msg,ms){const el=$("toast");el.textContent=msg;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),ms||2200);}
 
 /* ================= DIALOGO UNICO =================
    `alert()` e `confirm()` del browser, dentro una PWA a schermo intero,
@@ -7186,7 +7213,7 @@ function dialog(opt){
     const close=v=>{ ov.classList.remove("on"); document.removeEventListener("keydown",onKey); res(v); };
     const onKey=e=>{ if(e.key==="Escape"){ e.stopPropagation(); close(false); } };
     yes.onclick=()=>close(true);
-    no.onclick=()=>close(false);
+    no.onclick=()=>close(opt.alt?"alt":false);   // alt: al doilea buton face ceva, nu doar renunță
     ov.onclick=e=>{ if(e.target===ov) close(false); };
     document.addEventListener("keydown",onKey);
     ov.classList.add("on");
@@ -25144,6 +25171,7 @@ async function bootDurable(){
   /* Il ricontrollo dell'abbonamento non blocca niente e non parla:
      se non c'e rete, non succede nulla. */
   setTimeout(()=>{ licRecheck(false).catch(()=>{}); },3000);
+  thxOn=true; thxSoon(1500);
 }
 setTimeout(()=>{ bootDurable().catch(()=>{}); },900);
 
@@ -25258,12 +25286,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.188.0"; /* APP_VER-MARKER */
+const APP_VER="5.189.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v398";
+const SW_CACHE="ebanist-v399";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
