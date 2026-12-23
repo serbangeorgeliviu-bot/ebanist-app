@@ -968,8 +968,8 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
   /* ---- Motore locale superato ----
      Dopo un deploy, il service worker puo tenere in vita la copia vecchia per
      giorni: l'utente continua a generare distinte col motore sbagliato senza
-     accorgersene. Qui si finge che il server abbia gia la versione 4 e si
-     verifica che l'esportazione si FERMI, non che avvisi (locale 3, server 4). */
+     accorgersene. Qui si finge che il server abbia gia la versione 6 e si
+     verifica che l'esportazione si FERMI, non che avvisi (locale 5, server 6). */
   head("Motore vecchio in cache — l'esportazione si ferma, non avvisa");
   {
     /* `serviceWorkers: block`: senza, il service worker prende lui la richiesta
@@ -979,19 +979,19 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
     const ctx = await browser.newContext({ viewport: { width: 412, height: 915 },
                                            serviceWorkers: "block" });
     const sp = await ctx.newPage();
-    // il file sul server dice 5; quello caricato in pagina dice 4
+    // il file sul server dice 6; quello caricato in pagina dice 5
     await sp.route(/ebanist-core\.js\?gv=/, route => route.fulfill({
       status: 200, contentType: "text/javascript",
-      body: "var GEOM_VERSION = 5; /* GEOM_VERSION-MARKER */"
+      body: "var GEOM_VERSION = 6; /* GEOM_VERSION-MARKER */"
     }));
     await sp.goto(URL);
     await sp.waitForTimeout(3300);
     await sp.evaluate(() => closeSheets());
     await sp.waitForTimeout(300);
 
-    ok("il motore locale si dichiara alla versione 4", await sp.evaluate(() => GEOM_VERSION) === 4);
+    ok("il motore locale si dichiara alla versione 5", await sp.evaluate(() => GEOM_VERSION) === 5);
     const remote = await sp.evaluate(() => checkGeomVersion());
-    ok("il verificatore vede la 5 sul server", remote === 5, "remote=" + remote);
+    ok("il verificatore vede la 6 sul server", remote === 6, "remote=" + remote);
     ok("la barra rossa compare e non si chiude da sola",
        await sp.evaluate(() => !!document.getElementById("geomStaleBar")));
     ok("l'esportazione e BLOCCATA", await sp.evaluate(() => exportAllowed() === false));
@@ -1008,7 +1008,7 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
     await sp.unroute(/ebanist-core\.js\?gv=/);
     await sp.route(/ebanist-core\.js\?gv=/, route => route.fulfill({
       status: 200, contentType: "text/javascript",
-      body: "var GEOM_VERSION = 4; /* GEOM_VERSION-MARKER */"
+      body: "var GEOM_VERSION = 5; /* GEOM_VERSION-MARKER */"
     }));
     await sp.evaluate(() => checkGeomVersion());
     ok("allineati, la barra sparisce", await sp.evaluate(() => !document.getElementById("geomStaleBar")));

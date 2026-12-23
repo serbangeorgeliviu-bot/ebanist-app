@@ -3,6 +3,33 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.188.0 — 23 decembrie 2026
+
+**Audit complet pe șase zone: găuri, cote, calcule, feronerie, interfață, documente (D-282).** Fiecare zonă a fost verificată separat, apoi toate împreună, cu simulări care refac corpul din distinctă și potrivesc găurile pereche.
+
+Cote și găuri:
+- **Spate aplicat:** fișa lateralei dădea adâncimea întreagă, iar găurile cădeau prea în spate cu grosimea spatelui față de bază. Acum e ca în distinctă.
+- **Despărțitor retras:** glisierele și plăcuțele balamalelor cădeau cu 20 mm decalat față de lateral.
+- **Spatele sertarelor Blum:** TANDEMBOX antaro 69/84/116/199 mm, LEGRABOX C 148 și F 212, după catalogul Blum KA-150.
+- **Rafturi, Minifix, diblu, mâner:** suporturile raftului stau la aceeași înălțime; adâncimea carcasei Minifix urmează grosimea plăcii; o gaură fără loc nu se mai dă, se spune.
+- **Fișa piesei (A4):** muchia cu cant e desenată la locul ei; colțurile în L și pantele au cotele reale; ce nu încape în tabel apare ca „+N”, nu dispare.
+- **Sertare din lemn:** avertisment când laterala e mai groasă decât admite glisiera Blum (16 mm la TANDEM și MOVENTO, 19 mm la TANDEM 19). Cota nu se schimbă.
+
+Calcule:
+- Îmbinările din deviz, comandă și montaj sunt cele găurite, nu 4 pe piesă.
+- Decorul cu direcție e respectat în planul de tăiere și la CNC; același material scris în două limbi e o singură grupă; planul merge și peste 400 de plăci.
+- Un corp duplicat e corp propriu; piesa adăugată de mână, fibra și bifa rămân la regenerare.
+
+Limbă:
+- Toate ecranele, erorile, materialele, feroneria, operațiile, datele, numele de fișiere și CSV-ul ies în limba aleasă. CSV-ul se reimportă identic din orice limbă.
+- Pagina Pro spunea „două luni gratuite” la planul anual; la prețurile de acum sunt peste trei.
+- Traducerile nu au fost citite de vorbitori nativi.
+
+- `GEOM_VERSION` 5: un proiect vechi atins de schimbări arată bara de recalculare; nimic nu se schimbă singur (D-39).
+- Audituri noi: `audit-mates`, `audit-build`, `audit-calc`, `audit-lang` (în `test/`).
+
+---
+
 ## 5.187.0 — 23 decembrie 2026
 
 **Audit: găuri, coduri QR și etichete față de piesa care se taie (D-280).** Un audit nou (`test/audit-codes.cjs`) compară, pe toate tipologiile, distinta, modelul, eticheta, codul QR, CSV-ul și DXF-ul fiecărei piese. A găsit și s-au reparat:

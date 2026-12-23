@@ -16,3 +16,11 @@ test("glisiere laterale: exteriorul = gol − 25 / − 26, deci interiorul mai �
 test("sertarul interior: aceleași glisiere pe aceiași pereți, aceeași casă; numai frontalul lasă joc la ușă", () => {
   const a = run("blum_tandem", { drawerPos: "interno", doors: 1 }); assert.equal(front(a).lung, a.geom.L_int - 42);
 });
+test("laterala sertarului mai groasă decât admite glisiera: se spune, cota rămâne (Blum: 16 mm la seria 42, 19 mm la TANDEM 19)", () => {
+  const H = require("fs").readFileSync(require("path").join(__dirname, "../app/index.html"), "utf8");
+  assert.ok(/gS\.maxSide&&t>gS\.maxSide/.test(H));
+  const C = require("../app/ebanist-core.js").slideById;
+  for (const k of ["blum_tandem", "blum_movento", "blums_movento_blumotion_s", "blums_movento_tipon_blumotion", "blums_movento_tipon", "blums_tandem_locking", "blums_tandem_hook_peg"]) assert.equal(C(k).maxSide, 16, k);
+  for (const k of ["blums_tandem19_locking", "blums_tandem19_hook_peg"]) assert.equal(C(k).maxSide, 19, k);
+  assert.ok(!C("blum_230m").maxSide && !C("haf_ball").maxSide);
+});

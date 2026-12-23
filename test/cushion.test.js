@@ -15,6 +15,8 @@ function gen(cfg) {
   const b = S.buildModule(full);
   return { b, full, ops: () => JSON.parse(JSON.stringify(S.generateOperations({ boxes: b.boxes, cfg: full, G: S.deriveCarcass(S.carcassParams(full, {})) }))) };
 }
+/* avertismentul «laterala sertarului prea groasă» (5.188.0) nu schimbă nicio piesă: se scoate din amprentă, iar valorile vechi trebuie să treacă neatinse */
+const noSideTh = w => { if (!w || !w.drawWarn) return w; const d = w.drawWarn.filter(x => x.k !== "wDrawMoreSideTh"); return Object.assign({}, w, { drawWarn: d.length ? d : null }); };
 const hash = o => crypto.createHash("sha1").update(JSON.stringify(o)).digest("hex").slice(0, 12);
 const BENCH = { L: 1200, H: 450, P: 420, shelves: 1, doors: 2, drawers: 0 };
 
@@ -71,7 +73,7 @@ test("corp nepotrivit: fără pernă, avertisment cu motivul", () => {
 
 test("fără câmpul nou distinta e identică cu cea din 5.167.0 (hash)", () => {
   const cfgs = [{ L: 1200, H: 450, P: 420, shelves: 1, doors: 2, drawers: 0 }, { L: 900, H: 2200, P: 450, shelves: 4, doors: 2 }, { L: 1500, H: 450, P: 420, drawers: 2, doors: 0 }, { L: 800, H: 450, P: 400, hang: 1, doors: 1 }, { L: 1200, H: 450, P: 420, cushion: 0 }];
-  const out = cfgs.map(c => { const { b } = gen(c); return hash({ p: b.pieces, b: b.boxes, w: b.warn || null }); });
+  const out = cfgs.map(c => { const { b } = gen(c); return hash({ p: b.pieces, b: b.boxes, w: noSideTh(b.warn) || null }); });
   /* al treilea, cu sertare: D-281 (casa sertarului = gol − 42 la interior); restul corpului identic */
   assert.deepEqual(out, ["301e370f0c5a", "b64a1d358d82", "2605981692f0", "993142887800", "29b6e909f99f"]);
 });

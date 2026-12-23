@@ -131,8 +131,10 @@ describe("avertismente: nu se aplică, se spune", () => {
   });
 });
 
+/* avertismentul «laterala sertarului prea groasă» (5.188.0) nu schimbă nicio piesă: se scoate din amprentă, iar valorile vechi trebuie să treacă neatinse */
+const noSideTh = w => { if (!w || !w.drawWarn) return w; const d = w.drawWarn.filter(x => x.k !== "wDrawMoreSideTh"); return Object.assign({}, w, { drawWarn: d.length ? d : null }); };
 describe("regresie: fără wineCols/wineRows distinta e cea de dinainte", () => {
-  const sig = c => { const b = (setSettings(), S.buildModule(Object.assign({}, BASE, c))); return fnv(JSON.stringify([b.pieces, b.boxes, b.warn])); };
+  const sig = c => { const b = (setSettings(), S.buildModule(Object.assign({}, BASE, c))); return fnv(JSON.stringify([b.pieces, b.boxes, noSideTh(b.warn)])); };
   const CFGS = [{}, { doors: 2, drawers: 3, shelves: 3, H: 1800, support: "zoccolo", plinth: 80 }, { H: 2200, L: 600, P: 420, shelves: 6, doors: 0, shelfTilt: 15 },
     { tram: 1, L: 1200, shelves: 3, H: 900 }, { front: "vetro", doors: 2, shelves: 4, H: 1800, L: 900, support: "zoccolo", plinth: 80 }];
   const GOLD = ["a2fbf940", "3e824810" /* D-281: numai casa sertarului */, "9d335f08", "b6877060", "80cb0930"];   // calculate pe 5.163.0, înainte de portsticlă

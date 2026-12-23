@@ -26,7 +26,7 @@
 /* La versione del motore viaggia col progetto. Un progetto calcolato col
    motore vecchio NON si ricalcola da solo: l'utente puo avere gia debitato. */
 var CORE_REV = "5.24.2";
-var GEOM_VERSION = 4; /* GEOM_VERSION-MARKER — il verificatore di aggiornamenti
+var GEOM_VERSION = 5; /* GEOM_VERSION-MARKER — il verificatore di aggiornamenti
    legge questa riga dal file sul server. Se il numero e piu alto di quello
    caricato qui, il motore locale e vecchio e l'esportazione si blocca: una
    distinta calcolata da un motore superato e esattamente il guasto che questo
@@ -158,24 +158,25 @@ function axesFor(role) { return ROLE_AXES[role] || null; }
  *   sotto   = guida sotto-montata: la deduzione dà la larghezza INTERNA della
  *             cassa (SKW = LW − 42 / − 49, Blum KA-150 p. 419), non quella
  *             esterna. Sulle guide laterali (sfere, rulli) è l'esterna.
+ *   maxSide = spessore massimo del fianco del cassetto (KA-150: TANDEM 11–16 e MOVENTO 16, TANDEM 19 mm 17–19)
  *
  * Gli id sono gli stessi del catalogo ferramenta dell'app (HWDB.guida): una
  * tabella sola, due file che la leggono.
  */
 var SLIDE_CATALOG = {
-  blum_tandem:  { brand: "Blum",   rear: 12,   ded_lat: 42, sotto: 1 },
-  blum_movento: { brand: "Blum",   rear: 12,   ded_lat: 42, sotto: 1 },
+  blum_tandem:  { brand: "Blum",   rear: 12,   ded_lat: 42, sotto: 1, maxSide: 16 },
+  blum_movento: { brand: "Blum",   rear: 12,   ded_lat: 42, sotto: 1, maxSide: 16 },
   blum_230m:    { brand: "Blum",   rear: 12.5, ded_lat: 25 },
   haf_ball:     { brand: "Hafele", rear: 10,   ded_lat: 26 },
   /* seriile Blum din catalogul 2022/23 (ebanist-slides.js; ded_lat = x din SKW = LW − x, verificat de slides-blum.test.js pe catalog):
      MOVENTO și TANDEM 11–16 mm: 42; TANDEM 19 mm: 49. Rezerva din spate rămâne cea de la TANDEM/MOVENTO (12). */
-  blums_movento_blumotion_s:     { brand: "Blum", rear: 12, ded_lat: 42, sotto: 1 },
-  blums_movento_tipon_blumotion: { brand: "Blum", rear: 12, ded_lat: 42, sotto: 1 },
-  blums_movento_tipon:           { brand: "Blum", rear: 12, ded_lat: 42, sotto: 1 },
-  blums_tandem_locking:          { brand: "Blum", rear: 12, ded_lat: 42, sotto: 1 },
-  blums_tandem_hook_peg:         { brand: "Blum", rear: 12, ded_lat: 42, sotto: 1 },
-  blums_tandem19_locking:        { brand: "Blum", rear: 12, ded_lat: 49, sotto: 1 },
-  blums_tandem19_hook_peg:       { brand: "Blum", rear: 12, ded_lat: 49, sotto: 1 },
+  blums_movento_blumotion_s:     { brand: "Blum", rear: 12, ded_lat: 42, sotto: 1, maxSide: 16 },
+  blums_movento_tipon_blumotion: { brand: "Blum", rear: 12, ded_lat: 42, sotto: 1, maxSide: 16 },
+  blums_movento_tipon:           { brand: "Blum", rear: 12, ded_lat: 42, sotto: 1, maxSide: 16 },
+  blums_tandem_locking:          { brand: "Blum", rear: 12, ded_lat: 42, sotto: 1, maxSide: 16 },
+  blums_tandem_hook_peg:         { brand: "Blum", rear: 12, ded_lat: 42, sotto: 1, maxSide: 16 },
+  blums_tandem19_locking:        { brand: "Blum", rear: 12, ded_lat: 49, sotto: 1, maxSide: 19 },
+  blums_tandem19_hook_peg:       { brand: "Blum", rear: 12, ded_lat: 49, sotto: 1, maxSide: 19 },
   /* Matrix Box P: catalogo Häfele DGH-M 2021, MB 9.8–9.9 — profondita minima
      del vano NL + 3, fondo largo luce interna − 62 (31 mm per lato) */
   haf_matrix:   { brand: "Hafele", rear: 3,    ded_lat: 62 },

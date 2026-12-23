@@ -145,10 +145,12 @@ describe("nu se aplică: avertisment, rafturile rămân de panou", () => {
   });
 });
 
+/* avertismentul «laterala sertarului prea groasă» (5.188.0) nu schimbă nicio piesă: se scoate din amprentă, iar valorile vechi trebuie să treacă neatinse */
+const noSideTh = w => { if (!w || !w.drawWarn) return w; const d = w.drawWarn.filter(x => x.k !== "wDrawMoreSideTh"); return Object.assign({}, w, { drawWarn: d.length ? d : null }); };
 describe("regresie: fără shelfMat distinta e cea de dinainte", () => {
   const BASE = { name: "B", type: "standard", L: 800, H: 650, P: 520, plinth: 0, tram: 0, shelves: 2, drawers: 0, doors: 1, back: 1, hang: 0, support: "sospeso",
     matBody: "__b", matFront: "__b", matBack: "__t", drawerSys: "legno" };
-  const sig = c => { setSettings(); const b = S.buildModule(Object.assign({}, BASE, c)); return fnv(JSON.stringify([b.pieces, b.boxes, b.warn])); };
+  const sig = c => { setSettings(); const b = S.buildModule(Object.assign({}, BASE, c)); return fnv(JSON.stringify([b.pieces, b.boxes, noSideTh(b.warn)])); };
   const CFGS = [{}, { doors: 2, drawers: 3, shelves: 3, H: 1800, support: "zoccolo", plinth: 80 }, { H: 2200, L: 600, P: 420, shelves: 6, doors: 0, shelfTilt: 15 },
     { tram: 1, L: 1200, shelves: 3, H: 900 }, { front: "vetro", doors: 2, shelves: 4, H: 1800, L: 900, support: "zoccolo", plinth: 80 }];
   const GOLD = ["a2fbf940", "3e824810" /* D-281: numai casa sertarului */, "9d335f08", "b6877060", "80cb0930"];   // aceleași ca la 5.163.0 (portsticla nu le-a mișcat)
