@@ -45,7 +45,21 @@ const IN = async ([PART, L]) => {
   }
   if (PART === "all" || PART === "data") {
     matAll().forEach(m => safe("material", () => add(matLabelUI(m.label), "material")));
-    Object.keys(HWDB).forEach(c => hwList(c).forEach(i => safe("feronerie " + c, () => { add(hwName(i), "feronerie " + c); if (typeof hingeSheet === "function" && c === "cern") { const h = hingeSheet(i.id, {}); if (h) html(h, "fișa balamalei"); } })));
+    Object.keys(HWDB).forEach(c => hwList(c).forEach(i => safe("feronerie " + c, () => { add(hwName(i), "feronerie " + c); if (typeof hingeSheet === "function" && c === "cern") { const h = hingeSheet(i.id, { lang: L }); if (h) html(h, "fișa balamalei"); } })));
+    /* celelalte fișe și liste de feronerie: glisiere și sertare metalice, unități de colț, uși glisante, bucătărie, selector (toate fațetele și căutarea) */
+    Object.values(EBSlides.SYSTEMS).filter(x => x.kind !== "drill").forEach(x => safe("fișa glisierei", () => html(EBSlides.sheetHtml(x.key, { lang: L }), "fișa glisierei")));
+    EBSliding.list().forEach(x => safe("sistem glisant", () => { add(EBHwText.unitName(x, L), "sistem glisant"); (x.info || []).forEach(i => add(EBHwText.tx(i.t, L), "sistem glisant>limite")); add(EBSliding.limitsText(x, t), "sistem glisant>limite");
+      ["n", "noFormula", "noN", "drawing", "track", "depth", "pocket", "unv", "only", "front", "interp", "wing", "nohinges", "overlay", "noguide", "open"].forEach(k => add(EBSliding.noteText({ k, sys: x.name, lo: 1, hi: 2, v: 3, n: 4, m: 5, h: 6, kg: 7, w: 8, len: 9, std: 10, top: 11, bottom: 12 }, t, L), "sistem glisant>avertisment")); }));
+    safe("unități de colț", () => { EBCornerUI.render(); dom($("bCU"), "unități de colț"); EBCornerFit.list().forEach(u => { $("bCU").value = u.key; EBCornerUI.render(); dom($("bCUSize"), "unități de colț>mărimi"); dom($("cuHint"), "unități de colț>indicație");
+      EBCornerUI.notes({ cuWarn: [{ k: "forced", u: u.name, what: "doors", from: 1, to: 2 }, { k: "unv", u: u.name }] }, null).forEach(x => add(x, "unități de colț>avertisment")); }); $("bCU").value = ""; });
+    Object.values(DRAWSYS).forEach(d => safe("sistem de sertar", () => add(typeof d.n === "object" ? d.n[L] : d.n, "sistem de sertar")));
+    for (const v of ["standard", "scorrevole", "angolare"]) safe("selector " + v, () => { setView("build"); $("bTipo").value = v; $("bTipo").dispatchEvent(new Event("input", { bubbles: true })); $("bTipo").dispatchEvent(new Event("change", { bubbles: true })); dom($("v-build"), "constructor " + v); if (typeof renderSlideOpts === "function") { renderSlideOpts(); dom($("bSlide"), "selector uși"); } });
+    safe("catalog", () => { setView("summary"); dom($("v-summary"), "catalog"); if ($("catHwWrap")) html(EBHwUI.catalogHtml(), "catalog"); });
+    /* un proiect generat în italiană și deschis în limba L: materialele, sumarul, devizul și CSV-ul se afișează în L (eticheta din proiect rămâne cheia, D-39) */
+    safe("proiect din altă limbă", () => { state.lang = "it"; const G = ["basecass", "pensile", "letto", "scrivania", "armadio"].filter(k => PRESETS[k]).map(k => JSON.parse(JSON.stringify(mk(k, { drawers: 2 })))); state.lang = L; applyLang();
+      const p = proj(), keep = JSON.parse(JSON.stringify(p));
+      G.forEach(g => { Object.keys(p).forEach(k => delete p[k]); Object.assign(p, g); render(); dom($("v-list"), "proiect vechi>listă"); setView("summary"); dom($("v-summary"), "proiect vechi>sumar"); lines(buildCsv(p), "proiect vechi>csv"); setView("list"); });
+      Object.keys(p).forEach(k => delete p[k]); Object.assign(p, keep); render(); });
     Object.keys(ACC_I18N).forEach(k => add(matLabelUI(k), "accesoriu"));
     const names = {}; Object.keys(PRESETS).forEach(k => V.forEach(v => { try { buildModule({ ...PRESETS[k], name: "Z", ...v }).pieces.forEach(x => names[x.elemento] = 1); } catch (e) {} })); Object.keys(names).forEach(n => add(elName(n), "piesă"));
   }

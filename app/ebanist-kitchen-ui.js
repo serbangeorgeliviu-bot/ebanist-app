@@ -291,7 +291,7 @@ function cuIds(w) {
     });
   }).map(function (u) { return u.key; });
 }
-function cuLabel(id) { var u = typeof EBCornerFit === "object" ? EBCornerFit.get(id) : null; return u ? u.brand + " — " + u.name : id; }
+function cuLabel(id) { var u = typeof EBCornerFit === "object" ? EBCornerFit.get(id) : null; return u ? EBHwText.brandShort(u.brand) + " — " + EBHwText.unitName(u, state.lang) : id; }
 function optField(def, o, labelOf, w) {
   var key = def[0], kind = def[1], cur = o[key], lab = def[3] ? kt(def[3]) : key;
   if (kind === "cu") {
