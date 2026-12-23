@@ -34,7 +34,7 @@ function buildSeq(plans, cutLW) {
           rotated: Math.abs(s.w - c.L) > 0.05 && Math.abs(s.w - c.W) < 0.05 && Math.abs(c.L - c.W) > 0.05,
           mat: pl.label || "", panel: pi + 1, panels: panels.length,
           sheetL: pan.L, sheetW: pan.W, stock: !!pan.stock,
-          defects: pan.defects || []
+          defects: pan.defects || [], set: s.set || null
         });
       });
     });

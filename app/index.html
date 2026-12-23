@@ -641,6 +641,13 @@ body.kb-open .sheet.on{bottom:var(--kb,0px);max-height:calc(100vh - var(--kb,0px
 .def-row button.pick{flex:1;text-align:left;background:none;border:none;color:inherit;font:inherit;padding:6px 0;cursor:pointer}
 .def-row .def-note{display:block;color:var(--muted);font-size:13px}
 .def-err{color:#c02f2f;font-size:14px;margin:6px 0}
+.gs-svg{width:100%;max-height:230px;display:block;background:var(--field);border:1px solid var(--line);border-radius:10px;margin:6px 0}
+.gs-svg g[data-gsrm]{cursor:pointer}
+.gs-list{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin:6px 0;padding:0 10px}
+.gs-pick{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;min-height:44px;text-align:left;background:none;border:none;border-top:1px solid var(--line);color:inherit;font:inherit;font-size:14px;padding:8px 0;cursor:pointer}
+.gs-pick:first-child{border-top:none}
+.gs-pick small{display:block;color:var(--muted);font-size:12px}
+.gs-pick[disabled]{opacity:.45;cursor:default}
 /* D-234 import CSV */
 .csv-prev{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}
 .csv-prev th,.csv-prev td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis}
@@ -2808,6 +2815,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
       <button class="chip" id="btnStock" data-i="stockBtn">Resturi în stoc</button>
       <button class="chip" id="btnSaw" data-i="sawBtn">La circular</button>
       <button class="chip" id="btnDef" data-i="defBtn">Zone de defect</button>
+      <button class="chip" id="btnGs" data-i="gsBtn">Fibră continuă</button>
     </div>
     <button class="btn sm" id="btnLeft" style="display:none;margin-bottom:10px">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg>
@@ -3213,6 +3221,15 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   <p class="vsub" data-i="defSub"></p>
   <div id="defBody"></div>
   <div class="btnrow" style="margin-top:12px"><button class="btn" id="defClose" data-i="sawClose">Închide</button></div>
+</div>
+
+<!-- D-277: fibră continuă (ebanist-grain.js, pur; fâșia în ebanist-nest.js). Seturile stau pe proiect, în p.grainSets; nu ating piesele. -->
+<div class="sheet" id="shGs">
+  <div class="sheet-grip"></div>
+  <h3 data-i="gsTitle">Fibră continuă</h3>
+  <p class="vsub" data-i="gsSub"></p>
+  <div id="gsBody"></div>
+  <div class="btnrow" style="margin-top:12px"><button class="btn" id="gsClose" data-i="sawClose">Închide</button></div>
 </div>
 
 <!-- D-224: calculator de pante (ebanist-slope.js, pur). Nu scrie piese: pune valorile în Constructor. -->
@@ -3934,6 +3951,8 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-glassshelf.js"></script>
 <script src="./ebanist-defects-i18n.js"></script>
 <script src="./ebanist-defects.js"></script>
+<script src="./ebanist-grain-i18n.js"></script>
+<script src="./ebanist-grain.js"></script>
 <!-- D-269: decor și ambient (p.decor, p.look): modul pur + texte + panou. Numai desen; nu intră în distinctă, deviz sau piese. -->
 <script src="./ebanist-decor.js"></script>
 <script src="./ebanist-decor-i18n.js"></script>
@@ -5503,6 +5522,7 @@ if(typeof SLOPE_I18N!=="undefined") for(const L of Object.keys(SLOPE_I18N)) Obje
 if(typeof TRANSPORT_I18N!=="undefined") for(const L of Object.keys(TRANSPORT_I18N)) Object.assign(I18N[L],TRANSPORT_I18N[L]);   // D-237: transport și acces
 if(typeof SAW_I18N!=="undefined") for(const L of Object.keys(SAW_I18N)) Object.assign(I18N[L],SAW_I18N[L]);   // D-232: «La circular»
 if(typeof DEFECTS_I18N!=="undefined") for(const L of Object.keys(DEFECTS_I18N)) Object.assign(I18N[L],DEFECTS_I18N[L]);
+if(typeof GRAIN_I18N!=="undefined") for(const L of Object.keys(GRAIN_I18N)) Object.assign(I18N[L],GRAIN_I18N[L]);
 if(typeof DECOR_I18N!=="undefined") for(const L of Object.keys(DECOR_I18N)) Object.assign(I18N[L],DECOR_I18N[L]);   // D-269: decor și ambient   // D-233: zone de defect pe coală
 if(typeof CSV_I18N!=="undefined") for(const L of Object.keys(CSV_I18N)) Object.assign(I18N[L],CSV_I18N[L]);   // D-234: import CSV/TSV
 /* U.17 — textele unităților de colț / scoase / mecanisme: în ebanist-corner-i18n.js (7 limbi), aici doar se adaugă în I18N */
@@ -7016,7 +7036,9 @@ function computeTotals(p){
    (cosi l'avanzo resta un pezzo solo, riutilizzabile). */
 
 /* `defects` (D-233): zonele de defect ale materialului, `EBDefects.forMat(p.defects,eticheta)`; fără ele planul e cel de dinainte */
-const nest=(p,PL,PW,kerf,stock,defects)=>EBNest.nest(p,PL,PW,kerf,stock,cutLW,defects);
+const nest=(p,PL,PW,kerf,stock,defects,groups)=>EBNest.nest(p,PL,PW,kerf,stock,cutLW,defects,groups);
+/* D-277: grupurile cu fibră continuă ale materialului, ca fâșii pentru planul de debitare */
+const gsFor=(p,label)=>EBGrain.forNest(p,label,cutLW);
 
 /* ================= UI HELPERS ================= */
 const $ = id => document.getElementById(id);
@@ -7793,6 +7815,7 @@ function renderList(){
   try{ geomBanner(); auditBadge(); }catch(e){}
   if(!p){box.innerHTML=`<div class="empty"><p>${esc(t("selectProject"))}</p></div>`;$("listSub").textContent="";return;}
   const tot=computeTotals(p);
+  const gsM=EBGrain.marks(p,cutLW);
   $("listSub").textContent=`${p.name} — ${tot.panelPcs} ${t("pieces")} · ${fmt(tot.panelArea)} m²`;
   $("listSearch").placeholder=t("searchPh");
   const sel=$("listMat");
@@ -7848,7 +7871,7 @@ function renderList(){
         <button class="pc-check${x.done?" on":""}" data-chk role="checkbox" aria-checked="${x.done?"true":"false"}" aria-label="${esc(String(x.elemento||x.name||""))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></button>
         <div class="pc-dim">${esc(x.lung)}<i>×</i>${esc(x.larg)}${angTag(x)}${(cd=>cd.d?`<div style="font-size:11px;font-weight:600;color:var(--red,#c33);letter-spacing:0">✂ ${fmtMm(cd.L)}×${fmtMm(cd.W)}</div>`:"")(cutLW(x))}</div>
         <div class="pc-info"><div class="pc-el">${esc(elName(x.elemento))}${scList(x).length?` <span style="color:var(--red,#c33);font-size:11px">✂ ${esc(scTxt(x))}</span>`:""}</div><div class="pc-mat">${esc(shortMat)}</div>${jointTag(x)}${curveTag(x)}</div>
-        <div class="pc-right"><div class="pc-pz">×${esc(x.pz)}</div><div class="pc-bordo">${/[12][LC]/i.test(x.bordo||"")?`<span class="pc-edge" title="${esc(x.bordo)}">${edgeSvg(x.bordo,30)}</span>`:""}${x.grain?"↕ ":""}${esc(x.bordo||"—")}</div></div>${hasCfg&&x.role&&x.role!=="accessorio"?`<button class="pc-ops" data-ops title="${esc(t("listHoles"))}" aria-label="${esc(t("listHoles"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="1.5"/><circle cx="8" cy="9" r="1.6"/><circle cx="16" cy="9" r="1.6"/><circle cx="8" cy="15" r="1.6"/><circle cx="16" cy="15" r="2.6"/></svg></button>`:""}`;
+        <div class="pc-right"><div class="pc-pz">×${esc(x.pz)}</div><div class="pc-bordo">${/[12][LC]/i.test(x.bordo||"")?`<span class="pc-edge" title="${esc(x.bordo)}">${edgeSvg(x.bordo,30)}</span>`:""}${x.grain?"↕ ":""}${gsM.get(x)?`<b title="${esc(t("gsTitle"))}">≡${esc(gsM.get(x).join(" "))}</b> `:""}${esc(x.bordo||"—")}</div></div>${hasCfg&&x.role&&x.role!=="accessorio"?`<button class="pc-ops" data-ops title="${esc(t("listHoles"))}" aria-label="${esc(t("listHoles"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="1.5"/><circle cx="8" cy="9" r="1.6"/><circle cx="16" cy="9" r="1.6"/><circle cx="8" cy="15" r="1.6"/><circle cx="16" cy="15" r="2.6"/></svg></button>`:""}`;
       r.querySelector("[data-chk]").addEventListener("click",e=>{
         e.stopPropagation(); x.done=x.done?0:1; persist(); renderList();
       });
@@ -7868,7 +7891,7 @@ function renderNest(){
   const tot=computeTotals(p);
   let panelCount=0, effSum=0, effN=0, stockUsed=0;
   const leftovers=[];
-  const oversize=[], defWarn=[];
+  const oversize=[], defWarn=[], gsWarn=gsBroken(p);
   const frag=document.createDocumentFragment();
   for(const k of Object.keys(tot.mats)){
     const m=tot.mats[k];
@@ -7876,13 +7899,16 @@ function renderNest(){
     const PN=panelFor(m.label);
     const stk=(state.stock||[]).filter(r=>r.mat===m.label)
       .flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
-    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label));
+    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label),gsFor(p,m.label));
     const defHit=[];
     res.skipped.forEach(it=>(it.defect?defHit:oversize).push(`${elName(it.ref.elemento)} ${it.ref.lung}×${it.ref.larg} — ${m.label} (${PN.L}×${PN.W})`));
     const di=res.defectInfo||{};
     if(di.extra>0) defWarn.push({t:t("defWarnExtra").replace("{n}",di.extra).replace("{mat}",matLabelUI(m.label))});
     (di.lost||[]).forEach(n=>defWarn.push({t:t("defWarnLost").replace("{n}",n).replace("{mat}",matLabelUI(m.label))}));
     if(defHit.length) defWarn.push({t:t("defWarnBlock").replace("{n}",defHit.length),list:defHit});
+    const gi=res.grainInfo||{};
+    (gi.failed||[]).forEach(f=>gsWarn.push(t("gsWarnBig").replace("{s}",f.name)));
+    if(gi.extra>0) gsWarn.push(t("gsWarnExtra").replace("{n}",gi.extra).replace("{mat}",matLabelUI(m.label)));
     panelCount+=res.panels.filter(x=>!x.stock).length;
     stockUsed+=res.panels.filter(x=>x.stock).length;
     for(const pan of res.panels) for(const f of pan.free)
@@ -7919,6 +7945,12 @@ function renderNest(){
     w.innerHTML=defWarn.map(x=>`<b>${esc(x.t)}</b>${x.list?`<ul>${x.list.map(y=>`<li>${esc(y)}</li>`).join("")}</ul>`:""}`).join("<br>");
     out.appendChild(w);
   }
+  if(gsWarn.length){
+    const w=document.createElement("div"); w.className="nestwarn"; w.id="nestGsWarn";
+    w.innerHTML=gsWarn.map(x=>`<b>${esc(x)}</b>`).join("<br>");
+    out.appendChild(w);
+  }
+  const bg=$("btnGs"); if(bg){ const n=EBGrain.list(p).length; bg.textContent=t("gsBtn")+(n?" ("+n+")":""); bg.classList.toggle("on",n>0); }
   const bd=$("btnDef"); if(bd){ const n=EBDefects.list(p).length; bd.textContent=t("defBtn")+(n?" ("+n+")":""); bd.classList.toggle("on",n>0); }
   /* gratuit: cifrele (câte panouri, cât rest) se văd; planurile de tăiere,
      ordinea tăierilor și resturile în stoc sunt Pro (D-55) */
@@ -7951,6 +7983,12 @@ let nestLeftovers=[];
 function keepZones(pan,stockMin){
   return (pan.free||[]).filter(f=>f.x!=null&&Math.min(f.w,f.h)>=Math.max(1,+stockMin||0));
 }
+/* D-277: piesa dintr-un set cu fibră continuă: linii pe direcția fibrei (lungimea colii) și locul ei în set (A1, A2…) */
+function gsMark(r){
+  const R=Math.max(16,Math.min(48,r.h*0.24,r.w*0.16)), cx=r.x+r.w-R-10, cy=r.y+r.h-R-10;
+  const ln=[0.12,0.24,0.76,0.88].map(k=>`<line x1="${r.x+6}" y1="${r.y+r.h*k}" x2="${r.x+r.w-6}" y2="${r.y+r.h*k}" stroke="#d8b777" stroke-width="4"/>`).join("");
+  return `${ln}<g class="gsmark"><circle cx="${cx}" cy="${cy}" r="${R}" fill="#8a5a12"/><text x="${cx}" y="${cy}" font-size="${R*1.05}" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed,Arial" font-weight="700">${esc(r.set.name+r.set.k)}</text></g>`;
+}
 function panelSvg(pan,PL,PW,kerf,stockMin,codeOf){
   const rects=pan.rects.map(r=>{
     const cx=r.x+r.w/2, cy=r.y+r.h/2;
@@ -7958,7 +7996,7 @@ function panelSvg(pan,PL,PW,kerf,stockMin,codeOf){
     const cd=cutLW(r.ref), label=`${fmtMm(cd.L)}×${fmtMm(cd.W)}`;
     const el=elName(r.ref.elemento||"");
     const cd2=codeOf?codeOf(r.ref):"", cfs=Math.min(60,r.h*0.3,r.w/5);
-    return `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#ffffff" stroke="#0E3B2A" stroke-width="6"/>
+    return `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${r.set?"#fbf1dc":"#ffffff"}" stroke="#0E3B2A" stroke-width="6"/>${r.set?gsMark(r):""}
       ${cd2&&cfs>20?`<text x="${r.x+10}" y="${r.y+cfs+6}" font-size="${cfs}" fill="#0E3B2A" font-family="Barlow Condensed,Arial" font-weight="700">${esc(cd2)}</text>`:""}
       ${fs>26?`<text x="${cx}" y="${cy-(el&&fs>34?fs*0.34:0)}" font-size="${fs}" fill="#14181d" text-anchor="middle" dominant-baseline="middle" font-family="Barlow Condensed,Arial" font-weight="700">${label}</text>`:""}
       ${el&&fs>34?`<text x="${cx}" y="${cy+fs*0.62}" font-size="${fs*0.62}" fill="#5c6558" text-anchor="middle" dominant-baseline="middle" font-family="Barlow,Arial">${esc(el)}</text>`:""}`;
@@ -8004,7 +8042,7 @@ function renderSumNest(p){
   let h="", sheets=0, effS=0, effN=0, skipped=0;
   for(const k of Object.keys(tot.mats)){
     const m=tot.mats[k]; if(/^accessorio/i.test(m.label)) continue;
-    const PN=panelFor(m.label), res=nest(m.pieces,PN.L,PN.W,S.kerf,[],EBDefects.forMat(p.defects,m.label));
+    const PN=panelFor(m.label), res=nest(m.pieces,PN.L,PN.W,S.kerf,[],EBDefects.forMat(p.defects,m.label),gsFor(p,m.label));
     skipped+=res.skipped.length;
     const eff=res.panels.length?res.panels.reduce((a,x)=>a+x.eff,0)/res.panels.length:0;
     sheets+=res.panels.length; res.panels.forEach(x=>{effS+=x.eff;effN++;});
@@ -18266,7 +18304,7 @@ function orderRows(p,opts){
     const PN=panelFor(m.label);
     const stk=(opts&&opts.noStock)?[]:(state.stock||[]).filter(r=>r.mat===m.label)
       .flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W})));
-    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label));
+    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label),gsFor(p,m.label));
     const neu=res.panels.filter(x=>!x.stock).length;
     const fromStock=res.panels.filter(x=>x.stock).length;
     const dec=matDecorByLabel(m.label);
@@ -18359,7 +18397,7 @@ function sawPlans(p){
     const PN=panelFor(m.label);
     const stk=(state.stock||[]).filter(r=>r.mat===m.label)
       .flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
-    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label));
+    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label),gsFor(p,m.label));
     skipped+=res.skipped.length;
     plans.push({label:matLabelUI(m.label),panels:res.panels});
   }
@@ -18405,7 +18443,9 @@ function sawRender(){
   const tags=[];
   if(u.fin.L!==u.L||u.fin.W!==u.W) tags.push(t("sawFinal").replace("{a}",fmtMm(u.fin.L)).replace("{b}",fmtMm(u.fin.W)));
   if(u.ref.bordo) tags.push(t("sawEdge").replace("{b}",String(u.ref.bordo)));
-  if(u.ref.grain) tags.push("↕ "+t("sawGrain"));
+  if(u.set) tags.push("≡ "+t("gsTag").replace("{s}",u.set.name).replace("{k}",u.set.k).replace("{n}",u.set.n));
+  if(u.set?!u.set.swap:u.ref.grain) tags.push("↕ "+t("sawGrain"));
+  else if(u.set) tags.push("↔ "+t("gsAcross"));
   if(u.rotated) tags.push(t("sawOnPanel").replace("{a}",fmtMm(u.w)).replace("{b}",fmtMm(u.h)));
   if(u.stock) tags.push(t("sawFromStock"));
   box.innerHTML=top(pr)+`<div class="saw-main" aria-live="polite">
@@ -18476,7 +18516,7 @@ function defRender(){
   const cur=mats.find(m=>EBDefects.normMat(m.label)===EBDefects.normMat(DEF.mat)), PN=panelFor(cur.label);
   const mine=EBDefects.forMat(p.defects,cur.label);
   const stk=(state.stock||[]).filter(r=>r.mat===cur.label).flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
-  const res=nest(cur.pieces,PN.L,PN.W,S.kerf,stk,mine);
+  const res=nest(cur.pieces,PN.L,PN.W,S.kerf,stk,mine,gsFor(p,cur.label));
   const nSheets=Math.max(1,mine.reduce((n,d)=>Math.max(n,d.sheet),0),res.panels.reduce((n,x)=>Math.max(n,x.sheetNo||0),0));
   if(DEF.sheet>nSheets) DEF.sheet=0;
   const shown=mine.filter(d=>!d.sheet||d.sheet===DEF.sheet||!DEF.sheet);
@@ -18571,6 +18611,99 @@ $("defBody").addEventListener("pointermove",e=>{
 const defDragEnd=()=>{ defDrag=null; };
 $("defBody").addEventListener("pointerup",defDragEnd);
 $("defBody").addEventListener("pointercancel",defDragEnd);
+
+/* ===== FIBRĂ CONTINUĂ (D-277, ebanist-grain.js + ebanist-nest.js): p.grainSets; fronturile vecine se taie din aceeași fâșie, în ordine ===== */
+const GS={mat:"",grain:"h",pos:"side",len:"h",all:false,ids:[],err:""};
+const GS_FRONT=/^(anta|frontale|fronte estraibile|piano ribaltabile)/i;
+function gsErrTxt(e,l,extra){
+  if(e==="dim"&&l){ const k=l.axis==="x"?"h":"w", v=l.parts.map(q=>q[k]); return t("gsErrDim").replace("{a}",fmtMm(Math.min(...v))).replace("{b}",fmtMm(Math.max(...v))); }
+  return {few:t("gsErrFew"),mat:t("gsErrMat"),max:t("gsErrMax"),missing:t("gsErrMissing").replace("{s}",extra||"")}[e]||t("gsErrFew");
+}
+/* seturile care nu se mai aplică (piese schimbate): se spune în Debitare, nu dispar în tăcere */
+function gsBroken(p){
+  return EBGrain.resolve(p).map(r=>{
+    const l=r.err?null:EBGrain.layout(r.refs,r.set,cutLW), e=r.err||(l&&l.err); if(!e) return null;
+    return e==="missing"||e==="few"?"⚠ "+t("gsErrMissing").replace("{s}",r.set.name):t("gsWarnBroken").replace("{s}",r.set.name)+" "+gsErrTxt(e,l,r.set.name);
+  }).filter(Boolean);
+}
+function gsRefs(p){ return GS.ids.map(id=>p.pieces.find(x=>String(x.id)===id)).filter(Boolean); }
+/* fronturile cum stau pe mobilă, cu fibra desenată peste toate și numerele 1, 2, 3 */
+function gsFace(l,o){
+  let x=0,y=0,W=0,H=0; const side=o.pos==="side", gap=Math.max(3,Math.max(...l.parts.map(q=>Math.max(q.w,q.h)))*0.006);
+  const b=l.parts.map((q,i)=>{ const w=o.grain==="h"?q.w:q.h, h=o.grain==="h"?q.h:q.w, r={x,y,w,h,i};
+    if(side) x+=w+gap; else y+=h+gap; W=Math.max(W,r.x+w); H=Math.max(H,r.y+h); return r; });
+  const m=Math.max(W,H), sw=m/260, horiz=o.grain==="h", N=9;
+  const wave=Array.from({length:N},(_,j)=>{ const c=(j+0.5)/N*(horiz?H:W), a=(horiz?H:W)/N*0.32*(j%2?1:-1);
+    return horiz?`<path d="M0 ${c} C ${W*0.3} ${c+a} ${W*0.6} ${c-a} ${W} ${c}"/>`:`<path d="M${c} 0 C ${c+a} ${H*0.3} ${c-a} ${H*0.6} ${c} ${H}"/>`; }).join("");
+  const fr=b.map(r=>`<g data-gsrm="${r.i}" role="button" tabindex="0" aria-label="${esc(t("gsRemove").replace("{n}",r.i+1))}"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#000" fill-opacity="0" stroke="#5b3a0c" stroke-width="${sw*1.4}"/>
+    <circle cx="${r.x+r.w/2}" cy="${r.y+r.h/2}" r="${Math.min(m*0.05,r.w*0.3,r.h*0.4)}" fill="#8a5a12"/><text x="${r.x+r.w/2}" y="${r.y+r.h/2}" font-size="${Math.min(m*0.06,r.w*0.36,r.h*0.48)}" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed,Arial" font-weight="700">${r.i+1}</text></g>`).join("");
+  return `<svg class="gs-svg" id="gsSvg" viewBox="${-sw*2} ${-sw*2} ${W+sw*4} ${H+sw*4}" role="group" aria-label="${esc(t("gsPrev"))}"><defs><clipPath id="gsClip">${b.map(r=>`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/>`).join("")}</clipPath></defs>
+    <g clip-path="url(#gsClip)"><rect x="0" y="0" width="${W}" height="${H}" fill="#f3dfb6"/><g fill="none" stroke="#c39a55" stroke-width="${sw*1.2}">${wave}</g></g>${fr}</svg>`;
+}
+function gsRender(){
+  const p=proj(), box=$("gsBody"); if(!p||!box) return;
+  const mats=defMats(p), S=state.settings;
+  if(!mats.length){ box.innerHTML=`<p class="mini">${esc(t("gsNoPieces"))}</p>`; return; }
+  const n=EBGrain.normMat;
+  if(!mats.some(m=>n(m.label)===n(GS.mat))) GS.mat=(mats.find(m=>m.pieces.some(x=>GS_FRONT.test(x.elemento||"")))||mats[0]).label;
+  const cur=mats.find(m=>n(m.label)===n(GS.mat)), PN=panelFor(cur.label), refs=gsRefs(p), used=EBGrain.used(p);
+  const inSel=x=>GS.ids.filter(id=>id===String(x.id)).length, free=x=>(x.pz|0)-(used.get(x)||0)-inSel(x);
+  let rows=cur.pieces.filter(x=>!isAccPiece(x)&&(GS.all||GS_FRONT.test(x.elemento||"")));
+  if(!rows.length&&!GS.all) rows=cur.pieces.filter(x=>!isAccPiece(x));
+  const pick=rows.map(x=>{ const f=free(x); return `<button class="gs-pick" data-gsadd="${esc(String(x.id))}" ${f>0&&GS.ids.length<EBGrain.MAXP?"":"disabled"}><span>${esc(elName(x.elemento||""))} · ${esc(fmtMm(x.lung))} × ${esc(fmtMm(x.larg))}<small>${esc(x.modulo||"")}</small></span><span class="mini">${esc(t("gsFree").replace("{n}",Math.max(0,f)))}</span></button>`; }).join("");
+  let prev=`<p class="mini">${esc(t("gsPrevNone"))}</p>`, err=GS.err, ok=false;
+  if(refs.length){
+    const l=EBGrain.layout(refs,GS,cutLW), z=EBGrain.size(l,S.kerf);
+    if(l.err) err=err||gsErrTxt(l.err,l);
+    else if(z.w>PN.L||z.h>PN.W) err=err||t("gsErrBig").replace("{L}",fmtMm(z.w)).replace("{W}",fmtMm(z.h)).replace("{PL}",fmtMm(PN.L)).replace("{PW}",fmtMm(PN.W));
+    else ok=refs.length>1;
+    prev=`<p class="mini">${esc(t("gsPrev"))}</p>${gsFace(l,GS)}${refs.length>1&&!l.err?`<p class="mini" id="gsStrip">${esc(t("gsStrip").replace("{L}",fmtMm(z.w)).replace("{W}",fmtMm(z.h)))}</p>`:""}`;
+  }
+  const seg=(k,a)=>`<div class="chips" role="group">${a.map(([v,l])=>`<button class="chip${GS[k]===v?" on":""}" data-gsk="${k}" data-gsv="${v}" aria-pressed="${GS[k]===v?"true":"false"}">${esc(t(l))}</button>`).join("")}</div>`;
+  const sets=EBGrain.list(p).map(s=>`<div class="def-row"><span style="flex:1">${esc(t("gsItem").replace("{s}",s.name).replace("{n}",s.parts.length).replace("{g}",t(s.grain==="h"?"gsH":"gsV").toLowerCase()).replace("{p}",t(s.pos==="side"?"gsSide":"gsStack").toLowerCase()))}<span class="def-note">${esc([...new Set(s.parts.map(a=>a.mod))].join(", "))}</span></span>
+    <button class="btn sm" data-gsdel="${esc(s.id)}" aria-label="${esc(t("gsDel")+" "+s.name)}" title="${esc(t("gsDel"))}">×</button></div>`).join("");
+  const keep=(box.querySelector(".gs-list")||{}).scrollTop||0;
+  box.innerHTML=`${gsBroken(p).map(x=>`<div class="def-err">${esc(x)}</div>`).join("")}
+    <div>${sets||`<p class="mini">${esc(t("gsNone"))}</p>`}</div>
+    <div class="f" style="margin-top:10px"><label for="gsMat">${esc(t("gsMat"))}</label><select id="gsMat">${mats.map(m=>`<option value="${esc(m.label)}"${m===cur?" selected":""}>${esc(matLabelUI(m.label))}</option>`).join("")}</select></div>
+    <div class="f"><label>${esc(t("gsPos"))}</label>${seg("pos",[["side","gsSide"],["stack","gsStack"]])}</div>
+    <div class="f"><label>${esc(t("gsGrain"))}</label>${seg("grain",[["h","gsH"],["v","gsV"]])}</div>
+    <p class="mini">${esc(t("gsPick"))}</p>${prev}
+    <div class="chips"><button class="chip${GS.all?"":" on"}" data-gsall="0" aria-pressed="${GS.all?"false":"true"}">${esc(t("gsFronts"))}</button><button class="chip${GS.all?" on":""}" data-gsall="1" aria-pressed="${GS.all?"true":"false"}">${esc(t("gsAll"))}</button></div>
+    <div class="gs-list">${pick||`<p class="mini">${esc(t("gsNoPieces"))}</p>`}</div>
+    <div class="f"><label>${esc(t("gsLen"))}</label>${seg("len",[["h","gsLenH"],["w","gsLenW"]])}</div>
+    <div class="def-err" id="gsErr" role="alert">${esc(err)}</div>
+    <button class="btn red" id="gsSave" ${ok?"":"disabled"}>${esc(t("gsSave"))}</button>`;
+  const gl=box.querySelector(".gs-list"); if(gl) gl.scrollTop=keep;
+}
+function gsOpen(){
+  if(!proGate("nest")) return;
+  if(!proj()){ toast(t("selectProject")); return; }
+  GS.err=""; GS.ids=[]; gsRender(); openSheet("shGs");
+}
+$("btnGs").addEventListener("click",gsOpen);
+$("gsClose").addEventListener("click",closeSheets);
+$("gsBody").addEventListener("change",e=>{ if(e.target.id==="gsMat"){ GS.mat=e.target.value; GS.ids=[]; GS.err=""; gsRender(); } });
+function gsClick(e){
+  const p=proj(); if(!p) return; let b;
+  const q=s=>b=e.target.closest(s);
+  if(q("[data-gsdel]")){ snapUndo(); EBGrain.remove(p,b.dataset.gsdel); persist(); renderNest(); gsRender(); undoToast(t("gsDeleted")); return; }
+  if(q("#gsSave")){
+    if(b.disabled) return;
+    const refs=gsRefs(p); snapUndo();
+    const r=EBGrain.add(p,GS,refs,uid(),cutLW);
+    if(!r.ok){ GS.err=gsErrTxt(r.error,refs.length?EBGrain.layout(refs,GS,cutLW):null,""); gsRender(); return; }
+    GS.ids=[]; GS.err=""; persist(); renderNest(); gsRender(); toast(t("gsSaved").replace("{s}",r.set.name)); return;
+  }
+  if(q("[data-gsadd]")){ if(!b.disabled) GS.ids.push(b.dataset.gsadd); }
+  else if(q("[data-gsrm]")) GS.ids.splice(+b.dataset.gsrm,1);
+  else if(q("[data-gsk]")) GS[b.dataset.gsk]=b.dataset.gsv;
+  else if(q("[data-gsall]")) GS.all=b.dataset.gsall==="1";
+  else return;
+  GS.err=""; gsRender();
+}
+$("gsBody").addEventListener("click",gsClick);
+$("gsBody").addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.closest("[data-gsrm]")){ e.preventDefault(); gsClick(e); } });
 $("btnSaw").addEventListener("click",sawOpen);
 $("sawBody").addEventListener("click",e=>{ const b=e.target.closest("[data-saw]"); if(b&&!b.disabled) sawAct(b.dataset.saw); });
 document.addEventListener("keydown",e=>{
@@ -18612,8 +18745,10 @@ $("btnLabels").addEventListener("click",()=>{
   /* D-187: un proiect schimbat după comandă nu mai primește QR de comandă — se spune, nu se schimbă în tăcere */
   let staleOrder=false;
   try{ const jm=atJobMap()[p.id]; staleOrder=!!(jm&&EBAtelier.flagOn(window)&&jm.sig!==EBAtelier.rowSig(p.pieces)); }catch(e){}
+  const gm=EBGrain.marks(p,cutLW);   /* D-277: locul piesei în setul cu fibră continuă (A1, A2…) */
   let html=`<div class="lbl-grid">`;
   rows.forEach((x,i)=>{
+    const gk=(gm.get(p.pieces[x._ri])||[])[x.nOf-1];
     const dec=matDecorByLabel(x.materiale);
     const matShort=(matLabelUI(x.materiale||"").replace(/Truciolare Bilaminato/i,"PAL")+(dec?" · "+dec:"")).slice(0,38);
     const pcq=!(lq&&lq(x._ri))&&pq?pq(p.pieces[x._ri],x):null;   // codul piesei: mărimea urmează numărul de module (0,28 mm pe modul, 16–22 mm)
@@ -18630,7 +18765,7 @@ $("btnLabels").addEventListener("click",()=>{
       drill:!!(hingeInfo(x)||(pc&&fsHasHoles(pc)))}).map(st=>tat("stl_"+st)).join(" › ");
     html+=`<div class="lbl${qr?" hasqr":""}">${qr?`<div class="qr"${qmm>16?` style="width:${qmm}mm;height:${qmm}mm"`:""}>${qr}</div><div class="qk" style="top:${2+qmm}mm;width:${qmm}mm">${qk}</div>`:""}
       <div class="l1"${qmm>16?` style="padding-right:${qmm+1}mm"`:""}>${esc(p.name)} · ${esc(x.modulo)}</div>
-      <div class="l2"${qmm>16?` style="padding-right:${qmm+1}mm"`:""}>${esc(elName(x.elemento))}${x.nTot>1?` (${x.nOf}/${x.nTot})`:""}${scList(x).length?` <span style="font-weight:700">✂ ${esc(scTxt(x))}</span>`:""}</div>
+      <div class="l2"${qmm>16?` style="padding-right:${qmm+1}mm"`:""}>${esc(elName(x.elemento))}${x.nTot>1?` (${x.nOf}/${x.nTot})`:""}${gk?` <b class="lbl-gs" style="border:0.3mm solid #000;border-radius:1mm;padding:0 1mm">≡ ${esc(gk)}</b>`:""}${scList(x).length?` <span style="font-weight:700">✂ ${esc(scTxt(x))}</span>`:""}</div>
       <div class="dim"${qmm>16?` style="padding-right:${qmm+1}mm"`:""}>${x.lung} × ${x.larg}</div>
       ${hingeInfo(x)?`<div class="l-hinge"${qmm>16?` style="padding-right:${qmm+1}mm"`:""}>⌀35: ${hingeInfo(x).pos.join(" · ")}</div>`:""}
       <div class="l3"><span>${esc(matShort)}<br>#${String(i+1).padStart(3,"0")}/${N} · r${x._ri+1}${route?` · <b>${esc(route)}</b>`:""}</span>${edgeSvg(x.bordo)}</div>
@@ -18869,7 +19004,7 @@ function cncNestRun(){
   $("cncNestTot").textContent=cncFill("cnNestTot",[R.sheets.length,Math.round(ut*100),cncFmt(tt)]);
   $("cncNestList").innerHTML='<table class="cnc-t">'+R.sheets.map((sh,i)=>'<tr data-si2="'+i+'" style="cursor:pointer"><td>'+esc(cncFill("cnSheetRow",[sh.n,(sh.mat||"—")+" "+sh.T,sh.placements.length,Math.round(sh.util*100)]))+'</td><td>'+cncFmt(R.plans[i].S.total)+'</td></tr>').join("")+'</table>';
   $("cncNestList").querySelectorAll("tr[data-si2]").forEach(tr=>tr.onclick=()=>cncShowSheet(+tr.dataset.si2));
-  $("cncNestWarn").innerHTML=[R.unplaced.length?"⚠ "+cncFill("cnNestUnplaced",[R.unplaced.length]):"",sk?"ℹ "+cncFill("cnNestSkipped",[sk]):"",tb?"ℹ "+cncFill("cnNestTabs",[tb]):""].filter(Boolean).map(esc).join("<br>");
+  $("cncNestWarn").innerHTML=[R.unplaced.length?"⚠ "+cncFill("cnNestUnplaced",[R.unplaced.length]):"",sk?"ℹ "+cncFill("cnNestSkipped",[sk]):"",tb?"ℹ "+cncFill("cnNestTabs",[tb]):"",EBGrain.list(proj()).length?"ℹ "+t("gsCnc"):""].filter(Boolean).map(esc).join("<br>");
   if(R.sheets.length) cncShowSheet(CNC.curSheet); else { $("cncNestSvg").innerHTML=""; }
 }
 function cncShowSheet(i){
@@ -19851,7 +19986,7 @@ function panelUsage(p){
      cambia il numero di pannelli. Senza, il Riepilogo restava sul conto vecchio
      — in silenzio — finche non si toccava un pezzo. */
   const key=JSON.stringify([p.id,p.pieces.map(x=>[x.lung,x.larg,x.pz,x.materiale,x.grain||0]),
-                            S.kerf,S.panelL,S.panelW,state.stock||[],p.defects||[],S.matOvr||{},S.matAdd||[],
+                            S.kerf,S.panelL,S.panelW,state.stock||[],p.defects||[],p.grainSets?[p.grainSets,p.pieces.map(x=>[x.id,x.modulo,x.elemento])]:0,S.matOvr||{},S.matAdd||[],
                             edgeComp()?[edgeTh(),p.pieces.map(x=>x.bordo||"")]:0]);
   if(_puCache.k===key) return _puCache.v;
   const tot=computeTotals(p), out={};
@@ -19861,7 +19996,7 @@ function panelUsage(p){
     const PN=panelFor(m.label);
     const stk=(state.stock||[]).filter(r=>r.mat===m.label)
       .flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
-    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label));
+    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label),gsFor(p,m.label));
     out[k]={acc:0,neu:res.panels.filter(x=>!x.stock).length,
             stock:res.panels.filter(x=>x.stock).length,
             skipped:res.skipped.length,PN,area:m.area};
@@ -22507,7 +22642,7 @@ function atDocSaw(p){
     if(/^accessorio/i.test(m.label)) continue;
     const PN=panelFor(m.label);
     const stk=(state.stock||[]).filter(r=>r.mat===m.label).flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
-    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label));
+    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label),gsFor(p,m.label));
     /* F-03 (audit 18.12.2026): piesele care nu incap pe placa nu mai lipsesc in tacere din document */
     res.skipped.forEach(it=>{ if(!it.defect) over.push(`${esc(elName(it.ref.elemento))} ${esc(fmtMm(it.ref.lung))} × ${esc(fmtMm(it.ref.larg))} — ${esc(matLabelUI(m.label))} (${PN.L}×${PN.W} mm)`); });
     res.panels.forEach((pan,i)=>{
@@ -24754,12 +24889,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.183.0"; /* APP_VER-MARKER */
+const APP_VER="5.184.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v393";
+const SW_CACHE="ebanist-v394";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

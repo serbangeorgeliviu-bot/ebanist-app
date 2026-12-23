@@ -56,7 +56,7 @@ test("setul care nu încape într-o fâșie: piesele se taie separat, cu fibra b
   r.panels.forEach(b => b.rects.forEach(a => assert.strictEqual(a.w, 1000)));
 });
 test("panoul în plus se numără", () => {
-  const p = mk([P("f", 180, 900, 3), P("x", 1000, 400, 1)], H, [0, 0, 0]);      // coala 2800 × 400: fâșia ocupă singură lungimea
+  const p = mk([P("f", 180, 900, 3), P("x", 950, 400, 1)], H, [0, 0, 0]);      // coala 2800 × 400: fâșia ocupă singură lungimea
   const r = run(p, 2800, 400); sane(r, 4);
   assert.strictEqual(r.grainInfo.extra, r.panels.length - N.nest(p.pieces, 2800, 400, K, null, cut).panels.length);
   assert.strictEqual(r.grainInfo.extra, 1);

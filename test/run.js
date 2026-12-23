@@ -7660,6 +7660,51 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await dctx.close();
   }
 
+  /* ---------- Fibră continuă (D-277, 5.184.0) ---------- */
+  {
+    const gctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
+    const gp = await gctx.newPage(); const gerr = []; gp.on("pageerror", e => gerr.push(String(e)));
+    await gp.goto(URL); await gp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
+    await gp.waitForTimeout(3300);
+    const o = {};
+    await gp.evaluate(() => {
+      closeSheets(); const p = proj(), m = defaultMatLabel();
+      p.pieces = [{ id: "g1", modulo: "M", elemento: "Frontale cassetto", lung: 180, larg: 540, pz: 3, bordo: "2L+2C", materiale: m },
+        { id: "g2", modulo: "M", elemento: "Fianco", lung: 700, larg: 400, pz: 5, bordo: "", materiale: m }];
+      p.configs = {}; delete p.grainSets; delete p.defects; delete p.saw; state.stock = []; persist(); setView("nest"); PRO = false;
+    });
+    await gp.click("#btnGs"); await gp.waitForTimeout(250);
+    o.free = await gp.evaluate(() => ({ gs: document.getElementById("shGs").classList.contains("on"), pro: document.getElementById("shPro").classList.contains("on") }));
+    await gp.evaluate(() => { closeSheets(); PRO = true; renderNest(); });
+    await gp.waitForTimeout(400);
+    await gp.click("#btnGs"); await gp.waitForTimeout(300);
+    o.start = await gp.evaluate(() => ({ rows: document.querySelectorAll("[data-gsadd]").length, off: document.getElementById("gsSave").disabled }));
+    for (let i = 0; i < 3; i++) await gp.click('[data-gsadd="g1"]');
+    o.sel = await gp.evaluate(() => ({ faces: document.querySelectorAll("#gsSvg [data-gsrm]").length, off: document.getElementById("gsSave").disabled, none: document.querySelector('[data-gsadd="g1"]').disabled,
+      strip: document.getElementById("gsStrip").textContent, over: document.getElementById("shGs").scrollWidth <= document.getElementById("shGs").clientWidth + 1 }));
+    await gp.click("#gsSave"); await gp.waitForTimeout(250);
+    o.saved = await gp.evaluate(() => ({ n: (proj().grainSets || []).length, chip: /1/.test(document.getElementById("btnGs").textContent),
+      marks: [...document.querySelectorAll("#nestOut .gsmark text")].map(x => x.textContent), dims: JSON.stringify(proj().pieces.map(x => [x.lung, x.larg, x.pz])) }));
+    o.regen = await gp.evaluate(() => { const p = proj(); p.pieces.forEach(x => x.id = uid()); renderNest(); return document.querySelectorAll("#nestOut .gsmark").length; });
+    o.list = await gp.evaluate(() => { closeSheets(); setView("list"); return /≡A1 A2 A3/.test(document.getElementById("pieceList").textContent); });
+    o.labels = await gp.evaluate(() => { const po = window.print; window.print = () => {}; document.getElementById("btnLabels").click(); window.print = po; return [...document.querySelectorAll("#printArea .lbl-gs")].map(x => x.textContent); });
+    o.saw = await gp.evaluate(async () => { setView("nest"); await sawOpen(); const i = SAWU.findIndex(u => u.set); EBSaw.setCur(proj().saw, SAWU, i); sawRender(); const r = { ks: SAWU.slice(i, i + 3).map(u => u.set && u.set.k), tags: document.querySelector(".saw-tags").textContent, want: t("gsAcross") }; closeSheets(); return r; });
+    o.broken = await gp.evaluate(() => { proj().pieces[0].pz = 2; renderNest(); const w = document.getElementById("nestGsWarn"); return !!w && document.querySelectorAll("#nestOut .gsmark").length === 0; });
+    await gp.evaluate(() => { proj().pieces[0].pz = 3; renderNest(); }); await gp.waitForTimeout(300);
+    await gp.click("#btnGs"); await gp.waitForTimeout(300); await gp.click("[data-gsdel]"); await gp.waitForTimeout(150);
+    o.del = await gp.evaluate(() => proj().grainSets === undefined && document.querySelectorAll("#nestOut .gsmark").length === 0);
+    ok("Fibră continuă: fără Pro se deschide ecranul Pro, nu editorul", o.free.pro && !o.free.gs, JSON.stringify(o.free));
+    ok("Fibră continuă: implicit numai fronturile; trei apăsări = 1-2-3, fâșia cu lama inclusă, fără defilare orizontală", o.start.rows === 1 && o.start.off && o.sel.faces === 3 && !o.sel.off && o.sel.none && o.sel.over, JSON.stringify([o.start, o.sel]));
+    ok("Fibră continuă: după salvare planul poartă A1, A2, A3 și cotele nu se ating", o.saved.n === 1 && o.saved.chip && o.saved.marks.join() === "A1,A2,A3" && o.saved.dims === "[[180,540,3],[700,400,5]]", JSON.stringify(o.saved));
+    ok("Fibră continuă: setul se regăsește după id-uri noi (regenerare)", o.regen === 3, String(o.regen));
+    ok("Fibră continuă: distinta și etichetele poartă locul în set", o.list && o.labels.join() === "≡ A1,≡ A2,≡ A3", JSON.stringify([o.list, o.labels]));
+    ok("Fibră continuă: la circular vin 1-2-3 la rând, cu fibra pe lățime", o.saw.ks.join() === "1,2,3" && o.saw.tags.includes(o.saw.want), JSON.stringify(o.saw));
+    ok("Fibră continuă: set incomplet = avertisment, nu tăcere", o.broken, "");
+    ok("Fibră continuă: ștergerea reface planul", o.del, "");
+    ok("Fibră continuă: fără erori JS", gerr.length === 0, gerr.join(" | "));
+    await gctx.close();
+  }
+
   /* ---------- Import CSV/TSV cu mapare (D-234, 5.153.0) ---------- */
   {
     const cctx = await browser.newContext({ viewport: { width: 412, height: 915 } });

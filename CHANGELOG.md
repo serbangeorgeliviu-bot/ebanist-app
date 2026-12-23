@@ -3,6 +3,18 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.184.0 — 23 decembrie 2026
+
+**«Fibră continuă»: fronturile vecine se taie din aceeași fâșie, în ordine (D-277).** Cerere venită dintr-un comentariu pe LinkedIn: trei fronturi de sertar una lângă alta, cu fibra orizontală peste toate.
+- **Debitare → Fibră continuă** (Pro, ca planul de tăiere): alegi piesele în ordine, cum stau pe mobilă (una lângă alta / una peste alta) și direcția fibrei; previzualizarea arată fronturile numerotate 1, 2, 3 cu fibra peste ele.
+- **Planul de tăiere** ține setul într-o singură fâșie, neîntoarsă, cu numai lama între piese. Fiecare piesă poartă locul ei (A1, A2, A3) pe schemă, la «La circular», în distinctă și pe etichetă.
+- Se spune câte panouri în plus cere, când fâșia nu încape pe coală (piesele se taie atunci separat, cu fibra blocată) și când setul nu mai e complet fiindcă piesele s-au schimbat.
+- Setul se regăsește după regenerarea corpului. Cotele pieselor nu se ating. Un proiect fără seturi are același plan ca înainte.
+- **Limite:** nesting-ul din fila CNC nu ține cont de seturi (o spune pe ecran); modelul 3D nu desenează fibra continuă peste fronturi.
+- Test: `node --test grain.test.js` + blocul e2e «Fibră continuă».
+
+---
+
 ## 5.183.0 — 22 decembrie 2026
 
 **«Calma Materica — Riviera 2027» ajunge la utilizatori, cu o cameră pe episod (D-276).** Prima publicare a versiunilor 5.165–5.182 împreună cu 5.163–5.164 de pe `main` (cele două intrări din serie cu numerele 5.163.0 și 5.164.0 sunt renumerotate 5.164.6 și 5.164.7).

@@ -4,7 +4,10 @@
    `defecte` (D-233, opțional) = zone neutilizabile pe coală: [{id, sheet, x, y, w, h}], mm, originea în colțul stânga-sus al colii
    (x pe lungimea L, y pe lățimea l); `sheet` 0 = fiecare coală întreagă, n ≥ 1 = a n-a coală întreagă folosită în plan.
    Fiecare coală cu defecte pornește cu zonele TĂIATE din arbore (aceleași tăieri de ghilotină, cu lama): frunza zonei e ocupată,
-   deci nicio piesă nu o atinge și nicio tăiere nu e inventată de dragul ei. Fără defecte, rezultatul e cel de dinainte. */
+   deci nicio piesă nu o atinge și nicio tăiere nu e inventată de dragul ei. Fără defecte, rezultatul e cel de dinainte.
+   `groups` (D-277, opțional, din ebanist-grain.js) = fronturi cu fibră continuă: [{id, name, axis:"x"|"y", parts:[{ref,w,h,swap}]}].
+   Un grup se așază ca O fâșie care nu se rotește și se desparte apoi cu lama, în ordinea lui; dreptunghiurile lui poartă
+   `set:{id,name,k,n,swap}`. Un grup care nu încape se taie pe bucăți (fibra blocată) și e raportat în `grainInfo.failed`. */
 (function (root) {
 "use strict";
 function gNode(x,y,w,h){ return {x,y,w,h,ref:null,dir:null,at:0,a:null,b:null}; }
@@ -119,6 +122,27 @@ function gScore(n,w,h,pick){
   return Math.min(n.w-w,n.h-h);                                // best short side fit
 }
 
+/* fâșia unui grup, despărțită în piese: câte o tăiere între ele, cu lama, în ordinea grupului */
+function gStrip(bd,leaf,g,kerf){
+  const n=g.parts.length, v=g.axis==="x"; let cur=leaf;
+  g.parts.forEach((q,i)=>{
+    if(i<n-1){
+      if(v){
+        cur.dir="v"; cur.at=cur.x+q.w+kerf;
+        cur.a=gNode(cur.x,cur.y,q.w,cur.h); cur.b=gNode(cur.at,cur.y,cur.w-q.w-kerf,cur.h);
+      } else {
+        cur.dir="h"; cur.at=cur.y+q.h+kerf;
+        cur.a=gNode(cur.x,cur.y,cur.w,q.h); cur.b=gNode(cur.x,cur.at,cur.w,cur.h-q.h-kerf);
+      }
+    }
+    const nd=i<n-1?cur.a:cur, set={id:g.id,name:g.name,k:i+1,n:n,swap:!!q.swap};
+    nd.ref=q.ref; nd.w=q.w; nd.h=q.h; nd.set=set;
+    bd.rects.push({x:nd.x,y:nd.y,w:q.w,h:q.h,ref:q.ref,set:set});
+    bd.used+=q.w*q.h;
+    cur=cur.b;
+  });
+}
+
 function gPlace(bd,it,kerf,rule,pick){
   const free=gLeaves(bd.root,[]);
   let best=null,bw=0,bh=0,bs=Infinity;
@@ -131,6 +155,7 @@ function gPlace(bd,it,kerf,rule,pick){
   }
   if(!best) return false;
   const leaf=gSplit(best,bw,bh,kerf,rule);
+  if(it.group){ leaf.w=bw; leaf.h=bh; gStrip(bd,leaf,it.group,kerf); return true; }
   leaf.ref=it.ref; leaf.w=bw; leaf.h=bh;
   bd.rects.push({x:leaf.x,y:leaf.y,w:bw,h:bh,ref:it.ref});
   bd.used+=bw*bh;
@@ -190,9 +215,14 @@ const G_ORDERS=[
   (a,b)=>b.w-a.w || b.h-a.h,
 ];
 
-function nest(piecesIn,PL,PW,kerf,stock,cutLW,defects){
-  const items=[];
-  for(const x of piecesIn){ const c=cutLW?cutLW(x):{L:x.lung,W:x.larg}; for(let i=0;i<x.pz;i++) items.push({w:c.L,h:c.W,ref:x,norot:!!x.grain}); }
+function nest(piecesIn,PL,PW,kerf,stock,cutLW,defects,groups){
+  const all=(skip)=>{ const out=[];
+    for(const x of piecesIn){ const c=cutLW?cutLW(x):{L:x.lung,W:x.larg}; for(let i=(skip&&skip.get(x))||0;i<x.pz;i++) out.push({w:c.L,h:c.W,ref:x,norot:!!x.grain}); }
+    return out; };
+  /* D-277: bucățile din grupuri ies din rândurile lor și intră ca fâșie */
+  const gs=(groups||[]).filter(g=>g&&g.parts&&g.parts.length>1), taken=new Map();
+  gs.forEach(g=>g.parts.forEach(q=>taken.set(q.ref,(taken.get(q.ref)||0)+1)));
+  const items=all(taken), failed=[];
   const fitsAny=(w,h)=>(w<=PL&&h<=PW)||(h<=PL&&w<=PW);
   const defs=(defects||[]).map(d=>({id:d.id,sheet:Math.max(0,d.sheet|0),x:+d.x,y:+d.y,w:+d.w,h:+d.h}))
     .filter(d=>gClip(d,PL,PW));
@@ -201,6 +231,13 @@ function nest(piecesIn,PL,PW,kerf,stock,cutLW,defects){
   const allDefs=defs.filter(d=>!d.sheet);
   const fitsStock=it=>(stock||[]).some(s=>it.norot?(it.w<=s.L&&it.h<=s.W):((it.w<=s.L&&it.h<=s.W)||(it.h<=s.L&&it.w<=s.W)));
   const todo=[],skipped=[];
+  for(const g of gs){
+    const sum=k=>g.parts.reduce((a,q)=>a+q[k],0)+(g.parts.length-1)*kerf, mx=k=>Math.max.apply(null,g.parts.map(q=>q[k]));
+    const it={w:g.axis==="x"?sum("w"):mx("w"),h:g.axis==="x"?mx("h"):sum("h"),group:g,norot:true};
+    const ok=fitsStock(it)||(it.w<=PL&&it.h<=PW&&(!allDefs.length||gPlace(gBoard(PL,PW,allDefs,kerf,null),it,kerf,"short","short")));
+    if(ok&&it.w<=PL&&it.h<=PW) todo.push(it);
+    else { failed.push({id:g.id,name:g.name,w:it.w,h:it.h}); g.parts.forEach(q=>items.push({w:q.w,h:q.h,ref:q.ref,norot:true})); }
+  }
   for(const it of items){
     const fits=it.norot?(it.w<=PL&&it.h<=PW):fitsAny(it.w,it.h);
     if(!fits){ skipped.push(it); continue; }
@@ -213,10 +250,10 @@ function nest(piecesIn,PL,PW,kerf,stock,cutLW,defects){
   // conta i pannelli NUOVI, non i ritagli: quelli sono gia pagati
   const rank=r=>({neu:r.filter(b=>!b.stock).length, st:r.filter(b=>b.stock).length,
                   free:r.length?gBiggestFree(r[r.length-1]):0});
-  const solve=(dd,stk)=>{
+  const solve=(dd,stk,what)=>{
     let best=null,bestR=null;
     for(const ord of G_ORDERS) for(const rule of ["short","long"]) for(const pick of ["short","area"]){
-      const r=gPack(todo.slice().sort(ord),PL,PW,kerf,rule,pick,stk,dd);
+      const r=gPack((what||todo).slice().sort(ord),PL,PW,kerf,rule,pick,stk,dd);
       if(!r) continue;
       const s=rank(r);
       if(!bestR || s.neu<bestR.neu || (s.neu===bestR.neu && s.st<bestR.st) ||
@@ -231,6 +268,12 @@ function nest(piecesIn,PL,PW,kerf,stock,cutLW,defects){
     const clean=solve([],(stock||[]).map(s=>({L:s.L,W:s.W,id:s.id})));
     if(clean.bestR) info.extra=Math.max(0,run.bestR.neu-clean.bestR.neu);
   }
+  const grainInfo={extra:0,failed:failed};
+  if(gs.length&&run.bestR){
+    /* cât costă fibra continuă: aceleași piese, fără grupuri (panouri noi în plus) */
+    const out=new Set(skipped.map(x=>x.ref)), free=solve(defs,stock,all().filter(x=>!out.has(x.ref)));
+    if(free.bestR) grainInfo.extra=Math.max(0,run.bestR.neu-free.bestR.neu);
+  }
   const panels=(best||[]).map(bd=>{
     bd.eff=bd.used/(bd.L*bd.W)*100;
     bd.cuts=gCuts(bd.root);
@@ -239,7 +282,7 @@ function nest(piecesIn,PL,PW,kerf,stock,cutLW,defects){
     bd.sheetNo=bd.stock?0:bd.sheetNo;
     return bd;
   });
-  return {panels,skipped,defectInfo:info};
+  return {panels,skipped,defectInfo:info,grainInfo};
 }
 
 /* sequenza dei tagli, in profondita: stacchi una striscia e la finisci
@@ -265,7 +308,7 @@ function gSeq(root){
   const out=[];
   (function walk(n){
     if(n.a&&n.b){ walk(n.a); walk(n.b); }
-    else if(n.ref&&n.ref!==G_DEFECT) out.push({x:n.x,y:n.y,w:n.w,h:n.h,ref:n.ref});
+    else if(n.ref&&n.ref!==G_DEFECT){ const o={x:n.x,y:n.y,w:n.w,h:n.h,ref:n.ref}; if(n.set) o.set=n.set; out.push(o); }
   })(root);
   return out;
 }
