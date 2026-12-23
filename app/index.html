@@ -9889,6 +9889,8 @@ function drawerPlan(cfg,g){
     /* fianco più grosso di quanto ammette la guida: si dice, la misura resta quella del costruttore (le guide di drawers-more lo dicono già) */
     const gI=((state.settings||{}).hwProd||{}).guida||"blum_tandem", gS=slideById(gI)||{};
     if(!MO&&gS.maxSide&&t>gS.maxSide+0.01){ const gN=typeof hwItemById==="function"?hwItemById("guida",gI):null; warn.push({k:"wDrawMoreSideTh",g:gN?gN.brand+" "+(gN.n[state.lang]||gN.n.it):"Blum",t,max:gS.maxSide}); }
+    /* fianchi così grossi che la cassa non passa nel vano (corpo da 25 mm: 42 − 2×25 < 0): il cassetto non si può fare, quindi non esce in distinta */
+    if(woodUnder()&&out.boxW>clear-2){ if(!warn.some(w=>w.k==="wDrawMoreSideTh")) warn.push({k:"wDrawNarrow"}); out.ok=0; return out; }
     if(MO&&MO.kind==="wood"&&MO.minBoxW&&lw<MO.minBoxW){ const rr=EBDrawersMore.runner(MO.id); warn.push({k:"wDrawMoreMinBox",sys:rr.brand+" "+rr.name,have:lw,min:MO.minBoxW}); out.ok=0; return out; }
   }
   const minW=sys.metal?150:(2*t+60);

@@ -24,3 +24,11 @@ test("laterala sertarului mai groasă decât admite glisiera: se spune, cota ră
   for (const k of ["blums_tandem19_locking", "blums_tandem19_hook_peg"]) assert.equal(C(k).maxSide, 19, k);
   assert.ok(!C("blum_230m").maxSide && !C("haf_ball").maxSide);
 });
+test("laterale prea groase pentru gol (corp de 25 mm): caseta nu încape, deci sertarul nu iese în distinctă", () => {
+  for (const g of ["blum_tandem", "blum_movento", "gr_dynapro", "blums_tandem19_locking"]) for (const [mat, th] of [["m18", 18], ["m19", 19], ["m25", 25]]) {
+    const c = JSON.parse(JSON.stringify(base)); c.cfg.matBody = mat; c.settings.hwProd.guida = g; const r = runCase(c), row = front(r);
+    if (th === 25) assert.equal(row, undefined, g + " " + th); else assert.ok(row && row.lung + 2 * th <= r.geom.L_int - 2, g + " " + th);
+  }
+  /* pe glisiere laterale lățimea exterioară e cea a producătorului, deci 25 mm încape */
+  const c = JSON.parse(JSON.stringify(base)); c.cfg.matBody = "m25"; c.settings.hwProd.guida = "blum_230m"; assert.ok(front(runCase(c)));
+});
