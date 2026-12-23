@@ -936,13 +936,13 @@
     "larg": "P",
     "sp": "H"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Natural Davos Oak"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "B3 Nightstand left",
@@ -958,13 +958,13 @@
     "larg": "H",
     "sp": "P"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Natural Davos Oak"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "B3 Nightstand left",
@@ -1068,13 +1068,13 @@
     "larg": "P",
     "sp": "H"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Natural Davos Oak"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "B4 Nightstand right",
@@ -1090,13 +1090,13 @@
     "larg": "H",
     "sp": "P"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Natural Davos Oak"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "B4 Nightstand right",
@@ -1384,7 +1384,7 @@
    "gen": "D1 Desk",
    "modulo": "D1 Desk B",
    "elemento": "Fronte/Retro cassetto",
-   "lung": 336,
+   "lung": 372,
    "larg": 196,
    "pz": 6,
    "bordo": "1L",
@@ -1406,7 +1406,7 @@
    "gen": "D1 Desk",
    "modulo": "D1 Desk B",
    "elemento": "Fondo cassetto",
-   "lung": 336,
+   "lung": 372,
    "larg": 530,
    "pz": 3,
    "bordo": "",
@@ -2045,7 +2045,7 @@
    "rot": 0
   }
  },
- "geomVersion": 3,
+ "geomVersion": 4,
  "survey": {
   "walls": [
    {
