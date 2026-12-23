@@ -64,8 +64,11 @@ function gClip(d,L,W){
 }
 
 /* o coală (întreagă sau rest) cu zonele ei deja tăiate din arbore */
-function gBoard(L,W,defs,kerf,stock){
-  const bd={root:gNode(0,0,L,W),rects:[],used:0,L:L,W:W,stock:stock||null,defects:[],hasDef:false};
+/* îndreptarea (D-284): `tr`={x,y} = cât se scoate de pe fiecare latură înainte de prima piesă. Coordonatele rămân ale colii brute. */
+const G_NOTRIM={x:0,y:0};
+function gBoard(L,W,defs,kerf,stock,tr){
+  tr=tr||G_NOTRIM;
+  const bd={root:gNode(tr.x,tr.y,L-2*tr.x,W-2*tr.y),trim:tr,rects:[],used:0,L:L,W:W,stock:stock||null,defects:[],hasDef:false};
   const list=(defs||[]).map(d=>gClip(d,L,W)).filter(Boolean)
     .sort((a,b)=>a.y-b.y||a.x-b.x||(a.id>b.id?1:a.id<b.id?-1:0));
   for(const d of list){
@@ -192,7 +195,7 @@ function gPack(items,PL,PW,kerf,rule,pick,stock,defs){
        dacă la sfârșit a rămas goală, nu se folosește deloc. */
     for(;;){
       if(++newNo>lim){ it.defect=true; left.push(it); break; }   // numai cu zone de defect: nicio coală n-o primește
-      const bd=gBoard(PL,PW,dfs.filter(d=>!d.sheet||d.sheet===newNo),kerf,null);
+      const bd=gBoard(PL,PW,dfs.filter(d=>!d.sheet||d.sheet===newNo),kerf,null,it.tr);
       bd.sheetNo=newNo;
       boards.push(bd);
       if(gPlace(bd,it,kerf,rule,pick)) break;
@@ -220,7 +223,7 @@ const G_ORDERS=[
   (a,b)=>b.w-a.w || b.h-a.h,
 ];
 
-function nest(piecesIn,PL,PW,kerf,stock,cutLW,defects,groups,norotAll){
+function nest(piecesIn,PL,PW,kerf,stock,cutLW,defects,groups,norotAll,trim){
   const all=(skip)=>{ const out=[];
     for(const x of piecesIn){ const c=cutLW?cutLW(x):{L:x.lung,W:x.larg}; for(let i=(skip&&skip.get(x))||0;i<x.pz;i++) out.push({w:c.L,h:c.W,ref:x,norot:!!(norotAll||x.grain)}); }
     return out; };
@@ -235,11 +238,17 @@ function nest(piecesIn,PL,PW,kerf,stock,cutLW,defects,groups,norotAll){
   const hasDefects=defs.length>0||stockDef;
   const allDefs=defs.filter(d=>!d.sheet);
   const fitsStock=it=>(stock||[]).some(s=>it.norot?(it.w<=s.L&&it.h<=s.W):((it.w<=s.L&&it.h<=s.W)||(it.h<=s.L&&it.w<=s.W)));
+  /* Îndreptarea privește numai coala nouă: restul din stoc are deja marginile tăiate. O piesă care intră doar pe coala întreagă o primește
+     neîndreptată pe direcția aceea (bd.trim spune cât s-a scos de fapt), nu dispare din plan. */
+  const T=Math.max(0,+trim||0), TR=T?[{x:T,y:T},{x:0,y:T},{x:T,y:0},G_NOTRIM]:[G_NOTRIM];
+  const trimFor=it=>TR.find(q=>{ const L=PL-2*q.x, W=PW-2*q.y;
+    return ((it.w<=L&&it.h<=W)||(!it.norot&&it.h<=L&&it.w<=W))&&(!allDefs.length||gPlace(gBoard(PL,PW,allDefs,kerf,null,q),Object.assign({},it),kerf,"short","short")); });
   const todo=[],skipped=[];
   for(const g of gs){
     const sum=k=>g.parts.reduce((a,q)=>a+q[k],0)+(g.parts.length-1)*kerf, mx=k=>Math.max.apply(null,g.parts.map(q=>q[k]));
     const it={w:g.axis==="x"?sum("w"):mx("w"),h:g.axis==="x"?mx("h"):sum("h"),group:g,norot:true};
-    const ok=fitsStock(it)||(it.w<=PL&&it.h<=PW&&(!allDefs.length||gPlace(gBoard(PL,PW,allDefs,kerf,null),it,kerf,"short","short")));
+    it.tr=trimFor(it);
+    const ok=fitsStock(it)||!!it.tr;
     if(ok&&it.w<=PL&&it.h<=PW) todo.push(it);
     else { failed.push({id:g.id,name:g.name,w:it.w,h:it.h}); g.parts.forEach(q=>items.push({w:q.w,h:q.h,ref:q.ref,norot:true})); }
   }
@@ -247,7 +256,8 @@ function nest(piecesIn,PL,PW,kerf,stock,cutLW,defects,groups,norotAll){
     const fits=it.norot?(it.w<=PL&&it.h<=PW):fitsAny(it.w,it.h);
     if(!fits){ (fitsStock(it)?todo:skipped).push(it); continue; }   // mai mare decât coala, dar intră pe un rest din stoc
     /* o piesă care încape pe coală curată, dar nu pe una cu zonele care se repetă pe fiecare coală: nu se pune nicăieri */
-    if(allDefs.length&&!fitsStock(it)&&!gPlace(gBoard(PL,PW,allDefs,kerf,null),it,kerf,"short","short")){
+    it.tr=trimFor(it);
+    if(!it.tr&&!fitsStock(it)){
       it.defect=true; skipped.push(it); continue;
     }
     todo.push(it);

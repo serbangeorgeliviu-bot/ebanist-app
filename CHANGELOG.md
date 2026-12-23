@@ -3,6 +3,17 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.190.0 — 23 decembrie 2026
+
+**Placa se îndreaptă înainte de debitare, iar corpurile late stau pe 6 picioare (D-284).**
+- **Îndreptarea plăcii:** planul de tăiere scoate întâi 10 mm de pe fiecare latură a plăcii noi. Marginea plăcii întregi poate fi ciupită până la 10 mm, iar dimensiunea ei poate varia cu ±5 mm (fișa Egger Eurodekor). Se schimbă din Setări → Panou și debitare; 0 = ca înainte.
+- Cotele tăierilor pornesc de la marginea îndreptată. Resturile din stoc nu se îndreaptă din nou.
+- O piesă care are nevoie de toată placa rămâne în plan, pe o placă neîndreptată, cu avertisment.
+- O piesă care oricum se taie în două se împarte după placa îndreptată (2780 mm, nu 2800).
+- Unele proiecte pot cere o placă în plus; comanda și devizul pe plăci întregi arată numărul nou.
+- **Picioare:** de la 900 mm lățime, 6 în loc de 4: trei în față, trei în spate. Se văd în distinctă, deviz, comandă, 3D și fișa de montaj.
+- `GEOM_VERSION` 6: într-un proiect vechi, bara de recalculare arată diferența; picioarele nu se schimbă singure (D-39). Planul de tăiere folosește îndreptarea imediat.
+
 ## 5.189.0 — 23 decembrie 2026
 
 **Mulțumirea pentru cine plătește (D-283).** Până acum, după plată apărea numai „Pro activ ✓”, două secunde.

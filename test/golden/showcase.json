@@ -47,9 +47,9 @@
   "operations": 1748,
   "sheets": 248,
   "hwLines": 47,
-  "hwQty": 496.83,
+  "hwQty": 510.83,
   "hwFree": 4,
-  "netto": 6612.53,
+  "netto": 6630.73,
   "buildWarn": {
    "liftWarn:power": 2,
    "liftWarn:unv": 3
@@ -79,9 +79,9 @@
   "operations": 732,
   "sheets": 85,
   "hwLines": 55,
-  "hwQty": 277,
+  "hwQty": 279,
   "hwFree": 6,
-  "netto": 5588.79,
+  "netto": 5591.39,
   "buildWarn": {
    "slideWarn:noFormula": 1,
    "slideWarn:drawing": 1,

@@ -968,8 +968,8 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
   /* ---- Motore locale superato ----
      Dopo un deploy, il service worker puo tenere in vita la copia vecchia per
      giorni: l'utente continua a generare distinte col motore sbagliato senza
-     accorgersene. Qui si finge che il server abbia gia la versione 6 e si
-     verifica che l'esportazione si FERMI, non che avvisi (locale 5, server 6). */
+     accorgersene. Qui si finge che il server abbia gia la versione 7 e si
+     verifica che l'esportazione si FERMI, non che avvisi (locale 6, server 7). */
   head("Motore vecchio in cache — l'esportazione si ferma, non avvisa");
   {
     /* `serviceWorkers: block`: senza, il service worker prende lui la richiesta
@@ -979,19 +979,19 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
     const ctx = await browser.newContext({ viewport: { width: 412, height: 915 },
                                            serviceWorkers: "block" });
     const sp = await ctx.newPage();
-    // il file sul server dice 6; quello caricato in pagina dice 5
+    // il file sul server dice 7; quello caricato in pagina dice 6
     await sp.route(/ebanist-core\.js\?gv=/, route => route.fulfill({
       status: 200, contentType: "text/javascript",
-      body: "var GEOM_VERSION = 6; /* GEOM_VERSION-MARKER */"
+      body: "var GEOM_VERSION = 7; /* GEOM_VERSION-MARKER */"
     }));
     await sp.goto(URL);
     await sp.waitForTimeout(3300);
     await sp.evaluate(() => closeSheets());
     await sp.waitForTimeout(300);
 
-    ok("il motore locale si dichiara alla versione 5", await sp.evaluate(() => GEOM_VERSION) === 5);
+    ok("il motore locale si dichiara alla versione 6", await sp.evaluate(() => GEOM_VERSION) === 6);
     const remote = await sp.evaluate(() => checkGeomVersion());
-    ok("il verificatore vede la 6 sul server", remote === 6, "remote=" + remote);
+    ok("il verificatore vede la 7 sul server", remote === 7, "remote=" + remote);
     ok("la barra rossa compare e non si chiude da sola",
        await sp.evaluate(() => !!document.getElementById("geomStaleBar")));
     ok("l'esportazione e BLOCCATA", await sp.evaluate(() => exportAllowed() === false));
@@ -1008,7 +1008,7 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
     await sp.unroute(/ebanist-core\.js\?gv=/);
     await sp.route(/ebanist-core\.js\?gv=/, route => route.fulfill({
       status: 200, contentType: "text/javascript",
-      body: "var GEOM_VERSION = 5; /* GEOM_VERSION-MARKER */"
+      body: "var GEOM_VERSION = 6; /* GEOM_VERSION-MARKER */"
     }));
     await sp.evaluate(() => checkGeomVersion());
     ok("allineati, la barra sparisce", await sp.evaluate(() => !document.getElementById("geomStaleBar")));
@@ -8041,6 +8041,56 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Setări: IVA 250 %, lamă negativă și placă de 50 mm nu se salvează", r.ivaBlock && r.kerfBlock && r.panelBlock, JSON.stringify(r));
     ok("Lot 1: textele noi sunt în toate cele 7 limbi", r.i18n);
     await pg.evaluate(() => { closeSheets(); });
+  }
+
+  head("Îndreptarea plăcii și 6 picioare de la 900 mm (D-284)");
+  {
+    const r = await pg.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {};
+      const keepP = state.projects, keepA = state.activeId, keepL = state.lang, keepS = JSON.stringify(state.settings), keepPro = PRO; PRO = true;
+      closeSheets();
+      const mk = gv => { const p = { id: uid(), name: "trim", client: "", date: "2026-12-23", pieces: [], configs: {}, layout: {}, geomVersion: gv }; state.projects = [p]; state.activeId = p.id; return p; };
+      let p = mk(GEOM_VERSION);
+      generateInto(p, { ...PRESETS.base, name: "Lat", L: 900, support: "piedini", plinth: 100 });
+      generateInto(p, { ...PRESETS.base, name: "Ingust", L: 899, support: "piedini", plinth: 100 });
+      generateInto(p, { ...PRESETS.base, name: "Soclu", L: 1200, support: "zoccolo", plinth: 100 });
+      const pz = m => p.pieces.filter(x => x.modulo === m && x.elemento === "Piedino regolabile").reduce((n, x) => n + x.pz, 0);
+      o.rows = [pz("Lat"), pz("Ingust"), pz("Soclu")];
+      o.pl = plinthFeet(p, "Soclu");
+      /* setarea: implicit 10, se salvează 0, 200 se respinge */
+      o.def = trimMm();
+      document.getElementById("btnSettings").click(); await w(150);
+      const f = document.getElementById("sTrim"), save = () => document.getElementById("btnSettingsSave").click();
+      o.field = f.value; f.value = "200"; save(); await w(60); o.bad = trimMm();
+      f.value = "0"; save(); await w(150); o.zero = trimMm(); closeSheets();
+      const plan = () => sawPlans(p).plans.flatMap(x => x.panels);
+      o.t0 = plan().every(b => b.trim.x === 0 && b.trim.y === 0);
+      state.settings.trim = 10; persist();
+      const pans = plan();
+      o.t10 = pans.length > 0 && pans.every(b => b.trim.x === 10 && b.trim.y === 10 && b.rects.every(q => q.x >= 10 && q.y >= 10 && q.x + q.w <= b.L - 10 && q.y + q.h <= b.W - 10));
+      setView("nest"); renderNest();
+      o.txt = document.querySelectorAll("#nestBody .trimln").length === pans.length && document.querySelectorAll("#nestBody .trimz").length === pans.length;
+      const c0 = pans[0].cuts[0]; o.cut = cutAt(c0, pans[0], state.settings.kerf) === Math.round(c0.at - state.settings.kerf - 10);
+      const doc = atDocSaw(p); o.doc = doc.includes(esc(t("trimDo").replace("{n}", "10"))) && !/undefined|NaN/.test(doc);
+      /* piesa cât placa: rămâne în plan, cu avertisment */
+      p.pieces.push({ ...p.pieces.find(x => x.elemento === "Fianco"), id: uid(), modulo: "X", elemento: "Pannello", lung: 2795, larg: 500, pz: 1, man: 1 });
+      const w1 = atDocSaw(p); o.full = w1.includes(esc(t("trimNoL").replace("{n}", "10"))) && !w1.includes(tat("docSawOver"));
+      /* proiect vechi: 4 picioare la soclu până acceptă, iar diferența se vede */
+      p = mk(5); generateInto(p, { ...PRESETS.base, name: "Vechi", L: 1200, support: "zoccolo", plinth: 100 }); p.geomVersion = 5;
+      o.old = plinthFeet(p, "Vechi"); const d = geomDiff(p);
+      o.diff = d.length === 1 && d[0].vecchio.pz === 4 && d[0].nuovo.pz === 6;
+      p.geomVersion = GEOM_VERSION; o.acc = plinthFeet(p, "Vechi") === 6 && geomDiff(p).length === 0;
+      o.i18n = ["en", "ro", "it", "fr", "de", "pl", "es"].every(l => ["fTrim", "trimHint", "trimDo", "trimNoL", "trimNoW", "trimNoLW"].every(k => I18N[l][k]));
+      state.projects = keepP; state.activeId = keepA; state.lang = keepL; state.settings = JSON.parse(keepS); PRO = keepPro; persist(); render();
+      return o;
+    });
+    ok("Picioare: 6 la 900 mm, 4 la 899; soclu de 1200 → 6", r.rows[0] === 6 && r.rows[1] === 4 && r.rows[2] === 0 && r.pl === 6, JSON.stringify(r));
+    ok("Îndreptare: implicit 10 mm, 0 se salvează, 200 se respinge", r.def === 10 && r.field === "10" && r.bad === 10 && r.zero === 0, JSON.stringify(r));
+    ok("Planul de tăiere lasă 10 mm liberi pe fiecare latură; cu 0, planul e pe placa întreagă", r.t0 && r.t10);
+    ok("Rost și PDF: îndreptarea e scrisă și desenată, cotele pornesc de la marginea îndreptată", r.txt && r.cut && r.doc, JSON.stringify(r));
+    ok("O piesă de 2795 mm rămâne în plan, cu avertisment, nu dispare", r.full);
+    ok("Proiect vechi: 4 picioare până la acceptare, iar diferența 4 → 6 e arătată", r.old === 4 && r.diff && r.acc, JSON.stringify(r));
+    ok("Textele îndreptării sunt în toate cele 7 limbi", r.i18n);
   }
 
   head("Audit 18.12.2026, Lotul 2: mesaje tradotte, nume elemente, italiană cu diacritice, limbă, backup/import/stare corupte, selectoare sigure");

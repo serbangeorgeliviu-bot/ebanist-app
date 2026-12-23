@@ -3351,6 +3351,8 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
     <div class="f"><label data-i="fWidth" for="sPanelW">Largh. (mm)</label><input id="sPanelW" type="number" inputmode="numeric"></div>
     <div class="f"><label data-i="fKerf" for="sKerf">Lama (mm)</label><input id="sKerf" type="number" inputmode="numeric"></div>
   </div>
+  <div class="f"><label data-i="fTrim" for="sTrim">Refilo lastra, per lato (mm)</label><input id="sTrim" type="number" inputmode="decimal" min="0" max="50" step="1">
+    <p class="mini" data-i="trimHint"></p></div>
   <!-- Il decoro direzionale non e un dettaglio estetico: se la venatura ha un
        verso, un pezzo non si puo ruotare per farlo entrare nella lastra, e il
        controllo del formato cambia risposta. -->
@@ -4703,6 +4705,14 @@ Object.assign(I18N.de,{"hwFill": "Blendenbefestigung (Keku)"});
 Object.assign(I18N.pl,{"hwFill": "Mocowania zaślepek (Keku)"});
 Object.assign(I18N.es,{"hwFill": "Fijaciones de cubrejuntas (Keku)"});
 /* D-116: grupele din Setări */
+/* D-284: îndreptarea plăcii */
+Object.assign(I18N.it,{"fTrim": "Rifilatura lastra, per lato (mm)", "trimHint": "Il bordo della lastra intera può essere scheggiato fino a 10 mm. 0 = nessuna rifilatura.", "trimDo": "Prima rifila la lastra: {n} mm per lato. Le quote dei tagli partono dal bordo rifilato.", "trimNoL": "Un pezzo occupa tutta la lunghezza della lastra: lì non resta spazio per rifilare {n} mm. Controlla misura e bordi prima di tagliare.", "trimNoW": "Un pezzo occupa tutta la larghezza della lastra: lì non resta spazio per rifilare {n} mm. Controlla misura e bordi prima di tagliare.", "trimNoLW": "Un pezzo occupa tutta la lastra: non resta spazio per rifilare {n} mm. Controlla misura e bordi prima di tagliare."});
+Object.assign(I18N.ro,{"fTrim": "Îndreptarea plăcii, pe latură (mm)", "trimHint": "Marginea plăcii întregi poate fi ciupită până la 10 mm. 0 = fără îndreptare.", "trimDo": "Întâi îndreaptă placa: {n} mm pe fiecare latură. Cotele tăierilor pornesc de la marginea îndreptată.", "trimNoL": "O piesă ocupă toată lungimea plăcii: acolo nu e loc să scoți {n} mm. Verifică dimensiunea și marginile înainte de tăiere.", "trimNoW": "O piesă ocupă toată lățimea plăcii: acolo nu e loc să scoți {n} mm. Verifică dimensiunea și marginile înainte de tăiere.", "trimNoLW": "O piesă ocupă toată placa: nu e loc să scoți {n} mm. Verifică dimensiunea și marginile înainte de tăiere."});
+Object.assign(I18N.en,{"fTrim": "Board edge trim, per side (mm)", "trimHint": "The edge of a full board can be chipped by up to 10 mm. 0 = no trim.", "trimDo": "Trim the board first: {n} mm off each side. Cut positions start from the trimmed edge.", "trimNoL": "A part takes the full length of the board: there is no room to trim {n} mm there. Check the size and the edges before you cut.", "trimNoW": "A part takes the full width of the board: there is no room to trim {n} mm there. Check the size and the edges before you cut.", "trimNoLW": "A part takes the whole board: there is no room to trim {n} mm. Check the size and the edges before you cut."});
+Object.assign(I18N.fr,{"fTrim": "Délignage du panneau, par côté (mm)", "trimHint": "Le bord d'un panneau entier peut être ébréché jusqu'à 10 mm. 0 = pas de délignage.", "trimDo": "Délignez d'abord le panneau : {n} mm par côté. Les cotes de coupe partent du bord déligné.", "trimNoL": "Une pièce occupe toute la longueur du panneau : pas de place pour déligner {n} mm à cet endroit. Vérifiez la dimension et les bords avant de couper.", "trimNoW": "Une pièce occupe toute la largeur du panneau : pas de place pour déligner {n} mm à cet endroit. Vérifiez la dimension et les bords avant de couper.", "trimNoLW": "Une pièce occupe tout le panneau : pas de place pour déligner {n} mm. Vérifiez la dimension et les bords avant de couper."});
+Object.assign(I18N.de,{"fTrim": "Besäumung der Platte, je Seite (mm)", "trimHint": "Die Kante einer ganzen Platte kann bis zu 10 mm ausgebrochen sein. 0 = keine Besäumung.", "trimDo": "Zuerst die Platte besäumen: {n} mm je Seite. Die Schnittmaße gelten ab der besäumten Kante.", "trimNoL": "Ein Teil braucht die ganze Plattenlänge: dort ist kein Platz, um {n} mm zu besäumen. Vor dem Schnitt Maß und Kanten prüfen.", "trimNoW": "Ein Teil braucht die ganze Plattenbreite: dort ist kein Platz, um {n} mm zu besäumen. Vor dem Schnitt Maß und Kanten prüfen.", "trimNoLW": "Ein Teil braucht die ganze Platte: kein Platz, um {n} mm zu besäumen. Vor dem Schnitt Maß und Kanten prüfen."});
+Object.assign(I18N.pl,{"fTrim": "Obrównanie płyty, na stronę (mm)", "trimHint": "Krawędź całej płyty może być wyszczerbiona do 10 mm. 0 = bez obrównania.", "trimDo": "Najpierw obrównaj płytę: {n} mm z każdej strony. Wymiary cięć liczone są od obrównanej krawędzi.", "trimNoL": "Element zajmuje całą długość płyty: nie ma tam miejsca na obrównanie {n} mm. Przed cięciem sprawdź wymiar i krawędzie.", "trimNoW": "Element zajmuje całą szerokość płyty: nie ma tam miejsca na obrównanie {n} mm. Przed cięciem sprawdź wymiar i krawędzie.", "trimNoLW": "Element zajmuje całą płytę: nie ma miejsca na obrównanie {n} mm. Przed cięciem sprawdź wymiar i krawędzie."});
+Object.assign(I18N.es,{"fTrim": "Saneado del tablero, por lado (mm)", "trimHint": "El borde de un tablero entero puede estar astillado hasta 10 mm. 0 = sin saneado.", "trimDo": "Primero sanea el tablero: {n} mm por lado. Las cotas de corte parten del borde saneado.", "trimNoL": "Una pieza ocupa todo el largo del tablero: ahí no queda sitio para sanear {n} mm. Comprueba la medida y los bordes antes de cortar.", "trimNoW": "Una pieza ocupa todo el ancho del tablero: ahí no queda sitio para sanear {n} mm. Comprueba la medida y los bordes antes de cortar.", "trimNoLW": "Una pieza ocupa todo el tablero: no queda sitio para sanear {n} mm. Comprueba la medida y los bordes antes de cortar."});
 Object.assign(I18N.it,{"stgFirm": "Azienda e offerta", "stgCut": "Pannello e taglio", "stgApp": "App e aspetto"});
 Object.assign(I18N.ro,{"stgFirm": "Firmă și ofertă", "stgCut": "Panou și debitare", "stgApp": "Aplicație și aspect"});
 Object.assign(I18N.en,{"stgFirm": "Company & quotes", "stgCut": "Panel & cutting", "stgApp": "App & appearance"});
@@ -5727,7 +5737,7 @@ function defaultState(){
      un link non deve trovarsi davanti la commessa di qualcun altro. */
   const p = {id:uid(),name:"Ebanist demo",client:"",date:new Date().toISOString().slice(0,10),pieces,geomVersion:1,demo:1};
   return {lang:detectLang(),activeId:p.id,projects:[p],
-    settings:{panelL:2800,panelW:2070,decor_directional:false,kerf:4,priceM2:42,priceMl:1.2,waste:15,labor:0,hourly:35,
+    settings:{panelL:2800,panelW:2070,decor_directional:false,kerf:4,trim:10,priceM2:42,priceMl:1.2,waste:15,labor:0,hourly:35,
       coName:"",coInfo:"",margin:30,iva:20,
       hwCern:1.4,hwGuida:6.5,hwMan:3.5,hwSup:0.08,hwAsta:1.2,hwPied:0.9,hwBin:45,hwConn:0.35,hwPush:2.5,
       hwProd:{cern:"blum_71b3550",guida:"blum_tandem",man:"gen_man",sup:"haf_sup",asta:"gen_asta",pied:"haf_axilo",bin:"haf_slido",conn:"haf_minifix",push:"blum_tipon_a"},
@@ -7141,7 +7151,19 @@ function computeTotals(p){
 /* «Decor direcțional» (Setări) blochează rotirea tuturor pieselor, exact ca verificarea A10 (auditCtx): altfel controlul spune „nu încape
    fără rotire", iar planul o rotește */
 const grainAll=()=>!!(state&&state.settings&&state.settings.decor_directional);
-const nest=(p,PL,PW,kerf,stock,defects,groups)=>EBNest.nest(p,PL,PW,kerf,stock,cutLW,defects,groups,grainAll());
+const nest=(p,PL,PW,kerf,stock,defects,groups)=>EBNest.nest(p,PL,PW,kerf,stock,cutLW,defects,groups,grainAll(),trimMm());
+/* D-284: îndreptarea colii noi înainte de debitare, mm pe fiecare latură (0 = fără). Placa livrată poate avea marginea ciupită până la 10 mm
+   și dimensiunea ±5 mm (fișa Egger Eurodekor, EN 14323). */
+function trimMm(){ const v=+(state.settings||{}).trim; return isFinite(v)&&v>=0?Math.min(50,v):10; }
+/* cota de reglat la circular: de la marginea îndreptată, nu de la cea brută */
+const cutAt=(c,pan,kerf)=>Math.round(c.at-kerf-((pan.trim||{})[c.dir==="v"?"x":"y"]||0));
+/* ce scrie sub fiecare coală: întâi îndreptarea sau de ce nu e loc de ea; un rest din stoc nu are nevoie */
+function trimLine(pan){
+  const T=trimMm(); if(!T||pan.stock||!pan.trim) return null;
+  const x=pan.trim.x, y=pan.trim.y;
+  if(x&&y) return {t:t("trimDo").replace("{n}",fmtMm(T))};
+  return {warn:1,t:t(x?"trimNoW":y?"trimNoL":"trimNoLW").replace("{n}",fmtMm(T))};
+}
 /* D-277: grupurile cu fibră continuă ale materialului, ca fâșii pentru planul de debitare */
 const gsFor=(p,label)=>{ if(!p||!Array.isArray(p.grainSets)||!p.grainSets.length) return [];
   const k=matKey(label), ls=[...new Set(p.pieces.map(x=>normMat(x.materiale)))].filter(l=>matKey(l)===k);
@@ -8021,9 +8043,10 @@ function renderNest(){
       div.innerHTML=`<h4>${esc(matLabelUI(m.label))}</h4>
         <div class="eff">${esc(t("panel"))} ${i+1}/${res.panels.length} · ${pan.L}×${pan.W} mm${pan.stock?` <span class="stock-tag">${esc(t("fromStock"))}</span>`:""} · <b>${fmt(pan.eff,1)}%</b> ${esc(t("efficiency"))}</div>`;
       div.insertAdjacentHTML("beforeend",panelSvg(pan,pan.L,pan.W,S.kerf,S.stockMin));
+      { const tl=trimLine(pan); if(tl) div.insertAdjacentHTML("beforeend",`<div class="mini trimln"${tl.warn?' style="color:var(--warn-t)"':""}>${tl.warn?"⚠ ":""}${esc(tl.t)}</div>`); }
       if(pan.cuts&&pan.cuts.length){
         const seq=pan.cuts.map((c,i)=>
-          `<span class="cut-i"><b>${i+1}</b><i class="cut-g">${c.dir==="v"?"\u2502":"\u2500"}</i>${Math.round(c.at-S.kerf)}</span>`).join("");
+          `<span class="cut-i"><b>${i+1}</b><i class="cut-g">${c.dir==="v"?"\u2502":"\u2500"}</i>${cutAt(c,pan,S.kerf)}</span>`).join("");
         div.insertAdjacentHTML("beforeend",`<div class="cutseq">${seq}</div>`);
       }
       frag.appendChild(div);
@@ -8091,6 +8114,8 @@ function gsMark(r){
   const ln=[0.12,0.24,0.76,0.88].map(k=>`<line x1="${r.x+6}" y1="${r.y+r.h*k}" x2="${r.x+r.w-6}" y2="${r.y+r.h*k}" stroke="#d8b777" stroke-width="4"/>`).join("");
   return `${ln}<g class="gsmark"><circle cx="${cx}" cy="${cy}" r="${R}" fill="#8a5a12"/><text x="${cx}" y="${cy}" font-size="${R*1.05}" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed,Arial" font-weight="700">${esc(r.set.name+r.set.k)}</text></g>`;
 }
+/* conturul util al colii, după îndreptare */
+function trimRect(tr,L,W,col,sw){ return tr&&(tr.x||tr.y)?`<rect class="trimz" x="${tr.x}" y="${tr.y}" width="${L-2*tr.x}" height="${W-2*tr.y}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-dasharray="${sw*5} ${sw*4}"/>`:""; }
 function panelSvg(pan,PL,PW,kerf,stockMin,codeOf){
   const rects=pan.rects.map(r=>{
     const cx=r.x+r.w/2, cy=r.y+r.h/2;
@@ -8132,7 +8157,7 @@ function panelSvg(pan,PL,PW,kerf,stockMin,codeOf){
     </pattern><pattern id="dfp" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
       <rect width="40" height="40" fill="#fde8e8"/><line x1="0" y1="0" x2="0" y2="40" stroke="#e06a6a" stroke-width="12"/>
     </pattern></defs>
-    <rect x="0" y="0" width="${PL}" height="${PW}" fill="url(#wst)" stroke="#0E3B2A" stroke-width="8"/>${keep}${rects}${dfx}
+    <rect x="0" y="0" width="${PL}" height="${PW}" fill="url(#wst)" stroke="#0E3B2A" stroke-width="8"/>${trimRect(pan.trim,PL,PW,"#0E3B2A",4)}${keep}${rects}${dfx}
     <g class="cutlay">${cuts}</g></svg>`;
 }
 
@@ -8403,7 +8428,7 @@ $("btnProjectDelete").addEventListener("click",async()=>{
 /* ================= SETTINGS & LANGUAGE ================= */
 $("btnSettings").addEventListener("click",()=>{
   const S=state.settings;
-  $("sPanelL").value=S.panelL;$("sPanelW").value=S.panelW;$("sKerf").value=S.kerf;
+  $("sPanelL").value=S.panelL;$("sPanelW").value=S.panelW;$("sKerf").value=S.kerf;$("sTrim").value=trimMm();
   $("sDecorDir").value=S.decor_directional?"1":"0";
   $("sEdgeComp").value=S.edgeComp?"1":"0";
   $("sCutMatTh").value=S.cutMatTh?"1":"0"; $("sCutNoAcc").value=S.cutNoAcc?"1":"0"; $("sCutNoHinge").value=S.cutNoHinge?"1":"0";
@@ -8548,7 +8573,7 @@ $("btnBkAuto").addEventListener("click",async()=>{
   closeSheets(); doRestore(o);
 });
 /* G-02 (audit 18.12.2026): limite pe setarile care intra in calcule; nimic nu se salveaza partial */
-const SET_LIMITS=[["sPanelL",100,10000],["sPanelW",100,10000],["sKerf",0,20],["sPriceM2",0,100000],["sPriceMl",0,100000],
+const SET_LIMITS=[["sPanelL",100,10000],["sPanelW",100,10000],["sKerf",0,20],["sTrim",0,50],["sPriceM2",0,100000],["sPriceMl",0,100000],
   ["sWaste",0,100],["sLabor",0,1000],["sHourly",0,10000],["sMargin",0,1000],["sIva",0,100]];
 function settingsOutOfRange(){
   for(const [id,lo,hi] of SET_LIMITS){
@@ -8574,6 +8599,7 @@ $("btnSettingsSave").addEventListener("click",()=>{
   S.edgeComp=$("sEdgeComp").value==="1";
   S.cutMatTh=$("sCutMatTh").value==="1"; S.cutNoAcc=$("sCutNoAcc").value==="1"; S.cutNoHinge=$("sCutNoHinge").value==="1";
   S.kerf=parseInt($("sKerf").value,10)||4;
+  { const v=parseFloat(String($("sTrim").value).replace(",",".")); S.trim=isFinite(v)&&v>=0?Math.min(50,v):10; }
   S.priceM2=parseFloat($("sPriceM2").value)||0; S.priceMl=parseFloat($("sPriceMl").value)||0;
   S.costMode=$("sCostMode").value; S.waste=parseFloat($("sWaste").value)||0; S.labor=parseFloat($("sLabor").value)||0; S.hourly=parseFloat($("sHourly").value)||35;
   S.margin=parseFloat($("sMargin").value)||0; S.iva=parseFloat($("sIva").value)||0;
@@ -9400,6 +9426,8 @@ function ledKit(lenMm){ const m=lenMm/1000, w=m*LED.wpm, drv=Math.max(1,Math.cei
 const MAT_VENT="Accessorio — griglia di aerazione";
 const MAT_FOLD="Accessorio — sistema anta pieghevole";
 const MAT_PIED="Accessorio — piedino regolabile";
+/* D-284: de la 900 mm lățime, corpul stă pe 6 picioare (trei în față, trei în spate), altfel fundul se lasă la mijloc */
+const FEET_WIDE=900, feetN=L=>+L>=FEET_WIDE?6:4;
 const MAT_PIED_CADRU="Accessorio — piedino cadru (Häfele 637.42)";
 /* fâșia de soclu a cadrului (U.14, D-117): jocul față de pardoseală (Häfele MB 12.109: înălțimea soclului = H − 5…10 mm) și pasul
    suporturilor de soclu. Generice, de confirmat în atelier. */
@@ -9696,10 +9724,12 @@ function trapz(rear,oL,oR){
 
 /* Divide un pezzo troppo grande per il pannello, preferendo i tagli che cadono
    dietro un ripiano o un tramezzo (giunzione nascosta). cands = posizioni lungo `lung`. */
-function splitSegments(lung,larg,cands,PL,PW){
+/* `trim` (D-284): se il pezzo va comunque diviso, ogni parte deve stare nella lastra gia rifilata */
+function splitSegments(lung,larg,cands,PL,PW,trim){
   const fits=(a,b)=>(a<=PL&&b<=PW)||(b<=PL&&a<=PW);
   if(fits(lung,larg)) return null;
-  const maxLen = larg<=PW ? PL : (larg<=PL ? PW : 0);
+  const tr=2*Math.max(0,+trim||0), uL=PL-tr, uW=PW-tr;
+  const maxLen = larg<=uW ? uL : (larg<=uL ? uW : larg<=PW ? uL : larg<=PL ? uW : 0);
   if(!maxLen||maxLen<80) return null;           // largo comunque: lo segnala l'avviso di nesting
   const sorted=(cands||[]).filter(c=>c>1&&c<lung-1).sort((a,b)=>a-b);
   const cuts=[]; let start=0, guard=0;
@@ -10288,7 +10318,7 @@ function buildCore(cfg){
     const rMat=(!mat&&spRole&&MAT&&MAT.mats)?MAT.mats[spRole]:null;   // spatele vine fără `mat`: materialul e al rolului
     const PF=!ex.cuts?null:(mat&&typeof panelFor==="function")?panelFor(mat)
             :rMat?{L:rMat.pw||PANL,W:rMat.ph||PANW}:null;
-    const segs = ex.cuts ? splitSegments(lung,larg,ex.cuts,(PF&&PF.L)||PANL,(PF&&PF.W)||PANW) : null;
+    const segs = ex.cuts ? splitSegments(lung,larg,ex.cuts,(PF&&PF.L)||PANL,(PF&&PF.W)||PANW,S0.trim) : null;
     if(!segs){ put(elemento,lung,larg,ex.angL,ex.angR); return; }
     /* sul giunto nascosto non si borda: il lato tagliato resta grezzo */
     const bc0=bandCount(bordo);
@@ -10487,11 +10517,11 @@ function buildCore(cfg){
     bxRole="zoccolo";
     bx(wL(zz)+tF,L-wR(zz)-tF,0,pl,zz-tZ,zz,"p");
     /* D-190 (bucătărie): cu `cfg.legs` corpul stă pe picioare reglabile rotunde, ascunse în spatele soclului, iar soclul se prinde pe ele cu clipsuri.
-       Numai desen 3D (patru cilindri ø50, ca cei patru picioare din deviz — piedMods); distinta pieselor rămâne cea de dinainte. */
+       Numai desen 3D (cilindri ø50, câte picioare sunt și în deviz — plinthFeet); distinta pieselor rămâne cea de dinainte. */
     if(cfg&&cfg.legs){
       bxRole="piedino";
       const R=25, fzB=30+(trOn?TR.P:0)+R, fzF=zz-tZ-R-5, zs=(fzF-fzB>=2*R)?[fzB,fzF]:[fzB];
-      for(const fx of [tF+20+R,L-tF-20-R]) for(const fz of zs){
+      for(const fx of feetN(L)>4?[tF+20+R,L/2,L-tF-20-R]:[tF+20+R,L-tF-20-R]) for(const fz of zs){
         const pc=Array.from({length:16},(_,i)=>{ const an=2*Math.PI*i/16; return [fx+R*Math.cos(an),fz+R*Math.sin(an)]; });
         boxes.push({x0:fx-R,x1:fx+R,y0:0,y1:pl,z0:fz-R,z1:fz+R,kind:"p",role:"piedino",pk:++bxPk,pc});
       }
@@ -10506,11 +10536,12 @@ function buildCore(cfg){
     bx(0,L,SOC_FRAME.gap,pl,zz-tZ,zz,"p");
   }
   if(support==="piedini"&&pl>=30){
-    add("Piedino regolabile",pl,50,4,"",MAT_PIED,{role:"accessorio"});
+    add("Piedino regolabile",pl,50,feetN(L),"",MAT_PIED,{role:"accessorio"});
     /* i piedini dietro si spostano davanti al gradino: sotto il corpo c'e muro */
     const fzR=30+(trOn?TR.P:0);
     bxRole="piedino";
-    for(const [fx,fz] of [[tF+20,fzR],[L-tF-70,fzR],[tF+20,P-80],[L-tF-70,P-80]]) bx(fx,fx+50,0,pl,fz,fz+50,"p");
+    const fxs=feetN(L)>4?[tF+20,L/2-25,L-tF-70]:[tF+20,L-tF-70];
+    for(const fz of [fzR,P-80]) for(const fx of fxs) bx(fx,fx+50,0,pl,fz,fz+50,"p");
   }
   if(!PT&&cfg.tram>0){
     // i tramezzi restano perpendicolari al fondo: solo le sezioni esterne sono trapezoidali
@@ -16193,6 +16224,11 @@ function geomDiff(p){
       for(const o of os) out.push({modulo:name,elemento:k,vecchio:o,nuovo:null});
     }
     for(const [k,os] of oldBy) if(!newBy.has(k)) for(const o of os) out.push({modulo:name,elemento:k,vecchio:o,nuovo:null});
+    /* D-284: picioarele din spatele soclului nu sunt rând în distinctă, dar se cumpără: diferența se arată și ea */
+    for(const m of new Set(old.filter(x=>/^zoccolo(?! telaio)/i.test(x.elemento||"")).map(x=>x.modulo||name))){
+      const a=plinthFeet(p,m), b=plinthFeet(p,m,1), h=+cfgs[name].plinth||0;
+      if(a!==b) out.push({modulo:m,elemento:"Piedino regolabile",vecchio:{lung:h,larg:50,pz:a},nuovo:{lung:h,larg:50,pz:b}});
+    }
   }
   return out;
 }
@@ -18715,7 +18751,7 @@ function sawMini(u){
     return `<rect x="${x.x}" y="${x.y}" width="${x.w}" height="${x.h}" fill="${cur?"#ffe14a":dn?"#1f8f4e":"#555"}" stroke="${cur?"#fff":"#000"}" stroke-width="${cur?sw*1.6:sw/2}"/>`;
   }).join("");
   const df=(u.defects||[]).map(d=>`<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" fill="rgba(255,80,80,.55)" stroke="#ff5050" stroke-width="${sw/2}" stroke-dasharray="${sw*3} ${sw*2}"/>`).join("");
-  return `<svg class="saw-svg" viewBox="-${sw} -${sw} ${L+2*sw} ${W+2*sw}" role="img" aria-label="${esc(t("sawMap"))}"><rect x="0" y="0" width="${L}" height="${W}" fill="#161616" stroke="#fff" stroke-width="${sw}"/>${rects}${df}</svg>`;
+  return `<svg class="saw-svg" viewBox="-${sw} -${sw} ${L+2*sw} ${W+2*sw}" role="img" aria-label="${esc(t("sawMap"))}"><rect x="0" y="0" width="${L}" height="${W}" fill="#161616" stroke="#fff" stroke-width="${sw}"/>${trimRect(u.trim,L,W,"#999",sw/2)}${rects}${df}</svg>`;
 }
 function sawRender(){
   const p=proj(), box=$("sawBody"); if(!p||!box) return;
@@ -18736,6 +18772,7 @@ function sawRender(){
   else if(u.set) tags.push("↔ "+t("gsAcross"));
   if(u.rotated) tags.push(t("sawOnPanel").replace("{a}",fmtMm(u.w)).replace("{b}",fmtMm(u.h)));
   if(u.stock) tags.push(t("sawFromStock"));
+  { const tl=trimLine(u); if(tl) tags.push((tl.warn?"⚠ ":"")+tl.t); }
   box.innerHTML=top(pr)+`<div class="saw-main" aria-live="polite">
       <div class="saw-meta">${esc(t("sawPiece").replace("{i}",i+1).replace("{n}",SAWU.length))} · ${esc(t("sawPanel").replace("{p}",u.panel).replace("{m}",u.panels))}</div>
       <div class="saw-meta" style="opacity:.8">${esc(u.mat)}</div>
@@ -20120,6 +20157,13 @@ function connRatio(cfg){
   if(_connC.size>200) _connC.clear();
   _connC.set(key,r); return r;
 }
+/* picioarele din spatele soclului: nu sunt rând în distinctă, se numără aici. Un proiect vechi rămâne la 4 până acceptă recalcularea (D-39). */
+function plinthFeet(p,mod,now){
+  if(!now&&p.geomVersion&&p.geomVersion<6) return 4;
+  const C=p.configs||{}, c=C[mod]||C[(mod||"").replace(/ [AB]$/,"")];
+  if(!c||(c.type&&c.type!=="standard"&&c.type!=="angolare")) return 4;
+  return feetN(!C[mod]&&/ B$/.test(mod)?c.L2:c.L);
+}
 function computeHardware(p,S,byModule){
   S=S||state.settings;   // un apel fără setări (rezumatul pe materiale) citește pe cele din aplicație
   const KEYS=["hwCern","hwGuida","hwZarga","hwMan","hwManS","hwSup","hwAsta","hwPied","hwBin","hwConn","hwPush",
@@ -20256,7 +20300,7 @@ function computeHardware(p,S,byModule){
       const rl=EBOpen.railFor(su,c.hwSel.suprail); if(rl) selAdd("hwSuspRail",rl.id,1,name); }   // o șină/placă tăiată la lățimea corpului
   }
   for(const m of binMods) bump(m,"hwBin",1);
-  for(const m of piedMods) bump(m,"hwPied",4);
+  for(const m of piedMods) bump(m,"hwPied",plinthFeet(p,m));
   const CAT=HW_CAT_OF;
   const items=[];
   KEYS.forEach(k=>{
@@ -20308,7 +20352,7 @@ function panelUsage(p){
      cambia il numero di pannelli. Senza, il Riepilogo restava sul conto vecchio
      — in silenzio — finche non si toccava un pezzo. */
   const key=JSON.stringify([p.id,p.pieces.map(x=>[x.lung,x.larg,x.pz,x.materiale,x.grain||0]),
-                            S.kerf,S.panelL,S.panelW,state.stock||[],p.defects||[],p.grainSets?[p.grainSets,p.pieces.map(x=>[x.id,x.modulo,x.elemento])]:0,S.matOvr||{},S.matAdd||[],grainAll()?1:0,
+                            S.kerf,trimMm(),S.panelL,S.panelW,state.stock||[],p.defects||[],p.grainSets?[p.grainSets,p.pieces.map(x=>[x.id,x.modulo,x.elemento])]:0,S.matOvr||{},S.matAdd||[],grainAll()?1:0,
                             edgeComp()?[edgeTh(),p.pieces.map(x=>x.bordo||"")]:0]);
   if(_puCache.k===key) return _puCache.v;
   const tot=computeTotals(p), out={};
@@ -22990,8 +23034,9 @@ function atDocSaw(p){
       n++;
       h+=`<div style="page-break-inside:avoid;margin:0 0 6mm"><h2>${esc(matLabelUI(m.label))} — ${esc(tat("docSawPanel"))} ${i+1}/${res.panels.length} · ${pan.L}×${pan.W} mm${pan.stock?` · ${esc(t("fromStock"))}`:""} · ${esc(fmt(pan.eff,1))}%</h2>
         <div style="max-height:95mm">${panelSvg(pan,pan.L,pan.W,S.kerf,S.stockMin,codeOf).replace("<svg ",'<svg style="width:100%;max-height:95mm" ')}</div>`;
+      { const tl=trimLine(pan); if(tl) h+=`<p style="font-size:8.5pt;margin:1.5mm 0">${tl.warn?"<b>⚠ ":""}${esc(tl.t)}${tl.warn?"</b>":""}</p>`; }
       if(pan.cuts&&pan.cuts.length)
-        h+=`<p style="font-size:8.5pt;margin:1.5mm 0"><b>${esc(tat("docSawCuts"))}:</b> ${pan.cuts.map((c,j)=>`${j+1}${c.dir==="v"?"│":"─"}${Math.round(c.at-S.kerf)}`).join(" · ")}</p>`;
+        h+=`<p style="font-size:8.5pt;margin:1.5mm 0"><b>${esc(tat("docSawCuts"))}:</b> ${pan.cuts.map((c,j)=>`${j+1}${c.dir==="v"?"│":"─"}${cutAt(c,pan,S.kerf)}`).join(" · ")}</p>`;
       const per=new Map();
       for(const r of pan.rects){ const i2=p.pieces.indexOf(r.ref); if(i2<0) continue; const e=per.get(i2)||{x:r.ref,n:0}; e.n++; per.set(i2,e); }
       h+=`<div style="font-size:8.5pt"><b>${esc(tat("docSawPcs"))}:</b></div><div style="display:flex;flex-wrap:wrap;gap:3mm;margin-top:1.5mm">`;
@@ -25286,12 +25331,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.189.0"; /* APP_VER-MARKER */
+const APP_VER="5.190.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v399";
+const SW_CACHE="ebanist-v400";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
