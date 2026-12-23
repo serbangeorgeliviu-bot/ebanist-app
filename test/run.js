@@ -2823,7 +2823,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
         rows: p.pieces.filter(x => /cadru/i.test(x.elemento)).map(x => [x.modulo, x.elemento, x.lung, x.larg, x.pz, x.sp]),
         hw: computeHardware(p, state.settings, false).filter(r => r.k === "hwPied").map(r => [r.qty, r.prod && r.prod.id]),
         lay: p.layout[f.names[0]], issues: roomLayout().issues.length,
-        r3: roomBoxes().filter(b => /Cadru/.test(b.rmMod || "")).length }; });
+        r3: roomBoxes().filter(b => f.names.includes(b.rmMod)).length }; });
     ok("U.14: două segmente (câte unul pe perete), grosimea din material (18)", bf.names.length === 2 && bf.rows.length === 6 && bf.rows.every(r => r[5] === 18 || r[1] === "Piedino cadru"));
     ok("U.14: peretele 1 trece până în colț (3000), cadrul stă pe pardoseală (lift 0)", bf.rows[0][2] === 3000 && bf.lay.lift === 0 && bf.lay.wall === "w1");
     ok("U.14: nivelator făcut pentru panou de 19 mm, șină de 18 mm → avertisment în card", await pg.evaluate(() => /19\s*mm[^\n]{0,60}18\s*mm/.test(document.getElementById("svBfList").innerText)));
