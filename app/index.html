@@ -2218,12 +2218,12 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
         <div class="f2">
           <div class="f"><label data-i="fType" for="bTipo">Tipo</label>
             <select id="bTipo"><option value="standard" data-i="typeStandard">Standard</option><option value="angolare" data-i="typeCorner">Angolare</option><option value="scorrevole" data-i="typeSliding">Ante scorrevoli</option><option value="scrivania" data-i="typeDesk">Scrivania</option><option value="tavolo" data-i="typeTable">Tavolo</option><option value="letto" data-i="typeBed">Letto</option><option value="tondo" data-i="typeRound">Tondo / ovale</option><option value="raccordato" data-i="typeFillet">Angoli raccordati</option><option value="lambriu" data-i="typeLambriu">Boiserie a lamelle</option><option value="boiserie" data-i="typeBoiserie">Boiserie a cornici</option><option value="contur" data-i="typeContur">Pezzo a contorno libero</option></select></div>
-          <div class="f" id="rowL2" style="display:none"><label data-i="fL2" for="bL2">Largh. ala B (mm)</label><input id="bL2" type="number" inputmode="numeric"></div>
+          <div class="f" id="rowL2" style="display:none"><label data-i="fL2" for="bL2">Largh. ala B (mm)</label><input id="bL2" type="number" step="any" inputmode="decimal"></div>
         </div>
         <div class="f3">
-          <div class="f"><label data-i="fWidth" for="bL">Largh. (mm)</label><input id="bL" type="number" inputmode="numeric"></div>
-          <div class="f"><label data-i="fHeight" for="bH">Alt. (mm)</label><input id="bH" type="number" inputmode="numeric"></div>
-          <div class="f" id="rowP"><label data-i="fDepth" for="bP">Prof. (mm)</label><input id="bP" type="number" inputmode="numeric"></div>
+          <div class="f"><label data-i="fWidth" for="bL">Largh. (mm)</label><input id="bL" type="number" step="any" inputmode="decimal"></div>
+          <div class="f"><label data-i="fHeight" for="bH">Alt. (mm)</label><input id="bH" type="number" step="any" inputmode="decimal"></div>
+          <div class="f" id="rowP"><label data-i="fDepth" for="bP">Prof. (mm)</label><input id="bP" type="number" step="any" inputmode="decimal"></div>
         </div>
         <div class="f3" id="rowLam" style="display:none">
           <div class="f"><label data-i="fLamW" for="bLamW">Larghezza lamella (mm)</label><input id="bLamW" type="number" inputmode="numeric" min="10" max="300" placeholder="40"></div>
@@ -3135,8 +3135,8 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   <div class="f"><label data-i="fElement" for="pElemento">Elemento</label>
     <input id="pElemento" list="dlElementi" autocomplete="off"><datalist id="dlElementi"></datalist></div>
   <div class="f3">
-    <div class="f"><label data-i="fLength" for="pLung">Lungh. (mm)</label><input id="pLung" type="number" inputmode="numeric" min="1"></div>
-    <div class="f"><label data-i="fWidth" for="pLarg">Largh. (mm)</label><input id="pLarg" type="number" inputmode="numeric" min="1"></div>
+    <div class="f"><label data-i="fLength" for="pLung">Lungh. (mm)</label><input id="pLung" type="number" step="any" inputmode="decimal" min="1"></div>
+    <div class="f"><label data-i="fWidth" for="pLarg">Largh. (mm)</label><input id="pLarg" type="number" step="any" inputmode="decimal" min="1"></div>
     <div class="f"><label data-i="fQty" for="pPz">Pz.</label><input id="pPz" type="number" inputmode="numeric" min="1" value="1"></div>
   </div>
   <div class="f"><label data-i="fAngles">Angoli di taglio (°)</label>
@@ -6159,6 +6159,13 @@ async function loadMaterials(){
       seen[m.id]=1; all.push(matFromCatalog(m));
     }
   }
+  /* Rândul din distinctă păstrează NUMELE materialului, iar placa, prețul și grosimea se regăsesc după el. Două referințe cu același nume
+     («Nero» de 19 mm și Egger U999 de 18 mm) ajungeau pe aceeași placă, cu prețul primei: a doua primește codul producătorului în nume. */
+  const byName={}, nk=v=>String(v).toLowerCase();
+  for(const m of all) for(const l in m.l){
+    if(byName[nk(m.l[l])]&&byName[nk(m.l[l])]!==m.id&&m.codice) m.l={...m.l,[l]:m.l[l]+" "+m.codice};
+    byName[nk(m.l[l])]=byName[nk(m.l[l])]||m.id;
+  }
   MATDB=all; MAT_LOADED=all.length>0;
   try{
     if(typeof fillMatSelects==="function") fillMatSelects();
@@ -6213,6 +6220,16 @@ function matByLabel(label){ const m=matRawByLabel(label); return m?matById(m.id)
 /* Lista de prețuri a atelierului e cheiată pe ID de material, nu pe
    eticheta tradusă: aceeași placă se numește altfel în fiecare limbă, iar
    un preț legat de text s-ar pierde la prima schimbare de limbă. */
+/* Același material scris în două limbi («Bianco» / «Alb») e aceeași placă: rostul, stocul, zonele de defect și devizul
+   grupează pe referința din catalog, nu pe text. Un material din afara catalogului rămâne pe numele lui, ca înainte. */
+function matKey(label){
+  const n=normMat(label); if(!n) return n;
+  const m=matAll().find(x=>x.l&&Object.values(x.l).some(v=>normMat(v)===n));
+  return m?"#"+m.id:n;
+}
+const stkFor=label=>{ const k=matKey(label); return (state.stock||[]).filter(r=>r.mat===label||matKey(r.mat)===k)
+  .flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id}))); };
+const defFor=(p,label)=>{ const k=matKey(label); return EBDefects.forMat((p.defects||[]).map(d=>d&&matKey(d.mat)===k?{...d,mat:label}:d),label); };
 function matIdByLabel(label){ const m=matRawByLabel(label); return m?m.id:null; }
 /* Bara de umeraș, piciorușele, geamul: sunt piese în distinta, dar nu se
    taie din placă. Aplicația le marchează de mult cu prefixul
@@ -6312,6 +6329,9 @@ function stampGeomVersion(st){
   });
   for(const p of (st&&st.projects)||[]){
     if(p.geomVersion==null) p.geomVersion=1;
+    /* copiile făcute cu „Duplică" până la 5.187 inclusiv purtau `gen` al originalului: la regenerarea lui dispăreau. Un rând al cărui modul are
+       configurația lui aparține acelui corp; nicio cotă nu se schimbă. */
+    if(p.configs) for(const x of p.pieces){ const m=x.modulo||"", o=p.configs[m]?m:(p.configs[m.replace(/ [AB]$/,"")]?m.replace(/ [AB]$/,""):null); if(o&&x.gen&&x.gen!==o) x.gen=o; }
     /* cote assolute (4.37): migrazione NO-OP. I campi nuovi sono facoltativi,
        un corpo che non li ha resta com'era; si tolgono solo gli array vuoti.
        geomVersion NON sale: nessuna cota di un progetto esistente cambia. */
@@ -7021,11 +7041,12 @@ function panelTotals(rows){
 }
 function computeTotals(p){
   const mats={}; let pcs=0, area=0, edge=0;
+  const kc={}, g1={}, keyOf=l=>{ if(!(l in kc)){ const g=matKey(l); if(!(g in g1)) g1[g]=normMat(l); kc[l]=g1[g]; } return kc[l]; };   // cheia grupului = primul nume întâlnit
   for(const x of p.pieces){
     const a = x.lung*x.larg/1e6*x.pz;
     const e = bandingMm(x.bordo,x.lung,x.larg,x.angL,x.angR,x.shape,x.perim)*x.pz/1000;
     pcs+=x.pz; area+=a; edge+=e;
-    const k=normMat(x.materiale);
+    const k=keyOf(x.materiale);
     if(!mats[k]) mats[k]={label:x.materiale,area:0,edge:0,pcs:0,pieces:[]};
     mats[k].area+=a; mats[k].edge+=e; mats[k].pcs+=x.pz; mats[k].pieces.push(x);
   }
@@ -7048,9 +7069,14 @@ function computeTotals(p){
    (cosi l'avanzo resta un pezzo solo, riutilizzabile). */
 
 /* `defects` (D-233): zonele de defect ale materialului, `EBDefects.forMat(p.defects,eticheta)`; fără ele planul e cel de dinainte */
-const nest=(p,PL,PW,kerf,stock,defects,groups)=>EBNest.nest(p,PL,PW,kerf,stock,cutLW,defects,groups);
+/* «Decor direcțional» (Setări) blochează rotirea tuturor pieselor, exact ca verificarea A10 (auditCtx): altfel controlul spune „nu încape
+   fără rotire", iar planul o rotește */
+const grainAll=()=>!!(state&&state.settings&&state.settings.decor_directional);
+const nest=(p,PL,PW,kerf,stock,defects,groups)=>EBNest.nest(p,PL,PW,kerf,stock,cutLW,defects,groups,grainAll());
 /* D-277: grupurile cu fibră continuă ale materialului, ca fâșii pentru planul de debitare */
-const gsFor=(p,label)=>EBGrain.forNest(p,label,cutLW);
+const gsFor=(p,label)=>{ if(!p||!Array.isArray(p.grainSets)||!p.grainSets.length) return [];
+  const k=matKey(label), ls=[...new Set(p.pieces.map(x=>normMat(x.materiale)))].filter(l=>matKey(l)===k);
+  return ls.flatMap(l=>EBGrain.forNest(p,l,cutLW)); };
 
 /* ================= UI HELPERS ================= */
 const $ = id => document.getElementById(id);
@@ -7862,18 +7888,14 @@ function renderList(){
     g.querySelector("[data-delmod]").addEventListener("click",e=>{
       e.stopPropagation(); snapUndo();
       p.pieces=p.pieces.filter(x=>x.modulo!==mod);
-      if(p.configs){ delete p.configs[mod]; delete p.configs[_base]; }
+      /* corpul de colț are două aripi și o singură configurație: rămâne cât timp mai există cealaltă aripă */
+      if(p.configs){ delete p.configs[mod]; if(!p.pieces.some(x=>x.modulo===_base||x.modulo===_base+" A"||x.modulo===_base+" B")) delete p.configs[_base]; }
       if(p.layout){ delete p.layout[mod]; }
       persist(); render(); undoToast(t("deleted")+" · "+mod);
     });
     g.querySelector("[data-dup]").addEventListener("click",e=>{
       e.stopPropagation();
-      let nn=2; const base=mod.replace(/ \(\d+\)$/,"");
-      while(p.pieces.some(x=>x.modulo===`${base} (${nn})`)) nn++;
-      const newMod=`${base} (${nn})`;
-      const copies=p.pieces.filter(x=>x.modulo===mod).map(x=>({...x,id:uid(),modulo:newMod,done:0}));
-      p.pieces.push(...copies);
-      if(p.configs&&p.configs[mod]) p.configs[newMod]={...p.configs[mod],name:newMod};
+      const newMod=dupModule(p,mod);
       persist(); renderList(); toast("⧉ "+newMod);
     });
     for(const x of items){
@@ -7909,9 +7931,8 @@ function renderNest(){
     const m=tot.mats[k];
     if(/^accessorio/i.test(m.label)) continue;
     const PN=panelFor(m.label);
-    const stk=(state.stock||[]).filter(r=>r.mat===m.label)
-      .flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
-    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label),gsFor(p,m.label));
+    const stk=stkFor(m.label);
+    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,defFor(p,m.label),gsFor(p,m.label));
     const defHit=[];
     res.skipped.forEach(it=>(it.defect?defHit:oversize).push(`${elName(it.ref.elemento)} ${it.ref.lung}×${it.ref.larg} — ${m.label} (${PN.L}×${PN.W})`));
     const di=res.defectInfo||{};
@@ -8054,7 +8075,7 @@ function renderSumNest(p){
   let h="", sheets=0, effS=0, effN=0, skipped=0;
   for(const k of Object.keys(tot.mats)){
     const m=tot.mats[k]; if(/^accessorio/i.test(m.label)) continue;
-    const PN=panelFor(m.label), res=nest(m.pieces,PN.L,PN.W,S.kerf,[],EBDefects.forMat(p.defects,m.label),gsFor(p,m.label));
+    const PN=panelFor(m.label), res=nest(m.pieces,PN.L,PN.W,S.kerf,stkFor(m.label),defFor(p,m.label),gsFor(p,m.label));
     skipped+=res.skipped.length;
     const eff=res.panels.length?res.panels.reduce((a,x)=>a+x.eff,0)/res.panels.length:0;
     sheets+=res.panels.length; res.panels.forEach(x=>{effS+=x.eff;effN++;});
@@ -8086,7 +8107,7 @@ function renderSummary(){
     const key=row.dataset.mat, cur=tot.mats[key].label;
     const nv=await promptDlg(t("renameMat"),cur);
     if(!nv||!nv.trim()||nv.trim()===cur)return;
-    for(const x of p.pieces) if(normMat(x.materiale)===key) x.materiale=nv.trim();
+    for(const x of p.pieces) if(matKey(x.materiale)===matKey(cur)) x.materiale=nv.trim();
     persist(); render(); toast(t("saved"));
   }));
   const hwRows=C.hw.filter(i2=>i2.qty>0);
@@ -8197,7 +8218,7 @@ function openPieceEditor(id){
   openSheet("shPiece");
 }
 function updAngInfo(){
-  const lu=parseInt($("pLung").value,10), la=parseInt($("pLarg").value,10);
+  const lu=parseFloat($("pLung").value), la=parseFloat($("pLarg").value);
   const aL=fAng("pAngL"), aR=fAng("pAngR");
   if(!(lu>0&&la>0)||(!isAng(aL)&&!isAng(aR))){ $("pAngInfo").textContent=""; return; }
   const se=Math.round(shortEdge(lu,la,aL,aR));
@@ -8214,7 +8235,9 @@ $("btnAddMod").addEventListener("click",()=>{
 $("btnPieceCancel").addEventListener("click",closeSheets);
 $("btnPieceSave").addEventListener("click",()=>{
   const p=proj(); if(!p)return;
-  const lung=parseInt($("pLung").value,10), larg=parseInt($("pLarg").value,10);
+  /* cota se păstrează la 0,1 mm: parseInt tăia zecimala unei piese salvate fără modificări */
+  const mm01=id=>Math.round(parseFloat(String($(id).value).replace(",","."))*10)/10;
+  const lung=mm01("pLung"), larg=mm01("pLarg");
   /* G-01 (audit 18.12.2026): cantitate negativa/zecimala nu mai trece (inainte parseInt||1 o accepta) */
   const pzN=Number($("pPz").value===""?1:String($("pPz").value).replace(",","."));
   if(!(Number.isInteger(pzN)&&pzN>=1&&pzN<=9999)){ toast(t("pieceQtyBad")); $("pPz").focus(); return; }
@@ -8233,7 +8256,7 @@ $("btnPieceSave").addEventListener("click",()=>{
   const all=(first?[first]:[]).concat(rest);
   data.scasso=all.length?(all.length===1?all[0]:all):null;
   if(editingPieceId){Object.assign(p.pieces.find(q=>q.id===editingPieceId),data);}
-  else{p.pieces.push({id:uid(),...data});}
+  else{p.pieces.push({id:uid(),man:1,...data});}
   persist(); closeSheets(); render(); toast(t("saved"));
 });
 $("btnPieceDelTop").addEventListener("click",()=>$("btnPieceDelete").click());
@@ -13782,6 +13805,9 @@ function cmPriceOf(withVariants,over){
   for(const name of CM.mods){
     const cfg=over&&over[name]?over[name]:withVariants?cmCfg(name):((p.configs&&p.configs[name])||CM.draft);
     if(!cfg) continue;
+    /* corpul fără variantă rămâne cu rândurile lui (materiale și cote schimbate de mână): prețul de pornire = cel din deviz */
+    const own=p.configs&&p.configs[name];
+    if(own&&JSON.stringify(Object.assign({},cfg,{name}))===JSON.stringify(Object.assign({},own,{name}))) continue;
     try{ generateInto(c,Object.assign({},cfg,{name})); }catch(e){ return null; }
   }
   const C=projectCosts(c), S=state.settings;
@@ -14477,10 +14503,12 @@ function mediaFromForm(cfg){
 }
 function cfgFromForm(){
   const v=(id,def)=>{const n=parseInt($(id).value,10);return isFinite(n)&&n>=0?n:def;};
+  /* gabaritul la 0,1 mm: un corp de 900,5 deschis în Constructor devenea 900 fără să spună */
+  const vd=(id,def)=>{const n=Math.round(parseFloat(String($(id).value).replace(",","."))*10)/10;return isFinite(n)&&n>=0?n:def;};
   return vitrineFromForm(mediaFromForm(hallFromForm(fluteFromForm(cushionFromForm(tableFromForm(glassFromForm(wineFromForm(tiltFromForm({name:$("bName").value.trim(), type:$("bTipo").value,
-    L:Math.max(100,v("bL",800)), L2:Math.max(300,v("bL2",900)),
-    H:(()=>{ const sl=slopeFromForm(); return sl&&sl.h0>0&&sl.h1>0?Math.max(sl.h0,sl.h1):Math.max(100,v("bH",720)); })(),
-    P:$("bTipo").value==="contur"?contDepth():(["lambriu","boiserie"].includes($("bTipo").value)?lamDepth():Math.max(100,v("bP",500))),
+    L:Math.max(100,vd("bL",800)), L2:Math.max(300,vd("bL2",900)),
+    H:(()=>{ const sl=slopeFromForm(); return sl&&sl.h0>0&&sl.h1>0?Math.max(sl.h0,sl.h1):Math.max(100,vd("bH",720)); })(),
+    P:$("bTipo").value==="contur"?contDepth():(["lambriu","boiserie"].includes($("bTipo").value)?lamDepth():Math.max(100,vd("bP",500))),
     lamW:Math.max(10,Math.min(300,v("bLamW",40))), lamGap:Math.max(0,Math.min(200,v("bLamGap",20))), lamDir:$("bLamDir").value==="o"?"o":"v", cShape:$("bContShape").value, cR:Math.max(0,v("bContR",0)), cRise:Math.max(0,v("bContRise",0)), cFit:$("bContFit").value,
     cOri:$("bContOri").value==="o"?"o":"v", cPz:Math.max(1,Math.min(20,v("bContPz",1))), cEdge:parseInt($("bContEdge").value,10)?1:0,
     cSrc:$("bTipo").value==="contur"&&$("bContShape").value==="custom"?String($("bContSrc").value).slice(0,20000):"",
@@ -15885,13 +15913,28 @@ function openBuilder(mod){
   if(p&&p.configs&&p.configs[mod]){ buildCfg={...p.configs[mod],name:mod}; if(buildFormReady)syncBuildForm(); asmSel=mod; }
   setView("build");
 }
+/* Duplicarea unui corp: copia e un corp al ei — `gen` cu numele nou (altfel regenerarea originalului ștergea piesele copiei și o compara
+   cu ale lui) și configurația clonată adânc. Un corp de colț se copiază întreg, cu ambele aripi. */
+function dupModule(p,mod){
+  const C=p.configs||{}, src=C[mod]?mod:C[mod.replace(/ [AB]$/,"")]?mod.replace(/ [AB]$/,""):null, from=src||mod;
+  const base=from.replace(/ \(\d+\)$/,""); let nn=2;
+  const taken=n=>!!C[n]||p.pieces.some(x=>x.modulo===n||x.modulo===n+" A"||x.modulo===n+" B");
+  while(taken(`${base} (${nn})`)) nn++;
+  const newMod=`${base} (${nn})`;
+  const wing=m=>src&&(m===src+" A"||m===src+" B")?m.slice(-2):"";
+  const copies=p.pieces.filter(x=>x.modulo===from||wing(x.modulo||"")).map(x=>({...JSON.parse(JSON.stringify(x)),id:uid(),modulo:newMod+wing(x.modulo||""),done:0,...(x.gen?{gen:newMod}:{})}));
+  p.pieces.push(...copies);
+  if(src) p.configs[newMod]={...JSON.parse(JSON.stringify(C[src])),name:newMod};
+  return newMod;
+}
 /* La traducerea cfg → rânduri de distinta, scoasă din handler ca să o
    poată chema și modul atelier, care generează corpul implicit la
    deschiderea linkului. O singură cale: dacă s-ar dubla, corpul de
    pornire ar putea ajunge cu alt material decât cel din generator. */
 function generateInto(p,cfg){
   const {pieces}=buildModule(cfg);
-  const mB=matById(cfg.matBody), mF=matById(cfg.matFront), mK=matById(cfg.matBack);
+  /* corp fără material propriu: structura e a proiectului, ca grosimea (carcassMaterials); altfel fundul și rafturile ieșeau fără material */
+  const mB=matById(cfg.matBody)||(!cfg.matBody&&!(+cfg.t>0)?matById(((state&&state.settings)||{}).matBody):null), mF=matById(cfg.matFront), mK=matById(cfg.matBack);
   /* il materiale di struttura c'e sempre: `carcassMaterials` si ferma prima
      se manca. Il vecchio ripiego «se lo spessore e 25 allora e il bianco da
      25, altrimenti quello da 18» inventava un materiale dallo spessore. */
@@ -15933,7 +15976,16 @@ function generateInto(p,cfg){
     /* raft înclinat (D-256): numai când există, rândurile vechi rămân identice */
     ...(x.tilt?{tilt:x.tilt}:{}), ...(x.est?{est:1}:{}),
     materiale:x.mat||labelFor(x)}));
-  p.pieces=p.pieces.filter(q=>q.gen!==cfg.name&&q.modulo!==cfg.name).concat(rows);
+  /* Ce a pus omul pe corp nu se pierde la regenerare: piesa adăugată de mână (`man`) rămâne, fibra blocată rămâne pe rândul cu același
+     nume, iar bifa „tăiat" numai pe rândul identic (cote, bucăți, material) */
+  const own=q=>!q.man&&(q.gen===cfg.name||q.modulo===cfg.name), prev=p.pieces.filter(own);
+  if(prev.some(q=>q.grain||q.done)) for(const r of rows){
+    const o=prev.filter(q=>q.elemento===r.elemento&&q.modulo===r.modulo);
+    if(o.length&&o.every(q=>q.grain)) r.grain=1;
+    const i=prev.findIndex(q=>q.done&&q.elemento===r.elemento&&q.modulo===r.modulo&&q.lung===r.lung&&q.larg===r.larg&&q.pz===r.pz&&matKey(q.materiale)===matKey(r.materiale));
+    if(i>=0){ r.done=prev[i].done; prev.splice(i,1); }
+  }
+  p.pieces=p.pieces.filter(q=>!own(q)).concat(rows);
   p.configs=p.configs||{}; p.configs[cfg.name]=Object.assign({},cfg,{matStamp:stamp});
   return {pieces,rows};
 }
@@ -15997,8 +16049,8 @@ function geomDiff(p){
     let gen;
     try{ gen=buildModule(cfgs[name]); }
     catch(e){ out.push({modulo:name,elemento:"—",err:String(e&&e.message||e)}); continue; }
-    const old=(p.pieces||[]).filter(x=>x.gen===name||x.modulo===name||
-                                       x.modulo===name+" A"||x.modulo===name+" B");
+    const old=(p.pieces||[]).filter(x=>!x.man&&(x.gen===name||x.modulo===name||
+                                       x.modulo===name+" A"||x.modulo===name+" B"));
     /* si confronta per elemento: e la chiave che il falegname legge in
        distinta, e non cambia fra una versione e l'altra del motore.
        Piu pezzi con lo STESSO nome e misure diverse (due ante di altezza
@@ -16051,6 +16103,17 @@ function geomDiffSheet(){
   openSheet("geomSheet");
 }
 
+/* Recalcularea schimbă cotele, nu alegerea omului: materialul pus de mână pe un rând rămâne. Excepție: rândul al cărui material îl schimbă
+   chiar motorul (thDiff, D-280), unde grosimea veche nu mai e cea din cotă. */
+function keepHandMat(before,rows,cfg){
+  for(const n of rows){
+    const os=before.filter(o=>o.elemento===n.elemento&&o.modulo===n.modulo);
+    if(!os.length||isAccPiece(n)) continue;
+    const o=os.find(q=>q.lung===n.lung&&q.larg===n.larg)||os[0];
+    if(!o.materiale||matKey(o.materiale)===matKey(n.materiale)||thDiff(o,n,cfg)) continue;
+    n.materiale=o.materiale;
+  }
+}
 /* La scrittura. Backup di TUTTO prima di toccare qualunque cosa: la funzione
    di backup esiste gia ed e la stessa che usa il bottone in Impostazioni. */
 async function geomApply(){
@@ -16068,8 +16131,10 @@ async function geomApply(){
        poteva leggere — e quindi passava il cancello senza essere
        controllato. E' esattamente il guasto che tutto questo ripara, e
        stava nel codice che lo ripara. */
-    try{ generateInto(p,Object.assign({},cfg,{name})); }
+    const before=p.pieces.filter(x=>!x.man&&x.gen===name);
+    let gen; try{ gen=generateInto(p,Object.assign({},cfg,{name})); }
     catch(e){ failed.push(name); continue; }
+    keepHandMat(before,gen.rows,cfg);
   }
   /* Un corpo che non si e ricalcolato tiene le cote vecchie. Timbrare v2 lo
      stesso farebbe sparire lo striscione e stampare «motore v2» su un foglio
@@ -17259,9 +17324,10 @@ function hwRowsFor(M,hw){
   const cfg=M.cfg;
   const hwr=Object.keys(HW_CAT_OF).filter(k=>hw[k]>0).map(k=>{ const it=k==="hwGuida"?hwItemById("guida",guidaIdFor(cfg)):hwItemFor(cfg,HW_CAT_OF[k]);
     return [t(k),it?((it.brand&&it.brand!=="—"?it.brand+" ":"")+it.name):"—",it&&it.art&&it.art!=="—"?it.art:"—",/^hwGola/.test(k)?(+hw[k].toFixed(2))+" m":Math.round(hw[k])]; });
-  const nDw=M.ops.hw.filter(h=>h.type==="tassello").length; if(nDw) hwr.push([t("hw_tassello"),"Ø8×35","—",nDw]);
+  const cn=hw.hwConn>0&&hwItemFor(cfg,"conn"), cnId=cn&&cn.id;   /* îmbinarea aleasă e deja pe rândul ei din catalog: nu încă o dată */
+  const nDw=M.ops.hw.filter(h=>h.type==="tassello"&&h.catalog!==cnId).length; if(nDw) hwr.push([t("hw_tassello"),"Ø8×35","—",nDw]);
   const nPl=M.ops.hw.filter(h=>h.type==="cerniera"&&h.plate).length; if(nPl) hwr.push([t("mScrews"),t("mScrewsPlate"),"—",nPl*2]);
-  ["confirmat","biscuit","domino","clamex","tenso","bisco","kv","cabineo","invis","divario","housing","plug"].forEach(k=>{ const cnt={}; M.ops.hw.filter(h=>h.type===k).forEach(h=>{ const cid=h.catalog||HW_JOINT_ITEM[k]; cnt[cid]=(cnt[cid]||0)+1; }); Object.keys(cnt).forEach(cid=>{ const it=hwItemById("conn",cid); hwr.push([t("hw_"+k),it?((it.brand&&it.brand!=="—"?it.brand+" ":"")+it.name):"—",it&&it.art&&it.art!=="—"?it.art:"—",cnt[cid]]); }); });
+  ["confirmat","biscuit","domino","clamex","tenso","bisco","kv","cabineo","invis","divario","housing","plug"].forEach(k=>{ const cnt={}; M.ops.hw.filter(h=>h.type===k).forEach(h=>{ const cid=h.catalog||HW_JOINT_ITEM[k]; cnt[cid]=(cnt[cid]||0)+1; }); Object.keys(cnt).forEach(cid=>{ if(cid===cnId) return; const it=hwItemById("conn",cid); hwr.push([t("hw_"+k),it?((it.brand&&it.brand!=="—"?it.brand+" ":"")+it.name):"—",it&&it.art&&it.art!=="—"?it.art:"—",cnt[cid]]); }); });
   return hwr;
 }
 function asmSvgFor(p,name,M,mods,no,tot){
@@ -18391,9 +18457,8 @@ function orderRows(p,opts){
     const m=tot.mats[k];
     if(/^accessorio/i.test(m.label)) continue;
     const PN=panelFor(m.label);
-    const stk=(opts&&opts.noStock)?[]:(state.stock||[]).filter(r=>r.mat===m.label)
-      .flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W})));
-    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label),gsFor(p,m.label));
+    const stk=(opts&&opts.noStock)?[]:stkFor(m.label);
+    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,defFor(p,m.label),gsFor(p,m.label));
     const neu=res.panels.filter(x=>!x.stock).length;
     const fromStock=res.panels.filter(x=>x.stock).length;
     const dec=matDecorByLabel(m.label);
@@ -18484,9 +18549,8 @@ function sawPlans(p){
     const m=tot.mats[k];
     if(/^accessorio/i.test(m.label)) continue;
     const PN=panelFor(m.label);
-    const stk=(state.stock||[]).filter(r=>r.mat===m.label)
-      .flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
-    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label),gsFor(p,m.label));
+    const stk=stkFor(m.label);
+    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,defFor(p,m.label),gsFor(p,m.label));
     skipped+=res.skipped.length;
     plans.push({label:matLabelUI(m.label),panels:res.panels});
   }
@@ -18603,8 +18667,8 @@ function defRender(){
   if(!mats.length){ box.innerHTML=`<p class="mini">${esc(t("defNoMat"))}</p>`; return; }
   if(!mats.some(m=>EBDefects.normMat(m.label)===EBDefects.normMat(DEF.mat))) DEF.mat=mats[0].label;
   const cur=mats.find(m=>EBDefects.normMat(m.label)===EBDefects.normMat(DEF.mat)), PN=panelFor(cur.label);
-  const mine=EBDefects.forMat(p.defects,cur.label);
-  const stk=(state.stock||[]).filter(r=>r.mat===cur.label).flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
+  const mine=defFor(p,cur.label);
+  const stk=stkFor(cur.label);
   const res=nest(cur.pieces,PN.L,PN.W,S.kerf,stk,mine,gsFor(p,cur.label));
   const nSheets=Math.max(1,mine.reduce((n,d)=>Math.max(n,d.sheet),0),res.panels.reduce((n,x)=>Math.max(n,x.sheetNo||0),0));
   if(DEF.sheet>nSheets) DEF.sheet=0;
@@ -18980,9 +19044,14 @@ function cncCollect(){
     try{ built=buildModule(cfg); try{ G=deriveCarcass(carcassParams(cfg,{})); }catch(e){} ops=generateOperations({boxes:built.boxes,cfg,G}); }catch(e){ return; }
     const meta={}; matchOpsRows(ops.pieces,built.pieces).forEach((m,i)=>{ const q=ops.pieces[i]; meta[String(q.pk)]={n:q.n||i+1,row:m?m.row:null,exact:m?m.exact:false}; });
     const M={cfg,rows:built.pieces,ops,meta};
+    /* materialul și fibra sunt ale rândului din distinctă (ce s-a ales în corp sau de mână), nu ale piesei din generator, care nu le are:
+       altfel nestingul pune pe aceeași coală materiale diferite de aceeași grosime */
+    const mp=p.configs&&p.configs[k]?mModel(p,k):null;
+    const rowOf=pk=>{ const m=mp&&mp.meta[pk]; if(m&&m.row&&m.row.materiale) return m.row;
+      const r=(meta[String(pk)]||{}).row; if(!r) return {}; const id=r.mat?null:matForRole(cfg,r.role,r.elemento), mm=id&&matById(id); return {materiale:r.mat||(mm?mm.label:""),grain:0}; };
     ops.pieces.forEach(pc=>{
-      const w=EBCncWrite.toCix(pc), drills=pc.operations.filter(o=>o.type==="drill"&&o.face===5).length, row=(meta[String(pc.pk)]||{}).row||{};
-      out.push({mod:cfg.name||k,name:partName(M,pc),mat:row.materiale||"",grain:!!row.grain,pc,drills,other:pc.operations.length-drills,ver:pc.operations.length>0&&pc.operations.every(o=>o.ver!==false&&o.ver!==undefined)});
+      const w=EBCncWrite.toCix(pc), drills=pc.operations.filter(o=>o.type==="drill"&&o.face===5).length, row=rowOf(pc.pk);
+      out.push({mod:cfg.name||k,name:partName(M,pc),mat:row.materiale?matLabelUI(row.materiale):"",grain:!!row.grain||grainAll(),pc,drills,other:pc.operations.length-drills,ver:pc.operations.length>0&&pc.operations.every(o=>o.ver!==false&&o.ver!==undefined)});
     });
   });
   return out;
@@ -19893,6 +19962,26 @@ $("btnCatalogSave").addEventListener("click",()=>{
 const HW_CAT_OF={hwCern:"cern",hwGuida:"guida",hwZarga:"zarga",hwMan:"man",hwManS:"manS",hwSup:"sup",hwAsta:"asta",hwPied:"pied",hwBin:"bin",hwConn:"conn",hwPush:"push",
   hwAW:"aw",hwFold:"fold",hwSlide:"slide",hwLift:"lift",hwLiftDrv:"liftdrv",hwLiftPsu:"liftpsu",hwLiftSw:"liftsw",hwCorner:"corner",hwLedStrip:"ledstrip",hwLedDrv:"leddrv",hwLedDim:"leddim",hwLedSw:"ledsw",hwLedMains:"ledmains",hwGolaL:"gola",hwGolaC:"golac",hwGolaJ:"golaj",hwLeg:"gamba",hwTblExt:"tblext",hwBoxRot:"rotbox",hwLiftSpring:"gaspist",hwLiftHinge:"lbal",hwTopClip:"fissp",hwFill:"fissf",hwBedFit:"letto",hwTravFit:"trav",hwCenterFoot:"piecent",hwSlatHold:"doga",hwSlatHold2:"doga2",hwFelt:"feltro",hwSoc:"soc",hwPicAcc:"picacc"};
 if(window.EBOpen) Object.assign(HW_CAT_OF,EBOpen.HW_CAT_OF);
+const CONN_ROW=/^(base \/ cielo|tramezzo|ripiano fisso)/;
+/* Câte îmbinări are un corp: `ops` = punctele găurite de generateOperations (aceleași ca în fișa piesei și în montaj), `names` = numărătoarea veche,
+   după numele rândurilor (4 pe piesă). Raportul lor se aplică rândurilor salvate, deci o piesă scoasă de mână sau tăiată în două se numără corect.
+   null = articolul nu are găuri confirmate în aplicație (sau motorul lipsește): rămâne regula de 4 pe piesă. */
+const _connC=new Map();
+function connRatio(cfg){
+  if(typeof generateOperations!=="function") return null;
+  const S=state.settings||{}, key=JSON.stringify([cfg,S.matBody,S.matFront,S.matBack,S.hwProd&&S.hwProd.conn,S.matOvr||0,S.matAdd||0,matAll().length]);
+  if(_connC.has(key)) return _connC.get(key);
+  let r=null;
+  try{
+    const B=buildModule(cfg); let G=null; try{ G=deriveCarcass(carcassParams(cfg,{})); }catch(e){}
+    const id=(hwItemFor(cfg,"conn")||{}).id, O=generateOperations({boxes:B.boxes,cfg,G});
+    const ops=O.hw.filter(h=>h.catalog===id).length;
+    const names=B.pieces.filter(x=>CONN_ROW.test(String(x.elemento||"").toLowerCase())).reduce((s,x)=>s+4*x.pz,0);
+    if(ops>0) r={ops,names,wings:new Set(B.pieces.map(x=>x.wing||"")).size||1};
+  }catch(e){}
+  if(_connC.size>200) _connC.clear();
+  _connC.set(key,r); return r;
+}
 function computeHardware(p,S,byModule){
   S=S||state.settings;   // un apel fără setări (rezumatul pe materiale) citește pe cele din aplicație
   const KEYS=["hwCern","hwGuida","hwZarga","hwMan","hwManS","hwSup","hwAsta","hwPied","hwBin","hwConn","hwPush",
@@ -19910,7 +19999,7 @@ function computeHardware(p,S,byModule){
   /* le guide si contano per articolo: ogni corpo usa quella del suo sistema */
   const gBy={}, modsG={}, gF={};
   const cfgOf=x=>{ const C=p.configs||{}, m=x.modulo||""; return C[x.gen]||C[m]||C[m.replace(/ [AB]$/,"")]||null; };
-  const zBy={};
+  const zBy={}, connBy={};
   const bumpG=(x,mod,n)=>{ bump(mod,"hwGuida",n); const c=cfgOf(x), id=guidaIdFor(c);
     gBy[id]=(gBy[id]||0)+n; if(byModule){ const o=(modsG[mod]=modsG[mod]||{}); o[id]=(o[id]||0)+n; }
     /* D-199: prețul estimat al glisierei depinde de lungime; se ține suma ponderată a factorilor (lungimea ≈ adâncimea corpului − 60 mm) */
@@ -19979,7 +20068,13 @@ function computeHardware(p,S,byModule){
     else if(el.startsWith("zoccolo")){ piedMods.add(mod);
       /* D-190: soclul prins cu clipsuri pe picioarele corpului (cfg.legs) — aceeași regulă de număr ca la fâșia de pe cadru (SOC_FRAME, verificat:false) */
       const cLg=cfgOf(x); if(cLg&&cLg.legs&&cLg.support==="zoccolo") bump(mod,"hwSoc",Math.max(2,Math.ceil(x.lung/SOC_FRAME.pitch)+1)*x.pz); }
-    if(/^(base \/ cielo|tramezzo|ripiano fisso)/.test(el)) bump(mod,"hwConn",4*x.pz);
+    if(CONN_ROW.test(el)) connBy[mod]=(connBy[mod]||0)+4*x.pz;
+  }
+  /* îmbinările: câte se găuresc, nu 4 pe piesă (domino, dibluri, corpuri adânci, traverse de sus, birou, corpuri rotunde) */
+  for(const m of new Set(p.pieces.map(x=>x.modulo||"—"))){
+    const cf=cfgByMod(m), byName=connBy[m]||0, k=cf?connRatio(cf):null;
+    const n=!k?byName:k.names>0&&byName>0?Math.round(byName*k.ops/k.names):k.names>0?0:k.ops/k.wings;
+    if(n>0) bump(m,"hwConn",n);
   }
   /* masa e pat: la ferramenta non si legge dai nomi dei pezzi ma dalla
      configurazione — la stessa funzione che scrive la scheda di montaggio.
@@ -20075,7 +20170,7 @@ function panelUsage(p){
      cambia il numero di pannelli. Senza, il Riepilogo restava sul conto vecchio
      — in silenzio — finche non si toccava un pezzo. */
   const key=JSON.stringify([p.id,p.pieces.map(x=>[x.lung,x.larg,x.pz,x.materiale,x.grain||0]),
-                            S.kerf,S.panelL,S.panelW,state.stock||[],p.defects||[],p.grainSets?[p.grainSets,p.pieces.map(x=>[x.id,x.modulo,x.elemento])]:0,S.matOvr||{},S.matAdd||[],
+                            S.kerf,S.panelL,S.panelW,state.stock||[],p.defects||[],p.grainSets?[p.grainSets,p.pieces.map(x=>[x.id,x.modulo,x.elemento])]:0,S.matOvr||{},S.matAdd||[],grainAll()?1:0,
                             edgeComp()?[edgeTh(),p.pieces.map(x=>x.bordo||"")]:0]);
   if(_puCache.k===key) return _puCache.v;
   const tot=computeTotals(p), out={};
@@ -20083,15 +20178,15 @@ function panelUsage(p){
     const m=tot.mats[k];
     if(/^accessorio/i.test(m.label)){ out[k]={acc:1,neu:0,stock:0,area:m.area}; continue; }
     const PN=panelFor(m.label);
-    const stk=(state.stock||[]).filter(r=>r.mat===m.label)
-      .flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
-    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label),gsFor(p,m.label));
+    const stk=stkFor(m.label);
+    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,defFor(p,m.label),gsFor(p,m.label));
     out[k]={acc:0,neu:res.panels.filter(x=>!x.stock).length,
             stock:res.panels.filter(x=>x.stock).length,
             skipped:res.skipped.length,PN,area:m.area};
   }
   return (_puCache={k:key,v:out}).v;
 }
+const ACC_AS_HW=/^accessorio — (piedino|profilo gola|striscia led|sistema ant|profilo anticurvatura|guide tavolo estensibile|pistone a gas|cerniera per rete|rotella scatola)/i;
 function projectCosts(p){
   const S=state.settings, tot=computeTotals(p);
   const hw=computeHardware(p,S), hwTot=hw.reduce((s,i)=>s+i.tot,0);
@@ -20108,6 +20203,7 @@ function projectCosts(p){
      entra nel mobile" e "quanto ne devo comprare oggi". */
   const PU=panelUsage(p);
   for(const k in tot.mats){
+    if(ACC_AS_HW.test(tot.mats[k].label||"")) continue;   // e în feronerie, cu prețul lui: nu încă o dată la m² de placă
     const m=tot.mats[k], pi=matPriceInfo(m.label), price=pi.price, u=PU&&PU[k];
     if(pi.missing) missing.push(m.label);
     if(u&&!u.acc){ cWhole+=u.neu*(u.PN.L*u.PN.W/1e6)*price;
@@ -20141,7 +20237,8 @@ function buildCsv(p){
     if(hi) lav.push("cerniere "+hi.n+"x d35 @ "+hi.pos.join("/"));
     const row=[x.modulo,x.elemento,x.lung,x.larg,x.pz,x.bordo,cutMat(x,false),lav.join(" | ")];
     if(comp){ const cd=cutLW(x); row.push(cd.L,cd.W,cd.d?edgeTh():0); }
-    csv+=row.join(";")+"\r\n";
+    /* un nume cu «;», ghilimele sau rând nou muta coloanele: câmpul se pune între ghilimele, cum îl citește și importul */
+    csv+=row.map(c=>{ const v=c==null?"":String(c); return /[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }).join(";")+"\r\n";
   }
   return csv;
 }
@@ -20165,6 +20262,7 @@ function payPlanHtml(total){
   const rows=EBCommerce.payPlan(total,r.plan).map(x=>`<tr><td>${esc(T("pay"+x.step))}</td><td class="n">${fmt(x.pct)} %</td><td class="n">€ ${fmt(x.amount)}</td></tr>`).join("");
   return `<h2 style="font-size:11pt;margin:14px 0 4px">${esc(T("payTitle"))}</h2><table><tr><th></th><th style="text-align:right">${esc(T("payPct"))}</th><th style="text-align:right">${esc(T("payAmount"))}</th></tr>${rows}</table>`;
 }
+const r2=v=>Math.round((+v||0)*100)/100;
 $("btnQuote").addEventListener("click",async()=>{
   const p=proj(); if(!p)return;
   if(!proGate("offer")) return;
@@ -20174,7 +20272,7 @@ $("btnQuote").addEventListener("click",async()=>{
   if(C.missing.length&&!await confirmDlg(t("priceMissingQ").replace("{m}",C.missing.map(matLabelUI).join(", ")).replace("{p}",fmt(S.priceM2)))) return;
   const byMod=new Map();
   for(const x of p.pieces){ const a=x.lung*x.larg*x.pz/1e6; byMod.set(x.modulo,(byMod.get(x.modulo)||0)+a); }
-  let rows="";
+  let rows="", shown=0, left=byMod.size;
   /* il prezzo si ripartisce sui moduli in proporzione all'area. Se l'area totale
      e zero (progetto di soli accessori) la divisione dava NaN stampato sul
      preventivo del cliente: in quel caso si ripartisce in parti uguali. */
@@ -20182,7 +20280,8 @@ $("btnQuote").addEventListener("click",async()=>{
   for(const [mod,a] of byMod){
     const cfg=p.configs&&(p.configs[mod]||p.configs[mod.replace(/ [AB]$/,"")]);
     const desc=cfg?`${cfgDimsTxt(cfg)} mm`:`${fmt(a)} m²`;
-    const share=A>0?C.prezzo*a/A:C.prezzo/nMod;
+    /* ultimul corp ia restul de rotunjire: suma rândurilor tipărite e exact netul tipărit */
+    const share=--left?r2(A>0?C.prezzo*a/A:C.prezzo/nMod):r2(r2(C.prezzo)-shown); shown+=share;
     rows+=`<tr><td>${esc(mod)}</td><td>${esc(desc)}</td><td class="n">€ ${fmt(share)}</td></tr>`;
   }
   $("printArea").innerHTML=`<div class="pr-head"><div><h1>${esc(t("quoteTitle"))}</h1>
@@ -20206,7 +20305,8 @@ $("btnPieceDup").addEventListener("click",()=>{
   const p=proj(); if(!p||!editingPieceId)return;
   const i=p.pieces.findIndex(q=>q.id===editingPieceId);
   if(i<0)return;
-  const c={...p.pieces[i],id:uid(),done:0};
+  const c={...JSON.parse(JSON.stringify(p.pieces[i])),id:uid(),done:0,man:1};   // copia unei piese e o piesă a omului: regenerarea corpului nu o șterge
+  delete c.gen;
   p.pieces.splice(i+1,0,c);
   persist(); closeSheets(); render(); toast(t("saved"));
 });
@@ -20217,9 +20317,10 @@ $("btnProjectDup").addEventListener("click",()=>{
      aggirava aprendo un progetto e premendo «Duplica». */
   if(!gateNewProject()) return;
   const c=JSON.parse(JSON.stringify(src));
-  delete c.demo; delete c.showcase; delete c.site; delete c.saw; delete c.defects;   /* colile cu defecte sunt ale lucrării de origine (D-233) */   /* montajul și recepția semnată sunt ale șantierului de origine (D-192) */
+  delete c.demo; delete c.showcase; delete c.site; delete c.saw; delete c.defects; delete c.offers;   /* oferta semnată e a lucrării de origine, cu data și prețul ei */   /* colile cu defecte sunt ale lucrării de origine (D-233) */   /* montajul și recepția semnată sunt ale șantierului de origine (D-192) */
   c.id=uid(); c.name=src.name+" "+t("copySuffix"); c.date=new Date().toISOString().slice(0,10);
-  c.pieces.forEach(x=>{x.id=uid();x.done=0;});
+  const ids={}; c.pieces.forEach(x=>{const o=x.id;x.id=uid();ids[o]=x.id;x.done=0;});
+  (Array.isArray(c.grainSets)?c.grainSets:[]).forEach(s=>((s&&s.parts)||[]).forEach(q=>{ if(q&&ids[q.id]) q.id=ids[q.id]; }));   // seturile de fibră arată spre piesele copiei
   state.projects.unshift(c); state.activeId=c.id;
   persist(); closeSheets(); setView("list"); toast(t("saved"));
 });
@@ -22737,8 +22838,8 @@ function atDocSaw(p){
     const m=tot.mats[k];
     if(/^accessorio/i.test(m.label)) continue;
     const PN=panelFor(m.label);
-    const stk=(state.stock||[]).filter(r=>r.mat===m.label).flatMap(r=>Array.from({length:Math.max(1,r.n|0)},()=>({L:r.L,W:r.W,id:r.id})));
-    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,EBDefects.forMat(p.defects,m.label),gsFor(p,m.label));
+    const stk=stkFor(m.label);
+    const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,defFor(p,m.label),gsFor(p,m.label));
     /* F-03 (audit 18.12.2026): piesele care nu incap pe placa nu mai lipsesc in tacere din document */
     res.skipped.forEach(it=>{ if(!it.defect) over.push(`${esc(elName(it.ref.elemento))} ${esc(fmtMm(it.ref.lung))} × ${esc(fmtMm(it.ref.larg))} — ${esc(matLabelUI(m.label))} (${PN.L}×${PN.W} mm)`); });
     res.panels.forEach((pan,i)=>{
