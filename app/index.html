@@ -9553,7 +9553,7 @@ function matForEl(cfg,el){
   return cfg.matBody;
 }
 function takesEdge(cfg,el,role){
-  const m=matById(matForRole(cfg,role,el));
+  const m=matById(matForRole(cfg,role,el))||matById(roleMatId(cfg,"fianco"));   // rolul fără material moștenește structura (D-41), deci și «nu se căntuiește»
   return !(m&&m.noEdge);
 }
 /* spigoli in pianta di una scatola; i moduli non parametrici (scrivania, tavolo, letto)
@@ -10272,19 +10272,19 @@ function buildCore(cfg){
   if(SL){
     /* laterale pe pantă (D-86). axis x: două dreptunghiuri de înălțimi diferite, câte un rând.
        axis z: două trapeze în planul lateralei, un rând cu gabaritul și conturul ca date. */
-    const fy0=y0;
+    const fy0=y0, zF0=P-G.D_fianco;            // spate aplicat: laterala începe în fața lui
     if(SL.axis==="x"){
       add("Fianco sx",G.H_fianco+(SL.h0-SL.H_lo),G.D_fianco,1,"2L+2C",null,{cuts:fiancoCuts,role:"fianco",xc:tF/2});
       add("Fianco dx",G.H_fianco+(SL.h1-SL.H_lo),G.D_fianco,1,"2L+2C",null,{cuts:fiancoCuts,role:"fianco",xc:L-tF/2});
       bxRole="fianco";
-      bx(0,tF,fy0,SL.h0,0,P,"p");
-      bx(L-tF,L,fy0,SL.h1,0,P,"p");
+      bx(0,tF,fy0,SL.h0,zF0,P,"p");
+      bx(L-tF,L,fy0,SL.h1,zF0,P,"p");
     }else{
-      const hF=SL.h0-fy0, hB=SL.h1-fy0, Dd=G.D_fianco;
+      const Dd=G.D_fianco, h1F=SL.h1+(SL.h0-SL.h1)*zF0/P, hF=SL.h0-fy0, hB=h1F-fy0;
       add("Fianco",G.H_fianco+dHs,Dd,2,"2L+2C",null,{cuts:fiancoCuts,role:"fianco",poly:[[0,0],[hB,0],[hF,Dd],[0,Dd]]});
       bxRole="fianco";
-      bx(0,tF,fy0,SL.H_hi,0,P,"p"); boxes[boxes.length-1].vp={ax:"z",pts:[[0,fy0],[P,fy0],[P,SL.h0],[0,SL.h1]]};
-      bx(L-tF,L,fy0,SL.H_hi,0,P,"p"); boxes[boxes.length-1].vp={ax:"z",pts:[[0,fy0],[P,fy0],[P,SL.h0],[0,SL.h1]]};
+      bx(0,tF,fy0,SL.H_hi,zF0,P,"p"); boxes[boxes.length-1].vp={ax:"z",pts:[[zF0,fy0],[P,fy0],[P,SL.h0],[zF0,h1F]]};
+      bx(L-tF,L,fy0,SL.H_hi,zF0,P,"p"); boxes[boxes.length-1].vp={ax:"z",pts:[[zF0,fy0],[P,fy0],[P,SL.h0],[zF0,h1F]]};
     }
   }else add("Fianco",G.H_fianco,G.D_fianco,2,"2L+2C",null,{cuts:fiancoCuts,role:"fianco",scassi:scF});
   if(!SL) bxRole="fianco";
@@ -10296,7 +10296,9 @@ function buildCore(cfg){
     bx(0,tF,yN,H,zF0,P,"p",wL(P),wL(P)); bxSame=true; bx(0,tF,y0,yN,zF0+nFP,P,"p",wL(P),wL(P));
     bx(L-tF,L,yN,H,zF0,P,"p",-wR(P),-wR(P)); bxSame=true; bx(L-tF,L,y0,yN,zF0+nFP,P,"p",-wR(P),-wR(P));
   }else{
-    bx(0,tF,y0,H,0,P,"p",wL(P),wL(P)); bx(L-tF,L,y0,H,0,P,"p",-wR(P),-wR(P));
+    /* cu spatele aplicat laterala e mai puțin adâncă (D_fianco): cutia e piesa din distinta, altfel foaia ei ar da găurile de la o muchie care nu există */
+    const zF0=P-G.D_fianco;
+    bx(0,tF,y0,H,zF0,P,"p",wL(P),wL(P)); bx(L-tF,L,y0,H,zF0,P,"p",-wR(P),-wR(P));
   }
   const bcSpan=G.D_bc, bcRear=G.Wi-carcZ0*(cotL+cotR);
   const bcT=trapz(bcRear,bcSpan*cotL,bcSpan*cotR);
@@ -11267,11 +11269,11 @@ function buildCore(cfg){
   if(cfg.back){
     // cava fresata: lo schienale entra di NUT_D per lato — tra i fianchi: pannello pieno tra i due fianchi
     const bw=G.back_W;
-    const off=backNut?NUT_D:0;
+    const off=backNut?NUT_D:(backApp?tF:0);
     /* il piede dello schienale: dal motore, se lo sa dire; altrimenti la regola
        di sempre. Un motore in cache piu vecchio di questa pagina (telefono
        aggiornato a meta) non conosce `treapta`: l'anteprima non deve morire. */
-    const bX0=backNut?tF-NUT_D:tF, bY0=(TR&&TR.back_y0!=null)?TR.back_y0:(backNut?intY0-NUT_D:y0);
+    const bX0=backNut?tF-NUT_D:(backApp?0:tF), bY0=(TR&&TR.back_y0!=null)?TR.back_y0:(backNut?intY0-NUT_D:y0);
     /* Lo schienale intero, o le sue DUE meta quando il muro ha un gradino in
        basso: quella sopra resta sul piano di sempre e parte dal gradino;
        quella sotto sta avanti di quanto il gradino sporge, dal fondo dello
@@ -11282,7 +11284,7 @@ function buildCore(cfg){
       ? [{nm:"Schienale sopra",y0:bY0+TR.back_jos_H,h:TR.back_sus_H,dz:0},
          {nm:"Schienale sotto",y0:bY0,h:TR.back_jos_H,dz:TR.back_jos_Z,part:"jos"}]
       : [{nm:"Schienale",y0:bY0,h:G.back_H+(SL&&SL.axis==="z"?SL.h1-SL.H_lo:0),dz:0}];
-    const x1B=backNut?L-tF+NUT_D:L-tF;
+    const x1B=backNut?L-tF+NUT_D:(backApp?L:L-tF);
     /* spate pe coloane (D-103): un spate pe fiecare șir de coloane vecine care îl poartă; altfel, cel de dinainte, neschimbat */
     const bSegs=(FITR&&FITR.partialBack)?FITR.runs.map((r,ri)=>({x0:r.x0,x1:r.x1,r,ri})):[{x0:bX0,x1:x1B,r:null,ri:0}];
     for(const sg of bSegs) for(const pt of parts){
@@ -11328,7 +11330,7 @@ function buildCore(cfg){
          usciva col materiale della carcassa nel 3D WebGL e nel file AR mandato
          al cliente — un fondo in rovere invece dell'HDF bianco. */
       bxRole="schienale";
-      /* în 3D spatele stă între laterale, ca la spatele obișnuit (și cel aplicat): rândul poartă lățimea lui adevărată, 3D-ul o taie la fețele laterale */
+      /* spatele aplicat acoperă și lateralele, ca rândul lui; celelalte stau între laterale (sau în canalul lor) */
       const z0=backZ0+pt.dz, zA=backNut?z0:pt.dz, xA=sg.r?Math.max(sg.x0,bX0):bX0, xB=sg.r?Math.min(sg.x1,x1B):x1B;
       if(!myCuts.length){
         if(backNut) bx(xA,xB,pt.y0,pt.y0+bh,z0,z0+backTh,"p",0,0,"back");
@@ -12317,6 +12319,7 @@ function buildModuleCore(cfg){
     const S0=(typeof state!=="undefined"&&state.settings)||{};
     const PANL=S0.panelL||2800, PANW=S0.panelW||2070;
     const add=o=>{ if(!(o.lung>0&&o.larg>0&&o.pz>0)) return;
+      if(o.bordo&&!o.mat&&!takesEdge(cfg,o.elemento,o.role)) o.bordo="";   // material care nu se căntuiește, ca la celelalte tipologii
       if(o.role){ const ax=typeof axesFor==="function"?axesFor(o.role):null;
         if(ax) o.axis_mapping={lung:ax.lung,larg:ax.larg,sp:ax.sp}; }
       pieces.push(o); };
@@ -12413,6 +12416,7 @@ function buildModuleCore(cfg){
     const S0=(typeof state!=="undefined"&&state.settings)||{};
     const PANL=S0.panelL||2800, PANW=S0.panelW||2070;
     const add=o=>{ if(!(o.lung>0&&o.larg>0&&o.pz>0)) return;
+      if(o.bordo&&!o.mat&&!takesEdge(cfg,o.elemento,o.role)) o.bordo="";   // material care nu se căntuiește, ca la celelalte tipologii
       if(o.role){ const ax=typeof axesFor==="function"?axesFor(o.role):null;
         if(ax) o.axis_mapping={lung:ax.lung,larg:ax.larg,sp:ax.sp}; }
       pieces.push(o); };

@@ -94,3 +94,15 @@ test("sigla firmei: în celula Firmă când există, absentă când nu (5.80.0)"
   assert.ok(!/<image href="data:image\/png/.test(b));
   assert.ok(!/<image /.test(S.partSheetSVG(pc, { face: 5, tr: k => k, opName: o => "", meta: { company: "Domus", project: "P", name: "N", date: "d", ver: "v" } })));
 });
+
+test("foaia: cantul pe muchia lui, oglindit pe fața 6; altfel spune că e doar un număr", () => {
+  const pc = { length: 800, width: 400, thickness: 19, outline: [{ x0: 0, x1: 800, y0: 0, y1: 400 }], operations: [{ id: "a", type: "drill", face: 5, x: 37, y: 32, dia: 5, depth: 13, note: "x" }, { id: "b", type: "drill", face: 6, x: 50, y: 60, dia: 5, depth: 13, note: "x" }] };
+  const mk = m => S.partSheetSVG(pc, { face: 5, tr: k => "«" + k + "»", opName: o => o.note, meta: { project: "p", name: "N", date: "d", ver: "v", ...m } });
+  const a = mk({ edge: "1C", edgeSides: [4] }), xs = [...a.matchAll(/class="sh-eb" data-e="4" d="M([\d.]+)/g)].map(m => +m[1]);
+  assert.equal(xs.length, 2, "pe amândouă fețele"); assert.ok(xs[1] - xs[0] > 50, "stânga pe fața 5, dreapta pe fața 6"); assert.ok(a.includes("1C (4)") && a.includes("«shEdgeOn»"));
+  const b = mk({ edge: "1L", edgeCount: true }); assert.ok(!b.includes("sh-eb") && b.includes("«shEdgeCnt»"));
+});
+test("foaia: pragul decupajului în L e cotat", () => {
+  const svg = S.partSheetSVG({ length: 720, width: 560, thickness: 19, outline: [{ x0: 200, x1: 720, y0: 0, y1: 560 }, { x0: 0, x1: 200, y0: 120, y1: 560 }], operations: [] }, { face: 5, tr: k => k, opName: o => o.note, meta: { project: "p", name: "N", date: "d", ver: "v" } });
+  for (const v of [200, 520, 120, 440]) assert.ok(svg.includes(">" + v + "<"), "lipsește " + v);
+});
