@@ -3,7 +3,7 @@
    și nu scrie nimic. */
 import { createHash, timingSafeEqual } from "node:crypto";
 import { run, openStore, configured } from "./_followup.js";
-import { stripe } from "./pro.js";
+import { stripe } from "./_stripe.js";
 
 const reply = (b, s = 200) => new Response(JSON.stringify(b), { status: s,
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
