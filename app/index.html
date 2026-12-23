@@ -641,6 +641,8 @@ body.kb-open .sheet.on{bottom:var(--kb,0px);max-height:calc(100vh - var(--kb,0px
 .def-row button.pick{flex:1;text-align:left;background:none;border:none;color:inherit;font:inherit;padding:6px 0;cursor:pointer}
 .def-row .def-note{display:block;color:var(--muted);font-size:13px}
 .def-err{color:#c02f2f;font-size:14px;margin:6px 0}
+.pv-box{cursor:default;margin:8px 0;font-size:14px;line-height:1.45;text-align:left;display:block}
+.pv-box ul{margin:6px 0 2px;padding-left:18px}
 .gs-svg{width:100%;max-height:230px;display:block;background:var(--field);border:1px solid var(--line);border-radius:10px;margin:6px 0}
 .gs-svg g[data-gsrm]{cursor:pointer}
 .gs-list{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin:6px 0;padding:0 10px}
@@ -3922,6 +3924,7 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-share.js"></script>
 <script src="./ebanist-auth.js"></script>
 <script src="./ebanist-piececode.js"></script>
+<script src="./ebanist-partrev.js"></script>
 <script src="./ebanist-worktop.js"></script>
 <script src="./ebanist-baseframe.js"></script>
 <script src="./ebanist-kitchen-data.js"></script>
@@ -5523,6 +5526,7 @@ if(typeof TRANSPORT_I18N!=="undefined") for(const L of Object.keys(TRANSPORT_I18
 if(typeof SAW_I18N!=="undefined") for(const L of Object.keys(SAW_I18N)) Object.assign(I18N[L],SAW_I18N[L]);   // D-232: «La circular»
 if(typeof DEFECTS_I18N!=="undefined") for(const L of Object.keys(DEFECTS_I18N)) Object.assign(I18N[L],DEFECTS_I18N[L]);
 if(typeof GRAIN_I18N!=="undefined") for(const L of Object.keys(GRAIN_I18N)) Object.assign(I18N[L],GRAIN_I18N[L]);
+if(typeof PARTREV_I18N!=="undefined") for(const L of Object.keys(PARTREV_I18N)) Object.assign(I18N[L],PARTREV_I18N[L]);
 if(typeof DECOR_I18N!=="undefined") for(const L of Object.keys(DECOR_I18N)) Object.assign(I18N[L],DECOR_I18N[L]);   // D-269: decor și ambient   // D-233: zone de defect pe coală
 if(typeof CSV_I18N!=="undefined") for(const L of Object.keys(CSV_I18N)) Object.assign(I18N[L],CSV_I18N[L]);   // D-234: import CSV/TSV
 /* U.17 — textele unităților de colț / scoase / mecanisme: în ebanist-corner-i18n.js (7 limbi), aici doar se adaugă în I18N */
@@ -13540,7 +13544,7 @@ function outlinePath(rects,W){
 let partCur=null;
 function openPartSheet(M,pc,face){
   /* D-131: fișa piesei se vede gratuit; A3, DXF și CSV (poarta „part”) rămân Pro. */
-  partCur={M,pc}; face=face||5;
+  face=face||5; partCur={M,pc,face};
   const m=(M&&M.meta[String(pc.pk)])||{}, row=m.row||{};
   const has6=pc.operations.some(o=>o.face===6);
   const pf=pc.preflight||[];
@@ -13552,6 +13556,7 @@ function openPartSheet(M,pc,face){
     return `<tr${bad?' class="bad"':""}><td class="mono">${o.id.replace("op_","")}</td><td><i class="dot" style="background:${o.type==="groove"?"#8a7a60":o.type==="mill"?"#6b4f9a":o.type==="slot"?"#8a5a2b":(DIA_COL[o.dia]||"#555")}"></i>${esc(opName(o))}</td><td class="n">${o.face}</td><td class="n">${pos}</td><td class="n">${pos2}</td><td class="n">${o.type==="groove"?fmtMM(o.width):o.type==="mill"?fmtMM(o.w)+"×"+fmtMM(o.d)+(o.r?" R"+fmtMM(o.r):""):o.type==="slot"?fmtMM(o.len)+"×"+fmtMM(o.thk):o.type==="contour"?"⌒ "+fmtMM(o.perim):"Ø"+o.dia}</td><td class="n">${o.through?"⟂":o.depth==null?"—":fmtMM(o.depth)}</td></tr>`; };
   const html=`<div class="part-head"><i class="pcs-n big">${m.n||""}</i><div><h3 style="margin:0;padding-right:44px">${esc(partName(M,pc))}</h3>`+
     `<p class="mini">${esc(row.modulo||(M.cfg&&M.cfg.name)||"")}${row.materiale||row.mat?" · "+esc(row.materiale||row.mat):""}</p></div></div>`+
+    pvHtml(M&&M.rev)+
     `<div class="part-kpis"><div><b>${fmtMM(pc.length)}</b><span>L</span></div><div><b>${fmtMM(pc.width)}</b><span>${esc(t("partW"))}</span></div><div><b>${fmtMM(pc.thickness)}</b><span>${esc(t("partT"))}</span></div>`+
     `<div><b>${esc(row.bordo||"—")}</b><span>${esc(t("partEdge"))}</span></div><div><b>${nDrill(pc)}</b><span>${esc(t("vtHolesN"))}</span></div></div>`+
     (pc.cut?`<p class="part-cut"><b>${esc(t("partCutAng").replace("{a}",fmtDeg(pc.cut.deg)).replace("{b}",fmtDeg(pc.cut.degSide)))}</b><br><span class="mini">${esc(t("partCutH").replace("{h0}",fmtMM(pc.cut.h0)).replace("{h1}",fmtMM(pc.cut.h1)))}</span></p>`:"")+
@@ -13577,6 +13582,48 @@ function openPartSheet(M,pc,face){
   $("partBody").querySelector("[data-a3]").addEventListener("click",()=>partSheetPrint(M,pc,face));
   if(!$("shPart").classList.contains("on")) openSheet("shPart");
 }
+/* ===== D-278: eticheta scanată, comparată cu proiectul de pe dispozitiv (ebanist-partrev.js) ===== */
+function pvTail(p,row,pc){
+  try{ const ri=p?p.pieces.indexOf(row):-1; if(ri<0) return "";
+    /* semnătura e a piesei fizice a rândului, aceeași pe care o găsește și scanarea */
+    return EBPartRev.tail({id:p.id,sig:EBPartRev.sigPart(pc,row),now:Date.now(),ri}); }catch(e){ return ""; }
+}
+function pvCheck(lab,ref){
+  const p=EBPartRev.findProject(state.projects,ref); if(!p) return {state:"noproj",changes:[]};
+  const parts=atSnapParts(p);
+  const rows=p.pieces.flatMap((row,ri)=>(parts.all.get(row)||[null]).map(pc=>({row,ri,pc})));
+  const r=EBPartRev.check(lab,rows);
+  /* comanda Atelier și etichetele dinainte de 5.185 au o singură fișă pe rând: dacă rândul are piese diferite, se spune */
+  if(!lab.own){ const hit=lab.ri>=0?lab.ri:rows.filter(x=>EBPartRev.norm(x.row.modulo)===EBPartRev.norm(lab.row.modulo)&&EBPartRev.norm(x.row.elemento)===EBPartRev.norm(lab.row.elemento)).map(x=>x.ri)[0];
+    const n=EBPartRev.twins({ri:hit,row:lab.row},rows); if(n>1) r.twin=n; }
+  return r;
+}
+/* comparația așteaptă catalogul de materiale (grosimile vin din el), altfel ar da alarme false; fișa e deja pe ecran */
+async function pvAttach(M,lab,ref,at,done){
+  for(let i=0;i<40&&window.MAT_LOADED!==true;i++) await new Promise(r=>setTimeout(r,250));
+  let r; try{ r=window.MAT_LOADED===true?pvCheck(lab,ref):{state:"partial",changes:[]}; }catch(e){ console.warn(e); r={state:"partial",changes:[]}; }
+  M.rev={...r,at:at||null};
+  if(partCur&&partCur.M===M&&$("shPart").classList.contains("on")) openPartSheet(M,partCur.pc,partCur.face);
+  if(done) done(M.rev);
+}
+function pvHtml(rev){
+  if(!rev) return "";
+  const xy=a=>a.length>2?`${fmtMM(a[0])}/${fmtMM(a[1])}–${fmtMM(a[2])}/${fmtMM(a[3])}`:`${fmtMM(a[0])} / ${fmtMM(a[1])}`;
+  const line=c=>{
+    if(c.k==="size") return `${t("pvSize")}: ${c.a.map(fmtMM).join(" × ")} → ${c.b.map(fmtMM).join(" × ")}`;
+    if(c.k==="mat"||c.k==="edge") return `${t(c.k==="mat"?"pvMat":"pvEdge")}: ${c.a||"—"} → ${c.b||"—"}`;
+    const nm=(c.dia==null?t("pvGroove"):"Ø"+fmtMM(c.dia))+", "+t("partFace").toLowerCase()+" "+c.face;
+    return c.k==="moved"?`${nm}, ${t("pvMoved")}: ${xy(c.a)} → ${xy(c.b)}`:c.k==="added"?`${nm}, ${t("pvAdded")}: ${xy(c.b)}`:`${nm}, ${t("pvRemoved")}: ${xy(c.a)}`;
+  };
+  const bad=rev.state==="changed"||rev.state==="gone", MAXL=6;
+  let h=rev.twin&&rev.state==="same"?`<b>${esc(t("pvTwin").replace("{n}",rev.twin))}</b>`:`<b>${esc(t({changed:"pvChanged",gone:"pvGone",same:"pvSame",partial:"pvPartial",noproj:"pvNoProj"}[rev.state]))}</b>`;
+  if(rev.state==="changed") h+=`<br>${esc(t("pvChangedSub"))}`+(rev.changes.length?`<ul>${rev.changes.slice(0,MAXL).map(c=>`<li>${esc(line(c))}</li>`).join("")}${rev.changes.length>MAXL?`<li>${esc(t("pvMore").replace("{n}",rev.changes.length-MAXL))}</li>`:""}</ul>`:`<br>${esc(t("pvOther"))}`);
+  if(rev.state==="gone") h+=`<br>${esc(t("pvGoneSub"))}`;
+  if(rev.twin&&rev.state!=="same") h+=`<br>${esc(t("pvTwin").replace("{n}",rev.twin))}`;
+  if(rev.state==="partial") h+=`<br>${esc(t("pvPartialSub"))}`;
+  if(rev.at) h+=`<br><span class="mini">${esc(t("pvAt").replace("{d}",new Date(rev.at).toLocaleString(state.lang,{dateStyle:"medium",timeStyle:"short"})))}</span>`;
+  return `<div class="audit pv-box" data-rev="${rev.state}" data-state="${bad?"red":rev.state==="same"&&!rev.twin?"green":"amber"}"${bad?' role="alert"':""}>${h}</div>`;
+}
 /* foaia de fabricație a piesei: A4 landscape (cum se tipărește în atelier); A3 numai în dosarul tehnic A3. SVG-ul vine din ebanist-sheet.js, textele din limba meniului */
 function partSheetSvg(M,pc,face,no,tot,size){
   const m=M.meta[String(pc.pk)]||{}, row=m.row||{}, p=proj();
@@ -13584,7 +13631,7 @@ function partSheetSvg(M,pc,face,no,tot,size){
   let qr=null;
   try{ const lq=p&&atLabelQr(p), ri=p?p.pieces.indexOf(row):-1; const sv=lq&&ri>=0?lq(ri):null; if(sv) qr={svg:sv,code:"r"+(ri+1)}; }catch(e){}
   /* fără comandă Atelier: codul piesei (5.85.0), din piesa fizică de pe care s-a deschis foaia */
-  if(!qr&&window.EBPieceCode&&window.EBQR&&pc.pk!=="qr"){ try{ const e=EBPieceCode.encode(row,pc,{project:p&&p.name,n:m.n}); qr={svg:EBQR.svg(e.url,{border:1,level:"L"}),code:"QR"}; }catch(e2){} }
+  if(!qr&&window.EBPieceCode&&window.EBQR&&pc.pk!=="qr"){ try{ const e=EBPieceCode.encode(row,pc,{project:p&&p.name,n:m.n,rev:pvTail(p,row,pc)}); qr={svg:EBQR.svg(e.url,{border:1,level:"L"}),code:"QR"}; }catch(e2){} }
   /* piesă tăiată în bucăți în distinta (ex. spatele peste lățimea plăcii): foaia desenează piesa întreagă și arată tăieturile și mărimile bucăților */
   let segs=null;
   try{ if(row.seg&&row.seg.n>1&&p){
@@ -18232,7 +18279,7 @@ function passportHtml(p){
       return {decor:matDecorByLabel(label)||"", code:eff&&eff.codice||"", supplier:eff&&eff.sup||"", thickness:eff?eff.th:null}; },
     hardware:q=>computeHardware(q,state.settings).map(i=>({name:t(i.k),product:i.prod?(i.prod.brand+" "+i.prod.name).trim():"",article:i.prod&&i.prod.art||"",qty:i.qty}))
   });
-  const ref=(atJobMap()[p.id]||null), job=ref&&ref.sig===EBAtelier.rowSig(p.pieces)?ref:null;
+  const ref=(atJobMap()[p.id]||null), job=ref&&atJobState(p)==="ok"?ref:null;
   let h=`<div class="pr-head"><div><h1>${esc(T("passTitle"))}</h1>
     <div style="font-size:11pt;margin-top:2px"><b>${esc(t("printProject"))}:</b> ${esc(m.project.name)}${m.project.client?` — <b>${esc(t("client"))}:</b> ${esc(m.project.client)}`:""}<br>
     <b>${esc(t("date"))}:</b> ${esc(m.project.date||new Date().toISOString().slice(0,10))}</div>
@@ -18743,8 +18790,8 @@ $("btnLabels").addEventListener("click",()=>{
   const parts=(typeof atSnapParts==="function")?atSnapParts(p):new Map();
   const pq=piecesQr(p,parts);   /* 5.85.0: altfel, codul piesei (cote, găuri) scris în link, fără comandă și fără cont */
   /* D-187: un proiect schimbat după comandă nu mai primește QR de comandă — se spune, nu se schimbă în tăcere */
-  let staleOrder=false;
-  try{ const jm=atJobMap()[p.id]; staleOrder=!!(jm&&EBAtelier.flagOn(window)&&jm.sig!==EBAtelier.rowSig(p.pieces)); }catch(e){}
+  let staleOrder="";
+  try{ const st=EBAtelier.flagOn(window)?atJobState(p):"none"; staleOrder=st==="stale"?tat("atLabelStale"):st==="unver"?t("pvUnver"):""; if(st==="unver") atJobsVerify(); }catch(e){}
   const gm=EBGrain.marks(p,cutLW);   /* D-277: locul piesei în setul cu fibră continuă (A1, A2…) */
   let html=`<div class="lbl-grid">`;
   rows.forEach((x,i)=>{
@@ -18774,7 +18821,7 @@ $("btnLabels").addEventListener("click",()=>{
   html+=`</div>`;
   $("printArea").innerHTML=html;
   printOut();
-  if(staleOrder) setTimeout(()=>toast(tat("atLabelStale")),1500);
+  if(staleOrder) setTimeout(()=>toast(staleOrder),1500);
 });
 $("btnLab").addEventListener("click",async()=>{
   const p=proj(); if(!p){toast(t("selectProject"));return;}
@@ -21977,7 +22024,7 @@ async function initAuth(){
     acctSession=data.session;
     await loadAcctProfile();
     renderAccount();
-    atBoot(); atFlush();
+    atBoot(); atFlush(); atJobsVerify();
     if(acctSession){ await pullAndMergeProjects(); startLiveSync(); proFromAccount(); }
     authReturnNotice();
     sb.auth.onAuthStateChange(async(_event,newSession)=>{
@@ -21986,7 +22033,7 @@ async function initAuth(){
       acctSession=newSession;
       await loadAcctProfile();
       renderAccount();
-      if(acctSession&&!wasLoggedIn){ atBoot(); atFlush(); }
+      if(acctSession&&!wasLoggedIn){ atBoot(); atFlush(); atJobsVerify(); }
       if(acctSession&&!wasLoggedIn){ await pullAndMergeProjects(); startLiveSync(); proFromAccount(); }
       if(!acctSession&&wasLoggedIn){ stopLiveSync(); shareOn=false; shareMap={}; }
     });
@@ -22509,7 +22556,7 @@ async function atJobsHtml(id,role,mine){
 /* D-145: fișa piesei (cote, găuri, verificări) pentru fiecare rând al distinctei care vine dintr-un corp cu configurație,
    aceeași potrivire ca la „Fișa piesei” din Listă. Rândurile fără corp (piese adăugate de mână) rămân fără găuri. */
 function atSnapParts(p){
-  const map=new Map(), byCfg={};
+  const map=new Map(), byCfg={}; map.all=new Map();   /* .all: toate piesele fizice ale rândului (ușa stângă și cea dreaptă) */
   if(typeof generateOperations!=="function") return map;
   for(const x of p.pieces||[]){
     const key=[x.gen,x.modulo,String(x.modulo||"").replace(/ [AB]$/,"")].find(k=>k&&p.configs&&p.configs[k]);
@@ -22524,9 +22571,9 @@ function atSnapParts(p){
         c=byCfg[key]={ops,rows};
       }
       const a=[x.lung,x.larg].sort((u,v)=>v-u);
-      const hit=c.ops.pieces.find(q=>{ const r=c.rows[String(q.pk)]; if(!r) return false;
+      const all=c.ops.pieces.filter(q=>{ const r=c.rows[String(q.pk)]; if(!r) return false;
         const b=[+r.lung,+r.larg].sort((u,v)=>v-u); return r.role===(x.role||r.role)&&r.elemento===x.elemento&&Math.abs(a[0]-b[0])<1.5&&Math.abs(a[1]-b[1])<1.5; });
-      if(hit) map.set(x,hit);
+      if(all.length){ map.set(x,all[0]); map.all.set(x,all); }
     }catch(e){ console.warn(e); }
   }
   return map;
@@ -22534,16 +22581,14 @@ function atSnapParts(p){
 async function atJobCreate(){
   const p=proj(); if(!p){ toast(tat("jobNoProject")); return; }
   const parts=atSnapParts(p);
-  const snap=EBAtelier.buildSnapshot(p,{appVer:APP_VER,
-    material:x=>x.materiale||"", decor:x=>matDecorByLabel(x.materiale)||"",
-    note:x=>scList(x).length?scTxt(x):"", part:x=>parts.get(x)||null});
+  const snap=atSnapOf(p,parts);
   if(!snap){ toast(tat("jobNoProject")); return; }
   const title=$("atJobTitle").value.trim();
   if(title.length<2){ toast(tat("err_title_invalid")); return; }
   const r=await atRpc("job_create",{p_atelier:atScreen.id,p_title:title,p_snapshot:snap,
     p_client_label:$("atJobClient").value.trim()||null,p_due:$("atJobDue").value||null});
   if(!r) return;
-  atJobMapSet(p.id,{job:r.data,atelier:atScreen.id,sig:EBAtelier.rowSig(p.pieces)});
+  atJobMapSet(p.id,{job:r.data,atelier:atScreen.id,sig:EBAtelier.rowSig(p.pieces),csig:EBPartRev.snapSig(snap.pieces)});
   toast(tat("jobCreated")); atRender();
 }
 
@@ -22874,11 +22919,39 @@ $("stBody").addEventListener("click",e=>{
 
 function atJobMap(){ try{ return JSON.parse(localStorage.getItem("ebAtelierJobs")||"{}")||{}; }catch(e){ return {}; } }
 function atJobMapSet(pid,v){ const m=atJobMap(); if(v) m[pid]=v; else delete m[pid]; try{ localStorage.setItem("ebAtelierJobs",JSON.stringify(m)); }catch(e){} }
-/* QR numai dacă modul Atelier e pornit și proiectul are o comandă ale cărei rânduri n-au fost schimbate */
+/* instantaneul proiectului de acum: același la crearea comenzii și la verificarea ei */
+function atSnapOf(p,parts){
+  return EBAtelier.buildSnapshot(p,{appVer:APP_VER,
+    material:x=>x.materiale||"", decor:x=>matDecorByLabel(x.materiale)||"",
+    note:x=>scList(x).length?scTxt(x):"", part:x=>parts.get(x)||null});
+}
+/* D-278: comanda mai e aceeași cu proiectul? Se compară TOT ce arată eticheta (cote, material, cant, găuri), nu numai cotele:
+   înainte, o gaură mutată tipărea etichete noi care deschideau găurile vechi.
+   "none" fără comandă · "ok" · "stale" proiect schimbat · "unver" comandă dinainte de 5.185, încă necomparată cu serverul */
+let atSigMemo={k:"",v:""};
+function atJobState(p){
+  const l=atJobMap()[p.id]; if(!l) return "none";
+  if(l.sig!==EBAtelier.rowSig(p.pieces)) return "stale";
+  if(!l.csig) return "unver";
+  const k=JSON.stringify([p.id,p.pieces,p.configs,state.settings]);
+  if(atSigMemo.k!==k){ const sn=atSnapOf(p,atSnapParts(p)); atSigMemo={k,v:sn?EBPartRev.snapSig(sn.pieces):""}; }
+  return atSigMemo.v===l.csig?"ok":"stale";
+}
+/* comenzile mai vechi n-au semnătura completă pe telefon: se calculează o dată, din instantaneul de pe server */
+async function atJobsVerify(){
+  try{
+    if(!sb||!acctSession||!EBAtelier.flagOn(window)) return;
+    const need=Object.entries(atJobMap()).filter(([,v])=>v&&v.job&&!v.csig); if(!need.length) return;
+    const {data,error}=await sb.from("jobs").select("id,snapshot").in("id",need.map(([,v])=>v.job)); if(error||!data) return;
+    need.forEach(([pid,v])=>{ const j=data.find(x=>x.id===v.job), cur=atJobMap()[pid];
+      if(j&&j.snapshot&&cur&&cur.job===v.job) atJobMapSet(pid,{...cur,csig:EBPartRev.snapSig(j.snapshot.pieces)}); });
+  }catch(e){ console.warn(e); }
+}
+/* QR numai dacă modul Atelier e pornit și proiectul are o comandă neschimbată */
 function atLabelQr(p){
   try{
     if(!(window.EBAtelier&&window.EBQR&&EBAtelier.flagOn(window))) return null;
-    const l=atJobMap()[p.id]; if(!l||l.sig!==EBAtelier.rowSig(p.pieces)) return null;
+    const l=atJobMap()[p.id]; if(atJobState(p)!=="ok") return null;
     return ri=>{ const u=EBAtelier.qrUrl(l.job,"r"+(ri+1)); return u?EBQR.svg(u,{border:1}):null; };
   }catch(e){ return null; }
 }
@@ -22888,8 +22961,9 @@ function piecesQr(p,parts0){
     if(!(window.EBPieceCode&&window.EBQR)) return null;
     const parts=parts0||atSnapParts(p);
     return (row,lblRow)=>{
-      const pc=parts.get(row); if(!pc) return null;
-      const e=EBPieceCode.encode(row,pc,{project:p.name,n:pc.n});
+      /* ușa stângă și cea dreaptă sunt un singur rând cu ×2: fiecare etichetă poartă găurile piesei ei, nu de două ori pe ale primei */
+      const pc=(parts.all&&(parts.all.get(row)||[])[((lblRow&&lblRow.nOf)||1)-1])||parts.get(row); if(!pc) return null;
+      const e=EBPieceCode.encode(row,pc,{project:p.name,n:pc.n,rev:pvTail(p,row,pc)});
       const q=EBQR.encode(e.url,"L");
       return {svg:EBQR.svg(e.url,{border:1,level:"L"}),mm:Math.max(16,Math.min(22,Math.ceil((q.size+2)*0.28))),version:q.version,mode:e.mode};
     };
@@ -22943,7 +23017,7 @@ async function atFlush(){
   if(sent) toast(tat("qSent")+": "+sent);
   return sent;
 }
-window.addEventListener("online",()=>{ if(window.EBAtelier&&EBAtelier.flagOn(window)) atFlush(); });
+window.addEventListener("online",()=>{ if(window.EBAtelier&&EBAtelier.flagOn(window)){ atFlush(); atJobsVerify(); } });
 
 let atCam=null;
 function atCamStop(){ if(atCam){ atCam.stop=true; try{ atCam.stream.getTracks().forEach(t=>t.stop()); }catch(e){} atCam=null; } }
@@ -23004,6 +23078,12 @@ async function atRenderScan(body){
      '<div class="mini">'+[piece.material,piece.bordo,piece.note].filter(Boolean).map(esc).join(" · ")+'</div>'+
      (done.size?'<div style="margin-top:6px">'+[...done].map(x=>'<span style="'+AT_CHIP+'">'+esc(tat("st_"+x))+' ✓</span>').join("")+'</div>':'')+'</div>';
   const sm=EBAtelier.scanModel(piece); atScanSm=sm;
+  /* D-278: proiectul comenzii, dacă e pe acest dispozitiv: legătura locală, altfel numele din instantaneu */
+  { const own=Object.entries(atJobMap()).find(([,v])=>v&&v.job===t.job), mt=job.snapshot.meta||{}, scr=atScreen;
+    pvAttach(sm?sm.M:{},{pc:sm?sm.pc:null,row:{modulo:piece.modulo,elemento:piece.elemento,lung:piece.lung,larg:piece.larg,materiale:piece.material,bordo:piece.bordo},ri:(parseInt(String(t.pk).slice(1),10)||0)-1,
+      sig:sm?EBPartRev.sigPart(sm.pc,{materiale:piece.material,bordo:piece.bordo}):null},own?{id:own[0]}:{name:mt.project_name},null,
+      rev=>{ const b=$("atScanRev"); if(b&&atScreen===scr) b.innerHTML=pvHtml(rev); }); }
+  h+='<div id="atScanRev"></div>';
   if(sm) h+='<button class="btn" data-at="partsheet" style="margin:6px 0">'+esc(tat("scanDetails"))+'</button>';
   if(!sts.length) h+='<p class="mini">'+esc(tat("scanNoStation"))+'</p>';
   else{
@@ -24865,6 +24945,8 @@ if(location.hash==="#news") setTimeout(newsOpen,600);
 /* 5.85.0: codul QR al piesei (#p=…) deschide fișa piesei, fără autentificare și fără comandă */
 function openPieceCode(m){
   closeSheets(); openPartSheet(m.M,m.pc);
+  const tl=EBPartRev.parseTail(m.tail), row=(m.M.meta[m.pc.pk]||{}).row||{};
+  pvAttach(m.M,{pc:m.pc,row:{...row,lung:null,larg:null},omitted:m.omitted,sig:tl&&tl.sig,ri:tl?tl.ri:-1,own:!!tl},tl?{pid:tl.pid}:{name:m.project},tl&&tl.at);
   if(m.omitted>0) setTimeout(()=>toast(t("pcOmitted").replace("{n}",m.omitted)),500);
 }
 function pieceFromHash(){
@@ -24889,12 +24971,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.184.0"; /* APP_VER-MARKER */
+const APP_VER="5.185.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v394";
+const SW_CACHE="ebanist-v395";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

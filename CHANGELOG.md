@@ -3,6 +3,17 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.185.0 — 23 decembrie 2026
+
+**Eticheta veche te anunță dacă desenul s-a schimbat (D-278).** Întrebare primită pe LinkedIn: tipăresc eticheta, mut o gaură cu 10 mm și scanez eticheta veche. Ce văd?
+- **La scanare**, fișa piesei se compară cu proiectul de pe dispozitiv: verde dacă e la fel; roșu dacă s-a schimbat, cu fiecare diferență (gaura mutată, de unde și unde; găuri noi sau scoase; cote, material, cant); roșu dacă piesa nu mai e în proiect. Dacă proiectul nu e pe dispozitiv, se spune asta, cu data tipăririi.
+- Merge și cu etichetele tipărite înainte, după numele proiectului, fără data tipăririi.
+- **Reparat (comenzi Atelier):** o gaură mutată, un material sau un cant schimbat nu făceau comanda „schimbată", iar etichetele noi deschideau găurile vechi. Acum se compară tot ce arată fișa. Comenzile existente se verifică o dată, cu instantaneul de pe server.
+- **Reparat (uși stânga/dreapta):** un rând cu ×2 avea pe ambele etichete găurile ușii stângi. Acum fiecare etichetă poartă găurile piesei ei. La comenzile Atelier și la etichetele vechi rămâne o singură fișă pe rând, iar aplicația avertizează.
+- Test: `node --test partrev.test.js` + blocul e2e «Etichetă».
+
+---
+
 ## 5.184.0 — 23 decembrie 2026
 
 **«Fibră continuă»: fronturile vecine se taie din aceeași fâșie, în ordine (D-277).** Cerere venită dintr-un comentariu pe LinkedIn: trei fronturi de sertar una lângă alta, cu fibra orizontală peste toate.

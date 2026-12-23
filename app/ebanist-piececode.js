@@ -35,6 +35,7 @@
   }
 
   /* `piece` = rândul din distinctă (modulo, elemento, material, bordo, pz); `pc` = piesa fizică din Modelul de Operații; `ctx` = {project, n}
+     `ctx.rev` (5.185.0, opțional) = coada din ebanist-partrev.js, pusă după „omise"; nu intră în plafon, ca să nu scoată găurile din cod.
      → { url, mode: "full" | "head", omitted } */
   function encode(piece, pc, ctx) {
     ctx = ctx || {};
@@ -45,9 +46,9 @@
         withOps ? o.ops.join(";") : "", withOps ? o.omitted : o.omitted + o.count];
       return BASE + f.join("~");
     }
-    var full = build(true);
-    if (full.length <= MAX) return { url: full, mode: "full", omitted: o.omitted };
-    return { url: build(false), mode: "head", omitted: o.omitted + o.count };
+    var rev = ctx.rev ? "." + ctx.rev : "", full = build(true);
+    if (full.length <= MAX) return { url: full + rev, mode: "full", omitted: o.omitted };
+    return { url: build(false) + rev, mode: "head", omitted: o.omitted + o.count };
   }
 
   /* text (URL întreg, `#p=…` sau `p=…`) → modelul pe care îl așteaptă openPartSheet, sau null */
@@ -86,7 +87,7 @@
     var pc = { fromCode: true, pk: "qr", role: dec(f[8]) || "pannello", length: L, width: W, thickness: T, outline: [{ x0: 0, x1: L, y0: 0, y1: W }], operations: ops, preflight: [], n: parseInt(f[7], 10) || null };
     var row = { modulo: dec(f[2]), elemento: dec(f[3]), role: pc.role, lung: L, larg: W, pz: num(f[6], 1, 999, 1), materiale: dec(f[4]), bordo: dec(f[5]) };
     var meta = {}; meta[pc.pk] = { n: pc.n, row: row, exact: true };
-    return { M: { cfg: null, rows: [row], ops: { pieces: [pc] }, meta: meta }, pc: pc, project: dec(f[1]), omitted: omitted };
+    return { M: { cfg: null, rows: [row], ops: { pieces: [pc] }, meta: meta }, pc: pc, project: dec(f[1]), omitted: omitted, tail: f[14] };
   }
 
   root.EBPieceCode = { encode: encode, parse: parse, MAX: MAX };

@@ -5035,7 +5035,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       const codAtelier = [svgOf("r1"), svgOf("r2")], propriu = x => !!x && !codAtelier.includes(x);
       labels(); const own = qrs();
       o.faraComanda = own.length === 5 && own.every(propriu) && new Set(own).size === 5;
-      atJobMapSet("w2", { job: JOB, atelier: "at1", sig: EBAtelier.rowSig(proj().pieces) });
+      atJobMapSet("w2", { job: JOB, atelier: "at1", sig: EBAtelier.rowSig(proj().pieces), csig: EBPartRev.snapSig(atSnapOf(proj(), atSnapParts(proj())).pieces) });
       labels(); const q = qrs();
       o.cinciQr = q.length === 5 && q.every(x => !!x) && document.querySelectorAll("#printArea .lbl.hasqr").length === 5;
       o.codPePiesa = q[0] === svgOf("r1") && q[1] === svgOf("r1") && q[2] === svgOf("r2") && q[4] === svgOf("r2") && q[0] !== q[2];
@@ -5405,7 +5405,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       const M = { meta: { "5": { row: p.pieces[1], n: 2 } }, ops: { pieces: [pc] } };
       const a3 = () => { try { return partSheetSvg(M, pc, 5); } catch (e) { return "ERR " + e; } };
       o.a3fara = !a3().includes(">r2<") && !a3().startsWith("ERR") && a3().includes(">QR<");   // 5.85.0: fără comandă, foaia poartă codul piesei (D-160), nu codul Atelier
-      atJobMapSet("w5", { job: JOB, atelier: "at1", sig: EBAtelier.rowSig(p.pieces) });
+      atJobMapSet("w5", { job: JOB, atelier: "at1", sig: EBAtelier.rowSig(p.pieces), csig: EBPartRev.snapSig(atSnapOf(p, atSnapParts(p)).pieces) });
       const withQ = a3();
       const d = document.createElement("div"); d.innerHTML = EBQR.svg(EBAtelier.qrUrl(JOB, "r2"), { border: 1 });
       const path = d.querySelector("path").getAttribute("d");
@@ -5552,7 +5552,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       o.urma = /Ebanist v/.test(tx);
 
       /* cu comandă legată și neschimbată: codul comenzii și mențiunea de trasabilitate */
-      atJobMapSet("w6", { job: "6f1c2b7e-9a3d-4c58-8e21-0b5d7a9c4e13", atelier: "at1", sig: EBAtelier.rowSig(proj().pieces) });
+      atJobMapSet("w6", { job: "6f1c2b7e-9a3d-4c58-8e21-0b5d7a9c4e13", atelier: "at1", sig: EBAtelier.rowSig(proj().pieces), csig: EBPartRev.snapSig(atSnapOf(proj(), atSnapParts(proj())).pieces) });
       area().innerHTML = ""; document.getElementById("btnPassport").click(); await w(300);
       o.cuComanda = area().textContent.includes(T("passOrder")) && area().textContent.includes("6F1C2B7E") && area().textContent.includes(T("passTrace"));
       proj().pieces[1].lung = 601; area().innerHTML = ""; document.getElementById("btnPassport").click(); await w(300);
@@ -7703,6 +7703,60 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("Fibră continuă: ștergerea reface planul", o.del, "");
     ok("Fibră continuă: fără erori JS", gerr.length === 0, gerr.join(" | "));
     await gctx.close();
+  }
+
+  /* ---------- Eticheta veche după o schimbare în desen (D-278, 5.185.0) ---------- */
+  {
+    const vctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
+    const vp = await vctx.newPage(); const verr = []; vp.on("pageerror", e => verr.push(String(e)));
+    await vp.goto(URL); await vp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
+    await vp.waitForTimeout(3300);
+    const o = await vp.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), o = {}, JOB = "6f1c2b7e-9a3d-4c58-8e21-0b5d7a9c4e13";
+      closeSheets(); window.print = () => {}; PRO = true; printOut._offered = 1;
+      const p = { id: "rv1", name: "Sideboard", client: "", date: "2026-12-23", pieces: [], configs: {}, layout: {} };
+      state.projects = [p]; state.activeId = "rv1";
+      generateInto(p, { ...PRESETS.armadio, name: "Arm", L: 1000, H: 2200, P: 600 });
+      generateInto(p, { ...PRESETS.cassettiera, name: "Cass" });
+      const row = () => p.pieces.find(x => x.modulo === "Cass" && x.elemento === "Frontale cassetto"), door = () => p.pieces.find(x => x.elemento === "Anta");
+      const code = (r, n) => { let u = null; const real = EBQR.svg; EBQR.svg = (x, a) => { u = x; return real(x, a); }; piecesQr(p)(r, { nOf: n || 1 }); EBQR.svg = real; return u; };
+      const scan = async u => { closeSheets(); openPieceCode(EBPieceCode.parse(u)); await w(150); const b = document.querySelector("#partBody .pv-box"); return b ? { s: b.dataset.rev, c: b.dataset.state, t: b.textContent } : null; };
+      const u0 = code(row()), man = id => { p.configs.Cass.hwSel = { ...(p.configs.Cass.hwSel || {}), manS: id }; };
+      o.same = await scan(u0);
+      const L = code(door(), 1), R = code(door(), 2); o.usi = L !== R; o.usaDr = await scan(R);
+      o.usaVeche = await scan(L.replace(/\.[^~]*$/, ""));
+      /* comanda Atelier: înainte, gaura mutată lăsa etichetele pe comanda veche */
+      localStorage.setItem("ebAtelier", "1");
+      atJobMapSet("rv1", { job: JOB, atelier: "a", sig: EBAtelier.rowSig(p.pieces), csig: EBPartRev.snapSig(atSnapOf(p, atSnapParts(p)).pieces) });
+      const snap0 = JSON.parse(JSON.stringify(atSnapOf(p, atSnapParts(p))));
+      o.jobOk = atJobState(p) === "ok" && !!atLabelQr(p);
+      man("gen_bar160_inox");
+      o.jobStale = atJobState(p) === "stale" && atLabelQr(p) === null && EBAtelier.rowSig(p.pieces) === atJobMap().rv1.sig;
+      o.changed = await scan(u0); o.want = [t("pvChanged"), t("pvMoved")];
+      o.veche = await scan(u0.replace(/\.[^~]*$/, ""));
+      document.querySelector('#partBody [data-face="6"]:not([disabled])') && document.querySelector('#partBody [data-face="6"]').click();
+      o.ramane = !!document.querySelector("#partBody .pv-box");
+      /* comandă dinainte de 5.185: necomparată → nu se tipărește codul ei; după citirea de pe server se află că e schimbată */
+      atJobMapSet("rv1", { job: JOB, atelier: "a", sig: EBAtelier.rowSig(p.pieces) });
+      o.unver = atJobState(p) === "unver" && atLabelQr(p) === null;
+      const wasSb = sb, wasS = acctSession; acctSession = { user: { id: "u" } };
+      sb = { from() { const c = { select() { return c; }, async in() { return { data: [{ id: JOB, snapshot: snap0 }], error: null }; } }; return c; } };
+      await atJobsVerify(); o.verificat = atJobState(p) === "stale";
+      man(undefined); o.verificatOk = atJobState(p) === "ok"; sb = wasSb; acctSession = wasS;
+      man("gen_bar160_inox"); const keep = p.pieces; p.pieces = p.pieces.filter(x => x !== row()); o.gone = await scan(u0); p.pieces = keep;
+      state.projects = [{ ...p, id: "alt", name: "Alt" }]; state.activeId = "alt"; o.noproj = await scan(u0);
+      state.projects = [{ ...p, name: "<img src=x onerror=window.__x=1>" }]; state.activeId = "rv1"; p.pieces.forEach(x => x.materiale = "<img src=x onerror=window.__x=1>");
+      o.xss = await scan(u0); o.x = !window.__x && !document.querySelector("#partBody .pv-box img");
+      const b = document.getElementById("shPart"); o.latime = b.scrollWidth <= b.clientWidth + 1; closeSheets(); return o;
+    });
+    ok("Etichetă: neschimbat = verde, cu data tipăririi", o.same && o.same.s === "same" && o.same.c === "green" && /20\d\d/.test(o.same.t), JSON.stringify(o.same));
+    ok("Etichetă: mânerul mutat = avertisment roșu cu locul vechi și cel nou, și pe etichetele dinainte", o.changed.s === "changed" && o.changed.c === "red" && o.want.every(x => o.changed.t.includes(x)) && o.changed.t.includes("→") && o.veche.s === "changed" && o.ramane, JSON.stringify([o.changed, o.veche]));
+    ok("Etichetă: ușa stângă și cea dreaptă au coduri diferite; eticheta veche spune că rândul are două feluri de piese", o.usi && o.usaDr.s === "same" && o.usaDr.c === "green" && o.usaVeche.c === "amber", JSON.stringify([o.usi, o.usaDr, o.usaVeche]));
+    ok("Atelier: gaura mutată face comanda veche (nu numai cotele); etichetele nu mai deschid găurile vechi", o.jobOk && o.jobStale, JSON.stringify([o.jobOk, o.jobStale]));
+    ok("Atelier: comanda dinainte de 5.185 se compară cu instantaneul de pe server înainte să primească QR", o.unver && o.verificat && o.verificatOk, JSON.stringify([o.unver, o.verificat, o.verificatOk]));
+    ok("Etichetă: piesă scoasă și proiect lipsă se spun, nu se tac", o.gone.s === "gone" && o.gone.c === "red" && o.noproj.s === "noproj" && o.noproj.c === "amber", JSON.stringify([o.gone, o.noproj]));
+    ok("Etichetă: textele din proiect nu se execută; fără defilare orizontală; fără erori JS", o.x && o.latime && verr.length === 0, JSON.stringify([o.x, o.latime, verr]));
+    await vctx.close();
   }
 
   /* ---------- Import CSV/TSV cu mapare (D-234, 5.153.0) ---------- */
