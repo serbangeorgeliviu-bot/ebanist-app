@@ -29,6 +29,7 @@
     "audit-docs": "node audit-docs.cjs && node audit-docs.cjs \"\" 3 7",
     "audit-a3": "node audit-a3.cjs && node audit-a3.cjs armadio,cassettiera,libreria,pensile,base,basecass,colonna,vetrina,tv,dressing,bagno,scorrevole,scrivania,letto,tavolo,boiserie,lambriu,tondo,ovale,raccordato,contur 6 41",
     "audit-kitchen": "node audit-kitchen.cjs",
+    "audit-build": "node audit-build.cjs",
     "audit-corner": "node audit-corner.cjs",
     "audit-codes": "node audit-codes.cjs && MIX=1 node audit-codes.cjs",
     "audit-mates": "node audit-mates.cjs \"\" 14 1 && MIX=1 node audit-mates.cjs \"\" 14 4",

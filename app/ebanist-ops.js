@@ -279,7 +279,7 @@ function physicalPieces(boxes) {
        (lungime pe pantă, lățime, grosime), fiindcă cutia de gabarit nu le mai dă. */
     /* D-256: ripiano inclinato — `vp` e doar plasa 3D; piesa taie dreapta, cu dimensiunile ei reale (`dim`) */
     if (b.tilt) { map[k].tilt = b.tilt; if (b.dim) map[k].dim = b.dim; }
-    else if (b.vp) { map[k].sloped = true; if (b.dim) map[k].dim = b.dim; if (!map[k].vpPts) map[k].vpPts = b.vp.pts; }
+    else if (b.vp) { map[k].sloped = true; if (b.dim) map[k].dim = b.dim; if (!map[k].vpPts) { map[k].vpPts = b.vp.pts; map[k].vpAx = b.vp.ax === "x" ? 2 : 0; } }
     if (b.rr) map[k].rr = b.rr;
     if (b.edgeH) map[k].edgeH = b.edgeH;
     if (b.cont) map[k].cont = b.cont;
@@ -308,6 +308,7 @@ function physicalPieces(boxes) {
       var longest = 0; for (var a3 = 1; a3 < 3; a3++) if (p.ext[a3] > p.ext[longest]) longest = a3;
       if (ta !== longest) t = ta;
     }
+    if (p.dim) t = 1;          /* tavan sau raft înclinat: la un corp îngust gabaritul e mai scurt pe x decât pe înălțimea pantei */
     p.tAx = t; p.T = p.ext[t];
     p.holes = []; p.grooves = []; p.mills = []; p.slots = [];
     return p;
@@ -1753,17 +1754,22 @@ function localize(p) {
   var cr = [eL[1] * eW[2] - eL[2] * eW[1], eL[2] * eW[0] - eL[0] * eW[2], eL[0] * eW[1] - eL[1] * eW[0]];
   var flipY = (cr[0] * n[0] + cr[1] * n[1] + cr[2] * n[2]) < 0;
   var Lp = p.ext[aL], Wp = p.ext[aW], T = p.ext[t];
-  if (p.dim) { Lp = p.dim[0]; Wp = p.dim[1]; T = p.dim[2]; }
+  /* `dim` = [de-a lungul lui x, de-a lungul lui z, grosime]: la un tavan înclinat mai adânc decât lat, lungimea feței e pe z */
+  if (p.dim) { Lp = p.dim[aL === 0 ? 0 : 1]; Wp = p.dim[aL === 0 ? 1 : 0]; T = p.dim[2]; }
   var dv = p.dev || null;
   if (dv) { Lp = dv.len; Wp = dv.h; T = dv.t; }
-  var X = dv ? function (w) { return devX(dv, w); } : function (w) { return w[aL] - p.min[aL]; };
-  var Y = dv ? function (w) { return w[1] - p.min[1]; } : function (w) { return flipY ? p.max[aW] - w[aW] : w[aW] - p.min[aW]; };
+  /* panou pe pantă: gabaritul e proiecția, piesa se măsoară pe pantă (560 în plan = 750,7 pe placă) */
+  var kL = p.dim ? Lp / p.ext[aL] : 1, kW = p.dim ? Wp / p.ext[aW] : 1;
+  var X = dv ? function (w) { return devX(dv, w); } : function (w) { return (w[aL] - p.min[aL]) * kL; };
+  var Y = dv ? function (w) { return w[1] - p.min[1]; } : function (w) { return (flipY ? p.max[aW] - w[aW] : w[aW] - p.min[aW]) * kW; };
   var Z6 = function (w) { return s5 > 0 ? w[t] - p.min[t] : p.max[t] - w[t]; };  // distanza dalla faccia 6
 
   /* contur pe pantă (ușa trapezoidală, D-86): punctele din planul vertical, în coordonatele feței 5 */
   var poly = null, polyHoles = [];
-  if (p.vpPts && p.vpPts.length >= 3) poly = p.vpPts.map(function (q) {
-    var w = [0, 0, 0]; w[aW] = q[0]; w[aL] = q[1]; return [X(w), Y(w)];
+  /* numai dacă profilul e în planul feței (laterală, ușă, spate); la un despărțitor tăiat pieziș în grosime sau la tavanul înclinat
+     profilul e secțiunea, iar fața rămâne dreptunghi. q = [orizontala, înălțimea], oricare ar fi latura lungă. */
+  if (p.vpPts && p.vpPts.length >= 3 && p.vpAx === t) poly = p.vpPts.map(function (q) {
+    var w = [0, 0, 0]; w[t === 0 ? 2 : 0] = q[0]; w[1] = q[1]; return [X(w), Y(w)];
   });
   /* tăietura de sus: unghiul față de lățime și față de înălțime */
   var cut = null;
@@ -1771,7 +1777,7 @@ function localize(p) {
     var C0 = p.vpPts[2], D0 = p.vpPts[3];
     var topL = Math.abs(C0[1] - D0[1]), topW = Math.abs(C0[0] - D0[0]);
     var fromW = Math.atan2(topL, topW) * 180 / Math.PI;
-    cut = { h0: R1(D0[1] - p.min[aL]), h1: R1(C0[1] - p.min[aL]),
+    cut = { h0: R1(D0[1] - p.min[1]), h1: R1(C0[1] - p.min[1]),
             deg: R1(fromW), degSide: R1(90 - fromW) };
   }
   var ops = [], k = 0, warns = [];
@@ -2006,25 +2012,32 @@ function dimensionSpec(pieces, opts) {
    nu garantează diacritice. Implicit (fără limbă) = româna, ca până acum. Numele
    straturilor rămân neschimbate: sunt identificatori pentru CAD/CAM, nu text. */
 var DXF_TXT = {
-  ro: { part: "piesa", size: "Piesa {l} x {w} x {t} mm, vazuta de pe fata 5, origine jos-stanga, cote la 0,1 mm",
+  ro: { f6: "Straturile *_F6 sunt pe fata 6: desenate prin piesa, privind tot de pe fata 5. Intoarce piesa inainte de prelucrare.",
+        part: "piesa", size: "Piesa {l} x {w} x {t} mm, vazuta de pe fata 5, origine jos-stanga, cote la 0,1 mm",
         unver: "ATENTIE: cotele de feronerie (HW_DRILL) NU sunt verificate pe o piesa reala. Straturile *_NEVERIF nu merg in masina.",
         edge: "{n} operatii pe canturi (fetele 1-4) nu apar in plan: vezi CSV-ul de gaurire." },
-  it: { part: "pezzo", size: "Pezzo {l} x {w} x {t} mm, visto dalla faccia 5, origine in basso a sinistra, quote a 0,1 mm",
+  it: { f6: "I layer *_F6 stanno sulla faccia 6: disegnati in trasparenza, sempre visti dalla faccia 5. Girare il pezzo prima di lavorarli.",
+        part: "pezzo", size: "Pezzo {l} x {w} x {t} mm, visto dalla faccia 5, origine in basso a sinistra, quote a 0,1 mm",
         unver: "ATTENZIONE: le quote della ferramenta (HW_DRILL) NON sono verificate su un pezzo reale. I layer *_NEVERIF non vanno in macchina.",
         edge: "{n} lavorazioni sui bordi (facce 1-4) non compaiono nel disegno: vedi il CSV di foratura." },
-  en: { part: "part", size: "Part {l} x {w} x {t} mm, seen from face 5, origin bottom-left, dimensions to 0.1 mm",
+  en: { f6: "Layers *_F6 are on face 6: drawn through the part, still seen from face 5. Turn the part over before machining them.",
+        part: "part", size: "Part {l} x {w} x {t} mm, seen from face 5, origin bottom-left, dimensions to 0.1 mm",
         unver: "WARNING: hardware dimensions (HW_DRILL) are NOT verified on a real part. Layers *_NEVERIF must not go to the machine.",
         edge: "{n} edge operations (faces 1-4) are not shown in the drawing: see the drilling CSV." },
-  fr: { part: "piece", size: "Piece {l} x {w} x {t} mm, vue de la face 5, origine en bas a gauche, cotes a 0,1 mm",
+  fr: { f6: "Les calques *_F6 sont sur la face 6 : dessines par transparence, toujours vus de la face 5. Retourner la piece avant usinage.",
+        part: "piece", size: "Piece {l} x {w} x {t} mm, vue de la face 5, origine en bas a gauche, cotes a 0,1 mm",
         unver: "ATTENTION : les cotes de quincaillerie (HW_DRILL) ne sont PAS verifiees sur une piece reelle. Les calques *_NEVERIF ne vont pas en machine.",
         edge: "{n} operations sur les chants (faces 1-4) ne figurent pas sur le plan : voir le CSV de percage." },
-  de: { part: "Teil", size: "Teil {l} x {w} x {t} mm, von Flaeche 5 gesehen, Ursprung unten links, Masse auf 0,1 mm",
+  de: { f6: "Layer *_F6 liegen auf Flaeche 6: durch das Teil gezeichnet, weiterhin von Flaeche 5 gesehen. Teil vor der Bearbeitung wenden.",
+        part: "Teil", size: "Teil {l} x {w} x {t} mm, von Flaeche 5 gesehen, Ursprung unten links, Masse auf 0,1 mm",
         unver: "ACHTUNG: Die Beschlagmasse (HW_DRILL) sind an keinem echten Teil verifiziert. Layer *_NEVERIF gehen nicht an die Maschine.",
         edge: "{n} Kantenbearbeitungen (Flaechen 1-4) erscheinen nicht im Plan: siehe Bohr-CSV." },
-  pl: { part: "element", size: "Element {l} x {w} x {t} mm, widok od strony 5, poczatek w lewym dolnym rogu, wymiary co 0,1 mm",
+  pl: { f6: "Warstwy *_F6 sa na stronie 6: narysowane przez element, nadal widok od strony 5. Obrocic element przed obrobka.",
+        part: "element", size: "Element {l} x {w} x {t} mm, widok od strony 5, poczatek w lewym dolnym rogu, wymiary co 0,1 mm",
         unver: "UWAGA: wymiary okuc (HW_DRILL) NIE sa zweryfikowane na prawdziwym elemencie. Warstwy *_NEVERIF nie ida na maszyne.",
         edge: "{n} operacji na krawedziach (strony 1-4) nie ma na rysunku: patrz CSV wiercenia." },
-  es: { part: "pieza", size: "Pieza {l} x {w} x {t} mm, vista desde la cara 5, origen abajo a la izquierda, medidas a 0,1 mm",
+  es: { f6: "Las capas *_F6 estan en la cara 6: dibujadas a traves de la pieza, vistas siempre desde la cara 5. Dar la vuelta a la pieza antes de mecanizar.",
+        part: "pieza", size: "Pieza {l} x {w} x {t} mm, vista desde la cara 5, origen abajo a la izquierda, medidas a 0,1 mm",
         unver: "ATENCION: las medidas de herrajes (HW_DRILL) NO estan verificadas en una pieza real. Las capas *_NEVERIF no van a la maquina.",
         edge: "{n} operaciones en los cantos (caras 1-4) no aparecen en el plano: ver el CSV de taladrado." }
 };
@@ -2075,6 +2088,7 @@ function dxfForPiece(pc, opts) {
   var head = ["Ebanist " + (opts.ver || "") + " — " + (opts.name || (X.part + " " + pc.pk)),
     X.size.replace("{l}", f(pc.length)).replace("{w}", f(pc.width)).replace("{t}", f(pc.thickness))];
   if (unver && (pc.operations || []).some(function (o) { return o.hw && o.ver !== true; })) head.push(X.unver);
+  if (Object.keys(layers).some(function (n) { return /_F6/.test(n); })) head.push(X.f6);
   if (edgeN) head.push(X.edge.replace("{n}", edgeN));
   head.forEach(function (h) { out.push("999", h); });
   out.push("0", "SECTION", "2", "HEADER", "9", "$ACADVER", "1", "AC1009", "9", "$INSUNITS", "70", "4", "0", "ENDSEC");

@@ -110,5 +110,42 @@
     }
     return { pairs: out, taken: taken };
   }
-  root.EBPartCut = { slice: slice, pairs: pairs };
+  /* PE CE MUCHII se lipește cantul: distinta spune numai câte («1L», «2L+1C»); aici se spune care, în numerotarea foii piesei
+     (1 = jos, 2 = dreapta, 3 = sus, 4 = stânga, privind fața 5 cu 0,0 în stânga-jos). Întoarce lista, sau null când din model nu se poate ști:
+     atunci documentele spun că e doar un număr de laturi. L = muchiile de-a lungul coloanei «Lungime», nu neapărat cele mai lungi (un raft de 469×567).
+     `whole` = piesa întreagă a unui rând tăiat în bucăți: capătul cu cant al primei bucăți și al ultimei. */
+  function edgeSides(row, pc, whole) {
+    if (!row || !pc || !pc.axes || pc.poly || row.shape || row.curve || row.contour) return null;
+    var m = /(\d)\s*L/i.exec(row.bordo || ""), nL = m ? +m[1] : 0; m = /(\d)\s*C/i.exec(row.bordo || ""); var nC = m ? +m[1] : 0;
+    if (!nL && !nC) return [];
+    var seg = row.seg && row.seg.n > 1 ? row.seg : null, near = function (u, v) { return Math.abs(u - v) <= 2.5; };
+    var a = +row.lung, b = +row.larg, ax = AXW[(row.axis_mapping || {}).lung], par;
+    if (seg && whole) par = ax === pc.axes.lung ? true : ax === pc.axes.larg ? false : null;
+    else { var st = near(a, pc.length) && near(b, pc.width), sw = near(a, pc.width) && near(b, pc.length);
+      par = st && !sw ? true : sw && !st ? false : st && sw ? (ax === pc.axes.lung ? true : ax === pc.axes.larg ? false : null) : null; }
+    if (par == null) return null;
+    /* muchia de la capătul minim / maxim al axei lumii */
+    var end = function (alongX, max) { return alongX ? (max ? 2 : 4) : ((pc.axes.flipY ? !max : max) ? 3 : 1); };
+    var out = [], el = String(row.elemento || "");
+    if (nL >= 2) out.push(end(!par, 0), end(!par, 1));
+    else if (nL === 1) {
+      var w = par ? pc.axes.larg : pc.axes.lung, max = null;
+      if (w === "z") max = 1;                                                       /* muchia din față */
+      else if (w === "y") max = /^cassetto_|^cutie_|^fianco$|^blat$/.test(row.role) ? 1                      /* sertare, sponde: muchia de sus */
+        : row.role === "traversa" || /^Pannello (posteriore|frontale)/.test(el) ? 0                          /* sub blat: sus e lipită, se vede cea de jos */
+        : row.role === "filler" && /^Fascia di chiusura sopra/.test(el) ? 0 : null;                          /* fâșia de sus: spre ușă */
+      else if (row.role === "filler") max = /^Fascia di chiusura dx/.test(el) ? 0 : /^Fascia di chiusura sx/.test(el) ? 1 : null;
+      if (max == null) return null;
+      out.push(end(!par, max));
+    }
+    if (nC >= 2 || (nC === 1 && seg && whole)) out.push(end(par, 0), end(par, 1));
+    else if (nC === 1) {
+      var c = par ? pc.axes.lung : pc.axes.larg;
+      if (seg) { if (seg.i !== 1 && seg.i !== seg.n) return null; out.push(end(par, seg.i === 1 ? 0 : 1)); }
+      else if (c === "z") out.push(end(par, 1));
+      else return null;
+    }
+    return out.sort();
+  }
+  root.EBPartCut = { slice: slice, pairs: pairs, edgeSides: edgeSides };
 })(typeof globalThis !== "undefined" ? globalThis : this);
