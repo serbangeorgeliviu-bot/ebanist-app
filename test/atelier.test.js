@@ -490,3 +490,29 @@ test("D-187: nume scurte de postazione și avertismentul de QR vechi, în toate 
     assert.ok(A.I18N[l].atLabelStale.length > 40, l);
   }
 });
+
+/* D-279 (5.186.0): fișe separate pentru piesele diferite ale aceluiași rând */
+test("D-279: pieceOfCopy și variants — perechi, montanți, piese la fel, ce nu se poate împărți", () => {
+  const a = { k: "a" }, b = { k: "b" }, sig = q => q.k, J = v => JSON.parse(JSON.stringify(v));
+  assert.equal(A.pieceOfCopy([a, b], 2, 2), b);
+  assert.deepEqual([1, 2, 3, 4].map(k => A.pieceOfCopy([a, b], k, 4).k), ["a", "a", "b", "b"]);
+  assert.equal(A.pieceOfCopy([a, b], 1, 3), null);
+  assert.equal(A.pieceOfCopy([], 1, 1), null);
+  assert.equal(A.pieceOfCopy([a, b], 3, 2), null);
+  assert.deepEqual(J(A.variants([a, b, a, b], 4, sig)), [{ pc: a, copies: [1, 3] }, { pc: b, copies: [2, 4] }]);
+  assert.equal(A.variants([a, a], 2, sig).length, 1);
+  assert.equal(A.variants([a, b], 3, sig).length, 0);
+});
+test("D-279: buildSnapshot + scanModel + qrUrl/parseScan pe bucată; comanda veche ca înainte", () => {
+  const Q = JSON.parse(JSON.stringify(PC)); Q.operations[0].dia = 8;
+  const s = A.buildSnapshot(PROJ2, { part: () => PC, parts: () => [{ pc: PC, copies: [1] }, { pc: Q, copies: [2] }] }), pe = s.pieces[0];
+  assert.equal(pe.parts.length, 1);
+  assert.equal(A.scanModel(pe, 1).pc.operations[0].dia, 5);
+  assert.equal(A.scanModel(pe, 2).pc.operations[0].dia, 8);
+  assert.equal(A.scanModel(pe, 3), null);
+  const o = A.buildSnapshot(PROJ2, { part: () => PC, parts: () => [{ pc: PC, copies: [1, 2] }] }).pieces[0];
+  assert.equal(o.parts, undefined); assert.equal(o.part.copies, undefined);
+  assert.equal(A.scanModel(o, 2).pc.operations[0].dia, 5);
+  assert.deepEqual({ ...A.parseScan(A.qrUrl(JOB_ID, "r3", 2)) }, { job: JOB_ID.toLowerCase(), pk: "r3", copy: 2 });
+  assert.deepEqual({ ...A.parseScan(JOB_ID + ".r3-0") }, { job: JOB_ID.toLowerCase(), pk: "r3-0" });
+});

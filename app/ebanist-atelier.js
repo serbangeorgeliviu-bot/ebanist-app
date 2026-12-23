@@ -98,10 +98,18 @@
       if (x.bordo) o.bordo = s(x.bordo, 40);
       var n = h.note ? h.note(x) : ""; if (n) o.note = s(n, 200);
       var pt = h.part ? trimPart(h.part(x, i)) : null; if (pt) o.part = pt;
+      /* D-279: `h.parts` = variantele rândului [{pc, copies}] când piesele lui au găuri diferite (laterala stângă și cea dreaptă).
+         Prima e `part`, celelalte `parts`; o variantă care nu încape = niciuna (nu se arată o fișă greșită) */
+      var vs = pt && h.parts ? h.parts(x, i) : null;
+      if (vs && vs.length > 1 && vs.length <= 51) {
+        var tr = vs.map(function (v) { var q = trimPart(v.pc); if (q) q.copies = v.copies; return q; });
+        if (tr.every(function (q) { return q && JSON.stringify(q).length <= PART_MAX; })) { o.part = tr[0]; o.parts = tr.slice(1); }
+      }
       return o;
     });
     /* fișa piesei (cote, găuri) e partea grea: dacă instantaneul s-ar apropia de plafonul serverului (2 MB),
        comanda se creează fără ea, nu eșuează */
+    if (JSON.stringify(pieces).length > PART_BUDGET) pieces.forEach(function (o) { delete o.parts; if (o.part) delete o.part.copies; });
     if (JSON.stringify(pieces).length > PART_BUDGET) pieces.forEach(function (o) { delete o.part; });
     var meta = { units: "mm" };
     if (h.appVer) meta.app_ver = s(h.appVer, 20);
@@ -129,8 +137,30 @@
     return JSON.stringify(o).length > PART_MAX ? null : o;
   }
   /* de la piesa din instantaneu la ce așteaptă `openPartSheet(M, pc)`; null dacă comanda e veche (fără `part`) */
-  function scanModel(piece) {
-    var pc = piece && piece.part;
+  function partOf(piece, copy) {
+    var all = piece && piece.part ? [piece.part].concat(piece.parts || []) : [];
+    if (!piece || !piece.parts || !copy) return all[0] || null;
+    return all.filter(function (q) { return (q.copies || []).indexOf(copy) >= 0; })[0] || null;
+  }
+  /* D-279: piesele fizice ale unui rând → [{pc, copies}], una pe fel de găurire (`sigOf`). Bucata `k` (de pe etichetă, „2/4") ține de
+     piesa `k`; dacă rândul are mai multe bucăți decât piese (montanții unei uși), se împart egal. Ce nu se poate împărți = null. */
+  function pieceOfCopy(all, k, pz) {
+    var n = (all || []).length; if (!n || !(k >= 1 && k <= pz)) return null;
+    if (n >= pz) return all[k - 1];
+    return pz % n ? (n === 1 ? all[0] : null) : all[Math.floor((k - 1) / (pz / n))];
+  }
+  function variants(all, pz, sigOf) {
+    var out = [], by = {};
+    for (var k = 1; k <= pz; k++) {
+      var pc = pieceOfCopy(all, k, pz); if (!pc) return [];
+      var g = sigOf(pc);
+      if (!by[g]) { by[g] = { pc: pc, copies: [] }; out.push(by[g]); }
+      by[g].copies.push(k);
+    }
+    return out;
+  }
+  function scanModel(piece, copy) {
+    var pc = partOf(piece, copy);
     if (!pc || !Array.isArray(pc.operations)) return null;
     var row = { modulo: piece.modulo || "", elemento: piece.elemento || "", role: pc.role, lung: piece.lung, larg: piece.larg,
       pz: piece.pz || 1, materiale: piece.material || "", bordo: piece.bordo || "" };
@@ -144,15 +174,18 @@
   var QR_BASE = "https://ebanist.com/app/";   /* 5.84.1: spre aplicație, nu spre pagina de prezentare (acolo #e= nu face nimic) */
   var UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   var PK_RE = /^[A-Za-z0-9_-]{1,80}$/;
-  function qrUrl(jobId, pk) {
+  /* `copy` (D-279): bucata din rând, `r3-2`; numai la rândurile cu piese diferite. Evenimentele rămân pe rând (`r3`) */
+  function qrUrl(jobId, pk, copy) {
     if (!UUID_RE.test(String(jobId)) || !PK_RE.test(String(pk))) return null;
-    return QR_BASE + "#e=" + String(jobId).toLowerCase() + "." + pk;
+    return QR_BASE + "#e=" + String(jobId).toLowerCase() + "." + pk + (copy ? "-" + copy : "");
   }
   /* acceptă URL-ul întreg, fragmentul `#e=…`, `e=…` sau doar `<comandă>.<piesă>` */
   function parseScan(text) {
     var m = /(?:^|[#&?])(?:e=)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.([A-Za-z0-9_-]{1,80})$/i
       .exec(String(text == null ? "" : text).trim());
-    return m ? { job: m[1].toLowerCase(), pk: m[2] } : null;
+    if (!m) return null;
+    var c = /^(r\d+)-([1-9]\d{0,3})$/.exec(m[2]);
+    return c ? { job: m[1].toLowerCase(), pk: c[1], copy: +c[2] } : { job: m[1].toLowerCase(), pk: m[2] };
   }
   /* semnătura rândurilor distinctei: eticheta primește QR numai dacă proiectul nu s-a schimbat de la
      crearea comenzii (altfel `r7` ar putea arăta altă piesă decât cea din instantaneu) */
@@ -799,7 +832,7 @@
     } catch (e) { return false; }
   }
 
-  return { trimPart: trimPart, scanModel: scanModel, boardModel: boardModel, snapshotRows: snapshotRows, setFlag: setFlag, hasFlag: hasFlag, edgeGroups: edgeGroups, paintGroups: paintGroups, qrUrl: qrUrl, parseScan: parseScan, rowSig: rowSig, qAdd: qAdd, qFresh: qFresh, qIsPermanent: qIsPermanent,
+  return { trimPart: trimPart, pieceOfCopy: pieceOfCopy, variants: variants, scanModel: scanModel, boardModel: boardModel, snapshotRows: snapshotRows, setFlag: setFlag, hasFlag: hasFlag, edgeGroups: edgeGroups, paintGroups: paintGroups, qrUrl: qrUrl, parseScan: parseScan, rowSig: rowSig, qAdd: qAdd, qFresh: qFresh, qIsPermanent: qIsPermanent,
            JOB_STATES: JOB_STATES, JOB_EVENTS: JOB_EVENTS, buildSnapshot: buildSnapshot,
            ROLES: ROLES, STATIONS: STATIONS, STATIONS_ALL: STATIONS_ALL, STATIONS_LATER: STATIONS_LATER, labelRoute: labelRoute, CAPS: CAPS, can: can, isSlug: isSlug, slugify: slugify,
            normCode: normCode, fmtCode: fmtCode, errKey: errKey, I18N: I18N, t: t, flagOn: flagOn };

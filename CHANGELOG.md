@@ -3,13 +3,27 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.186.0 — 23 decembrie 2026
+
+**Fișe separate pentru piesele-pereche la comenzile Atelier (D-279).** Lateralele stânga/dreapta, Base/Cielo și ușile stau pe un singur rând ×2, dar au găuri diferite.
+- Comanda păstrează fișa fiecărei piese, iar eticheta (1/2, 2/2) deschide exact piesa ei. Piesele la fel rămân cu un singur cod pe rând.
+- Codul de pe documentele de tăiere e al rândului: la perechi, aplicația cere bucata de pe etichetă, nu arată una la întâmplare.
+- „Gata" se trece în continuare pentru tot rândul; acum scrie asta sub buton.
+- O comandă făcută înainte de 5.186 nu are fișele separate: perechile primesc codul piesei (P), cu găurile corecte, și un mesaj că merită refăcută comanda.
+- **Reparat:** la scanarea unei comenzi Atelier, comparația cu desenul (5.185) nu apărea pe ecranul comenzii, numai în fișa piesei.
+- **Reparat:** la corpul de colț, aripile A și B împărțeau aceleași piese; la ușile cu sticlă, montanții ușii a doua luau fișa primei uși.
+- Server: migrarea `20261223_job_snapshot_parts.sql` (aditivă).
+- Test: `node --test atelier.test.js` + blocul e2e «Perechi Atelier».
+
+---
+
 ## 5.185.0 — 23 decembrie 2026
 
 **Eticheta veche te anunță dacă desenul s-a schimbat (D-278).** Întrebare primită pe LinkedIn: tipăresc eticheta, mut o gaură cu 10 mm și scanez eticheta veche. Ce văd?
 - **La scanare**, fișa piesei se compară cu proiectul de pe dispozitiv: verde dacă e la fel; roșu dacă s-a schimbat, cu fiecare diferență (gaura mutată, de unde și unde; găuri noi sau scoase; cote, material, cant); roșu dacă piesa nu mai e în proiect. Dacă proiectul nu e pe dispozitiv, se spune asta, cu data tipăririi.
 - Merge și cu etichetele tipărite înainte, după numele proiectului, fără data tipăririi.
 - **Reparat (comenzi Atelier):** o gaură mutată, un material sau un cant schimbat nu făceau comanda „schimbată", iar etichetele noi deschideau găurile vechi. Acum se compară tot ce arată fișa. Comenzile existente se verifică o dată, cu instantaneul de pe server.
-- **Reparat (uși stânga/dreapta):** un rând cu ×2 avea pe ambele etichete găurile ușii stângi. Acum fiecare etichetă poartă găurile piesei ei. La comenzile Atelier și la etichetele vechi rămâne o singură fișă pe rând, iar aplicația avertizează.
+- **Reparat (perechi):** un rând cu ×2 avea pe ambele etichete găurile primei piese: laterala stângă, Base, ușa stângă (precizat la 5.186.0: nu numai ușile). Acum fiecare etichetă poartă găurile piesei ei. La comenzile Atelier și la etichetele vechi rămâne o singură fișă pe rând, iar aplicația avertizează.
 - Test: `node --test partrev.test.js` + blocul e2e «Etichetă».
 
 ---

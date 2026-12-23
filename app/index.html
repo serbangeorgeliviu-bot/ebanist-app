@@ -13629,7 +13629,9 @@ function partSheetSvg(M,pc,face,no,tot,size){
   const m=M.meta[String(pc.pk)]||{}, row=m.row||{}, p=proj();
   /* Atelier E2: QR-ul piesei (același cu al etichetei), dacă proiectul are o comandă neschimbată */
   let qr=null;
-  try{ const lq=p&&atLabelQr(p), ri=p?p.pieces.indexOf(row):-1; const sv=lq&&ri>=0?lq(ri):null; if(sv) qr={svg:sv,code:"r"+(ri+1)}; }catch(e){}
+  try{ const lq=p&&atLabelQr(p), ri=p?p.pieces.indexOf(row):-1; const pz=+row.pz||1;
+    let cp=0; if(lq&&ri>=0&&pz>1){ const all=atSnapParts(p).all.get(row)||[]; for(let k=1;k<=pz&&!cp;k++){ const q=EBAtelier.pieceOfCopy(all,k,pz); if(q&&String(q.pk)===String(pc.pk)) cp=k; } }
+    const sv=lq&&ri>=0?lq(ri,cp):null; if(sv) qr={svg:sv,code:"r"+(ri+1)+(cp?` (${cp}/${pz})`:"")}; }catch(e){}
   /* fără comandă Atelier: codul piesei (5.85.0), din piesa fizică de pe care s-a deschis foaia */
   if(!qr&&window.EBPieceCode&&window.EBQR&&pc.pk!=="qr"){ try{ const e=EBPieceCode.encode(row,pc,{project:p&&p.name,n:m.n,rev:pvTail(p,row,pc)}); qr={svg:EBQR.svg(e.url,{border:1,level:"L"}),code:"QR"}; }catch(e2){} }
   /* piesă tăiată în bucăți în distinta (ex. spatele peste lățimea plăcii): foaia desenează piesa întreagă și arată tăieturile și mărimile bucăților */
@@ -18791,21 +18793,21 @@ $("btnLabels").addEventListener("click",()=>{
   const pq=piecesQr(p,parts);   /* 5.85.0: altfel, codul piesei (cote, găuri) scris în link, fără comandă și fără cont */
   /* D-187: un proiect schimbat după comandă nu mai primește QR de comandă — se spune, nu se schimbă în tăcere */
   let staleOrder="";
-  try{ const st=EBAtelier.flagOn(window)?atJobState(p):"none"; staleOrder=st==="stale"?tat("atLabelStale"):st==="unver"?t("pvUnver"):""; if(st==="unver") atJobsVerify(); }catch(e){}
+  try{ const st=EBAtelier.flagOn(window)?atJobState(p):"none"; staleOrder=st==="stale"?tat("atLabelStale"):st==="unver"?t("pvUnver"):""; if(st==="unver") atJobsVerify(); if(!staleOrder&&lq&&lq.noPair) staleOrder=t("pvOldOrder"); }catch(e){}
   const gm=EBGrain.marks(p,cutLW);   /* D-277: locul piesei în setul cu fibră continuă (A1, A2…) */
   let html=`<div class="lbl-grid">`;
   rows.forEach((x,i)=>{
     const gk=(gm.get(p.pieces[x._ri])||[])[x.nOf-1];
     const dec=matDecorByLabel(x.materiale);
     const matShort=(matLabelUI(x.materiale||"").replace(/Truciolare Bilaminato/i,"PAL")+(dec?" · "+dec:"")).slice(0,38);
-    const pcq=!(lq&&lq(x._ri))&&pq?pq(p.pieces[x._ri],x):null;   // codul piesei: mărimea urmează numărul de module (0,28 mm pe modul, 16–22 mm)
-    const qOrd=lq&&lq(x._ri);
+    const qOrd=lq&&lq(x._ri,x.nOf);
+    const pcq=!qOrd&&pq?pq(p.pieces[x._ri],x):null;   // codul piesei: mărimea urmează numărul de module (0,28 mm pe modul, 16–22 mm)
     const qr=qOrd||(pcq&&pcq.svg)||lblQrLocal(p,x,i,N);   // QR din Atelier dacă există comandă, apoi codul piesei, apoi textul scurt
     const qmm=pcq?pcq.mm:16;
     /* D-187: ce face codul — E = comandă Atelier (cere cont), P = fișa piesei fără cont, T = text cu datele piesei */
     const qk=qOrd?"E":pcq?"P":"T";
     /* D-187: traseul piesei prin atelier, citit cu ochiul (hârtia nu depinde de QR) */
-    const pc=parts.get(p.pieces[x._ri]);
+    const pc=EBAtelier.pieceOfCopy(parts.all&&parts.all.get(p.pieces[x._ri]),x.nOf,x.nTot)||parts.get(p.pieces[x._ri]);
     const route=EBAtelier.labelRoute({acc:isAccPiece(x),
       edge:bandingMm(x.bordo,x.lung,x.larg,x.angL,x.angR,x.shape,x.perim)>0,
       shape:!!((pc&&fsHasRouter(pc))||scList(x).length),
@@ -22556,7 +22558,7 @@ async function atJobsHtml(id,role,mine){
 /* D-145: fișa piesei (cote, găuri, verificări) pentru fiecare rând al distinctei care vine dintr-un corp cu configurație,
    aceeași potrivire ca la „Fișa piesei” din Listă. Rândurile fără corp (piese adăugate de mână) rămân fără găuri. */
 function atSnapParts(p){
-  const map=new Map(), byCfg={}; map.all=new Map();   /* .all: toate piesele fizice ale rândului (ușa stângă și cea dreaptă) */
+  const map=new Map(), byCfg={}, sib={}; map.all=new Map();   /* .all: toate piesele fizice ale rândului (ușa stângă și cea dreaptă) */
   if(typeof generateOperations!=="function") return map;
   for(const x of p.pieces||[]){
     const key=[x.gen,x.modulo,String(x.modulo||"").replace(/ [AB]$/,"")].find(k=>k&&p.configs&&p.configs[k]);
@@ -22573,9 +22575,14 @@ function atSnapParts(p){
       const a=[x.lung,x.larg].sort((u,v)=>v-u);
       const all=c.ops.pieces.filter(q=>{ const r=c.rows[String(q.pk)]; if(!r) return false;
         const b=[+r.lung,+r.larg].sort((u,v)=>v-u); return r.role===(x.role||r.role)&&r.elemento===x.elemento&&Math.abs(a[0]-b[0])<1.5&&Math.abs(a[1]-b[1])<1.5; });
-      if(all.length){ map.set(x,all[0]); map.all.set(x,all); }
+      if(all.length){ map.set(x,all[0]); map.all.set(x,all);
+        const g=[key,x.elemento,x.role,a.map(v=>Math.round(v*10))].join("|"); (sib[g]=sib[g]||[]).push(x); }
     }catch(e){ console.warn(e); }
   }
+  /* două rânduri la fel din același corp (aripile A și B ale colțului) găsesc aceleași piese: fiecare le primește pe ale lui, în ordinea distinctei */
+  for(const g of Object.values(sib)){ if(g.length<2) continue;
+    const all=map.all.get(g[0]), n=g.map(x=>+x.pz||1); if(all.length!==n.reduce((u,v)=>u+v,0)) continue;
+    let i=0; g.forEach((x,j)=>{ const mine=all.slice(i,i+=n[j]); map.all.set(x,mine); map.set(x,mine[0]); }); }
   return map;
 }
 async function atJobCreate(){
@@ -22588,7 +22595,7 @@ async function atJobCreate(){
   const r=await atRpc("job_create",{p_atelier:atScreen.id,p_title:title,p_snapshot:snap,
     p_client_label:$("atJobClient").value.trim()||null,p_due:$("atJobDue").value||null});
   if(!r) return;
-  atJobMapSet(p.id,{job:r.data,atelier:atScreen.id,sig:EBAtelier.rowSig(p.pieces),csig:EBPartRev.snapSig(snap.pieces)});
+  atJobMapSet(p.id,{job:r.data,atelier:atScreen.id,sig:EBAtelier.rowSig(p.pieces),csig:EBPartRev.snapSig(snap.pieces),pv:2});
   toast(tat("jobCreated")); atRender();
 }
 
@@ -22923,19 +22930,23 @@ function atJobMapSet(pid,v){ const m=atJobMap(); if(v) m[pid]=v; else delete m[p
 function atSnapOf(p,parts){
   return EBAtelier.buildSnapshot(p,{appVer:APP_VER,
     material:x=>x.materiale||"", decor:x=>matDecorByLabel(x.materiale)||"",
-    note:x=>scList(x).length?scTxt(x):"", part:x=>parts.get(x)||null});
+    note:x=>scList(x).length?scTxt(x):"", part:x=>parts.get(x)||null, parts:x=>atVariants(parts,x)});
 }
+/* D-279: felurile de piese ale unui rând (laterala stângă și cea dreaptă, Base și Cielo, uși): [{pc,copies}]; un singur element = toate la fel */
+function atVariants(parts,x){ return EBAtelier.variants((parts.all&&parts.all.get(x))||[],+x.pz||1,q=>EBPartRev.sigPart(q,x)); }
 /* D-278: comanda mai e aceeași cu proiectul? Se compară TOT ce arată eticheta (cote, material, cant, găuri), nu numai cotele:
    înainte, o gaură mutată tipărea etichete noi care deschideau găurile vechi.
    "none" fără comandă · "ok" · "stale" proiect schimbat · "unver" comandă dinainte de 5.185, încă necomparată cu serverul */
-let atSigMemo={k:"",v:""};
+let atSigMemo={k:"",v:"",v1:"",vars:new Map(),pieces:[]};
 function atJobState(p){
   const l=atJobMap()[p.id]; if(!l) return "none";
   if(l.sig!==EBAtelier.rowSig(p.pieces)) return "stale";
   if(!l.csig) return "unver";
   const k=JSON.stringify([p.id,p.pieces,p.configs,state.settings]);
-  if(atSigMemo.k!==k){ const sn=atSnapOf(p,atSnapParts(p)); atSigMemo={k,v:sn?EBPartRev.snapSig(sn.pieces):""}; }
-  return atSigMemo.v===l.csig?"ok":"stale";
+  if(atSigMemo.k!==k){ const parts=atSnapParts(p), sn=atSnapOf(p,parts), pcs=sn?sn.pieces:[];
+    atSigMemo={k,v:sn?EBPartRev.snapSig(pcs):"",v1:sn?EBPartRev.snapSig(pcs.map(x=>({...x,parts:null}))):"",vars:new Map(p.pieces.map((x,i)=>[i,atVariants(parts,x)])),pieces:pcs}; }
+  /* comenzile dinainte de 5.186 (fără `pv`) au o singură fișă pe rând: se compară fără variante */
+  return (l.pv>=2?atSigMemo.v:atSigMemo.v1)===l.csig?"ok":"stale";
 }
 /* comenzile mai vechi n-au semnătura completă pe telefon: se calculează o dată, din instantaneul de pe server */
 async function atJobsVerify(){
@@ -22944,7 +22955,7 @@ async function atJobsVerify(){
     const need=Object.entries(atJobMap()).filter(([,v])=>v&&v.job&&!v.csig); if(!need.length) return;
     const {data,error}=await sb.from("jobs").select("id,snapshot").in("id",need.map(([,v])=>v.job)); if(error||!data) return;
     need.forEach(([pid,v])=>{ const j=data.find(x=>x.id===v.job), cur=atJobMap()[pid];
-      if(j&&j.snapshot&&cur&&cur.job===v.job) atJobMapSet(pid,{...cur,csig:EBPartRev.snapSig(j.snapshot.pieces)}); });
+      if(j&&j.snapshot&&cur&&cur.job===v.job) atJobMapSet(pid,{...cur,csig:EBPartRev.snapSig(j.snapshot.pieces),...((j.snapshot.pieces||[]).some(x=>x.parts)?{pv:2}:{})}); });
   }catch(e){ console.warn(e); }
 }
 /* QR numai dacă modul Atelier e pornit și proiectul are o comandă neschimbată */
@@ -22952,7 +22963,12 @@ function atLabelQr(p){
   try{
     if(!(window.EBAtelier&&window.EBQR&&EBAtelier.flagOn(window))) return null;
     const l=atJobMap()[p.id]; if(atJobState(p)!=="ok") return null;
-    return ri=>{ const u=EBAtelier.qrUrl(l.job,"r"+(ri+1)); return u?EBQR.svg(u,{border:1}):null; };
+    const {vars,pieces}=atSigMemo, twin=ri=>(vars.get(ri)||[]).length>1, own=ri=>l.pv>=2&&!!(pieces[ri]&&pieces[ri].parts);
+    /* (rând, bucată): rândurile cu piese diferite primesc codul bucății; dacă instantaneul n-are fișa ei → null (eticheta ia codul piesei, cu găurile corecte) */
+    const f=(ri,copy)=>{ const tw=copy&&twin(ri); if(tw&&!own(ri)) return null;
+      const u=EBAtelier.qrUrl(l.job,"r"+(ri+1),tw?copy:0); return u?EBQR.svg(u,{border:1}):null; };
+    f.noPair=p.pieces.some((x,i)=>twin(i)&&!own(i));
+    return f;
   }catch(e){ return null; }
 }
 /* Codul piesei fără comandă și fără cont (5.85.0, D-160): fabrică funcția rând → {svg, mm}; null dacă piesa nu vine dintr-un corp generat (rând introdus de mână) */
@@ -22962,7 +22978,7 @@ function piecesQr(p,parts0){
     const parts=parts0||atSnapParts(p);
     return (row,lblRow)=>{
       /* ușa stângă și cea dreaptă sunt un singur rând cu ×2: fiecare etichetă poartă găurile piesei ei, nu de două ori pe ale primei */
-      const pc=(parts.all&&(parts.all.get(row)||[])[((lblRow&&lblRow.nOf)||1)-1])||parts.get(row); if(!pc) return null;
+      const pc=EBAtelier.pieceOfCopy(parts.all.get(row),(lblRow&&lblRow.nOf)||1,+row.pz||1); if(!pc) return null;
       const e=EBPieceCode.encode(row,pc,{project:p.name,n:pc.n,rev:pvTail(p,row,pc)});
       const q=EBQR.encode(e.url,"L");
       return {svg:EBQR.svg(e.url,{border:1,level:"L"}),mm:Math.max(16,Math.min(22,Math.ceil((q.size+2)*0.28))),version:q.version,mode:e.mode};
@@ -23045,6 +23061,7 @@ async function atCamStart(){
     loop();
   }catch(e){ no(); }
 }
+const t_=k=>t(k);   /* în atRenderScan, `t` e ținta scanării */
 async function atRenderScan(body){
   let h='<button class="btn ghost" data-at="back" style="width:auto;padding:6px 10px;font-size:13.5px">← '+esc(tat("atBack"))+'</button>'+
         '<div style="margin:8px 0 2px;font-size:20px;font-weight:700">'+esc(tat("scanBtn"))+'</div>';
@@ -23071,19 +23088,17 @@ async function atRenderScan(body){
   const sts=!mem?[]:mem.role==="operator"?(mem.stations||[]):EBAtelier.can(mem.role,"job.event")?EBAtelier.STATIONS:[];
   const {data:evs}=await sb.from("job_events").select("station,kind").eq("job_id",t.job).eq("piece_pk",t.pk);
   const done=new Set((evs||[]).filter(e=>e.kind==="done").map(e=>e.station));
-  const dim=[piece.lung,piece.larg].filter(v=>v!=null).join(" × ")+(piece.pz>1?" · ×"+piece.pz:"");
+  const dim=[piece.lung,piece.larg].filter(v=>v!=null).join(" × ")+(piece.pz>1?" · ×"+piece.pz:"")+(piece.parts&&t.copy?" · "+t.copy+"/"+piece.pz:"");
+  const pick0=!!piece.parts&&!t.copy;   /* cod de rând (documentele de tăiere) la piese diferite: omul alege bucata, nu aplicația */
   h+='<div style="'+AT_BOX+'"><div class="mini">'+esc(job.title)+'</div>'+
      '<div style="font-size:18px;font-weight:700">'+esc([piece.modulo,piece.elemento].filter(Boolean).join(" · "))+'</div>'+
      '<div style="font-size:22px;font-weight:700;font-family:\'Barlow Condensed\',Arial">'+esc(dim)+'</div>'+
      '<div class="mini">'+[piece.material,piece.bordo,piece.note].filter(Boolean).map(esc).join(" · ")+'</div>'+
      (done.size?'<div style="margin-top:6px">'+[...done].map(x=>'<span style="'+AT_CHIP+'">'+esc(tat("st_"+x))+' ✓</span>').join("")+'</div>':'')+'</div>';
-  const sm=EBAtelier.scanModel(piece); atScanSm=sm;
-  /* D-278: proiectul comenzii, dacă e pe acest dispozitiv: legătura locală, altfel numele din instantaneu */
-  { const own=Object.entries(atJobMap()).find(([,v])=>v&&v.job===t.job), mt=job.snapshot.meta||{}, scr=atScreen;
-    pvAttach(sm?sm.M:{},{pc:sm?sm.pc:null,row:{modulo:piece.modulo,elemento:piece.elemento,lung:piece.lung,larg:piece.larg,materiale:piece.material,bordo:piece.bordo},ri:(parseInt(String(t.pk).slice(1),10)||0)-1,
-      sig:sm?EBPartRev.sigPart(sm.pc,{materiale:piece.material,bordo:piece.bordo}):null},own?{id:own[0]}:{name:mt.project_name},null,
-      rev=>{ const b=$("atScanRev"); if(b&&atScreen===scr) b.innerHTML=pvHtml(rev); }); }
+  const sm=pick0?null:EBAtelier.scanModel(piece,t.copy); atScanSm=sm;
   h+='<div id="atScanRev"></div>';
+  if(pick0) h+='<div class="audit" data-state="amber">'+esc(t_("pvPick"))+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0">'+
+    [piece.part].concat(piece.parts).flatMap(q=>q.copies||[]).sort((a,b)=>a-b).map(k=>'<button class="btn" data-at="scancopy" data-copy="'+(+k)+'" style="flex:1;min-width:72px;min-height:44px">'+(+k)+"/"+(+piece.pz||1)+'</button>').join("")+'</div>';
   if(sm) h+='<button class="btn" data-at="partsheet" style="margin:6px 0">'+esc(tat("scanDetails"))+'</button>';
   if(!sts.length) h+='<p class="mini">'+esc(tat("scanNoStation"))+'</p>';
   else{
@@ -23093,9 +23108,15 @@ async function atRenderScan(body){
        sts.map(x=>'<option value="'+x+'"'+(x===pick?' selected':'')+'>'+esc(tat("st_"+x))+(done.has(x)?' ✓':'')+'</option>').join("")+'</select></div>'+
        '<div style="display:flex;gap:8px"><button class="btn red" data-at="scanev" data-kind="done" style="flex:2;padding:18px 0;font-size:18px">'+esc(tat("evDone"))+'</button>'+
        '<button class="btn" data-at="scanev" data-kind="start" style="flex:1">'+esc(tat("evStart"))+'</button>'+
-       '<button class="btn" data-at="scanev" data-kind="issue" style="flex:1">'+esc(tat("evIssue"))+'</button></div>';
+       '<button class="btn" data-at="scanev" data-kind="issue" style="flex:1">'+esc(tat("evIssue"))+'</button></div>'+
+       (piece.pz>1?'<p class="mini">'+esc(t_("pvRowDone").replace("{n}",piece.pz))+'</p>':"");
   }
   body.innerHTML=h;
+  /* D-278: proiectul comenzii, dacă e pe acest dispozitiv: legătura locală, altfel numele din instantaneu. După innerHTML: comparația poate fi gata imediat și are nevoie de #atScanRev */
+  { const own=Object.entries(atJobMap()).find(([,v])=>v&&v.job===t.job), mt=job.snapshot.meta||{}, scr=atScreen;
+    if(!pick0) pvAttach(sm?sm.M:{},{own:!!(piece.parts&&t.copy),pc:sm?sm.pc:null,row:{modulo:piece.modulo,elemento:piece.elemento,lung:piece.lung,larg:piece.larg,materiale:piece.material,bordo:piece.bordo},ri:(parseInt(String(t.pk).slice(1),10)||0)-1,
+      sig:sm?EBPartRev.sigPart(sm.pc,{materiale:piece.material,bordo:piece.bordo}):null},own?{id:own[0]}:{name:mt.project_name},null,
+      rev=>{ const b=$("atScanRev"); if(b&&atScreen===scr) b.innerHTML=pvHtml(rev); }); }
   /* deschis cu camera telefonului: fișa piesei se vede imediat, deasupra; „Gata” rămâne dedesubt (D-145) */
   if(sm&&t.auto){ t.auto=false; try{ openPartSheet(sm.M,sm.pc); }catch(e){ console.warn(e); } }
 }
@@ -23183,6 +23204,7 @@ $("atBody").addEventListener("click",async ev=>{
     if(!t){ toast(tat("scanBad")); return; }
     atScreen={name:"scan",target:t}; atRender(); return;
   }
+  if(act==="scancopy"){ if(!atScreen.target) return; atScreen={...atScreen,target:{...atScreen.target,copy:+el.getAttribute("data-copy"),auto:true}}; atRender(); return; }
   if(act==="scanev"){
     const t=atScreen.target, st=$("atScanStation")&&$("atScanStation").value; if(!t||!st) return;
     try{ localStorage.setItem("ebAtelierSt",st); }catch(e){}
@@ -24971,12 +24993,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.185.0"; /* APP_VER-MARKER */
+const APP_VER="5.186.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v395";
+const SW_CACHE="ebanist-v396";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
