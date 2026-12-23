@@ -3510,11 +3510,11 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     /* 3D: cutiile, laterale metalice, glisiera în hardware */
     ok("drawers-more: 3D — laterale metalice, fund și spate, glisiera Actro desenată", await pg.evaluate(() => { try { const c = cfgFromForm(); GL3D.render(c, { explode: 0 }); const r = GL3D.capture(c, { open: 1, hw: true, w: 220, h: 160 }); const bs = buildModule(c).boxes;
       return !!(r && r.img) && bs.filter(b => b.role === "cassetto_metallo").length === 6 && bs.filter(b => b.role === "cassetto_fondo" && b.sub === "dbox").length === 3; } catch (e) { return false; } }));
-    /* sertar din lemn pe glisiera Dynapro: LW−42, NL−10 */
+    /* sertar din lemn pe glisiera Dynapro: interior LW−42, NL−10 */
     await pg.selectOption("#bDrawSys", "legno"); await pg.waitForTimeout(150);
     const wd = await pg.evaluate(() => { const keep = state.settings.hwProd.guida; state.settings.hwProd.guida = "gr_dynapro"; let o;
-      try { const b = buildModule(cfgFromForm()), p = b.draw, f = b.pieces.find(x => /^Fianco cassetto/.test(x.elemento)); o = { ok: p.ok, ded: p.ded, bw: p.boxW, nl: p.nl, sl: f && f.lung, mo: p.mo && p.mo.kind }; } finally { state.settings.hwProd.guida = keep; } return o; });
-    ok("drawers-more: sertar din lemn pe Dynapro — lățime LW−42, lungime NL−10", wd.ok && wd.ded === 42 && wd.bw === 562 - 42 && wd.sl === wd.nl - 10 && wd.mo === "wood", J2(wd));
+      try { const b = buildModule(cfgFromForm()), p = b.draw, f = b.pieces.find(x => /^Fianco cassetto/.test(x.elemento)); o = { ok: p.ok, ded: p.ded, bw: p.boxW, nl: p.nl, sl: f && f.lung, bi: p.boxIn, mo: p.mo && p.mo.kind }; } finally { state.settings.hwProd.guida = keep; } return o; });
+    ok("drawers-more: sertar din lemn pe Dynapro — lățime interioară LW−42 (D-281), lungime NL−10", wd.ok && wd.ded === 42 && wd.bi === 562 - 42 && wd.bw === 562 - 42 + 2 * 19 && wd.sl === wd.nl - 10 && wd.mo === "wood", J2(wd));
     const wq = await pg.evaluate(() => { const keep = state.settings.hwProd.guida; state.settings.hwProd.guida = "het_quadro_v6"; let o;
       try { const b = buildModule(cfgFromForm()); o = { ok: b.draw.ok, k: b.draw.warn.map(w => w.k), rows: b.pieces.filter(x => /^Fianco cassetto/.test(x.elemento)).length, hint: ""}; drawPreview(); o.hint = $("angHint").textContent; } finally { state.settings.hwProd.guida = keep; } return o; });
     ok("drawers-more: Quadro V6 pe lemn — fără formulă în sursă: avertisment, nu o cotă ghicită", wq.ok === 0 && wq.k.includes("wDrawMoreNoDed") && wq.rows === 0, J2(wq));
