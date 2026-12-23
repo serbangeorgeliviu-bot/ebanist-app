@@ -14,6 +14,7 @@
 (function (root) {
   "use strict";
 
+  function ptsBox(pts) { var a = (pts || []).map(function (q) { return q[0]; }), b = (pts || []).map(function (q) { return q[1]; }), d = function (v) { return f(Math.max.apply(null, v) - Math.min.apply(null, v)); }; return a.length ? d(a) + "×" + d(b) : "—"; }
   function wrapTxt(str, n) { var w = String(str).split(/\s+/), out = [], cur = ""; w.forEach(function (x) { if (cur && (cur + " " + x).length > n) { out.push(cur); cur = x; } else cur = cur ? cur + " " + x : x; }); if (cur) out.push(cur); return out.length ? out : [""]; }
   var PW = 420, PH = 297, M = 10;                  /* foaia și chenarul, mm */
   var TB_H = 30, TB_Y = PH - M - TB_H;              /* cartușul */
@@ -132,14 +133,16 @@
   function groupOps(ops, opName) {
     var by = {}, order = [];
     ops.forEach(function (o) {
-      var key = [o.type, o.type === "drill" ? o.dia : o.type === "groove" ? o.width : o.type === "slot" ? o.len + "x" + o.thk : o.w + "x" + o.d,
+      var key = [o.type, o.type === "drill" ? o.dia : o.type === "groove" ? o.width : o.type === "slot" ? o.len + "x" + o.thk : o.type === "contour" ? (o.inner ? "in" : "out") + o.perim : o.w + "x" + o.d,
         o.depth, o.through ? 1 : 0, o.note, o.face < 5 ? "e" + o.face : o.through ? "f" : "f" + o.face].join("|");   /* fața 5 și fața 6 = două litere: o gaură numărată la fața greșită se dă pe partea greșită */
       if (!by[key]) { by[key] = { key: key, o: o, ops: [], name: opName(o) }; order.push(by[key]); }
       by[key].ops.push(o);
     });
     order.sort(function (a, b) {
       var da = a.o.type === "drill" ? a.o.dia : 0, db = b.o.type === "drill" ? b.o.dia : 0;
-      return (db - da) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+      /* litera nu depinde de limbă: se ordonează după nota din date, nu după numele tradus */
+      var na = a.o.note || a.name, nb = b.o.note || b.name;
+      return (db - da) || (na < nb ? -1 : na > nb ? 1 : 0);
     });
     order.forEach(function (g, i) { g.tag = String.fromCharCode(65 + (i % 26)) + (i >= 26 ? Math.floor(i / 26) : ""); });
     return order;
@@ -149,10 +152,11 @@
   /* valoarea se taie după lățimea celulei (nu iese din chenar); `reserve` = loc rezervat în dreapta (ex. codul QR) */
   function cell(x, y, w, h, label, value, fs, reserve) {
     var v = String(value == null ? "" : value), f0 = fs || 4.4, mx = Math.max(3, Math.floor((w - 2.8 - (reserve || 0)) / (f0 * 0.55)));
+    if (v.length > mx) { f0 = Math.max(f0 * 0.68, f0 * mx / v.length); mx = Math.max(3, Math.floor((w - 2.8 - (reserve || 0)) / (f0 * 0.55))); }   /* întâi scade litera, abia apoi se taie */
     if (v.length > mx) v = v.slice(0, mx - 1) + "…";
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="none" stroke="' + INK + '" stroke-width="0.25"/>' +
       tx(x + 1.4, y + 3.3, label, 2.3, { fill: "#555" }) +
-      tx(x + 1.4, y + h - 3.2, v, f0, { bold: true });
+      tx(x + 1.4, y + h - 3.2, v, Math.round(f0 * 100) / 100, { bold: true });
   }
 
   /**
@@ -220,7 +224,7 @@
         svg += tx(ox, oy + W * s + 8, tr("shSegNote").replace("{n}", o.segs.sizes.length).replace("{sizes}", o.segs.sizes.map(f).join(" + ")), fs, { fill: "#b03a2e" });
       }
       /* cotele: coordonate distincte ale găurilor de pe față */
-      var onFace = faceOps.filter(function (x) { return x.face === vf || (x.through && (vf === 5 || vf === 6)); });
+      var onFace = faceOps.filter(function (x) { return x.type !== "contour" && (x.face === vf || (x.through && (vf === 5 || vf === 6))); });   /* conturul e desenat din poligon, nu are o singură poziție */
       var xs = [], ys = [], extX = {}, extY = {};
       onFace.forEach(function (x) {
         var px, py;
@@ -373,18 +377,26 @@
       o += '<rect x="' + COL_X + '" y="' + r1(ty) + '" width="' + wCol + '" height="' + r1(rowH) + '" fill="#e8e8e8" stroke="' + INK + '" stroke-width="0.2"/>';
       /* cols: x relativ — rif, operație, Ø, adânc., fața, × */
       [[0, "shRef"], [1, "opOp"], [2, "shDia"], [3, "opDepth"], [4, "opFace"], [5, "shQty"]].forEach(function (c) {
-        o += tx(COL_X + cols[c[0]] + 1, ty + 3.6 * k, tr(c[1]), 2.4 * k, { bold: true });
+        var hs = String(tr(c[1])), hw = (cols[c[0] + 1] || wCol) - cols[c[0]] - 1.4;   /* antetul lung (Profundidad, Bearbeitung) scade cât să stea în coloana lui */
+        o += tx(COL_X + cols[c[0]] + 1, ty + 3.6 * k, hs, Math.round(Math.max(1.5 * k, Math.min(2.4 * k, hw / (hs.length * 0.56))) * 100) / 100, { bold: true });
       });
       ty += rowH;
       groups.forEach(function (g) {
         if (ty + rowH > end) { drop += g.ops.length; return; }
-        var x = g.o, dia = x.type === "drill" ? "Ø" + f(x.dia) : x.type === "groove" ? f(x.width) : x.type === "slot" ? f(x.len) + "×" + f(x.thk) : x.type === "contour" ? "—" : f(x.w) + "×" + f(x.d);
+        var x = g.o, dia = x.type === "drill" ? "Ø" + f(x.dia) : x.type === "groove" ? f(x.width) : x.type === "slot" ? f(x.len) + "×" + f(x.thk) : x.type === "contour" ? ptsBox(x.pts) : f(x.w) + "×" + f(x.d);
         o += '<rect x="' + COL_X + '" y="' + r1(ty) + '" width="' + wCol + '" height="' + r1(rowH) + '" fill="none" stroke="' + INK + '" stroke-width="0.15"/>';
         o += tx(COL_X + 1, ty + 3.7 * k, g.tag, 3 * k, { bold: true });
-        var nmx = Math.floor(gm.nm / k), nm = g.name; if (nm.length > nmx) nm = nm.slice(0, nmx - 1) + "…";   /* gm.nm: ce încape în coloană la 2,6 mm */
-        o += tx(COL_X + cols[1] + 1, ty + 3.6 * k, nm, 2.6 * k);
+        /* gm.nm: ce încape în coloană la 2,6 mm; numele mai lung (germană, polonă) merge pe două rânduri, nu se taie */
+        var nmx = Math.floor(gm.nm / k);
+        if (g.name.length <= nmx) o += tx(COL_X + cols[1] + 1, ty + 3.6 * k, g.name, 2.6 * k);
+        else {
+          var nw = Math.floor(gm.nm * 1.3 / k), nl = wrapTxt(g.name, nw);
+          if (nl.length > 2) nl = [nl[0], nl.slice(1).join(" ")];
+          if (nl[1] && nl[1].length > nw) nl[1] = nl[1].slice(0, nw - 1) + "…";
+          nl.forEach(function (w, i) { o += tx(COL_X + cols[1] + 1, ty + (nl.length > 1 ? 2.2 + 2.2 * i : 3.6) * k, w, 2 * k); });
+        }
         o += tx(COL_X + cols[2] + 1, ty + 3.6 * k, dia, 2.6 * k);
-        o += tx(COL_X + cols[3] + 1, ty + 3.6 * k, x.through ? tr("partThrough") : x.depth == null ? "—" : f(x.depth), 2.6 * k);
+        o += tx(COL_X + cols[3] + 1, ty + 3.6 * k, x.through || (x.type === "contour" && x.depth == null) ? tr("partThrough") : x.depth == null ? "—" : f(x.depth), 2.6 * k);
         o += tx(COL_X + cols[4] + 1, ty + 3.6 * k, String(x.face), 2.6 * k);
         o += tx(COL_X + cols[5] + 1, ty + 3.6 * k, String(g.ops.length), 2.6 * k, { bold: true });
         ty += rowH;

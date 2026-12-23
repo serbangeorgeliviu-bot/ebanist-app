@@ -1451,7 +1451,7 @@ body.client-on{overflow:hidden}
   #printArea table.m-t td{padding:3px 6px}
   #printArea .m-box{width:7mm}
   #printArea .m-fill{width:32mm}
-  #printArea .m-tools{columns:2;font-size:9pt;padding-left:16px;margin:0}
+  #printArea .m-tools{columns:2;column-gap:9mm;font-size:9pt;padding-left:16px;margin:0}
   #printArea .m-steps{font-size:9.5pt;line-height:1.45;padding:0;margin:0;list-style:none;counter-reset:mst}
   #printArea .m-steps li{counter-increment:mst;display:grid;grid-template-columns:8mm 1fr;gap:2mm 3mm;align-items:center;
     page-break-inside:avoid;padding:2.2mm 0;border-bottom:.2mm solid #e2e2e2}
@@ -4668,7 +4668,7 @@ Object.assign(I18N.en,{fEdgeComp:"Cut size minus edge band",
 Object.assign(I18N.fr,{fEdgeComp:"Cote de coupe moins le chant",
   edgeCompHint:"Ajoute la cote de coupe (finie moins l’épaisseur du chant, sur les côtés plaqués) à la liste de débit, au CSV et au plan de coupe. La cote finie reste. Épaisseur : celle du chant dans Prix.",
   cutDim:"Coupe",printNotesComp:"✂ = cote de coupe : finie moins {t} mm de chant par côté plaqué."});
-Object.assign(I18N.it,{hfLegPlate:"Piastra d'angolo per gamba",hfLegPlateS:"acciaio, con asole per le traverse",hfHanger:"Vite doppia con dado ad alette",hfTopClip:"Squadretta di fissaggio piano",hfTopClipS:"squadretta 30×30 + viti {s} nel piano",hfScrew:"Viti per legno",hfFelt:"Feltrini sotto le gambe",fT1:"Controlla i pezzi: piano {L}×{P}×{t} mm, 2 traverse lunghe {rl} mm e 2 corte {rs} mm (altezza {rh} mm), {n} gambe {g}×{g}×{h} mm.",fT2:"Stendi una coperta e appoggia il piano a faccia in giu. Da qui si lavora sul rovescio.",fT3:"In ogni gamba, sulla diagonale dell'angolo interno, avvita la vite doppia M8 a {y} mm dalla testa (meta traversa). Prefora Ø6.",fT4:"Monta il telaio: traverse lunghe {rl} mm e corte {rs} mm fissate alle gambe con le piastre d'angolo. Restano {c} mm liberi a ogni capo della traversa lunga e {cs} mm della corta — e lo spazio della piastra, non un errore.",fT5:"Metti il telaio in squadra: le diagonali fra gli spigoli esterni delle gambe devono essere uguali — {d} mm (telaio {a} × {b} mm). Stringi i dadi solo dopo.",fT6:"Appoggia il telaio a gambe in su sul rovescio del piano, a {i} mm dal bordo su tutti i lati.",fT7:"Fissa il piano alle traverse con {n} squadrette ({a} per traversa lunga, {b} per corta), viti {s}. Il piano e {t} mm: la vite non deve uscire sopra.",fT8:"Gira il tavolo in DUE (≈ {kg} kg), prendendolo dal piano, non dalle gambe.",fT9:"Incolla i feltrini. Verifica che non balli; se balla, ricontrolla la squadra del telaio prima di mettere spessori.",fcLegs:"Gamba dal bordo del piano",fcFrameDiag:"Diagonali del telaio",fcHeight:"Altezza totale",fcInner:"Luce interna (materasso)",fcMattress:"Materasso standard che entra",fcSlatTop:"Faccia sopra delle doghe, da terra",fk1:"Il tavolo non balla",fk2:"Il piano e fissato su tutte le traverse",fk3:"Nessuna vite esce dal piano",fk4:"Il letto non cigola premendo sugli angoli",fk5:"Tutte le doghe sono nei supporti, con la curvatura in su",fk6:"I piedi centrali toccano il pavimento",fAccLeg:"Gamba in massello",fAccSlat:"Doga di faggio curvata",hfBedFit:"Ferramenta letto (gancio, coppia)",hfBedFitS:"testata ↔ sponda, a gancio",hfTravFit:"Squadra per traversa centrale",hfTravFitS:"acciaio, viti 4×30",hfCenterFeet:"Piede centrale regolabile",hfCenterFeetS:"regolabile, altezza {h} mm",hfSlatHold:"Portadoga laterale",hfSlatHoldS:"plastica, per doga 68 mm",hfSlatHoldC:"Portadoga doppio (centrale)",hfSlatHoldCS:"plastica, sulla traversa centrale",fB1:"Controlla i pezzi: testiera {L}×{H} mm, pediera {L}×{fh} mm, 2 sponde {P}×{sh} mm, traversa centrale, {n} doghe di faggio {sl} mm.",fB2:"Il letto si monta IN CAMERA: montato e {L} × {H} mm e non passa dalla porta. Lascia 60 cm liberi attorno per lavorare.",fB3:"Fissa sulla faccia interna di testiera e pediera la parte con asola della ferramenta letto, col centro a {y} mm da terra (la sponda sta fra {a} e {b} mm). Sui capi delle sponde, la parte a gancio.",fB4:"Aggancia le sponde alla testiera, poi alla pediera. In due: una sponda che cade rompe il gancio.",fB5:"Metti il letto in squadra: le diagonali del telaio devono essere uguali — {d} mm (telaio {a} × {b} mm).",fB6:"Monta la traversa centrale nel mezzo ({x} mm dal bordo), con la faccia sopra a {y} mm da terra — sotto le doghe. Metti sotto {f} piedi centrali regolabili, a {h} mm, e regolali fino al pavimento.",fB7:"Fissa i portadoghe sulla faccia interna delle sponde, con la faccia della doga a {y} mm. {n} doghe: la prima a {f} mm dalla testiera, poi ogni {s} mm (fuga {g} mm).",fB8:"Appoggia le {n} doghe nei supporti, con la curvatura IN SU.",fB9:"Il materasso: la luce interna e {i} × {j} mm — entra un materasso {a} × {b} mm.",fB10:"Premi su ogni angolo: non deve cigolare ne muoversi. Se cigola, stringi la ferramenta letto.",fImgStruct:"La struttura",fToolWrench:"Chiave fissa 13 (dadi M8)",fToolDrill:"Trapano con punte Ø3 / Ø6"});
+Object.assign(I18N.it,{hfLegPlate:"Piastra d'angolo per gamba",hfLegPlateS:"acciaio, con asole per le traverse",hfHanger:"Vite doppia con dado ad alette",hfTopClip:"Squadretta di fissaggio piano",hfTopClipS:"squadretta 30×30 + viti {s} nel piano",hfScrew:"Viti per legno",hfFelt:"Feltrini sotto le gambe",fT1:"Controlla i pezzi: piano {L}×{P}×{t} mm, 2 traverse lunghe {rl} mm e 2 corte {rs} mm (altezza {rh} mm), {n} gambe {g}×{g}×{h} mm.",fT2:"Stendi una coperta e appoggia il piano a faccia in giu. Da qui si lavora sul rovescio.",fT3:"In ogni gamba, sulla diagonale dell'angolo interno, avvita la vite doppia M8 a {y} mm dalla testa (metà traversa). Prefora Ø6.",fT4:"Monta il telaio: traverse lunghe {rl} mm e corte {rs} mm fissate alle gambe con le piastre d'angolo. Restano {c} mm liberi a ogni capo della traversa lunga e {cs} mm della corta — e lo spazio della piastra, non un errore.",fT5:"Metti il telaio in squadra: le diagonali fra gli spigoli esterni delle gambe devono essere uguali — {d} mm (telaio {a} × {b} mm). Stringi i dadi solo dopo.",fT6:"Appoggia il telaio a gambe in su sul rovescio del piano, a {i} mm dal bordo su tutti i lati.",fT7:"Fissa il piano alle traverse con {n} squadrette ({a} per traversa lunga, {b} per corta), viti {s}. Il piano e {t} mm: la vite non deve uscire sopra.",fT8:"Gira il tavolo in DUE (≈ {kg} kg), prendendolo dal piano, non dalle gambe.",fT9:"Incolla i feltrini. Verifica che non balli; se balla, ricontrolla la squadra del telaio prima di mettere spessori.",fcLegs:"Gamba dal bordo del piano",fcFrameDiag:"Diagonali del telaio",fcHeight:"Altezza totale",fcInner:"Luce interna (materasso)",fcMattress:"Materasso standard che entra",fcSlatTop:"Faccia sopra delle doghe, da terra",fk1:"Il tavolo non balla",fk2:"Il piano e fissato su tutte le traverse",fk3:"Nessuna vite esce dal piano",fk4:"Il letto non cigola premendo sugli angoli",fk5:"Tutte le doghe sono nei supporti, con la curvatura in su",fk6:"I piedi centrali toccano il pavimento",fAccLeg:"Gamba in massello",fAccSlat:"Doga di faggio curvata",hfBedFit:"Ferramenta letto (gancio, coppia)",hfBedFitS:"testata ↔ sponda, a gancio",hfTravFit:"Squadra per traversa centrale",hfTravFitS:"acciaio, viti 4×30",hfCenterFeet:"Piede centrale regolabile",hfCenterFeetS:"regolabile, altezza {h} mm",hfSlatHold:"Portadoga laterale",hfSlatHoldS:"plastica, per doga 68 mm",hfSlatHoldC:"Portadoga doppio (centrale)",hfSlatHoldCS:"plastica, sulla traversa centrale",fB1:"Controlla i pezzi: testiera {L}×{H} mm, pediera {L}×{fh} mm, 2 sponde {P}×{sh} mm, traversa centrale, {n} doghe di faggio {sl} mm.",fB2:"Il letto si monta IN CAMERA: montato e {L} × {H} mm e non passa dalla porta. Lascia 60 cm liberi attorno per lavorare.",fB3:"Fissa sulla faccia interna di testiera e pediera la parte con asola della ferramenta letto, col centro a {y} mm da terra (la sponda sta fra {a} e {b} mm). Sui capi delle sponde, la parte a gancio.",fB4:"Aggancia le sponde alla testiera, poi alla pediera. In due: una sponda che cade rompe il gancio.",fB5:"Metti il letto in squadra: le diagonali del telaio devono essere uguali — {d} mm (telaio {a} × {b} mm).",fB6:"Monta la traversa centrale nel mezzo ({x} mm dal bordo), con la faccia sopra a {y} mm da terra — sotto le doghe. Metti sotto {f} piedi centrali regolabili, a {h} mm, e regolali fino al pavimento.",fB7:"Fissa i portadoghe sulla faccia interna delle sponde, con la faccia della doga a {y} mm. {n} doghe: la prima a {f} mm dalla testiera, poi ogni {s} mm (fuga {g} mm).",fB8:"Appoggia le {n} doghe nei supporti, con la curvatura IN SU.",fB9:"Il materasso: la luce interna e {i} × {j} mm — entra un materasso {a} × {b} mm.",fB10:"Premi su ogni angolo: non deve cigolare ne muoversi. Se cigola, stringi la ferramenta letto.",fImgStruct:"La struttura",fToolWrench:"Chiave fissa 13 (dadi M8)",fToolDrill:"Trapano con punte Ø3 / Ø6"});
 Object.assign(I18N.en,{hfLegPlate:"Leg corner plate",hfLegPlateS:"steel, slotted for the rails",hfHanger:"Hanger bolt with wing nut",hfTopClip:"Top fixing bracket",hfTopClipS:"30×30 bracket + {s} screws into the top",hfScrew:"Wood screws",hfFelt:"Felt pads under the legs",fT1:"Check the parts: top {L}×{P}×{t} mm, 2 long rails {rl} mm and 2 short {rs} mm ({rh} mm high), {n} legs {g}×{g}×{h} mm.",fT2:"Spread a blanket and lay the top face down. From here you work on its underside.",fT3:"In each leg, on the diagonal of the inner corner, screw the M8 hanger bolt at {y} mm from the top end (rail centre). Pre-drill Ø6.",fT4:"Build the frame: long rails {rl} mm and short {rs} mm fixed to the legs with the corner plates. {c} mm stay free at each end of the long rail and {cs} mm of the short one — that is the plate's room, not a mistake.",fT5:"Square the frame: the diagonals between the outer leg corners must be equal — {d} mm (frame {a} × {b} mm). Tighten the nuts only then.",fT6:"Place the frame legs-up on the underside of the top, {i} mm from the edge on all sides.",fT7:"Fix the top to the rails with {n} brackets ({a} per long rail, {b} per short), {s} screws. The top is {t} mm: the screw must not come through.",fT8:"Turn the table over with TWO people (≈ {kg} kg), holding the top, not the legs.",fT9:"Stick the felt pads. Check it does not rock; if it does, re-check the frame's square before shimming.",fcLegs:"Leg from the edge of the top",fcFrameDiag:"Frame diagonals",fcHeight:"Overall height",fcInner:"Inner clearance (mattress)",fcMattress:"Standard mattress that fits",fcSlatTop:"Top face of the slats, from the floor",fk1:"The table does not rock",fk2:"The top is fixed on every rail",fk3:"No screw comes through the top",fk4:"The bed does not creak when pressing the corners",fk5:"All slats sit in their holders, curved side up",fk6:"The centre feet touch the floor",fAccLeg:"Solid wood leg",fAccSlat:"Curved beech slat",hfBedFit:"Bed rail fitting (hook, pair)",hfBedFitS:"headboard ↔ side rail, hook type",hfTravFit:"Centre rail bracket",hfTravFitS:"steel, 4×30 screws",hfCenterFeet:"Adjustable centre foot",hfCenterFeetS:"adjustable, {h} mm high",hfSlatHold:"Side slat holder",hfSlatHoldS:"plastic, for 68 mm slat",hfSlatHoldC:"Double slat holder (centre)",hfSlatHoldCS:"plastic, on the centre rail",fB1:"Check the parts: headboard {L}×{H} mm, footboard {L}×{fh} mm, 2 side rails {P}×{sh} mm, centre rail, {n} beech slats {sl} mm.",fB2:"The bed is assembled IN THE ROOM: assembled it is {L} × {H} mm and does not pass the door. Leave 60 cm free around it.",fB3:"Fix the slotted half of the bed fittings on the inner face of headboard and footboard, centred at {y} mm from the floor (the rail sits between {a} and {b} mm). The hook half goes on the rail ends.",fB4:"Hook the side rails into the headboard, then the footboard. Two people: a dropped rail breaks the hook.",fB5:"Square the bed: the frame diagonals must be equal — {d} mm (frame {a} × {b} mm).",fB6:"Fit the centre rail in the middle ({x} mm from the edge), its top face at {y} mm from the floor — under the slats. Put {f} adjustable centre feet under it, at {h} mm, and adjust them down to the floor.",fB7:"Fix the slat holders on the inner face of the side rails, slat face at {y} mm. {n} slats: the first at {f} mm from the headboard, then every {s} mm ({g} mm gap).",fB8:"Lay the {n} slats in their holders, curved side UP.",fB9:"Mattress: the inner clearance is {i} × {j} mm — a {a} × {b} mm mattress fits.",fB10:"Press on every corner: it must not creak or move. If it creaks, tighten the bed fittings.",fImgStruct:"The structure",fToolWrench:"13 mm spanner (M8 nuts)",fToolDrill:"Drill with Ø3 / Ø6 bits"});
 Object.assign(I18N.fr,{hfLegPlate:"Plaque d'angle de pied",hfLegPlateS:"acier, avec lumières pour les traverses",hfHanger:"Vis double avec écrou papillon",hfTopClip:"Équerre de fixation du plateau",hfTopClipS:"équerre 30×30 + vis {s} dans le plateau",hfScrew:"Vis à bois",hfFelt:"Patins feutre sous les pieds",fT1:"Contrôlez les pièces : plateau {L}×{P}×{t} mm, 2 traverses longues {rl} mm et 2 courtes {rs} mm (hauteur {rh} mm), {n} pieds {g}×{g}×{h} mm.",fT2:"Étendez une couverture et posez le plateau face en dessous. On travaille ensuite sur son envers.",fT3:"Dans chaque pied, sur la diagonale de l'angle intérieur, vissez la vis double M8 à {y} mm du haut (milieu de la traverse). Pré-percez Ø6.",fT4:"Montez le cadre : traverses longues {rl} mm et courtes {rs} mm fixées aux pieds par les plaques d'angle. Il reste {c} mm libres à chaque bout de la traverse longue et {cs} mm de la courte — c'est la place de la plaque, pas une erreur.",fT5:"Mettez le cadre d'équerre : les diagonales entre les angles extérieurs des pieds doivent être égales — {d} mm (cadre {a} × {b} mm). Serrez les écrous seulement après.",fT6:"Posez le cadre, pieds en l'air, sur l'envers du plateau, à {i} mm du bord de tous les côtés.",fT7:"Fixez le plateau aux traverses avec {n} équerres ({a} par traverse longue, {b} par courte), vis {s}. Le plateau fait {t} mm : la vis ne doit pas ressortir.",fT8:"Retournez la table à DEUX (≈ {kg} kg), en la tenant par le plateau, pas par les pieds.",fT9:"Collez les patins. Vérifiez qu'elle ne boite pas ; sinon, recontrôlez l'équerrage du cadre avant de caler.",fcLegs:"Pied depuis le bord du plateau",fcFrameDiag:"Diagonales du cadre",fcHeight:"Hauteur totale",fcInner:"Vide intérieur (matelas)",fcMattress:"Matelas standard qui entre",fcSlatTop:"Face supérieure des lattes, depuis le sol",fk1:"La table ne boite pas",fk2:"Le plateau est fixé sur toutes les traverses",fk3:"Aucune vis ne ressort du plateau",fk4:"Le lit ne grince pas en appuyant sur les angles",fk5:"Toutes les lattes sont dans leurs embouts, courbure vers le haut",fk6:"Les pieds centraux touchent le sol",fAccLeg:"Pied en massif",fAccSlat:"Latte de hêtre cintrée",hfBedFit:"Ferrure de lit (crochet, paire)",hfBedFitS:"tête ↔ longeron, à crochet",hfTravFit:"Équerre de traverse centrale",hfTravFitS:"acier, vis 4×30",hfCenterFeet:"Pied central réglable",hfCenterFeetS:"réglable, hauteur {h} mm",hfSlatHold:"Embout de latte latéral",hfSlatHoldS:"plastique, pour latte 68 mm",hfSlatHoldC:"Embout double (central)",hfSlatHoldCS:"plastique, sur la traverse centrale",fB1:"Contrôlez les pièces : tête de lit {L}×{H} mm, pied de lit {L}×{fh} mm, 2 longerons {P}×{sh} mm, traverse centrale, {n} lattes de hêtre {sl} mm.",fB2:"Le lit se monte DANS LA CHAMBRE : monté il fait {L} × {H} mm et ne passe pas la porte. Laissez 60 cm libres autour.",fB3:"Fixez sur la face intérieure de la tête et du pied la partie à lumière de la ferrure, centrée à {y} mm du sol (le longeron est entre {a} et {b} mm). Sur les bouts des longerons, la partie à crochet.",fB4:"Accrochez les longerons à la tête, puis au pied. À deux : un longeron qui tombe casse le crochet.",fB5:"Mettez le lit d'équerre : les diagonales du cadre doivent être égales — {d} mm (cadre {a} × {b} mm).",fB6:"Montez la traverse centrale au milieu ({x} mm du bord), face supérieure à {y} mm du sol — sous les lattes. Posez dessous {f} pieds centraux réglables, à {h} mm, réglés jusqu'au sol.",fB7:"Fixez les embouts de lattes sur la face intérieure des longerons, face des lattes à {y} mm. {n} lattes : la première à {f} mm de la tête, puis tous les {s} mm (jour {g} mm).",fB8:"Posez les {n} lattes dans les embouts, courbure VERS LE HAUT.",fB9:"Matelas : le vide intérieur est {i} × {j} mm — un matelas {a} × {b} mm entre.",fB10:"Appuyez sur chaque angle : il ne doit ni grincer ni bouger. S'il grince, resserrez les ferrures.",fImgStruct:"La structure",fToolWrench:"Clé plate 13 (écrous M8)",fToolDrill:"Perceuse avec forets Ø3 / Ø6"});
 /* ---- 4.31: scheda di montaggio ---- */
@@ -4821,13 +4821,13 @@ Object.assign(I18N.fr,{fBedStor:"Rangement sous le lit",bedStorBoxes:"Caisses su
 Object.assign(I18N.de,{fBedStor:"Stauraum unter dem Bett",bedStorBoxes:"Kästen auf Rollen",bedStorDrawers:"Seitliche Schubladen",fBD:"Montieren Sie die {n} Schubladenkorpusse unter der Bettzarge: jeder ist ein Korpus mit Schublade und Auszügen, die Front nach außen, bündig mit der Zarge. Prüfen Sie bei montiertem Bett, dass die Schublade frei öffnet."});
 Object.assign(I18N.pl,{fBedStor:"Schowek pod łóżkiem",bedStorBoxes:"Szuflady na kółkach",bedStorDrawers:"Szuflady boczne",fBD:"Zmontuj {n} korpusów z szufladą pod podłużnicą: każdy to korpus z szufladą i prowadnicami, front na zewnątrz, równo z podłużnicą. Sprawdź przy złożonym łóżku, czy szuflada otwiera się swobodnie."});
 Object.assign(I18N.es,{fBedStor:"Almacenaje bajo la cama",bedStorBoxes:"Cajas con ruedas",bedStorDrawers:"Cajones laterales",fBD:"Monta los {n} cuerpos con cajón bajo el larguero: cada uno es un cuerpo con cajón y guías, el frente hacia fuera, a ras del larguero. Comprueba que el cajón abre libre con la cama montada."});
-Object.assign(I18N.it,{"bedStorLift": "Cassone con pistone a gas (rete che si alza)", "fBedFrame": "Rete", "bedFrameSlats": "Doghe su telaio", "bedFramePanel": "Pannello pieno", "fBedMat": "Peso materasso (kg)", "fBedFrameKg": "Peso rete (kg, vuoto = stimato dal modello)", "liftInfo": "Massa sollevata {kg} kg (materasso {mat} + rete {fr}). Forza necessaria ≥ {Fr} N → scelti 2 pistoni da {F} N, corsa {st} mm, lunghezza chiuso {Lc} mm. Attacco sulla rete a {az} mm dalla cerniera, sul cassone a {bz} mm e {bd} mm sotto il piano.", "liftPush": "attenzione: a rete chiusa i pistoni la spingono su da soli, usa pistoni più deboli o un materasso più pesante", "hwLiftSpring": "Pistoni a gas (cp.)", "hwLiftHinge": "Cerniere pesanti rete", "hw_piston_pat": "Pistoni a gas", "hw_balama_somiera": "Cerniere rete-testiera", "hw_surub_somiera": "Viti pannello rete", "fL1": "Monta il cassone: le due pareti laterali e il fondo proprio ({L} × {P}) tra testiera e pediera, a filo; il fondo sta sotto la rete.", "fLs2": "Assembla la rete ({k}): telaio con longheroni e traverse, {n} doghe se previste. Sulla rete chiusa poggia il materasso.", "fL3": "Fissa le 2 cerniere pesanti sulla testiera, a {x1} e {x2} mm dal lato sinistro, e sul telaio della rete: la rete ruota attorno alla testiera.", "fL4": "Monta i 2 pistoni da {F} N (corsa {st} mm), stelo in basso: attacco sulla rete a {az} mm dalla cerniera e {ad} mm sotto il piano; attacco sul cassone a {bz} mm dalla cerniera e {bd} mm sotto il piano. Prima i supporti, poi i pistoni, con la rete aperta.", "fL5": "Prova con il materasso ({kg} kg): la rete resta aperta fra 20° e 45° senza cadere e, chiusa, non si alza da sola. Se i pistoni sono troppo forti o troppo deboli, cambia la forza (N).", "fcLift": "Pistoni"});
-Object.assign(I18N.ro,{"bedStorLift": "Ladă ridicabilă cu piston (somiera se ridică)", "fBedFrame": "Somieră", "bedFrameSlats": "Doage pe cadru", "bedFramePanel": "Panou plin", "fBedMat": "Greutate saltea (kg)", "fBedFrameKg": "Greutate somieră (kg, gol = estimat din model)", "liftInfo": "Masă ridicată {kg} kg (saltea {mat} + somieră {fr}). Forță necesară ≥ {Fr} N → alese 2 pistoane de {F} N, cursă {st} mm, lungime închis {Lc} mm. Prindere pe somieră la {az} mm de balama, pe ladă la {bz} mm și {bd} mm sub plan.", "liftPush": "atenție: cu somiera închisă pistoanele o împing singure în sus; folosește pistoane mai slabe sau o saltea mai grea", "hwLiftSpring": "Pistoane cu gaz (per.)", "hwLiftHinge": "Balamale grele somieră", "hw_piston_pat": "Pistoane cu gaz", "hw_balama_somiera": "Balamale somieră-tăblie", "hw_surub_somiera": "Șuruburi panou somieră", "fL1": "Montează lada: cei doi pereți laterali și fundul propriu ({L} × {P}) între tăblii, în plan; fundul stă sub somieră.", "fLs2": "Asamblează somiera ({k}): cadru cu longeroane și traverse, {n} doage dacă sunt. Pe somiera închisă stă salteaua.", "fL3": "Fixează cele 2 balamale grele pe tăblia de cap, la {x1} și {x2} mm de latura stângă, și pe cadrul somierei: somiera se rotește în jurul tăbliei.", "fL4": "Montează cele 2 pistoane de {F} N (cursă {st} mm), tija în jos: prinderea pe somieră la {az} mm de balama și {ad} mm sub plan; prinderea pe ladă la {bz} mm de balama și {bd} mm sub plan. Întâi suporturile, apoi pistoanele, cu somiera deschisă.", "fL5": "Încearcă cu salteaua ({kg} kg): somiera rămâne deschisă între 20° și 45° fără să cadă și, închisă, nu se ridică singură. Dacă pistoanele sunt prea tari sau prea slabe, schimbă forța (N).", "fcLift": "Pistoane"});
-Object.assign(I18N.en,{"bedStorLift": "Lift-up storage with gas struts (base lifts)", "fBedFrame": "Bed base", "bedFrameSlats": "Slats on a frame", "bedFramePanel": "Solid panel", "fBedMat": "Mattress weight (kg)", "fBedFrameKg": "Base weight (kg, empty = estimated from the model)", "liftInfo": "Lifted mass {kg} kg (mattress {mat} + base {fr}). Required force ≥ {Fr} N → 2 struts of {F} N chosen, stroke {st} mm, closed length {Lc} mm. Mount on the base {az} mm from the hinge, on the box {bz} mm and {bd} mm below the top plane.", "liftPush": "warning: with the base closed the struts push it up by themselves — use weaker struts or a heavier mattress", "hwLiftSpring": "Gas struts (pair)", "hwLiftHinge": "Heavy base hinges", "hw_piston_pat": "Gas struts", "hw_balama_somiera": "Base-to-headboard hinges", "hw_surub_somiera": "Base panel screws", "fL1": "Assemble the box: the two side walls and its own bottom ({L} × {P}) between headboard and footboard, flush; the bottom sits under the base.", "fLs2": "Assemble the bed base ({k}): frame with rails and cross pieces, {n} slats if any. The mattress rests on the closed base.", "fL3": "Fix the 2 heavy hinges to the headboard, at {x1} and {x2} mm from the left side, and to the base frame: the base turns about the headboard.", "fL4": "Fit the 2 struts of {F} N (stroke {st} mm), rod down: base mount {az} mm from the hinge and {ad} mm below the top plane; box mount {bz} mm from the hinge and {bd} mm below the top plane. Brackets first, then the struts, with the base open.", "fL5": "Test with the mattress ({kg} kg): the base stays open between 20° and 45° without falling and, closed, does not rise by itself. If the struts are too strong or too weak, change the force (N).", "fcLift": "Struts"});
-Object.assign(I18N.fr,{"bedStorLift": "Coffre relevable à vérins à gaz (sommier qui se lève)", "fBedFrame": "Sommier", "bedFrameSlats": "Lattes sur cadre", "bedFramePanel": "Panneau plein", "fBedMat": "Poids du matelas (kg)", "fBedFrameKg": "Poids du sommier (kg, vide = estimé du modèle)", "liftInfo": "Masse levée {kg} kg (matelas {mat} + sommier {fr}). Force nécessaire ≥ {Fr} N → 2 vérins de {F} N choisis, course {st} mm, longueur fermé {Lc} mm. Fixation sur le sommier à {az} mm de la charnière, sur le coffre à {bz} mm et {bd} mm sous le plan.", "liftPush": "attention : sommier fermé, les vérins le poussent seuls vers le haut — prenez des vérins plus faibles ou un matelas plus lourd", "hwLiftSpring": "Vérins à gaz (paire)", "hwLiftHinge": "Charnières lourdes de sommier", "hw_piston_pat": "Vérins à gaz", "hw_balama_somiera": "Charnières sommier-tête de lit", "hw_surub_somiera": "Vis du panneau de sommier", "fL1": "Montez le coffre : les deux parois latérales et son fond propre ({L} × {P}) entre tête et pied de lit, à fleur ; le fond est sous le sommier.", "fLs2": "Assemblez le sommier ({k}) : cadre avec longerons et traverses, {n} lattes le cas échéant. Le matelas repose sur le sommier fermé.", "fL3": "Fixez les 2 charnières lourdes sur la tête de lit, à {x1} et {x2} mm du côté gauche, et sur le cadre du sommier : le sommier pivote autour de la tête de lit.", "fL4": "Posez les 2 vérins de {F} N (course {st} mm), tige en bas : fixation sur le sommier à {az} mm de la charnière et {ad} mm sous le plan ; fixation sur le coffre à {bz} mm de la charnière et {bd} mm sous le plan. D'abord les supports, puis les vérins, sommier ouvert.", "fL5": "Essayez avec le matelas ({kg} kg) : le sommier reste ouvert entre 20° et 45° sans retomber et, fermé, ne se soulève pas seul. Si les vérins sont trop forts ou trop faibles, changez la force (N).", "fcLift": "Vérins"});
-Object.assign(I18N.de,{"bedStorLift": "Bettkasten mit Gasfedern (Lattenrost hebt sich)", "fBedFrame": "Lattenrost", "bedFrameSlats": "Latten auf Rahmen", "bedFramePanel": "Vollplatte", "fBedMat": "Matratzengewicht (kg)", "fBedFrameKg": "Gewicht Rost (kg, leer = aus dem Modell geschätzt)", "liftInfo": "Gehobene Masse {kg} kg (Matratze {mat} + Rost {fr}). Nötige Kraft ≥ {Fr} N → 2 Gasfedern à {F} N gewählt, Hub {st} mm, Länge eingefahren {Lc} mm. Befestigung am Rost {az} mm vom Scharnier, am Kasten {bz} mm und {bd} mm unter der Ebene.", "liftPush": "Achtung: bei geschlossenem Rost drücken die Federn ihn von selbst nach oben — schwächere Federn oder schwerere Matratze nehmen", "hwLiftSpring": "Gasfedern (Paar)", "hwLiftHinge": "Schwere Rost-Scharniere", "hw_piston_pat": "Gasfedern", "hw_balama_somiera": "Scharniere Rost-Kopfteil", "hw_surub_somiera": "Schrauben Rostplatte", "fL1": "Kasten montieren: die beiden Seitenwände und der eigene Boden ({L} × {P}) zwischen Kopf- und Fußteil, bündig; der Boden liegt unter dem Rost.", "fLs2": "Rost montieren ({k}): Rahmen mit Längs- und Querteilen, {n} Latten falls vorhanden. Die Matratze liegt auf dem geschlossenen Rost.", "fL3": "Die 2 schweren Scharniere am Kopfteil bei {x1} und {x2} mm von der linken Seite und am Rostrahmen befestigen: der Rost dreht sich um das Kopfteil.", "fL4": "Die 2 Gasfedern à {F} N (Hub {st} mm) montieren, Stange nach unten: Befestigung am Rost {az} mm vom Scharnier und {ad} mm unter der Ebene; am Kasten {bz} mm vom Scharnier und {bd} mm unter der Ebene. Erst die Halter, dann die Federn, bei geöffnetem Rost.", "fL5": "Mit Matratze ({kg} kg) testen: der Rost bleibt zwischen 20° und 45° offen, ohne zu fallen, und hebt sich geschlossen nicht von selbst. Zu starke/schwache Federn: Kraft (N) ändern.", "fcLift": "Gasfedern"});
-Object.assign(I18N.pl,{"bedStorLift": "Pojemnik z siłownikami gazowymi (stelaż się unosi)", "fBedFrame": "Stelaż", "bedFrameSlats": "Listwy na ramie", "bedFramePanel": "Płyta pełna", "fBedMat": "Ciężar materaca (kg)", "fBedFrameKg": "Ciężar stelaża (kg, puste = szacunek z modelu)", "liftInfo": "Unoszona masa {kg} kg (materac {mat} + stelaż {fr}). Wymagana siła ≥ {Fr} N → wybrano 2 siłowniki po {F} N, skok {st} mm, długość złożony {Lc} mm. Mocowanie na stelażu {az} mm od zawiasu, na pojemniku {bz} mm i {bd} mm poniżej płaszczyzny.", "liftPush": "uwaga: przy zamkniętym stelażu siłowniki unoszą go same — użyj słabszych siłowników lub cięższego materaca", "hwLiftSpring": "Siłowniki gazowe (para)", "hwLiftHinge": "Ciężkie zawiasy stelaża", "hw_piston_pat": "Siłowniki gazowe", "hw_balama_somiera": "Zawiasy stelaż-zagłówek", "hw_surub_somiera": "Wkręty płyty stelaża", "fL1": "Zmontuj pojemnik: dwie ściany boczne i własne dno ({L} × {P}) między zagłówkiem a zanóżkiem, równo; dno jest pod stelażem.", "fLs2": "Zmontuj stelaż ({k}): rama z podłużnicami i poprzeczkami, {n} listew jeśli są. Materac leży na zamkniętym stelażu.", "fL3": "Przymocuj 2 ciężkie zawiasy do zagłówka, w {x1} i {x2} mm od lewego boku, oraz do ramy stelaża: stelaż obraca się wokół zagłówka.", "fL4": "Zamontuj 2 siłowniki po {F} N (skok {st} mm), tłoczysko w dół: mocowanie na stelażu {az} mm od zawiasu i {ad} mm poniżej płaszczyzny; na pojemniku {bz} mm od zawiasu i {bd} mm poniżej płaszczyzny. Najpierw wsporniki, potem siłowniki, przy otwartym stelażu.", "fL5": "Sprawdź z materacem ({kg} kg): stelaż pozostaje otwarty między 20° a 45° bez opadania, a zamknięty nie unosi się sam. Przy zbyt mocnych/słabych siłownikach zmień siłę (N).", "fcLift": "Siłowniki"});
-Object.assign(I18N.es,{"bedStorLift": "Canapé con pistones de gas (el somier se levanta)", "fBedFrame": "Somier", "bedFrameSlats": "Láminas sobre bastidor", "bedFramePanel": "Tablero entero", "fBedMat": "Peso del colchón (kg)", "fBedFrameKg": "Peso del somier (kg, vacío = estimado del modelo)", "liftInfo": "Masa elevada {kg} kg (colchón {mat} + somier {fr}). Fuerza necesaria ≥ {Fr} N → elegidos 2 pistones de {F} N, carrera {st} mm, longitud cerrado {Lc} mm. Fijación en el somier a {az} mm de la bisagra, en el cajón a {bz} mm y {bd} mm bajo el plano.", "liftPush": "atención: con el somier cerrado los pistones lo empujan solos hacia arriba — usa pistones más débiles o un colchón más pesado", "hwLiftSpring": "Pistones de gas (par)", "hwLiftHinge": "Bisagras pesadas de somier", "hw_piston_pat": "Pistones de gas", "hw_balama_somiera": "Bisagras somier-cabecero", "hw_surub_somiera": "Tornillos del tablero de somier", "fL1": "Monta el cajón: las dos paredes laterales y su fondo propio ({L} × {P}) entre cabecero y piecero, a ras; el fondo queda bajo el somier.", "fLs2": "Monta el somier ({k}): bastidor con largueros y travesaños, {n} láminas si las hay. El colchón descansa sobre el somier cerrado.", "fL3": "Fija las 2 bisagras pesadas al cabecero, a {x1} y {x2} mm del lado izquierdo, y al bastidor del somier: el somier gira alrededor del cabecero.", "fL4": "Monta los 2 pistones de {F} N (carrera {st} mm), vástago hacia abajo: fijación en el somier a {az} mm de la bisagra y {ad} mm bajo el plano; fijación en el cajón a {bz} mm de la bisagra y {bd} mm bajo el plano. Primero los soportes, luego los pistones, con el somier abierto.", "fL5": "Prueba con el colchón ({kg} kg): el somier queda abierto entre 20° y 45° sin caer y, cerrado, no se levanta solo. Si los pistones son demasiado fuertes o débiles, cambia la fuerza (N).", "fcLift": "Pistones"});
+Object.assign(I18N.it,{"bedStorLift": "Cassone con pistone a gas (rete che si alza)", "fBedFrame": "Rete", "bedFrameSlats": "Doghe su telaio", "bedFramePanel": "Pannello pieno", "fBedMat": "Peso materasso (kg)", "fBedFrameKg": "Peso rete (kg, vuoto = stimato dal modello)", "liftInfo": "Massa sollevata {kg} kg (materasso {mat} + rete {fr}). Forza necessaria ≥ {Fr} N → scelti 2 pistoni da {F} N, corsa {st} mm, lunghezza chiuso {Lc} mm. Attacco sulla rete a {az} mm dalla cerniera, sul cassone a {bz} mm e {bd} mm sotto il piano.", "liftPush": "attenzione: a rete chiusa i pistoni la spingono su da soli, usa pistoni più deboli o un materasso più pesante", "hwLiftSpring": "Pistoni a gas (cp.)", "hwLiftHinge": "Cerniere pesanti rete", "hw_piston_pat": "Pistoni a gas", "hw_balama_somiera": "Cerniere rete-testiera", "hw_surub_somiera": "Viti pannello rete", "bedLf1": "Monta il cassone: le due pareti laterali e il fondo proprio ({L} × {P}) tra testiera e pediera, a filo; il fondo sta sotto la rete.", "bedLf2": "Assembla la rete ({k}): telaio con longheroni e traverse, {n} doghe se previste. Sulla rete chiusa poggia il materasso.", "bedLf3": "Fissa le 2 cerniere pesanti sulla testiera, a {x1} e {x2} mm dal lato sinistro, e sul telaio della rete: la rete ruota attorno alla testiera.", "bedLf4": "Monta i 2 pistoni da {F} N (corsa {st} mm), stelo in basso: attacco sulla rete a {az} mm dalla cerniera e {ad} mm sotto il piano; attacco sul cassone a {bz} mm dalla cerniera e {bd} mm sotto il piano. Prima i supporti, poi i pistoni, con la rete aperta.", "bedLf5": "Prova con il materasso ({kg} kg): la rete resta aperta fra 20° e 45° senza cadere e, chiusa, non si alza da sola. Se i pistoni sono troppo forti o troppo deboli, cambia la forza (N).", "fcLift": "Pistoni"});
+Object.assign(I18N.ro,{"bedStorLift": "Ladă ridicabilă cu piston (somiera se ridică)", "fBedFrame": "Somieră", "bedFrameSlats": "Doage pe cadru", "bedFramePanel": "Panou plin", "fBedMat": "Greutate saltea (kg)", "fBedFrameKg": "Greutate somieră (kg, gol = estimat din model)", "liftInfo": "Masă ridicată {kg} kg (saltea {mat} + somieră {fr}). Forță necesară ≥ {Fr} N → alese 2 pistoane de {F} N, cursă {st} mm, lungime închis {Lc} mm. Prindere pe somieră la {az} mm de balama, pe ladă la {bz} mm și {bd} mm sub plan.", "liftPush": "atenție: cu somiera închisă pistoanele o împing singure în sus; folosește pistoane mai slabe sau o saltea mai grea", "hwLiftSpring": "Pistoane cu gaz (per.)", "hwLiftHinge": "Balamale grele somieră", "hw_piston_pat": "Pistoane cu gaz", "hw_balama_somiera": "Balamale somieră-tăblie", "hw_surub_somiera": "Șuruburi panou somieră", "bedLf1": "Montează lada: cei doi pereți laterali și fundul propriu ({L} × {P}) între tăblii, în plan; fundul stă sub somieră.", "bedLf2": "Asamblează somiera ({k}): cadru cu longeroane și traverse, {n} doage dacă sunt. Pe somiera închisă stă salteaua.", "bedLf3": "Fixează cele 2 balamale grele pe tăblia de cap, la {x1} și {x2} mm de latura stângă, și pe cadrul somierei: somiera se rotește în jurul tăbliei.", "bedLf4": "Montează cele 2 pistoane de {F} N (cursă {st} mm), tija în jos: prinderea pe somieră la {az} mm de balama și {ad} mm sub plan; prinderea pe ladă la {bz} mm de balama și {bd} mm sub plan. Întâi suporturile, apoi pistoanele, cu somiera deschisă.", "bedLf5": "Încearcă cu salteaua ({kg} kg): somiera rămâne deschisă între 20° și 45° fără să cadă și, închisă, nu se ridică singură. Dacă pistoanele sunt prea tari sau prea slabe, schimbă forța (N).", "fcLift": "Pistoane"});
+Object.assign(I18N.en,{"bedStorLift": "Lift-up storage with gas struts (base lifts)", "fBedFrame": "Bed base", "bedFrameSlats": "Slats on a frame", "bedFramePanel": "Solid panel", "fBedMat": "Mattress weight (kg)", "fBedFrameKg": "Base weight (kg, empty = estimated from the model)", "liftInfo": "Lifted mass {kg} kg (mattress {mat} + base {fr}). Required force ≥ {Fr} N → 2 struts of {F} N chosen, stroke {st} mm, closed length {Lc} mm. Mount on the base {az} mm from the hinge, on the box {bz} mm and {bd} mm below the top plane.", "liftPush": "warning: with the base closed the struts push it up by themselves — use weaker struts or a heavier mattress", "hwLiftSpring": "Gas struts (pair)", "hwLiftHinge": "Heavy base hinges", "hw_piston_pat": "Gas struts", "hw_balama_somiera": "Base-to-headboard hinges", "hw_surub_somiera": "Base panel screws", "bedLf1": "Assemble the box: the two side walls and its own bottom ({L} × {P}) between headboard and footboard, flush; the bottom sits under the base.", "bedLf2": "Assemble the bed base ({k}): frame with rails and cross pieces, {n} slats if any. The mattress rests on the closed base.", "bedLf3": "Fix the 2 heavy hinges to the headboard, at {x1} and {x2} mm from the left side, and to the base frame: the base turns about the headboard.", "bedLf4": "Fit the 2 struts of {F} N (stroke {st} mm), rod down: base mount {az} mm from the hinge and {ad} mm below the top plane; box mount {bz} mm from the hinge and {bd} mm below the top plane. Brackets first, then the struts, with the base open.", "bedLf5": "Test with the mattress ({kg} kg): the base stays open between 20° and 45° without falling and, closed, does not rise by itself. If the struts are too strong or too weak, change the force (N).", "fcLift": "Struts"});
+Object.assign(I18N.fr,{"bedStorLift": "Coffre relevable à vérins à gaz (sommier qui se lève)", "fBedFrame": "Sommier", "bedFrameSlats": "Lattes sur cadre", "bedFramePanel": "Panneau plein", "fBedMat": "Poids du matelas (kg)", "fBedFrameKg": "Poids du sommier (kg, vide = estimé du modèle)", "liftInfo": "Masse levée {kg} kg (matelas {mat} + sommier {fr}). Force nécessaire ≥ {Fr} N → 2 vérins de {F} N choisis, course {st} mm, longueur fermé {Lc} mm. Fixation sur le sommier à {az} mm de la charnière, sur le coffre à {bz} mm et {bd} mm sous le plan.", "liftPush": "attention : sommier fermé, les vérins le poussent seuls vers le haut — prenez des vérins plus faibles ou un matelas plus lourd", "hwLiftSpring": "Vérins à gaz (paire)", "hwLiftHinge": "Charnières lourdes de sommier", "hw_piston_pat": "Vérins à gaz", "hw_balama_somiera": "Charnières sommier-tête de lit", "hw_surub_somiera": "Vis du panneau de sommier", "bedLf1": "Montez le coffre : les deux parois latérales et son fond propre ({L} × {P}) entre tête et pied de lit, à fleur ; le fond est sous le sommier.", "bedLf2": "Assemblez le sommier ({k}) : cadre avec longerons et traverses, {n} lattes le cas échéant. Le matelas repose sur le sommier fermé.", "bedLf3": "Fixez les 2 charnières lourdes sur la tête de lit, à {x1} et {x2} mm du côté gauche, et sur le cadre du sommier : le sommier pivote autour de la tête de lit.", "bedLf4": "Posez les 2 vérins de {F} N (course {st} mm), tige en bas : fixation sur le sommier à {az} mm de la charnière et {ad} mm sous le plan ; fixation sur le coffre à {bz} mm de la charnière et {bd} mm sous le plan. D'abord les supports, puis les vérins, sommier ouvert.", "bedLf5": "Essayez avec le matelas ({kg} kg) : le sommier reste ouvert entre 20° et 45° sans retomber et, fermé, ne se soulève pas seul. Si les vérins sont trop forts ou trop faibles, changez la force (N).", "fcLift": "Vérins"});
+Object.assign(I18N.de,{"bedStorLift": "Bettkasten mit Gasfedern (Lattenrost hebt sich)", "fBedFrame": "Lattenrost", "bedFrameSlats": "Latten auf Rahmen", "bedFramePanel": "Vollplatte", "fBedMat": "Matratzengewicht (kg)", "fBedFrameKg": "Gewicht Rost (kg, leer = aus dem Modell geschätzt)", "liftInfo": "Gehobene Masse {kg} kg (Matratze {mat} + Rost {fr}). Nötige Kraft ≥ {Fr} N → 2 Gasfedern à {F} N gewählt, Hub {st} mm, Länge eingefahren {Lc} mm. Befestigung am Rost {az} mm vom Scharnier, am Kasten {bz} mm und {bd} mm unter der Ebene.", "liftPush": "Achtung: bei geschlossenem Rost drücken die Federn ihn von selbst nach oben — schwächere Federn oder schwerere Matratze nehmen", "hwLiftSpring": "Gasfedern (Paar)", "hwLiftHinge": "Schwere Rost-Scharniere", "hw_piston_pat": "Gasfedern", "hw_balama_somiera": "Scharniere Rost-Kopfteil", "hw_surub_somiera": "Schrauben Rostplatte", "bedLf1": "Kasten montieren: die beiden Seitenwände und der eigene Boden ({L} × {P}) zwischen Kopf- und Fußteil, bündig; der Boden liegt unter dem Rost.", "bedLf2": "Rost montieren ({k}): Rahmen mit Längs- und Querteilen, {n} Latten falls vorhanden. Die Matratze liegt auf dem geschlossenen Rost.", "bedLf3": "Die 2 schweren Scharniere am Kopfteil bei {x1} und {x2} mm von der linken Seite und am Rostrahmen befestigen: der Rost dreht sich um das Kopfteil.", "bedLf4": "Die 2 Gasfedern à {F} N (Hub {st} mm) montieren, Stange nach unten: Befestigung am Rost {az} mm vom Scharnier und {ad} mm unter der Ebene; am Kasten {bz} mm vom Scharnier und {bd} mm unter der Ebene. Erst die Halter, dann die Federn, bei geöffnetem Rost.", "bedLf5": "Mit Matratze ({kg} kg) testen: der Rost bleibt zwischen 20° und 45° offen, ohne zu fallen, und hebt sich geschlossen nicht von selbst. Zu starke/schwache Federn: Kraft (N) ändern.", "fcLift": "Gasfedern"});
+Object.assign(I18N.pl,{"bedStorLift": "Pojemnik z siłownikami gazowymi (stelaż się unosi)", "fBedFrame": "Stelaż", "bedFrameSlats": "Listwy na ramie", "bedFramePanel": "Płyta pełna", "fBedMat": "Ciężar materaca (kg)", "fBedFrameKg": "Ciężar stelaża (kg, puste = szacunek z modelu)", "liftInfo": "Unoszona masa {kg} kg (materac {mat} + stelaż {fr}). Wymagana siła ≥ {Fr} N → wybrano 2 siłowniki po {F} N, skok {st} mm, długość złożony {Lc} mm. Mocowanie na stelażu {az} mm od zawiasu, na pojemniku {bz} mm i {bd} mm poniżej płaszczyzny.", "liftPush": "uwaga: przy zamkniętym stelażu siłowniki unoszą go same — użyj słabszych siłowników lub cięższego materaca", "hwLiftSpring": "Siłowniki gazowe (para)", "hwLiftHinge": "Ciężkie zawiasy stelaża", "hw_piston_pat": "Siłowniki gazowe", "hw_balama_somiera": "Zawiasy stelaż-zagłówek", "hw_surub_somiera": "Wkręty płyty stelaża", "bedLf1": "Zmontuj pojemnik: dwie ściany boczne i własne dno ({L} × {P}) między zagłówkiem a zanóżkiem, równo; dno jest pod stelażem.", "bedLf2": "Zmontuj stelaż ({k}): rama z podłużnicami i poprzeczkami, {n} listew jeśli są. Materac leży na zamkniętym stelażu.", "bedLf3": "Przymocuj 2 ciężkie zawiasy do zagłówka, w {x1} i {x2} mm od lewego boku, oraz do ramy stelaża: stelaż obraca się wokół zagłówka.", "bedLf4": "Zamontuj 2 siłowniki po {F} N (skok {st} mm), tłoczysko w dół: mocowanie na stelażu {az} mm od zawiasu i {ad} mm poniżej płaszczyzny; na pojemniku {bz} mm od zawiasu i {bd} mm poniżej płaszczyzny. Najpierw wsporniki, potem siłowniki, przy otwartym stelażu.", "bedLf5": "Sprawdź z materacem ({kg} kg): stelaż pozostaje otwarty między 20° a 45° bez opadania, a zamknięty nie unosi się sam. Przy zbyt mocnych/słabych siłownikach zmień siłę (N).", "fcLift": "Siłowniki"});
+Object.assign(I18N.es,{"bedStorLift": "Canapé con pistones de gas (el somier se levanta)", "fBedFrame": "Somier", "bedFrameSlats": "Láminas sobre bastidor", "bedFramePanel": "Tablero entero", "fBedMat": "Peso del colchón (kg)", "fBedFrameKg": "Peso del somier (kg, vacío = estimado del modelo)", "liftInfo": "Masa elevada {kg} kg (colchón {mat} + somier {fr}). Fuerza necesaria ≥ {Fr} N → elegidos 2 pistones de {F} N, carrera {st} mm, longitud cerrado {Lc} mm. Fijación en el somier a {az} mm de la bisagra, en el cajón a {bz} mm y {bd} mm bajo el plano.", "liftPush": "atención: con el somier cerrado los pistones lo empujan solos hacia arriba — usa pistones más débiles o un colchón más pesado", "hwLiftSpring": "Pistones de gas (par)", "hwLiftHinge": "Bisagras pesadas de somier", "hw_piston_pat": "Pistones de gas", "hw_balama_somiera": "Bisagras somier-cabecero", "hw_surub_somiera": "Tornillos del tablero de somier", "bedLf1": "Monta el cajón: las dos paredes laterales y su fondo propio ({L} × {P}) entre cabecero y piecero, a ras; el fondo queda bajo el somier.", "bedLf2": "Monta el somier ({k}): bastidor con largueros y travesaños, {n} láminas si las hay. El colchón descansa sobre el somier cerrado.", "bedLf3": "Fija las 2 bisagras pesadas al cabecero, a {x1} y {x2} mm del lado izquierdo, y al bastidor del somier: el somier gira alrededor del cabecero.", "bedLf4": "Monta los 2 pistones de {F} N (carrera {st} mm), vástago hacia abajo: fijación en el somier a {az} mm de la bisagra y {ad} mm bajo el plano; fijación en el cajón a {bz} mm de la bisagra y {bd} mm bajo el plano. Primero los soportes, luego los pistones, con el somier abierto.", "bedLf5": "Prueba con el colchón ({kg} kg): el somier queda abierto entre 20° y 45° sin caer y, cerrado, no se levanta solo. Si los pistones son demasiado fuertes o débiles, cambia la fuerza (N).", "fcLift": "Pistones"});
 Object.assign(I18N.it,{fBedBox:"Lato",fBedBoxN:"Elementi per lato",hwBoxRot:"Rotelle scatole sotto letto",fBX:"Monta le {n} scatole sotto il letto: fondo, frontale, retro e due fianchi con spine e confirmat (i fori sono nella scheda di ogni pezzo), poi le {c} rotelle sul fondo. Si estraggono di lato, sotto la sponda."});
 Object.assign(I18N.ro,{fBedBox:"Partea",fBedBoxN:"Elemente pe latură",hwBoxRot:"Rotile cutii sub pat",fBX:"Montează cele {n} cutii de sub pat: fund, front, spate și două laterale cu diblu și confirmat (găurile sunt în fișa fiecărei piese), apoi cele {c} rotile pe fund. Se scot lateral, pe sub sponda patului."});
 Object.assign(I18N.en,{fBedBox:"Side",fBedBoxN:"Units per side",hwBoxRot:"Under-bed box castors",fBX:"Assemble the {n} under-bed boxes: bottom, front, back and two sides with dowels and confirmat screws (the holes are on each part's sheet), then fit the {c} castors under the bottom. They pull out sideways, under the side rail."});
@@ -4989,6 +4989,14 @@ Object.assign(I18N.de,{partDxf:"DXF mit Layern"});
 Object.assign(I18N.pl,{partDxf:"DXF z warstwami"});
 Object.assign(I18N.es,{partDxf:"DXF por capas"});
 /* 5.27.2 — testi dei file CSV e del toast AR nella lingua scelta */
+/* D-116: operații de pat/masă/birou, cuvintele din numele fișierelor (fără semne) */
+Object.assign(I18N.it,{"rif_fata":"dal bordo frontale","rif_sus":"dal bordo superiore","rif_jos-spate":"dal basso, dietro","dcSkip":"Non compresi (tipologia ancora senza tavole A3): {l}","op_cable":"Passacavi","op_knob":"Pomello","fnCut":"Taglio","fnMont":"montaggio","fnDrill":"fori","fnMat":"materiali","fnSup":"fornitore","fnSupTpl":"modello-prezzi-fornitore","fnOrder":"Ordine","op_slotAny":"Cava","op_millAny":"Fresata","op_slideFix":"Fissaggio guida","op_slideAng":"Fissaggio squadretta guida","op_topBr":"Fissaggio squadretta piano","op_bedRail":"Ferramenta sponda-testiera","op_bedCross":"Mensola traversa centrale","op_bedLeg":"Piede centrale","op_slatC":"Supporto doga al centro","op_slatS":"Supporto doga laterale","op_bedPan":"Vite pannello rete","op_bedHinge":"Cerniera rete","op_strutF":"Attacco pistone sulla rete","op_strutW":"Attacco pistone sul cassone","op_kekuM":"Keku, parte maschio","op_kekuF":"Keku, parte femmina","op_edgePull":"Vite maniglia a bordo"});
+Object.assign(I18N.ro,{"rif_fata":"de la muchia din față","rif_sus":"de la muchia de sus","rif_jos-spate":"de jos, din spate","dcSkip":"Nu intră aici (tipologia nu are încă planșe A3): {l}","op_cable":"Trecere cabluri","op_knob":"Buton (mâner rotund)","fnCut":"Debitare","fnMont":"montaj","fnDrill":"gauri","fnMat":"materiale","fnSup":"furnizor","fnSupTpl":"model-preturi-furnizor","fnOrder":"Comanda","op_slotAny":"Canal","op_millAny":"Frezare","op_slideFix":"Fixare glisieră","op_slideAng":"Fixare colțar glisieră","op_topBr":"Fixare colțar blat","op_bedRail":"Feronerie laterală-tăblie","op_bedCross":"Consolă traversă centrală","op_bedLeg":"Picior de mijloc","op_slatC":"Suport doagă la centru","op_slatS":"Suport doagă lateral","op_bedPan":"Șurub panou somieră","op_bedHinge":"Balama somieră","op_strutF":"Suport piston pe somieră","op_strutW":"Suport piston pe ladă","op_kekuM":"Keku, partea mascul","op_kekuF":"Keku, partea femelă","op_edgePull":"Șurub mâner pe cant"});
+Object.assign(I18N.en,{"rif_fata":"from the front edge","rif_sus":"from the top edge","rif_jos-spate":"from the bottom, rear","dcSkip":"Not included (no A3 sheets for this type yet): {l}","op_cable":"Cable grommet hole","op_knob":"Knob","fnCut":"Cut-list","fnMont":"assembly","fnDrill":"holes","fnMat":"materials","fnSup":"supplier","fnSupTpl":"supplier-price-template","fnOrder":"Order","op_slotAny":"Slot","op_millAny":"Milled cut-out","op_slideFix":"Slide fixing","op_slideAng":"Slide bracket fixing","op_topBr":"Top bracket fixing","op_bedRail":"Side rail fitting","op_bedCross":"Centre rail bracket","op_bedLeg":"Centre leg","op_slatC":"Slat holder, centre","op_slatS":"Slat holder, side","op_bedPan":"Bed base panel screw","op_bedHinge":"Bed base hinge","op_strutF":"Strut bracket on bed base","op_strutW":"Strut bracket on box side","op_kekuM":"Keku, male part","op_kekuF":"Keku, female part","op_edgePull":"Edge pull screw"});
+Object.assign(I18N.fr,{"rif_fata":"depuis le chant avant","rif_sus":"depuis le chant haut","rif_jos-spate":"depuis le bas, arrière","dcSkip":"Non inclus (pas encore de planches A3 pour ce type) : {l}","op_cable":"Passe-câbles","op_knob":"Bouton de meuble","fnCut":"Debit","fnMont":"montage","fnDrill":"percages","fnMat":"materiaux","fnSup":"fournisseur","fnSupTpl":"modele-prix-fournisseur","fnOrder":"Commande","op_slotAny":"Rainure","op_millAny":"Fraisage","op_slideFix":"Fixation de coulisse","op_slideAng":"Fixation d'équerre de coulisse","op_topBr":"Fixation d'équerre de plateau","op_bedRail":"Ferrure longeron-tête de lit","op_bedCross":"Support de traverse centrale","op_bedLeg":"Pied central","op_slatC":"Support de latte, centre","op_slatS":"Support de latte, côté","op_bedPan":"Vis de panneau de sommier","op_bedHinge":"Charnière de sommier","op_strutF":"Support de vérin sur sommier","op_strutW":"Support de vérin sur caisson","op_kekuM":"Keku, partie mâle","op_kekuF":"Keku, partie femelle","op_edgePull":"Vis de poignée de chant"});
+Object.assign(I18N.de,{"rif_fata":"ab Vorderkante","rif_sus":"ab Oberkante","rif_jos-spate":"ab unten, hinten","dcSkip":"Nicht enthalten (für diesen Typ gibt es noch keine A3-Blätter): {l}","op_cable":"Kabeldurchlass","op_knob":"Möbelknopf","fnCut":"Zuschnitt","fnMont":"montage","fnDrill":"bohrungen","fnMat":"materialien","fnSup":"lieferant","fnSupTpl":"preisvorlage-lieferant","fnOrder":"Auftrag","op_slotAny":"Nut","op_millAny":"Fräsung","op_slideFix":"Befestigung Auszug","op_slideAng":"Befestigung Auszugwinkel","op_topBr":"Befestigung Plattenwinkel","op_bedRail":"Bettbeschlag Seite-Kopfteil","op_bedCross":"Konsole Mittelträger","op_bedLeg":"Mittelfuß","op_slatC":"Lattenhalter Mitte","op_slatS":"Lattenhalter seitlich","op_bedPan":"Schraube Rostplatte","op_bedHinge":"Rostscharnier","op_strutF":"Gasfederhalter am Rost","op_strutW":"Gasfederhalter am Kasten","op_kekuM":"Keku, Steckteil","op_kekuF":"Keku, Aufnahmeteil","op_edgePull":"Schraube Kantengriff"});
+Object.assign(I18N.pl,{"rif_fata":"od krawędzi przedniej","rif_sus":"od krawędzi górnej","rif_jos-spate":"od dołu, z tyłu","dcSkip":"Nieujęte (ten typ nie ma jeszcze arkuszy A3): {l}","op_cable":"Przelotka kablowa","op_knob":"Gałka","fnCut":"Rozkroj","fnMont":"montaz","fnDrill":"otwory","fnMat":"materialy","fnSup":"dostawca","fnSupTpl":"wzor-cennika-dostawcy","fnOrder":"Zamowienie","op_slotAny":"Rowek","op_millAny":"Frezowanie","op_slideFix":"Mocowanie prowadnicy","op_slideAng":"Mocowanie kątownika prowadnicy","op_topBr":"Mocowanie kątownika blatu","op_bedRail":"Okucie bok-zagłówek","op_bedCross":"Wspornik belki środkowej","op_bedLeg":"Nóżka środkowa","op_slatC":"Uchwyt listwy, środek","op_slatS":"Uchwyt listwy, bok","op_bedPan":"Wkręt płyty stelaża","op_bedHinge":"Zawias stelaża","op_strutF":"Mocowanie siłownika na stelażu","op_strutW":"Mocowanie siłownika na skrzyni","op_kekuM":"Keku, część wtykana","op_kekuF":"Keku, gniazdo","op_edgePull":"Wkręt uchwytu krawędziowego"});
+Object.assign(I18N.es,{"rif_fata":"desde el canto delantero","rif_sus":"desde el canto superior","rif_jos-spate":"desde abajo, detrás","dcSkip":"No incluidos (este tipo aún no tiene láminas A3): {l}","op_cable":"Pasacables","op_knob":"Pomo","fnCut":"Corte","fnMont":"montaje","fnDrill":"taladros","fnMat":"materiales","fnSup":"proveedor","fnSupTpl":"plantilla-precios-proveedor","fnOrder":"Pedido","op_slotAny":"Ranura","op_millAny":"Fresado","op_slideFix":"Fijación de guía","op_slideAng":"Fijación de escuadra de guía","op_topBr":"Fijación de escuadra del tablero","op_bedRail":"Herraje larguero-cabecero","op_bedCross":"Soporte del travesaño central","op_bedLeg":"Pata central","op_slatC":"Soporte de lama, centro","op_slatS":"Soporte de lama, lateral","op_bedPan":"Tornillo de panel de somier","op_bedHinge":"Bisagra de somier","op_strutF":"Soporte de pistón en somier","op_strutW":"Soporte de pistón en arcón","op_kekuM":"Keku, parte macho","op_kekuF":"Keku, parte hembra","op_edgePull":"Tornillo de tirador de canto"});
 Object.assign(I18N.it,{"csvHdr":"Rif. Modulo;Elemento;Lunghezza (mm);Larghezza (mm);Pz.;Bordatura (ABS);Materiale;Lavorazioni","csvHdrCut":";Lunghezza taglio (mm);Larghezza taglio (mm);Spessore bordo (mm)","csvDrillNote":"# {l} x {w} x {t} mm; faccia 5 in alto, origine in basso a sinistra; quote HW_DRILL non verificate","arNoNet":"Niente rete per l'AR — condivido il file"});
 Object.assign(I18N.ro,{"csvHdr":"Ref. Modul;Element;Lungime (mm);Lățime (mm);Buc.;Cant (ABS);Material;Prelucrări","csvHdrCut":";Lungime tăiere (mm);Lățime tăiere (mm);Grosime cant (mm)","csvDrillNote":"# {l} x {w} x {t} mm; fața 5 sus, origine jos-stânga; cotele HW_DRILL neverificate","arNoNet":"Fără rețea pentru AR — trimit fișierul"});
 Object.assign(I18N.en,{"csvHdr":"Module ref.;Element;Length (mm);Width (mm);Qty;Edge banding (ABS);Material;Operations","csvHdrCut":";Cut length (mm);Cut width (mm);Edge thickness (mm)","csvDrillNote":"# {l} x {w} x {t} mm; face 5 up, origin bottom-left; HW_DRILL dimensions not verified","arNoNet":"No network for AR — sharing the file"});
@@ -6282,6 +6290,7 @@ const ACC_I18N={
 };
 /* materialele proiectului-exemplu (MAT18/MAT25): nu sunt în catalog, dar se afișează în lista, sumarul și devizul primei porniri */
 Object.assign(ACC_I18N,{"Truciolare Bilaminato Bianco lucido 18mm":{ro:"PAL melaminat alb lucios 18mm",en:"Melamine-faced chipboard, gloss white 18mm",fr:"Panneau mélaminé blanc brillant 18mm",de:"Melaminbeschichtete Spanplatte Weiß glänzend 18mm",pl:"Płyta meblowa biała połysk 18mm",es:"Tablero melaminado blanco brillo 18mm"},"Truciolare Bilaminato Bianco 25mm":{ro:"PAL melaminat alb 25mm",en:"Melamine-faced chipboard, white 25mm",fr:"Panneau mélaminé blanc 25mm",de:"Melaminbeschichtete Spanplatte Weiß 25mm",pl:"Płyta meblowa biała 25mm",es:"Tablero melaminado blanco 25mm"}});
+Object.assign(ACC_I18N,{"Accessorio — griglia di aerazione":{"ro":"Accesoriu — grilă de aerisire","en":"Accessory — ventilation grille","fr":"Accessoire — grille d’aération","de":"Zubehör — Lüftungsgitter","pl":"Akcesorium — kratka wentylacyjna","es":"Accesorio — rejilla de ventilación"},"Accessorio — profilo anticurvatura":{"ro":"Accesoriu — profil anti-curbare","en":"Accessory — anti-warp profile","fr":"Accessoire — profilé anti-cintrage","de":"Zubehör — Türspanner-Profil","pl":"Akcesorium — profil prostujący","es":"Accesorio — perfil antialabeo"},"Accessorio — profilo gola C alluminio":{"ro":"Accesoriu — profil gola C aluminiu","en":"Accessory — aluminium C gola profile","fr":"Accessoire — profilé gola C aluminium","de":"Zubehör — Gola-Profil C Aluminium","pl":"Akcesorium — profil gola C aluminiowy","es":"Accesorio — perfil gola C aluminio"},"Accessorio — profilo gola J alluminio":{"ro":"Accesoriu — profil gola J aluminiu","en":"Accessory — aluminium J gola profile","fr":"Accessoire — profilé gola J aluminium","de":"Zubehör — Gola-Profil J Aluminium","pl":"Akcesorium — profil gola J aluminiowy","es":"Accesorio — perfil gola J aluminio"},"Accessorio — profilo gola L alluminio":{"ro":"Accesoriu — profil gola L aluminiu","en":"Accessory — aluminium L gola profile","fr":"Accessoire — profilé gola L aluminium","de":"Zubehör — Gola-Profil L Aluminium","pl":"Akcesorium — profil gola L aluminiowy","es":"Accesorio — perfil gola L aluminio"},"Accessorio — sistema anta pieghevole":{"ro":"Accesoriu — sistem ușă pliantă","en":"Accessory — folding door system","fr":"Accessoire — système de porte pliante","de":"Zubehör — Falttürbeschlag","pl":"Akcesorium — system drzwi składanych","es":"Accesorio — sistema de puerta plegable"},"Accessorio — sistema ante scorrevoli / a scomparsa":{"ro":"Accesoriu — sistem uși glisante / escamotabile","en":"Accessory — sliding / pocket door system","fr":"Accessoire — système de portes coulissantes / escamotables","de":"Zubehör — Schiebe- / Einschubtürsystem","pl":"Akcesorium — system drzwi przesuwnych / chowanych","es":"Accesorio — sistema de puertas correderas / escamoteables"}});
 Object.assign(ACC_I18N,{"Accessorio — pistone a gas":{ro:"Accesoriu — piston cu gaz",en:"Accessory — gas strut",fr:"Accessoire — vérin à gaz",de:"Zubehör — Gasfeder",pl:"Akcesorium — siłownik gazowy",es:"Accesorio — pistón de gas"},"Accessorio — cerniera per rete letto":{ro:"Accesoriu — balama somieră",en:"Accessory — bed base hinge",fr:"Accessoire — charnière de sommier",de:"Zubehör — Rost-Scharnier",pl:"Akcesorium — zawias stelaża",es:"Accesorio — bisagra de somier"}});
 Object.assign(ACC_I18N,{"Accessorio — rotella scatola sotto letto":{ro:"Accesoriu — rotilă cutie sub pat",en:"Accessory — under-bed box castor",fr:"Accessoire — roulette de caisse sous lit",de:"Zubehör — Rolle für Bettkasten",pl:"Akcesorium — kółko szuflady pod łóżko",es:"Accesorio — rueda de caja bajo cama"}});
 Object.assign(ACC_I18N,{"Accessorio — guide tavolo estensibile Häfele":{ro:"Accesoriu — glisiere masă extensibilă Häfele",en:"Accessory — Häfele table extension slides",fr:"Accessoire — coulisses de table à rallonge Häfele",de:"Zubehör — Häfele Auszugstischbeschlag",pl:"Akcesorium — prowadnice stołu rozkładanego Häfele",es:"Accesorio — guías de mesa extensible Häfele"}});
@@ -6982,6 +6991,13 @@ function hwUseSoon(){ clearTimeout(_hwUseT); _hwUseT=setTimeout(hwUseReport,3000
    colleghi le due cose. Costa un carattere. */
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LOC_TAG=()=>({en:"en-GB",ro:"ro-RO",fr:"fr-FR",de:"de-DE",pl:"pl-PL",es:"es-ES",it:"it-IT"})[state.lang]||state.lang;
+/* data tipărită pe documente, în forma limbii alese (zi locală, nu UTC); «2026-12-23» din proiect rămâne ziua aceea */
+function docDate(v){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v||"")), d=m?new Date(+m[1],m[2]-1,+m[3]):v?new Date(v):new Date();
+  return isFinite(d.getTime())?d.toLocaleDateString(LOC_TAG(),{day:"2-digit",month:"2-digit",year:"numeric"}):String(v||"");
+}
+/* numele de fișiere: literele cu semne devin literele de bază (ș→s, ł→l, ß→ss), nu dispar */
+function asciiName(v){ return String(v==null?"":v).replace(/[łŁßæÆøØœŒđĐ]/g,c=>({"ł":"l","Ł":"L","ß":"ss","æ":"ae","Æ":"Ae","ø":"o","Ø":"O","œ":"oe","Œ":"Oe","đ":"d","Đ":"D"}[c])).normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
 function dtStr(d){ return new Date(d).toLocaleString(LOC_TAG()); }
 const fmt = (n,d=2) => n.toLocaleString(state.lang==="en"?"en-GB":state.lang==="ro"?"ro-RO":state.lang==="fr"?"fr-FR":state.lang==="de"?"de-DE":state.lang==="pl"?"pl-PL":state.lang==="es"?"es-ES":"it-IT",{minimumFractionDigits:d,maximumFractionDigits:d});
 
@@ -7960,7 +7976,7 @@ function renderNest(){
     const stk=stkFor(m.label);
     const res=nest(m.pieces,PN.L,PN.W,S.kerf,stk,defFor(p,m.label),gsFor(p,m.label));
     const defHit=[];
-    res.skipped.forEach(it=>(it.defect?defHit:oversize).push(`${elName(it.ref.elemento)} ${it.ref.lung}×${it.ref.larg} — ${m.label} (${PN.L}×${PN.W})`));
+    res.skipped.forEach(it=>(it.defect?defHit:oversize).push(`${elName(it.ref.elemento)} ${it.ref.lung}×${it.ref.larg} — ${matLabelUI(m.label)} (${PN.L}×${PN.W})`));
     const di=res.defectInfo||{};
     if(di.extra>0) defWarn.push({t:t("defWarnExtra").replace("{n}",di.extra).replace("{mat}",matLabelUI(m.label))});
     (di.lost||[]).forEach(n=>defWarn.push({t:t("defWarnLost").replace("{n}",n).replace("{mat}",matLabelUI(m.label))}));
@@ -8424,7 +8440,7 @@ function renderProSettings(){
     let txt=t("proStatePro");
     if(LIC&&LIC.expiresAt){
       const d=new Date(LIC.expiresAt);
-      if(isFinite(d.getTime())) txt+=" · "+t("proRenews").replace("{d}",d.toISOString().slice(0,10));
+      if(isFinite(d.getTime())) txt+=" · "+t("proRenews").replace("{d}",docDate(d));
     }
     if(PRO_REASON==="grace"){
       const n=EBLicense.graceDaysLeft(LIC);
@@ -8991,7 +9007,7 @@ $("dcBody").addEventListener("click",e=>{
 $("dcCsv").addEventListener("click",()=>{
   if(!proGate("drawcalc")) return;
   if(!DCR_RES||!DCR_RES.parts.length) return;
-  download(t("fnDraw")+".csv",EBDrawCalc.csv(DCR_RES.parts),"text/csv;charset=utf-8");
+  download(t("fnDraw")+".csv",EBDrawCalc.csv(DCR_RES.parts,";",{head:[t("dcColPart"),...t("csvHdr").split(";").slice(2,7)],kind:k=>t("dcPart_"+k),mat:matLabelUI}),"text/csv;charset=utf-8");
 });
 $("dcAdd").addEventListener("click",()=>{
   const p=proj(); if(!p){ toast(t("dcNoProject")); return; }
@@ -9039,10 +9055,31 @@ function importCsv(txt,fname){
   CSVI.err="";
   csvRender(); openSheet("shCsv");
 }
+/* fișierul e un export Ebanist? (antetul exact, într-una din limbi) → limba lui */
+function csvOwnLang(rows){
+  const h=(rows[0]||[]).map(c=>String(c).trim()).join(";");
+  return Object.keys(I18N).find(L=>{ const a=I18N[L].csvHdr; return a&&(h===a||h===a+(I18N[L].csvHdrCut||"")); })||null;
+}
+/* numele tradus al piesei → numele din date (italiană), ca feroneria și accesoriile să fie recunoscute; ce nu e al aplicației rămâne cum e */
+function csvElCanon(s,L){
+  const D=L==="it"?Object.fromEntries(Object.entries(EL_IT_FIX)):EL_I18N[L]; if(!D||!s) return s;
+  /* două nume din date cu aceeași traducere („Rückwand”): câștigă cel folosit la corpurile obișnuite, după care se caută feroneria */
+  const inv=m=>D[m]!==undefined?m:["Schienale","Traversa cornice"].find(k=>D[k]===m)||Object.keys(D).find(k=>k!=="_sez"&&D[k]===m);
+  let m=String(s), suf="", x=inv(m); if(x) return x;
+  if((x=m.match(/^(.*?)\s*(\(\d+\/\d+\))$/))){ m=x[1]; suf=" "+x[2]; }
+  const rg=m.match(/^(.*?) \((\d+) × (\d+) mm \/ (\d+) mm\)$/); if(rg){ m=rg[1]; suf=" ("+rg[2]+"×"+rg[3]+"/"+rg[4]+")"+suf; }
+  const sz=D._sez&&m.lastIndexOf(" "+D._sez+" "); if(sz>0&&/^\d+$/.test(m.slice(sz+D._sez.length+2))){ suf=" sez."+m.slice(sz+D._sez.length+2)+suf; m=m.slice(0,sz); }
+  x=inv(m); if(x) return x+suf;
+  const pg=m.match(/^(.*) (push|gola)$/i); if(pg&&(x=inv(pg[1]))) return x+" "+pg[2]+suf;
+  return s;
+}
+function matCanon(s,L){ return Object.keys(ACC_I18N).find(k=>ACC_I18N[k][L]===s)||s; }
+function csvCanon(rows,L){ return rows.map((r,i)=>i?r.map((c,j)=>j===1?csvElCanon(c,L):j===6?matCanon(c,L):c):r); }
 function csvReparse(r){
   r=r||EBCsv.parse(CSVI.text,CSVI.delim==="auto"?undefined:CSVI.delim);
   if(r.error){ CSVI.rows=[]; CSVI.err=t(r.error==="rows"?"csvErrRows":r.error==="big"?"csvErrBig":"csvErrEmpty").replace("{n}",EBCsv.MAX_ROWS); return; }
   CSVI.rows=r.rows; CSVI.header=EBCsv.hasHeader(r.rows); CSVI.map=EBCsv.autoMap(r.rows,CSVI.header); CSVI.err="";
+  const own=csvOwnLang(r.rows); if(own){ CSVI.rows=csvCanon(r.rows,own); CSVI.header=true; EBCsv.FIELDS.forEach((f,i)=>{ CSVI.map[f]=i; }); }
 }
 function csvEl(tag,text,cls,attrs){
   const e=document.createElement(tag); if(text!=null) e.textContent=text; if(cls) e.className=cls;
@@ -9205,7 +9242,7 @@ function download(name,content,mime){
   document.body.appendChild(a); a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},400);
 }
-const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const slug=s=>asciiName(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 $("btnCsv").addEventListener("click",()=>{
   const p=proj(); if(!p)return;
   if(!proGate("export")) return;
@@ -9213,7 +9250,7 @@ $("btnCsv").addEventListener("click",()=>{
      stessa foglia di chiusura */
   if(closureFirst("btnCsv")) return;
   if(!exportAllowed()) return;
-  download(`Taglio_${slug(p.name)}.csv`,buildCsv(p),"text/csv;charset=utf-8");
+  download(`${t("fnCut")}_${slug(p.name)}.csv`,buildCsv(p),"text/csv;charset=utf-8");
   toast(t("csvDone"));
 });
 $("btnJson").addEventListener("click",()=>{
@@ -9245,7 +9282,7 @@ $("btnPdf").addEventListener("click",()=>{
     <div><h1>${esc(t("printTitle"))}</h1>
       <div style="font-size:11pt;margin-top:2px"><b>${esc(t("printProject"))}:</b> ${esc(p.name)}
       ${p.client?` — <b>${esc(t("client"))}:</b> ${esc(p.client)}`:""}<br>
-      <b>${esc(t("date"))}:</b> ${esc(p.date||new Date().toISOString().slice(0,10))}</div>
+      <b>${esc(t("date"))}:</b> ${esc(docDate(p.date))}</div>
       ${prTrace(p)}</div>
     <div class="co">${prLogo()}<b>${esc(prCoName())}</b><br>${esc(prCoInfo())}</div></div>`;
   for(const [mod,items] of groups){
@@ -11854,11 +11891,11 @@ function cuDoorKg(cfg,r){
 function bedSlatN(P,t){ const n=Math.min(14,Math.floor((P-2*t-80)/68)); if(n<2) throw new Error("Pat: lungime prea mică ("+Math.round(P)+" mm) pentru doage"); return n; }
 function buildModuleCore(cfg){
   if(cfg.topProfile&&(cfg.type||"standard")!=="standard")
-    throw new Error("Pantă: este suportată doar pe tipologia standard, nu pe '"+cfg.type+"'");
+    throw new Error("Pantă: este suportată doar pe tipologia standard, nu pe '"+(typeof typeName==="function"?typeName(cfg.type):cfg.type)+"'");
   /* le cote assolute le legge solo la cassa standard: su un'altra tipologia
      sparirebbero senza dirlo, ed e proprio il guasto da non ripetere */
   if(hasLayout(cfg)&&(cfg.type||"standard")!=="standard")
-    throw new Error("Cote absolute: sunt suportate doar pe tipologia standard, nu pe '"+cfg.type+"'");
+    throw new Error("Cote absolute: sunt suportate doar pe tipologia standard, nu pe '"+(typeof typeName==="function"?typeName(cfg.type):cfg.type)+"'");
   /* IL BLAT (U.8, D-73): o piesa pe perete, generata din Releveu (`wtApply`).
      Lungimea, adancimea, cantul, decupajele si locasurile pentru suruburile de
      imbinare vin gata calculate in cfg; aici se emit doar piesa si cutiile 3D.
@@ -13506,7 +13543,7 @@ function studioInit(){
     let r=null; try{ r=await window.GL3D.record({ms:9000,title:buildCfg&&buildCfg.name,sub:buildCfg&&buildCfg.L?`${Math.round(buildCfg.L)} × ${Math.round(buildCfg.H)} × ${Math.round(buildCfg.P)} mm`:"",brand:(typeof prCoName==="function"&&prCoName())||"Ebanist",bg:"light",openEnd:true}); }catch(e){ console.warn(e); }
     veil.classList.remove("on"); if(txt) txt.textContent="";
     if(!r){ toast(t("vidNo")); return; }
-    const ext=r.mime==="video/mp4"?"mp4":"webm", fname=`${slug(buildCfg&&buildCfg.name||"ebanist")}-montaj.${ext}`;
+    const ext=r.mime==="video/mp4"?"mp4":"webm", fname=`${slug(buildCfg&&buildCfg.name||"ebanist")}-${t("fnMont")}.${ext}`;
     try{ const file=new File([r.blob],fname,{type:r.mime});
       if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:fname}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
     const a=document.createElement("a"); a.href=URL.createObjectURL(r.blob); a.download=fname; document.body.appendChild(a); a.click();
@@ -13751,7 +13788,7 @@ function partSheetSvg(M,pc,face,no,tot,size){
       if(segs&&segs.axis==="W"&&pc.axes&&pc.axes.flipY) segs.sizes=segs.sizes.slice().reverse(); } } }catch(e){}
   return EBSheet.partSheetSVG(pc,{face,size:size||"A4",tr:t,opName,segs,sheetNo:no||1,sheetTot:tot||1,qr,meta:{
     company:prCoName()||"",logo:prLogoSrc(),project:p?p.name:"",client:p&&p.client||"",name:partName(M,pc),n:m.n,
-    material:matLabelUI(row.materiale||row.mat||rowMatLabel(M.cfg,row)),qty:partQty(M,pc),...sheetEdge(row,pc),date:new Date().toISOString().slice(0,10),ver:APP_VER}});
+    material:matLabelUI(row.materiale||row.mat||rowMatLabel(M.cfg,row)),qty:partQty(M,pc),...sheetEdge(row,pc),date:docDate(),ver:APP_VER}});
 }
 function partSheetPrint(M,pc,face){
   if(!proGate("part")) return;
@@ -13765,7 +13802,7 @@ function opName(o){
     "gambo minifix":"op_shank","eccentrico minifix":"op_cam","tassello":"op_dowel","reggipiano":"op_pin",
     "reggipiano (regolazione)":"op_pinAdj","guida cassetto":"op_slide","maniglia":"op_handle",
     "confirmat":"op_confirmat","pilot confirmat":"op_pilot","canal lamella":"op_slotBisc","canal domino":"op_slotDom","canal clamex":"op_slotClx","canal tenso":"op_slotTen","canal bisco":"op_slotBis","foro connettore":"op_kvBore","foro vite":"op_cabScrew","foro invis":"op_invisBore","canal divario":"op_slotDiv","foro divario":"op_divHole","buzunar bulon blat":"op_wtBolt","decupaj chiuvetă":"op_cutSink","decupaj plită":"op_cutHob","decupaj blat":"op_cutOther",
-    "locaș mâner încastrat":"op_flushPocket","locaș profil în cant":"op_edgeRecPocket","grilă de aerisire":"op_vent","decupaj spate":"op_cutBack","contur liber":"op_contour","gaură în contur":"op_contHole","decupaj interior":"op_contInner","canal în contur":"op_contSlot","canal profil anti-curbare":"op_awGroove","gola fresata 45°":"op_golaGroove","colț în rază":"op_razaCorner","Gola fresata":"op_golaGroove","tazza cerniera pliante":"op_cupFold","basetta cerniera pliante":"op_plateFold"}[base]||(o.type==="groove"?"op_groove":null);
+    "locaș mâner încastrat":"op_flushPocket","locaș profil în cant":"op_edgeRecPocket","grilă de aerisire":"op_vent","decupaj spate":"op_cutBack","contur liber":"op_contour","gaură în contur":"op_contHole","decupaj interior":"op_contInner","canal în contur":"op_contSlot","canal profil anti-curbare":"op_awGroove","gola fresata 45°":"op_golaGroove","colț în rază":"op_razaCorner","Gola fresata":"op_golaGroove","fixare glisieră tastatură":"op_slideFix","fixare glisieră masă":"op_slideFix","fixare unghi glisieră masă":"op_slideAng","fixare colțar blat":"op_topBr","feronerie sponda-tăblie":"op_bedRail","consolă traversă centrală":"op_bedCross","piciorul de mijloc":"op_bedLeg","suport doagă la centru":"op_slatC","suport doagă lateral":"op_slatS","șurub panou somieră":"op_bedPan","balama somieră":"op_bedHinge","suport piston pe somieră":"op_strutF","suport piston pe peretele ladei":"op_strutW","keku mascul":"op_kekuM","keku femela":"op_kekuF","vite maniglia a bordo":"op_edgePull","pomello":"op_knob","trecere cabluri":"op_cable","tazza cerniera pliante":"op_cupFold","basetta cerniera pliante":"op_plateFold"}[base]||{groove:"op_groove",slot:"op_slotAny",mill:"op_millAny",contour:"op_contour"}[o.type];
   return (k?t(k):note)+(/passante/.test(note)?" · "+t("partThrough"):"");
 }
 /* DXF per piesă, pe straturi de operație (2B.6, D-106): același cancello ca CSV-ul (exportAllowed → D-44) și același Pro-gate
@@ -13776,7 +13813,7 @@ function partDxf(M,pc){
   const row=(M.meta[String(pc.pk)]||{}).row||{};
   const txt=dxfForPiece(pc,{lang:state.lang,ver:APP_VER,name:(row.modulo||"")+" — "+partName(M,pc)});
   const blob=new Blob([txt],{type:"application/dxf"}), a=document.createElement("a");
-  a.href=URL.createObjectURL(blob); a.download=(partName(M,pc)+".dxf").replace(/[^\w.\-]+/g,"_"); a.click();
+  a.href=URL.createObjectURL(blob); a.download=asciiName(partName(M,pc)+".dxf").replace(/[^\w.\-]+/g,"_"); a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
 /* CSV di foratura del pezzo: formato piatto, la priorita 1 della matrice
@@ -13795,7 +13832,7 @@ function partCsv(M,pc){
     else if(o.type==="mill") L.push([o.id,"freza",o.face,o.x,o.y,"","",o.w+"x"+o.d+" R"+o.r,o.depth,o.through?1:0,opName(o)].join(";"));
     else L.push([o.id,"foro",o.face,o.x,o.y,o.u==null?"":o.u,o.z==null?"":o.z,o.dia,o.depth,o.through?1:0,opName(o)].join(";")); });
   const blob=new Blob([L.join("\n")],{type:"text/csv"}), a=document.createElement("a");
-  a.href=URL.createObjectURL(blob); a.download=(partName(M,pc)+"-fori.csv").replace(/[^\w.\-]+/g,"_"); a.click();
+  a.href=URL.createObjectURL(blob); a.download=asciiName(partName(M,pc)+"-"+t("fnDrill")+".csv").replace(/[^\w.\-]+/g,"_"); a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
 /* dalla distinta: i pezzi fisici di una riga, calcolati dalla configurazione
@@ -14292,7 +14329,7 @@ function offerPrint(p,o){
   $("printArea").innerHTML=`<div class="pr-head"><div><h1>${esc(t("cmOfferTitle"))}</h1>
     <div style="font-size:11pt;margin-top:2px"><b>${esc(t("printProject"))}:</b> ${esc(p.name)}<br>
     <b>${esc(t("client"))}:</b> ${esc(o.client||p.client||"—")}<br>
-    <b>${esc(t("date"))}:</b> ${d.toISOString().slice(0,10)}</div></div>
+    <b>${esc(t("date"))}:</b> ${esc(docDate(d))}</div></div>
     <div class="co">${prLogo()}<b>${esc(prCoName())}</b><br>${esc(prCoInfo())}</div></div>
     <table><tr><th>${esc(t("fModule"))}</th><th>${esc(t("cmFinish"))}</th><th style="text-align:right">${esc(t("amount"))}</th></tr>${rows}</table>
     <div class="pr-sum" style="text-align:right">${esc(t("qNet"))}: <b>€ ${fmt(o.net)}</b><br>${esc(t("qVat"))} ${o.iva}%: <b>€ ${fmt(o.vat)}</b><br>
@@ -17111,6 +17148,8 @@ function closureSpText(r){
    stampare «back_—» accanto a un corpo senza schienale. Se non c'e, si
    stampa il valore. */
 function tOr(k,f){ const v=t(k); return (v===k)?f:v; }
+/* numele tipologiei în limba aleasă, nu cheia internă */
+function typeName(ty){ return ty==="standard"||!ty?t("typeStandard"):tOr("preset_"+ty,ty); }
 /* Dimensiunile unui modul pentru text/documente. Blatul (type:"blat", D-73) nu are
    inaltime H: se scrie L×P, niciodata "undefined"/"NaN" (audit 18.12.2026, F-02). */
 function cfgDimsTxt(c,sep,round){
@@ -17133,7 +17172,7 @@ function closureRender(){
       :off(n,c)?`<span class="off">${Math.round(c)}</span>`:String(Math.round(c))).join("×");
     return `<div class="cl-row${bad?" bad":""}">
       <div class="cl-h"><span class="cl-mark">${bad?"✗":"✓"}</span>
-        <b>${esc(r.nume)}</b><span class="cl-t">${esc(tOr("preset_"+r.tip,r.tip))}</span>
+        <b>${esc(r.nume)}</b><span class="cl-t">${esc(typeName(r.tip))}</span>
         <span class="cl-n">${r.nPz} ${esc(t("clPieces"))}</span></div>
       <div class="cl-dim"><span>${esc(dim(r.nom,r.blat))}</span>
         <span class="arw">→</span><span>${calcTxt}</span></div>
@@ -17311,7 +17350,7 @@ $("btnDraw").addEventListener("click",()=>{
   buildCfg=cfgFromForm();
   const {boxes,pieces}=buildModule(buildCfg);
   const S=state.settings;
-  const fmtD=new Date().toISOString().slice(0,10);
+  const fmtD=docDate();
   const angPcs=pieces.filter(x=>isAng(x.angL)||isAng(x.angR));
   const angBlock=angPcs.length?`<h2>${esc(t("drawAng"))}</h2>
     <table style="width:100%;border:none"><tr>${angPcs.slice(0,4).map(x=>
@@ -17344,7 +17383,7 @@ function elabSvgFor(cfg,boxes,p,no,tot){
   const b=mt(cfg.matBody||S.matBody), fr=mt(cfg.matFront||S.matFront), bk=mt(cfg.matBack||S.matBack);
   return EBElab.elevationsSheetSVG(boxes,{tr:t,sheetNo:no,sheetTot:tot,meta:{
     company:prCoName()||"",logo:prLogoSrc(),project:p?p.name:"",client:p&&p.client||"",name:cfg.name||"",
-    matBody:b.n,matFront:fr.n,matBack:bk.n,tBody:b.t,tBack:bk.t,date:new Date().toISOString().slice(0,10),ver:APP_VER}});
+    matBody:b.n,matFront:fr.n,matBack:bk.n,tBody:b.t,tBack:bk.t,date:docDate(),ver:APP_VER}});
 }
 /* foile A3 se tipăresc pe pagini de 420×297 mm, câte una pe pagină */
 function printSheetsA3(svgs){
@@ -17365,6 +17404,11 @@ function asmModules(p){
   const todo=[];
   for(const name of names){ const M=mModel(p,name); if(!M||!M.ops) continue; if(ASM_TYPES.indexOf(M.cfg.type||"standard")<0) continue; todo.push([name,M]); }
   return todo;
+}
+/* corpurile fără planșe A3 (pat, masă, birou…) se spun pe nume, nu lipsesc pe tăcute */
+function asmSkipTxt(p,todo){
+  const got=new Set(todo.map(x=>x[0])), l=Object.keys(p.configs||{}).filter(n=>!got.has(n)&&p.pieces.some(x=>x.gen===n||x.modulo===n||x.modulo===n+" A"));
+  return l.length?t("dcSkip").replace("{l}",()=>l.join(", ")):"";
 }
 function hwSumFor(mods,name){ const o={}; for(const k of Object.keys(mods)) if(k===name||k===name+" A"||k===name+" B") for(const q in mods[k]) o[q]=(o[q]||0)+mods[k][q]; return o; }
 /* feroneria unui corp, ca rânduri [nume, produs, cod, cantitate]: aceeași pentru foaia de montaj și raport */
@@ -17391,21 +17435,22 @@ function asmSvgFor(p,name,M,mods,no,tot){
     imageSvg={viewBox:sv.getAttribute("viewBox")||"0 0 600 500",inner:sv.innerHTML}; }catch(e){} }
   return EBAsm.assemblySheetSVG({name,dims:`${cfg.type==="angolare"?cfg.L+"+"+cfg.L2:cfg.L} × ${cfg.H} × ${cfg.P} mm`,image:shots?{img:shots.x.img,labels:shots.x.labels}:null,imageSvg,
     parts,hw:hwRowsFor(M,hw),steps:st.map(s=>s.x),tools:mTools(M,hw),kg,material:matLabelTh(mb)},
-    {tr:t,sheetNo:no,sheetTot:tot,meta:{company:prCoName()||"",project:p.name,client:p.client||"",date:new Date().toISOString().slice(0,10),ver:APP_VER}});
+    {tr:t,sheetNo:no,sheetTot:tot,meta:{company:prCoName()||"",project:p.name,client:p.client||"",date:docDate(),ver:APP_VER}});
 }
 $("btnAsmA3").addEventListener("click",()=>{
   if(!proGateSample("doc")) return;
   const p=proj(); if(!p) return;
-  const {mods}=computeHardware(p,state.settings,true), todo=asmModules(p);
-  if(!todo.length){ toast(t("selectProject")); return; }
+  const {mods}=computeHardware(p,state.settings,true), todo=asmModules(p), sk=asmSkipTxt(p,todo);
+  if(!todo.length){ toast(sk||t("selectProject")); return; }
   printSheetsA3(todo.map(([name,M],i)=>asmSvgFor(p,name,M,mods,i+1,todo.length)));
+  if(sk) toast(sk);
 });
 
 /* Elaborat tehnic, pasul 4: dosarul complet — copertă, prezentare client, raport tehnic, prospecte, montaj, foile pieselor (ebanist-doc.js) */
 function reportChaptersFor(p,name,M,mods){
   const cfg=M.cfg, G=M.G, hw=hwSumFor(mods,name), {kg}=mSteps(M,hw,M.rows);
   const rm=r=>{ try{ return matById(roleMatId(cfg,r)); }catch(e){ return null; } };
-  const ml=(m)=>m?`${m.label}, ${m.th} mm`:"—";
+  const ml=(m)=>m?matLabelTh(m):"—";
   const dims=`${cfg.type==="angolare"?cfg.L+"+"+cfg.L2:cfg.L} × ${cfg.H} × ${cfg.P} mm`;
   const pcs=M.ops.pieces.length;
   const ch=[];
@@ -17439,15 +17484,15 @@ function clientSvgFor(p,name,M,mods,no,tot){
   const mb=rm("fianco");
   return EBDoc.clientSheetSVG({unit:name,clientName:p.client||"",heroImg:sh.hero&&sh.hero.img,img2:sh.open&&sh.open.img,img3:sh.front&&sh.front.img,
     facts:[[t("dcDims"),dims]],
-    materials:mats.map(([k,r])=>{ const m=rm(r); return [t(k),m?`${m.label} · ${m.th} mm`:"—",m&&(m.c||m.colore_hex)||"#ddd"]; }),
-    highlights:hwRowsFor(M,hw).slice(0,8).map(r=>`${r[3]} × ${r[1]}`),
+    materials:mats.map(([k,r])=>{ const m=rm(r); return [t(k),m?matLabelTh(m):"—",m&&(m.c||m.colore_hex)||"#ddd"]; }),
+    highlights:(h=>h.length>8?h.slice(0,7).concat("… +"+(h.length-7)):h)(hwRowsFor(M,hw).map(r=>`${r[3]} × ${r[1]}`)),
     material:matLabelTh(mb),thick:mb?mb.th+" mm":""},
-    {tr:t,sheetNo:no,sheetTot:tot,meta:{company:prCoName()||"",project:p.name,client:p.client||"",date:new Date().toISOString().slice(0,10),ver:APP_VER}});
+    {tr:t,sheetNo:no,sheetTot:tot,meta:{company:prCoName()||"",project:p.name,client:p.client||"",date:docDate(),ver:APP_VER}});
 }
 function reportSvgFor(p,name,M,mods,no,tot){
   const cfg=M.cfg, rm=r=>{ try{ return matById(roleMatId(cfg,r)); }catch(e){ return null; } }, mb=rm("fianco");
   return EBDoc.reportSheetSVG({unit:name+"  "+cfg.L+" × "+cfg.H+" × "+cfg.P+" mm",chapters:reportChaptersFor(p,name,M,mods),material:matLabelTh(mb),thick:mb?mb.th+" mm":""},
-    {tr:t,sheetNo:no,sheetTot:tot,meta:{company:prCoName()||"",project:p.name,client:p.client||"",date:new Date().toISOString().slice(0,10),ver:APP_VER}});
+    {tr:t,sheetNo:no,sheetTot:tot,meta:{company:prCoName()||"",project:p.name,client:p.client||"",date:docDate(),ver:APP_VER}});
 }
 /* dosarul: o listă de foi [titlu, pentru cine, funcția care le desenează cu (nr, total)] */
 function packPlan(p,opt){
@@ -17473,9 +17518,9 @@ function packBuild(p,opt){
     if(s[2]===null){
       const cfgs=todo.map(([n,M])=>[n,`${cfgDimsTxt(M.cfg," × ")} mm`]);
       return EBDoc.coverSheetSVG({projectName:p.name,clientName:p.client||"",units:cfgs,index:shown,
-        read:[t("dcRead1"),t("dcRead2"),t("dcRead3"),t("dcRead4"),t("dcRead5"),t("dcRead6")],about:[t("dcAbout1"),"ebanist.com"],
+        read:[t("dcRead1"),t("dcRead2"),t("dcRead3"),t("dcRead4"),t("dcRead5"),t("dcRead6"),asmSkipTxt(p,todo)].filter(Boolean),about:[t("dcAbout1"),"ebanist.com"],
         logo:state.settings.logo||"",heroImg:coverHero,unit:p.name,material:"",thick:""},
-        {tr:t,sheetNo:1,sheetTot:tot,meta:{company:prCoName()||"",project:p.name,client:p.client||"",date:new Date().toISOString().slice(0,10),ver:APP_VER}});
+        {tr:t,sheetNo:1,sheetTot:tot,meta:{company:prCoName()||"",project:p.name,client:p.client||"",date:docDate(),ver:APP_VER}});
     }
     return s[2](i+1,tot);
   });
@@ -17483,9 +17528,9 @@ function packBuild(p,opt){
 function packOpen(){
   if(!proGate("doc")) return;
   const p=proj(); if(!p) return;
-  const n=asmModules(p).length;
-  if(!n){ toast(t("selectProject")); return; }
-  $("packParts").textContent=t("dcPPartsN").replace("{n}",asmModules(p).reduce((a,[,M])=>a+M.ops.pieces.length,0));
+  const todo=asmModules(p), n=todo.length, sk=asmSkipTxt(p,todo);
+  if(!n){ toast(sk||t("selectProject")); return; }
+  $("packParts").textContent=t("dcPPartsN").replace("{n}",todo.reduce((a,[,M])=>a+M.ops.pieces.length,0))+(sk?" · "+sk:"");
   closeSheets(); openSheet("shPack");
 }
 $("btnPack").addEventListener("click",packOpen);
@@ -17512,7 +17557,7 @@ function projectSummaryHtml(p){
     return `<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px">
       <div style="display:flex;justify-content:space-between;gap:8px"><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name)}</b><span class="mini">${pt.pcs} ${esc(t("sumPcs"))} · ${fmt(pt.area,2)} m²</span></div>
       ${dims?`<div style="font-size:15px;margin-top:2px">${esc(dims)}</div>`:""}
-      ${mats.length?`<div class="mini" style="margin-top:3px">${mats.map(m=>esc(matLabelUI(m))).join(" · ")}</div>`:""}</div>`;
+      ${mats.length?`<div class="mini" style="margin-top:3px">${[...new Set(mats.map(matLabelUI))].map(esc).join(" · ")}</div>`:""}</div>`;
   }).join("");
   const C=projectCosts(p), tt=C.tot;
   return cards+`<div style="display:flex;justify-content:space-between;gap:8px;padding:10px 2px;border-top:2px solid var(--line);margin-top:4px">
@@ -18086,7 +18131,9 @@ function mFlat(M){
   const hw=(name,spec,n)=>out.hw.push({name,spec,n});
   /* le voci del catalogo, con la quantita della stessa conta del preventivo */
   const FC=flatHwCounts(c);
-  const hwc=(k,spec)=>{ const n=FC.q[k]||0; if(!n) return; const it=hwItemFor(c,HW_CAT_OF[k]);
+  /* pistonul și glisiera mesei se aleg din calcul / de pe masă, ca în comandă (computeHardware), nu primul articol din catalog */
+  const hwId=k=>k==="hwLiftSpring"&&FC.info.liftN?"gas_"+FC.info.liftN:k==="hwTblExt"?c.tableExt:null;
+  const hwc=(k,spec)=>{ const n=FC.q[k]||0; if(!n) return; const id=hwId(k), it=id?hwItemById(HW_CAT_OF[k],id):hwItemFor(c,HW_CAT_OF[k]);
     out.hw.push({name:t(k),spec:it?((it.brand&&it.brand!=="—"?it.brand+" ":"")+it.name):spec,art:it&&it.art&&it.art!=="—"?it.art:"",n,chk:!!(it&&it.chk)}); };
   const vol=b=>(b.x1-b.x0)*(b.y1-b.y0)*(b.z1-b.z0)/1e9;
   if(c.type==="tavolo"){
@@ -18138,14 +18185,14 @@ function mFlat(M){
       hw(t("hfScrew"),"3,5×16 / 4×30 ("+t("fConsum")+")",slats.length*4+60);
       const R2=n=>Math.round(n);
       mark("mPhPrep");
-      add(t("fL1").replaceAll("{L}",inL).replaceAll("{P}",inP));
+      add(t("bedLf1").replaceAll("{L}",inL).replaceAll("{P}",inP));
       mark("mPhFrame");
-      add(t("fLs2").replaceAll("{k}",t(li.panel?"bedFramePanel":"bedFrameSlats")).replaceAll("{n}",slats.length));
-      add(t("fL3").replaceAll("{x1}",R2(c.L/4)).replaceAll("{x2}",R2(3*c.L/4)));
+      add(t("bedLf2").replaceAll("{k}",t(li.panel?"bedFramePanel":"bedFrameSlats")).replaceAll("{n}",slats.length));
+      add(t("bedLf3").replaceAll("{x1}",R2(c.L/4)).replaceAll("{x2}",R2(3*c.L/4)));
       mark("mPhMech");
-      add(t("fL4").replaceAll("{F}",li.F).replaceAll("{st}",li.strokeStd).replaceAll("{az}",R2(li.A.z-li.hingeZ)).replaceAll("{ad}",R2(li.A.depth)).replaceAll("{bz}",R2(li.B.z-li.hingeZ)).replaceAll("{bd}",R2(li.B.depth)));
+      add(t("bedLf4").replaceAll("{F}",li.F).replaceAll("{st}",li.strokeStd).replaceAll("{az}",R2(li.A.z-li.hingeZ)).replaceAll("{ad}",R2(li.A.depth)).replaceAll("{bz}",R2(li.B.z-li.hingeZ)).replaceAll("{bd}",R2(li.B.depth)));
       mark("mPhPlace");
-      add(t("fL5").replaceAll("{kg}",R2(li.mass)),null,null,li.mass>25?{flags:["two"]}:null);
+      add(t("bedLf5").replaceAll("{kg}",R2(li.mass)),null,null,li.mass>25?{flags:["two"]}:null);
       mark("mPhFin");
       add(t("fB10"));
       out.checks=[[t("mcOuter"),`${c.L} × ${c.H} × ${c.P}`],[t("fcInner"),`${inL} × ${inP}`],[t("fcMattress"),`${mat(inL)} × ${mat(inP)}`],[t("fcLift"),`2 × ${li.F} N · ${li.strokeStd} mm`]];
@@ -18220,7 +18267,7 @@ function montDoc(p){
   const CASSA=["standard","scorrevole","angolare"];
   let html=`<div class="pr-head"><div><h1>${esc(t("mTitle"))}</h1>
     <div style="font-size:11pt;margin-top:2px"><b>${esc(t("printProject"))}:</b> ${esc(p.name)}${p.client?` · ${esc(p.client)}`:""}<br>
-    <b>${esc(t("date"))}:</b> ${new Date().toISOString().slice(0,10)}</div>
+    <b>${esc(t("date"))}:</b> ${esc(docDate())}</div>
     ${prTrace(p)}</div>
     <div class="co">${prLogo()}<b>${esc(prCoName())}</b><br>${esc(prCoInfo())}</div></div>`;
   /* indice: un corpo per riga, con quanti pezzi e quanto pesa */
@@ -18446,7 +18493,7 @@ function passportHtml(p){
   const ref=(atJobMap()[p.id]||null), job=ref&&atJobState(p)==="ok"?ref:null;
   let h=`<div class="pr-head"><div><h1>${esc(T("passTitle"))}</h1>
     <div style="font-size:11pt;margin-top:2px"><b>${esc(t("printProject"))}:</b> ${esc(m.project.name)}${m.project.client?` — <b>${esc(t("client"))}:</b> ${esc(m.project.client)}`:""}<br>
-    <b>${esc(t("date"))}:</b> ${esc(m.project.date||new Date().toISOString().slice(0,10))}</div>
+    <b>${esc(t("date"))}:</b> ${esc(docDate(m.project.date))}</div>
     <div style="font-size:9.5pt;color:#555;margin-top:1mm">${esc(T("passSub"))}</div>${prTrace(p)}</div>
     <div class="co">${prLogo()}<b>${esc(prCoName())}</b><br>${esc(prCoInfo())}</div></div>`;
   h+=`<h2>${esc(T("passSummary"))}</h2><div class="pr-sum"><b>${esc(T("passPieces"))}:</b> ${m.summary.pieces} · <b>${esc(T("passArea"))}:</b> ${fmt(m.summary.area)} m² · <b>${esc(T("passEdge"))}:</b> ${fmt(m.summary.edge,1)} ${esc(T("passMl"))}${m.summary.modules?` · <b>${esc(T("passModules"))}:</b> ${m.summary.modules}`:""}</div>`;
@@ -18531,7 +18578,7 @@ $("btnOrder").addEventListener("click",()=>{
   let html=`<div class="pr-head">
     <div><h1>${esc(t("orderTitle"))}</h1>
       <div style="font-size:11pt;margin-top:2px"><b>${esc(t("printProject"))}:</b> ${esc(p.name)}<br>
-      <b>${esc(t("date"))}:</b> ${esc(new Date().toISOString().slice(0,10))}</div></div>
+      <b>${esc(t("date"))}:</b> ${esc(docDate())}</div></div>
     <div class="co">${prLogo()}<b>${esc(prCoName())}</b><br>${esc(prCoInfo())}</div></div>`;
   html+=`<h2>${esc(t("orderPanels"))}</h2><table><tr>
     <th>${esc(t("fMaterial"))}</th><th>${esc(t("orderSize"))}</th>
@@ -18567,10 +18614,10 @@ $("btnOrderSend").addEventListener("click",async()=>{
   if(!proGate("doc")) return;
   const groups=EBOrder.group(computeHardware(p).filter(x=>x.qty>0),r=>t("hw"+r.k.slice(2,3).toUpperCase()+r.k.slice(3)));
   if(!groups.length){ toast(t("orderSendEmpty")); return; }
-  const date=new Date().toISOString().slice(0,10);
+  const date=docDate();
   const txt=EBOrder.text(groups,{header:t("orderSendHdr"),project:p.name,company:prCoName()||"",date,note:t("orderCheck")});
   const csv="\uFEFF"+EBOrder.csv(groups,[t("orderSendBrand"),t("catArt"),t("catProd"),t("orderQty")]);
-  const fname=("feronerie-"+(p.name||"proiect")).replace(/[^\w\-]+/g,"_")+".csv";
+  const fname=(asciiName(t("hardware")).toLowerCase()+"-"+asciiName(p.name||"ebanist")).replace(/[^\w\-]+/g,"_")+".csv";
   try{
     const file=new File([csv],fname,{type:"text/csv"});
     if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:t("orderSendHdr")+" — "+p.name,text:txt}); return; }
@@ -18956,10 +19003,13 @@ $("btnLabels").addEventListener("click",()=>{
   try{ const st=EBAtelier.flagOn(window)?atJobState(p):"none"; staleOrder=st==="stale"?tat("atLabelStale"):st==="unver"?t("pvUnver"):""; if(st==="unver") atJobsVerify(); if(!staleOrder&&lq&&lq.noPair) staleOrder=t("pvOldOrder"); }catch(e){}
   const gm=EBGrain.marks(p,cutLW);   /* D-277: locul piesei în setul cu fibră continuă (A1, A2…) */
   let html=`<div class="lbl-grid">`;
+  /* numele lung (germană, spaniolă): litera scade cât să se vadă și „(2/6)”; materialul se scurtează la mijloc, ca grosimea și decorul de la coadă să rămână */
+  const lblL2=(x,q,extra)=>{ const n=elName(x.elemento).length+(x.nTot>1?String(x.nOf+x.nTot).length+4:0)+extra, room=(64-(q?q+1:0))/1.62, st=[]; if(q>16) st.push(`padding-right:${q+1}mm`); if(n>room) st.push(`font-size:${Math.max(6,8.5*room/n).toFixed(1)}pt`); return st.length?` style="${st.join(";")}"`:""; };
+  const midCut=(s,n)=>s.length>n?s.slice(0,Math.ceil(n/2)-1).trimEnd()+"…"+s.slice(-(n-Math.ceil(n/2))).trimStart():s;
   rows.forEach((x,i)=>{
     const gk=(gm.get(p.pieces[x._ri])||[])[x.nOf-1];
     const dec=matDecorByLabel(x.materiale);
-    const matShort=(matLabelUI(x.materiale||"").replace(/Truciolare Bilaminato/i,"PAL")+(dec?" · "+dec:"")).slice(0,38);
+    const matShort=midCut(matLabelUI(x.materiale||"").replace(/Truciolare Bilaminato/i,"PAL")+(dec?" · "+dec:""),38);
     const qOrd=lq&&!atCross(parts,p.pieces[x._ri])&&lq(x._ri,x.nOf);
     const pcq=!qOrd&&pq?pq(p.pieces[x._ri],x):null;   // codul piesei: mărimea urmează numărul de module (0,28 mm pe modul, 16–22 mm)
     const qr=qOrd||(pcq&&pcq.svg)||lblQrLocal(p,x,i,N);   // QR din Atelier dacă există comandă, apoi codul piesei, apoi textul scurt
@@ -18974,7 +19024,7 @@ $("btnLabels").addEventListener("click",()=>{
       drill:!!(hingeInfo(x)||(pc&&fsHasHoles(pc)))}).map(st=>tat("stl_"+st)).join(" › ");
     html+=`<div class="lbl${qr?" hasqr":""}">${qr?`<div class="qr"${qmm>16?` style="width:${qmm}mm;height:${qmm}mm"`:""}>${qr}</div><div class="qk" style="top:${2+qmm}mm;width:${qmm}mm">${qk}</div>`:""}
       <div class="l1"${qmm>16?` style="padding-right:${qmm+1}mm"`:""}>${esc(p.name)} · ${esc(x.modulo)}</div>
-      <div class="l2"${qmm>16?` style="padding-right:${qmm+1}mm"`:""}>${esc(elName(x.elemento))}${x.nTot>1?` (${x.nOf}/${x.nTot})`:""}${gk?` <b class="lbl-gs" style="border:0.3mm solid #000;border-radius:1mm;padding:0 1mm">≡ ${esc(gk)}</b>`:""}${scList(x).length?` <span style="font-weight:700">✂ ${esc(scTxt(x))}</span>`:""}</div>
+      <div class="l2"${lblL2(x,qr?qmm:0,(gk?4:0)+(scList(x).length?scTxt(x).length+3:0))}>${esc(elName(x.elemento))}${x.nTot>1?` (${x.nOf}/${x.nTot})`:""}${gk?` <b class="lbl-gs" style="border:0.3mm solid #000;border-radius:1mm;padding:0 1mm">≡ ${esc(gk)}</b>`:""}${scList(x).length?` <span style="font-weight:700">✂ ${esc(scTxt(x))}</span>`:""}</div>
       <div class="dim"${qmm>16?` style="padding-right:${qmm+1}mm"`:""}>${x.lung} × ${x.larg}</div>
       ${hingeInfo(x)?`<div class="l-hinge"${qmm>16?` style="padding-right:${qmm+1}mm"`:""}>⌀35: ${hingeInfo(x).pos.join(" · ")}</div>`:""}
       <div class="l3"><span>${esc(matShort)}<br>#${String(i+1).padStart(3,"0")}/${N} · r${x._ri+1}${route?` · <b>${esc(route)}</b>`:""}</span>${edgeSvg(x.bordo,0,pc?EBPartCut.edgeSides(p.pieces[x._ri],pc):null,pc)}</div>
@@ -19112,7 +19162,7 @@ function cncCollect(){
   });
   return out;
 }
-function cncSafe(s){ return String(s||"").replace(/[^\w.\-]+/g,"_").replace(/^_+|_+$/g,"")||"piesa"; }
+function cncSafe(s){ return asciiName(s).replace(/[^\w.\-]+/g,"_").replace(/^_+|_+$/g,"")||"ebanist"; }
 function cncFmt(sec){ sec=Math.max(0,Math.round(sec)); return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"); }
 function cncList(k){ return String(ts(k)||"").split("|"); }
 function cncMsg(pre,o){ let s=String(ts(pre+o.code)||o.code); (o.a||[]).forEach((v,i)=>{ s=s.split("{"+i+"}").join(v); }); return s; }
@@ -19882,7 +19932,7 @@ $("btnMatExport").addEventListener("click",()=>{
   const blob=new Blob([JSON.stringify(matCatalogDoc(),null,1)],{type:"application/json"});
   const a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
-  a.download="materiali-"+new Date().toISOString().slice(0,10)+".json";
+  a.download=t("fnMat")+"-"+new Date().toISOString().slice(0,10)+".json";
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 });
@@ -19962,7 +20012,7 @@ function renderSuppliers(){
   }).join(""):`<p class="mini">${esc(t("supNone"))}</p>`;
   w.querySelectorAll("[data-sup-exp]").forEach(b=>b.addEventListener("click",()=>{
     const s=(state.settings.suppliers||[]).find(x=>x.id===b.dataset.supExp); if(!s) return;
-    supDownload("furnizor-"+s.id+"-"+new Date().toISOString().slice(0,10)+".csv",EBSuppliers.toCSV(s));
+    supDownload(t("fnSup")+"-"+s.id+"-"+new Date().toISOString().slice(0,10)+".csv",EBSuppliers.toCSV(s));
   }));
   w.querySelectorAll("[data-sup-del]").forEach(b=>b.addEventListener("click",async()=>{
     const s=(state.settings.suppliers||[]).find(x=>x.id===b.dataset.supDel); if(!s) return;
@@ -19971,7 +20021,7 @@ function renderSuppliers(){
     persist(); renderSuppliers();
   }));
 }
-$("btnSupTemplate").addEventListener("click",()=>supDownload("model-preturi-furnizor.csv",EBSuppliers.templateCSV()));
+$("btnSupTemplate").addEventListener("click",()=>supDownload(t("fnSupTpl")+".csv",EBSuppliers.templateCSV()));
 $("btnSupImport").addEventListener("click",()=>$("supImportFile").click());
 $("supImportFile").addEventListener("change",async e=>{
   const f=e.target.files&&e.target.files[0]; if(!f) return;
@@ -20283,17 +20333,16 @@ function projectCosts(p){
           rows,byPanel,panelsNew,panelsStock,oversize,cWhole,missing};
 }
 function buildCsv(p){
+  /* D-116: numele pieselor, materialele și prelucrările ies în limba aleasă; importul le aduce înapoi la numele din date (csvCanon) */
   /* le colonne di taglio vanno IN CODA: l'import legge le colonne 0-6 */
   const comp=edgeComp();
-  /* cuvintele coloanei «Prelucrări», în limba antetului (scasso = degajare; cerniere = balamale) */
-  const LW={it:["scasso","cerniere"],ro:["degajare","balamale"],en:["cut-out","hinges"],fr:["entaille","charnières"],de:["Ausschnitt","Scharniere"],pl:["wycięcie","zawiasy"],es:["muesca","bisagras"]}[state.lang]||["scasso","cerniere"];
   let csv="\uFEFF"+t("csvHdr")+(comp?t("csvHdrCut"):"")+"\r\n";
   for(const x of cutRows(p)){
     const lav=[];
-    scList(x).forEach(c=>lav.push(LW[0]+" "+c.l+"x"+c.w+" @X"+c.x+"/Y"+c.y));
+    scList(x).forEach(c=>lav.push(tat("fsCut").toLowerCase()+" "+c.l+"x"+c.w+" @X"+c.x+"/Y"+c.y));
     const hi=cutNoHinge()?null:hingeInfo(x);
-    if(hi) lav.push(LW[1]+" "+hi.n+"x d35 @ "+hi.pos.join("/"));
-    const row=[x.modulo,x.elemento,x.lung,x.larg,x.pz,x.bordo,cutMat(x,true),lav.join(" | ")];
+    if(hi) lav.push(t("hwCern").toLowerCase()+" "+hi.n+"x d35 @ "+hi.pos.join("/"));
+    const row=[x.modulo,elName(x.elemento),x.lung,x.larg,x.pz,x.bordo,cutMat(x,true),lav.join(" | ")];
     if(comp){ const cd=cutLW(x); row.push(cd.L,cd.W,cd.d?edgeTh():0); }
     /* un nume cu «;», ghilimele sau rând nou muta coloanele: câmpul se pune între ghilimele, cum îl citește și importul */
     csv+=row.map(c=>{ const v=c==null?"":String(c); return /[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }).join(";")+"\r\n";
@@ -20303,7 +20352,7 @@ function buildCsv(p){
 $("btnShare").addEventListener("click",async()=>{
   const p=proj(); if(!p)return;
   if(!proGate("export")) return;
-  const csv=buildCsv(p), fname=`Taglio_${slug(p.name)}.csv`;
+  const csv=buildCsv(p), fname=`${t("fnCut")}_${slug(p.name)}.csv`;
   try{
     const file=new File([csv],fname,{type:"text/csv"});
     if(navigator.canShare&&navigator.canShare({files:[file]})){
@@ -20345,7 +20394,7 @@ $("btnQuote").addEventListener("click",async()=>{
   $("printArea").innerHTML=`<div class="pr-head"><div><h1>${esc(t("quoteTitle"))}</h1>
     <div style="font-size:11pt;margin-top:2px"><b>${esc(t("printProject"))}:</b> ${esc(p.name)}<br>
     <b>${esc(t("client"))}:</b> ${esc(p.client||"—")}${p.phone?` · ${esc(p.phone)}`:""}<br>
-    <b>${esc(t("date"))}:</b> ${new Date().toISOString().slice(0,10)}</div></div>
+    <b>${esc(t("date"))}:</b> ${esc(docDate())}</div></div>
     <div class="co">${prLogo()}<b>${esc(prCoName())}</b><br>${esc(prCoInfo())}</div></div>
     <table><tr><th>${esc(t("fModule"))}</th><th>${esc(t("qDesc"))}</th><th style="text-align:right">${esc(t("amount"))}</th></tr>${rows}</table>
     <div class="pr-sum" style="text-align:right">${C.hours>0?`${esc(t("cLabor"))}: ${fmt(C.hours,1)}h × € ${fmt(C.hourly)} = € ${fmt(C.hours*C.hourly)} <span style="font-size:8pt">(${esc(t("qIncl"))})</span><br>`:""}${esc(t("qNet"))}: <b>€ ${fmt(C.prezzo)}</b><br>
@@ -22820,7 +22869,7 @@ async function atAggOrder(ids){
   const sumSep=Object.values(sep).reduce((a,b)=>a+b,0), sumTog=Object.values(togN).reduce((a,b)=>a+b,0);
   let h=`<div class="pr-head"><div><h1>${esc(tat("aggTitle"))}</h1>
     <div style="font-size:11pt;margin-top:2px"><b>${esc(tat("aggJobs"))}:</b> ${esc(jobs.map(j=>j.title).join(" · "))}<br>
-    <b>${esc(t("date"))}:</b> ${esc(new Date().toISOString().slice(0,10))}</div></div>
+    <b>${esc(t("date"))}:</b> ${esc(docDate())}</div></div>
     <div class="co">${prLogo()}<b>${esc(prCoName())}</b><br>${esc(prCoInfo())}</div></div>`;
   h+=`<h2>${esc(t("orderPanels"))}</h2><table><tr><th>${esc(t("fMaterial"))}</th><th>${esc(t("orderSize"))}</th>
     <th style="text-align:right">${esc(tat("aggSeparate"))}</th><th style="text-align:right">${esc(tat("aggTogether"))}</th>
@@ -22865,7 +22914,7 @@ function atDocHelpers(){
 function atDocHead(title,p){
   return `<div class="pr-head"><div><h1>${esc(title)}</h1>
     <div style="font-size:11pt;margin-top:2px"><b>${esc(t("printProject"))}:</b> ${esc(p.name)}${p.client?` — <b>${esc(t("client"))}:</b> ${esc(p.client)}`:""}<br>
-    <b>${esc(t("date"))}:</b> ${esc(p.date||new Date().toISOString().slice(0,10))}</div></div>
+    <b>${esc(t("date"))}:</b> ${esc(docDate(p.date))}</div></div>
     <div class="co">${prLogo()}<b>${esc(prCoName())}</b><br>${esc(prCoInfo())}</div></div>`;
 }
 function atDocPieceCell(x){ return esc(elName(x.elemento))+(x.modulo?'<br><span style="font-size:8pt;color:#555">'+esc(x.modulo)+'</span>':'')+(scList(x).length?' <b style="font-size:8pt">✂ '+esc(scTxt(x))+'</b>':''); }
@@ -23010,15 +23059,15 @@ function fsRouterDoc(p){
     const it=items.get(k)||items.set(k,{row:r.row,name:r.pc.name,ops:[],n:0}).get(k); it.n++;
     if(typeof k==="number" && (r.pc.operations||[]).some(o=>o.type==="mill"||o.type==="contour")) opsRi.add(k);
     for(const o of (r.pc.operations||[])){
-      if(o.type==="slot") it.ops.push(esc(opName({note:o.note||"slot"}))+" "+f1(o.len)+" × "+f1(o.thk)+" × "+f1(o.depth));
-      else if(o.type==="groove") it.ops.push(esc(opName({note:o.note||"canal"}))+" "+f1(Math.hypot(o.to.x-o.from.x,o.to.y-o.from.y))+" × "+f1(o.width)+" × "+f1(o.depth)+" · "+esc(tat("fsFace"))+" "+o.face);
-      else if(o.type==="contour") it.ops.push(esc(opName({note:o.note||"contur liber"})));
-      else if(o.type==="mill") it.ops.push(esc(opName({note:o.note||"frezare"}))+" "+f1(o.w)+" × "+f1(o.d)+" × "+f1(o.depth)+(o.through?" ("+esc(tat("fsThrough"))+")":""));
+      if(o.type==="slot") it.ops.push(esc(opName(o))+" "+f1(o.len)+" × "+f1(o.thk)+" × "+f1(o.depth));
+      else if(o.type==="groove") it.ops.push(esc(opName(o))+" "+f1(Math.hypot(o.to.x-o.from.x,o.to.y-o.from.y))+" × "+f1(o.width)+" × "+f1(o.depth)+" · "+esc(tat("fsFace"))+" "+o.face);
+      else if(o.type==="contour") it.ops.push(esc(opName(o)));
+      else if(o.type==="mill") it.ops.push(esc(opName(o))+" "+f1(o.w)+" × "+f1(o.d)+" × "+f1(o.depth)+(o.through?" ("+esc(tat("fsThrough"))+")":""));
     }
   }
   for(const c of fsCutRows(p,opsRi)){
     const it=items.get(c.ri)||items.set(c.ri,{row:c.row,ops:[],n:Math.max(1,c.row.pz|0)}).get(c.ri);
-    scList(c.row).forEach(q=>it.ops.push(esc(tat("fsCut"))+" "+f1(q.l)+" × "+f1(q.w)+(q.forma&&q.forma!=="R"?" ("+esc(q.forma)+(q.r?" r"+f1(q.r):"")+")":"")+' <span style="font-size:8pt;color:#444">· x '+f1(q.x)+" · y "+f1(q.y)+(q.rif?" · "+esc(q.rif):"")+"</span>"));
+    scList(c.row).forEach(q=>it.ops.push(esc(tat("fsCut"))+" "+f1(q.l)+" × "+f1(q.w)+(q.forma&&q.forma!=="R"?" ("+esc(q.forma)+(q.r?" r"+f1(q.r):"")+")":"")+' <span style="font-size:8pt;color:#444">· x '+f1(q.x)+" · y "+f1(q.y)+(q.rif?" · "+esc(I18N.it["rif_"+q.rif]?t("rif_"+q.rif):q.rif):"")+"</span>"));
   }
   let h=atDocHead(tat("fsRTitle"),p);
   if(!items.size) return h+"<p>"+esc(tat("fsRNone"))+"</p>";
@@ -24715,7 +24764,7 @@ function orDeps(){
 const OR_LINE_I18N={panel:null,edge:"orEdge",hole:"orHoles",cutout:"orCutouts",
                     labour:"orLabour",min_order:"orMinOrder",accessory:"orAccessories"};
 function orLineLabel(l){
-  if(l.kind==="panel") return l.label;
+  if(l.kind==="panel") return matLabelUI(l.label);
   const k=OR_LINE_I18N[l.kind];
   return k?t(k):l.kind;
 }
@@ -24927,7 +24976,7 @@ function orDownloadZip(pkg){
   for(const k in pkg.docs) files[k+".html"]=pkg.docs[k];
   const blob=OrderPkg.zip(files);
   const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob); a.download="Comanda_"+pkg.order.id+".zip";
+  a.href=URL.createObjectURL(blob); a.download=t("fnOrder")+"_"+pkg.order.id+".zip";
   a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
 

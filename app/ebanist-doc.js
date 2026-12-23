@@ -58,7 +58,7 @@
     var y = M + 40, fs = 15, mc = Math.floor(190 / (fs * 0.5));
     wrap(d.projectName || "—", mc).slice(0, 3).forEach(function (l) { svg += tx(L, y, l, fs, { bold: true }); y += fs * 1.15; });
     y += 4;
-    if (d.clientName) { svg += tx(L, y, tr("dcFor"), 3, { fill: "#666" }); y += 6.5; svg += tx(L, y, clip(d.clientName, 46), 7, { bold: true }); y += 11; }
+    if (d.clientName) { svg += tx(L, y, tr("dcFor"), 3, { fill: "#666" }); y += 8.5; svg += tx(L, y, clip(d.clientName, 46), 7, { bold: true }); y += 11; }
     svg += tx(L, y, tr("shDate") + ": " + (meta.date || ""), 3.6, { fill: "#444" }); y += 12;
     if (d.logo) svg += '<image href="' + esc(d.logo) + '" x="' + (L) + '" y="' + r1(y) + '" width="70" height="26" preserveAspectRatio="xMinYMid meet"/>';
     /* corpurile proiectului; cu randare, imaginea ocupă mijlocul copertei */
@@ -148,7 +148,7 @@
     function measure(fsz) {
       var mc = Math.floor(cw / (fsz * 0.5)), hs = [];
       chapters.forEach(function (c) {
-        var h = fsz + 3.6, ls = [];
+        var h = 2 * fsz + 1.9, ls = [];
         (c.lines || []).forEach(function (l) { var w = wrap(l, mc - 3); ls.push(w); h += w.length * (fsz + 1.1) + 0.9; });
         hs.push({ c: c, h: h + 3, ls: ls });
       });
@@ -163,7 +163,7 @@
       if (p.col >= cols) return;
       var x = L + p.col * (cw + gap), y = T + p.y;
       svg += '<path d="M' + r1(x) + " " + r1(y - 3) + "h" + r1(cw) + '" stroke="' + INK + '" stroke-width=".3"/>';
-      y += fs + 0.4; svg += tx(x, y, p.it.c.h, fs + 1, { bold: true }); y += 3.2;
+      y += fs + 0.4; svg += tx(x, y, p.it.c.h, fs + 1, { bold: true }); y += fs + 1.5;
       p.it.ls.forEach(function (wl) {
         wl.forEach(function (l, i) { svg += (i === 0 ? tx(x, y + fs * 0.1, "•", fs) : "") + tx(x + 3, y + fs * 0.1, l, fs); y += fs + 1.1; });
         y += 0.9;

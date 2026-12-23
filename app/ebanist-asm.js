@@ -25,6 +25,8 @@
     return out;
   }
   function clip(s, n) { s = String(s == null ? "" : s); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+  /* numele încape în coloană: întâi scade litera (până la 1,8 mm), abia apoi se taie */
+  function fit(x, y, s, w, fs) { s = String(s == null ? "" : s); var z = Math.max(1.8, Math.min(fs, w / Math.max(1, s.length * 0.53))); return tx(x, y, clip(s, Math.floor(w / (z * 0.53))), r1(z * 10) / 10); }
 
   /* etichetele care se citesc: nu pe margine, nu două peste aceeași piesă */
   function keepLabels(labels) {
@@ -69,27 +71,31 @@
     svg += '<rect x="' + left + '" y="' + hy + '" width="200" height="4.6" fill="#e8e8e8" stroke="' + INK + '" stroke-width=".15"/>';
     [[0, "item"], [1, "catProd"], [2, "catArt"], [3, "qty"]].forEach(function (c) { svg += tx(left + hcols[c[0]] + 1, hy + 3.3, tr(c[1]), 2.4, { bold: true }); });
     hy += 4.6;
-    var hwMax = Math.max(1, Math.floor((TB_Y - 4 - hy) / 4.2));
-    (d.hw || []).slice(0, hwMax).forEach(function (r) {
-      svg += '<rect x="' + left + '" y="' + hy + '" width="200" height="4.2" fill="none" stroke="' + INK + '" stroke-width=".12"/>' +
-        tx(left + 1, hy + 3, clip(r[0], 44), 2.5) + tx(left + hcols[1] + 1, hy + 3, clip(r[1], 42), 2.5) +
-        tx(left + hcols[2] + 1, hy + 3, clip(r[2], 20), 2.5) + tx(left + hcols[3] + 1, hy + 3, String(r[3]), 2.6, { bold: true });
-      hy += 4.2;
+    /* rândurile se strâng până la 3 mm; ce tot nu încape se numără, nu dispare */
+    var hwAll = d.hw || [], hh = Math.min(4.2, Math.max(3, (TB_Y - 3 - hy) / Math.max(1, hwAll.length))), hwMax = Math.max(1, Math.floor((TB_Y - 3 - hy) / hh + 1e-6)), hwMore = hwAll.length > hwMax ? hwAll.length - hwMax + 1 : 0, hf = Math.min(2.5, hh * 0.62), hb = hh * 0.72;
+    hwAll.slice(0, hwMore ? hwMax - 1 : hwMax).forEach(function (r) {
+      svg += '<rect x="' + left + '" y="' + r1(hy) + '" width="200" height="' + r1(hh) + '" fill="none" stroke="' + INK + '" stroke-width=".12"/>' +
+        fit(left + 1, hy + hb, r[0], 76, hf) + fit(left + hcols[1] + 1, hy + hb, r[1], 73, hf) +
+        fit(left + hcols[2] + 1, hy + hb, r[2], 35, hf) + tx(left + hcols[3] + 1, hy + hb, String(r[3]), hf + 0.1, { bold: true });
+      hy += hh;
     });
+    if (hwMore) svg += tx(left + 1, hy + hb, "… +" + hwMore + " (" + tr("hardware") + ")", hf, { fill: "#555" });
 
     /* secvența de montaj, coloana din mijloc */
     var sx = left + imgW + 6, sw = COL_X - 4 - sx, y = top + 5, fs = 2.6, maxc = Math.floor(sw / (fs * 0.54));
     svg += tx(sx, y, tr("mStepsT"), 4, { bold: true }); y += 5;
-    var steps = d.steps || [], total = 0;
-    steps.forEach(function (s) { total += wrap(s, maxc).length; });
+    /* numărătoarea e pe aceeași lățime ca scrisul (maxc − 3); altfel ultimii pași se pierdeau în limbile cu text lung */
+    var steps = d.steps || [], total = 0, sg = 2.2;
+    steps.forEach(function (s) { total += wrap(s, maxc - 3).length; });
     var avail = TB_Y - 6 - y;
-    while (fs > 1.8 && (total * (fs + 0.9) + steps.length * 2.2) > avail) { fs -= 0.1; maxc = Math.floor(sw / (fs * 0.54)); total = 0; steps.forEach(function (s) { total += wrap(s, maxc).length; }); }
+    while (fs > 1.65 && (total * (fs + 0.9) + steps.length * sg) > avail) { fs -= 0.1; maxc = Math.floor(sw / (fs * 0.54)); total = 0; steps.forEach(function (s) { total += wrap(s, maxc - 3).length; }); }
+    if (total * (fs + 0.9) + steps.length * sg > avail) sg = Math.max(0.8, (avail - total * (fs + 0.9)) / Math.max(1, steps.length));
     steps.forEach(function (s, i) {
       var lines = wrap(s, maxc - 3);
-      if (y + lines.length * (fs + 0.9) > TB_Y - 3) { if (!steps.cut) { steps.cut = 1; svg += tx(sx + 5, y, "…", fs); } return; }
+      if (steps.cut || y + lines.length * (fs + 0.9) > TB_Y - 3) { if (!steps.cut) { steps.cut = 1; svg += tx(sx + 5, y, "… +" + (steps.length - i) + " (" + tr("mStepsT") + ")", fs, { bold: true }); } return; }
       svg += '<circle cx="' + r1(sx + 1.8) + '" cy="' + r1(y - 0.8) + '" r="1.9" fill="#0e3b2a"/>' + tx(sx + 1.8, y + 0.2, String(i + 1), 2.3, { anchor: "middle", bold: true, fill: "#fff" });
       lines.forEach(function (l, k) { svg += tx(sx + 5, y + k * (fs + 0.9), l, fs); });
-      y += lines.length * (fs + 0.9) + 2.2;
+      y += lines.length * (fs + 0.9) + sg;
     });
 
     /* lista de piese pe poziții, coloana din dreapta */
@@ -104,7 +110,7 @@
     var pfs = Math.min(2.6, rowH * 0.62);
     partsAll.forEach(function (r) {
       svg += '<rect x="' + COL_X + '" y="' + r1(ty) + '" width="' + cw + '" height="' + r1(rowH) + '" fill="none" stroke="' + INK + '" stroke-width=".12"/>' +
-        tx(COL_X + 1, ty + rowH * 0.72, String(r[0]), pfs, { bold: true }) + tx(COL_X + cols[1] + 1, ty + rowH * 0.72, clip(r[1], 24), pfs) +
+        tx(COL_X + 1, ty + rowH * 0.72, String(r[0]), pfs, { bold: true }) + fit(COL_X + cols[1] + 1, ty + rowH * 0.72, r[1], 43.5, pfs) +
         tx(COL_X + cols[2] + 1, ty + rowH * 0.72, String(r[2]), pfs) + tx(COL_X + cols[3] + 1, ty + rowH * 0.72, String(r[3]), pfs) +
         tx(COL_X + cols[4] + 1, ty + rowH * 0.72, String(r[4]), pfs) + tx(COL_X + cols[5] + 1, ty + rowH * 0.72, clip(r[5], 8), pfs);
       ty += rowH;
