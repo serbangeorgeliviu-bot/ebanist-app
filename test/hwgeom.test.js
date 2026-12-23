@@ -58,7 +58,7 @@ describe("conectori: 3D = operațiile din fișa piesei", () => {
           const cam = sh.find(s => s.role === "cam"), bolt = sh.find(s => s.role === "bolt");
           near(cam.d, op(/eccentrico/).dia, "Ø corp"); near(len(cam.a, cam.b), op(/eccentrico/).depth, "adâncime corp");
           near(len(cam.a, h.w), 0, "corpul pornește de pe fața lui E");
-          near(len(cam.a, cam.b), th >= 19 ? HD.minifix.cam_depth_19 : HD.minifix.cam_depth_16, "adâncimea corpului după grosime");
+          near(len(cam.a, cam.b), ({ 16: 12.5, 18: 13.5, 19: 13.5, 25: 17.5 })[th], "adâncimea corpului după grosime");
           near(bolt.d, HD.minifix.bolt_dia, "Ø bolț"); near(len(bolt.a, bolt.b), HD.minifix.bolt_depth + op(/gambo/).depth, "lungimea bolțului (filet în F + tija din E)");
         } else if (h.type === "tassello") {
           const d = sh[0]; near(d.d, HD.dowel.dia, "Ø tasel"); near(len(d.a, d.b), HD.dowel.len, "lungime tasel");

@@ -50,6 +50,9 @@ var HW_DRILL = {
               (punte de 3 mm între două Ø5), aria = aer sub placuță. */
            shelf_band: { hole_gap: 8, web: 3, aria: 5, verificat: false } },
   minifix: { cam_dia: 15, cam_depth_16: 12.5, cam_depth_19: 13.5, // Häfele Minifix 15
+             /* [grosimea de la care merge carcasa, axa A, adâncimea X], carcase fără ramă: Häfele UK Technology 2023, p. 7.13–7.14
+                (files.hafele.co.uk/CatalogFiles/www/23T7-13.pdf, 23T7-14.pdf). La 19 mm catalogul scrie 14,0; rămâne 13,5, cota măsurată pe piese (D-169). */
+             housings: [[12, 6, 9.5], [13, 6.5, 11], [15, 7.5, 12], [16, 8, 12.5], [18, 9, 13.5], [19, 9.5, 13.5], [23, 11.5, 16.5], [26, 13, 18], [29, 14.5, 19.5], [34, 17, 22.5]],
              cam_dist: 34, bolt_dia: 5, bolt_depth: 11,
              shank_dia: 8, end_dist: 50, mid_over: 700 },
   dowel: { dia: 8, len: 35, face_depth: 12, offset: 32 },
@@ -411,6 +414,9 @@ function doorHandle(out, D, m, freeRight, topD) {
   var len = m.knob ? HW_DRILL.handle.interaxis : (m.ia || handleLen(m)), fe = (m.t === "flush" || m.t === "flushR") ? Math.max(HW_DRILL.handle.from_edge, (m.t === "flushR" ? m.d : (m.W || 40)) / 2 + 20) : HW_DRILL.handle.from_edge;
   var ox = freeRight ? D.max[0] - fe : D.min[0] + fe;
   topD = topD != null ? topD : D.max[1];
+  /* ușă mai joasă decât interaxul pe verticală (ușiță deasupra sertarelor): mânerul se pune culcat, altfel găurile ies din piesă */
+  if (m.t === "bar" && topD - D.min[1] < len + 2 * HW_DRILL.handle.min_edge && D.ext[0] >= len + fe + HW_DRILL.handle.min_edge)
+    return placeHandle(out, D, m, { vertical: false, x: freeRight ? D.max[0] - fe - len / 2 : D.min[0] + fe + len / 2, y: (D.min[1] + topD) / 2 });
   var yc = topD < 1100 ? topD - HW_DRILL.handle.from_top - len / 2
          : D.min[1] > 1300 ? D.min[1] + HW_DRILL.handle.from_top + len / 2
          : Math.max(D.min[1] + 60 + len / 2, Math.min(topD - 60 - len / 2, HW_DRILL.handle.tall_y));
@@ -431,6 +437,34 @@ function clash(p, ax, side, w, dia, web) {   // web = puntea minimă între dou�
     if (Math.sqrt(d2) < (h.dia + dia) / 2 + (web == null ? 0.5 : web)) return true;
   }
   return false;
+}
+
+/* o gaură oarbă de pe fața opusă, neconcentrică, pe care aceasta ar atinge-o în grosimea piesei? (cea concentrică devine una trecută, în localize) */
+function clashBehind(p, ax, side, w, dia, depth) {
+  return p.holes.some(function (h) {
+    if (h.ax !== ax || h.side === side || h.through || h.depth + depth < p.ext[ax] - 0.5) return false;
+    var d2 = 0; for (var a = 0; a < 3; a++) if (a !== ax) d2 += (h.w[a] - w[a]) * (h.w[a] - w[a]);
+    return d2 > 0.01 && Math.sqrt(d2) < (h.dia + dia) / 2 + 1.5;
+  });
+}
+
+/* gaura glisierei încape în panou (cel puțin 3 mm de material până la muchie) și nu taie o gaură de îmbinare a lui, din cant sau din față?
+   Celelalte găuri de glisieră nu contează: șuruburile din cele două fețe ale unui despărțitor se văd în localize. */
+function slideHoleFits(p, side, w) {
+  var S = HW_DRILL.slide, r = S.dia / 2, a;
+  for (a = 1; a < 3; a++) if (w[a] < p.min[a] + 5.5 || w[a] > p.max[a] - 5.5) return false;
+  var x0 = side > 0 ? p.max[0] - S.depth : p.min[0], x1 = side > 0 ? p.max[0] : p.min[0] + S.depth;
+  return !p.holes.some(function (h) {
+    if (/guida/.test(h.note)) return false;
+    var lo = [], hi = [], hr = h.dia / 2;
+    for (a = 0; a < 3; a++) {
+      if (a !== h.ax) { lo[a] = h.w[a] - hr; hi[a] = h.w[a] + hr; }
+      else { lo[a] = h.side > 0 ? p.max[a] - h.depth : p.min[a]; hi[a] = h.side > 0 ? p.max[a] : p.min[a] + h.depth; }
+    }
+    if (hi[0] <= x0 || lo[0] >= x1) return false;
+    if (h.ax === 0) return Math.hypot(h.w[1] - w[1], h.w[2] - w[2]) < hr + r + 1.5;
+    return w[1] + r + 1.5 > lo[1] && w[1] - r - 1.5 < hi[1] && w[2] + r + 1.5 > lo[2] && w[2] - r - 1.5 < hi[2];
+  });
 }
 
 /* ------------------------------------------------------------------------ */
@@ -497,6 +531,14 @@ function slot(p, ax, side, at, la, len, thk, depth, hw, note) {
   p.slots.push({ ax: ax, side: side, w: at.slice(), la: la, len: len, thk: thk, depth: depth, hw: hw || null, note: note || "" });
 }
 
+/* adâncimea carcasei Minifix după grosimea piesei: carcasa cea mai mare care încape, coborâtă cât axa ei (A) să cadă pe axa tijei, la mijlocul grosimii
+   (25 mm: carcasa de 23, 16,5 + 1 = 17,5). Înainte: 12,5 sub 19 mm și 13,5 de la 19 în sus, și la 25 mm, unde axa tijei e la 12,5. */
+function camDepth(T) {
+  var L = HW_DRILL.minifix.housings, h = L[0];
+  L.forEach(function (x) { if (T >= x[0] - 0.05) h = x; });
+  return Math.round((h[2] + Math.max(0, (T || 19) / 2 - h[1])) * 10) / 10;
+}
+
 /* Una giunzione di testa: il pezzo `E` (che arriva col suo bordo) contro la
    faccia del pezzo `F`. Minifix + tassello a ogni posizione.
    eAx = l'asse lungo cui E arriva su F (la normale della faccia di F);
@@ -509,7 +551,7 @@ function joint(E, F, eAx, eSide, sAx, lo, hi, camAx, camSide, out) {
   var M = HW_DRILL.minifix, D = HW_DRILL.dowel;
   var edge = eSide > 0 ? E.max[eAx] : E.min[eAx];
   var mid = (E.min[camAx] + E.max[camAx]) / 2;          // meta grossezza di E
-  var camD = E.T >= 19 ? M.cam_depth_19 : M.cam_depth_16;
+  var camD = camDepth(E.T);
   var inward = -eSide;
   var pos = jointPositions(lo, hi), c = (lo + hi) / 2, dowelAt = [];   /* dowelAt: dornurile deja puse pe această îmbinare (D-176: la span 130–172 mm cele două dornuri ajungeau unul peste altul, V5) */
   pos.forEach(function (s, i) {
@@ -529,6 +571,8 @@ function joint(E, F, eAx, eSide, sAx, lo, hi, camAx, camSide, out) {
     var sd = s + (s > c ? -D.offset : D.offset);
     if (sd <= lo + 8 || sd >= hi - 8) return;
     if (dowelAt.some(function (z) { return Math.abs(z - sd) < D.dia + 2; })) return;
+    /* la deschideri de 122–142 mm, 32 mm de la un șurub cade peste celălalt: un singur diblu, la mijloc */
+    if (pos.some(function (z) { return Math.abs(z - sd) < D.dia + 2; })) { if (dowelAt.length) return; sd = c; }
     dowelAt.push(sd);
     var did = "hw_" + out.hw.length;
     var q = p.slice(); q[sAx] = sd;
@@ -686,7 +730,7 @@ function generate(input) {
   var ra = generate1({ boxes: A, cfg: cfg0, G: input.G }), rb = generate1({ boxes: Bl, cfg: cfgB, G: input.G });
   var off = ra.hw.length;
   var rid = function (id) { var m = /^hw_(\d+)$/.exec(String(id || "")); return m ? "hw_" + (+m[1] + off) : id; };
-  rb.hw.forEach(function (h) { h.id = rid(h.id); h.wing = "B"; if (h.w) h.w = X.pt(h.w); });
+  rb.hw.forEach(function (h) { h.id = rid(h.id); h.wing = "B"; ["w", "seat", "plate"].forEach(function (k) { if (h[k]) h[k] = X.pt(h[k]); }); });
   rb.pieces.forEach(function (p) {
     p.wing = "B"; p.frame = "B-local";
     var lo = X.pt(p.min), hi = X.pt(p.max);
@@ -918,9 +962,9 @@ function generate1(input) {
       if (HG.tb && (distCant < HG.tb[0] || distCant > HG.tb[1])) out.warnings.push({ piece: D.pk, k: "opsHingeTB", tb: distCant });
       /* adâncimea cupei: a balamalei, unde sursa o dă; unde dă numai minimul, cea mai mare dintre minim și setarea proiectului */
       if (HGM) { if (HGM.cup_depth != null) cupD = HGM.cup_depth; else if (HGM.cup_depth_min != null) cupD = Math.max(cupD, HGM.cup_depth_min); }
-      /* ușă prea joasă: cupa și tasealele balamalei ies din piesă (A3 audit 14.11): se spune, nu se mută nimic */
-      var hreach = Math.max(HG.cup_dia / 2, HG.dowels === false ? 0 : HG.dowel_spacing / 2);
-      if (ys.some(function (yy) { return yy - hreach < -0.01 || yy + hreach > h + 0.01; })) out.warnings.push({ piece: D.pk, k: "opsHingeShort" });
+      /* ușă prea joasă: cupa și tasealele balamalei ies din piesă, rămân la sub 3 mm de muchie sau se ating cu ale balamalei vecine (A3 audit 14.11): se spune, nu se mută nimic */
+      var hreach = Math.max(HG.cup_dia / 2, HG.dowels === false ? 0 : HG.dowel_spacing / 2 + HG.dowel_dia / 2);
+      if (ys.some(function (yy, i) { return yy - hreach < 2.99 || yy + hreach > h - 2.99 || (i && Math.abs(yy - ys[i - 1]) < 2 * hreach + 2.99); })) out.warnings.push({ piece: D.pk, k: "opsHingeShort" });
       var cx = hEdge + inw * (distCant + HG.cup_dia / 2), zIn = D.min[2];
       var P = panelBeside(pcs, hEdge + inw * 1, hingeLeft ? -1 : 1, D.min[1] + h / 2, zIn - 30, 30);
       if (!P) out.warnings.push({ piece: D.pk, k: "opsNoHingePanel" });
@@ -939,11 +983,17 @@ function generate1(input) {
         if (hg) inst.hingeChosen = true;
         if (HGM) inst.g = Object.assign({}, HGM.d3, { plateLine: HG.plate_front, platePitch: HG.plate_spacing, plateHoles: !!HGM.plateHoles, dowels: !!(HGM.dowels && !noHoles) });   /* desenul 3D: numai cotele din date + cele efective */
         if (P) {
-          var fx = hingeLeft ? P.max[0] : P.min[0], zp = P.max[2] - HG.plate_front, hor = HG.plate && HG.plate.kind === "horizontal", pd = hingeLeft ? 1 : -1;
+          var fx = hingeLeft ? P.max[0] : P.min[0], zp = zIn - HG.plate_front, hor = HG.plate && HG.plate.kind === "horizontal", pd = hingeLeft ? 1 : -1;
+          /* linia placuței se măsoară de la fața dinapoi a ușii (= fața corpului la ușa aplicată), nu de la muchia panoului: un despărțitor stă retras (20 mm)
+             față de laterale, iar pe el balamaua ar cădea la 57 mm de ușă */
           /* placuța cruciformă: două găuri pe verticală (y ± pas/2) la `plate_front` de față; cea orizontală: două găuri pe adâncime, la același y */
           if (!HGM || HGM.plateHoles) {
-            hole(P, 0, pd, hor ? [fx, y, zp] : [fx, y - HG.plate_spacing / 2, zp], HG.plate_dia, HG.plate_depth, id, "basetta cerniera");
-            hole(P, 0, pd, hor ? [fx, y, zp - HG.plate_spacing] : [fx, y + HG.plate_spacing / 2, zp], HG.plate_dia, HG.plate_depth, id, "basetta cerniera");
+            [0, 1].forEach(function (k) {
+              var pw = hor ? [fx, y, zp - k * HG.plate_spacing] : [fx, y + (k - 0.5) * HG.plate_spacing, zp], m = HG.plate_dia / 2 + 3;
+              /* despărțitorul se oprește sub traversă sau sub bază: gaura care ar cădea pe muchia lui nu se dă, se spune */
+              if (pw[1] < P.min[1] + m || pw[1] > P.max[1] - m || pw[2] < P.min[2] + m || pw[2] > P.max[2] - m) { out.warnings.push({ piece: P.pk, k: "opsPlateOut" }); return; }
+              hole(P, 0, pd, pw, HG.plate_dia, HG.plate_depth, id, "basetta cerniera");
+            });
           }
           inst.plate = [fx, y, zp];
         }
@@ -1105,7 +1155,7 @@ function generate1(input) {
   }
 
   /* --- 5. cassetti: frontale (maniglia) e guide sui pannelli di fianco ----- */
-  var grps = {}, moWarned = false;
+  var grps = {}, moWarned = false, slideWarned = {};
   boxes.forEach(function (b) { if (b && b.grp) (grps[b.grp] = grps[b.grp] || []).push(b); });
   Object.keys(grps).sort().forEach(function (g) {
     var bs = grps[g], fr = null, body = bs.filter(function (b) { return b.sub === "dbox"; });
@@ -1120,6 +1170,9 @@ function generate1(input) {
     var x0 = 1e9, x1 = -1e9, y0 = 1e9, z0 = 1e9, z1 = -1e9;
     body.forEach(function (b) { x0 = Math.min(x0, b.x0); x1 = Math.max(x1, b.x1); y0 = Math.min(y0, b.y0); z0 = Math.min(z0, b.z0); z1 = Math.max(z1, b.z1); });
     var y = y0 + H.slide.lift, nl = z1 - z0;
+    /* pozițiile glisierei se măsoară de la fața dinapoi a frontalului (= fața corpului la frontalul aplicat), aceeași în stânga și în dreapta: un despărțitor
+       stă retras față de laterală, iar sertarul interior stă retras cu totul */
+    var zRef = fr && fr.tAx === 2 ? fr.min[2] : z1;
     /* glisierele din ebanist-drawers-more.js (Hettich, GRASS, Häfele UM, Accuride): cotele găurilor sunt pe desen, fără reper în text/tabel — nu se
        generează găuri (nici pozițiile Blum implicite), se avertizează o dată; glisiera se desenează în 3D oricum */
     var gidM = typeof root.slideGuidaId === "function" ? root.slideGuidaId(cfg) : null, polM = root.EBDrawersMore && gidM ? root.EBDrawersMore.holePolicy(gidM) : null;
@@ -1131,7 +1184,10 @@ function generate1(input) {
       var fx = side < 0 ? P.max[0] : P.min[0], id = "hw_" + out.hw.length;
       spos.list.forEach(function (d) {
         if (d > nl - 10) return;
-        hole(P, 0, side < 0 ? 1 : -1, [fx, y, P.max[2] - d], H.slide.dia, H.slide.depth, id, "guida cassetto");
+        var gw = [fx, y, zRef - d], gs = side < 0 ? 1 : -1;
+        /* o gaură pe muchia panoului (despărțitorul e retras și începe la fața bazei) sau peste tija, diblul ori excentricul unei îmbinări nu se dă: se spune */
+        if (!slideHoleFits(P, gs, gw)) { if (!slideWarned[P.pk]) { slideWarned[P.pk] = 1; out.warnings.push({ piece: P.pk, k: "opsSlideHole" }); } return; }
+        hole(P, 0, gs, gw, H.slide.dia, H.slide.depth, id, "guida cassetto");
       });
       out.hw.push({ id: id, type: "guida", catalog: polM ? gidM : "blum_tandem", piece: P.pk, w: [fx, y, z1], len: nl,
                     side: side, note: "Guida cassetto NL " + Math.round(nl), slideSrc: spos.src, slideApprox: spos.approx });
@@ -1143,9 +1199,10 @@ function generate1(input) {
          foro di reggipiano che cade sopra un foro di basetta non si fa. Il
          foro di regolazione si salta; se e occupato quello principale, il
          ripiano poggia su quello di regolazione e lo si dice. */
+  var pins = [];
   if (cfg.shelfType !== "fisso") byRole("ripiano").forEach(function (S) {
     if (S.tAx !== 1 || S.curved) return;
-    var y = S.min[1] - H.pin.drop;
+    var y = S.min[1] - H.pin.drop, set = [];
     [-1, 1].forEach(function (side) {
       var x = side < 0 ? S.min[0] : S.max[0];
       var P = panelBeside(pcs, x, side, y, (S.min[2] + S.max[2]) / 2, 6);
@@ -1153,21 +1210,31 @@ function generate1(input) {
       var fx = side < 0 ? P.max[0] : P.min[0];
       var zs = [P.max[2] - H.sys32.front, S.min[2] + H.sys32.front];
       zs.forEach(function (z) {
-        var id = "hw_" + out.hw.length, sd = side < 0 ? 1 : -1, moved = false, seatK = null;
-        for (var k = -H.pin.extra; k <= H.pin.extra; k++) {
-          var w = [fx, y + k * H.sys32.pitch, z];
-          if (clash(P, 0, sd, w, H.pin.dia, H.hinge.shelf_band.web)) { if (k === 0) moved = true; continue; }   // și gaura de reglare, la mai puțin de `web` de o placuță, se sare
-          hole(P, 0, sd, w, H.pin.dia, H.pin.depth, id,
-               k === 0 ? "reggipiano" : "reggipiano (regolazione)");
-          if (k === 0) seatK = 0; else if (seatK === null && k < 0) seatK = k;   // fără gaura principală, raftul stă pe cea de reglare de dedesubt
-        }
-        if (moved) out.warnings.push({ piece: P.pk, k: "opsPinMoved" });
-        out.hw.push({ id: id, type: "reggipiano", catalog: "haf_sup", piece: P.pk, w: [fx, y, z],
-                      /* `seat`: gaura în care stă de fapt suportul (3D = fișa piesei); null = nicio gaură liberă */
-                      seat: seatK === null ? null : [fx, y + seatK * H.sys32.pitch, z],
-                      dir: { ax: 0, side: side < 0 ? 1 : -1 }, note: "Reggipiano Ø5" });
+        var id = "hw_" + out.hw.length, sd = side < 0 ? 1 : -1, ok = {}, w = [fx, y, z];
+        if (clash(P, 0, sd, w, H.pin.dia, H.hinge.shelf_band.web)) out.warnings.push({ piece: P.pk, k: "opsPinMoved" });
+        else { hole(P, 0, sd, w, H.pin.dia, H.pin.depth, id, "reggipiano"); ok[0] = 1; }
+        var inst = { id: id, type: "reggipiano", catalog: "haf_sup", piece: P.pk, w: w,
+                     /* `seat`: gaura în care stă de fapt suportul (3D = fișa piesei); null = nicio gaură liberă */
+                     seat: null, dir: { ax: 0, side: sd }, note: "Reggipiano Ø5" };
+        out.hw.push(inst); set.push({ P: P, sd: sd, w: w, id: id, ok: ok, inst: inst });
       });
     });
+    pins.push(set);
+  });
+  /* găurile de reglare vin după toate găurile principale: nu iau locul suportului altui raft și nu ating, prin grosime, o gaură de pe fața cealaltă */
+  pins.forEach(function (set) {
+    set.forEach(function (q) {
+      for (var k = -H.pin.extra; k <= H.pin.extra; k++) {
+        var w = [q.w[0], q.w[1] + k * H.sys32.pitch, q.w[2]];
+        if (!k || clash(q.P, 0, q.sd, w, H.pin.dia, H.hinge.shelf_band.web) || clashBehind(q.P, 0, q.sd, w, H.pin.dia, H.pin.depth)) continue;
+        hole(q.P, 0, q.sd, w, H.pin.dia, H.pin.depth, q.id, "reggipiano (regolazione)"); q.ok[k] = 1;
+      }
+    });
+    /* cele patru suporturi stau la aceeași înălțime: dacă gaura principală lipsește la un colț, tot raftul coboară pe rândul de reglare, nu numai colțul acela */
+    var all = [0, -1, 1].filter(function (k) { return set.every(function (q) { return q.ok[k]; }); })[0];
+    /* niciun rând comun (gaura principală lipsește la un colț, iar cele de reglare la altul): raftul nu poate sta drept, se spune; colțul fără gaură rămâne fără suport */
+    if (all == null && set.length && set.some(function (q) { return !q.ok[0]; })) out.warnings.push({ piece: set.filter(function (q) { return !q.ok[0]; })[0].P.pk, k: "opsPinUneven" });
+    set.forEach(function (q) { var k = all != null ? all : q.ok[0] ? 0 : null; q.inst.seat = k === null ? null : [q.w[0], q.w[1] + k * H.sys32.pitch, q.w[2]]; });
   });
 
   /* --- 3c. raft peste o balama (blocant, ca un invariant): placuța balamalei stă la 37 mm de față, pe peretele lateral,
@@ -1329,7 +1396,9 @@ function generate1(input) {
           joint(dBack, S, 0, left ? -1 : 1, 1, dBack.min[1], dBack.max[1], 2, -1, out);
         });
         var BT = topOf(dBack);
-        if (BT && Math.abs(dBack.max[1] - BT.min[1]) <= 0.6) joint(dBack, BT, 1, 1, 0, dBack.min[0], dBack.max[0], 2, -1, out);
+        /* panoul e prins pe trei laturi: la confirmat și la carcasele mari, găurile de sus stau cu 40 mm mai departe de colț, altfel le taie pe cele din lateral */
+        var cr = out.joint === "confirmat" || out.joint === "housing" ? 40 : 0;
+        if (BT && Math.abs(dBack.max[1] - BT.min[1]) <= 0.6) joint(dBack, BT, 1, 1, 0, dBack.min[0] + cr, dBack.max[0] - cr, 2, -1, out);
       });
       /* raft sub blat (D-124): între laterale, cupa pe dedesubt; la corpurile cu sertare nu se găurește spre corp (nu e în model) */
       byRole("raft_sub").forEach(function (R) {
@@ -1471,7 +1540,7 @@ function generate1(input) {
         for (var i = 0; i < n; i++) {
           var sPos = R.min[along] + len * (i + 0.5) / n, id = "hw_" + out.hw.length, wr = [0, R.max[1] - 15, 0], wt = [0, tTop.min[1], 0];
           wr[ax] = face; wr[along] = sPos; wt[ax] = face + inw * 15; wt[along] = sPos;
-          hole(R, ax, inw, wr, 3.5, 15, id, "fixare colțar blat");
+          hole(R, ax, inw, wr, 3.5, Math.min(15, R.ext[ax] - 3), id, "fixare colțar blat");
           hole(tTop, 1, -1, wt, 3.5, tDepth, id, "fixare colțar blat");
           out.hw.push({ id: id, type: "colt_blat", catalog: "gen_topclip", piece: R.pk, against: tTop.pk, w: wr.slice(), note: "Colțar 30×30 pentru blat" });
         }
@@ -1603,6 +1672,17 @@ function generate1(input) {
       }
     }
   }
+
+  /* șuruburi, bolțuri sau dibluri care vin din cele două fețe ale unui despărțitor în același loc: împreună sunt mai lungi decât grosimea lui
+     (bolț 11 + 11, diblu 12 + 12, șurub de glisieră 13 + 13 în 19 mm). Găurile rămân unde cere feroneria; se spune, o dată pe piesă. */
+  pcs.forEach(function (p) {
+    var L = p.curved ? [] : p.holes.filter(function (h) { return h.ax === p.tAx && /^(perno|tassello|guida|confirmat)/.test(h.note) && !/cerniera/.test(h.note); });
+    if (L.some(function (a, i) { return L.slice(i + 1).some(function (b) {
+      if (a.side === b.side || a.depth + b.depth < p.T + 0.5) return false;
+      var d2 = 0; for (var k = 0; k < 3; k++) if (k !== a.ax) d2 += (a.w[k] - b.w[k]) * (a.w[k] - b.w[k]);
+      return Math.sqrt(d2) < (a.dia + b.dia) / 2 + 1;
+    }); })) out.warnings.push({ piece: p.pk, k: "opsBothSides" });
+  });
 
   /* --- 7. nel sistema del pezzo, con le regole di pre-flight -------------- */
   /* l'ordine del foglio: prima la cassa, poi l'interno, poi i frontali —
