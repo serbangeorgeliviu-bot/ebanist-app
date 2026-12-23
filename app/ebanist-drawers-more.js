@@ -59,7 +59,7 @@
       n: (function () { var o = {}; LANGS.forEach(function (l) { o[l] = b.brand + " " + nameL(b, l); }); return o; })(),
       hs: Object.assign({}, b.hs), backHs: Object.assign({}, b.backHs), nlBy: b.nlBy, nl: all,
       baseW: 0, baseL: 0, backW: 0, sideTh: th, sideThSchematic: !(b.vis && b.vis.sideTh != null),
-      rear: b.rear, lift: PLACE.lift, headroom: PLACE.headroom, chk: 1 };
+      thRef: b.thRef, rear: b.rear, lift: PLACE.lift, headroom: PLACE.headroom, chk: 1 };
   }
   function drawsys() { var o = {}; boxes().forEach(function (b) { if (b.selectable) o[b.key] = sysOf(b); }); return o; }
   function drawsysIds() { return boxes().filter(function (b) { return b.selectable; }).map(function (b) { return b.key; }); }
@@ -82,7 +82,7 @@
       return { fail: { k: "wDrawMoreKD", sys: b.brand + " " + b.name, t: t, ok: ok } };
     }
     var out = { baseW: r1(clear + w), backW: r1(clear + k), baseL: r1(nl + l), warn: [] };
-    if (b.thRef != null && Math.abs(t - b.thRef) > 0.01) out.warn.push({ k: "wDrawMoreTh", sys: b.brand + " " + b.name, t: t, ref: b.thRef });
+    if (b.thRef != null && b.thRef !== 16 && Math.abs(t - b.thRef) > 0.01) out.warn.push({ k: "wDrawMoreTh", sys: b.brand + " " + b.name, t: t, ref: b.thRef });
     if (b.minBackW != null && out.backW < b.minBackW) out.fail = { k: "wDrawMoreMinW", sys: b.brand + " " + b.name, have: Math.round(out.backW), min: b.minBackW };
     return out;
   }

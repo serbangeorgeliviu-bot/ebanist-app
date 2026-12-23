@@ -3925,6 +3925,7 @@ if(window.CORE_REV!=="5.24.2") document.write('<script src="./ebanist-core.js?re
 <script src="./ebanist-auth.js"></script>
 <script src="./ebanist-piececode.js"></script>
 <script src="./ebanist-partrev.js"></script>
+<script src="./ebanist-partcut.js"></script>
 <script src="./ebanist-worktop.js"></script>
 <script src="./ebanist-baseframe.js"></script>
 <script src="./ebanist-kitchen-data.js"></script>
@@ -5954,9 +5955,16 @@ function hingeDensity(cfg){
   const mF=matById(cfg.matFront), fam=AD.famOf(mF&&mF.label); return (AD.DATA.density[fam])||700;
 }
 /* același număr pentru un rând din distinctă (x), cu corpul lui din proiect: pentru fișa de frezare și pașii de montaj */
+/* D-280: înălțimea și lățimea REALE ale unei uși din distinctă. Înainte se lua „cota mare = înălțimea”: la o ușă mai lată decât înaltă
+   (209 × 346) eticheta, CSV-ul și fișa de montaj dădeau cupele pe lățime, iar devizul număra balamalele după lățime. Rândul spune singur
+   care cotă merge pe înălțime (axis_mapping); numai la o piesă scrisă de mână, fără axe, rămâne regula veche. Ușa trapezoidală: muchia mai scundă. */
+function doorHW(x){
+  const ax=x.axis_mapping||{}, h=ax.lung==="H"?+x.lung:ax.larg==="H"?+x.larg:Math.max(x.lung,x.larg), w=ax.lung==="H"?+x.larg:ax.larg==="H"?+x.lung:Math.min(x.lung,x.larg);
+  return {h:(x.poly&&x.poly.length===4)?Math.min(x.poly[1][0],x.poly[2][0]):h,w};
+}
 function hingeCountItem(x,h){
   let c=null; try{ const C=(typeof proj==="function"&&proj().configs)||{}, m=x.modulo||""; c=C[x.gen]||C[m]||C[m.replace(/ [AB]$/,"")]||null; }catch(e){}
-  return c?hingeCountFor(c,h,Math.min(x.lung,x.larg)):hingeCount(h);
+  return c?hingeCountFor(c,h,doorHW(x).w):hingeCount(h);
 }
 window.hingeCountFor=hingeCountFor; window.hingeDensity=hingeDensity;
 /* Catalog: fișa tehnică și placuțele pentru balamalele Blum (EBHinges) și pentru celelalte mărci (EBHingesMore) */
@@ -9530,6 +9538,12 @@ const PIECE_MAT_ROLE={
 /* Il ruolo comanda. Il nome del pezzo resta come ripiego per le righe vecchie
    e per le tipologie che non passano dal generatore a cassa. */
 function matForRole(cfg,role,el){
+  /* D-280: panoul biroului și traversele mesei/patului se desenează și se găuresc la grosimea structurii; dacă materialul rolului (spatele
+     HDF de 3, frontul de 19) are altă grosime, piesa e din placa structurii. Înainte distinta cerea un panou de birou din HDF 3 mm, găurit ca unul de 25. */
+  if(cfg&&/^(scrivania|tavolo|letto)$/.test(cfg.type||"")&&/^(Pannello posteriore|Traversa (telaio|centrale))/.test(String(el||""))){
+    const rm=matById(roleMatId(cfg,PIECE_MAT_ROLE[role]||"fianco")), bm=matById(cfg.matBody);
+    if(rm&&bm&&Math.abs(+rm.th-+bm.th)>0.05) return cfg.matBody;
+  }
   if(role&&PIECE_MAT_ROLE[role]) return roleMatId(cfg,PIECE_MAT_ROLE[role]);
   return matForEl(cfg,el);
 }
@@ -9972,7 +9986,7 @@ function openWarnOf(cfg,G,pieces,plans){
     const AD=(typeof EBAdvice!=="undefined"&&EBAdvice)||null, dens=lb=>(AD&&AD.DATA.density[AD.famOf(lb)])||700;
     const mB=matById(cfg.matBody), mF=matById(cfg.matFront), mK=matById(cfg.matBack), dB=dens(mB&&mB.label), dF=dens(mF&&mF.label);
     let kg=0; pieces.forEach(x=>{ if(x.sp>0&&x.role!=="accessorio") kg+=x.lung*x.larg*x.pz*x.sp*dB/1e9; });
-    const doors=pieces.filter(x=>x.role==="frontale"&&/^anta(?! (scorrevole|pieghevol))/i.test(x.elemento)).map(x=>({h:Math.max(x.lung,x.larg),w:Math.min(x.lung,x.larg),kg:x.lung*x.larg*(x.sp||structTh(cfg))*dF/1e9}));
+    const doors=pieces.filter(x=>x.role==="frontale"&&/^anta(?! (scorrevole|pieghevol))/i.test(x.elemento)).map(x=>({...(typeof doorHW==="function"?doorHW(x):{h:Math.max(x.lung,x.larg),w:Math.min(x.lung,x.larg)}),kg:x.lung*x.larg*(x.sp||structTh(cfg))*dF/1e9}));
     const pl=(plans||[]).filter(q=>q&&q.ok&&q.nl>0)[0]||null, ds=drawSys(cfg.drawerSys||"legno");
     const drawers={n:pieces.filter(x=>x.role==="cassetto_frontale").reduce((a,x)=>a+x.pz,0),nl:pl?pl.nl:0,lw:pl&&pl.clear?pl.clear:0,
       sys:ds.metal?cfg.drawerSys:(guidaIdFor(cfg)==="blum_movento"?"movento":"legno")};
@@ -9996,10 +10010,18 @@ function dHinge(cfg,i){ const a=cfg&&cfg.doorHinge; const h=Array.isArray(a)?a[i
   return (cfg&&cfg.doors>4)?(i%2===0?"left":"right"):null; }
 /* le righe di distinta di una cassa di cassetto, per sistema: le usano le
    sezioni e i blocchi a cote assolute (U.4) — un posto solo */
-function drawRowMakers(sys){
+/* D-280: fondo e retro dei cassetti metallici sono da 16 mm: è la misura per cui il costruttore dà i tagli
+   (Blum LEGRABOX e TANDEMBOX: «Cutting – 16 mm chipboard»; Häfele Matrix: «fondo da 16»). Prima la distinta li metteva
+   nel materiale della struttura (18 o 19) mentre il 3D li disegnava da 16. null = va bene la struttura. */
+function metalBox16(sys,t){
+  if(!sys||!sys.metal||sys.none||(sys.more&&sys.thRef!==16)||Math.abs(t-16)<0.05) return null;
+  const m=matById("pal16_alb"); return m&&+m.th===16?m.label:"Truciolare melaminico Bianco 16mm";
+}
+function drawRowMakers(sys,t){
+  const b16=metalBox16(sys,t);
   return sys.metal
-    ?[(p,f)=>["Fondo cassetto",p.baseW,p.baseL,1,"",null,{role:"cassetto_fondo"}],
-      (p,f)=>["Retro cassetto",p.backW,f.backH||p.backH,1,"1L",null,{role:"cassetto_fianco",axes:{lung:"L",larg:"H",sp:"P"}}]]
+    ?[(p,f)=>["Fondo cassetto",p.baseW,p.baseL,1,"",b16,{role:"cassetto_fondo",sp:b16?16:null}],
+      (p,f)=>["Retro cassetto",p.backW,f.backH||p.backH,1,"1L",b16,{sp:b16?16:null,role:"cassetto_fianco",axes:{lung:"L",larg:"H",sp:"P"}}]]
     :[(p,f)=>["Fianco cassetto",p.boxL||p.nl,f.sideH||p.sideH,2,"1L",null,{role:"cassetto_fianco"}],
       (p,f)=>["Fronte/Retro cassetto",p.boxIn,f.sideH||p.sideH,2,"1L",null,{role:"cassetto_fianco",axes:{lung:"L",larg:"H",sp:"P"}}],
       (p,f)=>["Fondo cassetto",p.boxIn,(p.boxL||p.nl)-20,1,"",matById("pfl5")?matById("pfl5").label:"HDF 5mm",{role:"cassetto_fondo"}]];
@@ -10090,7 +10112,7 @@ function buildCore(cfg){
       if(sp!=null&&role!=="accessorio") o.sp=sp;
       /* la grossezza viene dal materiale del PEZZO, non da quello del ruolo:
          il controllo di coerenza non deve confrontarla con il ruolo. */
-      if(matOwn&&+matOwn.th>0&&role!=="accessorio") o.spSrc="mat";
+      if((ex.sp!=null||(matOwn&&+matOwn.th>0))&&mat&&role!=="accessorio") o.spSrc="mat";
       /* le quote a cui stanno i ripiani, dal pavimento del corpo: sono
          l'unico modo di controllare che la pila base→ripiani→cielo chiuda
          davvero l'altezza, invece di riaffermare una definizione. */
@@ -10373,8 +10395,9 @@ function buildCore(cfg){
       const dCuts=shelfRel.map(v=>v+y0-intY0).filter(v=>v>0);
       bxRole="divisorio";
       if(SL.axis==="x"){
-        for(let i=1;i<=cfg.tram;i++){ const x=tF+i*secW+(i-1)*tD, xc=x+tD/2;
-          const hs=topLineY(G,xc,0)-SL.t_vert-intY0;
+        for(let i=1;i<=cfg.tram;i++){ const x=tF+i*secW+(i-1)*tD;
+          /* D-280: în distinctă intră muchia LUNGĂ (din ea se taie panta); la cota din mijlocul grosimii piesa ieșea cu câțiva mm scurtă */
+          const xc=topLineY(G,x,0)>=topLineY(G,x+tD,0)?x:x+tD, hs=topLineY(G,xc,0)-SL.t_vert-intY0;
           add("Tramezzo",hs,intD,1,"1L",null,{cuts:dCuts,role:"divisorio",xc,bevel:{top:+SL.deg.toFixed(2)}});
           /* sus, muchia e tăiată în pantă (bevel): în 3D profilul urmează linia tavanului pe toată grosimea */
           const yL=topLineY(G,x,0)-SL.t_vert, yR=topLineY(G,x+tD,0)-SL.t_vert;
@@ -10743,10 +10766,11 @@ function buildCore(cfg){
         bx(bx1,bx1+th,yB,yB+sh,z0,z1,"m",0,0,"dbox",grp);            // fianco metallo dx
         bxRole="cassetto_fondo";
         /* fondo: profondo quanto la riga di distinta (baseL), dal retro */
-        bx(bx0,bx1,yB,yB+16,z0,z0+dPlan.baseL,"p",0,0,"dbox",grp);   // fondo in pannello
+        const tb=metalBox16(sys,t)?16:t;                             // la grossezza della riga di distinta (D-280)
+        bx(bx0,bx1,yB,yB+tb,z0,z0+dPlan.baseL,"p",0,0,"dbox",grp);   // fondo in pannello
         bxRole="cassetto_fianco";
         const bOff=sys.more?Math.max(0,Math.min(8,sh-(f.backH||dPlan.backH))):8;   // spatele nu depășește lateralul (cotele spatelui din sursă, plasarea e schematică)
-        bx(cx-dPlan.backW/2,cx+dPlan.backW/2,yB+bOff,yB+bOff+(f.backH||dPlan.backH),z0,z0+t,"p",0,0,"dbox",grp); // retro
+        bx(cx-dPlan.backW/2,cx+dPlan.backW/2,yB+bOff,yB+bOff+(f.backH||dPlan.backH),z0,z0+tb,"p",0,0,"dbox",grp); // retro
       }else{
         const bw=dPlan.boxW, sh=f.sideH||dPlan.sideH, bt=sys.bottomTh;
         const bx0=cx-bw/2, bx1=cx+bw/2;
@@ -10792,7 +10816,7 @@ function buildCore(cfg){
         /* una riga per cassetto, poi si sommano quelle con le stesse cote: con
            frontali uguali torna la riga unica di sempre, con le altezze di U.13
            ogni cassa ha la sua */
-        const rowsOf=drawRowMakers(sys);
+        const rowsOf=drawRowMakers(sys,t);
         rowsOf.forEach(mk=>{
           const acc=[];
           okG.forEach(g=>g.plan.fronts.forEach(f=>{ const r=mk(g.plan,f), q=r[3]*g.secs.length;
@@ -10841,7 +10865,7 @@ function buildCore(cfg){
       const fname=b.inner?"Frontale cassetto interno":("Frontale cassetto"+hsfx);
       plan.fronts.forEach(f=>addRow(fname,f.h,fxB-fxA,1,"2L+2C",null,{role:"cassetto_frontale"}));
       if(cfg.boxes!==0&&cfg.boxes!=="0"&&!plan.sys.none)
-        drawRowMakers(plan.sys).forEach(mk=>plan.fronts.forEach(f=>{ const r=mk(plan,f); addRow(r[0],r[1],r[2],r[3],r[4],r[5],r[6]); }));
+        drawRowMakers(plan.sys,t).forEach(mk=>plan.fronts.forEach(f=>{ const r=mk(plan,f); addRow(r[0],r[1],r[2],r[3],r[4],r[5],r[6]); }));
       plan.fronts.forEach((f,i)=>drawBoxAt({grp:`b${bi}_${i}`,cx,fxA,fxB,inner:b.inner,inset,f,plan}));
     });
     /* un frontale a vista non puo coprire un'anta (e viceversa) */
@@ -10870,8 +10894,9 @@ function buildCore(cfg){
       const trays=[]; pullSecs.forEach(si=>shelfYs(secMode(si),si).forEach((y,k)=>trays.push({si,k,y})));
       pullN=trays.length;
       if(sys.metal){
-        add("Fondo ripiano estraibile",pp.baseW,pp.baseL,pullN,"",null,{role:"cassetto_fondo"});
-        add("Retro ripiano estraibile",pp.backW,pp.backH,pullN,"1L",null,{role:"cassetto_fianco"});
+        const b16=metalBox16(sys,t);
+        add("Fondo ripiano estraibile",pp.baseW,pp.baseL,pullN,"",b16,{role:"cassetto_fondo",sp:b16?16:null});
+        add("Retro ripiano estraibile",pp.backW,pp.backH,pullN,"1L",b16,{role:"cassetto_fianco",sp:b16?16:null});
       }else{
         add("Fianco ripiano estraibile",pp.boxL||pp.nl,pp.sideH,2*pullN,"1L",null,{role:"cassetto_fianco"});
         add("Fronte/Retro ripiano estraibile",pp.boxIn,pp.sideH,2*pullN,"1L",null,{role:"cassetto_fianco",axes:{lung:"L",larg:"H",sp:"P"}});
@@ -10887,10 +10912,11 @@ function buildCore(cfg){
           bx(bx0-th,bx0,yB,yB+sh,z0,z1,"m",0,0,"dbox",grp);
           bx(bx1,bx1+th,yB,yB+sh,z0,z1,"m",0,0,"dbox",grp);
           bxRole="cassetto_fondo";
-          bx(bx0,bx1,yB,yB+16,z0,z0+pp.baseL,"p",0,0,"dbox",grp);
+          const tb=metalBox16(sys,t)?16:t;
+          bx(bx0,bx1,yB,yB+tb,z0,z0+pp.baseL,"p",0,0,"dbox",grp);
           bxRole="cassetto_fianco";
           const bOff=sys.more?Math.max(0,Math.min(8,sh-pp.backH)):8;
-          bx(cx-pp.backW/2,cx+pp.backW/2,yB+bOff,yB+bOff+pp.backH,z0,z0+t,"p",0,0,"dbox",grp);
+          bx(cx-pp.backW/2,cx+pp.backW/2,yB+bOff,yB+bOff+pp.backH,z0,z0+tb,"p",0,0,"dbox",grp);
         }else{
           const bw=pp.boxW, sh=pp.sideH, bt=sys.bottomTh, bx0=cx-bw/2, bx1=cx+bw/2;
           bxRole="cassetto_fianco";
@@ -12123,6 +12149,8 @@ function buildModuleCore(cfg){
   }
   if(cfg.type==="letto"){
     const L=cfg.L,H=cfg.H,P=cfg.P,t=structTh(cfg), sh=300, sy=150;
+    /* D-280: tăbliile sunt din placa frontului: dacă are altă grosime decât corpul, sponzile și fundul se scurtează cu grosimea EI */
+    const mFr=matById(cfg.matFront), tH=mFr&&+mFr.th>0?+mFr.th:t;
     const pieces=[],boxes=[];
     const add=(el,lu,la,pz,bo,mat,role)=>{ if(!(pz>0&&lu>0&&la>0)) return;
       if(bo&&!mat&&!takesEdge(cfg,el,role)) bo="";          // materiale che non si borda
@@ -12150,11 +12178,11 @@ function buildModuleCore(cfg){
        (somiera, dacă nu o știe, e estimată din model); forța pistoanelor se calculează din ele (ebanist-lift.js). */
     if(stor==="lift"){
       if(dayB) throw new Error("Pat: daybed-ul nu se combină cu ladă ridicabilă");
-      const panelKind=cfg.bedFrame==="panel", hf=70, yb=50, topY=sy+sh, rimY=panelKind?topY-t-hf:topY-hf, zf0=t+3, zf1=P-t-3, hingeZ=t+1.5;
+      const panelKind=cfg.bedFrame==="panel", hf=70, yb=50, topY=sy+sh, rimY=panelKind?topY-t-hf:topY-hf, zf0=tH+3, zf1=P-tH-3, hingeZ=tH+1.5;
       if(rimY-yb-t<150) throw new Error("Pat: ladă prea joasă ("+Math.round(rimY-yb-t)+" mm): panoul de "+t+" mm ocupă prea mult");
-      add("Parete cassone letto",P-2*t,rimY-yb,2,"1L",null,"fianco");
-      add("Fondo cassone letto",L-2*t,P-2*t,1,"",null,"base");
-      const doW=68, NDO=bedSlatN(P,t), dTop=topY-20;
+      add("Parete cassone letto",P-2*tH,rimY-yb,2,"1L",null,"fianco");
+      add("Fondo cassone letto",L-2*t,P-2*tH,1,"",null,"base");
+      const doW=68, NDO=bedSlatN(P,tH), dTop=topY-20;
       if(panelKind){
         add("Pannello rete",L,zf1-zf0,1,"2L+2C",null,"somiera_pan");
         add("Longherone rete",zf1-zf0,hf,2,"1L",null,"somiera_lat");
@@ -12166,10 +12194,10 @@ function buildModuleCore(cfg){
         add("Doga faggio 68mm",L-2*t-10,doW,NDO,"","Accessorio — doga faggio curvata 68mm","accessorio");
       }
       let pk=0; const B=(o,role,sub)=>{ o.kind="p"; o.role=role; o.pk=++pk; if(sub) o.sub=sub; boxes.push(o); return o; };
-      B({x0:0,x1:L,y0:0,y1:H,z0:0,z1:t},"frontale","testiera");
-      B({x0:0,x1:L,y0:0,y1:fh,z0:P-t,z1:P},"frontale","pediera");
-      const wl=B({x0:0,x1:t,y0:yb,y1:rimY,z0:t,z1:P-t},"fianco"), wr=B({x0:L-t,x1:L,y0:yb,y1:rimY,z0:t,z1:P-t},"fianco");
-      B({x0:t,x1:L-t,y0:yb,y1:yb+t,z0:t,z1:P-t},"base");
+      B({x0:0,x1:L,y0:0,y1:H,z0:0,z1:tH},"frontale","testiera");
+      B({x0:0,x1:L,y0:0,y1:fh,z0:P-tH,z1:P},"frontale","pediera");
+      const wl=B({x0:0,x1:t,y0:yb,y1:rimY,z0:tH,z1:P-tH},"fianco"), wr=B({x0:L-t,x1:L,y0:yb,y1:rimY,z0:tH,z1:P-tH},"fianco");
+      B({x0:t,x1:L-t,y0:yb,y1:yb+t,z0:tH,z1:P-tH},"base");
       const frame=[];
       if(panelKind){
         frame.push(B({x0:0,x1:L,y0:topY-t,y1:topY,z0:zf0,z1:zf1},"somiera_pan"));
@@ -12179,7 +12207,7 @@ function buildModuleCore(cfg){
         frame.push(B({x0:0,x1:t,y0:rimY,y1:topY,z0:zf0,z1:zf1},"somiera_lat"), B({x0:L-t,x1:L,y0:rimY,y1:topY,z0:zf0,z1:zf1},"somiera_lat"));
         frame.push(B({x0:t,x1:L-t,y0:rimY,y1:topY,z0:zf0,z1:zf0+t},"somiera_cap"), B({x0:t,x1:L-t,y0:rimY,y1:topY,z0:zf1-t,z1:zf1},"somiera_cap"));
         frame.push(B({x0:L/2-t/2,x1:L/2+t/2,y0:dTop-70,y1:dTop,z0:zf0+t,z1:zf1-t},"traversa"));
-        const doA=t+40, doB2=P-t-40-doW, doStep=(doB2-doA)/(NDO-1);
+        const doA=tH+40, doB2=P-tH-40-doW, doStep=(doB2-doA)/(NDO-1);
         for(let i=0;i<NDO;i++){ const z=doA+i*doStep; frame.push(B({x0:t+5,x1:L-t-5,y0:dTop,y1:topY,z0:z,z1:z+doW},"doga")); }
       }
       /* greutatea somierei: introdusă de meseriaș, altfel estimată din volumul pieselor (plăci 650 kg/m³, doage și traverse 700) */
@@ -12200,23 +12228,23 @@ function buildModuleCore(cfg){
     }
     const yb0=s=>drSides.includes(s)?Hd:sy;      // fața de jos a sponzii de pe latura s
     const nUp=drSides.filter(s=>!(dayB&&s===1)).length, nNorm=[0,1].filter(s=>!drSides.includes(s)&&!(dayB&&s===1)).length;
-    add("Sponda laterale",P-2*t,sh,nNorm,"1L",null,"fianco");
-    add("Sponda laterale sopra i cassetti",P-2*t,sy+sh-Hd,nUp,"1L",null,"fianco");
-    if(dayB) add("Spalliera daybed",P-2*t,H-yb0(1),1,"1L",null,"fianco");
-    add("Traversa centrale",P-2*t,120,1,"",null,"traversa");
-    add("Doga faggio 68mm",L-2*t-10,68,bedSlatN(P,t),"","Accessorio — doga faggio curvata 68mm","accessorio");
+    add("Sponda laterale",P-2*tH,sh,nNorm,"1L",null,"fianco");
+    add("Sponda laterale sopra i cassetti",P-2*tH,sy+sh-Hd,nUp,"1L",null,"fianco");
+    if(dayB) add("Spalliera daybed",P-2*tH,H-yb0(1),1,"1L",null,"fianco");
+    add("Traversa centrale",P-2*tH,120,1,"",null,"traversa");
+    add("Doga faggio 68mm",L-2*t-10,68,bedSlatN(P,tH),"","Accessorio — doga faggio curvata 68mm","accessorio");
     /* Come in distinta: la traversa centrale e alta 120 e grossa quanto il
        pannello, e sta SOTTO le doghe — prima era disegnata alta quanto la
        sponda e le doghe ci passavano attraverso. */
     let pk=0; const B=(o,role,sub)=>{ o.kind="p"; o.role=role; o.pk=++pk; if(sub) o.sub=sub; boxes.push(o); };
-    B({x0:0,x1:L,y0:0,y1:H,z0:0,z1:t},"frontale","testiera");
-    B({x0:0,x1:L,y0:0,y1:fh,z0:P-t,z1:P},"frontale","pediera");
-    B({x0:0,x1:t,y0:drSides.includes(0)?Hd:sy,y1:sy+sh,z0:t,z1:P-t},"fianco");
-    B({x0:L-t,x1:L,y0:drSides.includes(1)?Hd:sy,y1:dayB?H:sy+sh,z0:t,z1:P-t},"fianco");
+    B({x0:0,x1:L,y0:0,y1:H,z0:0,z1:tH},"frontale","testiera");
+    B({x0:0,x1:L,y0:0,y1:fh,z0:P-tH,z1:P},"frontale","pediera");
+    B({x0:0,x1:t,y0:drSides.includes(0)?Hd:sy,y1:sy+sh,z0:tH,z1:P-tH},"fianco");
+    B({x0:L-t,x1:L,y0:drSides.includes(1)?Hd:sy,y1:dayB?H:sy+sh,z0:tH,z1:P-tH},"fianco");
     const dTop=sy+sh-20;                          // faccia sotto delle doghe
-    B({x0:L/2-t/2,x1:L/2+t/2,y0:dTop-120,y1:dTop,z0:t,z1:P-t},"traversa");
+    B({x0:L/2-t/2,x1:L/2+t/2,y0:dTop-120,y1:dTop,z0:tH,z1:P-tH},"traversa");
     /* 14 doghe come in distinta; l'ultima deve CHIUDERE a 40mm dalla pediera, non sporgere */
-    const doW=68, NDO=bedSlatN(P,t), doA=t+40, doB=P-t-40-doW, doStep=NDO>1?(doB-doA)/(NDO-1):0;
+    const doW=68, NDO=bedSlatN(P,tH), doA=tH+40, doB=P-tH-40-doW, doStep=NDO>1?(doB-doA)/(NDO-1):0;
     for(let i=0;i<NDO;i++){ const z=doA+i*doStep;
       B({x0:t+5,x1:L-t-5,y0:dTop,y1:sy+sh,z0:z,z1:z+doW},"doga"); }
     /* SCATOLE SOTTO IL LETTO (D-120): scatole basse su rotelle, si estraggono di lato, sotto la sponda. Fondo pieno (t) con i
@@ -12226,7 +12254,7 @@ function buildModuleCore(cfg){
       const N=Math.max(1,Math.min(3,cfg.bedBoxN|0||2)), sides=bb==="both"?[0,1]:[bb==="sx"?0:1], inL=L-2*t;
       const yb=BED_CASTOR_H, hb=sy-15-yb, hs=hb-t;
       const D=bb==="both"?Math.floor(inL/2)-30:Math.min(inL-60,1000);
-      const zA=t+20, zB=P-t-20, Lb=(zB-zA-(N-1)*20)/N;
+      const zA=tH+20, zB=P-tH-20, Lb=(zB-zA-(N-1)*20)/N;
       if(hs<40) throw new Error("Pat: cu un panou de "+t+" mm rămân doar "+Math.round(hs)+" mm pentru pereții cutiilor de sub pat");
       if(D<250) throw new Error("Pat: cutiile de sub pat ar fi mai puțin adânci de 250 mm");
       if(Lb<300) throw new Error("Pat: "+N+" cutii pe o latură ar fi mai scurte de 300 mm (sunt "+Math.round(Lb)+" mm)");
@@ -12249,7 +12277,7 @@ function buildModuleCore(cfg){
     }
     if(stor==="drawers"&&drSides.length){
       const N=Math.max(1,Math.min(3,cfg.bedBoxN|0||2)), inL=L-2*t, both=drSides.length===2;
-      const Dd=Math.min(650,both?Math.floor(inL/2)-20:inL-100), zA=t+20, zB=P-t-20, Wb=Math.floor((zB-zA-(N-1)*20)/N);
+      const Dd=Math.min(650,both?Math.floor(inL/2)-20:inL-100), zA=tH+20, zB=P-tH-20, Wb=Math.floor((zB-zA-(N-1)*20)/N);
       if(Dd<250) throw new Error("Pat: sertarele laterale ar fi mai puțin adânci de 250 mm");
       if(Wb<300) throw new Error("Pat: "+N+" sertare pe o latură ar fi mai înguste de 300 mm (sunt "+Wb+" mm)");
       if(Wb>1200) throw new Error("Pat: "+N+" sertar"+(N>1?"e":"")+" pe o latură ar fi mai larg de 1200 mm ("+Wb+" mm): alege mai multe sertare");
@@ -13632,14 +13660,18 @@ function partSheetSvg(M,pc,face,no,tot,size){
   try{ const lq=p&&atLabelQr(p), ri=p?p.pieces.indexOf(row):-1; const pz=+row.pz||1;
     let cp=0; if(lq&&ri>=0&&pz>1){ const all=atSnapParts(p).all.get(row)||[]; for(let k=1;k<=pz&&!cp;k++){ const q=EBAtelier.pieceOfCopy(all,k,pz); if(q&&String(q.pk)===String(pc.pk)) cp=k; } }
     const sv=lq&&ri>=0?lq(ri,cp):null; if(sv) qr={svg:sv,code:"r"+(ri+1)+(cp?` (${cp}/${pz})`:"")}; }catch(e){}
+  /* D-280: foaia unei piese tăiate în bucăți sau a ușii cu ramă montate arată piesa întreagă; codul e al bucăților (pe etichete), aici nu se pune */
+  const whole=(row.seg&&row.seg.n>1)||(pc.sub==="door"&&/^Montante anta (vetro|shaker)/.test(String(row.elemento||"")));
+  if(whole) qr=null;
   /* fără comandă Atelier: codul piesei (5.85.0), din piesa fizică de pe care s-a deschis foaia */
-  if(!qr&&window.EBPieceCode&&window.EBQR&&pc.pk!=="qr"){ try{ const e=EBPieceCode.encode(row,pc,{project:p&&p.name,n:m.n,rev:pvTail(p,row,pc)}); qr={svg:EBQR.svg(e.url,{border:1,level:"L"}),code:"QR"}; }catch(e2){} }
+  if(!qr&&!whole&&window.EBPieceCode&&window.EBQR&&pc.pk!=="qr"){ try{ const e=EBPieceCode.encode(row,pc,{project:p&&p.name,n:m.n,rev:pvTail(p,row,pc)}); qr={svg:EBQR.svg(e.url,{border:1,level:"L"}),code:"QR"}; }catch(e2){} }
   /* piesă tăiată în bucăți în distinta (ex. spatele peste lățimea plăcii): foaia desenează piesa întreagă și arată tăieturile și mărimile bucăților */
   let segs=null;
   try{ if(row.seg&&row.seg.n>1&&p){
     const sib=p.pieces.filter(r=>r.modulo===row.modulo&&r.role===row.role&&r.seg&&r.seg.n===row.seg.n&&String(r.elemento).replace(/\s*\(\d+\/\d+\)\s*$/,"")===String(row.elemento).replace(/\s*\(\d+\/\d+\)\s*$/,"")).sort((a,b)=>a.seg.i-b.seg.i);
     if(sib.length===row.seg.n){ const SL=sib.map(r=>+r.lung), SW=sib.map(r=>+r.larg), sum=a=>a.reduce((x,y)=>x+y,0);
-      if(Math.abs(sum(SL)-pc.length)<=1.5) segs={axis:"L",sizes:SL}; else if(Math.abs(sum(SW)-pc.width)<=1.5) segs={axis:"W",sizes:SW}; } } }catch(e){}
+      if(Math.abs(sum(SL)-pc.length)<=1.5) segs={axis:"L",sizes:SL}; else if(Math.abs(sum(SW)-pc.width)<=1.5) segs={axis:"W",sizes:SW};
+      if(segs&&segs.axis==="W"&&pc.axes&&pc.axes.flipY) segs.sizes=segs.sizes.slice().reverse(); } } }catch(e){}
   return EBSheet.partSheetSVG(pc,{face,size:size||"A4",tr:t,opName,segs,sheetNo:no||1,sheetTot:tot||1,qr,meta:{
     company:prCoName()||"",logo:prLogoSrc(),project:p?p.name:"",client:p&&p.client||"",name:partName(M,pc),n:m.n,
     material:row.materiale||row.mat||"",qty:row.pz,edge:row.bordo,date:new Date().toISOString().slice(0,10),ver:APP_VER}});
@@ -13696,7 +13728,7 @@ function openPartFromRow(cfgKey,x){
     const built=buildModule(cfg);
     let G=null; try{ G=deriveCarcass(carcassParams(cfg,{})); }catch(e){}
     const ops=generateOperations({boxes:built.boxes,cfg,G});
-    const meta={}; ops.pieces.forEach((q,i)=>{ const m=matchOpsRow(q,built.pieces); meta[String(q.pk)]={n:q.n||i+1,row:m?m.row:null,exact:m?m.exact:false}; });
+    const meta={}; matchOpsRows(ops.pieces,built.pieces).forEach((m,i)=>{ const q=ops.pieces[i]; meta[String(q.pk)]={n:q.n||i+1,row:m?m.row:null,exact:m?m.exact:false}; });
     const M={cfg,rows:built.pieces,ops,meta};
     const a=[x.lung,x.larg].sort((u,v)=>v-u);
     const hit=ops.pieces.find(q=>{ const r=meta[String(q.pk)].row; if(!r) return false;
@@ -15952,6 +15984,13 @@ function prTrace(p){
 
 /* Ricalcola i corpi di un progetto col motore corrente SENZA toccare niente.
    Torna le righe cambiate: vecchia contro nuova, solo quelle diverse. */
+/* D-280: fondo e retro del cassetto metallico (16 mm), pannello della scrivania e traverse del tavolo cambiano materiale con le stesse
+   cote: per loro conta anche la grossezza. `o` = riga salvata (il materiale puo essere scelto a mano), `n` = riga ricalcolata. */
+function thDiff(o,n,cfg){ if(!o||!n||!/^(cassetto_(fondo|fianco)|schienale|traversa)$/.test(n.role||"")) return 0;
+  const flat=/^(Pannello posteriore|Traversa (telaio|centrale))/.test(n.elemento||"");
+  if(!flat&&!(n.spSrc==="mat"&&/^cassetto_/.test(n.role))) return 0;
+  const om=matByLabel(o.materiale), nm=flat?matById(matForRole(cfg,n.role,n.elemento)):null, a=om&&+om.th>0?+om.th:+o.sp, b=flat?+(nm||{}).th:+n.sp;
+  return a>0&&b>0&&Math.abs(a-b)>0.05?[a,b]:0; }
 function geomDiff(p){
   const out=[], cfgs=(p&&p.configs)||{};
   for(const name of Object.keys(cfgs)){
@@ -15971,7 +16010,7 @@ function geomDiff(p){
     const oKey=x=>(x.modulo&&/ [AB]$/.test(x.modulo)?x.modulo.slice(-1)+"·":"")+x.elemento;
     const group=(arr,kf)=>{ const m=new Map(); for(const x of arr){ const k=kf(x); if(!m.has(k)) m.set(k,[]); m.get(k).push(x); } return m; };
     const oldBy=group(old,oKey), newBy=group(gen.pieces,key);
-    const same=(o,n)=>o.lung===n.lung&&o.larg===n.larg&&o.pz===n.pz;
+    const same=(o,n)=>o.lung===n.lung&&o.larg===n.larg&&o.pz===n.pz&&!thDiff(o,n,cfgs[name]);
     for(const [k,ns] of newBy){
       const os=(oldBy.get(k)||[]).slice(), rest=[];
       for(const n of ns){ const i=os.findIndex(o=>same(o,n)); if(i>=0) os.splice(i,1); else rest.push(n); }
@@ -15979,7 +16018,8 @@ function geomDiff(p){
         if(!os.length){ out.push({modulo:name,elemento:k,vecchio:null,nuovo:n}); continue; }
         let bi=0, bd=Infinity;
         os.forEach((o,i)=>{ const d=Math.abs(o.lung-n.lung)+Math.abs(o.larg-n.larg); if(d<bd){ bd=d; bi=i; } });
-        out.push({modulo:name,elemento:k,vecchio:os.splice(bi,1)[0],nuovo:n});
+        const o1=os.splice(bi,1)[0];
+        out.push({modulo:name,elemento:k,vecchio:o1,nuovo:n,th:thDiff(o1,n,cfgs[name])});
       }
       for(const o of os) out.push({modulo:name,elemento:k,vecchio:o,nuovo:null});
     }
@@ -15988,7 +16028,7 @@ function geomDiff(p){
   return out;
 }
 
-const geomFmt=x=>x?`${x.lung}×${x.larg} ×${x.pz}`:"—";
+const geomFmt=(x,th)=>x?`${x.lung}×${x.larg}${th?`×${th}`:""} ×${x.pz}`:"—";
 
 /* Lo schermo della differenza. Nessun bottone «aggiorna tutto e fidati»:
    si vede riga per riga cosa cambia, e si conferma. */
@@ -16003,8 +16043,8 @@ function geomDiffSheet(){
     body.innerHTML=`<table class="gv"><tr><th>${esc(t("fElement"))}</th>
         <th>${esc(t("gvOld"))}</th><th>${esc(t("gvNew"))}</th></tr>`+
       rows.map(r=>`<tr><td>${esc(r.modulo)} · ${esc(elName(r.elemento))}</td>
-        <td class="n">${r.err?"—":esc(geomFmt(r.vecchio))}</td>
-        <td class="n${r.err?"":" gv-new"}">${r.err?esc(r.err):esc(geomFmt(r.nuovo))}</td></tr>`).join("")+
+        <td class="n">${r.err?"—":esc(geomFmt(r.vecchio,r.th&&r.th[0]))}</td>
+        <td class="n${r.err?"":" gv-new"}">${r.err?esc(r.err):esc(geomFmt(r.nuovo,r.th&&r.th[1]))}</td></tr>`).join("")+
       `</table><p class="vsub" style="margin-top:10px">${esc(t("gvWarn"))}</p>`;
     $("geomApply").hidden=false;
   }
@@ -17471,7 +17511,7 @@ function isoStep(cfg,hiTags,showTags){
 function hingeInfo(x){
   const el=(x.elemento||"").toLowerCase();
   if(!/^anta/.test(el)||el.indexOf("scorrevole")>=0||el.indexOf("basculante")>=0||el.indexOf("a scomparsa")>=0) return null;
-  const h=Math.max(x.lung,x.larg);
+  const h=typeof doorHW==="function"?doorHW(x).h:Math.max(x.lung,x.larg);
   const n=typeof hingeCountItem==="function"?hingeCountItem(x,h):hingeCount(h);
   return {n,h,pos:hingePositions(h,n)};
 }
@@ -17600,9 +17640,9 @@ function assemblySteps(modName,hw,cfg,items){
     const doorPieces=(items||[]).filter(x=>/^anta(?! scorrevole| basculante| a scomparsa)/i.test(x.elemento)||/^montante anta/i.test(x.elemento));
     const anta=doorPieces[0];
     if(anta){
-      const dh=Math.max(anta.lung,anta.larg);
+      const dh=doorHW(anta).h;
       const nDoors=Math.max(1,(items||[]).filter(x=>/^anta(?! scorrevole| basculante| a scomparsa)/i.test(x.elemento)).reduce((s,x)=>s+x.pz,0)||Math.round(((items||[]).find(x=>/^vetro anta/i.test(x.elemento))||{pz:1}).pz));
-      const nH=typeof hingeCountFor==="function"?hingeCountFor(cfg,dh,Math.min(anta.lung,anta.larg)):hingeCount(dh);
+      const nH=typeof hingeCountFor==="function"?hingeCountFor(cfg,dh,doorHW(anta).w):hingeCount(dh);
       add(t("mHingeAt").replace("{h}",dh).replace("{list}",hingePositions(dh,nH).join(" · ")+" mm"));
     } }
   if(hw.hwBin>0) add(t("mSliding").replace("{p}",P("bin","hwBin")),{hi:["anta"],show:[...CARC,"tram","zocc","rip"]});
@@ -17640,7 +17680,7 @@ function mModel(p,name){
   try{ if(typeof generateOperations==="function") ops=generateOperations({boxes:built.boxes,cfg,G}); }catch(e){}
   const rows=p.pieces.filter(x=>x.gen===name||x.modulo===name||x.modulo===name+" A"||x.modulo===name+" B");
   const meta={};
-  if(ops) ops.pieces.forEach(pc=>{ const m=matchOpsRow(pc,rows.length?rows:built.pieces); meta[pc.pk]={row:m?m.row:null,exact:!!(m&&m.exact)}; });
+  if(ops) matchOpsRows(ops.pieces,rows.length?rows:built.pieces).forEach((m,i)=>{ const pc=ops.pieces[i]; meta[pc.pk]={row:m?m.row:null,exact:!!(m&&m.exact)}; });
   return {cfg,built,G,ops,rows,meta};
 }
 /* le foto: GL se c'e (vera, con i numeri dei pezzi), altrimenti il disegno SVG */
@@ -18800,7 +18840,7 @@ $("btnLabels").addEventListener("click",()=>{
     const gk=(gm.get(p.pieces[x._ri])||[])[x.nOf-1];
     const dec=matDecorByLabel(x.materiale);
     const matShort=(matLabelUI(x.materiale||"").replace(/Truciolare Bilaminato/i,"PAL")+(dec?" · "+dec:"")).slice(0,38);
-    const qOrd=lq&&lq(x._ri,x.nOf);
+    const qOrd=lq&&!atCross(parts,p.pieces[x._ri])&&lq(x._ri,x.nOf);
     const pcq=!qOrd&&pq?pq(p.pieces[x._ri],x):null;   // codul piesei: mărimea urmează numărul de module (0,28 mm pe modul, 16–22 mm)
     const qr=qOrd||(pcq&&pcq.svg)||lblQrLocal(p,x,i,N);   // QR din Atelier dacă există comandă, apoi codul piesei, apoi textul scurt
     const qmm=pcq?pcq.mm:16;
@@ -18938,7 +18978,7 @@ function cncCollect(){
   list.forEach(([k,cfg])=>{
     let built,ops,G=null;
     try{ built=buildModule(cfg); try{ G=deriveCarcass(carcassParams(cfg,{})); }catch(e){} ops=generateOperations({boxes:built.boxes,cfg,G}); }catch(e){ return; }
-    const meta={}; ops.pieces.forEach((q,i)=>{ const m=matchOpsRow(q,built.pieces); meta[String(q.pk)]={n:q.n||i+1,row:m?m.row:null,exact:m?m.exact:false}; });
+    const meta={}; matchOpsRows(ops.pieces,built.pieces).forEach((m,i)=>{ const q=ops.pieces[i]; meta[String(q.pk)]={n:q.n||i+1,row:m?m.row:null,exact:m?m.exact:false}; });
     const M={cfg,rows:built.pieces,ops,meta};
     ops.pieces.forEach(pc=>{
       const w=EBCncWrite.toCix(pc), drills=pc.operations.filter(o=>o.type==="drill"&&o.face===5).length, row=(meta[String(pc.pk)]||{}).row||{};
@@ -19891,7 +19931,7 @@ function computeHardware(p,S,byModule){
     /* push: sertarele cu dispozitiv ales pe corp (hwSel.pushd) se numără separat; ușile cu hwSel.push după numărul din sursă (Salice: 2 peste 1600 mm) */
     const grip=(m2,n2,kd)=>{ const cr=cfgByMod(m2); if(!gola&&!(cr&&cr.handles==="raza")){
       if(push&&kd==="d"&&window.EBOpen&&cr&&cr.hwSel&&cr.hwSel.pushd){ bump(m2,"hwPushD",n2); pushdN[m2]=(pushdN[m2]||0)+n2; }
-      else bump(m2,push?"hwPush":"hwMan",(push&&kd!=="d"&&window.EBOpen&&cr&&cr.hwSel&&cr.hwSel.push)?n2*EBOpen.doorQty(EBOpen.get(cr.hwSel.push),Math.max(x.lung,x.larg)):n2); } };
+      else bump(m2,push?"hwPush":"hwMan",(push&&kd!=="d"&&window.EBOpen&&cr&&cr.hwSel&&cr.hwSel.push)?n2*EBOpen.doorQty(EBOpen.get(cr.hwSel.push),doorHW(x).h):n2); } };
     if(el.startsWith("sistema anta pieghevole")){ bump(mod,"hwFold",x.pz); }
     else if(el.startsWith("sistema ante scorrevoli")){
       const sl=x.slide||{}; (sl.bom||[]).forEach(b=>bumpSl(mod,b.id,b.qty));
@@ -19907,7 +19947,7 @@ function computeHardware(p,S,byModule){
     else if(el.startsWith("anta pieghevole")){
       /* între foile unui pachet: (foi − 1) balamale pe înălțime; un mâner pe pachet, pe foaia liberă */
       const cWg=cfgByMod(mod), packs=foldSys[mod]||0, joints=(packs>0&&!(cWg&&slideDoorSys(cWg)&&slideDoorSys(cWg).kind==="wing"))?x.pz-packs:0;   // wing: balamalele dintre foi sunt ale sistemului
-      if(joints>0) bump(mod,"hwCern",joints*hingeCountFor(cfgOf(x),Math.max(x.lung,x.larg),Math.min(x.lung,x.larg)));
+      if(joints>0) bump(mod,"hwCern",joints*hingeCountFor(cfgOf(x),doorHW(x).h,doorHW(x).w));
       grip(mod,packs||x.pz); }
     else if(el.startsWith("profilo anticurvatura")){ bump(mod,"hwAW",x.pz); }
     else if(el.startsWith("striscia led")){ ledLen[mod]=(ledLen[mod]||0)+x.lung*x.pz; }
@@ -19917,8 +19957,8 @@ function computeHardware(p,S,byModule){
     else if(el.includes("anta scorrevole")){ const cSl=cfgOf(x); if(!(cSl&&slideDoorSys(cSl))) binMods.add(mod); }   // cu sistem din catalog: nicio «șină generică»
     else if(el.startsWith("anta")){
       /* ușă trapezoidală (D-86, pasul 2): balamalele se numără pe înălțimea muchiei mai scunde, ca în fișa piesei */
-      const hgt=(x.poly&&x.poly.length===4)?Math.min(x.poly[1][0],x.poly[2][0]):Math.max(x.lung,x.larg);
-      bump(mod,"hwCern",x.pz*hingeCountFor(cfgOf(x),hgt,Math.min(x.lung,x.larg)));
+      const {h:hgt,w:wd}=doorHW(x);
+      bump(mod,"hwCern",x.pz*hingeCountFor(cfgOf(x),hgt,wd));
       grip(mod,x.pz); }
     else if(/^montante anta (vetro|shaker)/.test(el)){ const hgt=x.lung, nA=x.pz/2;
       bump(mod,"hwCern",nA*hingeCountFor(cfgOf(x),hgt,Math.min(x.lung,x.larg)));
@@ -22568,13 +22608,17 @@ function atSnapParts(p){
       if(!c){
         const cfg=p.configs[key], built=buildModule(cfg);
         let G=null; try{ G=deriveCarcass(carcassParams(cfg,{})); }catch(e){}
-        const ops=generateOperations({boxes:built.boxes,cfg,G}), rows={};
-        ops.pieces.forEach(q=>{ const m=matchOpsRow(q,built.pieces); rows[String(q.pk)]=m?m.row:null; });
-        c=byCfg[key]={ops,rows};
+        const ops=generateOperations({boxes:built.boxes,cfg,G});
+        /* D-280: rândurile tăiate în bucăți și montanții ușilor cu ramă primesc bucata lor, nu piesa întreagă;
+           o piesă pe care niciun rând n-o are la cotele ei nu se dă altui rând (înainte: primul rând cu același rol) */
+        const cut=EBPartCut.pairs(built.pieces,ops.pieces);
+        const mt=matchOpsRows(ops.pieces,built.pieces);
+        const list=ops.pieces.map((q,i)=>{ const m=cut.taken[q.pk]?null:mt[i]; return [m&&m.exact&&!m.row.seg?m.row:null,q]; }).concat(cut.pairs).filter(z=>z[0]&&z[1]);
+        c=byCfg[key]={list};
       }
       const a=[x.lung,x.larg].sort((u,v)=>v-u);
-      const all=c.ops.pieces.filter(q=>{ const r=c.rows[String(q.pk)]; if(!r) return false;
-        const b=[+r.lung,+r.larg].sort((u,v)=>v-u); return r.role===(x.role||r.role)&&r.elemento===x.elemento&&Math.abs(a[0]-b[0])<1.5&&Math.abs(a[1]-b[1])<1.5; });
+      const all=c.list.filter(([r])=>{
+        const b=[+r.lung,+r.larg].sort((u,v)=>v-u); return r.role===(x.role||r.role)&&r.elemento===x.elemento&&Math.abs(a[0]-b[0])<1.5&&Math.abs(a[1]-b[1])<1.5; }).map(z=>z[1]);
       if(all.length){ map.set(x,all[0]); map.all.set(x,all);
         const g=[key,x.elemento,x.role,a.map(v=>Math.round(v*10))].join("|"); (sib[g]=sib[g]||[]).push(x); }
     }catch(e){ console.warn(e); }
@@ -22930,8 +22974,11 @@ function atJobMapSet(pid,v){ const m=atJobMap(); if(v) m[pid]=v; else delete m[p
 function atSnapOf(p,parts){
   return EBAtelier.buildSnapshot(p,{appVer:APP_VER,
     material:x=>x.materiale||"", decor:x=>matDecorByLabel(x.materiale)||"",
-    note:x=>scList(x).length?scTxt(x):"", part:x=>parts.get(x)||null, parts:x=>atVariants(parts,x)});
+    note:x=>scList(x).length?scTxt(x):"",
+    /* D-280: bucata cu găuri pe tăietură nu intră în fișa comenzii (schema serverului n-are loc să spună că lipsesc): eticheta ei ia codul piesei */
+    part:x=>atCross(parts,x)?null:parts.get(x)||null, parts:x=>atCross(parts,x)?[]:atVariants(parts,x)});
 }
+function atCross(parts,x){ return ((parts.all&&parts.all.get(x))||[]).some(q=>q.cross); }
 /* D-279: felurile de piese ale unui rând (laterala stângă și cea dreaptă, Base și Cielo, uși): [{pc,copies}]; un singur element = toate la fel */
 function atVariants(parts,x){ return EBAtelier.variants((parts.all&&parts.all.get(x))||[],+x.pz||1,q=>EBPartRev.sigPart(q,x)); }
 /* D-278: comanda mai e aceeași cu proiectul? Se compară TOT ce arată eticheta (cote, material, cant, găuri), nu numai cotele:
@@ -24993,7 +25040,7 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.186.0"; /* APP_VER-MARKER */
+const APP_VER="5.187.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra

@@ -18,7 +18,7 @@
   var num = function (s, lo, hi, def) { var v = parseFloat(s); return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : def; };
 
   function opsOf(pc) {
-    var notes = [], idx = {}, groups = {}, order = [], omitted = 0;
+    var notes = [], idx = {}, groups = {}, order = [], omitted = (pc && pc.cross) || 0;   /* D-280: găurile pe tăietură, declarate ca lipsă */
     function nid(n) { n = String(n || "").slice(0, 40); if (!n) return ""; if (idx[n] == null) { idx[n] = notes.length; notes.push(n); } return idx[n]; }
     function add(head, pos) { if (!groups[head]) { groups[head] = []; order.push(head); } groups[head].push(pos); }
     ((pc && pc.operations) || []).forEach(function (o) {

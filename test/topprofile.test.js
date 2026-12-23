@@ -237,8 +237,9 @@ describe("Poziția despărțitorului emisă la 0,1 mm nu strică închiderea (fu
     const g = Object.assign({}, F, { topProfile: { axis: "x", h0: 1679, h1: 1500 } });
     const r = build(g);
     assert.equal(J(Array.from(r.closure(null)).filter(x => x && x.delta !== 0)), "[]", "pe pantă lină corpul se închide");
-    const bad = r.pieces.map(p => /Tramezzo/.test(p.elemento) ? Object.assign({}, p, { lung: p.lung + 0.6 }) : p);
-    assert.ok(Array.from(r.closure(bad)).some(x => /^despartitor@/.test(x.chain) && x.delta !== 0), "+0,6 mm trebuie prins");
+    /* rândul e rotunjit la întreg (±0,5), deci abaterea se vede în sensul rotunjirii: ±0,6 se încearcă în ambele sensuri */
+    const caught = d => Array.from(r.closure(r.pieces.map(p => /Tramezzo/.test(p.elemento) ? Object.assign({}, p, { lung: p.lung + d }) : p))).some(x => /^despartitor@/.test(x.chain) && x.delta !== 0);
+    assert.ok(caught(0.6) || caught(-0.6), "±0,6 mm trebuie prins"); assert.ok(caught(1.1) && caught(-1.1), "1,1 mm e prins în orice sens");
   });
 });
 

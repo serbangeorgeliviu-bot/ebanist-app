@@ -183,8 +183,9 @@ describe("Lățime minimă: spatele Vionaro cere 148 / 120 mm", () => {
 });
 
 describe("Avertismente de grosime: datele GRASS sunt pentru PAL de 16 mm", () => {
-  test("pe 19 mm: wDrawMoreTh, dar planul rămâne în picioare", () => {
-    const p = mk("gr_nps", 19).b.draw; assert.ok(p.ok); assert.ok(p.warn.some(w => w.k === "wDrawMoreTh" && w.ref === 16 && w.t === 19));
+  test("corp pe 19 mm: fundul și spatele sunt din PAL de 16 în distinctă (D-280), deci fără avertisment", () => {
+    const B = mk("gr_nps", 19).b, p = B.draw; assert.ok(p.ok); assert.ok(!p.warn.some(w => w.k === "wDrawMoreTh"));
+    const rows = B.pieces.filter(x => /^(Fondo|Retro) cassetto/.test(x.elemento)); assert.ok(rows.length >= 2); rows.forEach(x => { assert.equal(x.sp, 16); assert.match(x.mat, /16mm/); });
   });
   test("pe 16 mm: fără avertismentul de grosime", () => {
     const p = mk("gr_nps", 16).b.draw; assert.ok(p.ok); assert.ok(!p.warn.some(w => w.k === "wDrawMoreTh"), J(p.warn));

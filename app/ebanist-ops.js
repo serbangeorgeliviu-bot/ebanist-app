@@ -1851,6 +1851,26 @@ function matchRow(piece, rows) {
   return same.length ? { row: same[0], exact: false } : null;
 }
 
+/* Toate piesele deodată (D-280): două rânduri cu cote la fel sau la 1–2 mm („Ripiano mobile sez.1” și „sez.3”) își împart
+   piesele — cea mai apropiată cotă, cât timp rândul mai are bucăți libere. Una câte una, toate cădeau pe primul rând. */
+function matchRows(pieces, rows) {
+  var left = new Map(); (rows || []).forEach(function (r) { if (r) left.set(r, +r.pz || 1); });
+  var srt = function (x, y) { return [+x || 0, +y || 0].sort(function (u, v) { return v - u; }); };
+  return (pieces || []).map(function (p) {
+    var a = srt(p.length, p.width), best = null, bd = 1e9;
+    left.forEach(function (n, r) {
+      if (r.role !== p.role && !(r.role === "base_cielo" && (p.role === "base" || p.role === "cielo"))) return;
+      var b = srt(r.lung, r.larg), d0 = Math.abs(a[0] - b[0]), d1 = Math.abs(a[1] - b[1]);
+      if (d0 > 2.5 || d1 > 2.5) return;
+      var d = Math.round((d0 + d1) * 10) + (n > 0 ? 0 : 1000);
+      if (d < bd) { bd = d; best = r; }
+    });
+    if (!best) return matchRow(p, rows);
+    left.set(best, left.get(best) - 1);
+    return { row: best, exact: true };
+  });
+}
+
 /* ------------------------------------------------------------------------ */
 /* COTE DE LUMINA PE 3D: dai pezzi fisici (stesso `pieces` di generate), le tre
    cote esterne del corpo e, colonna per colonna, le luci libere fra base,
@@ -1986,7 +2006,7 @@ function dxfForPiece(pc, opts) {
   return out.concat(body, ["0", "ENDSEC", "0", "EOF"]).join("\n") + "\n";
 }
 
-var API = { HW_DRILL: HW_DRILL, dxfForPiece: dxfForPiece, slidePositions: slidePositions, generateOperations: generate, matchOpsRow: matchRow, dimensionSpec: dimensionSpec };
+var API = { HW_DRILL: HW_DRILL, dxfForPiece: dxfForPiece, slidePositions: slidePositions, generateOperations: generate, matchOpsRow: matchRow, matchOpsRows: matchRows, dimensionSpec: dimensionSpec };
 if (typeof module !== "undefined" && module.exports) module.exports = API;
 for (var k in API) if (Object.prototype.hasOwnProperty.call(API, k)) root[k] = API[k];
 

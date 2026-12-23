@@ -979,19 +979,19 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
     const ctx = await browser.newContext({ viewport: { width: 412, height: 915 },
                                            serviceWorkers: "block" });
     const sp = await ctx.newPage();
-    // il file sul server dice 4; quello caricato in pagina dice 3
+    // il file sul server dice 5; quello caricato in pagina dice 4
     await sp.route(/ebanist-core\.js\?gv=/, route => route.fulfill({
       status: 200, contentType: "text/javascript",
-      body: "var GEOM_VERSION = 4; /* GEOM_VERSION-MARKER */"
+      body: "var GEOM_VERSION = 5; /* GEOM_VERSION-MARKER */"
     }));
     await sp.goto(URL);
     await sp.waitForTimeout(3300);
     await sp.evaluate(() => closeSheets());
     await sp.waitForTimeout(300);
 
-    ok("il motore locale si dichiara alla versione 3", await sp.evaluate(() => GEOM_VERSION) === 3);
+    ok("il motore locale si dichiara alla versione 4", await sp.evaluate(() => GEOM_VERSION) === 4);
     const remote = await sp.evaluate(() => checkGeomVersion());
-    ok("il verificatore vede la 4 sul server", remote === 4, "remote=" + remote);
+    ok("il verificatore vede la 5 sul server", remote === 5, "remote=" + remote);
     ok("la barra rossa compare e non si chiude da sola",
        await sp.evaluate(() => !!document.getElementById("geomStaleBar")));
     ok("l'esportazione e BLOCCATA", await sp.evaluate(() => exportAllowed() === false));
@@ -1008,7 +1008,7 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
     await sp.unroute(/ebanist-core\.js\?gv=/);
     await sp.route(/ebanist-core\.js\?gv=/, route => route.fulfill({
       status: 200, contentType: "text/javascript",
-      body: "var GEOM_VERSION = 3; /* GEOM_VERSION-MARKER */"
+      body: "var GEOM_VERSION = 4; /* GEOM_VERSION-MARKER */"
     }));
     await sp.evaluate(() => checkGeomVersion());
     ok("allineati, la barra sparisce", await sp.evaluate(() => !document.getElementById("geomStaleBar")));
@@ -3484,8 +3484,8 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     const a2 = await pg.evaluate(() => { const b = buildModule(cfgFromForm()), p = b.draw, f = b.pieces.find(x => /^Fondo cassetto/.test(x.elemento)); return { ok: p.ok, bw: p.baseW, nl: p.nl, fl: f.lung, fa: f.larg }; });
     ok("drawers-more: ArciTech pe 19 mm — fund LW − 2·12 − 52,5 (EB după grosime), lungime NL − 24,5", a2.ok && Math.abs(a2.bw - (562 - 76.5)) < 0.05 && a2.fl === Math.round(562 - 76.5) && a2.fa === Math.round(a2.nl - 24.5), JSON.stringify(a2));
     await pg.selectOption("#bDrawSys", "gr_nps"); await pg.waitForTimeout(200);
-    const g1 = await pg.evaluate(() => { const c = cfgFromForm(), b = buildModule(c), p = b.draw; return { ok: p.ok, h: p.hcode, nl: p.nl, th: p.warn.some(w => w.k === "wDrawMoreTh"), hint: $("angHint").textContent }; });
-    ok("drawers-more: Nova Pro Scala pe 19 mm — planul stă în picioare cu avertismentul «cote pentru PAL de 16 mm»", g1.ok && g1.th && /16/.test(g1.hint), JSON.stringify(g1));
+    const g1 = await pg.evaluate(() => { const c = cfgFromForm(), b = buildModule(c), p = b.draw; return { ok: p.ok, h: p.hcode, nl: p.nl, th: p.warn.some(w => w.k === "wDrawMoreTh"), sp: b.pieces.filter(x => /^(Fondo|Retro) cassetto/.test(x.elemento)).map(x => x.sp), hint: $("angHint").textContent }; });
+    ok("drawers-more: Nova Pro Scala pe 19 mm — fundul și spatele din PAL de 16, fără avertisment de grosime (D-280)", g1.ok && !g1.th && g1.sp.length >= 2 && g1.sp.every(v => v === 16), JSON.stringify(g1));
     /* Nova Pro Scala H63 există numai la NL 400–550: pe un corp puțin adânc se cere și se refuză cu avertisment */
     await pg.evaluate(() => { buildCfg = { ...buildCfg, P: 340, drawerH: "63" }; syncBuildForm(); renderSecChips(); drawPreview(); });
     await pg.selectOption("#bDrawSys", "gr_nps"); await pg.selectOption("#bDrawH", "63"); await pg.waitForTimeout(250);

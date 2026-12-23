@@ -3,6 +3,22 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.187.0 — 23 decembrie 2026
+
+**Audit: găuri, coduri QR și etichete față de piesa care se taie (D-280).** Un audit nou (`test/audit-codes.cjs`) compară, pe toate tipologiile, distinta, modelul, eticheta, codul QR, CSV-ul și DXF-ul fiecărei piese. A găsit și s-au reparat:
+- **Sertare cu laterale metalice** (LEGRABOX, TANDEMBOX antaro, Matrix și celelalte sisteme cu datele date pentru 16 mm): fundul și spatele apăreau în distinctă la grosimea corpului (18/19 mm). Acum sunt din PAL alb de 16 mm, cum cere producătorul.
+- **Birou:** panoul posterior apărea din HDF de 3 mm, deși se găurește ca unul din placa structurii. **Masă:** traversele cadrului, la fel, la altă grosime decât cea din model. Acum sunt din placa structurii.
+- **Pat:** când frontul are altă grosime decât corpul, sponzile și fundul se calculează acum cu grosimea reală a tăbliilor.
+- **Uși mai late decât înalte:** textul „⌀35: …” de pe etichetă, CSV-ul, fișa de montaj și numărul de balamale din deviz luau lățimea drept înălțime. Găurile din fișa piesei erau corecte.
+- **Corp în pantă:** despărțitorul e trecut acum la muchia lui lungă, nu la cota din mijlocul grosimii (ieșea scurt cu câțiva milimetri).
+- **Piese tăiate în bucăți** (laterală peste lungimea plăcii): eticheta primei bucăți purta găurile piesei întregi, iar a doua nu avea niciuna. Acum fiecare bucată are găurile ei; o gaură care cade pe tăietură e declarată ca lipsă.
+- **Uși cu sticlă și Shaker:** eticheta montantului purta datele ușii montate, nu ale montantului.
+- **Rafturi aproape egale în secțiuni diferite:** toate fișele mergeau la primul rând.
+- Un proiect vechi atins de schimbări arată bara de recalculare; nimic nu se schimbă singur (D-39). `GEOM_VERSION` 4.
+- Test: `node --test partcut.test.js` și `npm run audit-codes`.
+
+---
+
 ## 5.186.0 — 23 decembrie 2026
 
 **Fișe separate pentru piesele-pereche la comenzile Atelier (D-279).** Lateralele stânga/dreapta, Base/Cielo și ușile stau pe un singur rând ×2, dar au găuri diferite.
