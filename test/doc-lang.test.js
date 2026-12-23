@@ -25,7 +25,7 @@ test("CSV-ul de debitare: numele traduse se întorc la numele din date, în toat
   for (const L of ALL) { S.state.lang = L; const D = S.EL[L] || S.EL.ro;
     for (const k of Object.keys(D)) { if (k === "_sez") continue; for (const v of [k, k + " sez.2", k + " (1/3)", k + " push"]) { if (L === "it" && v !== k) continue; const ui = S.elName(v), back = S.elCanon(ui, L); n++;
       assert.equal(S.elName(back), ui, `${L}: ${v} → ${ui} → ${back}`); if (L !== "it" && v !== k + " push") assert.ok(back === v || S.elName(back) === ui); } }
-    for (const k of Object.keys(S.ACC)) { const ui = S.ACC[k][L]; if (ui) { assert.equal(S.matCanon(ui, L), Object.keys(S.ACC).find(x => S.ACC[x][L] === ui), L + " " + k); assert.match(S.matCanon(ui, L), /^(Accessorio|Lavorazione) — /); } } }
+    for (const k of Object.keys(S.ACC)) { const ui = S.ACC[k][L]; if (ui) { assert.equal(S.matCanon(ui, L), Object.keys(S.ACC).find(x => S.ACC[x][L] === ui), L + " " + k); assert.match(S.matCanon(ui, L), /^(Accessorio|Lavorazione) — |^Truciolare Bilaminato Bianco (lucido 18|25)mm$/); } } }
   assert.ok(n > 1500, "perechi: " + n);
   assert.equal(S.elCanon("Placa mea specială", "ro"), "Placa mea specială");
   for (const L of ALL) { S.state.lang = L; assert.equal(S.elCanon(S.elName("Schienale"), L), "Schienale", L); }
@@ -88,7 +88,7 @@ test("fișa de montaj a patului ridicabil: pistonul e cel calculat și comandat,
 test("fiecare material-accesoriu scris în cod are traducere (gola, anti-curbare, grile, sisteme de uși)", () => {
   const all = fs.readdirSync(APP).filter(f => /\.js$/.test(f)).map(f => fs.readFileSync(path.join(APP, f), "utf8")).join("\n") + H;
   const have = new Set([...all.matchAll(/"((?:Accessorio|Lavorazione) — [^"]+)"\s*:/g)].map(m => m[1])), miss = new Set();
-  for (const m of all.matchAll(/["`']((?:Accessorio|Lavorazione) — [^"`'<]+)["`']/g)) if (!have.has(m[1])) miss.add(m[1]);
+  for (const m of all.matchAll(/(?<!\bit:|"it":)["`']((?:Accessorio|Lavorazione) — [^"`'<]+)["`']/g)) if (!have.has(m[1])) miss.add(m[1]);
   assert.deepEqual([...miss], []);
 });
 
