@@ -10,7 +10,7 @@
  *   EBSliding.planWing(sys, c)    foi pliante pe șină / escamotabile pliante   → verificări pe foaie, balamale centrale, BOM
  *   EBSliding.limitIssues(sys, d) d = { kg, h, w, th, n }  →  [{ k, v, lo, hi }]
  *   EBSliding.catalogEntries(skipIds) articolele de catalog (câte unul pe cod, nume în 7 limbi)
- *   EBSliding.noteText(w, t)      avertisment → text (t = funcția de traducere din aplicație)
+ *   EBSliding.noteText(w, t, lang) avertisment → text (t = funcția de traducere din aplicație; lang = pentru numele sistemului)
  * c (contextul) — vezi comentariul fiecărui plan. Toate cotele în mm, greutăți în kg.
  */
 (function (root, factory) {
@@ -358,9 +358,11 @@
     if (p.size != null && p.size !== "") out.push(String(p.size));
     return out;
   }
+  /* numele sistemului: marca și modelul rămân, „(overlay)” / „(inset)” se scriu în limba cerută */
+  function sysName(n, lang) { return root.EBHwText ? root.EBHwText.tx(n, lang) : n; }
   function nameOf(c, lang) {
     var d = D(lang), rk = ROLE_KEY[c.role] || "set", txt = d["slr_" + rk] || c.role, ps = paramText(c.p || {}, lang);
-    var sy = (c.sys || []); var pre = sy.length && sy.length <= 3 ? sy.join(" / ") + " — " : "";
+    var sy = (c.sys || []); var pre = sy.length && sy.length <= 3 ? sy.map(function (x) { return sysName(x, lang); }).join(" / ") + " — " : "";
     return pre + txt + (ps.length ? " (" + ps.join(", ") + ")" : "");
   }
   function catalogEntries(skip) {
@@ -378,8 +380,8 @@
 
   /* ---------------------------------------------------------------- texte */
   function fmt(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : ""; }); }
-  function noteText(w, t) {
-    var o = Object.assign({}, w); if (o.lo == null) o.lo = "—"; if (o.hi == null) o.hi = "—";
+  function noteText(w, t, lang) {
+    var o = Object.assign({}, w); if (o.sys && lang) o.sys = sysName(o.sys, lang); if (o.lo == null) o.lo = "—"; if (o.hi == null) o.hi = "—";
     var key = { n: "wSlideN", noFormula: "wSlideNoFormula", noN: "wSlideNoN", drawing: "wSlideDrawing", track: "wSlideTrack", nocode: "wSlideNoCode", chk: "wSlideChk", depth: "wSlideDepth",
       pocket: "wSlidePocket", unv: "wSlideUnv", only: "wSlideOnly", front: "wSlideFront", interp: "wSlideInterp", wing: "wSlideWing", nohinges: "wSlideNoHinges", overlay: "wSlideOverlay",
       noguide: "wSlideNoGuide", open: "wSlideOpen", range: "wSlideRange" }[w.k];

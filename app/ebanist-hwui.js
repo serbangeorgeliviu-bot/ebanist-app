@@ -298,8 +298,8 @@
         return o.textContent.replace(/ — /, " ") + (o.dataset && o.dataset.art && o.dataset.art !== "—" ? " · " + o.dataset.art : "");
       }
       if (tid === "lift") { var LS = liftSysOf(v); var txt = LS ? bn(LS.brand, LS.name) : v; var e = $("bLiftElec") && $("bLiftElec").value; if (LS && e && liftElecOf(v, e)) txt += " · " + selText($("bLiftElec")); return txt; }
-      if (tid === "corner") { var u = root.EBCornerFit && EBCornerFit.get(v); var z = $("bCUSize") && $("bCUSize").value; return (u ? bn(u.brand, u.name) : v) + (z ? " · " + selText($("bCUSize")) : ""); }
-      if (tid === "slidesys") { var sy = root.EBSliding && EBSliding.get(v); return sy ? bn(sy.brand, sy.name) : v; }
+      if (tid === "corner") { var u = root.EBCornerFit && EBCornerFit.get(v); var z = $("bCUSize") && $("bCUSize").value; return (u ? bn(root.EBHwText ? root.EBHwText.brandShort(u.brand) : u.brand, unitName(u)) : v) + (z ? " · " + selText($("bCUSize")) : ""); }
+      if (tid === "slidesys") { var sy = root.EBSliding && EBSliding.get(v); return sy ? bn(sy.brand, unitName(sy)) : v; }
       if (tid === "drawsys") { var d = DRAWSYS[v]; return d ? ((d.n && (d.n[lang()] || d.n.it)) || v) : v; }
       if (tid === "led") { var le = $("bLed"); var base = selText(le); var ln = $("bLedLen") && +$("bLedLen").value > 0 && le.value === "manual" ? " · " + $("bLedLen").value + " mm" : ""; return base + ln; }
     } catch (e) { /* */ }
@@ -337,7 +337,7 @@
     var wn = (built && built.warn) || {}, out = [];
     try {
       if (slot === "ridicare") out = liftMsgs(wn);
-      else if (slot === "glisante") { if (root.EBSliding) (wn.slideWarn || []).forEach(function (w) { var m = EBSliding.noteText(w, t); if (m) out.push(m); }); }
+      else if (slot === "glisante") { if (root.EBSliding) (wn.slideWarn || []).forEach(function (w) { var m = EBSliding.noteText(w, t, lang()); if (m) out.push(m); }); }
       else if (slot === "colt") { if (root.EBCornerUI && (wn.cuWarn || (built && built.cu))) out = EBCornerUI.notes(wn, built).filter(function (m) { return m.indexOf("⚠︎") === 0; }).map(function (m) { return m.replace(/^⚠︎\s*/, ""); }); }
       else if (slot === "deschidere" || slot === "sertare" || slot === "imbinari" || slot === "suspendare") {
         (wn.openWarn || []).forEach(function (w) { if (openWarnSlot(w, cfg.hwSel, root.EBOpen) === slot) { var m = EBOpen.msg(w, t); if (m) out.push(m); } });
@@ -521,7 +521,7 @@
   }
   function virtualPseudo() {
     var P = { slidesys: [], drawsys: [], led: [] }, ty = $("bTipo") ? $("bTipo").value : "standard";
-    if (root.EBSliding) EBSliding.list().forEach(function (sy) { if (EBSliding.typeOk(sy, ty)) P.slidesys.push({ id: sy.key, brand: sy.brand, n: sy.name, art: "—" }); });
+    if (root.EBSliding) EBSliding.list().forEach(function (sy) { if (EBSliding.typeOk(sy, ty)) P.slidesys.push({ id: sy.key, brand: sy.brand, n: unitName(sy), art: "—" }); });
     DRAWSYS_IDS.forEach(function (id) { var d = DRAWSYS[id]; P.drawsys.push({ id: id, brand: (d.brand && d.brand !== "—") ? d.brand : "", n: d.n || id, art: "—" }); });
     if ($("bLed")) [].forEach.call($("bLed").options, function (o) { if (o.value) P.led.push({ id: o.value, brand: "", n: o.textContent, art: "—" }); });
     return P;
@@ -544,6 +544,7 @@
     var r; try { r = EBHwFit.check(e, SH.ctx); } catch (x) { r = { ok: null, why: [], rank: 1e6, unknownLimits: true, fam: "" }; }
     return (SH.fit[k] = r);
   }
+  function unitName(u) { return root.EBHwText ? root.EBHwText.unitName(u, lang()) : u.name; }
   function entryName(e) { return (e.names && (e.names[lang()] || e.names.it)) || e.id; }
   /* sistemul de sertar: laterala (HWDB.zarga) și glisiera lui, din datele sistemului; sertarul din lemn merge pe glisiera aleasă în Catalog / pe corp */
   function drawSysExtra(id) {
@@ -814,7 +815,7 @@
         '<button class="iconbtn danger catOwnDel" data-id="' + it.id + '" data-cat="' + cat + '" title="' + esc(t("hwOwnDel")) + '">✕</button></div>' + catPhotoRow("hw", it.id, it.img) : (it.id ? catPhotoRow("hw", it.id, itemPhoto("hw", it.id)) : "")) +
       '<button class="btn sm catOwnAdd" data-cat="' + cat + '" style="margin-top:6px">＋ ' + esc(t("hwOwnAdd")) + "</button>" +
       '<div class="hwui-off cth-compat" aria-hidden="true"><select class="catSel" data-cat="' + cat + '" tabindex="-1">' +
-        hwList(cat).map(function (x) { return '<option value="' + x.id + '" data-art="' + esc(x.art || "") + '"' + (x.id === sel ? " selected" : "") + ">" + esc(x.brand + " — " + hwName(x)) + "</option>"; }).join("") + "</select></div></div>";
+        hwList(cat).map(function (x) { return '<option value="' + x.id + '" data-art="' + esc(x.art || "") + '"' + (x.id === sel ? " selected" : "") + ">" + esc((x.brand && x.brand !== "—" ? x.brand + " — " : "") + hwName(x)) + "</option>"; }).join("") + "</select></div></div>";
   }
   function catalogHtml() {
     var cats = (typeof HW_CATS !== "undefined" ? HW_CATS : []), n0 = 0, rows = {};

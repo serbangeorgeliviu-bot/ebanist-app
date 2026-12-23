@@ -52,14 +52,17 @@ function geomOf(hwId, plateId) {
   return g;
 }
 /* articolele de catalog pentru HWDB.cern: câte unul pe cod de comandă, fără cele deja existente (`known` = ids). Prețul e orientativ, de corectat cu lista furnizorului. */
+/* textul din catalogul Blum (engleză) în limba cerută: vocabularul e în ebanist-hwtext.js; fără el rămâne textul sursei */
+function tx(s, lang) { return root.EBHwText ? root.EBHwText.tx(s, lang) : s == null ? "" : String(s); }
+function famName(f, lang) { return root.EBHwText ? root.EBHwText.famName(f, lang) : f.name; }
 function catalogEntries(known) {
   var out = [], seen = {};
   (known || []).forEach(function (id) { seen[id] = 1; });
   Object.keys(HW).forEach(function (id) {
     if (seen[id]) return; var f = HW[id].fam, pt = HW[id].part;
-    var arm = pt.arm && pt.arm !== "other" ? ", " + pt.arm : "", nm = f.name + " · " + pt.art + " (" + [pt.boss, pt.fn].filter(Boolean).join(", ") + arm + ")";
+    var nm = function (l) { return famName(f, l) + " · " + pt.art + " (" + [pt.boss, pt.fn, pt.arm !== "other" ? pt.arm : ""].filter(Boolean).map(function (w) { return tx(w, l); }).join(", ") + ")"; };
     var price = (f.angle >= 155 ? 7.2 : f.angle >= 125 ? 6 : /BLUMOTION/i.test(pt.fn || "") ? 3.6 : 2.4);
-    out.push({ id: id, brand: "Blum", n: { it: nm, ro: nm, en: nm, fr: nm, de: nm, pl: nm, es: nm }, art: pt.art, price: price, chk: 1, hing: f.key });
+    out.push({ id: id, brand: "Blum", n: { it: nm("it"), ro: nm("ro"), en: nm("en"), fr: nm("fr"), de: nm("de"), pl: nm("pl"), es: nm("es") }, art: pt.art, price: price, chk: 1, hing: f.key });
   });
   return out;
 }
@@ -131,7 +134,7 @@ function tableTB(fam, lang) {
   apps.forEach(function (a) {
     var t = fam.tbTable[a], cols = {}; if (!t) return; Object.keys(t).forEach(function (md) { Object.keys(t[md]).forEach(function (fa) { cols[fa] = 1; }); });
     var fas = Object.keys(cols).sort(function (x, y) { return x - y; });
-    out += '<tr><th>' + esc(a) + " · FA</th>" + fas.map(function (f) { return "<th>" + f + "</th>"; }).join("") + "</tr>";
+    out += '<tr><th>' + esc(tx(a, lang)) + " · FA</th>" + fas.map(function (f) { return "<th>" + f + "</th>"; }).join("") + "</tr>";
     Object.keys(t).forEach(function (md) { out += "<tr><th>MD " + md + "</th>" + fas.map(function (f) { return "<td>" + (t[md][f] != null ? t[md][f] : "") + "</td>"; }).join("") + "</tr>"; });
   });
   return out + "</table>";
@@ -149,50 +152,81 @@ function tableGap(fam, lang) {
    Familiile au tabele diferite: se arată ce există (TB, rost F, `tables` transcrise, `dims` cu etichetă, `notes`). */
 /* reglajele: la 110° {height, side, depthPlus, depthMinus}; la alte familii pot avea alte chei sau valori compuse — se arată ce există */
 function adjText(a, lang) {
-  var lab = { height: tr(lang, "h"), side: tr(lang, "s"), depthPlus: tr(lang, "d") + " +", depthMinus: tr(lang, "d") + " −" }, parts = [];
-  Object.keys(a).forEach(function (k) { var v = a[k]; if (v == null) return; parts.push((lab[k] || k) + " " + (typeof v === "object" ? JSON.stringify(v) : (typeof v === "number" && (k === "height" || k === "side") ? "±" : "") + v)); });
-  return esc(parts.join(" · ")) + " mm";
+  var lab = { height: tr(lang, "h"), side: tr(lang, "s"), depth: tr(lang, "d"), depthPlus: tr(lang, "d") + " +", depthMinus: tr(lang, "d") + " −" }, parts = [];
+  var num = Object.keys(a).some(function (k) { return typeof a[k] === "number"; });   // cu valorile deja pe rând, textul sursei („±3.0 (see plates)…”) le-ar repeta
+  Object.keys(a).forEach(function (k) {
+    var v = a[k], t; if (v == null || (num && typeof v === "string") || k === "depthMinus" && a.depthPlus != null) return;
+    if (k === "depthPlus" && a.depthMinus != null) { parts.push(tr(lang, "d") + " +" + v + " / −" + Math.abs(a.depthMinus)); return; }
+    if (typeof v === "object") t = "+" + v.plus + " / −" + Math.abs(v.minus);
+    else if (typeof v === "number") t = (k === "height" || k === "side" || k === "depth" ? "±" : "") + (k === "depthMinus" ? Math.abs(v) : v);
+    else t = tx(v, lang).replace(/\+-/g, "±").replace(/ mm\b/g, "");
+    if (t) parts.push((lab[k] ? lab[k] + " " : k === "gap" ? "F " : "") + t);
+  });
+  return parts.length ? esc(parts.join(" · ")) + " mm" : "";
 }
-function kv(o) { return Object.keys(o).map(function (k) { return "<tr><th>" + esc(k) + "</th><td>" + esc(typeof o[k] === "object" ? JSON.stringify(o[k]) : o[k]) + "</td></tr>"; }).join(""); }
+function kv(rows) { return rows.map(function (r) { return "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join(""); }
+function dimRows(o, lang) { return root.EBHwText ? root.EBHwText.pairs(o, lang) : Object.keys(o).map(function (k) { return [k, typeof o[k] === "object" ? JSON.stringify(o[k]) : o[k]]; }); }
+/* oala: L / W / H, cu T = CLIP top, B = CLIP top BLUMOTION și varianta INSERTA (cheile din date) */
+function bossRows(o, lang) {
+  var LAB = { L: "length", W: "width", H: "height" }, out = [];
+  Object.keys(o).forEach(function (k) {
+    var m = /^([LWH])_?(T|B|ClipTop)?_?(INSERTA|Inserta)?(_T)?$/.exec(k); if (!m || o[k] == null) return;
+    var who = [m[2] === "B" ? "CLIP top BLUMOTION" : m[2] || m[4] ? "CLIP top" : "", m[3] ? "INSERTA" : ""].filter(Boolean).join(", ");
+    out.push([tx("hinge boss", lang) + " – " + tx(LAB[m[1]], lang) + (who ? " (" + who + ")" : ""), o[k]]);
+  });
+  return out;
+}
 /* rândul unui tabel transcris: listă de valori, sau obiect {coloană: valoare} */
 function rowCells(r, cols) {
   if (Array.isArray(r)) return r;
   if (r && typeof r === "object") return cols.length ? cols.map(function (c) { return r[c]; }) : Object.keys(r).map(function (k) { return k + ": " + r[k]; });
   return r == null ? [] : [r];
 }
-function tableGeneric(t) {
-  var cols = t.cols || [], rows = t.rows || {};
-  return '<table class="hs-t"><caption>' + esc(t.title || "") + (t.page ? " (p. " + t.page + ")" : "") + "</caption>" +
-    (cols.length ? "<tr><th>" + esc(t.rowLabel || "") + (t.colLabel ? " \\ " + esc(t.colLabel) : "") + "</th>" + cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>" : "") +
-    Object.keys(rows).map(function (r) { return "<tr><th>" + esc(r) + "</th>" + rowCells(rows[r], cols).map(function (v) { return "<td>" + (v == null ? "" : esc(typeof v === "object" ? JSON.stringify(v) : v)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
+function tableGeneric(t, lang) {
+  var rows = t.rows || {}, cols = (t.cols || []).filter(function (c) { return !/page$/.test(c); }), all = t.cols || [];   // paginile din catalog nu sunt pentru cititor
+  var pick = function (r) { return rowCells(Array.isArray(r) && all.length > cols.length ? r.filter(function (_, i) { return cols.indexOf(all[i]) >= 0; }) : r, cols); };
+  return '<table class="hs-t"><caption>' + esc(tx(t.title || "", lang)) + (t.page ? " (p. " + t.page + ")" : "") + "</caption>" +
+    (cols.length ? "<tr><th>" + esc(tx(t.rowLabel || "", lang)) + (t.colLabel ? " \\ " + esc(tx(t.colLabel, lang)) : "") + "</th>" + cols.map(function (c) { return "<th>" + esc(tx(String(c).replace(/_/g, " ").replace(/spacing mm/, "mm"), lang)) + "</th>"; }).join("") + "</tr>" : "") +
+    Object.keys(rows).map(function (r) { return "<tr><th>" + esc(tx(r, lang)) + "</th>" + pick(rows[r]).map(function (v) { return "<td>" + (v == null ? "" : esc(typeof v === "object" ? (Array.isArray(v) ? v.join(" / ") : Object.keys(v).map(function (k) { return v[k]; }).join(" / ")) : tx(v, lang))) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
 }
 function sheetHtml(hwId, opts) {
   opts = opts || {}; var lang = opts.lang || "en", fam = typeof hwId === "string" ? familyOfHw(hwId) : hwId; if (!fam) return null;
   var part = typeof hwId === "string" ? partOfHw(hwId) : null, pl = plateById(opts.plate || (fam.plates && fam.plates[0]));
   var TB = opts.TB != null ? opts.TB : 5; if (fam.cup && fam.cup.tb) TB = Math.min(Math.max(TB, fam.cup.tb[0]), fam.cup.tb[1]);
-  var h = '<div class="hs"><h4>' + esc(fam.name) + (part ? " · " + esc(part.art) : "") + "</h4>" +
+  var h = '<div class="hs"><h4>' + esc(famName(fam, lang)) + (part ? " · " + esc(part.art) : "") + "</h4>" +
     '<p class="mini">' + (fam.angle ? esc(tr(lang, "angle")) + " " + fam.angle + "° · " : "") + (fam.fdMax ? "FD ≤ " + fam.fdMax + " mm · " : "") + (fam.fdMin ? "FD ≥ " + fam.fdMin + " mm · " : "") +
     esc(tr(lang, "src")) + ": " + esc(SRC) + ", p. " + fam.pages.join("–") + (fam.webCode ? " · web " + esc(fam.webCode) : "") + "</p>";
   var draw = (fam.cup && fam.cup.dia ? svgDoor(fam, TB, lang) : "") + (pl ? svgPlate(pl, lang) : "");
   if (draw) h += '<div class="hs-draw">' + draw + "</div>";
   if (fam.cup && fam.cup.dia) h += '<p class="mini">' + esc(tr(lang, "tb")) + " " + TB + " mm (" + (fam.cup.tb ? fam.cup.tb[0] + "–" + fam.cup.tb[1] : "") + ") · Ø" + fam.cup.dia + (fam.cup.depth ? " × " + fam.cup.depth : "") +
-    (fam.dowel ? " · Ø" + fam.dowel.dia + "±" + fam.dowel.tol : "") + (pl ? " · " + esc(tr(lang, "footprint")) + ": " + pl.D + " × " + pl.L + " mm · " + esc(pl.name) + " " + esc(pl.art.join(" / ")) : "") + "</p>";
-  if (fam.adjust && Object.keys(fam.adjust).length) h += "<h5>" + esc(tr(lang, "adj")) + '</h5><p class="mini">' + adjText(fam.adjust, lang) + "</p>";
+    (fam.dowel ? " · Ø" + fam.dowel.dia + "±" + fam.dowel.tol : "") + (pl ? " · " + esc(tr(lang, "footprint")) + ": " + pl.D + " × " + pl.L + " mm · " + esc(tx(pl.name, lang)) + " " + esc(pl.art.join(" / ")) : "") + "</p>";
+  if (fam.adjust && Object.keys(fam.adjust).length) h += "<h5>" + esc(tr(lang, "adj")) + '</h5><p class="mini">' + (adjText(fam.adjust, lang) || "—") + "</p>";
   if (fam.tbTable && Object.keys(fam.tbTable).length) h += tableTB(fam, lang);
   if (fam.gap && fam.gapFD) h += tableGap(fam, lang);
-  (fam.tables || []).forEach(function (t) { h += tableGeneric(t); });
-  if (fam.dims && Object.keys(fam.dims).length) h += '<table class="hs-t">' + kv(fam.dims) + "</table>";
-  if (fam.boss && Object.keys(fam.boss).length) h += '<table class="hs-t">' + kv(fam.boss) + "</table>";
-  (fam.notes || []).forEach(function (n) { h += '<p class="mini">• ' + esc(n) + "</p>"; });
-  h += "<h5>" + esc(tr(lang, "order")) + "</h5>" + partsTable(fam, part);
-  if (fam.plates && fam.plates.length) h += "<h5>" + esc(tr(lang, "plates")) + '</h5><table class="hs-t">' + fam.plates.map(plateById).filter(Boolean).map(function (p) { return "<tr><td>" + esc(p.art.join(" / ")) + "</td><td>" + esc(p.material) + "</td><td>±" + p.adj + "</td><td>" + p.D + " × " + p.L + "</td><td>" + p.front + "/" + p.pitch + "</td><td>" + esc(p.fix) + "</td></tr>"; }).join("") + "</table>";
+  (fam.tables || []).forEach(function (t) { h += tableGeneric(t, lang); });
+  var dr = dimRows(fam.dims || {}, lang).concat(bossRows(fam.boss || {}, lang)); if (dr.length) h += '<table class="hs-t">' + kv(dr) + "</table>";
+  /* notele producătorului, traduse; notele extragerii nu ies din date (tx dă "") */
+  (fam.notes || []).map(function (n) { return tx(n, lang); }).filter(function (n, i, a) { return n && a.indexOf(n) === i; }).forEach(function (n) { h += '<p class="mini">• ' + esc(n) + "</p>"; });
+  h += "<h5>" + esc(tr(lang, "order")) + "</h5>" + partsTable(fam, part, lang);
+  if (fam.plates && fam.plates.length) h += "<h5>" + esc(tr(lang, "plates")) + '</h5><table class="hs-t">' + fam.plates.map(plateById).filter(Boolean).map(function (p) { return "<tr><td>" + esc(p.art.join(" / ")) + "</td><td>" + esc(tx(p.material, lang)) + "</td><td>±" + p.adj + "</td><td>" + p.D + " × " + p.L + "</td><td>" + p.front + "/" + p.pitch + "</td><td>" + esc(tx(p.fix, lang)) + "</td></tr>"; }).join("") + "</table>";
   return h + "</div>";
 }
-function partsTable(fam, cur) {
-  var cols = ["art", "boss", "arm", "fn", "colours"], extra = {};
-  (fam.parts || []).forEach(function (p) { Object.keys(p).forEach(function (k) { if (cols.indexOf(k) < 0) extra[k] = 1; }); });
-  cols = cols.concat(Object.keys(extra));
-  return '<table class="hs-t">' + (fam.parts || []).map(function (p) { return "<tr" + (cur && cur.art === p.art ? ' style="font-weight:700"' : "") + ">" + cols.map(function (k) { return "<td>" + (p[k] == null ? "" : esc(p[k])) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
+/* tabelul de comandă: ce se arată din câmpurile unui cod, tradus; paginile și notele extragerii (phoneOrder, note, armNote…) rămân în date */
+var PCOLS = ["art", "name", "boss", "arm", "fn", "colours", "spring", "application", "app", "hinge", "angle", "material", "constructionHeight", "length", "totalLength", "dia", "print", "cap", "fits", "consistsOf"];
+function partCell(k, v, p, lang) {
+  if (v == null || v === "other") return "";
+  if (k === "spring") return typeof v === "boolean" ? (/spring|unsprung|sprung/.test(p.fn || "") ? "" : tx(v ? "spring" : "unsprung", lang)) : tx(v, lang);
+  if (k === "angle") return v + "°";
+  if (k === "constructionHeight" || k === "length" || k === "totalLength") return tx(k === "constructionHeight" ? "Construction height" : "length", lang) + " " + v;
+  if (k === "dia") return "Ø" + v;
+  if (k === "cap") return tx("Hinge boss cover cap", lang) + " " + v;
+  if (k === "art") return v;
+  return (Array.isArray(v) ? v : [v]).map(function (x) { return tx(x, lang); }).join(k === "colours" ? "|" : ", ");
+}
+function partsTable(fam, cur, lang) {
+  var ps = (fam.parts || []).map(function (p) { return { p: p, c: PCOLS.map(function (k) { return partCell(k, p[k], p, lang); }) }; });
+  var use = PCOLS.map(function (_, i) { return ps.some(function (x) { return x.c[i]; }); });
+  return '<table class="hs-t">' + ps.map(function (x) { return "<tr" + (cur && cur.art === x.p.art ? ' style="font-weight:700"' : "") + ">" + x.c.filter(function (_, i) { return use[i]; }).map(function (v) { return "<td>" + esc(v) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
 }
 
 var API = { SRC: SRC, PLATES: PLATES, HINGES: HINGES, PENDING: PENDING, plateById: plateById, plateByArt: plateByArt, hwIdOf: hwIdOf, familyOfHw: familyOfHw, partOfHw: partOfHw, familyOfArt: familyOfArt, geomOf: geomOf, catalogEntries: catalogEntries, tb: tb, minGap: minGap, sheetHtml: sheetHtml, svgDoor: svgDoor, svgPlate: svgPlate };

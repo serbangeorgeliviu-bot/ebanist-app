@@ -45,6 +45,7 @@
     var w = function (k) { return tr(lang, "hmw_" + k); }, out = [], ov = p.overlay;
     /* unghiul se scrie o dată: seria care îl conține deja („Tiomos 110”, „165”) primește numai semnul grade */
     out.push(fam.angle ? (new RegExp("(^|\\s)" + fam.angle + "$").test(fam.series) ? fam.series + "°" : fam.series + " " + fam.angle + "°") : fam.series);
+    if (/^Pie-cut/.test(out[0])) out[0] = tx(out[0], lang);
     if (ov) {
       if (/^crank/.test(ov)) out.push(w("crank") + " " + ov.slice(5).replace(/_/g, "/"));
       else if (/^overlay\d*$/.test(ov)) out.push(w("overlay"));
@@ -191,12 +192,35 @@
   /* ---- fișa tehnică (butonul din Catalog) ---- */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function rng(a) { return a ? (a[0] == null ? "—" : a[0]) + "–" + (a[1] == null ? "—" : a[1]) : "—"; }
-  function tableGeneric(t) {
-    var cols = t.cols || [], rows = t.rows || {};
-    return '<table class="hs-t"><caption>' + esc(t.title || "") + "</caption>" +
-      (cols.length ? "<tr><th>" + esc(t.rowLabel || "") + (t.colLabel ? " \\ " + esc(t.colLabel) : "") + "</th>" + cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>" : "") +
-      Object.keys(rows).map(function (r) { var v = rows[r]; return "<tr><th>" + esc(r) + "</th>" + (Array.isArray(v) ? v : [v]).map(function (x) { return "<td>" + (x == null ? "" : esc(typeof x === "object" ? JSON.stringify(x) : x)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
+  /* textul sursei (engleză) în limba cerută: vocabularul din ebanist-hwtext.js; fără el rămâne textul sursei */
+  function tx(v, lang) { return root.EBHwText ? root.EBHwText.tx(v, lang) : v == null ? "" : String(v); }
+  /* titlurile și rândurile transcrise poartă uneori chei de lucru („table_A_L”, „A_K3”, „door_T_18”): se scriu ca în catalog */
+  function tableTitle(t, lang) {
+    var m = /^(\d+)deg_A_K(\d+)$/.exec(t.title || ""); if (m) return "A · L (mm) · " + m[1] + "° · K = " + m[2];
+    if (/^table_A_L$/.test(t.title)) return "A · L (mm)"; if (/^table_A$/.test(t.title)) return "A (mm)"; if (t.title === "R 270") return "R (mm)";
+    return tx(t.title || "", lang);
   }
+  function rowName(r, lang) {
+    var m = /^([AL])[ _]K=?(\d+)$/.exec(r); if (m) return m[1] + " · K = " + m[2];
+    if ((m = /^door_T_(\d+)$/.exec(r))) return "T = " + m[1];
+    if (r === "side_thickness_S") return tx("side thickness", lang) + " S";
+    return tx(r, lang);
+  }
+  function tableGeneric(t, lang) {
+    var cols = t.cols || [], rows = t.rows || {}, cl = tx(t.colLabel || "", lang).replace(/^door T/, "T"), head = [tx(t.rowLabel || "", lang), cl].filter(Boolean).join(" \\ ");
+    return '<table class="hs-t"><caption>' + esc(tableTitle(t, lang) + (cols.length || !head ? "" : " · " + head)) + "</caption>" +
+      (cols.length ? "<tr><th>" + esc(head) + "</th>" + cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>" : "") +
+      Object.keys(rows).map(function (r) { var v = rows[r]; return "<tr><th>" + esc(rowName(r, lang)) + "</th>" + (Array.isArray(v) ? v : [v]).map(function (x) { return "<td>" + (x == null ? "" : esc(typeof x === "object" ? JSON.stringify(x) : x)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
+  }
+  /* reglajele: chei fixe din normalizator; intervalul [-a, b] se scrie ±a sau −a / +b */
+  var ADJ = { height: "height", side: "side", depth: "depth", overlay: "overlay", diagonal: "diagonal", depthPlate200: "depth", depthDomi: "depth" }, ADJQ = { depthPlate200: " (200)", depthDomi: " (Domi)" };
+  function adjText(a, lang) {
+    return Object.keys(a).map(function (k) {
+      var v = a[k]; if (!ADJ[k] || v == null) return "";
+      return tx(ADJ[k], lang) + (ADJQ[k] || "") + " " + (Array.isArray(v) ? (v[0] === -v[1] ? "±" + v[1] : "−" + Math.abs(v[0]) + " / +" + v[1]) : "±" + v);
+    }).filter(Boolean).join(" · ");
+  }
+  function srcText(v) { return String(v || "").split(/[;(]/)[0].replace(/printed p/g, "p. ").replace(/\bp(?=\d)/g, "p. ").trim(); }
   function sheetHtml(hwId, opts) {
     opts = opts || {}; var e = IDX[hwId]; if (!e) return null;
     var lang = opts.lang || "en", f = e.fam, p = e.p, g = geomOf(hwId, opts.plate), c = f.cup || {}, B = root.EBHinges;
@@ -213,11 +237,11 @@
       (c.depthMin != null ? "<tr><th>" + esc(tr(lang, "hmCupDepthMin")) + "</th><td>" + c.depthMin + "</td></tr>" : "") +
       "<tr><th>TB</th><td>" + (c.tb ? rng(c.tb) : esc(tr(lang, "hmNoValue"))) + "</td></tr></table>";
     var fk = Object.keys(f.fix || {});
-    if (fk.length) h += "<h5>" + esc(tr(lang, "hmFix")) + '</h5><table class="hs-t">' + fk.map(function (k) { var x = f.fix[k]; return "<tr><th>" + esc(k) + "</th><td>" + esc(tr(lang, "hmw_" + (FIXWORD[x.mode] || x.mode))) + "</td><td>" +
-      (x.pattern ? esc(tr(lang, "hmPattern")) + " " + x.pattern.spacing + " × " + x.pattern.offset + " (" + esc(x.pattern.src) + ")" : "") + "</td><td>" + (x.hole ? esc(tr(lang, "hmHole")) + " Ø" + x.hole.dia + " × " + (x.hole.depth == null ? "—" : x.hole.depth) : "") + "</td></tr>"; }).join("") + "</table>";
+    if (fk.length) h += "<h5>" + esc(tr(lang, "hmFix")) + '</h5><table class="hs-t">' + fk.map(function (k) { var x = f.fix[k]; return "<tr><th>" + esc(/^T[A-Z]/.test(k) ? k : "") + "</th><td>" + esc(tr(lang, "hmw_" + (FIXWORD[x.mode] || x.mode))) + "</td><td>" +
+      (x.pattern ? esc(tr(lang, "hmPattern")) + " " + x.pattern.spacing + " × " + x.pattern.offset : "") + "</td><td>" + (x.hole ? esc(tr(lang, "hmHole")) + " Ø" + x.hole.dia + " × " + (x.hole.depth == null ? "—" : x.hole.depth) : "") + "</td></tr>"; }).join("") + "</table>";
     if (f.glassHoles) h += "<h5>" + esc(tr(lang, "hmGlassHoles")) + '</h5><p class="mini">' + f.glassHoles.n + " × Ø" + f.glassHoles.dia + " · " + f.glassHoles.spacing + " mm</p>";
     var pls = platesOf(hwId);
-    if (pls.length) h += "<h5>" + esc(tr(lang, "hmPlates")) + '</h5><table class="hs-t">' + pls.map(function (q) { var P = PLATE[q.id]; return "<tr><td>" + esc((q.art || []).join(" / ")) + "</td><td>" + esc(q.name || "") + "</td><td>" + (P && P.line ? esc(tr(lang, "hmPlateLine")) + " " + P.line + " × " + P.pitch + " (" + esc(P.lineSrc) + ")" : "") + "</td></tr>"; }).join("") + "</table>";
+    if (pls.length) h += "<h5>" + esc(tr(lang, "hmPlates")) + '</h5><table class="hs-t">' + pls.map(function (q) { var P = PLATE[q.id]; return "<tr><td>" + esc((q.art || []).join(" / ")) + "</td><td>" + esc(tx(q.name || "", lang)) + "</td><td>" + (P && P.line ? esc(tr(lang, "hmPlateLine")) + " " + P.line + " × " + P.pitch : "") + "</td></tr>"; }).join("") + "</table>";
     /* ce generează aplicația și ce nu */
     var yes = [], no = [];
     if (!f.noDrill && c.dia > 0) yes.push(tr(lang, "hmDrillCup") + " Ø" + c.dia);
@@ -233,13 +257,12 @@
         f.count.rows.map(function (r) { return "<tr><td>" + r.n + "</td><td>" + (r.h == null ? "" : r.h) + "</td><td>" + (r.kg ? (r.kg[0] != null ? r.kg[0] + "–" : "≤ ") + (r.kg[1] == null ? "" : r.kg[1]) : "") + "</td></tr>"; }).join("") + "</table>" +
         (f.count.widthMax ? '<p class="mini">' + esc(tr(lang, "hmWidthMax")) + ": " + f.count.widthMax + "</p>" : "");
     } else h += '<p class="mini">' + esc(tr(lang, "hmCountNone")) + "</p>";
-    if (f.adjust) h += "<h5>" + esc(tr(lang, "hmAdjust")) + '</h5><p class="mini">' + esc(Object.keys(f.adjust).map(function (k) { return k + " " + JSON.stringify(f.adjust[k]); }).join(" · ")) + "</p>";
-    if (f.tables && f.tables.length) h += "<h5>" + esc(tr(lang, "hmTables")) + "</h5>" + f.tables.map(tableGeneric).join("");
+    var adj = adjText(f.adjust || {}, lang); if (adj) h += "<h5>" + esc(tr(lang, "hmAdjust")) + '</h5><p class="mini">' + esc(adj) + " mm</p>";
+    if (f.tables && f.tables.length) h += "<h5>" + esc(tr(lang, "hmTables")) + "</h5>" + f.tables.map(function (t) { return tableGeneric(t, lang); }).join("");
     var codes = f.parts.filter(function (x) { return x.art; });
     if (codes.length) h += "<h5>" + esc(tr(lang, "hmCodes")) + '</h5><table class="hs-t">' + codes.map(function (x) { return "<tr" + (x.id === p.id ? ' style="font-weight:700"' : "") + "><td>" + esc(x.art) + "</td><td>" + esc(nameOf(f, x, lang)) + "</td></tr>"; }).join("") + "</table>";
-    if (f.conflicts && f.conflicts.length) h += "<h5>" + esc(tr(lang, "hmConf")) + "</h5>" + f.conflicts.map(function (x) { return '<p class="mini">• ' + esc(x) + "</p>"; }).join("");
-    if (f.open && f.open.length) h += "<h5>" + esc(tr(lang, "hmOpen")) + "</h5>" + f.open.map(function (x) { return '<p class="mini">• ' + esc(x) + "</p>"; }).join("");
-    h += '<p class="mini">' + esc(tr(lang, "hmNote")) + ": " + esc(f.src) + "</p></div>";
+    /* `conflicts`, `open` și proveniența cotelor sunt note de lucru ale extragerii: rămân în date */
+    h += '<p class="mini">' + esc(tr(lang, "hmNote")) + ": " + esc(srcText(f.src)) + "</p></div>";
     return h;
   }
 
