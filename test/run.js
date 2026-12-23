@@ -4286,7 +4286,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       const p = proj(); const n0 = p.pieces.length; document.getElementById("dcAdd").click();
       o.added = p.pieces.length - n0 === DCR_RES.parts.length;
       p.pieces = p.pieces.filter(x => x.modulo !== t("dcModule")); persist();
-      o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["dcBtn", "dcTitle", "dcGrp", "dcAdd", "dcNote", "dcPart_base", "dcNoCode"].every(k => I18N[l][k]));
+      o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["dwcBtn", "dwcTitle", "dcGrp", "dwcAdd", "dcNote", "dcPart_base", "dcNoCode"].every(k => I18N[l][k]));
       closeSheets(); return o; });
     ok("Calculator de sertare (D-222): se deschide, cotele = ale unui corp real, planul de tăiere (Pro), „Adaugă” pune piesele în proiect, texte în 7 limbi", dcv.open && dcv.parts > 0 && dcv.ok && dcv.same && dcv.svg && dcv.added && dcv.i18n, JSON.stringify(dcv));
     /* D-224/D-225 — calculator de pante + previzualizare rost în sumar */
@@ -4307,7 +4307,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       renderSummary();
       o.sn = /%/.test(document.getElementById("sumNest").textContent) && !!document.getElementById("btnSnOpen");
       p.pieces = []; p.configs = {}; persist();
-      o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["slBtn", "slTitle", "slApply", "slErrFlat", "snTitle", "snRow", "snOpen"].every(k => I18N[l][k]));
+      o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["slBtn", "slpTitle", "slApply", "slErrFlat", "snTitle", "snRow", "snOpen"].every(k => I18N[l][k]));
       closeSheets(); return o; });
     ok("Pante și previzualizare rost (D-224/D-225): calculatorul se deschide, «Aplică» completează Constructorul, sumarul arată rostul, texte în 7 limbi", slv.open && slv.angle && slv.applied && slv.cfg && slv.pieces && slv.sn && slv.i18n, JSON.stringify(slv));
     /* D-226 — „Din poză, cu AI-ul tău”: promptul, verificarea răspunsului, poarta Pro, construirea */

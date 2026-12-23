@@ -87,7 +87,7 @@ LANGS.forEach(function (l) { CORNER_I18N[l] = {}; });
 KEYS.forEach(function (k) { LANGS.forEach(function (l, i) { CORNER_I18N[l][k] = T[k][i]; }); });
 /* numele rândurilor din distinctă (EL_I18N) */
 var EL = {
-  "Fronte estraibile": ["Fronte estraibile", "Front scos", "Pull-out front", "Façade coulissante", "Auszugsfront", "Front wysuwany", "Frente extraíble"],
+  "Fronte estraibile": ["Fronte estraibile", "Front extractibil", "Pull-out front", "Façade coulissante", "Auszugsfront", "Front wysuwany", "Frente extraíble"],
   "Piano ribaltabile": ["Piano ribaltabile", "Plan rabatabil", "Fold-down flap", "Abattant rabattable", "Klappe (Klapptisch)", "Blat uchylny", "Tapa abatible"]
 };
 var CORNER_EL = {};
