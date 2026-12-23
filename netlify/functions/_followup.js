@@ -115,14 +115,17 @@ Ebanist · ebanist.com
 Piszę, ponieważ masz Ebanist Pro. To jedna wiadomość, a nie newsletter.` }
 };
 
-/* prima limbă a clientului pe care o avem; altfel engleză */
-export function langOf(locales) {
+/* adresa de facturare din România → română (Liviu, 23.12.2026: mulți au browserul
+   în engleză); altfel prima limbă a clientului pe care o avem; altfel engleză */
+export function langOf(locales, country) {
+  if (String(country || "").toUpperCase() === "RO") return "ro";
   for (const l of [].concat(locales || [])) {
     const k = String(l || "").slice(0, 2).toLowerCase();
     if (MAIL[k]) return k;
   }
   return "en";
 }
+const countryOf = o => (o && o.address && o.address.country) || "";
 export const markOf = email => "f-" + createHash("sha256").update(String(email).trim().toLowerCase()).digest("hex").slice(0, 40);
 
 /* null = se poate scrie; altfel motivul pentru care nu */
@@ -174,7 +177,7 @@ export async function run({ key, store, send, now = Date.now(), dry = false }) {
     const why = skipSub(s), c = s.customer;
     if (why) { skip(why); continue; }
     if (!c || typeof c !== "object" || c.deleted || !c.email) { skip("no-email"); continue; }
-    people.push({ customer: c.id, email: c.email, lang: langOf(c.preferred_locales) });
+    people.push({ customer: c.id, email: c.email, lang: langOf(c.preferred_locales, countryOf(c)) });
   }
   for (const s of await list("checkout/sessions?status=complete&limit=100&expand[]=data.line_items&expand[]=data.customer&" + range, key)) {
     if (s.mode !== "payment" || s.payment_status !== "paid" || !lifetimePlan(s)) continue;
@@ -182,7 +185,7 @@ export async function run({ key, store, send, now = Date.now(), dry = false }) {
     const c = s.customer && typeof s.customer === "object" ? s.customer : null;
     const email = (c && c.email) || (s.customer_details && s.customer_details.email);
     if (!c || !email) { skip("no-email"); continue; }
-    people.push({ customer: c.id, email, lang: langOf([s.locale].concat(c.preferred_locales || [])) });
+    people.push({ customer: c.id, email, lang: langOf([s.locale].concat(c.preferred_locales || []), countryOf(c) || countryOf(s.customer_details)) });
   }
 
   for (const p of people) {

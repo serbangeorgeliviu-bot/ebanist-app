@@ -46,6 +46,15 @@ test("limba din Stripe, altfel engleză", () => {
   assert.strictEqual(langOf(["hu", "ro-RO"]), "ro");
   assert.strictEqual(langOf(["hu"]), "en"); assert.strictEqual(langOf(null), "en");
 });
+test("adresă din România → română, orice limbă are browserul", async () => {
+  const ro = { address: { country: "RO" }, preferred_locales: ["en-GB"] };
+  const f = { id: "cs_live_f", created: T - 6 * DAY, mode: "payment", payment_status: "paid", locale: "en", customer: cust("f"),
+    customer_details: { address: { country: "RO" } }, line_items: { data: [{ price: { lookup_key: "ebanist_pro_founders" } }] } };
+  world({ subs: [sub("a", { customer: cust("a", ro) }), sub("b", { customer: cust("b", { address: { country: "GB" }, preferred_locales: ["en-GB"] }) }),
+    sub("c", { customer: cust("c", { address: null }) })], sessions: [f] });
+  const r = await go();
+  assert.deepStrictEqual(r.sent.map(q => q.m), [MAIL.ro, MAIL.en, MAIL.it, MAIL.ro]);
+});
 test("un client activ primește o dată, în limba lui", async () => {
   world({ subs: [sub("ana")] });
   const a = await go();
