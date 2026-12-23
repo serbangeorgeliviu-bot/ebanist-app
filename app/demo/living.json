@@ -241,13 +241,13 @@
     "larg": "P",
     "sp": "H"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Graphite Grey"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "S2 Sertare",
@@ -263,13 +263,13 @@
     "larg": "H",
     "sp": "P"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Graphite Grey"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "S2 Sertare",
@@ -850,13 +850,13 @@
     "larg": "P",
     "sp": "H"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Graphite Grey"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "C4 Console drawers",
@@ -872,13 +872,13 @@
     "larg": "H",
     "sp": "P"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Graphite Grey"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "C4 Console drawers",
@@ -1180,13 +1180,13 @@
     "larg": "P",
     "sp": "H"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Graphite Grey"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "D1 Sertare",
@@ -1202,13 +1202,13 @@
     "larg": "H",
     "sp": "P"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Graphite Grey"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "D1 Sertare",
@@ -1676,7 +1676,7 @@
    "gen": "R1 Desk",
    "modulo": "R1 Desk B",
    "elemento": "Fronte/Retro cassetto",
-   "lung": 336,
+   "lung": 372,
    "larg": 196,
    "pz": 6,
    "bordo": "1L",
@@ -1698,7 +1698,7 @@
    "gen": "R1 Desk",
    "modulo": "R1 Desk B",
    "elemento": "Fondo cassetto",
-   "lung": 336,
+   "lung": 372,
    "larg": 480,
    "pz": 3,
    "bordo": "",
@@ -2436,7 +2436,7 @@
    "rot": 0
   }
  },
- "geomVersion": 3,
+ "geomVersion": 4,
  "survey": {
   "walls": [
    {

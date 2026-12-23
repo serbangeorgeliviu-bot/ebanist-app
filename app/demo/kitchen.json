@@ -384,13 +384,13 @@
     "larg": "P",
     "sp": "H"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Soft Black"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "Base unit with drawers 1.6",
@@ -406,13 +406,13 @@
     "larg": "H",
     "sp": "P"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Soft Black"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "Base unit with drawers 1.6",
@@ -637,13 +637,13 @@
     "larg": "P",
     "sp": "H"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Soft Black"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "Hob base unit (drawers) 1.7",
@@ -659,13 +659,13 @@
     "larg": "H",
     "sp": "P"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Soft Black"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "Hob base unit (drawers) 1.7",
@@ -1146,13 +1146,13 @@
     "larg": "P",
     "sp": "H"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Soft Black"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "Base unit with drawers 2.1",
@@ -1168,13 +1168,13 @@
     "larg": "H",
     "sp": "P"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Soft Black"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "Base unit with drawers 2.1",
@@ -1387,13 +1387,13 @@
     "larg": "P",
     "sp": "H"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Soft Black"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "Base unit drawer + doors 2.2",
@@ -1409,13 +1409,13 @@
     "larg": "H",
     "sp": "P"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Soft Black"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "Base unit drawer + doors 2.2",
@@ -2016,13 +2016,13 @@
     "larg": "P",
     "sp": "H"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Soft Black"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "Pull-out pantry 1.3",
@@ -2038,13 +2038,13 @@
     "larg": "H",
     "sp": "P"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Soft Black"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "Pull-out pantry 1.3",
@@ -3375,13 +3375,13 @@
     "larg": "P",
     "sp": "H"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Soft Black"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "Island drawers",
@@ -3397,13 +3397,13 @@
     "larg": "H",
     "sp": "P"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Soft Black"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "Island drawers",
@@ -3946,13 +3946,13 @@
     "larg": "P",
     "sp": "H"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Soft Black"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "Oven tall unit (+ microwave) 1.2",
@@ -3968,13 +3968,13 @@
     "larg": "H",
     "sp": "P"
    },
-   "sp": 18,
-   "spSrc": null,
+   "sp": 16,
+   "spSrc": "mat",
    "seg": null,
    "ys": null,
    "scasso": null,
    "curve": null,
-   "materiale": "Soft Black"
+   "materiale": "Melamine chipboard White 16mm"
   },
   {
    "gen": "Oven tall unit (+ microwave) 1.2",
@@ -4786,7 +4786,7 @@
     "start": false,
     "end": false
    },
-   "wt": "wth9rmfuee74b",
+   "wt": "wtmpuu10g937s",
    "matStamp": "11ae0598"
   },
   "Kitchen worktop 1 B": {
@@ -4819,7 +4819,7 @@
     "start": false,
     "end": false
    },
-   "wt": "wth9rmfuee74b",
+   "wt": "wtmpuu10g937s",
    "matStamp": "11ae0598"
   },
   "Island drawers": {
@@ -5088,7 +5088,7 @@
    "rot": 0
   }
  },
- "geomVersion": 3,
+ "geomVersion": 4,
  "survey": {
   "walls": [
    {
@@ -5137,6 +5137,7 @@
    "depthWall": 320,
    "handles": "gola",
    "topT": 38,
+   "legs": 0,
    "depthTall": 600
   },
   "walls": {
@@ -5149,21 +5150,21 @@
        "fridge": "fridge178"
       },
       "up": null,
-      "id": "m13ei7re73y"
+      "id": "h72lrml9356"
      },
      {
       "type": "t_oven",
       "w": 600,
       "opts": {},
       "up": null,
-      "id": "k096esse73y"
+      "id": "ez52ds19356"
      },
      {
       "type": "t_pull",
       "w": 450,
       "opts": {},
       "up": null,
-      "id": "wkhdp04e73y"
+      "id": "4n88nh49356"
      },
      {
       "type": "n_dw",
@@ -5177,7 +5178,7 @@
         "h": 720
        }
       },
-      "id": "ozxz9tve73y"
+      "id": "8o1ac8e9356"
      },
      {
       "type": "b_sink",
@@ -5191,7 +5192,7 @@
         "h": 720
        }
       },
-      "id": "r7193jge73y"
+      "id": "1y4o0ar9356"
      },
      {
       "type": "b_drawers",
@@ -5205,7 +5206,7 @@
         "h": 720
        }
       },
-      "id": "26gzw6de73y"
+      "id": "x6e7xb79356"
      },
      {
       "type": "b_hobdr",
@@ -5220,7 +5221,7 @@
         "hood": "hood_chim90"
        }
       },
-      "id": "3pps275e73y"
+      "id": "epsbdnf9356"
      },
      {
       "type": "c_l",
@@ -5234,7 +5235,7 @@
         "h": 720
        }
       },
-      "id": "2wgda4se73y"
+      "id": "oxugcl69356"
      }
     ]
    },
@@ -5252,7 +5253,7 @@
         "h": 720
        }
       },
-      "id": "54v9p48e73y"
+      "id": "o4i4f8g9356"
      },
      {
       "type": "b_drdoor",
@@ -5264,7 +5265,7 @@
         "h": 720
        }
       },
-      "id": "1rsgbc6e73y"
+      "id": "p8hpakx9356"
      },
      {
       "type": "b_open",
@@ -5276,14 +5277,14 @@
         "h": 720
        }
       },
-      "id": "oe98b1xe73y"
+      "id": "liazueu9356"
      },
      {
       "type": "t_pantry",
       "w": 600,
       "opts": {},
       "up": null,
-      "id": "w9n6ui4e73y"
+      "id": "bvkie2r9356"
      }
     ]
    },
@@ -5319,12 +5320,12 @@
    "Open wall unit 2.2 ↑",
    "Wall unit with doors 2.3 ↑"
   ],
-  "sig": "[{\"workH\":900,\"bodyH\":720,\"wallBottom\":1450,\"wallH\":720,\"tallH\":2300,\"depthBase\":600,\"depthWall\":320,\"handles\":\"gola\",\"topT\":38,\"depthTall\":600},[[\"w1\",5850,90,[{\"type\":\"t_fridge\",\"w\":600,\"opts\":{\"fridge\":\"fridge178\"},\"up\":null,\"id\":\"m13ei7re73y\"},{\"type\":\"t_oven\",\"w\":600,\"opts\":{},\"up\":null,\"id\":\"k096esse73y\"},{\"type\":\"t_pull\",\"w\":450,\"opts\":{},\"up\":null,\"id\":\"wkhdp04e73y\"},{\"type\":\"n_dw\",\"w\":600,\"opts\":{\"appl\":\"dw60_total\"},\"up\":{\"type\":\"w_door\",\"opts\":{\"h\":720}},\"id\":\"ozxz9tve73y\"},{\"type\":\"b_sink\",\"w\":1000,\"opts\":{\"sink\":\"sink15\"},\"up\":{\"type\":\"w_glass\",\"opts\":{\"h\":720}},\"id\":\"r7193jge73y\"},{\"type\":\"b_drawers\",\"w\":800,\"opts\":{\"n\":3},\"up\":{\"type\":\"w_door\",\"opts\":{\"h\":720}},\"id\":\"26gzw6de73y\"},{\"type\":\"b_hobdr\",\"w\":900,\"opts\":{\"hob\":\"hob_ind90\",\"n\":3},\"up\":{\"type\":\"w_hoodspace\",\"opts\":{\"hood\":\"hood_chim90\"}},\"id\":\"3pps275e73y\"},{\"type\":\"c_l\",\"w\":900,\"opts\":{\"mech\":\"carousel\"},\"up\":{\"type\":\"w_corner\",\"opts\":{\"h\":720}},\"id\":\"2wgda4se73y\"}]],[\"w2\",4170,90,[{\"type\":\"b_drawers\",\"w\":800,\"opts\":{\"n\":3},\"up\":{\"type\":\"w_door\",\"opts\":{\"h\":720}},\"id\":\"54v9p48e73y\"},{\"type\":\"b_drdoor\",\"w\":800,\"opts\":{},\"up\":{\"type\":\"w_open\",\"opts\":{\"h\":720}},\"id\":\"1rsgbc6e73y\"},{\"type\":\"b_open\",\"w\":450,\"opts\":{},\"up\":{\"type\":\"w_door\",\"opts\":{\"h\":720}},\"id\":\"oe98b1xe73y\"},{\"type\":\"t_pantry\",\"w\":600,\"opts\":{},\"up\":null,\"id\":\"w9n6ui4e73y\"}]],[\"w3\",5850,90,[]],[\"w4\",4170,90,[]]],\"mitre\",\"blat_ceram_20\",[],\"egger_u899_st9_18\",\"egger_f187_st9_18\"]",
+  "sig": "[{\"workH\":900,\"bodyH\":720,\"wallBottom\":1450,\"wallH\":720,\"tallH\":2300,\"depthBase\":600,\"depthWall\":320,\"handles\":\"gola\",\"topT\":38,\"legs\":0,\"depthTall\":600},[[\"w1\",5850,90,[{\"type\":\"t_fridge\",\"w\":600,\"opts\":{\"fridge\":\"fridge178\"},\"up\":null,\"id\":\"h72lrml9356\"},{\"type\":\"t_oven\",\"w\":600,\"opts\":{},\"up\":null,\"id\":\"ez52ds19356\"},{\"type\":\"t_pull\",\"w\":450,\"opts\":{},\"up\":null,\"id\":\"4n88nh49356\"},{\"type\":\"n_dw\",\"w\":600,\"opts\":{\"appl\":\"dw60_total\"},\"up\":{\"type\":\"w_door\",\"opts\":{\"h\":720}},\"id\":\"8o1ac8e9356\"},{\"type\":\"b_sink\",\"w\":1000,\"opts\":{\"sink\":\"sink15\"},\"up\":{\"type\":\"w_glass\",\"opts\":{\"h\":720}},\"id\":\"1y4o0ar9356\"},{\"type\":\"b_drawers\",\"w\":800,\"opts\":{\"n\":3},\"up\":{\"type\":\"w_door\",\"opts\":{\"h\":720}},\"id\":\"x6e7xb79356\"},{\"type\":\"b_hobdr\",\"w\":900,\"opts\":{\"hob\":\"hob_ind90\",\"n\":3},\"up\":{\"type\":\"w_hoodspace\",\"opts\":{\"hood\":\"hood_chim90\"}},\"id\":\"epsbdnf9356\"},{\"type\":\"c_l\",\"w\":900,\"opts\":{\"mech\":\"carousel\"},\"up\":{\"type\":\"w_corner\",\"opts\":{\"h\":720}},\"id\":\"oxugcl69356\"}]],[\"w2\",4170,90,[{\"type\":\"b_drawers\",\"w\":800,\"opts\":{\"n\":3},\"up\":{\"type\":\"w_door\",\"opts\":{\"h\":720}},\"id\":\"o4i4f8g9356\"},{\"type\":\"b_drdoor\",\"w\":800,\"opts\":{},\"up\":{\"type\":\"w_open\",\"opts\":{\"h\":720}},\"id\":\"p8hpakx9356\"},{\"type\":\"b_open\",\"w\":450,\"opts\":{},\"up\":{\"type\":\"w_door\",\"opts\":{\"h\":720}},\"id\":\"liazueu9356\"},{\"type\":\"t_pantry\",\"w\":600,\"opts\":{},\"up\":null,\"id\":\"bvkie2r9356\"}]],[\"w3\",5850,90,[]],[\"w4\",4170,90,[]]],\"mitre\",\"blat_ceram_20\",[],\"egger_u899_st9_18\",\"egger_f187_st9_18\"]",
   "err": null
  },
  "worktops": [
   {
-   "id": "wth9rmfuee74b",
+   "id": "wtmpuu10g937s",
    "name": "Kitchen worktop 1",
    "mods": [
     "Dishwasher niche 1.4",

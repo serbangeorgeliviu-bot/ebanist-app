@@ -6,9 +6,9 @@
   "operations": 664,
   "sheets": 102,
   "hwLines": 47,
-  "hwQty": 166,
+  "hwQty": 165,
   "hwFree": 0,
-  "netto": 4161.63,
+  "netto": 4088.45,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 2,
@@ -27,7 +27,7 @@
    "guida": 18
   },
   "roomMods": 8,
-  "cutHash": "4afa40dd99be4820"
+  "cutHash": "f6bcd86023edef61"
  },
  "living": {
   "bodies": 16,
@@ -38,7 +38,7 @@
   "hwLines": 46,
   "hwQty": 255,
   "hwFree": 0,
-  "netto": 4611.81,
+  "netto": 4387.15,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 7,
@@ -59,7 +59,7 @@
    "leddim": 2
   },
   "roomMods": 16,
-  "cutHash": "0737cf43c8465fee"
+  "cutHash": "d9e4dacfe2ca205d"
  },
  "sufragerie": {
   "bodies": 11,
@@ -70,7 +70,7 @@
   "hwLines": 46,
   "hwQty": 134.68,
   "hwFree": 0,
-  "netto": 3102.64,
+  "netto": 2958.99,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 3,
@@ -89,7 +89,7 @@
    "ledh": 5
   },
   "roomMods": 11,
-  "cutHash": "10fa04b6666d3a53"
+  "cutHash": "a5cc650ac14213f3"
  },
  "bucatarie": {
   "bodies": 12,
@@ -100,7 +100,7 @@
   "hwLines": 46,
   "hwQty": 296,
   "hwFree": 0,
-  "netto": 6308.84,
+  "netto": 5840.73,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 3,
@@ -118,7 +118,7 @@
    "pushdunit": 6
   },
   "roomMods": 12,
-  "cutHash": "c3ef5d8b905cf8c6"
+  "cutHash": "afb12c1b0b363684"
  },
  "spalatorie": {
   "bodies": 7,
@@ -129,7 +129,7 @@
   "hwLines": 46,
   "hwQty": 163,
   "hwFree": 0,
-  "netto": 2960.94,
+  "netto": 2875.6,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 3,
@@ -148,7 +148,7 @@
    "leddim": 1
   },
   "roomMods": 7,
-  "cutHash": "37da82693e23baf2"
+  "cutHash": "c1fdca7b4f0da59f"
  },
  "birou": {
   "bodies": 6,
@@ -159,7 +159,7 @@
   "hwLines": 47,
   "hwQty": 207,
   "hwFree": 0,
-  "netto": 3712.55,
+  "netto": 3598.84,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 3,
@@ -178,7 +178,7 @@
    "reggipiano": 52
   },
   "roomMods": 6,
-  "cutHash": "b27142e3a6318bb5"
+  "cutHash": "5bbcdf7941135dc0"
  },
  "bar": {
   "bodies": 9,
@@ -189,7 +189,7 @@
   "hwLines": 46,
   "hwQty": 178,
   "hwFree": 0,
-  "netto": 5244.07,
+  "netto": 4906,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 6,
@@ -208,7 +208,7 @@
    "reggipiano": 24
   },
   "roomMods": 9,
-  "cutHash": "efef80e2567b44f9"
+  "cutHash": "9ca7096bb344bad8"
  },
  "dormitor": {
   "bodies": 8,
@@ -219,7 +219,7 @@
   "hwLines": 46,
   "hwQty": 261.2,
   "hwFree": 0,
-  "netto": 3864.27,
+  "netto": 3696.56,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 0,
@@ -234,7 +234,7 @@
    "reggipiano": 48
   },
   "roomMods": 8,
-  "cutHash": "e993fec4bb4cf57c"
+  "cutHash": "77372becf9f75470"
  },
  "dressing": {
   "bodies": 10,
@@ -245,7 +245,7 @@
   "hwLines": 46,
   "hwQty": 282,
   "hwFree": 0,
-  "netto": 5547.88,
+  "netto": 5312.78,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 4,
@@ -264,7 +264,7 @@
    "pushdunit": 6
   },
   "roomMods": 10,
-  "cutHash": "5e41886adef891fe"
+  "cutHash": "fb3a7c65534dfabd"
  },
  "baie": {
   "bodies": 7,
@@ -275,7 +275,7 @@
   "hwLines": 46,
   "hwQty": 151,
   "hwFree": 0,
-  "netto": 2122.09,
+  "netto": 2012.74,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 3,
@@ -293,7 +293,7 @@
    "reggipiano": 16
   },
   "roomMods": 7,
-  "cutHash": "7a5f5461c2b7a9e3"
+  "cutHash": "7b5e7fad63166793"
  },
  "oaspeti": {
   "bodies": 5,
@@ -304,7 +304,7 @@
   "hwLines": 47,
   "hwQty": 197,
   "hwFree": 0,
-  "netto": 2690.73,
+  "netto": 2620.16,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 0,
@@ -317,7 +317,7 @@
    "guida": 8
   },
   "roomMods": 5,
-  "cutHash": "991a93e620b5532a"
+  "cutHash": "d4a4d9ba6186349f"
  },
  "terasa": {
   "bodies": 7,
@@ -326,9 +326,9 @@
   "operations": 340,
   "sheets": 52,
   "hwLines": 46,
-  "hwQty": 107,
+  "hwQty": 105,
   "hwFree": 0,
-  "netto": 1678.7,
+  "netto": 1594.17,
   "buildWarn": {},
   "auditBlocking": 0,
   "auditWarn": 2,
@@ -345,6 +345,6 @@
    "guida": 6
   },
   "roomMods": 7,
-  "cutHash": "68e9afeb3cb63331"
+  "cutHash": "bfebc594e633948c"
  }
 }
