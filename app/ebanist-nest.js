@@ -6,6 +6,7 @@
    Fiecare coală cu defecte pornește cu zonele TĂIATE din arbore (aceleași tăieri de ghilotină, cu lama): frunza zonei e ocupată,
    deci nicio piesă nu o atinge și nicio tăiere nu e inventată de dragul ei. Fără defecte, rezultatul e cel de dinainte.
    `groups` (D-277, opțional, din ebanist-grain.js) = fronturi cu fibră continuă: [{id, name, axis:"x"|"y", parts:[{ref,w,h,swap}]}].
+   `norotAll` (opțional) = decor direcțional pe tot proiectul: nicio piesă nu se rotește.
    Un grup se așază ca O fâșie care nu se rotește și se desparte apoi cu lama, în ordinea lui; dreptunghiurile lui poartă
    `set:{id,name,k,n,swap}`. Un grup care nu încape se taie pe bucăți (fibra blocată) și e raportat în `grainInfo.failed`. */
 (function (root) {
@@ -169,6 +170,9 @@ function gPack(items,PL,PW,kerf,rule,pick,stock,defs){
   const pool=(stock||[]).slice().sort((a,b)=>a.L*a.W-b.L*b.W);
   const taken=new Set();
   const dfs=defs||[];
+  /* fiecare coală nouă fără defecte primește cel puțin o piesă: limita crește cu numărul de piese; o piesă care nu se poate pune ajunge în `left`
+     (raportată), nu golește tot planul */
+  const lim=400+items.length, left=[];
   let newNo=0;
   for(const it of items){
     let done=false;
@@ -187,15 +191,16 @@ function gPack(items,PL,PW,kerf,rule,pick,stock,defs){
     /* coală nouă. Una cu defecte care nu primește piesa rămâne în listă (poate o ia o piesă mai mică) și se trece la următoarea;
        dacă la sfârșit a rămas goală, nu se folosește deloc. */
     for(;;){
-      if(++newNo>400) return null;
+      if(++newNo>lim){ it.defect=true; left.push(it); break; }   // numai cu zone de defect: nicio coală n-o primește
       const bd=gBoard(PL,PW,dfs.filter(d=>!d.sheet||d.sheet===newNo),kerf,null);
       bd.sheetNo=newNo;
       boards.push(bd);
       if(gPlace(bd,it,kerf,rule,pick)) break;
-      if(!bd.hasDef) return null;
+      if(!bd.hasDef){ boards.pop(); newNo--; left.push(it); break; }
     }
   }
   const used=boards.filter(b=>b.rects.length);
+  used.left=left;
   used.lost=boards.filter(b=>!b.rects.length).map(b=>b.sheetNo);
   return used;
 }
@@ -215,9 +220,9 @@ const G_ORDERS=[
   (a,b)=>b.w-a.w || b.h-a.h,
 ];
 
-function nest(piecesIn,PL,PW,kerf,stock,cutLW,defects,groups){
+function nest(piecesIn,PL,PW,kerf,stock,cutLW,defects,groups,norotAll){
   const all=(skip)=>{ const out=[];
-    for(const x of piecesIn){ const c=cutLW?cutLW(x):{L:x.lung,W:x.larg}; for(let i=(skip&&skip.get(x))||0;i<x.pz;i++) out.push({w:c.L,h:c.W,ref:x,norot:!!x.grain}); }
+    for(const x of piecesIn){ const c=cutLW?cutLW(x):{L:x.lung,W:x.larg}; for(let i=(skip&&skip.get(x))||0;i<x.pz;i++) out.push({w:c.L,h:c.W,ref:x,norot:!!(norotAll||x.grain)}); }
     return out; };
   /* D-277: bucățile din grupuri ies din rândurile lor și intră ca fâșie */
   const gs=(groups||[]).filter(g=>g&&g.parts&&g.parts.length>1), taken=new Map();
@@ -240,7 +245,7 @@ function nest(piecesIn,PL,PW,kerf,stock,cutLW,defects,groups){
   }
   for(const it of items){
     const fits=it.norot?(it.w<=PL&&it.h<=PW):fitsAny(it.w,it.h);
-    if(!fits){ skipped.push(it); continue; }
+    if(!fits){ (fitsStock(it)?todo:skipped).push(it); continue; }   // mai mare decât coala, dar intră pe un rest din stoc
     /* o piesă care încape pe coală curată, dar nu pe una cu zonele care se repetă pe fiecare coală: nu se pune nicăieri */
     if(allDefs.length&&!fitsStock(it)&&!gPlace(gBoard(PL,PW,allDefs,kerf,null),it,kerf,"short","short")){
       it.defect=true; skipped.push(it); continue;
@@ -248,20 +253,21 @@ function nest(piecesIn,PL,PW,kerf,stock,cutLW,defects,groups){
     todo.push(it);
   }
   // conta i pannelli NUOVI, non i ritagli: quelli sono gia pagati
-  const rank=r=>({neu:r.filter(b=>!b.stock).length, st:r.filter(b=>b.stock).length,
+  const rank=r=>({left:r.left.length, neu:r.filter(b=>!b.stock).length, st:r.filter(b=>b.stock).length,
                   free:r.length?gBiggestFree(r[r.length-1]):0});
   const solve=(dd,stk,what)=>{
     let best=null,bestR=null;
     for(const ord of G_ORDERS) for(const rule of ["short","long"]) for(const pick of ["short","area"]){
       const r=gPack((what||todo).slice().sort(ord),PL,PW,kerf,rule,pick,stk,dd);
-      if(!r) continue;
       const s=rank(r);
+      if(bestR&&s.left!==bestR.left){ if(s.left<bestR.left){ best=r; bestR=s; } continue; }
       if(!bestR || s.neu<bestR.neu || (s.neu===bestR.neu && s.st<bestR.st) ||
          (s.neu===bestR.neu && s.st===bestR.st && s.free>bestR.free)){ best=r; bestR=s; }
     }
     return {best,bestR};
   };
   const run=solve(defs,stock), best=run.best;
+  ((best&&best.left)||[]).forEach(it=>{ if(it.group) it.group.parts.forEach(q=>skipped.push({w:q.w,h:q.h,ref:q.ref,norot:true})); else skipped.push(it); });
   const info={extra:0,lost:(best&&best.lost)||[],blocked:skipped.filter(x=>x.defect).length};
   if(hasDefects&&run.bestR){
     /* cât costă zonele: aceleași piese pe coli fără defecte (panouri noi în plus) */
@@ -278,7 +284,7 @@ function nest(piecesIn,PL,PW,kerf,stock,cutLW,defects,groups){
     bd.eff=bd.used/(bd.L*bd.W)*100;
     bd.cuts=gCuts(bd.root);
     bd.seq=gSeq(bd.root);
-    bd.free=gLeaves(bd.root,[]).map(n=>({x:Math.round(n.x),y:Math.round(n.y),w:Math.round(n.w),h:Math.round(n.h)}));
+    bd.free=gLeaves(bd.root,[]).map(n=>({x:Math.round(n.x),y:Math.round(n.y),w:Math.floor(n.w+G_EPS),h:Math.floor(n.h+G_EPS)}));   // restul nu se rotunjește în sus: intră în stoc
     bd.sheetNo=bd.stock?0:bd.sheetNo;
     return bd;
   });
