@@ -62,7 +62,7 @@ opsHingeKg: ["Anta di circa {v} kg: oltre il peso massimo del produttore per {n}
   "Porte d'environ {v} kg : au-dessus du maximum du fabricant pour {n} charnières ({hi} kg). Ajoutez des charnières ou faites un montage d'essai.",
   "Tür von etwa {v} kg: über dem Herstellermaximum für {n} Scharniere ({hi} kg). Scharniere ergänzen oder Probemontage.",
   "Drzwi o masie ok. {v} kg: powyżej maksimum producenta dla {n} zawiasów ({hi} kg). Dodaj zawiasy lub zrób próbny montaż.",
-  "Puerta de unos {v} kg: por encima del máximo del fabricante para {n} bisagras ({hi} kg). Añada bisagras o haga un montaje de prueba."],
+  "Puerta de unos {v} kg: por encima del máximo del fabricante para {n} bisagras ({hi} kg). Añade bisagras o haz un montaje de prueba."],
 /* --- fișa tehnică (butonul din Catalog) --- */
 hmDoorTh: ["Spessore anta (mm)", "Grosimea ușii (mm)", "Door thickness (mm)", "Épaisseur de porte (mm)", "Türdicke (mm)", "Grubość drzwi (mm)", "Grosor de puerta (mm)"],
 hmCup: ["Tazza", "Cupa", "Cup", "Cuvette", "Topf", "Puszka", "Cazoleta"],

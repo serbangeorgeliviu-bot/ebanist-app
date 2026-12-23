@@ -2874,7 +2874,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await pg.click("[data-wcalc]"); await pg.waitForTimeout(350);
     const d = await pg.evaluate(() => { const p = proj(); return {
       rows: p.pieces.filter(x => x.role === "blat").map(x => [x.modulo, x.lung, x.larg, x.sp, x.bordo, x.materiale]),
-      lay: p.layout["Blat 1 A"], names: p.worktops[0].names }; });
+      lay: p.layout[p.worktops[0].name + " A"], names: p.worktops[0].names }; });
     ok("U.8: doua piese, câte una pe perete, grosimea din material (38)", d.rows.length === 2 && d.rows.every(r => r[3] === 38) && d.names.length === 2);
     ok("U.8: perete 1 trece pana in colt (3000), perete 2 se opreste in muchia ei", d.rows[0][1] === 3000 && d.rows[1][1] === 2200 - d.rows[0][2]);
     ok("U.8: se asaza pe corpuri (lift = cota de sus)", d.lay && d.lay.lift === 720 && d.lay.wall === "w1");
@@ -2883,7 +2883,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     /* se muta un corp: blatul nu se recalculeaza singur, spune ca nu mai corespunde */
     await pg.evaluate(() => { layout()["Base2"].from = 900; persist(); renderPlan(); });
     ok("U.8: un corp mutat → «nu mai corespunde», piesele raman cum erau", await pg.evaluate(() => /no longer matches|non corrisponde|nu mai corespunde|ne correspond/.test(document.getElementById("svWtList").innerText) && proj().pieces.filter(x => x.role === "blat").length === 2));
-    ok("U.8: modulele blat nu se deschid in constructor", await pg.evaluate(() => { openBuilder("Blat 1 A"); return currentView === "survey"; }));
+    ok("U.8: modulele blat nu se deschid in constructor", await pg.evaluate(() => { openBuilder(proj().worktops[0].name + " A"); return currentView === "survey"; }));
     /* restul aplicatiei citeste blatul fara sa cada */
     const smoke = await pg.evaluate(async () => {
       const o = {}; const p = proj();
@@ -4286,7 +4286,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       const p = proj(); const n0 = p.pieces.length; document.getElementById("dcAdd").click();
       o.added = p.pieces.length - n0 === DCR_RES.parts.length;
       p.pieces = p.pieces.filter(x => x.modulo !== t("dcModule")); persist();
-      o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["dcBtn", "dcTitle", "dcGrp", "dcAdd", "dcNote", "dcPart_base", "dcNoCode"].every(k => I18N[l][k]));
+      o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["dwcBtn", "dwcTitle", "dcGrp", "dwcAdd", "dcNote", "dcPart_base", "dcNoCode"].every(k => I18N[l][k]));
       closeSheets(); return o; });
     ok("Calculator de sertare (D-222): se deschide, cotele = ale unui corp real, planul de tăiere (Pro), „Adaugă” pune piesele în proiect, texte în 7 limbi", dcv.open && dcv.parts > 0 && dcv.ok && dcv.same && dcv.svg && dcv.added && dcv.i18n, JSON.stringify(dcv));
     /* D-224/D-225 — calculator de pante + previzualizare rost în sumar */
@@ -4307,7 +4307,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       renderSummary();
       o.sn = /%/.test(document.getElementById("sumNest").textContent) && !!document.getElementById("btnSnOpen");
       p.pieces = []; p.configs = {}; persist();
-      o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["slBtn", "slTitle", "slApply", "slErrFlat", "snTitle", "snRow", "snOpen"].every(k => I18N[l][k]));
+      o.i18n = ["it", "ro", "en", "fr", "de", "pl", "es"].every(l => ["slBtn", "slpTitle", "slApply", "slErrFlat", "snTitle", "snRow", "snOpen"].every(k => I18N[l][k]));
       closeSheets(); return o; });
     ok("Pante și previzualizare rost (D-224/D-225): calculatorul se deschide, «Aplică» completează Constructorul, sumarul arată rostul, texte în 7 limbi", slv.open && slv.angle && slv.applied && slv.cfg && slv.pieces && slv.sn && slv.i18n, JSON.stringify(slv));
     /* D-226 — „Din poză, cu AI-ul tău”: promptul, verificarea răspunsului, poarta Pro, construirea */

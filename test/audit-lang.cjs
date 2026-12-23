@@ -10,7 +10,8 @@ const ALL = ["it", "ro", "en", "fr", "de", "pl", "es"], LANGS = (process.argv[2]
 const srv = http.createServer((q, r) => { let f = path.join(root, decodeURIComponent(q.url.split("?")[0])); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, "index.html");
   if (!f.startsWith(root) || !fs.existsSync(f)) { r.statusCode = 404; return r.end(); }
   r.setHeader("content-type", { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".css": "text/css", ".svg": "image/svg+xml" }[path.extname(f)] || "application/octet-stream"); fs.createReadStream(f).pipe(r); });
-const IN = async ([PART, L]) => {
+const SCR = (process.argv[4] || "").split(",").filter(Boolean);   /* al treilea parametru (numai ui): ecranele/scenele, separate prin virgulă */
+const IN = async ([PART, L, SCR]) => {
   const T = {}, errs = [], w = ms => new Promise(r => setTimeout(r, ms));
   let surf = "start"; const add = (s, at) => { s = String(s == null ? "" : s).replace(/\s+/g, " ").trim(); if (!/\p{L}{2}/u.test(s)) return; s = s.replace(/\d+([.,]\d+)?/g, "#").slice(0, 400); (T[s] = T[s] || {})[at || surf] = 1; };
   const SKIP = "script,style,#shLang,#langList,[data-lang]";
@@ -18,6 +19,12 @@ const IN = async ([PART, L]) => {
     if (n.nodeType === 3) { if (!n.parentElement || !n.parentElement.closest(SKIP)) add(n.nodeValue, at); }
     else if (n.getAttribute && !n.closest(SKIP)) ["title", "placeholder", "aria-label", "alt"].forEach(a => { const v = n.getAttribute(a); if (v) add(v, at + "@" + a); });
     n = tw.nextNode(); } };
+  /* partea ui: numai ce se vede (textul static dintr-o foaie închisă se rescrie la deschidere) și numai textul propriu al elementului */
+  const SEEN = {}; const vis = (r, at) => { document.querySelectorAll(".sheet.on,.dlg.on").forEach(e => { SEEN[e.id || e.className] = 1; });
+    const tw = document.createTreeWalker(r, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT); let n = r; while (n) {
+      const e = n.nodeType === 3 ? n.parentElement : n;
+      if (e && !e.closest(SKIP) && !e.closest(".sheet:not(.on)") && (!e.checkVisibility || e.checkVisibility())) { if (n.nodeType === 3) add(n.nodeValue, at); else ["title", "placeholder", "aria-label", "alt"].forEach(a => { const v = n.getAttribute(a); if (v) add(v, at + "@" + a); }); }
+      n = tw.nextNode(); } };
   const html = (h, at) => { const d = new DOMParser().parseFromString(String(h || ""), "text/html"); d.querySelectorAll("script,style").forEach(e => e.remove()); dom(d.body, at); };
   const lines = (s, at) => String(s || "").split(/[\r\n;]+/).forEach(z => add(z, at));
   /* ce iese pe alte căi: toast, desen pe canvas, fișiere, ferestre */
@@ -68,20 +75,37 @@ const IN = async ([PART, L]) => {
     safe("ui", () => mk("armadio", { doors: 2, drawers: 2 }));
     const snap = JSON.stringify(state);
     const back = () => { try { closeSheets(); document.querySelectorAll(".dlg,.dialog,.modal").forEach(e => e.classList.remove("on")); const s = JSON.parse(snap); Object.keys(s).forEach(k => { state[k] = s[k]; }); state.lang = L; } catch (e) {} };
-    for (const v of ["projects", "survey", "build", "kitchen", "list", "nest", "summary"]) {
-      safe("ecran " + v, () => { setView(v); }); await w(120); dom(document.body, "ecran " + v);
+    for (const v of ["projects", "survey", "build", "kitchen", "list", "nest", "summary"].filter(x => !SCR.length || SCR.includes(x))) {
+      safe("ecran " + v, () => { setView(v); }); await w(120); vis(document.body, "ecran " + v);
       const n = $("v-" + v).querySelectorAll("button,summary,[role=button],select,[data-act]").length;
       for (let i = 0; i < Math.min(n, 260); i++) { const el = $("v-" + v).querySelectorAll("button,summary,[role=button],select,[data-act]")[i]; if (!el) continue;
         const id = (el.id || el.dataset.act || el.className || el.tagName) + "", at = `${v}/${id.slice(0, 40)}`; if (NO.test(id) || el.disabled || el.closest("#shLang")) continue;
-        surf = at; if (el.tagName === "SELECT") { const opts = [...el.options].slice(0, 14).map(o => o.value), o0 = el.value; for (const o of opts) { el.value = o; try { el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {} } dom($("v-" + v), at); el.value = o0; try { el.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {} continue; }
+        surf = at; if (el.tagName === "SELECT") { const opts = [...el.options].slice(0, 14).map(o => o.value), o0 = el.value; for (const o of opts) { el.value = o; try { el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {} } vis($("v-" + v), at); el.value = o0; try { el.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {} continue; }
         try { el.click(); } catch (e) { errs.push(at + ": " + e.message); } await w(12);
-        const open = document.querySelectorAll(".sheet.on,.dlg.on,[role=dialog]"); open.forEach(s => dom(s, at)); dom($("v-" + v), at); const tt = $("toast"); if (tt) dom(tt, at);
-        for (const s of document.querySelectorAll(".sheet.on")) { const m = s.querySelectorAll("button,summary,select").length; for (let j = 0; j < Math.min(m, 60); j++) { const b = s.querySelectorAll("button,summary")[j]; if (!b || !s.classList.contains("on") || NO.test((b.id || "") + (b.className || "") + (b.dataset.act || ""))) continue; surf = at + ">" + (b.id || b.className || "buton").slice(0, 30); try { b.click(); } catch (e) { errs.push(surf + ": " + e.message); } if (j % 4 === 0) await w(4); dom(s, surf); } }
+        const open = document.querySelectorAll(".sheet.on,.dlg.on,[role=dialog]"); open.forEach(s => vis(s, at)); vis($("v-" + v), at); const tt = $("toast"); if (tt) vis(tt, at);
+        for (const s of document.querySelectorAll(".sheet.on")) { const m = s.querySelectorAll("button,summary,select").length; for (let j = 0; j < Math.min(m, 60); j++) { const b = s.querySelectorAll("button,summary")[j]; if (!b || !s.classList.contains("on") || NO.test((b.id || "") + (b.className || "") + (b.dataset.act || ""))) continue; surf = at + ">" + (b.id || b.className || "buton").slice(0, 30); try { b.click(); } catch (e) { errs.push(surf + ": " + e.message); } if (j % 4 === 0) await w(4); vis(s, surf); } }
         surf = at; if (currentView !== v || document.querySelector(".sheet.on")) { back(); try { setView(v); } catch (e) { errs.push(at + " înapoi: " + e.message); } } }
       back();
     }
+    if (window.GL3D && SCR.length) window.GL3D.render = () => {};   /* numai text: desenul 3D software ar ține minute */
+    const want = x => !SCR.length || SCR.includes(x);
+    /* foile care nu se deschid din clicurile de mai sus: antet, setări, cont, Pro, ajutor, atelier, unelte de proiect */
+    const FOI = { set: () => $("btnSettings").click(), lang: () => $("btnLang").click(), help: () => helpOpen(), news: () => newsOpen(), account: () => { renderAccount(); openSheet("shAccount"); }, pro: () => openPro("export"), atelier: () => atOpenSheet(), pwd: () => openPwdSheet(),
+      csv: () => importCsv("nume;lungime;latime;buc\nPolita;800,5;300;2\nX;abc;300;1", "a.csv"), slope: () => slSheet(), draw: () => dcSheet(), photo: () => paSheet(), coll: () => collSheet({ mode: "new" }), demo: () => demoSheet(), piece: () => openPieceEditor(proj().pieces[0].id), piece0: () => openPieceEditor(null), project: () => openProjectEditor(proj().id), project0: () => openProjectEditor(null),
+      part: () => { const n = Object.keys(proj().configs)[0], M = mModel(proj(), n); openPartSheet(M, M.ops.pieces[0], 5); }, mat: () => matPickOpen("bMatBody", {}), closure: () => closureGate(() => {}), pack: () => packOpen(), jig: () => jigOpen(), saw: () => sawOpen(), def: () => defOpen(), grain: () => gsOpen(), cnc: () => { window.entOn = () => true; cncSync(); setView("cnc"); },
+      stats: () => $("btnStats").click(), summary: () => $("btnSummary").click(), transp: () => $("btnTransp").click(), stock: () => $("btnStock").click(), stations: () => $("btnStations").click(), catalog: () => $("btnCatalog").click(), room: () => $("btnRoom3D").click(), advice: () => adviceSheet(), audit: () => auditSheet([]), order: () => $("orSendBtn").click(), client: () => clientOpen(), decor: () => { $("btnRoom3D").click(); EBDecorUI.open("decor"); }, vanity: () => EBVanityUI.open(), mirror: () => EBVanityUI.openMirror(), column: () => EBVanityUI.openColumn(), hwPick: () => { setView("build"); EBHwUI.open("balamale"); } };
+    const walk = document.querySelector("#v-list") && (async (k, clicks) => { const at = "foaie:" + k; safe(at, FOI[k]); await w(k === "room" || k === "client" || k === "cnc" ? 700 : 60); const open = [...document.querySelectorAll(".sheet.on,.dlg.on,[role=dialog]")].filter(e => !e.checkVisibility || e.checkVisibility()); if (!open.length) vis(document.body, at); const tt = $("toast"); if (tt) vis(tt, at + ">toast");
+      for (const s of open) { s.querySelectorAll("details").forEach(d => d.open = true); vis(s, at); if (!clicks) continue; const m = Math.min(90, s.querySelectorAll("button,select,summary").length); for (let j = 0; j < m; j++) { const b = s.querySelectorAll("button,select,summary")[j]; if (!b || b.disabled || !s.classList.contains("on") || NO.test((b.id || "") + (b.className || "") + (b.dataset.act || ""))) continue; surf = at + ">" + (b.id || b.className || "buton").slice(0, 30);
+        try { if (b.tagName === "SELECT") { for (const o of [...b.options].slice(0, 10).map(o => o.value)) { b.value = o; b.dispatchEvent(new Event("change", { bubbles: true })); vis(s, surf); } } else b.click(); } catch (e) { errs.push(surf + ": " + e.message); } await w(3); vis(s, surf); if (tt) vis(tt, surf + ">toast"); } } back(); });
+    if (want("foi")) for (const k of Object.keys(FOI)) await walk(k, 1);
+    /* tipologiile: pasul de constructor, mesajele lui, distinta și foaia piesei pentru fiecare; „tip:<listă>” e tot aici */
+    for (const [i, k] of Object.keys(PRESETS).entries()) { if (!want("tip") && !want("tip:" + k) && !(SCR[0] === "tip%" && i % +SCR[2] === +SCR[1])) continue;
+      const at = "tip:" + k; safe(at, () => { mk(k, {}); setView("build"); presetApply({ k, name: k, cfg: PRESETS[k], user: 0 }); }); await w(150); vis($("v-build"), at); const tt = $("toast"); if (tt) vis(tt, at);
+      for (let j = 0; j < 400; j++) { const el = $("v-build").querySelectorAll("select,input[type=checkbox],summary")[j]; if (!el) break; if (!el.checkVisibility() || el.disabled || NO.test(el.id) || el.id === "bTipo") continue; surf = at + ">" + (el.id || el.tagName);
+        try { if (el.tagName === "SELECT") { const o0 = el.value; for (const o of [...el.options].slice(0, 8).map(o => o.value)) { el.value = o; el.dispatchEvent(new Event("change", { bubbles: true })); await w(2); vis($("v-build"), surf); } el.value = o0; el.dispatchEvent(new Event("change", { bubbles: true })); } else { el.click(); await w(2); vis($("v-build"), surf); if (el.type === "checkbox") el.click(); } } catch (e) { errs.push(surf + ": " + e.message); } }
+      safe(at + ">distinta", () => { closeSheets(); setView("list"); vis($("v-list"), at + ">distinta"); }); back(); }
   }
-  return { T, errs: [...new Set(errs)] };
+  return { T, errs: [...new Set(errs)], seen: Object.keys(SEEN) };
 };
 (async () => {
   const exe = process.env.CHROME_PATH || ["/opt/pw-browsers/chromium-1194/chrome-linux/chrome", "/opt/pw-browsers/chromium"].find(p => fs.existsSync(p));
@@ -92,7 +116,7 @@ const IN = async ([PART, L]) => {
     const pg = await ctx.newPage(); pg.setDefaultTimeout(+(process.env.TMO || 280000)); await pg.goto(`http://127.0.0.1:${srv.address().port}/app/index.html?lang=${L}`);
     await pg.waitForFunction(() => window.MAT_LOADED === true); await pg.waitForTimeout(2000); await pg.locator("#btnIntroGo").click({ timeout: 1500 }).catch(() => {});
     const on = await pg.evaluate(L => { if (state.lang !== L) { state.lang = L; applyLang(); render(); } return state.lang; }, L); if (on !== L) throw new Error("limba nu s-a schimbat: " + L);
-    try { R[L] = await pg.evaluate(IN, [PART, L]); } catch (e) { R[L] = { T: {}, errs: ["OPRIT: " + String(e).slice(0, 200)] }; } await ctx.close(); } };
+    try { R[L] = await pg.evaluate(IN, [PART, L, SCR]); } catch (e) { R[L] = { T: {}, errs: ["OPRIT: " + String(e).slice(0, 200)] }; } await ctx.close(); } };
   await Promise.all([one(), one(), one()]); await b.close(); srv.close();
   if (process.env.OUT) fs.writeFileSync(process.env.OUT, JSON.stringify(R));
   require("./audit-lang-report.cjs")(R, LANGS);

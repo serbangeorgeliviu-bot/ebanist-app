@@ -151,7 +151,7 @@ export async function uploadModel(blob, filename) {
   });
   if (!r.ok) throw new Error("upload " + r.status);
   const j = await r.json().catch(() => null);
-  if (!j || !j.url) throw new Error("indirizzo non restituito");
+  if (!j || !j.url) throw new Error("no-address");
   return j.url;
 }
 

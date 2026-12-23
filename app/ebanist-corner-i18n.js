@@ -53,7 +53,7 @@ cuWhat_wi: ["larghezza interna (mm)", "lățimea interioară (mm)", "inside widt
 cuWhat_hi: ["altezza interna (mm)", "înălțimea interioară (mm)", "inside height (mm)", "hauteur intérieure (mm)", "Innenhöhe (mm)", "wysokość wewnętrzna (mm)", "alto interior (mm)"],
 cuWhat_depth: ["profondità interna (mm)", "adâncimea interioară (mm)", "inside depth (mm)", "profondeur intérieure (mm)", "Innentiefe (mm)", "głębokość wewnętrzna (mm)", "fondo interior (mm)"],
 cuWhat_cab: ["larghezza del corpo (mm)", "lățimea corpului (mm)", "cabinet width (mm)", "largeur du caisson (mm)", "Korpusbreite (mm)", "szerokość korpusu (mm)", "ancho del mueble (mm)"],
-cuWhat_dia: ["spazio per il piatto (diametro, mm)", "spațiu pentru raft (diametru, mm)", "room for the shelf (diameter, mm)", "place pour le plateau (diamètre, mm)", "Platz für den Boden (Durchmesser, mm)", "miejsce na półkę (średnica, mm)", "espacio para la bandeja (diámetro, mm)"],
+cuWhat_dia: ["spazio per il piatto (diametro, mm)", "spațiu pentru platou (diametru, mm)", "room for the shelf (diameter, mm)", "place pour le plateau (diamètre, mm)", "Platz für den Boden (Durchmesser, mm)", "miejsce na talerz (średnica, mm)", "espacio para la bandeja (diámetro, mm)"],
 cuWhat_door: ["larghezza anta (mm)", "lățimea ușii (mm)", "door width (mm)", "largeur de porte (mm)", "Türbreite (mm)", "szerokość drzwi (mm)", "ancho de puerta (mm)"],
 cuWhat_kg: ["peso dell'anta (kg)", "greutatea ușii (kg)", "door weight (kg)", "poids de la porte (kg)", "Türgewicht (kg)", "ciężar drzwi (kg)", "peso de la puerta (kg)"],
 cuWhat_spinH: ["altezza del corpo rotante (mm)", "înălțimea corpului rotativ (mm)", "rotating body height (mm)", "hauteur du corps pivotant (mm)", "Höhe des Drehkorpus (mm)", "wysokość korpusu obrotowego (mm)", "altura del cuerpo giratorio (mm)"],
@@ -87,7 +87,7 @@ LANGS.forEach(function (l) { CORNER_I18N[l] = {}; });
 KEYS.forEach(function (k) { LANGS.forEach(function (l, i) { CORNER_I18N[l][k] = T[k][i]; }); });
 /* numele rândurilor din distinctă (EL_I18N) */
 var EL = {
-  "Fronte estraibile": ["Fronte estraibile", "Front scos", "Pull-out front", "Façade coulissante", "Auszugsfront", "Front wysuwany", "Frente extraíble"],
+  "Fronte estraibile": ["Fronte estraibile", "Front extractibil", "Pull-out front", "Façade coulissante", "Auszugsfront", "Front wysuwany", "Frente extraíble"],
   "Piano ribaltabile": ["Piano ribaltabile", "Plan rabatabil", "Fold-down flap", "Abattant rabattable", "Klappe (Klapptisch)", "Blat uchylny", "Tapa abatible"]
 };
 var CORNER_EL = {};

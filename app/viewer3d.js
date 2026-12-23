@@ -2982,7 +2982,7 @@ const GL3D = {
       const tmp = document.createElement("canvas");
       if (!tmp.getContext("webgl2")) {
         const one = tmp.getContext("webgl") || tmp.getContext("experimental-webgl");
-        throw new Error(one ? "solo WebGL1, three ne vuole 2" : "WebGL assente");
+        throw new Error(one ? "WebGL1 only, WebGL2 needed" : "no WebGL");
       }
       boot(canvas);
       this.ok = true;

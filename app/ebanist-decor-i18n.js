@@ -468,7 +468,7 @@ var DECOR_I18N = {
   "dcTabLook": "Ambiente",
   "dcAdd": "Objekt hinzufügen",
   "dcPlaced": "Im Raum",
-  "dcNone": "Noch keine Objekte. Wähle oben einen Typ.",
+  "dcNone": "Noch keine Objekte. Wählen Sie oben einen Typ.",
   "dcNeedRoom": "Deko wird im 3D-Raum platziert: positioniere zuerst die Möbel im Aufmaß.",
   "dcSelected": "Ausgewählt",
   "dcColor": "Farbe / Material",

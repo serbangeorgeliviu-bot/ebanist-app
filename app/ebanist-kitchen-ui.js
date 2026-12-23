@@ -169,6 +169,8 @@ function evaluate(p) {
 function sigOf(p, k) { return JSON.stringify([k.K, surveyWalls(p).map(function (w) { return [w.id, w.len, w.angle, k.walls[w.id] ? k.walls[w.id].cols : []]; }), k.wtJoint, k.wtMat, (k.corners || []), state.settings.matBody, state.settings.matFront]); }
 
 /* ---------- aplicarea în proiect ---------- */
+/* erorile motorului sunt scrise în română; se afișează în limba aleasă */
+function auMsgT(m) { return typeof auT === "function" ? auT(m) : m; }
 function removeKitchen(p, k) {
   (p.worktops || []).filter(function (w) { return w.kitchen; }).forEach(function (w) { wtRemoveModules(p, w.names || []); });
   p.worktops = (p.worktops || []).filter(function (w) { return !w.kitchen; });
@@ -208,7 +210,7 @@ function apply(p) {
         names[it.id] = name; k.names.push(name); n++;
       });
     });
-  } catch (e) { removeKitchen(p, k); k.err = [String(e && e.message || e)]; persist(); renderKitchen(); toast(k.err[0]); return false; }
+  } catch (e) { removeKitchen(p, k); k.err = [String(e && e.message || e)]; persist(); renderKitchen(); toast(auMsgT(k.err[0])); return false; }
   /* blatul: unul pe rând continuu, cu decupajele din plită și chiuvetă */
   var specs = worktopSpecs(ev.K, ev.spec, ev.plan, names), wn = 0;
   p.worktops = p.worktops || [];
@@ -422,7 +424,7 @@ function renderKitchen() {
   ev.plan.warnings.forEach(function (w) { all.push(["w", wtMsg(w)]); });
   ev.plan.errors.forEach(function (w) { all.push(["e", wtMsg(w)]); });
   (ev.plan.hoods || []).forEach(function (hc) { if (hc.warn2) all.push(["w", wtMsg(hc.warn2)]); });
-  (k.err || []).forEach(function (m) { all.push(["e", m]); });
+  (k.err || []).forEach(function (m) { all.push(["e", auMsgT(m)]); });
   /* ciocniri din plan: uși care lovesc vecinii (doar după ce bucătăria e calculată) */
   try { var RLx = (k.names || []).length ? roomLayout() : null; if (RLx) RLx.issues.filter(function (i) { return (k.names || []).indexOf(i.a) >= 0; }).forEach(function (i) {
     var key = { hit: "svIssHit", door: "svIssDoor", drawer: "svIssDrawer", doorWall: "svIssDoorWall", drawerWall: "svIssDrawerWall", over: "svIssOver", before: "svIssBefore" }[i.t];
