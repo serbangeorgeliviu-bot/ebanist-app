@@ -655,7 +655,7 @@
       }
     }
     $("hxsList").innerHTML = html;
-    var nf = $("hxsList").querySelector(".hxs-nofit"); if (nf) nf.addEventListener("toggle", function () { SH.openNo = nf.open; });
+    var nf = $("hxsList").querySelector(".hxs-nofit"); if (nf) nf.addEventListener("toggle", function () { if (SH) SH.openNo = nf.open; });
   }
 
   /* ------------------------------------------------------------------ detalii */
