@@ -1,5 +1,5 @@
 /* GET /api/pro-followup (antet x-funnel-key: FUNNEL_KEY) — proba pe uscat
-   a e-mailului „Cum merge?” (D-284): numai cifre, fără adrese; nu trimite
+   a e-mailului „Cum merge?” (D-285): numai cifre, fără adrese; nu trimite
    și nu scrie nimic. */
 import { createHash, timingSafeEqual } from "node:crypto";
 import { run, openStore, configured } from "./_followup.js";

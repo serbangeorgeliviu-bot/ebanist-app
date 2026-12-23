@@ -1,4 +1,4 @@
-/* E-mailul „Cum merge?” (D-284). Stripe, Resend și magazia sunt false. */
+/* E-mailul „Cum merge?” (D-285). Stripe, Resend și magazia sunt false. */
 import { test } from "node:test";
 import assert from "node:assert";
 import { MAIL, run, langOf, markOf, resend, fromGeorge, quiet, DAY } from "../netlify/functions/_followup.js";

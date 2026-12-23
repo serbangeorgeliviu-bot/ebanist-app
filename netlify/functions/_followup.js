@@ -1,5 +1,5 @@
 /* =====================================================================
-   Ebanist Pro pe web — e-mailul „Cum merge?” (D-284)
+   Ebanist Pro pe web — e-mailul „Cum merge?” (D-285)
    ---------------------------------------------------------------------
    Un singur mesaj, la 5 zile după plată, cu răspuns la info@ebanist.com.
    Textul a fost aprobat de Liviu (23.12.2026); nu se schimbă fără el.

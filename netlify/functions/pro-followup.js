@@ -1,4 +1,4 @@
-/* E-mailul „Cum merge?” (D-284): rulează zilnic la 08:00 UTC, numai pe
+/* E-mailul „Cum merge?” (D-285): rulează zilnic la 08:00 UTC, numai pe
    site-ul publicat. O funcție programată nu se poate chema din afară.
    Regulile și textul: _followup.js. Oprire: se șterge fișierul acesta. */
 import { run, resend, openStore, configured } from "./_followup.js";
