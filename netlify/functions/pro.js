@@ -28,6 +28,9 @@
 
 import { createHash, timingSafeEqual } from "node:crypto";
 import { issue } from "./_token.js";
+import { stripe, planOf, lifetimePlan } from "./_stripe.js";
+
+export { stripe, planOf, lifetimePlan };
 
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
@@ -41,13 +44,6 @@ const reply = (b, s = 200) => {
   const t = s === 200 ? issue(b) : null;
   return new Response(JSON.stringify(t ? { ...b, token: t } : b), { status: s, headers: JSON_HEADERS });
 };
-
-/* Numai prețurile lui Ebanist Pro deblochează Ebanist: pe același cont
-   Stripe pot apărea mâine și alte produse (Plaquist, Voltist). Cheia de
-   căutare (lookup key) e pusă pe preț în cruscotto. */
-const PLANS = { ebanist_pro_monthly: "monthly", ebanist_pro_yearly: "yearly" };
-/* Prețurile de plată unică care dau Pro pe viață. */
-const LIFETIME = { ebanist_pro_founders: "founders" };
 
 const SESSION = /^cs_(live|test)_[A-Za-z0-9]{10,200}$/;
 const SUB = /^sub_[A-Za-z0-9]{8,64}$/;
@@ -75,21 +71,6 @@ function compKnown(code) { return listKnown(code, ["PRO_COMP_CODES", "PRO_COMP_C
 /* Coduri Enterprise: numai în ENTERPRISE_CODES (Netlify), aceleași reguli ca la comp. */
 function entKnown(code) { return listKnown(code, ["ENTERPRISE_CODES"]); }
 
-export async function stripe(path, key) {
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 10000);
-  try {
-    const r = await fetch("https://api.stripe.com/v1/" + path, {
-      headers: { Authorization: "Bearer " + key },
-      signal: ctl.signal
-    });
-    const j = await r.json().catch(() => null);
-    return { status: r.status, body: j };
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 /* Din aprilie 2025 (API „basil”) sfârșitul perioadei stă pe fiecare
    element al abonamentului, nu pe abonament. Se citesc amândouă locurile,
    ca funcția să nu depindă de versiunea API a contului. */
@@ -98,15 +79,6 @@ export function periodEnd(sub) {
   const ends = items.map(i => i.current_period_end).filter(n => typeof n === "number");
   if (typeof sub.current_period_end === "number") ends.push(sub.current_period_end);
   return ends.length ? new Date(Math.max(...ends) * 1000).toISOString() : null;
-}
-
-export function planOf(sub) {
-  const items = (sub.items && sub.items.data) || [];
-  for (const i of items) {
-    const lk = i.price && i.price.lookup_key;
-    if (lk && PLANS[lk]) return PLANS[lk];
-  }
-  return null;
 }
 
 /* Stările Stripe, reduse la cele trei pe care le înțelege aplicația.
@@ -137,15 +109,6 @@ function shape(sub, email) {
    rambursarea din plata atașată. Dacă cheia restricționată nu are drept
    de citire pe Payment Intents, rambursarea nu se verifică — nu e un
    motiv să refuzi un client care a plătit. */
-export function lifetimePlan(session) {
-  const rows = (session.line_items && session.line_items.data) || [];
-  for (const r of rows) {
-    const lk = r.price && r.price.lookup_key;
-    if (lk && LIFETIME[lk]) return LIFETIME[lk];
-  }
-  return null;
-}
-
 async function refunded(session, key) {
   const pi = session.payment_intent;
   const id = typeof pi === "string" ? pi : pi && pi.id;

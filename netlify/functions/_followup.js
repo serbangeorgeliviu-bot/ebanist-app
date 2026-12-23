@@ -20,7 +20,7 @@
    — În jurnal și în rezumat ajung numai cifre, niciodată adrese.
    ===================================================================== */
 import { createHash } from "node:crypto";
-import { stripe, planOf, lifetimePlan } from "./pro.js";
+import { stripe, planOf, lifetimePlan } from "./_stripe.js";
 
 export const DAY = 86400, FROM_DAYS = 5, TO_DAYS = 10;
 export const REPLY_TO = "info@ebanist.com";
