@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## Server — 23 decembrie 2026 (aplicația rămâne 5.189.0)
+
+**Un e-mail după plată, „Cum merge cu Ebanist?” (D-284).** Cine a cumpărat Pro pe web primește, la cinci zile după plată, un singur mesaj de la George, în limba lui, la care poate răspunde direct. Nu îl primește cine a anulat sau și-a primit banii înapoi. Pagina de confidențialitate spune ce date se folosesc.
+
 ## 5.189.0 — 23 decembrie 2026
 
 **Mulțumirea pentru cine plătește (D-283).** Până acum, după plată apărea numai „Pro activ ✓”, două secunde.
