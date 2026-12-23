@@ -1,8 +1,9 @@
 /* GET /api/pro-followup (antet x-funnel-key: FUNNEL_KEY) — proba pe uscat
-   a e-mailului „Cum merge?” (D-285): numai cifre, fără adrese; nu trimite
+   a e-mailului „Cum merge?” (D-285) și a întrebării la anulare (D-289, `cancel`): numai cifre, fără adrese; nu trimite
    și nu scrie nimic. */
 import { createHash, timingSafeEqual } from "node:crypto";
 import { run, openStore, configured } from "./_followup.js";
+import { runCancel } from "./_cancelask.js";
 import { stripe } from "./_stripe.js";
 
 const reply = (b, s = 200) => new Response(JSON.stringify(b), { status: s,
@@ -20,7 +21,7 @@ export default async req => {
        fără el, toți ar fi săriți ca „unverified” */
     const rights = (await stripe("payment_intents?limit=1&expand[]=data.latest_charge", key)).status;
     await store.get("probe");
-    return reply({ ...(await run({ key, store, dry: true })), paymentsRead: rights === 200, storage: true });
+    return reply({ ...(await run({ key, store, dry: true })), cancel: await runCancel({ key, store, dry: true }), paymentsRead: rights === 200, storage: true });
   } catch (e) { return reply({ error: String((e && e.message) || "error").slice(0, 40) }, 502); }
 };
 

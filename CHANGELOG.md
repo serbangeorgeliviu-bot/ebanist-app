@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## Server — întrebarea la anulare (aplicația rămâne 5.191.0)
+
+**„De ce ai oprit abonamentul?” (D-289).** Cine oprește abonamentul Pro cumpărat pe web primește un singur mesaj scurt, în limba lui, la care răspunde cu o cifră. Nu îl primește cine a primit deja „Cum merge?”, și-a primit banii înapoi sau are încă Pro. Pagina de confidențialitate spune asta.
+
 ## 5.191.0 — 23 decembrie 2026
 
 **8 picioare de la 1800 mm lățime (D-287).** Patru în față și patru în spate, egal distanțate; între 900 și 1799 mm rămân 6. Se văd în deviz, comandă, 3D, fișa de montaj și, la corpurile pe picioare, în distinctă. `GEOM_VERSION` 7: un proiect vechi arată diferența și se schimbă numai la acceptare (D-39).

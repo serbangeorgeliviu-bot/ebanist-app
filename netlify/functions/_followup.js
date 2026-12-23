@@ -125,7 +125,7 @@ export function langOf(locales, country) {
   }
   return "en";
 }
-const countryOf = o => (o && o.address && o.address.country) || "";
+export const countryOf = o => (o && o.address && o.address.country) || "";
 export const markOf = email => "f-" + createHash("sha256").update(String(email).trim().toLowerCase()).digest("hex").slice(0, 40);
 
 /* null = se poate scrie; altfel motivul pentru care nu */
@@ -135,7 +135,7 @@ export function skipSub(s) {
   return s.status === "active" ? null : "not-active";
 }
 
-async function list(path, key) {
+export async function list(path, key) {
   const out = [];
   let after = "";
   for (let i = 0; i < 20; i++) {
@@ -149,7 +149,7 @@ async function list(path, key) {
 }
 
 /* false = plătit și nerambursat; true = bani înapoi sau contestație; null = nu se poate ști */
-async function moneyBack(customer, key) {
+export async function moneyBack(customer, key) {
   const r = await stripe("payment_intents?limit=20&expand[]=data.latest_charge&customer=" + encodeURIComponent(customer), key);
   if (r.status !== 200 || !r.body || !Array.isArray(r.body.data)) return null;
   let paid = false;
