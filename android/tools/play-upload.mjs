@@ -31,11 +31,11 @@ const SCOPE = "https://www.googleapis.com/auth/androidpublisher";
 const b64u = (b) => Buffer.from(b).toString("base64url");
 
 /* JWT pentru schimbul cu token de acces (flux „service account"). */
-export function jwtAssertion(sa, now = Date.now()) {
+export function jwtAssertion(sa, now = Date.now(), scope = SCOPE) {
   const iat = Math.floor(now / 1000);
   const head = b64u(JSON.stringify({ alg: "RS256", typ: "JWT" }));
   const claim = b64u(JSON.stringify({
-    iss: sa.client_email, scope: SCOPE, aud: sa.token_uri || "https://oauth2.googleapis.com/token",
+    iss: sa.client_email, scope, aud: sa.token_uri || "https://oauth2.googleapis.com/token",
     iat, exp: iat + 3600
   }));
   const sig = createSign("RSA-SHA256").update(head + "." + claim).sign(sa.private_key);
@@ -48,13 +48,13 @@ async function failure(what, res) {
   return new Error(what + " → HTTP " + res.status + (body ? ": " + body : ""));
 }
 
-export async function accessToken(sa, fetchFn = fetch, now = Date.now()) {
+export async function accessToken(sa, fetchFn = fetch, now = Date.now(), scope = SCOPE) {
   const res = await fetchFn(sa.token_uri || "https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
       grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      assertion: jwtAssertion(sa, now)
+      assertion: jwtAssertion(sa, now, scope)
     }).toString()
   });
   if (!res.ok) throw await failure("token", res);

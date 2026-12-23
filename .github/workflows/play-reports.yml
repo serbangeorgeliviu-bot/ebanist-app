@@ -1,0 +1,40 @@
+# Rapoartele din Play Console: instalări, căderi, note, pagina din magazin, abonamente
+# (android/tools/play-reports.mjs). Numai citire, numai la cerere.
+# Repo public: artefactul e criptat cu cheia publică dată la pornire și dispare după o zi.
+name: play-reports
+
+on:
+  workflow_dispatch:
+    inputs:
+      pubkey:
+        description: "Cheia PUBLICĂ RSA (PEM, în base64). Niciodată cheia privată."
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  reports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+      - name: Rapoarte
+        env:
+          SA_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          REPORTS_PUBKEY: ${{ inputs.pubkey }}
+        run: |
+          umask 077
+          printf '%s' "$SA_JSON" > "$RUNNER_TEMP/play-sa.json"
+          PLAY_SA_FILE="$RUNNER_TEMP/play-sa.json" OUT_FILE="$RUNNER_TEMP/play-reports.enc.json" node android/tools/play-reports.mjs
+      - name: Șterge cheia
+        if: always()
+        run: rm -f "$RUNNER_TEMP/play-sa.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: play-reports
+          path: ${{ runner.temp }}/play-reports.enc.json
+          retention-days: 1
