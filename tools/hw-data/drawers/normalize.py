@@ -124,7 +124,7 @@ runners.append({
     "load": {"XS": 10, "L": 40, "XL": 70, "std": a["load_kg"]["std"]},
     "classes": ints(a["nl_by_class"]), "nl": a["nl"],
     "rear": 3, "rearRule": "LT = NL + 3",
-    "wood": {"ded_lat": 42, "skl": 10, "minBoxW": None, "derived": False, "maxSideTh": a["cabinet"]["side_thickness_max_mm"],
+    "wood": {"ded_lat": 42, "inner": True, "skl": 10, "minBoxW": None, "derived": False, "maxSideTh": a["cabinet"]["side_thickness_max_mm"],
              "note": "SKW = LB − 42 (+0/−1,5); SKL = NL − 10; Zargendicke ≤ 16 mm (bk_385)", "src": "H-TA23 bk_385"},
     "holes": {"usable": False, "ref": "drawing", "b1b2": a["drilling"]["hole_b1_b2_mm"],
               "note": "37 mm de la față, perechi la 32; referința b1/b2 numai pe desen"},
@@ -174,7 +174,7 @@ runners.append({
     "classes": {k[:-2]: v for k, v in a["nl_by_class"].items() if isinstance(v, list)},
     "nl": a["nl"],
     "rear": 3, "rearRule": "MET = NL + 3 (sertar interior: NL + 21, min 12)",
-    "wood": {"ded_lat": 42, "skl": 10, "minBoxW": 138, "derived": False, "maxSideTh": 16,
+    "wood": {"ded_lat": 42, "inner": True, "skl": 10, "minBoxW": 138, "derived": False, "maxSideTh": 16,
              "note": "LWS = (LWK − 42) +0/−1,5; SKL = NL − 10 ±0,5; LWS min 138 (2D/3D/4D); EB 21 = 21 mm pe lateral", "src": "G-DYN p13,15"},
     "holes": {"usable": False, "ref": "drawing",
               "positionSet": [0, 32, 128, 160, 192, 224, 256, 288, 352],
@@ -366,7 +366,7 @@ sides.append({"key": "blum_plicobox", "brand": "Blum", "box": None, "name": "PLI
 notes = list(RAW["notes"])
 conflicts = [
     {"what": "Vionaro V8 BL", "text": "NL − 19 (titlu) cu nota ** «16-mm back panel: BL = NL − 27, steel back panel: BL = NL − 11»; se folosește NL − 27 (spate din PAL, ca în aplicație)"},
-    {"what": "Dynapro/Actro 5D «LWS/SKW»", "text": "raw le numește «inner width», dar cu EB 21 = 21 mm pe lateral și aceeași formulă ca Blum (LW − 42) sunt lățimea EXTERIOARĂ a casei, ca la ded_lat 42"},
+    {"what": "Dynapro/Actro 5D «LWS/SKW»", "text": "sunt lățimea INTERIOARĂ a casei, cum le numește raw: EB 21 = de la corp la fața interioară a lateralului (joc + lateral ≤ 16 mm), aceeași regulă ca Blum SKW = LW − 42 și ca Häfele Matrix UM «SB = LW − 42 + 2 × grosimea laterală» (D-281; până la 5.186 aplicația o lua greșit drept exterioară)"},
     {"what": "Găurire", "text": "nicio cotă de gaură nu are reperul ei în text/tabel (numai pe desen): nu se generează găuri, doar avertisment"},
     {"what": "Accuride rear", "text": "adâncimea minimă a corpului nu e în fișă (null): casa din lemn pe 3832SC nu se calculează"},
 ]

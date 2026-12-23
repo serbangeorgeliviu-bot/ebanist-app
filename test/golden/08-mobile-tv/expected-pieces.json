@@ -93,7 +93,7 @@
    "elemento": "Fronte/Retro cassetto",
    "role": "cassetto_fianco",
    "ax": "L/H/P",
-   "lung": 792,
+   "lung": 830,
    "larg": 341,
    "pz": 4,
    "sp": 19,
@@ -103,7 +103,7 @@
    "elemento": "Fondo cassetto",
    "role": "cassetto_fondo",
    "ax": "L/P/H",
-   "lung": 792,
+   "lung": 830,
    "larg": 330,
    "pz": 2,
    "sp": 19,
@@ -120,5 +120,6 @@
    "sp": 3,
    "bordo": ""
   }
- ]
+ ],
+ "nota_D281": "Fronte/Retro cassetto si Fondo cassetto: latimea interioara = gol - 42 (Blum SKW, KA-150 p. 419). Corectie aprobata de Liviu pe 2026-12-23; celelalte cote raman cele validate la 2026-09-20."
 }

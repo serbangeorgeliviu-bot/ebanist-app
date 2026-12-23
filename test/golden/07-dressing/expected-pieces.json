@@ -117,7 +117,7 @@
    "elemento": "Fronte/Retro cassetto",
    "role": "cassetto_fianco",
    "ax": "L/H/P",
-   "lung": 495,
+   "lung": 533,
    "larg": 155,
    "pz": 12,
    "sp": 19,
@@ -127,7 +127,7 @@
    "elemento": "Fondo cassetto",
    "role": "cassetto_fondo",
    "ax": "L/P/H",
-   "lung": 495,
+   "lung": 533,
    "larg": 430,
    "pz": 6,
    "sp": 19,
@@ -145,5 +145,6 @@
    "bordo": ""
   }
  ],
- "nota_revizuire": "2026-10-11 (audit 4.54.0): cotele `ys` ale rafturilor corectate — rafturile traversau sertarele (coliziune verificata in 3D). De confirmat de Liviu la prima verificare manuala."
+ "nota_revizuire": "2026-10-11 (audit 4.54.0): cotele `ys` ale rafturilor corectate — rafturile traversau sertarele (coliziune verificata in 3D). De confirmat de Liviu la prima verificare manuala.",
+ "nota_D281": "Fronte/Retro cassetto si Fondo cassetto: latimea interioara = gol - 42 (Blum SKW, KA-150 p. 419). Corectie aprobata de Liviu pe 2026-12-23; celelalte cote raman cele validate la 2026-09-20."
 }

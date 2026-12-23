@@ -72,5 +72,6 @@ test("corp nepotrivit: fără pernă, avertisment cu motivul", () => {
 test("fără câmpul nou distinta e identică cu cea din 5.167.0 (hash)", () => {
   const cfgs = [{ L: 1200, H: 450, P: 420, shelves: 1, doors: 2, drawers: 0 }, { L: 900, H: 2200, P: 450, shelves: 4, doors: 2 }, { L: 1500, H: 450, P: 420, drawers: 2, doors: 0 }, { L: 800, H: 450, P: 400, hang: 1, doors: 1 }, { L: 1200, H: 450, P: 420, cushion: 0 }];
   const out = cfgs.map(c => { const { b } = gen(c); return hash({ p: b.pieces, b: b.boxes, w: b.warn || null }); });
-  assert.deepEqual(out, ["301e370f0c5a", "b64a1d358d82", "80386dfb1d88", "993142887800", "29b6e909f99f"]);
+  /* al treilea, cu sertare: D-281 (casa sertarului = gol − 42 la interior); restul corpului identic */
+  assert.deepEqual(out, ["301e370f0c5a", "b64a1d358d82", "2605981692f0", "993142887800", "29b6e909f99f"]);
 });

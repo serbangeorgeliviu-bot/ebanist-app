@@ -123,7 +123,7 @@
      din lemn verifică datele originale (planCtx.block) și nu lasă un 0 să treacă drept valoare. */
   function slideCatalog() {
     var o = {};
-    runners().forEach(function (r) { o[r.key] = { brand: r.brand, rear: r.rear != null ? r.rear : 0, ded_lat: r.wood && r.wood.ded_lat != null ? r.wood.ded_lat : 0, more: 1 }; });
+    runners().forEach(function (r) { o[r.key] = { brand: r.brand, rear: r.rear != null ? r.rear : 0, ded_lat: r.wood && r.wood.ded_lat != null ? r.wood.ded_lat : 0, sotto: r.wood && r.wood.inner ? 1 : 0, more: 1 }; });
     return o;
   }
   function kind(id) { var r = runner(id); return r ? r.kind : null; }

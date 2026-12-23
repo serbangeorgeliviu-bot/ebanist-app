@@ -9669,6 +9669,7 @@ function woodDed(){
   if(typeof slideById==="function") return slideById(gid).ded_lat;
   return /tandem|movento/.test(gid)?42:/ball/.test(gid)?26:25;
 }
+function woodUnder(){ return !!(slideById(((state.settings||{}).hwProd||{}).guida||"blum_tandem")||{}).sotto; }
 const DRAW_GAP=3;          // luce fra due frontali di cassetto
 /* Ante scorrevoli: non sono ante a battente e non passano da deriveCarcass
    (si sovrappongono invece di accostarsi). Le due cote di montaggio che
@@ -9778,7 +9779,7 @@ function drawerPlan(cfg,g){
   if(!sys.none&&!out.nl){ warn.push({k:"wDrawDeep",mm:Math.round(usable),min:((MO&&MO.nl)||sys.nl||[0])[0]}); out.ok=0; return out; }
 
   /* 4. la larghezza: quanto si stringe la cassa dentro il vano */
-  const clear=g.secW-(out.inner?8:0);   // il cassetto interno lascia gioco all'anta
+  const clear=g.secW;   // anche il cassetto interno: le guide stanno sugli stessi fianchi; il gioco verso l'anta lo lascia il frontale (secW-8)
   out.clear=clear;
   if(sys.metal&&MO&&MO.kind==="box"){
     /* deducția după grosimea corpului acolo unde sursa o spune; fără rând în tabel = nicio valoare ghicită (planul spune de ce nu iese) */
@@ -9791,9 +9792,11 @@ function drawerPlan(cfg,g){
     out.backW=Math.round(clear+sys.backW);
   }else if(!sys.none){
     out.ded=woodDed();
-    out.boxW=Math.round(clear-out.ded);
-    out.boxIn=out.boxW-2*t;             // fra i due fianchi della cassa
-    if(MO&&MO.kind==="wood"&&MO.minBoxW&&out.boxW<MO.minBoxW){ const rr=EBDrawersMore.runner(MO.id); warn.push({k:"wDrawMoreMinBox",sys:rr.brand+" "+rr.name,have:out.boxW,min:MO.minBoxW}); out.ok=0; return out; }
+    /* D-281: guida sotto-montata → la luce meno 42 (49) è la larghezza INTERNA della cassa (Blum: SKW = LW − 42); laterale → l'esterna */
+    const lw=Math.round(clear-out.ded);
+    out.boxIn=woodUnder()?lw:lw-2*t;    // fra i due fianchi della cassa
+    out.boxW=out.boxIn+2*t;
+    if(MO&&MO.kind==="wood"&&MO.minBoxW&&lw<MO.minBoxW){ const rr=EBDrawersMore.runner(MO.id); warn.push({k:"wDrawMoreMinBox",sys:rr.brand+" "+rr.name,have:lw,min:MO.minBoxW}); out.ok=0; return out; }
   }
   const minW=sys.metal?150:(2*t+60);
   const w=sys.metal?out.baseW:out.boxW;

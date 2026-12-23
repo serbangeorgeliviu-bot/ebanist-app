@@ -14,8 +14,10 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 - **Piese tăiate în bucăți** (laterală peste lungimea plăcii): eticheta primei bucăți purta găurile piesei întregi, iar a doua nu avea niciuna. Acum fiecare bucată are găurile ei; o gaură care cade pe tăietură e declarată ca lipsă.
 - **Uși cu sticlă și Shaker:** eticheta montantului purta datele ușii montate, nu ale montantului.
 - **Rafturi aproape egale în secțiuni diferite:** toate fișele mergeau la primul rând.
-- Un proiect vechi atins de schimbări arată bara de recalculare; nimic nu se schimbă singur (D-39). `GEOM_VERSION` 4.
-- Test: `node --test partcut.test.js` și `npm run audit-codes`.
+- **Sertare din lemn pe glisiere sub sertar** (TANDEM, MOVENTO, Actro 5D, Dynapro; D-281): producătorul dă golul minus 42 mm (49 la TANDEM 19) ca lățime **interioară** a sertarului, iar aplicația o lua drept exterioară. Fața, spatele și fundul ieșeau mai înguste cu două grosimi de laterală (32–38 mm). La fel la rafturile extractibile. Glisierele laterale (cu bile, cu role) erau corecte.
+- **Sertare în spatele ușii:** casa pierdea încă 8 mm, deși glisierele stau pe aceiași pereți. Numai frontalul interior lasă joc la ușă.
+- Un proiect vechi atins de schimbări arată bara de recalculare; nimic nu se schimbă singur (D-39). `GEOM_VERSION` 4. Cele 10 distincte de referință cu sertare din lemn au cota nouă, numai pe față/spate și fund.
+- Test: `node --test partcut.test.js drawerwidth.test.js` și `npm run audit-codes`.
 
 ---
 

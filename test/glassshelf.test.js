@@ -151,7 +151,7 @@ describe("regresie: fără shelfMat distinta e cea de dinainte", () => {
   const sig = c => { setSettings(); const b = S.buildModule(Object.assign({}, BASE, c)); return fnv(JSON.stringify([b.pieces, b.boxes, b.warn])); };
   const CFGS = [{}, { doors: 2, drawers: 3, shelves: 3, H: 1800, support: "zoccolo", plinth: 80 }, { H: 2200, L: 600, P: 420, shelves: 6, doors: 0, shelfTilt: 15 },
     { tram: 1, L: 1200, shelves: 3, H: 900 }, { front: "vetro", doors: 2, shelves: 4, H: 1800, L: 900, support: "zoccolo", plinth: 80 }];
-  const GOLD = ["a2fbf940", "f5c18370", "9d335f08", "b6877060", "80cb0930"];   // aceleași ca la 5.163.0 (portsticla nu le-a mișcat)
+  const GOLD = ["a2fbf940", "3e824810" /* D-281: numai casa sertarului */, "9d335f08", "b6877060", "80cb0930"];   // aceleași ca la 5.163.0 (portsticla nu le-a mișcat)
   CFGS.forEach((c, i) => test("hash " + JSON.stringify(c).slice(0, 50), () => assert.equal(sig(c), GOLD[i])));
   test("shelfMat gol sau null = ca fără", () => { assert.equal(sig({ front: "vetro", shelfMat: null }), sig({ front: "vetro" })); assert.equal(sig({ front: "vetro", shelfMat: "" }), sig({ front: "vetro" })); });
 });

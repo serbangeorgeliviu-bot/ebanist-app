@@ -650,6 +650,7 @@
    "rearRule": "LT = NL + 3",
    "wood": {
     "ded_lat": 42,
+    "inner": true,
     "skl": 10,
     "minBoxW": null,
     "derived": false,
@@ -1593,6 +1594,7 @@
    "rearRule": "MET = NL + 3 (sertar interior: NL + 21, min 12)",
    "wood": {
     "ded_lat": 42,
+    "inner": true,
     "skl": 10,
     "minBoxW": 138,
     "derived": false,
@@ -8889,7 +8891,7 @@
   },
   {
    "what": "Dynapro/Actro 5D «LWS/SKW»",
-   "text": "raw le numește «inner width», dar cu EB 21 = 21 mm pe lateral și aceeași formulă ca Blum (LW − 42) sunt lățimea EXTERIOARĂ a casei, ca la ded_lat 42"
+   "text": "sunt lățimea INTERIOARĂ a casei, cum le numește raw: EB 21 = de la corp la fața interioară a lateralului (joc + lateral ≤ 16 mm), aceeași regulă ca Blum SKW = LW − 42 și ca Häfele Matrix UM «SB = LW − 42 + 2 × grosimea laterală» (D-281; până la 5.186 aplicația o lua greșit drept exterioară)"
   },
   {
    "what": "Găurire",

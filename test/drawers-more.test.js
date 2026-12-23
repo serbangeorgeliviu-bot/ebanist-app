@@ -197,16 +197,16 @@ describe("Avertismente de grosime: datele GRASS sunt pentru PAL de 16 mm", () =>
 
 /* ------------------------------------------------------------------------------------------- sertar din lemn pe glisierele noi */
 describe("Sertar din lemn pe glisierele din catalog", () => {
-  test("Dynapro: lățime = LW − 42, lungime = NL − 10, rezerva = 3 (MET = NL + 3), lista de NL a glisierei", () => {
+  test("Dynapro: lățime interioară = LW − 42, lungime = NL − 10, rezerva = 3 (MET = NL + 3), lista de NL a glisierei", () => {
     const B = H.build(S1, { drawerSys: "legno", P: 560 }, "gr_dynapro"), p = B.b.draw;
-    assert.ok(p.ok, J(p.warn)); assert.equal(p.ded, 42); assert.equal(p.boxW, LW(19) - 42); assert.equal(p.boxL, p.nl - 10);
+    assert.ok(p.ok, J(p.warn)); assert.equal(p.ded, 42); assert.equal(p.boxIn, LW(19) - 42); assert.equal(p.boxW, LW(19) - 42 + 2 * 19); assert.equal(p.boxL, p.nl - 10);
     assert.ok(p.nl + 3 <= B.G.P_int + 1e-6); assert.ok(MO.runner("gr_dynapro").nl.includes(p.nl));
     assert.equal(row(B, /^Fianco cassetto/)[0].lung, p.nl - 10); assert.equal(row(B, /^Fondo cassetto/)[0].larg, p.nl - 10 - 20);
     assert.deepEqual(B.close(), [], "gabaritul se închide"); assert.deepEqual(B.ko(), []);
   });
-  test("Actro 5D: lățime = LW − 42, lungime = NL − 10; lateral > 16 mm → avertisment", () => {
+  test("Actro 5D: lățime interioară = LW − 42, lungime = NL − 10; lateral > 16 mm → avertisment", () => {
     const B = H.build(S1, { drawerSys: "legno", P: 560 }, "het_actro_5d"), p = B.b.draw;
-    assert.equal(p.boxW, LW(19) - 42); assert.equal(p.boxL, p.nl - 10);
+    assert.equal(p.boxIn, LW(19) - 42); assert.equal(p.boxW, LW(19) - 42 + 2 * 19); assert.equal(p.boxL, p.nl - 10);
     assert.ok(p.warn.some(w => w.k === "wDrawMoreSideTh" && w.max === 16 && w.t === 19), J(p.warn));
     const B16 = H.build(S1, Object.assign({ drawerSys: "legno", P: 560 }, THICK[16]), "het_actro_5d");
     assert.ok(!B16.b.draw.warn.some(w => w.k === "wDrawMoreSideTh"));
@@ -247,8 +247,10 @@ describe("Un corp fără sistemele noi dă aceeași distinctă ca înainte", () 
     const O = H.loadHtml(html);
     for (const sys of SYS) for (const g of sys === "legno" ? GUIDE : ["blum_tandem"]) for (const c of cfgs) {
       const a = H.build(O, Object.assign({ drawerSys: sys }, c), g), b = H.build(S1, Object.assign({ drawerSys: sys }, c), g);
-      assert.equal(J(b.pieces), J(a.pieces), `${sys}/${g}/${J(c)}`);
-      assert.equal(J(b.b.boxes), J(a.b.boxes), `3D ${sys}/${g}/${J(c)}`);
+      /* D-280/D-281: cotele casei de sertar s-au corectat voit (lățimea interioară, 16 mm); restul corpului rămâne identic */
+      const np = x => x.pieces.filter(q => !/cassetto/i.test(q.elemento) || /^Frontale/.test(q.elemento)), nb = x => x.b.boxes.filter(q => !/^cassetto_/.test(q.role || ""));
+      assert.equal(J(np(b)), J(np(a)), `${sys}/${g}/${J(c)}`);
+      assert.equal(J(nb(b)), J(nb(a)), `3D ${sys}/${g}/${J(c)}`);
     }
   });
   test("slideById: glisierele vechi neschimbate, cele noi adăugate", () => {

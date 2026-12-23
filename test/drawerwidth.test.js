@@ -1,0 +1,18 @@
+/* D-281 — lățimea sertarului din lemn: pe glisiere sub sertar, golul minus 42 (49) mm e lățimea INTERIOARĂ (Blum SKW, KA-150 p. 419;
+ * Hettich SKW, H-TA23 bk_385; GRASS LWS; Häfele Matrix UM: SB = LW − 42 + 2 × laterală). Pe glisiere laterale e cea exterioară. */
+const { test } = require("node:test"), assert = require("node:assert/strict"), fs = require("fs"), path = require("path");
+const { runCase } = require("./golden/engine.js"), { CASES } = require("./golden/cases.js");
+const base = CASES.find(c => c.name === "30-cassettiera-18");
+const run = (guida, cfg) => { const c = JSON.parse(JSON.stringify(base)); Object.assign(c.cfg, cfg || {}); c.settings = Object.assign({}, c.settings, { hwProd: Object.assign({}, (c.settings || {}).hwProd, { guida }) }); return runCase(c); };
+const front = r => r.pieces.find(p => /^Fronte\/Retro cassetto/.test(p.elemento)), fondo = r => r.pieces.find(p => /^Fondo cassetto/.test(p.elemento));
+test("glisiere sub sertar: față/spate și fund = gol − 42 (TANDEM 19 mm: − 49)", () => {
+  for (const [g, d] of [["blum_tandem", 42], ["blum_movento", 42], ["blums_movento_blumotion_s", 42], ["blums_tandem19_locking", 49], ["gr_dynapro", 42], ["het_actro_5d", 42]]) {
+    const r = run(g), lw = r.geom.L_int; assert.equal(front(r).lung, lw - d, g); assert.equal(fondo(r).lung, lw - d, g);
+  }
+});
+test("glisiere laterale: exteriorul = gol − 25 / − 26, deci interiorul mai îngust cu două laterale", () => {
+  for (const [g, d] of [["blum_230m", 25], ["haf_ball", 26]]) { const r = run(g); assert.equal(front(r).lung, r.geom.L_int - d - 2 * 18, g); }
+});
+test("sertarul interior: aceleași glisiere pe aceiași pereți, aceeași casă; numai frontalul lasă joc la ușă", () => {
+  const a = run("blum_tandem", { drawerPos: "interno", doors: 1 }); assert.equal(front(a).lung, a.geom.L_int - 42);
+});

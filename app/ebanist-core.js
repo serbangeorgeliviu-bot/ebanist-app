@@ -155,24 +155,27 @@ function axesFor(role) { return ROLE_AXES[role] || null; }
  *
  *   rear    = riserva in PROFONDITA, dietro la cassa del cassetto
  *   ded_lat = quanto si stringe la cassa in LARGHEZZA, TOTALE (due lati)
+ *   sotto   = guida sotto-montata: la deduzione dà la larghezza INTERNA della
+ *             cassa (SKW = LW − 42 / − 49, Blum KA-150 p. 419), non quella
+ *             esterna. Sulle guide laterali (sfere, rulli) è l'esterna.
  *
  * Gli id sono gli stessi del catalogo ferramenta dell'app (HWDB.guida): una
  * tabella sola, due file che la leggono.
  */
 var SLIDE_CATALOG = {
-  blum_tandem:  { brand: "Blum",   rear: 12,   ded_lat: 42 },
-  blum_movento: { brand: "Blum",   rear: 12,   ded_lat: 42 },
+  blum_tandem:  { brand: "Blum",   rear: 12,   ded_lat: 42, sotto: 1 },
+  blum_movento: { brand: "Blum",   rear: 12,   ded_lat: 42, sotto: 1 },
   blum_230m:    { brand: "Blum",   rear: 12.5, ded_lat: 25 },
   haf_ball:     { brand: "Hafele", rear: 10,   ded_lat: 26 },
   /* seriile Blum din catalogul 2022/23 (ebanist-slides.js; ded_lat = x din SKW = LW − x, verificat de slides-blum.test.js pe catalog):
      MOVENTO și TANDEM 11–16 mm: 42; TANDEM 19 mm: 49. Rezerva din spate rămâne cea de la TANDEM/MOVENTO (12). */
-  blums_movento_blumotion_s:     { brand: "Blum", rear: 12, ded_lat: 42 },
-  blums_movento_tipon_blumotion: { brand: "Blum", rear: 12, ded_lat: 42 },
-  blums_movento_tipon:           { brand: "Blum", rear: 12, ded_lat: 42 },
-  blums_tandem_locking:          { brand: "Blum", rear: 12, ded_lat: 42 },
-  blums_tandem_hook_peg:         { brand: "Blum", rear: 12, ded_lat: 42 },
-  blums_tandem19_locking:        { brand: "Blum", rear: 12, ded_lat: 49 },
-  blums_tandem19_hook_peg:       { brand: "Blum", rear: 12, ded_lat: 49 },
+  blums_movento_blumotion_s:     { brand: "Blum", rear: 12, ded_lat: 42, sotto: 1 },
+  blums_movento_tipon_blumotion: { brand: "Blum", rear: 12, ded_lat: 42, sotto: 1 },
+  blums_movento_tipon:           { brand: "Blum", rear: 12, ded_lat: 42, sotto: 1 },
+  blums_tandem_locking:          { brand: "Blum", rear: 12, ded_lat: 42, sotto: 1 },
+  blums_tandem_hook_peg:         { brand: "Blum", rear: 12, ded_lat: 42, sotto: 1 },
+  blums_tandem19_locking:        { brand: "Blum", rear: 12, ded_lat: 49, sotto: 1 },
+  blums_tandem19_hook_peg:       { brand: "Blum", rear: 12, ded_lat: 49, sotto: 1 },
   /* Matrix Box P: catalogo Häfele DGH-M 2021, MB 9.8–9.9 — profondita minima
      del vano NL + 3, fondo largo luce interna − 62 (31 mm per lato) */
   haf_matrix:   { brand: "Hafele", rear: 3,    ded_lat: 62 },
@@ -564,8 +567,10 @@ function deriveCarcass(params) {
      CASSE, non di guide: quella resta la sorgente per loro, e legge da qui
      `sectiune_W`. Due tabelle diverse per due cose diverse, non due verita
      sulla stessa cosa. */
-  var L_cassetto = sectiune_W - GL.ded_lat;
-  var L_cassetto_interno = L_cassetto - 8;   /* gioco che lascia all'anta */
+  var L_cassetto = sectiune_W - GL.ded_lat + (GL.sotto ? 2 * t_fianco : 0);
+  /* il cassetto interno ha le stesse guide sugli stessi fianchi: stessa cassa.
+     Il gioco verso l'anta lo lascia il suo frontale, non la cassa. */
+  var L_cassetto_interno = L_cassetto;
 
   /* --- uscita: arrotondamento UNA volta sola ---------------------------
      `Object.freeze`: le cote derivate si LEGGONO. Un generatore che le
