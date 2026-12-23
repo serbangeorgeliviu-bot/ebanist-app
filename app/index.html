@@ -9012,7 +9012,7 @@ function csvOwnLang(rows){
   return Object.keys(I18N).find(L=>{ const a=I18N[L].csvHdr; return a&&(h===a||h===a+(I18N[L].csvHdrCut||"")); })||null;
 }
 /* numele tradus al piesei → numele din date (italiană), ca feroneria și accesoriile să fie recunoscute; ce nu e al aplicației rămâne cum e */
-function elCanon(s,L){
+function csvElCanon(s,L){
   const D=L==="it"?Object.fromEntries(Object.entries(EL_IT_FIX)):EL_I18N[L]; if(!D||!s) return s;
   /* două nume din date cu aceeași traducere („Rückwand”): câștigă cel folosit la corpurile obișnuite, după care se caută feroneria */
   const inv=m=>D[m]!==undefined?m:["Schienale","Traversa cornice"].find(k=>D[k]===m)||Object.keys(D).find(k=>k!=="_sez"&&D[k]===m);
@@ -9025,7 +9025,7 @@ function elCanon(s,L){
   return s;
 }
 function matCanon(s,L){ return Object.keys(ACC_I18N).find(k=>ACC_I18N[k][L]===s)||s; }
-function csvCanon(rows,L){ return rows.map((r,i)=>i?r.map((c,j)=>j===1?elCanon(c,L):j===6?matCanon(c,L):c):r); }
+function csvCanon(rows,L){ return rows.map((r,i)=>i?r.map((c,j)=>j===1?csvElCanon(c,L):j===6?matCanon(c,L):c):r); }
 function csvReparse(r){
   r=r||EBCsv.parse(CSVI.text,CSVI.delim==="auto"?undefined:CSVI.delim);
   if(r.error){ CSVI.rows=[]; CSVI.err=t(r.error==="rows"?"csvErrRows":r.error==="big"?"csvErrBig":"csvErrEmpty").replace("{n}",EBCsv.MAX_ROWS); return; }

@@ -20,7 +20,7 @@ test("fiecare operație din ebanist-ops.js are nume tradus (nicio notă brută p
 test("CSV-ul de debitare: numele traduse se întorc la numele din date, în toate limbile", () => {
   const S = box(); S.CORNER_EL = undefined;
   vm.runInContext(cut("const EL_I18N={", "function partName(M,pc){") + cut("const ACC_I18N={", "function matLabelUI(") + "var I18N={};" + cut("/* fișierul e un export Ebanist?", "function csvReparse(r){") +
-    ";this.EL=EL_I18N;this.elName=elName;this.elCanon=elCanon;this.ACC=ACC_I18N;this.matCanon=matCanon", S);
+    ";this.EL=EL_I18N;this.elName=elName;this.elCanon=csvElCanon;this.ACC=ACC_I18N;this.matCanon=matCanon", S);
   let n = 0;
   for (const L of ALL) { S.state.lang = L; const D = S.EL[L] || S.EL.ro;
     for (const k of Object.keys(D)) { if (k === "_sez") continue; for (const v of [k, k + " sez.2", k + " (1/3)", k + " push"]) { if (L === "it" && v !== k) continue; const ui = S.elName(v), back = S.elCanon(ui, L); n++;
@@ -90,4 +90,9 @@ test("fiecare material-accesoriu scris în cod are traducere (gola, anti-curbare
   const have = new Set([...all.matchAll(/"((?:Accessorio|Lavorazione) — [^"]+)"\s*:/g)].map(m => m[1])), miss = new Set();
   for (const m of all.matchAll(/["`']((?:Accessorio|Lavorazione) — [^"`'<]+)["`']/g)) if (!have.has(m[1])) miss.add(m[1]);
   assert.deepEqual([...miss], []);
+});
+
+test("nicio funcție din index.html nu e definită de două ori (a doua o înlocuiește pe tăcute pe prima)", () => {
+  const n = {}; for (const m of H.matchAll(/^function ([A-Za-z0-9_$]+)/gm)) n[m[1]] = (n[m[1]] || 0) + 1;
+  assert.deepEqual(Object.keys(n).filter(k => n[k] > 1), []);
 });
