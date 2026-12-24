@@ -507,6 +507,42 @@
     "visual": "travertine"
   },
   {
+    "id": "blat_travertin_20",
+    "nome": "Lastra travertino chiaro levigata 20 mm",
+    "nome_i18n": {
+      "it": "Lastra travertino chiaro 20 mm",
+      "ro": "Placă travertin deschis 20 mm",
+      "fr": "Dalle travertin clair 20 mm",
+      "en": "Light travertine slab 20 mm",
+      "de": "Travertinplatte hell 20 mm",
+      "es": "Losa travertino claro 20 mm",
+      "pl": "Płyta trawertyn jasny 20 mm"
+    },
+    "codice": null,
+    "fornitore": "—",
+    "spessore": 20,
+    "famiglia": "pietra",
+    "finitura": "melaminico",
+    "colore_hex": "#E2D3BA",
+    "colore_verificato": false,
+    "texture_url": null,
+    "bordo_abs": {
+      "disponibile": false,
+      "spessori": [],
+      "codice": null
+    },
+    "prezzo_mq": null,
+    "attivo": true,
+    "formato": {
+      "L": 3000,
+      "l": 1400
+    },
+    "fonte": "cadre clip EP05 (travertin deschis, placă de perete 20 mm); culoare și format estimate, de verificat la furnizor",
+    "grana": "stone",
+    "texture": "solid",
+    "visual": "travertine"
+  },
+  {
    "id": "blat_travertin_warm_45",
    "nome": "Top travertino honed 45 mm, tono caldo (rif. clip)",
    "nome_i18n": {
