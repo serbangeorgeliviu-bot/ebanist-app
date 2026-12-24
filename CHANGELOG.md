@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.195.0 — 24 decembrie 2026
+
+**Spălătoria în colecția demo «Calma Materica» (D-276).** Episodul 5 e publicat: camera apare în «Proiecte demo».
+
 ## 5.194.0 — 24 decembrie 2026
 
 **Spălătoria din clipurile episodului 5 (D-291).** Decorul are mașină de spălat, uscător, chiuvetă, prosoape, borcane, coș împletit, mătură pe perete, bară de uscare cu umerașe și ramură de măslin; sunt numai desen și nu intră în distinctă. Material nou de blat: placă de travertin deschis de 20 mm (culoare estimată din cadre). Pentru proiectele de prezentare: rufe împăturite în sertar și ușile închise când se deschide un singur sertar în randare; încă fără buton în Constructor. Camera nu apare încă în «Proiecte demo» (după publicarea episodului). Proiectele existente nu se schimbă.
