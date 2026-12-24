@@ -1,4 +1,4 @@
-# Rapoartele din Play Console: instalări, căderi, note, pagina din magazin, abonamente
+# Rapoartele din Play Console: instalări, căderi, note, pagina din magazin, abonamente, vânzări
 # (android/tools/play-reports.mjs). Numai citire, numai la cerere.
 # Repo public: artefactul e criptat cu cheia publică dată la pornire și dispare după o zi.
 name: play-reports

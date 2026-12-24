@@ -13,7 +13,7 @@ import { gzipSync, gunzipSync } from "node:zlib";
 import { accessToken } from "./play-upload.mjs";
 
 export const BUCKET = "pubsite_prod_4910738500972914853";
-export const FOLDERS = ["stats/installs/", "stats/crashes/", "stats/ratings/", "stats/store_performance/", "financial-stats/subscriptions/"];
+export const FOLDERS = ["stats/installs/", "stats/crashes/", "stats/ratings/", "stats/store_performance/", "financial-stats/subscriptions/", "sales/", "earnings/"];
 const SCOPE = "https://www.googleapis.com/auth/devstorage.read_only";
 const GCS = "https://storage.googleapis.com/storage/v1/b/";
 
