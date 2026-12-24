@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.195.0", date: "2026-12-24", t: {
+      en: { title: "The laundry room joins Calma Materica", items: ["The demo collection now includes the laundry room from episode 5: stacked washer and dryer, linen column and drawers under travertine, with every part on the cut list. Open it from the demo projects."] },
+      ro: { title: "Spălătoria intră în Calma Materica", items: ["Colecția demo are acum și spălătoria din episodul 5: mașina de spălat cu uscătorul deasupra, coloana de lenjerie și sertarele sub travertin, cu toate piesele în distinctă. O deschizi din proiectele demo."] },
+      it: { title: "La lavanderia entra in Calma Materica", items: ["La collezione demo ora include la lavanderia dell'episodio 5: lavatrice e asciugatrice in colonna, armadio biancheria e cassetti sotto il travertino, con tutti i pezzi in distinta. Si apre dai progetti demo."] },
+      fr: { title: "La buanderie rejoint Calma Materica", items: ["La collection de démonstration contient maintenant la buanderie de l'épisode 5 : lave-linge et sèche-linge superposés, colonne à linge et tiroirs sous le travertin, avec toutes les pièces dans la liste de débit. Ouvrez-la depuis les projets de démonstration."] },
+      de: { title: "Der Hauswirtschaftsraum kommt zu Calma Materica", items: ["Die Demo-Sammlung enthält jetzt den Hauswirtschaftsraum aus Folge 5: Waschmaschine und Trockner übereinander, Wäscheschrank und Schubladen unter Travertin, mit allen Teilen in der Zuschnittliste. Öffnen Sie ihn über die Demo-Projekte."] },
+      pl: { title: "Pralnia dołącza do Calma Materica", items: ["Kolekcja demo zawiera teraz pralnię z odcinka 5: pralkę z suszarką w słupku, szafę na bieliznę i szuflady pod trawertynem, ze wszystkimi częściami na liście rozkroju. Otworzysz ją z projektów demo."] },
+      es: { title: "El lavadero llega a Calma Materica", items: ["La colección de demostración incluye ahora el lavadero del episodio 5: lavadora y secadora apiladas, columna de ropa y cajones bajo travertino, con todas las piezas en la lista de corte. Ábrelo desde los proyectos de demostración."] }
+    } },
     { v: "5.194.0", date: "2026-12-24", t: {
       en: { title: "Laundry room décor", items: ["Décor now has a washer, a dryer, a sink, folded towels, jars, a woven basket, a wall broom, a drying rail with hangers and an olive branch. They are drawings only and never enter the cut list. New worktop material: a light 20 mm travertine slab."] },
       ro: { title: "Decor de spălătorie", items: ["Decorul are acum mașină de spălat, uscător, chiuvetă, prosoape împăturite, borcane, coș împletit, mătură pe perete, bară de uscare cu umerașe și ramură de măslin. Sunt numai desen și nu intră în distinctă. Material nou de blat: placă de travertin deschis de 20 mm."] },
