@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.192.0 — 24 decembrie 2026
+
+**Bucătăria din clipuri: decor și travertin (D-290).** Decorul are cuptor și espressor încorporate, plită, hotă, chiuvetă, baterie, tocător, veselă, scaune de bar și o lustră liniară lungă; sunt numai desen și nu intră în distinctă. Materiale noi de blat: travertin de 60 mm și placă de travertin taupe de 20 mm (culori și grosimi estimate din cadre, neconfruntate cu mostre). Pentru proiectele de prezentare: organizator în sertarul de sus (rând-accesoriu, cutie antracit) și deschiderea unui singur sertar în randare; încă fără buton în Constructor. Proiectele existente nu se schimbă.
+
 ## Server — întrebarea la anulare (aplicația rămâne 5.191.0)
 
 **„De ce ai oprit abonamentul?” (D-289).** Cine oprește abonamentul Pro cumpărat pe web primește un singur mesaj scurt, în limba lui, la care răspunde cu o cifră. Nu îl primește cine a primit deja „Cum merge?”, și-a primit banii înapoi sau are încă Pro. Pagina de confidențialitate spune asta.

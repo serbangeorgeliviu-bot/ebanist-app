@@ -76,7 +76,21 @@
     chairwood: { w: 520, d: 560, h: 830, on: "floor", c: "cream" },
     pendantshort: { w: 1500, d: 60, h: 2700, on: "floor", c: "ink" },
     curtain:  { w: 420, d: 130, h: 2650, on: "floor", c: "cream" },
-    glazing:  { w: 2400, d: 60, h: 2450, on: "floor", c: "ink" }
+    glazing:  { w: 2400, d: 60, h: 2450, on: "floor", c: "ink" },
+    /* D-290: bucătăria din clipuri. Aparatele, chiuveta și bateria sunt numai desen; cotele lor nu sunt de catalog de producător și nu intră în nicio piesă. */
+    oven:     { w: 600, d: 30, h: 410, on: "shelf", c: "ink" },
+    coffeemachine: { w: 600, d: 30, h: 360, on: "shelf", c: "ink" },
+    hob:      { w: 600, d: 400, h: 8, on: "top", c: "ink" },
+    hood:     { w: 600, d: 260, h: 12, on: "shelf", c: "stone" },
+    sink:     { w: 600, d: 420, h: 6, on: "top", c: "walnut" },
+    faucet:   { w: 70, d: 250, h: 420, on: "top", c: "bronze" },
+    board:    { w: 560, d: 230, h: 22, on: "top", c: "walnut" },
+    cups:     { w: 130, d: 100, h: 170, on: "top", c: "stone" },
+    saucers:  { w: 240, d: 240, h: 120, on: "top", c: "cream" },
+    smallbowls: { w: 220, d: 110, h: 110, on: "top", c: "stone" },
+    utensils: { w: 130, d: 130, h: 330, on: "top", c: "cream" },
+    barstool: { w: 480, d: 500, h: 885, on: "floor", c: "cream" },
+    pendantbar: { w: 1800, d: 50, h: 2700, on: "floor", c: "bronze" }
   };
   var TYPES = Object.keys(CATALOG);
 
@@ -257,6 +271,65 @@
         [22, 2428].forEach(function (y) { gz.push(B([0, y, 8], [2400, 44, 44], "metal", "main", 3)); });
         return gz;
       }
+      /* D-290 (bucătăria din clipuri): aparate încorporate — panou de sticlă neagră, mâner, ecran; grosimea de 30 mm e doar fața vizibilă */
+      case "oven": return [
+        B([0, 205, 0], [596, 408, 24], "gloss", "main", 3), B([0, 372, 14], [592, 62, 4], "gloss", "#0e0f10"),
+        B([0, 374, 17], [70, 22, 2], "paper", "#5d6a72"), B([0, 178, 14], [520, 230, 4], "gloss", "#1d1f21"),
+        C([0, 318, 34], [7, 7, 440], "metal", "#b8ab96", [0, 0, 90]), B([0, 20, 14], [592, 36, 4], "metal", "#8f8578")];
+      case "coffeemachine": return [
+        B([0, 180, 0], [596, 358, 24], "gloss", "main", 3), B([0, 322, 14], [592, 56, 4], "gloss", "#0e0f10"),
+        B([0, 324, 17], [66, 20, 2], "paper", "#5d6a72"), B([0, 165, 13], [330, 190, 4], "soil", "#050505"),
+        B([0, 228, 26], [58, 68, 24], "metal", "#c9c6c0", 4), C([-14, 188, 30], [6, 6, 22], "metal", "#9a968f"), C([14, 188, 30], [6, 6, 22], "metal", "#9a968f"),
+        B([0, 72, 22], [330, 8, 20], "metal", "#3a3a3a")];
+      case "hob": return [B([0, 4, 0], [600, 7, 400], "gloss", "main", 2)];
+      case "hood": return [B([0, 6, 0], [600, 12, 260], "metal", "main", 2), B([0, 1, 40], [520, 2, 120], "paper", PAPER)];
+      case "sink": return [
+        B([0, 1.5, 0], [600, 3, 420], "soil", "#4a3f33", 1), B([0, 3.2, 8], [548, 1, 356], "soil", "#1f1a15"),
+        B([0, 3.2, -176], [548, 1, 14], "soil", "#6a5b48")];
+      case "faucet": {   /* baterie gât de lebădă: corp, coloană, arc din segmente și pipă în jos (spre +z) */
+        var fa = [C([0, 9, 0], [30, 30, 18], "metal", "main"), C([0, 70, 0], [23, 23, 110], "metal", "main"), C([-44, 92, 0], [9, 9, 60], "metal", "main", [0, 0, 90]),
+          C([-66, 140, 0], [5, 5, 96], "metal", "main"), C([0, 235, 0], [13, 13, 240], "metal", "main")];
+        var R = 90, i0, a0, a1, y0 = 355;
+        for (i0 = 0; i0 < 9; i0++) {
+          a0 = Math.PI * (1 - i0 / 9); a1 = Math.PI * (1 - (i0 + 1) / 9);
+          var z0 = R + R * Math.cos(a0), z1 = R + R * Math.cos(a1), h0 = y0 + R * Math.sin(a0), h1 = y0 + R * Math.sin(a1);
+          var len = Math.hypot(z1 - z0, h1 - h0) + 6, ang = Math.atan2(z1 - z0, h1 - h0) * 180 / Math.PI;
+          fa.push(C([0, (h0 + h1) / 2, (z0 + z1) / 2], [13, 13, len], "metal", "main", [ang, 0, 0]));
+        }
+        fa.push(C([0, 320, 2 * R], [14, 14, 74], "metal", "main"), C([0, 278, 2 * R], [17, 17, 26], "metal", "main"));
+        return fa;
+      }
+      case "board": return [B([-40, 11, 0], [440, 22, 230], "wood", "main", 8), B([222, 11, 0], [110, 20, 52], "wood", "main", 10)];
+      case "cups": return [
+        C([0, 40, 0], [58, 46, 80], "cer", "main"), C([2, 122, 0], [56, 44, 78], "cer", "main"),
+        B([-62, 126, 0], [26, 40, 12], "cer", "main", 6)];
+      case "saucers": return [
+        Lt([0, 0, 0], "plate", "cer"), Lt([0, 14, 0], "plate", "cer", "main", 0.96), Lt([0, 28, 0], "plate", "cer", "main", 0.9),
+        C([0, 84, 0], [52, 36, 68], "cer", "main")];
+      case "smallbowls": return [
+        C([-55, 12, 0], [26, 34, 24], "cer", "main"), Lt([-55, 24, 0], "bowl", "cer", "main", 0.55),
+        Lt([62, 0, 14], "bowl", "cer", "main", 0.42)];
+      case "utensils": {
+        var ut = [C([0, 80, 0], [60, 56, 160], "cer", "main")], W2 = "#a87d52";
+        [[-22, -8, -14], [6, 4, 2], [30, -2, 15]].forEach(function (q) {
+          ut.push(C([q[0] * 1.2, 215, q[1]], [6, 6, 170], "wood", W2, [0, 0, -q[2]]));
+          ut.push(S([q[0] * 1.2 + q[2] * 1.5, 308, q[1]], [22, 36, 9], "wood", W2, [0, 0, -q[2]]));
+        });
+        return ut;
+      }
+      case "barstool": {   /* scaun de bar: cochilie tapițată (spătarul spre -z), patru picioare subțiri de stejar ușor evazate și cadru pentru picioare */
+        var OA = "#a9845c", bs = [];
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { bs.push(C([q[0] * 185, 265, q[1] * 180], [19, 13, 536], "wood", OA, [-q[1] * 3.2, 0, q[0] * 3.2])); });
+        bs.push(B([0, 200, 196], [388, 24, 22], "wood", OA, 6), B([0, 200, -196], [388, 24, 22], "wood", OA, 6), B([-200, 218, 0], [22, 22, 380], "wood", OA, 6), B([200, 218, 0], [22, 22, 380], "wood", OA, 6));
+        bs.push(B([0, 572, 10], [460, 86, 440], "fab", "main", 40), B([0, 730, -196], [440, 300, 80], "fab", "main", 140, [-8, 0, 0]));
+        bs.push(B([-212, 632, -70], [44, 100, 280], "fab", "main", 20), B([212, 632, -70], [44, 100, 280], "fab", "main", 20));
+        return bs;
+      }
+      /* lustră liniară lungă: profil de 1800 la 1930 mm, două fire până la tavanul de 2700 mm (cote de desen) */
+      case "pendantbar": return [
+        C([-510, 2328, 0], [1.8, 1.8, 744], "metal", "main"), C([510, 2328, 0], [1.8, 1.8, 744], "metal", "main"),
+        B([0, 1945, 0], [1800, 34, 50], "metal", "main", 6),
+        B([0, 1924, 0], [1780, 9, 40], "paper", PAPER)];
       case "blanket": return [
         B([0, 28, 0], [1300, 56, 500], "fab", "main", 18), B([40, 80, 6], [1160, 46, 440], "fab", "acc", 16, [0, 3, 0]),
         B([40, 106, 6], [1100, 4, 380], "fab", "main", 2, [0, 3, 0])];

@@ -121,3 +121,18 @@ test("I18N: cheile noi există în toate cele 7 limbi", () => {
   ["it", "ro", "en", "fr", "de", "pl", "es"].forEach(l => { const m = html.match(new RegExp('Object\\.assign\\(I18N\\.' + l + ',\\{"fHooks"[^\\n]*')); assert.ok(m, l); keys.forEach(k => assert.ok(m[0].includes('"' + k + '"'), l + " " + k)); });
   ["ro", "en", "fr", "de", "pl", "es"].forEach(l => assert.match(html, new RegExp('Object\\.assign\\(EL_I18N\\.' + l + ',\\{"Gancio appendiabiti"')));
 });
+
+test("organizator în sertar (D-290): un rând-accesoriu, cutiile ies cu sertarul de sus; piesele tăiate și închiderea rămân aceleași", () => {
+  const base = { L: 960, H: 840, P: 600, drawers: 2, drawerSys: "legrabox" };
+  const a = gen(base), b = gen({ ...base, drwInsert: "organizer" });
+  const cut = m => J(m.b.pieces.filter(r => r.role !== "accessorio"));
+  assert.deepEqual(cut(b), cut(a));
+  const rows = b.b.pieces.filter(r => r.elemento === "Organizzatore cassetto");
+  assert.equal(rows.length, 1); assert.equal(rows[0].pz, 1); assert.equal(rows[0].role, "accessorio");
+  const org = b.b.boxes.filter(x => x.role === "organizator");
+  const top = b.b.boxes.filter(x => x.role === "cassetto_frontale").sort((p, q) => q.y0 - p.y0)[0];
+  assert.ok(org.length > 5 && org.every(x => x.grp === top.grp && x.sub === "dbox"));
+  assert.ok(!a.b.boxes.some(x => x.role === "organizator" || x.dk));
+  const none = gen({ L: 800, H: 720, P: 500, doors: 2, drwInsert: "organizer" });
+  assert.equal(none.b.warn.hallUnsupported.drwInsert, "nodrawer");
+});
