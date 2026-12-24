@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.193.0 — 24 decembrie 2026
+
+**Bucătăria în colecția demo «Calma Materica» (D-276).** Episodul 4 e publicat: camera apare lângă hol, living și sufragerie în «Proiecte demo».
+
 ## 5.192.0 — 24 decembrie 2026
 
 **Bucătăria din clipuri: decor și travertin (D-290).** Decorul are cuptor și espressor încorporate, plită, hotă, chiuvetă, baterie, tocător, veselă, scaune de bar și o lustră liniară lungă; sunt numai desen și nu intră în distinctă. Materiale noi de blat: travertin de 60 mm și placă de travertin taupe de 20 mm (culori și grosimi estimate din cadre, neconfruntate cu mostre). Pentru proiectele de prezentare: organizator în sertarul de sus (rând-accesoriu, cutie antracit) și deschiderea unui singur sertar în randare; încă fără buton în Constructor. Proiectele existente nu se schimbă.

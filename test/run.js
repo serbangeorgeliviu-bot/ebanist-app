@@ -7181,13 +7181,14 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     const EP = await pg.evaluate(async () => {
       const w = ms => new Promise(r => setTimeout(r, ms)), o = {}, names = () => state.projects.filter(p => p.showcase === "calma").map(p => p.folder.id).join("|");
       state.projects = state.projects.filter(p => p.showcase !== "calma"); persist(); closeSheets();
-      await demoLoad("calma"); await w(200); o.pub = names(); o.n = EBDemo.get("calma").rooms.length;
-      const get0 = EBDemo.get; EBDemo.get = id => { const d = get0(id); if (d && d.collection) d.rooms.push("bucatarie"); return d; };
+      await demoLoad("calma"); await w(200); o.pub = names(); o.rooms = EBDemo.get("calma").rooms.join("|");
+      const all = ["hol","living","sufragerie","bucatarie","spalatorie","birou","bar","dormitor","dressing","baie","oaspeti","terasa"], next = all[EBDemo.get("calma").rooms.length]; o.next = next;
+      const get0 = EBDemo.get; EBDemo.get = id => { const d = get0(id); if (d && d.collection) d.rooms.push(next); return d; };
       o.added = await demoSyncColl(EBDemo.get("calma")); o.after = names(); o.again = await demoSyncColl(EBDemo.get("calma"));
       EBDemo.get = get0;
       return o;
     });
-    ok("Colecții: numai camerele cu episod publicat; la o publicare nouă camera se adaugă singură, o dată", EP.pub === "hol|living|sufragerie" && EP.n === 3 && EP.added === 1 && EP.after === "hol|living|sufragerie|bucatarie" && EP.again === 0, JSON.stringify(EP));
+    ok("Colecții: numai camerele cu episod publicat; la o publicare nouă camera se adaugă singură, o dată", EP.pub === EP.rooms && EP.added === 1 && EP.after === EP.rooms + "|" + EP.next && EP.again === 0, JSON.stringify(EP));
   }
 
   head("Foi pe postazione (D-187, 5.108.0) — fără cont, același cod rX pe etichetă, plan de tăiere, cant, găurire");
