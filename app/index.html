@@ -6316,6 +6316,7 @@ Object.assign(ACC_I18N,{"Accessorio — striscia LED neon flex 6×6": {"ro": "Ac
 Object.assign(ACC_I18N,{"Accessorio — gamba cilindrica legno massello": {"ro": "Accesoriu — picior cilindric lemn masiv", "en": "Accessory — solid wood cylindrical leg", "fr": "Accessoire — pied cylindrique bois massif", "de": "Zubehör — zylindrisches Massivholzbein", "pl": "Akcesorium — walcowa noga z litego drewna", "es": "Accesorio — pata cilíndrica de madera maciza"}, "Accessorio — gamba cilindrica riflata legno massello": {"ro": "Accesoriu — picior cilindric riflat lemn masiv", "en": "Accessory — fluted cylindrical solid wood leg", "fr": "Accessoire — pied cylindrique cannelé bois massif", "de": "Zubehör — kanneliertes zylindrisches Massivholzbein", "pl": "Akcesorium — rowkowana walcowa noga z litego drewna", "es": "Accesorio — pata cilíndrica acanalada de madera maciza"}, "Accessorio — raggio angoli piano": {"ro": "Accesoriu — rază colțuri blat", "en": "Accessory — top corner radius", "fr": "Accessoire — rayon des angles du plateau", "de": "Zubehör — Eckenradius der Platte", "pl": "Akcesorium — promień rogów blatu", "es": "Accesorio — radio de esquinas del tablero"}});
 Object.assign(ACC_I18N,{"Accessorio — cuscino imbottito bouclé": {"ro": "Accesoriu — pernă tapițată bouclé", "en": "Accessory — upholstered cushion, bouclé", "fr": "Accessoire — coussin rembourré, bouclé", "de": "Zubehör — Polsterkissen, Bouclé", "pl": "Akcesorium — poduszka tapicerowana, bouclé", "es": "Accesorio — cojín tapizado, bouclé"}});
 Object.assign(ACC_I18N,{"Accessorio — gancio appendiabiti bronzo": {"ro": "Accesoriu — cârlig de haine bronz", "en": "Accessory — bronze coat hook", "fr": "Accessoire — patère bronze", "de": "Zubehör — Garderobenhaken Bronze", "pl": "Akcesorium — wieszak brąz", "es": "Accesorio — colgador bronce"}, "Accessorio — cornice specchio bronzo": {"ro": "Accesoriu — ramă oglindă bronz", "en": "Accessory — bronze mirror frame", "fr": "Accessoire — cadre de miroir bronze", "de": "Zubehör — Spiegelrahmen Bronze", "pl": "Akcesorium — rama lustra brąz", "es": "Accesorio — marco de espejo bronce"}});
+Object.assign(ACC_I18N,{"Accessorio — organizzatore cassetto antracite": {"ro": "Accesoriu — organizator de sertar antracit", "en": "Accessory — anthracite drawer organiser", "fr": "Accessoire — organiseur de tiroir anthracite", "de": "Zubehör — Schubladeneinsatz anthrazit", "pl": "Akcesorium — organizer szuflady antracyt", "es": "Accesorio — organizador de cajón antracita"}});
 Object.assign(ACC_I18N,{"Accessorio — televisore a muro (decor)":{"ro":"Accesoriu — televizor pe perete (decor)","en":"Accessory — wall-mounted TV (decor)","fr":"Accessoire — téléviseur mural (décor)","de":"Zubehör — Wandfernseher (Deko)","pl":"Akcesorium — telewizor na ścianie (dekor)","es":"Accesorio — televisor en la pared (decoración)"},"Accessorio — caminetto a bioetanolo":{"ro":"Accesoriu — arzător pe bioetanol","en":"Accessory — bioethanol burner","fr":"Accessoire — brûleur au bioéthanol","de":"Zubehör — Bioethanol-Brenner","pl":"Akcesorium — palnik na bioetanol","es":"Accesorio — quemador de bioetanol"},"Accessorio — lamiera bronzo nicchia camino":{"ro":"Accesoriu — tablă de bronz pentru nișa șemineului","en":"Accessory — bronze sheet for the fireplace niche","fr":"Accessoire — tôle de bronze pour la niche de cheminée","de":"Zubehör — Bronzeblech für die Kaminnische","pl":"Akcesorium — blacha z brązu do wnęki kominka","es":"Accesorio — chapa de bronce para el nicho de chimenea"}});
 function matLabelUI(label){
   const L=(typeof state!=="undefined"&&state&&state.lang)||"it";
@@ -9449,6 +9450,7 @@ const MAT_TV="Accessorio — televisore a muro (decor)";   // D-265: televizorul
 const MAT_CAMINO="Accessorio — caminetto a bioetanolo";   // D-265: arzătorul de bioetanol din nișă, se cumpără (est)
 const MAT_NICCHIA="Accessorio — lamiera bronzo nicchia camino";   // D-265: căptușeala de bronz a nișei, tablă la comandă (est)
 const MAT_CORNICE="Accessorio — cornice specchio bronzo";   // D-264: ramă de bronz pe ușa-oglindă, profil la metru
+const MAT_ORGANIZER="Accessorio — organizzatore cassetto antracite";   // D-290: despărțitoare de sertar; se cumpără, nu se taie
 const MAT_SPECCHIO="Accessorio — specchio argentato 4mm";   // D-202: oglinda lipită pe ușă, comandată la sticlar; mărimea = a ușii
 
 /* ================= PEZZI TRAPEZOIDALI + SPEZZATURA AUTOMATICA ================= */
@@ -11849,7 +11851,7 @@ function buildModule(cfg){
   if(cfg&&cfg.mirror&&r&&Array.isArray(r.pieces)) addMirror(cfg,r.pieces);
   if(cfg&&cfg.flute&&r&&Array.isArray(r.pieces)) addFlute(cfg,r.pieces);
   if(cfg&&cfg.cushion&&r&&Array.isArray(r.pieces)&&Array.isArray(r.boxes)) addCushion(cfg,r);
-  if(cfg&&(cfg.hooks||cfg.fluteBack||cfg.mirrorFrame||cfg.fluteDrawers)&&r&&Array.isArray(r.pieces)&&Array.isArray(r.boxes)) addHall(cfg,r);
+  if(cfg&&(cfg.hooks||cfg.fluteBack||cfg.mirrorFrame||cfg.fluteDrawers||cfg.drwInsert)&&r&&Array.isArray(r.pieces)&&Array.isArray(r.boxes)) addHall(cfg,r);
   if(cfg&&(cfg.tv||cfg.fireplace||cfg.reveal)&&r&&Array.isArray(r.pieces)&&Array.isArray(r.boxes)) addMedia(cfg,r);
   if(cfg&&cfg.type!=="nisa"&&Array.isArray(cfg.appliances)&&cfg.appliances.length&&r&&r.boxes){
     cfg.appliances.forEach((a,i)=>{ r.boxes.push({x0:a.x,x1:a.x+a.w,y0:a.y,y1:a.y+a.h,z0:a.z||0,z1:(a.z||0)+a.d,kind:"m",role:"aparat",pk:9000+i}); });
@@ -11917,6 +11919,8 @@ function addHall(cfg,r){
     const mf=EBHall.mirrorFrame(cfg,r.boxes,doorRows);
     if(mf){ if(mf.warn) warn("mirrorFrame",mf.warn); else { mf.rows.forEach(x=>r.pieces.push(Object.assign({mat:MAT_CORNICE},x))); mf.boxes.forEach(b=>r.boxes.push(b)); } }
   }
+  const di=EBHall.drawerInsert(cfg,r.boxes);   // D-290: organizator în sertarul de sus; cutia metalică a sertarelor iese antracit
+  if(di){ if(di.warn) warn("drwInsert",di.warn); else { r.pieces.push(Object.assign({mat:MAT_ORGANIZER},di.row)); r.boxes.forEach(b=>{ if(b.grp&&b.sub==="dbox") b.dk=1; }); di.boxes.forEach(b=>r.boxes.push(b)); } }
   if(cfg.fluteDrawers){
     if(!cfg.flute) warn("fluteDrawers","noflute");
     else {
@@ -13277,21 +13281,27 @@ Object.assign(EL_I18N.pl,{"Gamba cilindrica": "Noga walcowa", "Gamba cilindrica 
 Object.assign(EL_I18N.es,{"Gamba cilindrica": "Pata cilíndrica", "Gamba cilindrica riflata": "Pata cilíndrica acanalada", "Raggio angoli": "Radio de esquinas"});
 Object.assign(EL_I18N.ro,{"Cuscino imbottito": "Pernă tapițată"});
 Object.assign(EL_I18N.ro,{"Gancio appendiabiti": "Cârlig de haine", "Cornice specchio": "Ramă oglindă", "Rigatura schienale": "Rigare spate", "Rigatura frontale cassetto": "Rigare front sertar"});
+Object.assign(EL_I18N.ro,{"Organizzatore cassetto": "Organizator sertar"});
 Object.assign(EL_I18N.ro,{"Televisore a muro":"Televizor pe perete","Caminetto a bioetanolo":"Arzător pe bioetanol","Rivestimento nicchia camino":"Căptușeală nișă șemineu"});
 Object.assign(EL_I18N.en,{"Cuscino imbottito": "Upholstered cushion"});
 Object.assign(EL_I18N.en,{"Gancio appendiabiti": "Coat hook", "Cornice specchio": "Mirror frame", "Rigatura schienale": "Back fluting", "Rigatura frontale cassetto": "Drawer-front fluting"});
+Object.assign(EL_I18N.en,{"Organizzatore cassetto": "Drawer organiser"});
 Object.assign(EL_I18N.en,{"Televisore a muro":"Wall-mounted TV","Caminetto a bioetanolo":"Bioethanol burner","Rivestimento nicchia camino":"Fireplace niche lining"});
 Object.assign(EL_I18N.fr,{"Cuscino imbottito": "Coussin rembourré"});
 Object.assign(EL_I18N.fr,{"Gancio appendiabiti": "Patère", "Cornice specchio": "Cadre de miroir", "Rigatura schienale": "Cannelure du fond", "Rigatura frontale cassetto": "Cannelure de façade de tiroir"});
+Object.assign(EL_I18N.fr,{"Organizzatore cassetto": "Organiseur de tiroir"});
 Object.assign(EL_I18N.fr,{"Televisore a muro":"Téléviseur mural","Caminetto a bioetanolo":"Brûleur au bioéthanol","Rivestimento nicchia camino":"Revêtement de niche de cheminée"});
 Object.assign(EL_I18N.de,{"Cuscino imbottito": "Polsterkissen"});
 Object.assign(EL_I18N.de,{"Gancio appendiabiti": "Garderobenhaken", "Cornice specchio": "Spiegelrahmen", "Rigatura schienale": "Rückwandriffelung", "Rigatura frontale cassetto": "Schubladenfront-Riffelung"});
+Object.assign(EL_I18N.de,{"Organizzatore cassetto": "Schubladeneinsatz"});
 Object.assign(EL_I18N.de,{"Televisore a muro":"Wandfernseher","Caminetto a bioetanolo":"Bioethanol-Brenner","Rivestimento nicchia camino":"Kaminnischen-Verkleidung"});
 Object.assign(EL_I18N.pl,{"Cuscino imbottito": "Poduszka tapicerowana"});
 Object.assign(EL_I18N.pl,{"Gancio appendiabiti": "Wieszak", "Cornice specchio": "Rama lustra", "Rigatura schienale": "Ryflowanie pleców", "Rigatura frontale cassetto": "Ryflowanie frontu szuflady"});
+Object.assign(EL_I18N.pl,{"Organizzatore cassetto": "Organizer szuflady"});
 Object.assign(EL_I18N.pl,{"Televisore a muro":"Telewizor na ścianie","Caminetto a bioetanolo":"Palnik na bioetanol","Rivestimento nicchia camino":"Okładzina wnęki kominka"});
 Object.assign(EL_I18N.es,{"Cuscino imbottito": "Cojín tapizado"});
 Object.assign(EL_I18N.es,{"Gancio appendiabiti": "Colgador", "Cornice specchio": "Marco de espejo", "Rigatura schienale": "Estriado de trasera", "Rigatura frontale cassetto": "Estriado de frente de cajón"});
+Object.assign(EL_I18N.es,{"Organizzatore cassetto": "Organizador de cajón"});
 Object.assign(EL_I18N.es,{"Televisore a muro":"Televisor en la pared","Caminetto a bioetanolo":"Quemador de bioetanol","Rivestimento nicchia camino":"Revestimiento del nicho de chimenea"});
 /* D-230: nomi dei pezzi dell'esempio Scrivania/Libreria, nella lingua scelta */
 Object.assign(EL_I18N.ro,{"Cassettiera Scrivania": "Cutie cu sertare birou", "Libreria": "Bibliotecă", "Pannello Top/Mensola": "Panou blat/raft", "Piano Scrivania": "Blat birou", "Piede laterale scrivania": "Picior lateral birou"});
@@ -14775,7 +14785,7 @@ function contSync(redraw){
   contStore(); renderContParts();
   if(redraw) drawPreview();
 }
-const CFG_CARRY=LAYOUT_KEYS.concat(FIT_KEYS,["ledShelves","backMode","geom","edgeSeal","mirror","edgeOv","flute","fluteW","fluteP","shelfTilt","shelfLip","wineCols","wineRows","shelfMat","shelfAt","wineShelfAt","wineZone","wineStyle","aluFrame","aluFin","aluPullY","tableR","legShape","legD","cushion","cushionY","ledAt","hooks","hookY","fluteBack","fluteDrawers","mirrorFrame","tv","tvY","fireplace","fireW","fireH","reveal"]);
+const CFG_CARRY=LAYOUT_KEYS.concat(FIT_KEYS,["drwInsert","ledShelves","backMode","geom","edgeSeal","mirror","edgeOv","flute","fluteW","fluteP","shelfTilt","shelfLip","wineCols","wineRows","shelfMat","shelfAt","wineShelfAt","wineZone","wineStyle","aluFrame","aluFin","aluPullY","tableR","legShape","legD","cushion","cushionY","ledAt","hooks","hookY","fluteBack","fluteDrawers","mirrorFrame","tv","tvY","fireplace","fireW","fireH","reveal"]);
 function cfgCarry(src){
   const o={}; if(!src) return o;
   CFG_CARRY.forEach(k=>{ const v=src[k];
@@ -20683,7 +20693,7 @@ function roomLayout(){
 }
 
 /* camera intreaga in 3D: aceleasi cutii, mutate din coordonatele modulului in cele ale camerei */
-let roomOpen=0, roomHits=[];   // roomHits: [{door, hit}] — uși/sertare deschise care lovesc alt corp (D-175)
+let roomOpen=0, roomOpenOnly=null, roomOpenK=0.55, roomHits=[];   /* D-290: prezentare — numai anumite sertare («corp|grup»), cu altă cursă; null = tot, ca înainte */   // roomHits: [{door, hit}] — uși/sertare deschise care lovesc alt corp (D-175)
 /* ce se vede în „Camera în 3D”: tot (null), un singur corp (numele lui) sau numai filler-ele ("__filler"); pereții rămân mereu */
 let roomSel=null;
 function roomFilter(bx){
@@ -20825,8 +20835,8 @@ function roomBoxes(){
       const n1=out.length;
       ((b0)=>{
       let b=(b0.kind==="p"||b0.kind==="f")?Object.assign({},b0,{mat:matOf(b0)}):b0;
-      if(roomOpen && b.grp && grpD[b.grp]){
-        const sl=(grpD[b.grp].z1-grpD[b.grp].z0)*0.55;
+      if(roomOpen && b.grp && grpD[b.grp] && (!roomOpenOnly || roomOpenOnly.indexOf(m.name+"|"+b.grp)>=0)){
+        const sl=(grpD[b.grp].z1-grpD[b.grp].z0)*roomOpenK;
         b=Object.assign({},b,{z0:b.z0+sl,z1:b.z1+sl},b.pc?{pc:b.pc.map(q=>[q[0],q[1]+sl])}:{});
       }
       if(roomOpen && b.kind==="f" && b.sub==="fold" && b.fold){
@@ -20870,7 +20880,7 @@ function roomBoxes(){
       }
       put(m.fr,m.from,m.off,m.lift,m.rot,m.piv,b);
       })(b0);
-      for(let k=n1;k<out.length;k++){ if(b0.flb) out[k].flb=b0.flb; out[k].rmFl=rmFl; if(m.cfg.ledShelves) out[k].rmLs=1; out[k].rmMod=m.name; out[k].rmRole=b0.role||null; if(roomOpen&&b0.kind==='f'&&(b0.sub==='door'||b0.sub==='lift'||b0.sub==='fold'||b0.sub==='drawer'||b0.sub==='dbox'||b0.grp)) out[k].rmMoved=true; if((b0.kind==="p"||b0.kind==="f")&&typeof out[k].mat==="string") out[k].matId=out[k].mat; }   // materialul fiecărui corp, nu cel din setări
+      for(let k=n1;k<out.length;k++){ if(b0.dk) out[k].dk=1; if(b0.flb) out[k].flb=b0.flb; out[k].rmFl=rmFl; if(m.cfg.ledShelves) out[k].rmLs=1; out[k].rmMod=m.name; out[k].rmRole=b0.role||null; if(roomOpen&&b0.kind==='f'&&(b0.sub==='door'||b0.sub==='lift'||b0.sub==='fold'||b0.sub==='drawer'||b0.sub==='dbox'||b0.grp)) out[k].rmMoved=true; if((b0.kind==="p"||b0.kind==="f")&&typeof out[k].mat==="string") out[k].matId=out[k].mat; }   // materialul fiecărui corp, nu cel din setări
     });
     /* mânerele în „Camera în 3D” (D-182): două tije + bara, din operații (poziția și finisajul din catalog); butoanele și profilele nu se desenează aici */
     try{
@@ -25336,12 +25346,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.191.0"; /* APP_VER-MARKER */
+const APP_VER="5.192.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v401";
+const SW_CACHE="ebanist-v402";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

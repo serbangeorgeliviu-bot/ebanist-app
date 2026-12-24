@@ -102,5 +102,42 @@ function mirrorFrame(cfg, boxes, doorRows) {
   return { rows: rows, boxes: out, warn: null };
 }
 
-root.EBHall = { D: D, interior: interior, hooksOn: hooksOn, hooks: hooks, fluteBackOn: fluteBackOn, fluteBack: fluteBack, fluteParams: fluteParams, mirrorFrame: mirrorFrame };
+/* ---------------------------- organizator în sertar (D-290) ----------------------------
+   cfg.drwInsert="organizer": în sertarul de sus (cel din dreapta, dacă sunt două) stau despărțitoare antracit și două râșnițe, cum se vede în clip.
+   Cutiile primesc grupul sertarului, deci ies odată cu el; rândul e accesoriu (se cumpără), cu cotele interiorului. Cote `est`. */
+var ORG = { h: 140, th: 4, mill: { d: 52, h: 130 }, est: true };
+function drawerInsert(cfg, boxes) {
+  if (!cfg || cfg.drwInsert !== "organizer") return null;
+  var fr = (boxes || []).filter(function (b) { return b.role === "cassetto_frontale" && b.grp; });
+  if (!fr.length) return { row: null, boxes: [], warn: "nodrawer" };
+  fr.sort(function (a, b) { return (b.y0 - a.y0) || (b.x0 - a.x0); });
+  var grp = fr[0].grp;
+  var bot = boxes.filter(function (b) { return b.grp === grp && b.role === "cassetto_fondo"; })[0];
+  var sides = boxes.filter(function (b) { return b.grp === grp && b.role === "cassetto_metallo"; }).sort(function (a, b) { return a.x0 - b.x0; });
+  if (!bot) return { row: null, boxes: [], warn: "nobox" };
+  var x0 = sides.length > 1 ? sides[0].x1 : bot.x0 + 18, x1 = sides.length > 1 ? sides[sides.length - 1].x0 : bot.x1 - 18;
+  var z0 = bot.z0 + 18, z1 = bot.z1 - 4, y0 = bot.y1, y1 = y0 + Math.min(ORG.h, sides.length ? Math.max(60, sides[0].y1 - y0 - 20) : ORG.h), W = x1 - x0, D0 = z1 - z0, T = ORG.th;
+  if (!(W >= 250 && D0 >= 250)) return { row: null, boxes: [], warn: "small" };
+  var out = [], n = 0;
+  var put = function (a, b, c, d, e, f) { out.push({ x0: r1(a), x1: r1(b), y0: r1(c), y1: r1(d), z0: r1(e), z1: r1(f), kind: "m", role: "organizator", grp: grp, sub: "dbox", pk: 9300 + n++ }); };
+  var cols = [0, 0.28, 0.62, 1], i;
+  for (i = 0; i < cols.length; i++) { var x = x0 + (W - T) * cols[i]; put(x, x + T, y0, y1, z0, z1); }
+  put(x0, x1, y0, y1, z0, z0 + T); put(x0, x1, y0, y1, z1 - T, z1);
+  [[0, 0.38], [0, 0.7], [1, 0.45], [2, 0.3], [2, 0.64]].forEach(function (q) {
+    var a = x0 + (W - T) * cols[q[0]], b = x0 + (W - T) * cols[q[0] + 1], z = z0 + D0 * q[1];
+    put(a, b + T, y0, y1 - 8, z, z + T);
+  });
+  if (sides.length > 1) {   /* șinele de galerie de deasupra lateralelor */
+    var yr = sides[0].y1 + 36;
+    [x0 - 12, x1].forEach(function (x) { put(x, x + 12, yr, yr + 12, z0 - 18, z1 + 4); put(x, x + 12, sides[0].y1, yr, z0 - 18, z0 - 6); });
+  }
+  [0.34, 0.43].forEach(function (fx) {   /* râșnițele, în spate în coloana din mijloc */
+    var cx = x0 + W * fx, cz = z0 + 80, d = ORG.mill.d;
+    put(cx - d / 2, cx + d / 2, y0, y0 + ORG.mill.h, cz - d / 2, cz + d / 2);
+    put(cx - 10, cx + 10, y0 + ORG.mill.h, y0 + ORG.mill.h + 30, cz - 10, cz + 10);
+  });
+  return { row: { elemento: "Organizzatore cassetto", lung: r1(W), larg: r1(D0), pz: 1, bordo: "", role: "accessorio" }, boxes: out, grp: grp, warn: null };
+}
+
+root.EBHall = { drawerInsert: drawerInsert, D: D, interior: interior, hooksOn: hooksOn, hooks: hooks, fluteBackOn: fluteBackOn, fluteBack: fluteBack, fluteParams: fluteParams, mirrorFrame: mirrorFrame };
 })(typeof globalThis !== "undefined" ? globalThis : this);

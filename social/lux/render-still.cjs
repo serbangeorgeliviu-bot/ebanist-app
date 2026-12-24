@@ -8,6 +8,7 @@ const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ?
 const id = process.argv[2], shots = JSON.parse(process.argv[3] && !process.argv[3].startsWith("--") ? process.argv[3] : "[]");
 const STYLE = arg("style", "render"), W = +arg("w", 1280), H = +arg("h", 720), INFO = process.argv.includes("--info");
 const PRE = arg("pre", null);
+const BEFORE = arg("before", null);   /* JS rulat ÎNAINTE de roomBoxes(), ex. "roomOpen=1; roomOpenOnly=['I03|b0_1'];" */
 const OUT = arg("out", path.join(ROOT, "vid-lux", "stills", id));
 const proj = JSON.parse(fs.readFileSync(path.join(ROOT, "vid-lux", id + ".proj.json"), "utf8"));
 fs.mkdirSync(OUT, { recursive: true });
@@ -21,6 +22,7 @@ const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURICompo
   const pg = await ctx.newPage(); pg.on("pageerror", e => console.log("ERR", String(e).slice(0, 300))); pg.on("console", m => { if (m.type() === "error" || /render/i.test(m.text())) console.log("console:", m.text().slice(0, 200)); }); pg.setDefaultTimeout(600000);
   await pg.goto(`http://127.0.0.1:${srv.address().port}/app/index.html?lang=en`); await pg.waitForFunction(() => window.MAT_LOADED === true); await pg.waitForTimeout(2500);
   await pg.locator("#btnIntroGo").click({ timeout: 1500 }).catch(() => {});
+  if (BEFORE) await pg.evaluate(BEFORE);
   const info = await pg.evaluate(P => { closeSheets(); P.id = uid(); state.projects.unshift(P); state.activeId = P.id; const k0 = P.configs[Object.keys(P.configs)[0]]; Object.assign(state.settings, { matBody: k0.matBody, matFront: k0.matFront, matBack: k0.matBack });
     setView("build"); document.body.classList.add("vp-full"); $("bldView").classList.add("full"); GL3D.resize();
     const bx = roomBoxes(), RL = roomLayout(), fr = RL.frames, floor = fr.map(f => { const q = toRoom(f, 0, 0, 0); return [q.x, q.y]; });

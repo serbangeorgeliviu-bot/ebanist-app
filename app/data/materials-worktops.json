@@ -436,6 +436,77 @@
    "visual": "travertine"
   },
   {
+    "id": "blat_travertin_60",
+    "nome": "Top travertino levigato 60 mm",
+    "nome_i18n": {
+      "it": "Top travertino levigato 60 mm",
+      "ro": "Blat travertin honed 60 mm",
+      "en": "Honed travertine worktop 60 mm",
+      "fr": "Plan travertin adouci 60 mm",
+      "de": "Arbeitsplatte Travertin geschliffen 60 mm",
+      "pl": "Blat z trawertynu szlifowanego 60 mm",
+      "es": "Encimera de travertino pulido mate 60 mm"
+    },
+    "codice": null,
+    "fornitore": "—",
+    "spessore": 60,
+    "famiglia": "pietra",
+    "finitura": "melaminico",
+    "colore_hex": "#E6DAC4",
+    "colore_verificato": false,
+    "texture_url": null,
+    "bordo_abs": {
+      "disponibile": false,
+      "spessori": [],
+      "codice": null
+    },
+    "prezzo_mq": null,
+    "attivo": true,
+    "formato": {
+      "L": 3000,
+      "l": 1400
+    },
+    "texture": "solid",
+    "fonte": "cadrele clipurilor EP04 (bucătărie): grosime și culoare estimate; formatul plăcii e estimare; de confruntat cu mostra reală",
+    "visual": "travertine"
+  },
+  {
+    "id": "blat_travertin_taupe_20",
+    "nome": "Lastra travertino taupe levigata 20 mm",
+    "nome_i18n": {
+      "it": "Lastra travertino taupe 20 mm",
+      "ro": "Placă travertin taupe 20 mm",
+      "fr": "Dalle travertin taupe 20 mm",
+      "en": "Taupe travertine slab 20 mm",
+      "de": "Travertinplatte Taupe 20 mm",
+      "es": "Losa travertino topo 20 mm",
+      "pl": "Płyta trawertyn taupe 20 mm"
+    },
+    "codice": null,
+    "fornitore": "—",
+    "spessore": 20,
+    "famiglia": "pietra",
+    "finitura": "melaminico",
+    "colore_hex": "#BCAB92",
+    "colore_verificato": false,
+    "texture_url": null,
+    "bordo_abs": {
+      "disponibile": false,
+      "spessori": [],
+      "codice": null
+    },
+    "prezzo_mq": null,
+    "attivo": true,
+    "formato": {
+      "L": 3000,
+      "l": 1400
+    },
+    "fonte": "cadrele clipurilor EP04 (bucătărie, spatele nișei): grosime și culoare estimate; de confruntat cu mostra reală",
+    "grana": "stone",
+    "texture": "solid",
+    "visual": "travertine"
+  },
+  {
    "id": "blat_travertin_warm_45",
    "nome": "Top travertino honed 45 mm, tono caldo (rif. clip)",
    "nome_i18n": {

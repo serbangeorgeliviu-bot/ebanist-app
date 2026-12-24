@@ -384,6 +384,8 @@ function materialBase(key) {
     m = new THREE.MeshStandardMaterial({ color: 0xc9ccd0, roughness: .27, metalness: 1, envMapIntensity: 1.3 });
   } else if (key === "__green") {
     m = new THREE.MeshStandardMaterial({ color: 0x3fa34d, roughness: .5, metalness: .1 });
+  } else if (key === "__anthracite") {   // D-290: cutie de sertar și organizator antracit, mat
+    m = new THREE.MeshStandardMaterial({ color: 0x66635d, roughness: .55, metalness: .3 });
   } else if (key === "__blackmetal") {
     m = new THREE.MeshStandardMaterial({ color: 0x2c2e33, roughness: .38, metalness: .85, envMapIntensity: 1.1 });
   } else if (key === "__zinc") {
@@ -859,6 +861,7 @@ function decorMat(m, col) {
   else if (m === "sheer" && cn) mat = new THREE.MeshStandardMaterial({ color: c, roughness: 1, metalness: 0, emissive: c, emissiveIntensity: .1, transparent: true, opacity: .66, depthWrite: false });
   else if (m === "sky" && cn) mat = new THREE.MeshBasicMaterial({ map: viewTexture(), toneMapped: false });
   else if (m === "glass") mat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .04, metalness: 0, transparent: true, opacity: .2, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false });
+  else if (m === "gloss") mat = new THREE.MeshPhysicalMaterial({ color: c, roughness: .12, metalness: 0, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: .5 });   /* D-290: sticlă neagră de aparat */
   else if (m === "bottle") mat = new THREE.MeshStandardMaterial({ color: 0x0c100d, roughness: .32, metalness: 0, envMapIntensity: .25, side: THREE.DoubleSide });
   else if (m === "sheer") mat = new THREE.MeshStandardMaterial({ color: c, roughness: 1, metalness: 0, emissive: c, emissiveIntensity: .18, transparent: true, opacity: .9 });
   else if (m === "sky") mat = new THREE.MeshBasicMaterial({ color: c });
@@ -976,6 +979,7 @@ function keyOf(b, cfg) {
   if (rl0 === "tv") return "__tv";   // D-265: televizor pe perete (decor): sticlă neagră lucioasă
   if (rl0 === "camino") return "__bronze";   // D-265: căptușeala nișei și arzătorul șemineului: bronz
   if (rl0 === "fiamma") return "__flame";   // D-265: flacăra (schematic): emisivă
+  if (rl0 === "organizator" || b.dk) return "__anthracite";   // D-290: organizatorul de sertar și cutia antracit
   if (b.kind === "m" || b.role === "cassetto_metallo") return "__metal";
   if (b.role === "piedino") return "__hwdark";
   /* doghe di faggio e gambe in massello: non sono il pannello del corpo */

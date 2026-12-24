@@ -1618,7 +1618,7 @@
      "id": "EP04-K01",
      "t": 0,
      "eye": [
-      18645,
+      19025,
       1550,
       2730
      ],
@@ -1629,13 +1629,13 @@
      ],
      "fov": 58,
      "kind": "hook",
-     "callout": "A waterfall island. 3.2 metres."
+     "callout": "A waterfall island. 3 metres."
     },
     {
      "id": "EP04-K02",
      "t": 1.95,
      "eye": [
-      18729,
+      19079,
       1550,
       2656
      ],
@@ -1656,20 +1656,20 @@
       3500
      ],
      "target": [
-      19500,
+      20190,
       1300,
       2100
      ],
      "fov": 62,
      "kind": "enter",
      "cut": true,
-     "callout": "Kitchen · 4.8 × 4.2 m"
+     "callout": "Kitchen · 6.2 × 4.2 m"
     },
     {
      "id": "EP04-K04",
      "t": 6,
      "eye": [
-      18645,
+      19025,
       1550,
       2730
      ],
@@ -1680,13 +1680,13 @@
      ],
      "fov": 55,
      "kind": "pan",
-     "callout": "6 tall modules · 800 mm each"
+     "callout": "4 tall columns · 800 mm each"
     },
     {
      "id": "EP04-K05",
      "t": 8.5,
      "eye": [
-      18645,
+      19025,
       1550,
       2730
      ],
@@ -1702,7 +1702,7 @@
      "id": "EP04-K06",
      "t": 11,
      "eye": [
-      18645,
+      19025,
       1550,
       2730
      ],
@@ -1718,14 +1718,14 @@
      "id": "EP04-K07",
      "t": 16.5,
      "eye": [
-      18584,
+      18566,
       1350,
-      3939
+      3708
      ],
      "target": [
-      20126,
+      20884,
       850,
-      2100
+      3087
      ],
      "fov": 40,
      "kind": "detail",
@@ -1736,14 +1736,14 @@
      "id": "EP04-K08",
      "t": 20.5,
      "eye": [
-      18676,
+      18705,
       1350,
-      3828
+      3671
      ],
      "target": [
-      20126,
+      20884,
       850,
-      2100
+      3087
      ],
      "fov": 37,
      "kind": "detail-hold",
@@ -1753,32 +1753,32 @@
      "id": "EP04-K09",
      "t": 23.5,
      "eye": [
-      18854,
+      18568,
       1350,
-      3913
+      3605
      ],
      "target": [
-      19700,
+      20500,
       800,
-      2100
+      3087
      ],
      "fov": 40,
      "kind": "detail",
      "body": "I02 Centre island",
-     "callout": "300 mm seating overhang"
+     "callout": "60 mm travertine top"
     },
     {
      "id": "EP04-K10",
      "t": 27.5,
      "eye": [
-      18905,
+      18684,
       1350,
-      3804
+      3574
      ],
      "target": [
-      19700,
+      20500,
       800,
-      2100
+      3087
      ],
      "fov": 37,
      "kind": "detail-hold",
@@ -1788,32 +1788,32 @@
      "id": "EP04-K11",
      "t": 35.5,
      "eye": [
-      17830,
+      17705,
       1350,
-      3822
+      3579
      ],
      "target": [
-      18633,
+      19540,
       500,
-      2100
+      3087
      ],
      "fov": 40,
      "kind": "detail",
      "body": "I01 Sink island",
-     "callout": "Push-to-open drawers"
+     "callout": "Handle-free drawers"
     },
     {
      "id": "EP04-K12",
      "t": 39.5,
      "eye": [
-      17878,
+      17815,
       1350,
-      3719
+      3549
      ],
      "target": [
-      18633,
+      19540,
       500,
-      2100
+      3087
      ],
      "fov": 37,
      "kind": "detail-hold",
@@ -1823,30 +1823,30 @@
      "id": "EP04-K13",
      "t": 42.5,
      "eye": [
-      18300,
+      19200,
       1550,
       3000
      ],
      "target": [
-      18300,
+      19200,
       1000,
       600
      ],
      "fov": 44,
      "kind": "detail",
      "body": "K02 Pantry 1",
-     "callout": "Pantry: 5 deep drawers"
+     "callout": "Nine drawers in one cabinet"
     },
     {
      "id": "EP04-K14",
      "t": 46.5,
      "eye": [
-      18300,
+      19200,
       1550,
       2856
      ],
      "target": [
-      18300,
+      19200,
       1000,
       600
      ],
@@ -1858,47 +1858,47 @@
      "id": "EP04-K15",
      "t": 49.5,
      "eye": [
-      19100,
+      20500,
       1550,
-      3100
+      2900
      ],
      "target": [
-      19100,
-      2200,
-      600
+      20500,
+      1650,
+      400
      ],
      "fov": 42,
      "kind": "detail",
-     "body": "K03 Hood niche",
-     "callout": "Hidden LED over hob zone"
+     "body": "K04 Hob niche",
+     "callout": "LED under the wall units"
     },
     {
      "id": "EP04-K16",
      "t": 53.5,
      "eye": [
-      19100,
+      20500,
       1550,
-      2950
+      2750
      ],
      "target": [
-      19100,
-      2200,
-      600
+      20500,
+      1650,
+      400
      ],
      "fov": 39,
      "kind": "detail-hold",
-     "body": "K03 Hood niche"
+     "body": "K04 Hob niche"
     },
     {
      "id": "EP04-K17",
      "t": 61.5,
      "eye": [
-      17500,
+      18400,
       1550,
       3100
      ],
      "target": [
-      17500,
+      18400,
       1300,
       600
      ],
@@ -1911,12 +1911,12 @@
      "id": "EP04-K18",
      "t": 65.5,
      "eye": [
-      17500,
+      18400,
       1550,
       2950
      ],
      "target": [
-      17500,
+      18400,
       1300,
       600
      ],
@@ -1928,12 +1928,12 @@
      "id": "EP04-K19",
      "t": 68.5,
      "eye": [
-      20700,
+      21800,
       1550,
       2900
      ],
      "target": [
-      20700,
+      21800,
       1100,
       600
      ],
@@ -1946,12 +1946,12 @@
      "id": "EP04-K20",
      "t": 72.5,
      "eye": [
-      20700,
+      21800,
       1550,
       2762
      ],
      "target": [
-      20700,
+      21800,
       1100,
       600
      ],
@@ -2001,8 +2001,8 @@
      "t1": 2,
      "kind": "hook",
      "key": "EP04-K01",
-     "text": "A waterfall island. 3.2 metres.",
-     "vo": "A 3.2-meter island, waterfall edge.",
+     "text": "A waterfall island. 3 metres.",
+     "vo": "A three-meter island, waterfall edge.",
      "sfx": "music starts: Same piano motif, lighter percussion (brushes), ~78 BPM."
     },
     {
@@ -2010,7 +2010,7 @@
      "t1": 6,
      "kind": "enter",
      "key": "EP04-K03",
-     "text": "Kitchen · 4.8 × 4.2 m",
+     "text": "Kitchen · 6.2 × 4.2 m",
      "vo": "The kitchen: tall units and one big island.",
      "sfx": "door / threshold, room tone: kitchen room tone"
     },
@@ -2019,7 +2019,7 @@
      "t1": 8.5,
      "kind": "pan",
      "key": "EP04-K04",
-     "text": "6 tall modules · 800 mm each",
+     "text": "4 tall columns · 800 mm each",
      "vo": "",
      "sfx": "slow camera move, soft pad swell"
     },
@@ -2050,7 +2050,7 @@
      "text": "Waterfall edge · both ends",
      "vo": "The worktop folds down both ends of the island, in a waterfall.",
      "sfx": "stone knock, low swell",
-     "fact": "worktop 'Blat insulă' waterfall:both overhang:300 (D-259), 20 mm quartz stand-in for the 50 mm travertine"
+     "fact": "worktop 'Island worktop' 60 mm travertine, waterfall:both (D-259, D-290)"
     },
     {
      "t0": 20.5,
@@ -2058,10 +2058,10 @@
      "kind": "detail",
      "key": "EP04-K09",
      "body": "I02 Centre island",
-     "text": "300 mm seating overhang",
-     "vo": "Three hundred millimeters of overhang, enough to sit at.",
+     "text": "60 mm travertine top",
+     "vo": "Sixty millimeters of travertine.",
      "sfx": "chair slide (soft), cup set down",
-     "fact": "worktop overhang:300 (D-259)"
+     "fact": "blat_travertin_60 (D-290)"
     },
     {
      "t0": 27.5,
@@ -2080,10 +2080,10 @@
      "kind": "detail",
      "key": "EP04-K11",
      "body": "I01 Sink island",
-     "text": "Push-to-open drawers",
-     "vo": "Drawers on every island module, push-to-open.",
-     "sfx": "soft push, Legrabox glide",
-     "fact": "I01–I03 1066/1067/1067 ×850×600, plinth 120, drawers:2 legrabox, TIP-ON, front Rovere Halifax tabacco"
+     "text": "Handle-free drawers",
+     "vo": "Two fluted drawers on every island module, no handles.",
+     "sfx": "soft glide, Legrabox",
+     "fact": "I01–I03 960×840×600, plinth 90, drawers:2 legrabox, gola, fluted oak fronts"
     },
     {
      "t0": 39.5,
@@ -2091,21 +2091,21 @@
      "kind": "detail",
      "key": "EP04-K13",
      "body": "K02 Pantry 1",
-     "text": "Pantry: 5 deep drawers",
-     "vo": "The pantry units hold five drawers each.",
-     "sfx": "five quick drawer glides",
-     "fact": "K02/K06 800×2600×600 doors:2 drawers:5 shelves:2 legrabox"
+     "text": "Nine drawers in one cabinet",
+     "vo": "Nine drawers in one oak cabinet.",
+     "sfx": "quick drawer glides",
+     "fact": "K02 800×2295×600 doors:2 + 9 drawers, legrabox"
     },
     {
      "t0": 46.5,
      "t1": 53.5,
      "kind": "detail",
      "key": "EP04-K15",
-     "body": "K03 Hood niche",
-     "text": "Hidden LED over hob zone",
-     "vo": "A hidden light on top of the hood niche.",
+     "body": "K04 Hob niche",
+     "text": "LED under the wall units",
+     "vo": "A warm light under the wall units.",
      "sfx": "LED shimmer on",
-     "fact": "K03 doors:2 drawers:2 shelves:2 led:top ledSw:hidden"
+     "fact": "K04 1800×705×400, 4 doors, ledRuns under"
     },
     {
      "t0": 53.5,
@@ -2127,7 +2127,7 @@
      "text": "Integrated fridge column",
      "vo": "At the left end, a column that hides the fridge.",
      "sfx": "fridge hum, soft door",
-     "fact": "K01 800×2600×600 doors:2 shelves:2 front Beige sabbia"
+     "fact": "K01 800×2295×600, four doors and one drawer, greige fronts"
     },
     {
      "t0": 65.5,
@@ -6253,7 +6253,7 @@
       3500
      ],
      "target": [
-      19500,
+      20190,
       1300,
       2100
      ],
