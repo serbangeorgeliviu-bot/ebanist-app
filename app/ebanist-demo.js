@@ -25,7 +25,7 @@
     { id: "bedroom", file: "demo/bedroom.json", feat: ["TopLine L", "WingLine", "Lift-up bed", "TIP-ON", "Keyboard shelf", "LED"] },
     /* o COLECȚIE (D-266): un singur fișier cu 12 proiecte (câte unul pe cameră), fiecare cu `folder`; la deschidere se adaugă copia întregii colecții */
     /* `rooms` = camerele cu episod PUBLICAT (D-276): numai ele apar în aplicație; fișierul le ține pe toate 12. La fiecare episod nou se adaugă un id aici (în ordinea turului). */
-    { id: "calma", file: "demo/calma-materica.json", collection: true, feat: [], rooms: ["hol", "living", "sufragerie"] }
+    { id: "calma", file: "demo/calma-materica.json", collection: true, feat: [], rooms: ["hol", "living", "sufragerie", "bucatarie"] }
   ];
 
   /* Numele corpurilor din demo-uri (cheile `configs`/`layout`, `gen`/`modulo` din piese) sunt scrise o dată în fișierele JSON; la încărcare se traduc în limba aplicației.

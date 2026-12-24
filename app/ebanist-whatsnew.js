@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.193.0", date: "2026-12-24", t: {
+      en: { title: "The kitchen joins Calma Materica", items: ["The demo collection now includes the kitchen from episode 4: a tall wall and a travertine island, with every part on the cut list. Open it from the demo projects."] },
+      ro: { title: "Bucătăria intră în Calma Materica", items: ["Colecția demo are acum și bucătăria din episodul 4: peretele înalt și insula de travertin, cu toate piesele în distinctă. O deschizi din proiectele demo."] },
+      it: { title: "La cucina entra in Calma Materica", items: ["La collezione demo ora include la cucina dell'episodio 4: la parete alta e l'isola in travertino, con tutti i pezzi in distinta. Si apre dai progetti demo."] },
+      fr: { title: "La cuisine rejoint Calma Materica", items: ["La collection de démonstration contient maintenant la cuisine de l'épisode 4 : le mur haut et l'îlot en travertin, avec toutes les pièces dans la liste de débit. Ouvrez-la depuis les projets de démonstration."] },
+      de: { title: "Die Küche kommt zu Calma Materica", items: ["Die Demo-Sammlung enthält jetzt die Küche aus Folge 4: die Hochschrankwand und die Travertin-Insel, mit allen Teilen in der Zuschnittliste. Öffnen Sie sie über die Demo-Projekte."] },
+      pl: { title: "Kuchnia dołącza do Calma Materica", items: ["Kolekcja demo zawiera teraz kuchnię z odcinka 4: wysoką ścianę i wyspę z trawertynu, ze wszystkimi częściami na liście rozkroju. Otworzysz ją z projektów demo."] },
+      es: { title: "La cocina llega a Calma Materica", items: ["La colección de demostración incluye ahora la cocina del episodio 4: la pared alta y la isla de travertino, con todas las piezas en la lista de corte. Ábrela desde los proyectos de demostración."] }
+    } },
     { v: "5.192.0", date: "2026-12-24", t: {
       en: { title: "Kitchen décor and travertine slabs", items: ["Décor has a built-in oven and coffee machine, hob, hood, sink, tap, bar stools, a long linear light and kitchen objects. They are drawings only and never enter the cut list. Two new worktop materials: 60 mm travertine and a 20 mm taupe travertine slab for backsplashes."] },
       ro: { title: "Decor de bucătărie și plăci de travertin", items: ["Decorul are acum cuptor și espressor încorporate, plită, hotă, chiuvetă, baterie, scaune de bar, lustră liniară lungă și obiecte de bucătărie. Sunt numai desen și nu intră în distinctă. Două materiale noi de blat: travertin de 60 mm și placă de travertin taupe de 20 mm pentru spatele blatului."] },
