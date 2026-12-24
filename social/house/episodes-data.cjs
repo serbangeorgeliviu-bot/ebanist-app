@@ -75,20 +75,20 @@ module.exports = [
   notModelled: ["fridge", "appliances, sink, tap and stools are decor only"] },
 
 { ep: 5, room: "laundry", title: "The Laundry Room", set: 11, spec: "spalatorie-calma",
-  hook: { callout: "A laundry room worth showing.", vo: "Even the laundry is design.", target: { lx: 2100, lz: 0, y: 1300 } },
-  enter: { callout: "Laundry · 4.2 × 3.2 m", vo: "A small room, planned to the millimeter." },
-  pan: [{ lx: 400, lz: 0, y: 1300, callout: "Wall: 800+800+800+900+900" }, { lx: 2100, lz: 0, y: 1300 }, { lx: 3600, lz: 0, y: 1300 }],
+  hook: { callout: "Washer and dryer, stacked.", vo: "Stacked, in walnut.", target: { lx: 1600, lz: 0, y: 1300 } },
+  enter: { callout: "Laundry · 4.75 × 3.2 m", vo: "A laundry room, planned to the millimeter." },
+  pan: [{ lx: 900, lz: 0, y: 1300, callout: "3 tall columns · 8 modules" }, { lx: 2400, lz: 0, y: 1300 }, { lx: 3900, lz: 0, y: 1300 }],
   details: [
-    D("B01 Basket folding", "Folding counter · fluted oak", "A folding counter with fluted oak drawer fronts.", "drawer glide, fabric fold", "B01 900×750×600, drawers:2, flute:1, front Rovere Halifax tabacco; worktop 'Folding worktop' 20 mm quartz stand-in", { y: 800, dist: 2000, fov: 40 }),
-    D("L03 Laundry baskets", "Laundry baskets · 2 drawers", "Two deep drawers for baskets, a hanging rail above.", "deep drawer glide, hanger click", "L03 800×2600×600 doors:2 shelves:2 hang:1 drawers:2 legrabox", { y: 900, dist: 2300, fov: 44 }),
-    D("U01 Upper", "4 doors · hidden LED", "Four doors up high, and a light you never see.", "LED shimmer on, door clicks", "U01 1800×700×360 upperpended lift 1500, doors:4 shelves:2 led:top ledSw:hidden", { y: 1850, dist: 2400, fov: 42 }),
-    D("B02 Under sink", "Under-sink cabinet · sealed edges", "Under the sink, edges are sealed against water.", "water drip, soft door", "B02 900×750×600 doors:2 shelves:1 flute:1; edgeSeal 'wet' (D-201)", { y: 450, dist: 1900, fov: 40 }),
-    D("L01 Broom cabinet", "Tall broom cabinet · 3 shelves", "At the end, a tall cabinet for brooms and supplies.", "door soft-close", "L01 800×2600×600 doors:2 shelves:3 front Beige sabbia", { y: 1300, dist: 2500, fov: 46 })
+    D("B01 Linen drawers", "Folded linen · 2 drawers", "Two fluted drawers, linen folded inside.", "drawer glide, fabric fold", "B01 1050×900×600, drawers:2 legrabox, gola, fluted oak, drwInsert linen (D-291)", { y: 800, dist: 2000, fov: 40 }),
+    D("L03 Basket drawers", "Two drawers below", "Two deep drawers in the tall column.", "deep drawer glide", "L03 660×2680×600, 2 drawers gola + 2 doors", { y: 600, dist: 2300, fov: 44 }),
+    D("U01 Upper", "4 doors · LED under", "Four doors up high, and a warm light below.", "LED shimmer on, door clicks", "U01 2100×980×360 suspended lift 1700, 4 push doors, ledRuns under", { y: 2100, dist: 2400, fov: 42 }),
+    D("B02 Under sink", "Under-sink cabinet · sealed edges", "Under the sink, edges are sealed against water.", "water drip, soft door", "B02 1050×900×600 doors:2 shelves:1 gola fluted; edgeSeal 'wet' (D-201)", { y: 450, dist: 1900, fov: 40 }),
+    D("L02 Appliance niche", "Washer and dryer niche", "A walnut niche holds the washer and the dryer.", "door soft-close", "L02 760×2680×600, walnut niche with one top door", { y: 1300, dist: 2500, fov: 46 })
   ],
   outro: { callout: "Next: the home office →", cta: "Design your own in Ebanist", vo: "Next, the home office." },
   music: "Light, rhythmic piano figure, ~80 BPM; slightly brighter.",
-  ambience: "soft machine-free room tone (appliances are not modelled), fabric foley",
-  notModelled: ["washer and dryer", "sink", "travertine top", "drying bar", "plinth LED"] },
+  ambience: "soft room tone, fabric foley",
+  notModelled: ["washer, dryer, sink, tap, drying rail, basket, broom and curtain are decor only"] },
 
 { ep: 6, room: "office", title: "The Home Office", set: 6, spec: "birou-calma",
   hook: { callout: "Desk with built-in drawers.", vo: "Desk with built-in drawers.", target: { lx: 1600, lz: 400, y: 800 } },

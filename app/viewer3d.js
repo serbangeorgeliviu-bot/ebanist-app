@@ -183,7 +183,7 @@ function ssaoSkip(o) {
   if (!o.visible) return false;
   if (o.isLine || o.isSprite || o.isPoints) return true;
   if (o === R.ground || o === R.contact) return true;
-  if (R.st.render && o.userData && o.userData.noAO) return true;
+  if (o.userData && (o.userData.linen || (R.st.render && o.userData.noAO))) return true;
   const m = o.material;
   return !!(m && (m.transparent || m.isMeshBasicMaterial || m.isShadowMaterial));
 }
@@ -911,8 +911,8 @@ function decorGeo(q) {
 function mergeDecor(items) {
   const by = new Map(), m4 = new THREE.Matrix4(), nm = new THREE.Matrix3(), v = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), D2R = Math.PI / 180;
   items.forEach(q => {
-    const g0 = decorGeo(q), g = g0.index ? g0.toNonIndexed() : g0, P = g.attributes.position, N = g.attributes.normal, key = q.m + "|" + q.col;
-    let b = by.get(key); if (!b) by.set(key, b = { m: q.m, col: q.col, pos: [], nor: [], uv: [] });
+    const g0 = decorGeo(q), g = g0.index ? g0.toNonIndexed() : g0, P = g.attributes.position, N = g.attributes.normal, key = q.m + "|" + q.col + (q.ns ? "|ns" : "") + (q.na ? "|na" : "");
+    let b = by.get(key); if (!b) by.set(key, b = { m: q.m, col: q.col, ns: q.ns, na: q.na, pos: [], nor: [], uv: [] });
     if (q.m === "sky") {   /* D-275: coordonate de textură pentru priveliște (0..1 pe gabaritul panoului) */
       g.computeBoundingBox(); const bb = g.boundingBox, w = bb.max.x - bb.min.x || 1, h = bb.max.y - bb.min.y || 1;
       for (let i = 0; i < P.count; i++) b.uv.push((P.getX(i) - bb.min.x) / w, (P.getY(i) - bb.min.y) / h);
@@ -926,7 +926,7 @@ function mergeDecor(items) {
   return [...by.values()].map(b => {
     const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(b.pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(b.nor, 3));
     if (b.uv.length) g.setAttribute("uv", new THREE.Float32BufferAttribute(b.uv, 2));
-    g.computeBoundingSphere(); const mesh = new THREE.Mesh(g, decorMat(b.m, b.col)); mesh.castShadow = true; mesh.receiveShadow = true; mesh.userData.ownGeo = 1; return mesh;
+    g.computeBoundingSphere(); const mesh = new THREE.Mesh(g, decorMat(b.m, b.col)); mesh.castShadow = !b.ns; mesh.receiveShadow = true; mesh.userData.ownGeo = 1; if (b.na) mesh.userData.noAO = 1; return mesh;
   });
 }
 function clearDecor() {
@@ -979,6 +979,7 @@ function keyOf(b, cfg) {
   if (rl0 === "tv") return "__tv";   // D-265: televizor pe perete (decor): sticlă neagră lucioasă
   if (rl0 === "camino") return "__bronze";   // D-265: căptușeala nișei și arzătorul șemineului: bronz
   if (rl0 === "fiamma") return "__flame";   // D-265: flacăra (schematic): emisivă
+  if (rl0 === "lino") return "__fabric";   // D-291: rufe împăturite în sertar (numai desen)
   if (rl0 === "organizator" || b.dk) return "__anthracite";   // D-290: organizatorul de sertar și cutia antracit
   if (b.kind === "m" || b.role === "cassetto_metallo") return "__metal";
   if (b.role === "piedino") return "__hwdark";
@@ -1156,7 +1157,8 @@ function makeMesh(b, cfg) {
   mesh.castShadow = b.kind !== "g" && b.kind !== "w";   // pereții camerei nu aruncă umbră: ar întuneca toată camera
   mesh.receiveShadow = b.kind !== "g";
   mesh.userData.key = key; mesh.userData.base = mesh.material;
-  if (b.role === "cuscino" || b.rmRole === "cuscino") { mesh.userData.pillow = true; if (RSTYLE && isRectPC(b.pc)) mesh.geometry = pillowGeom(mesh); }
+  if (b.role === "lino" || b.rmRole === "lino") mesh.userData.linen = true;
+  if (b.role === "cuscino" || b.rmRole === "cuscino" || b.role === "lino" || b.rmRole === "lino") { mesh.userData.pillow = true; if (RSTYLE && isRectPC(b.pc)) mesh.geometry = pillowGeom(mesh); }
   mesh.onBeforeRender = (r, s, c, g, mat) => {
     const sh = mat.userData && mat.userData.shader;
     if (sh) { sh.uniforms.uRest.value.copy(mesh.matrix); sh.uniforms.uEbOff.value.set(mesh.userData.off0 || 0, mesh.userData.off1 || 0); sh.uniforms.uEbRect.value = mesh.userData.prism ? 0 : 1; const ao = mesh.userData.ao; sh.uniforms.uEbOn.value = ao ? 1 : 0; if (ao) { sh.uniforms.uEbLo.value.set(ao.lo[0], ao.lo[1], ao.lo[2]); sh.uniforms.uEbHi.value.set(ao.hi[0], ao.hi[1], ao.hi[2]); } mat.uniformsNeedUpdate = true; }
@@ -2344,7 +2346,7 @@ function applyState() {
       const glass = m.userData.key === "__glass" || m.userData.key === "__glassclear";
       m.material = ghost ? (glass ? GHOST() : GHOST()) : flagged && !glass ? FLAG() : m.userData.base;
       if (st.lux && !ghost && !flagged && (P.role || (P.boxes[0] && P.boxes[0].rmRole)) === "maniglia") m.material = materialFor("__brass");
-      m.castShadow = !ghost && !glass && !m.userData.wall;
+      m.castShadow = !ghost && !glass && !m.userData.wall && !m.userData.linen;
       const ln = m.userData.lines;
       if (ln) {
         ln.visible = (st.edges && !st.render) || isSel;

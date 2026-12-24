@@ -107,7 +107,7 @@ function mirrorFrame(cfg, boxes, doorRows) {
    Cutiile primesc grupul sertarului, deci ies odată cu el; rândul e accesoriu (se cumpără), cu cotele interiorului. Cote `est`. */
 var ORG = { h: 140, th: 4, mill: { d: 52, h: 130 }, est: true };
 function drawerInsert(cfg, boxes) {
-  if (!cfg || cfg.drwInsert !== "organizer") return null;
+  if (!cfg || (cfg.drwInsert !== "organizer" && cfg.drwInsert !== "linen")) return null;
   var fr = (boxes || []).filter(function (b) { return b.role === "cassetto_frontale" && b.grp; });
   if (!fr.length) return { row: null, boxes: [], warn: "nodrawer" };
   fr.sort(function (a, b) { return (b.y0 - a.y0) || (b.x0 - a.x0); });
@@ -119,7 +119,20 @@ function drawerInsert(cfg, boxes) {
   var z0 = bot.z0 + 18, z1 = bot.z1 - 4, y0 = bot.y1, y1 = y0 + Math.min(ORG.h, sides.length ? Math.max(60, sides[0].y1 - y0 - 20) : ORG.h), W = x1 - x0, D0 = z1 - z0, T = ORG.th;
   if (!(W >= 250 && D0 >= 250)) return { row: null, boxes: [], warn: "small" };
   var out = [], n = 0;
-  var put = function (a, b, c, d, e, f) { out.push({ x0: r1(a), x1: r1(b), y0: r1(c), y1: r1(d), z0: r1(e), z1: r1(f), kind: "m", role: "organizator", grp: grp, sub: "dbox", pk: 9300 + n++ }); };
+  var put = function (a, b, c, d, e, f, role) { out.push({ x0: r1(a), x1: r1(b), y0: r1(c), y1: r1(d), z0: r1(e), z1: r1(f), kind: "m", role: role || "organizator", grp: grp, sub: "dbox", pk: 9300 + n++ }); };
+  /* D-291: rufe împăturite în sertar (spălătoria din clip): trei teancuri de câte trei straturi, ușor decalate. Nu se cumpără și nu se taie: fără rând de distinctă. */
+  if (cfg.drwInsert === "linen") {
+    var gap = 22, sw = (W - 4 * gap) / 3, sd = Math.min(D0 - 40, 360), lh = Math.min(42, Math.max(24, (y1 - y0) / 3.2));
+    [0, 1, 2].forEach(function (c) {
+      var cx = x0 + gap + c * (sw + gap), back = z0 + 30 + (c === 1 ? 20 : 0);
+      [0, 1, 2].forEach(function (k) {
+        if (c === 0 && k === 2) return;
+        var dx = k === 1 ? 9 : k === 2 ? -6 : 0, dz = k === 1 ? -8 : k === 2 ? 6 : 0;
+        put(cx + dx + k * 3, cx + sw + dx - k * 5, y0 + k * lh + 1, y0 + (k + 1) * lh, back + dz + (c === 2 ? 40 : 0) + k * 6, back + sd + dz + (c === 2 ? 40 : 0) - k * 8, "lino");
+      });
+    });
+    return { row: null, boxes: out, grp: grp, warn: null };
+  }
   var cols = [0, 0.28, 0.62, 1], i;
   for (i = 0; i < cols.length; i++) { var x = x0 + (W - T) * cols[i]; put(x, x + T, y0, y1, z0, z1); }
   put(x0, x1, y0, y1, z0, z0 + T); put(x0, x1, y0, y1, z1 - T, z1);

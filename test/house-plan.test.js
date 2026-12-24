@@ -17,7 +17,7 @@ describe("house-plan.json", () => {
     assert.equal(PLAN.floorHeight, 3200);
   });
   test("dimensiunile = survey.walls din specuri (nu inventate)", () => {
-    const want = { hol: [4200, 3000], living: [6200, 5000], sufragerie: [4800, 4200], bucatarie: [6180, 4200], spalatorie: [4200, 3200], birou: [4800, 4000],
+    const want = { hol: [4200, 3000], living: [6200, 5000], sufragerie: [4800, 4200], bucatarie: [6180, 4200], spalatorie: [4750, 3200], birou: [4800, 4000],
       bar: [4200, 4200], terasa: [4800, 3500], dormitor: [3600, 4600], dressing: [4800, 3800], baie: [3400, 3000], oaspeti: [4000, 3500] };
     for (const r of PLAN.rooms.filter(r => r.spec)) {
       const D = HP.specDims(HP.loadSpec(r.spec));

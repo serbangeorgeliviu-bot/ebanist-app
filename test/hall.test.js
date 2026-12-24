@@ -136,3 +136,14 @@ test("organizator în sertar (D-290): un rând-accesoriu, cutiile ies cu sertaru
   const none = gen({ L: 800, H: 720, P: 500, doors: 2, drwInsert: "organizer" });
   assert.equal(none.b.warn.hallUnsupported.drwInsert, "nodrawer");
 });
+
+test("rufe în sertar (D-291): numai desen, fără rând de distinctă; piesele tăiate rămân aceleași", () => {
+  const base = { L: 1050, H: 900, P: 600, drawers: 2, drawerSys: "legrabox" };
+  const a = gen(base), b = gen({ ...base, drwInsert: "linen" });
+  assert.deepEqual(J(b.b.pieces), J(a.b.pieces));
+  const lino = b.b.boxes.filter(x => x.role === "lino");
+  assert.equal(lino.length, 8);
+  assert.equal(a.b.boxes.filter(x => x.role === "lino").length, 0);
+  assert.equal(new Set(lino.map(x => x.grp)).size, 1);
+  lino.forEach(x => assert.ok(x.x1 > x.x0 && x.y1 > x.y0 && x.z1 > x.z0));
+});

@@ -90,7 +90,17 @@
     smallbowls: { w: 220, d: 110, h: 110, on: "top", c: "stone" },
     utensils: { w: 130, d: 130, h: 330, on: "top", c: "cream" },
     barstool: { w: 480, d: 500, h: 885, on: "floor", c: "cream" },
-    pendantbar: { w: 1800, d: 50, h: 2700, on: "floor", c: "bronze" }
+    pendantbar: { w: 1800, d: 50, h: 2700, on: "floor", c: "bronze" },
+    /* D-291: spălătoria din clipuri. Aparatele, chiuveta albă, bara de uscare, coșul și mătura sunt numai desen; cotele sunt estimări de pe cadre, nu de catalog. */
+    washer:   { w: 600, d: 600, h: 850, on: "floor", c: "white" },
+    dryer:    { w: 600, d: 600, h: 850, on: "floor", c: "white" },
+    basin:    { w: 520, d: 400, h: 8, on: "top", c: "white" },
+    towels:   { w: 360, d: 230, h: 112, on: "top", c: "stone" },
+    jars:     { w: 210, d: 90, h: 215, on: "top", c: "cream" },
+    basket:   { w: 460, d: 460, h: 420, on: "floor", c: "sand" },
+    broom:    { w: 480, d: 110, h: 1800, on: "floor", c: "sand" },
+    dryrail:  { w: 860, d: 40, h: 260, on: "floor", c: "bronze" },
+    olive:    { w: 420, d: 260, h: 560, on: "top", c: "cream" }
   };
   var TYPES = Object.keys(CATALOG);
 
@@ -106,6 +116,8 @@
     decanter: [[0, 0], [58, 0], [78, 14], [84, 52], [66, 100], [24, 138], [18, 196], [20, 250], [34, 288], [31, 288], [16, 250], [14, 196], [20, 142], [60, 100], [76, 54], [0, 16]],
     wine: [[0, 0], [38, 0], [40, 8], [40, 190], [34, 218], [16, 238], [14, 292], [16, 296], [16, 302], [0, 302]],
     lampbase: [[0, 0], [26, 0], [46, 16], [58, 48], [50, 90], [18, 118], [9, 126], [0, 126]],
+    jar:    [[0, 0], [30, 0], [40, 8], [43, 60], [43, 122], [34, 148], [17, 160], [15, 176], [19, 180], [0, 182]],
+    basket: [[0, 0], [150, 0], [172, 12], [190, 40], [184, 52], [204, 74], [198, 88], [216, 112], [209, 126], [222, 152], [214, 166], [222, 192], [212, 206], [214, 230], [200, 244], [196, 268], [184, 282], [184, 306], [176, 318], [188, 332], [196, 348], [186, 362], [174, 348], [168, 318], [190, 240], [200, 160], [180, 60], [140, 24], [0, 20]],
     plate:  [[0, 0], [60, 0], [64, 4], [118, 14], [124, 18], [118, 18], [60, 8], [0, 6]],
     jug:    [[0, 0], [34, 0], [46, 8], [50, 60], [42, 118], [30, 150], [30, 170], [38, 180], [0, 176]]
   };
@@ -146,8 +158,95 @@
     o.push(B([x, y + cy * Math.cos((lean || 0) * Math.PI / 180), z + d / 2 - 1.2], [t * 0.96, h * 0.98, 2.4], "paper", col, 0.8, r));
   }
 
+  /* mașină de spălat / uscător: carcasă albă, panou cu buton și ecran, hublou rotund (inel metalic + sticlă închisă + tambur); `drum` = perforațiile și steaua uscătorului */
+  function laundryBox(dryer) {
+    var W = "#f4f3ef", o = [B([0, 425, -12], [596, 848, 570], "cer", "main", 10), B([0, 787, 274], [592, 120, 8], "cer", W, 4)];
+    o.push(C([-28, 790, 288], [26, 26, 22], "metal", "#c9c6c0", [90, 0, 0]), B([150, 790, 280], [150, 66, 4], "gloss", "#121315", 3));
+    o.push(B([-195, 792, 280], [150, 44, 4], "cer", "#e6e4df", 6), B([-195, 778, 284], [90, 12, 4], "metal", "#b9b6b0"));
+    var cy = dryer ? 500 : 420;
+    o.push(C([0, cy, 279], [228, 228, 12], "metal", "#8d877c", [90, 0, 0]), C([0, cy, 288], [200, 200, 12], "metal", "#d8d5ce", [90, 0, 0]));
+    o.push(C([0, cy, 296], [158, 158, 8], "gloss", "#202326", [90, 0, 0]));
+    o.push(C([0, cy, 301], [118, 118, 3], "metal", "#55585b", [90, 0, 0]), C([0, cy, 303], [100, 100, 3], "gloss", "#2b2e31", [90, 0, 0]));
+    if (dryer) [0, 60, 120].forEach(function (a) { o.push(B([0, cy, 306], [150, 9, 3], "metal", "#8b8e90", 2, [0, 0, a])); });
+    else o.push(S([-30, cy - 34, 300], [70, 40, 8], "metal", "#8b9095"));
+    if (dryer) { o.push(B([-140, 130, 275], [240, 190, 6], "cer", "#ecebe6", 3)); for (var i = 0; i < 11; i++) o.push(B([105 + i * 12, 130, 277], [5, 150, 4], "metal", "#a9a7a0")); }
+    else o.push(B([-190, 110, 276], [140, 120, 5], "cer", "#e8e6e1", 3));
+    o.push(B([0, 12, 250], [560, 24, 20], "metal", "#6f6c66"));
+    o.forEach(function (q) { q.na = 1; });   /* stă în nișă: fără ocluzie de ecran, altfel umbra lui trece prin ușile de lângă */
+    return o;
+  }
+  /* un prosop / o rufă împăturită: straturi moi, ușor decalate */
+  function folded(o, x, y, z, w, d, n, h, col) {
+    for (var i = 0; i < n; i++) o.push(Pw([x + (i % 2 ? 7 : -5), y + h / 2 + i * h, z + (i % 2 ? -4 : 4)], [w - i * 10, d - i * 6, h * 1.08], "fab", col, [90, 0, 0]));
+  }
+
   function prims(t) {
     switch (t) {
+      case "washer": return laundryBox(false);
+      case "dryer": return laundryBox(true);
+      /* chiuvetă albă sub blat: rama, cuva mai închisă și preaplinul */
+      case "basin": {   /* cuvă albă sub blat, coborâtă în decupaj: patru pereți, fund, sifon și preaplin */
+        var BW = "#f4f2ec", BI = "#e4e1d9";
+        return [B([0, -160, 0], [520, 14, 400], "cer", BI, 3),
+          B([0, -78, -192], [520, 156, 16], "cer", BW, 3), B([0, -78, 192], [520, 156, 16], "cer", BW, 3),
+          B([-252, -78, 0], [16, 156, 372], "cer", BW, 3), B([252, -78, 0], [16, 156, 372], "cer", BW, 3),
+          C([0, -151, 0], [26, 26, 4], "metal", "#b9b6b0"), B([0, -46, -182], [58, 14, 4], "metal", "#b9b6b0", 2)];
+      }
+      /* ramură de măslin într-un vas rotund scund */
+      case "olive": {
+        var ol = [S([0, 86, 0], [104, 86, 104], "cer", "main"), C([0, 170, 0], [42, 52, 24], "cer", "main")];
+        [[-44, 180, 300], [-20, 140, 330], [4, 20, 380], [26, 350, 330], [48, 10, 270], [12, 200, 300]].forEach(function (q) {
+          var tl = q[0] * Math.PI / 180, az = q[1], len = q[2], ca2 = Math.cos(az * Math.PI / 180), sa2 = Math.sin(az * Math.PI / 180);
+          var sx = Math.sin(tl) * ca2, sz = -Math.sin(tl) * sa2, sy = Math.cos(tl), by = 170;
+          ol.push(C([sx * len / 2, by + sy * len / 2, sz * len / 2], [2, 3.2, len], "wood", BARK, [0, az, -q[0]]));
+          for (var k = 0; k < 11; k++) {
+            var f = 0.3 + k * 0.065, ll = 72 - k * 2.6;
+            leafAt(ol, sx * len * f, by + sy * len * f, sz * len * f, ll, 17, az + 90 + (k % 2 ? 180 : 0) + k * 11, 55 + (k % 3) * 9, k % 2 ? LEAF3 : LEAF, 2.5);
+          }
+          leafAt(ol, sx * len, by + sy * len, sz * len, 58, 14, az, q[0] + 16, LEAF2, 2.5);
+        });
+        return ol;
+      }
+      case "towels": {   /* două prosoape împăturite: straturi plate cu muchii rotunjite și dunga de la tiv */
+        return [B([0, 27, 0], [360, 52, 230], "fab", "main", 22), B([4, 80, -3], [346, 52, 222], "fab", "main", 22),
+          B([-70, 27, 115], [10, 46, 3], "fab", "#cfc9ba", 1), B([-50, 80, 108], [10, 46, 3], "fab", "#cfc9ba", 1), B([0, 53, 108], [350, 3, 12], "fab", "#b7b09f", 1)];
+      }
+      case "jars": return [
+        Lt([-62, 0, 6], "jar", "cer", "main", 0.92), Lt([48, 0, -4], "jar", "cer", "main", 1.12),
+        C([48, 212, -4], [17, 17, 20], "wood", "#b08d63"), C([-62, 172, 6], [13, 13, 14], "wood", "#b08d63")];
+      case "basket": {
+        var bk = [Lt([0, 0, 0], "basket", "wood", "#c8ad83")];
+        [-1, 1].forEach(function (s) {
+          for (var i = 0; i <= 8; i++) {
+            var a = Math.PI * i / 8, x = s * (188 + 40 * Math.sin(a)), y = 350 + 62 * Math.sin(a), z = -62 + 124 * i / 8;
+            bk.push(S([x, y, z], [11, 11, 13], "wood", "#b9996c"));
+          }
+        });
+        return bk;
+      }
+      /* mătura pe perete: bară metalică cu două cleme, mătură cu peri închiși (coada lungă) și una de sorg în spate */
+      case "broom": {
+        var br = [B([0, 1560, -40], [400, 46, 14], "metal", "#bdb9b1", 3), C([-150, 1560, -28], [13, 13, 20], "metal", "#8d877c", [90, 0, 0]), C([150, 1560, -28], [13, 13, 20], "metal", "#8d877c", [90, 0, 0])];
+        br.push(C([0, 1020, 0], [13, 13, 1560], "wood", "#b9925f"), C([0, 1805, 0], [16, 13, 30], "wood", "#8a6a45"));
+        br.push(B([0, 232, 8], [460, 62, 90], "wood", "#c2a272", 14));
+        for (var b0 = -13; b0 <= 13; b0++) br.push(C([b0 * 16.5, 150, 8], [5, 8, 112], "soil", b0 % 2 ? "#4b4a47" : "#5c5a55", [0, 0, -b0 * 0.6]));
+        br.push(C([14, 800, -30], [11, 11, 900], "wood", "#a9804f"), C([14, 500, -26], [40, 32, 70], "wood", "#9a7445"));
+        for (var s0 = -9; s0 <= 9; s0++) br.push(C([14 + s0 * 9.5, 355 - Math.abs(s0) * 2, -26 + (s0 % 2) * 8], [3.2, 4.6, 260], "wood", s0 % 3 ? "#c9a866" : "#b8964f", [0, 0, s0 * 2.1]));
+        br.forEach(function (q) { q.ns = 1; q.na = 1; });
+        return br;
+      }
+      /* bara de uscare sub corpurile de sus: doi montanți, bara orizontală și trei umerașe de lemn; ancora e jos (sub umerașe), bara la +230 mm */
+      case "dryrail": {
+        var dr = [C([-420, 205, 0], [8, 8, 110], "metal", "main"), C([420, 205, 0], [8, 8, 110], "metal", "main"), C([0, 150, 0], [9, 9, 856], "metal", "main", [0, 0, 90])];
+        [-318, -232, -146].forEach(function (x, i) {
+          var z = i * 9 - 9;
+          dr.push(C([x, 128, z], [2.5, 2.5, 46], "metal", "#8d877c"), S([x + 8, 156, z], [10, 8, 3], "metal", "#8d877c"));
+          dr.push(C([x - 52, 78, z], [8, 8, 128], "wood", "#b08d63", [0, 0, -63]), C([x + 52, 78, z], [8, 8, 128], "wood", "#b08d63", [0, 0, 63]));
+          dr.push(C([x, 49, z], [5, 5, 228], "wood", "#b08d63", [0, 0, 90]));
+        });
+        dr.forEach(function (q) { q.ns = 1; q.na = 1; });
+        return dr;
+      }
       case "vase": return [Lt([0, 0, 0], "vase", "cer")];
       case "branch": {
         var o = [Lt([0, 0, 0], "vase", "cer", 0.92)];
@@ -556,7 +655,7 @@
       var x = q.p[0] * s, y = q.p[1] * s, z = q.p[2] * s;
       return { s: q.s, pr: q.pr || null, m: q.m, col: resolveColor(it, q.c), rd: (q.rd || 0) * s,
         pos: [it.x + x * ca + z * sa, it.y + y, it.z - x * sa + z * ca],
-        d: q.d.map(function (v) { return v * s; }), rot: q.rot || null, ry: it.r || 0 };
+        d: q.d.map(function (v) { return v * s; }), rot: q.rot || null, ry: it.r || 0, ns: q.ns || 0, na: q.na || 0 };
     });
   }
 

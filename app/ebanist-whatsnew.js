@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.194.0", date: "2026-12-24", t: {
+      en: { title: "Laundry room décor", items: ["Décor now has a washer, a dryer, a sink, folded towels, jars, a woven basket, a wall broom, a drying rail with hangers and an olive branch. They are drawings only and never enter the cut list. New worktop material: a light 20 mm travertine slab."] },
+      ro: { title: "Decor de spălătorie", items: ["Decorul are acum mașină de spălat, uscător, chiuvetă, prosoape împăturite, borcane, coș împletit, mătură pe perete, bară de uscare cu umerașe și ramură de măslin. Sunt numai desen și nu intră în distinctă. Material nou de blat: placă de travertin deschis de 20 mm."] },
+      it: { title: "Arredo per la lavanderia", items: ["Nel decoro ci sono lavatrice, asciugatrice, lavello, asciugamani piegati, vasetti, cesto intrecciato, scopa a parete, stendibiancheria a barra con grucce e un ramo d'ulivo. Sono solo disegno e non entrano nella distinta. Nuovo materiale per top: lastra di travertino chiaro da 20 mm."] },
+      fr: { title: "Décor de buanderie", items: ["Le décor propose lave-linge, sèche-linge, évier, serviettes pliées, pots, panier tressé, balai mural, barre de séchage avec cintres et un rameau d'olivier. Ce ne sont que des dessins, ils n'entrent jamais dans la liste de débit. Nouveau matériau de plan : dalle de travertin clair 20 mm."] },
+      de: { title: "Deko für den Waschraum", items: ["Die Deko enthält jetzt Waschmaschine, Trockner, Spüle, gefaltete Handtücher, Gläser, geflochtenen Korb, Wandbesen, Trockenstange mit Bügeln und einen Olivenzweig. Sie sind nur Zeichnung und kommen nie in die Zuschnittliste. Neues Arbeitsplattenmaterial: helle Travertinplatte 20 mm."] },
+      pl: { title: "Dekoracje do pralni", items: ["W dekoracjach są pralka, suszarka, zlew, złożone ręczniki, słoiki, pleciony kosz, miotła na ścianie, drążek do suszenia z wieszakami i gałązka oliwna. To tylko rysunek, nigdy nie trafia na listę rozkroju. Nowy materiał blatu: jasna płyta trawertynu 20 mm."] },
+      es: { title: "Decoración de lavadero", items: ["La decoración incluye lavadora, secadora, fregadero, toallas dobladas, tarros, cesta trenzada, escoba de pared, barra de secado con perchas y una rama de olivo. Son solo dibujo y nunca entran en la lista de corte. Nuevo material de encimera: losa de travertino claro de 20 mm."] }
+    } },
     { v: "5.193.0", date: "2026-12-24", t: {
       en: { title: "The kitchen joins Calma Materica", items: ["The demo collection now includes the kitchen from episode 4: a tall wall and a travertine island, with every part on the cut list. Open it from the demo projects."] },
       ro: { title: "Bucătăria intră în Calma Materica", items: ["Colecția demo are acum și bucătăria din episodul 4: peretele înalt și insula de travertin, cu toate piesele în distinctă. O deschizi din proiectele demo."] },

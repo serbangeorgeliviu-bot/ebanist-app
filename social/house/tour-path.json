@@ -2174,29 +2174,29 @@
      "id": "EP05-K01",
      "t": 0,
      "eye": [
-      18715,
+      19334,
       1550,
-      5405
+      5142
      ],
      "target": [
-      19300,
+      20350,
       1300,
       7500
      ],
      "fov": 58,
      "kind": "hook",
-     "callout": "A laundry room worth showing."
+     "callout": "Washer and dryer, stacked."
     },
     {
      "id": "EP05-K02",
      "t": 1.95,
      "eye": [
-      18762,
+      19416,
       1550,
-      5573
+      5331
      ],
      "target": [
-      19300,
+      20350,
       1300,
       7500
      ],
@@ -2212,42 +2212,42 @@
       4800
      ],
      "target": [
-      19300,
+      19575,
       1300,
       5900
      ],
      "fov": 62,
      "kind": "enter",
      "cut": true,
-     "callout": "Laundry · 4.2 × 3.2 m"
+     "callout": "Laundry · 4.75 × 3.2 m"
     },
     {
      "id": "EP05-K04",
      "t": 6,
      "eye": [
-      18715,
+      18866,
       1550,
       5405
      ],
      "target": [
-      21000,
+      21050,
       1300,
       7500
      ],
      "fov": 55,
      "kind": "pan",
-     "callout": "Wall: 800+800+800+900+900"
+     "callout": "3 tall columns · 8 modules"
     },
     {
      "id": "EP05-K05",
      "t": 8.5,
      "eye": [
-      18715,
+      18866,
       1550,
       5405
      ],
      "target": [
-      19300,
+      19550,
       1300,
       7500
      ],
@@ -2258,12 +2258,12 @@
      "id": "EP05-K06",
      "t": 11,
      "eye": [
-      18715,
+      18866,
       1550,
       5405
      ],
      "target": [
-      17800,
+      18050,
       1300,
       7500
      ],
@@ -2274,101 +2274,101 @@
      "id": "EP05-K07",
      "t": 16.5,
      "eye": [
-      18550,
+      18785,
       1350,
       4900
      ],
      "target": [
-      18550,
+      18785,
       800,
       6900
      ],
      "fov": 40,
      "kind": "detail",
-     "body": "B01 Basket folding",
-     "callout": "Folding counter · fluted oak"
+     "body": "B01 Linen drawers",
+     "callout": "Folded linen · 2 drawers"
     },
     {
      "id": "EP05-K08",
      "t": 20.5,
      "eye": [
-      18550,
+      18785,
       1350,
       5020
      ],
      "target": [
-      18550,
+      18785,
       800,
       6900
      ],
      "fov": 37,
      "kind": "detail-hold",
-     "body": "B01 Basket folding"
+     "body": "B01 Linen drawers"
     },
     {
      "id": "EP05-K09",
      "t": 23.5,
      "eye": [
-      19400,
-      1550,
+      19640,
+      1350,
       4600
      ],
      "target": [
-      19400,
-      900,
+      19640,
+      600,
       6900
      ],
      "fov": 44,
      "kind": "detail",
-     "body": "L03 Laundry baskets",
-     "callout": "Laundry baskets · 2 drawers"
+     "body": "L03 Basket drawers",
+     "callout": "Two drawers below"
     },
     {
      "id": "EP05-K10",
      "t": 27.5,
      "eye": [
-      19400,
-      1550,
+      19640,
+      1350,
       4738
      ],
      "target": [
-      19400,
-      900,
+      19640,
+      600,
       6900
      ],
      "fov": 41,
      "kind": "detail-hold",
-     "body": "L03 Laundry baskets"
+     "body": "L03 Basket drawers"
     },
     {
      "id": "EP05-K11",
      "t": 35.5,
      "eye": [
-      18100,
+      18260,
       1550,
       4740
      ],
      "target": [
-      18100,
-      1850,
+      18260,
+      2100,
       7140
      ],
      "fov": 42,
      "kind": "detail",
      "body": "U01 Upper",
-     "callout": "4 doors · hidden LED"
+     "callout": "4 doors · LED under"
     },
     {
      "id": "EP05-K12",
      "t": 39.5,
      "eye": [
-      18100,
+      18260,
       1550,
       4884
      ],
      "target": [
-      18100,
-      1850,
+      18260,
+      2100,
       7140
      ],
      "fov": 39,
@@ -2379,12 +2379,12 @@
      "id": "EP05-K13",
      "t": 42.5,
      "eye": [
-      17650,
+      17735,
       1350,
       5000
      ],
      "target": [
-      17650,
+      17735,
       450,
       6900
      ],
@@ -2397,12 +2397,12 @@
      "id": "EP05-K14",
      "t": 46.5,
      "eye": [
-      17650,
+      17735,
       1350,
       5114
      ],
      "target": [
-      17650,
+      17735,
       450,
       6900
      ],
@@ -2414,36 +2414,36 @@
      "id": "EP05-K15",
      "t": 54.5,
      "eye": [
-      19943,
+      21407,
       1550,
       4634
      ],
      "target": [
-      21000,
+      20350,
       1300,
       6900
      ],
      "fov": 46,
      "kind": "detail",
-     "body": "L01 Broom cabinet",
-     "callout": "Tall broom cabinet · 3 shelves"
+     "body": "L02 Appliance niche",
+     "callout": "Washer and dryer niche"
     },
     {
      "id": "EP05-K16",
      "t": 58.5,
      "eye": [
-      20007,
+      21343,
       1550,
       4770
      ],
      "target": [
-      21000,
+      20350,
       1300,
       6900
      ],
      "fov": 43,
      "kind": "detail-hold",
-     "body": "L01 Broom cabinet"
+     "body": "L02 Appliance niche"
     },
     {
      "id": "EP05-K17",
@@ -2487,8 +2487,8 @@
      "t1": 2,
      "kind": "hook",
      "key": "EP05-K01",
-     "text": "A laundry room worth showing.",
-     "vo": "Even the laundry is design.",
+     "text": "Washer and dryer, stacked.",
+     "vo": "Stacked, in walnut.",
      "sfx": "music starts: Light, rhythmic piano figure, ~80 BPM"
     },
     {
@@ -2496,16 +2496,16 @@
      "t1": 6,
      "kind": "enter",
      "key": "EP05-K03",
-     "text": "Laundry · 4.2 × 3.2 m",
-     "vo": "A small room, planned to the millimeter.",
-     "sfx": "door / threshold, room tone: soft machine-free room tone (appliances are not modelled)"
+     "text": "Laundry · 4.75 × 3.2 m",
+     "vo": "A laundry room, planned to the millimeter.",
+     "sfx": "door / threshold, room tone: soft room tone"
     },
     {
      "t0": 6,
      "t1": 8.5,
      "kind": "pan",
      "key": "EP05-K04",
-     "text": "Wall: 800+800+800+900+900",
+     "text": "3 tall columns · 8 modules",
      "vo": "",
      "sfx": "slow camera move, soft pad swell"
     },
@@ -2532,22 +2532,22 @@
      "t1": 20.5,
      "kind": "detail",
      "key": "EP05-K07",
-     "body": "B01 Basket folding",
-     "text": "Folding counter · fluted oak",
-     "vo": "A folding counter with fluted oak drawer fronts.",
+     "body": "B01 Linen drawers",
+     "text": "Folded linen · 2 drawers",
+     "vo": "Two fluted drawers, linen folded inside.",
      "sfx": "drawer glide, fabric fold",
-     "fact": "B01 900×750×600, drawers:2, flute:1, front Rovere Halifax tabacco; worktop 'Folding worktop' 20 mm quartz stand-in"
+     "fact": "B01 1050×900×600, drawers:2 legrabox, gola, fluted oak, drwInsert linen (D-291)"
     },
     {
      "t0": 20.5,
      "t1": 27.5,
      "kind": "detail",
      "key": "EP05-K09",
-     "body": "L03 Laundry baskets",
-     "text": "Laundry baskets · 2 drawers",
-     "vo": "Two deep drawers for baskets, a hanging rail above.",
-     "sfx": "deep drawer glide, hanger click",
-     "fact": "L03 800×2600×600 doors:2 shelves:2 hang:1 drawers:2 legrabox"
+     "body": "L03 Basket drawers",
+     "text": "Two drawers below",
+     "vo": "Two deep drawers in the tall column.",
+     "sfx": "deep drawer glide",
+     "fact": "L03 660×2680×600, 2 drawers gola + 2 doors"
     },
     {
      "t0": 27.5,
@@ -2566,10 +2566,10 @@
      "kind": "detail",
      "key": "EP05-K11",
      "body": "U01 Upper",
-     "text": "4 doors · hidden LED",
-     "vo": "Four doors up high, and a light you never see.",
+     "text": "4 doors · LED under",
+     "vo": "Four doors up high, and a warm light below.",
      "sfx": "LED shimmer on, door clicks",
-     "fact": "U01 1800×700×360 upperpended lift 1500, doors:4 shelves:2 led:top ledSw:hidden"
+     "fact": "U01 2100×980×360 suspended lift 1700, 4 push doors, ledRuns under"
     },
     {
      "t0": 39.5,
@@ -2580,7 +2580,7 @@
      "text": "Under-sink cabinet · sealed edges",
      "vo": "Under the sink, edges are sealed against water.",
      "sfx": "water drip, soft door",
-     "fact": "B02 900×750×600 doors:2 shelves:1 flute:1; edgeSeal 'wet' (D-201)"
+     "fact": "B02 1050×900×600 doors:2 shelves:1 gola fluted; edgeSeal 'wet' (D-201)"
     },
     {
      "t0": 46.5,
@@ -2598,11 +2598,11 @@
      "t1": 58.5,
      "kind": "detail",
      "key": "EP05-K15",
-     "body": "L01 Broom cabinet",
-     "text": "Tall broom cabinet · 3 shelves",
-     "vo": "At the end, a tall cabinet for brooms and supplies.",
+     "body": "L02 Appliance niche",
+     "text": "Washer and dryer niche",
+     "vo": "A walnut niche holds the washer and the dryer.",
      "sfx": "door soft-close",
-     "fact": "L01 800×2600×600 doors:2 shelves:3 front Beige sabbia"
+     "fact": "L02 760×2680×600, walnut niche with one top door"
     },
     {
      "t0": 58.5,
@@ -6305,7 +6305,7 @@
       4800
      ],
      "target": [
-      19300,
+      19575,
       1300,
       5900
      ],
