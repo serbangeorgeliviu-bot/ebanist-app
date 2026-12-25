@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.200.0 — 25 decembrie 2026
+
+**Vederea explodată separă toate piesele, ușile vecine se deschid amândouă, desenele se măresc (D-295).** Spatele, baza și tavanul se desprind, iar sertarele se desfac în fronturi, laterale și fund; camera cuprinde singură mobila explodată. Două uși cu balamalele pe aceeași parte nu se mai blochează una pe alta la «Deschide». Planul de tăiere și desenul piesei se deschid pe tot ecranul: rotiță, două degete sau +/−. Distinta și cotele nu se schimbă.
+
 ## 5.199.0 — 25 decembrie 2026
 
 **Fronturi clasice (D-294).** Ușa cu ramă poate avea panou bombat (rând «Bugna riportata anta», cu cote), iar sertarele la vedere o ramă frezată (rând de lucrare «Fresatura telaio cassetto»). Butoanele rotunde se desenează și în camera 3D, iar panoul ușii cu ramă se deschide odată cu ușa; ușile cu ramă de pe pereții laterali își arată corect rama. Decor nou: pardoseală în șah și douăsprezece obiecte clasice (aplice, hortensii, rame foto, felinar, sfeșnice, coroniță, plantă curgătoare, lavandă, tablou, cărți deschise la culoare, masă rustică, scaun cu spătar în X), numai desen; în Ambient, «Oglinzi care reflectă camera» (stilul Render). Reparat: o placă verticală de sub fronturi (mască de soclu) nu mai e semnalată ca ciocnire; LED-ul de sub rafturile unui corp lat nu mai oprește exportul. Fișierul unui proiect (JSON) își poartă materialele proprii: importat pe alt dispozitiv, nu mai apare plin de controale roșii «fără material»; un material pe care îl ai deja nu se rescrie. Un proiect fără aceste opțiuni iese cu aceeași distinctă.

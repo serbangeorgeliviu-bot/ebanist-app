@@ -2484,6 +2484,8 @@ function setTargets(boxesOrig) {
   const sh = R.st.open ? boxesOrig.map(b => { const dx = b.sub === "slide" ? (slideX[String(b.pk)] || 0) : 0; if (!dx) return b;
     const o = Object.assign({}, b, { x0: b.x0 + dx, x1: b.x1 + dx }); if (b.pc) o.pc = b.pc.map(q => [q[0] + dx, q[1]]); return o; }) : boxesOrig;
   const ex = explodeBoxes(sh, R.st.explode || 0);
+  /* explodat, piesele de jos nu intră sub pardoseală: totul urcă atât cât coboară cea mai joasă piesă (D-295) */
+  if (ex !== sh) { const lift = Math.min(...sh.map(b => b.y0)) - Math.min(...ex.map(b => b.y0)); if (lift > 0) ex.forEach(b => { b.y0 += lift; b.y1 += lift; }); }
   const first = new Map();
   boxesOrig.forEach((b, i) => { const k = String(b.pk); if (!first.has(k)) first.set(k, i); });
   /* profondità di ogni cassetto: sertarul iese cât jumătate din el */
@@ -2492,9 +2494,8 @@ function setTargets(boxesOrig) {
   for (const P of R.pieces.values()) {
     const i = first.get(P.pk); if (i == null) continue;
     const a = boxesOrig[i], b = ex[i];
-    /* NOTĂ (D-136, de decis): aici `P.tgt.ey` și `P.tgt.ez` ar trebui setate la fel ca `ex`, dar linia veche le-a lăsat într-un comentariu; repararea lor
-       face ca vederea explodată să mute și pe y și z și atunci auditul 3D găsește suprapuneri de sertare la colțuri (angolare). Până la o decizie rămân 0. */
-    P.tgt.ex = (b.x0 - a.x0) * MM; P.tgt.ey = 0; P.tgt.ez = 0;
+    /* D-295: explozia mută piesa pe toate trei axele. Până la 5.199.0, y și z erau 0 (linie rămasă într-un comentariu), deci spatele, baza și tavanul nu se desprindeau. */
+    P.tgt.ex = (b.x0 - a.x0) * MM; P.tgt.ey = (b.y0 - a.y0) * MM; P.tgt.ez = (b.z0 - a.z0) * MM;
     const open = R.st.open ? 1 : 0;
     /* ușa trapezoidală (pantă) nu are balamale în lista de feronerie: pivotul vine din partea balamalei a cutiei */
     if (P.sub === "door" && !P.pivot) {
@@ -2534,7 +2535,7 @@ function setTargets(boxesOrig) {
       const Lf = P.lift, topY = liftTopY(boxesOrig);
       if (Lf.motion === "parallel") {
         P.pivot = null; P.tgt.ang = 0;
-        P.tgt.ey = open ? (Math.max(0, topY - a.y0) + 4) * MM : 0; P.tgt.ez = open ? 25 * MM : 0;
+        if (open) { P.tgt.ey += (Math.max(0, topY - a.y0) + 4) * MM; P.tgt.ez += 25 * MM; }
       } else {
         /* O singură rotație pe muchia de sus a ușii, în sus și spre față, cel mult 90° (Liviu, 20.11: „doar 90 sau 85 de grade, nici de cum 150”). Înainte ușa urca
            cât toată înălțimea ei și apoi se răsturna 95–110° peste corp. Spre față, ușa nu trece prin lateral, raft sau tavan. Reprezentare SCHEMATICĂ: poziția
@@ -2564,7 +2565,7 @@ function setTargets(boxesOrig) {
     if (P.cu && P.cu.an) {
       const N = P.cu.an; P.pivot = null;   /* piesa poate fi refolosită de altă unitate: pivotul vechi nu rămâne */
       if (N.dz != null) { P.slDir = [0, 1]; P.tgt.sl = open ? N.dz * MM : 0; }
-      if (N.dy != null) P.tgt.ey = open ? N.dy * MM : 0;   /* atribuire, nu +=: `ey` nu se reface din explozie (linia de mai sus) și un += s-ar aduna la fiecare apel */
+      if (N.dy != null && open) P.tgt.ey += N.dy * MM;   /* `ey` se reface din explozie la fiecare apel (mai sus), deci nu se adună */
       if (N.rot && !N.follow) { P.pivot = { x: N.rot.x, z: N.rot.z, left: N.rot.deg < 0 }; P.tgt.ang = open ? N.rot.deg * Math.PI / 180 : 0; }
       if (N.hx) { P.pivot = { axis: "x", y: N.hx.y, z: N.hx.z }; P.tgt.ang = open ? N.hx.deg * Math.PI / 180 : 0; }
     }
@@ -2620,11 +2621,18 @@ function setTargets(boxesOrig) {
     let others = buildOthers(true);   // pentru ușile însele: numai piesele fixe (ușile se verifică între ele mai sus)
     /* o ușă se deschide doar cât poate: pe tot arcul ei (din 5° în 5°), foaia nu taie nicio piesă fixă; altfel unghiul scade (D-136). La corpul de colț, ușile
        aripii A din spatele aripii B nu au loc deloc și rămân închise. */
-    for (const D of doors) {
+    /* D-295: ușile se deschid pe rând, ca în realitate: cele cu balama pe stânga de la stânga la dreapta, apoi cele cu balama pe dreapta de la dreapta la stânga.
+       O ușă căreia încă nu i-a venit rândul stă închisă. Înainte, vecina era socotită deja deschisă la 98° și ținea închisă ușa din dreptul ei (două uși cu balamale
+       pe aceeași parte: se deschidea una singură). */
+    const doorSeq = doors.slice().sort((A, B) => (A.P.pivot.left ? 0 : 1) - (B.P.pivot.left ? 0 : 1) || (A.P.pivot.left ? A.P.pivot.x - B.P.pivot.x : B.P.pivot.x - A.P.pivot.x));
+    const wantAng = new Map(doors.map(D => [D, D.P.tgt.ang]));
+    doors.forEach(D => { D.P.tgt.ang = 0; });
+    for (const D of doorSeq) {
+      D.P.tgt.ang = wantAng.get(D); if (!D.P.tgt.ang) continue;
       const P = D.P, sg = Math.sign(P.tgt.ang), full = Math.abs(P.tgt.ang), bs = pk2boxes.get(String(P.pk)) || [];
       const ex = P.tgt.ex / MM, ez = P.tgt.ez / MM, ey = P.tgt.ey / MM;
       /* obstacole: piesele fixe și celelalte uși, la unghiul lor de acum (o ușă închisă de mai sus stă pe loc) */
-      const obst = others.map(o => ({ fp: o.fp, tol: 2.5 })).concat(doors.filter(D2 => D2 !== D).map(D2 => ({ fp: footprints(D2.P), tol: 0.5 })));   // piesele fixe cu toleranța de montaj de 2,5 mm, ușile între ele cu 0,5
+      const obst = others.map(o => ({ fp: o.fp, tol: R.st.explode > 0.01 ? 0.5 : 2.5 })).concat(doors.filter(D2 => D2 !== D).map(D2 => ({ fp: footprints(D2.P), tol: 0.5 })));   // piesele fixe cu toleranța de montaj de 2,5 mm, ușile între ele cu 0,5
       const clear = (ang) => {
         const c = Math.cos(sg * ang), sn = Math.sin(sg * ang), px = P.pivot.x, pz = P.pivot.z;
         return !bs.some(b => { const poly = pcOf(b).map(([x, z]) => [px + (x - px) * c + (z - pz) * sn + ex, pz - (x - px) * sn + (z - pz) * c + ez]);
@@ -2656,6 +2664,15 @@ function setTargets(boxesOrig) {
       const clash = Ri.some(A => Rj.some(B => Math.min(A.x1, B.x1) - Math.max(A.x0, B.x0) > 1 && Math.min(A.z1, B.z1) - Math.max(A.z0, B.z0) > 1 && Math.min(A.y1, B.y1) - Math.max(A.y0, B.y0) > 1));
       if (clash) { const lose = (groups[Gj][0].P.slDir || [0, 1])[0] !== 0 ? Gj : ((groups[Gi][0].P.slDir || [0, 1])[0] !== 0 ? Gi : Gj); groups[lose].forEach(({ P }) => { P.tgt.sl = 0; }); }
     }
+    /* D-295: nici printr-un sertar care a rămas închis (cel al celeilalte aripi): se verifică drumul, pe conturul real al pieselor */
+    { const all = Object.keys(groups).concat([...new Set([...R.pieces.values()].filter(P => P.grp && !groups[P.grp]).map(P => P.grp))]), fpG = {};
+      const fpOf = g => fpG[g] || (fpG[g] = [...R.pieces.values()].filter(P => String(P.grp) === String(g)).flatMap(P => footprints(P)));
+      for (const g in groups) { if (!groups[g][0].P.tgt.sl) continue;
+        const bad = groups[g].some(({ P }) => { const sd = P.slDir || [0, 1], s = P.tgt.sl / MM;
+          return footprints(P).some(f => { const xs = f.poly.map(q => q[0]), zs = f.poly.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+            const sw = [[Math.min(x0, x0 + sd[0] * s), Math.min(z0, z0 + sd[1] * s)], [Math.max(x1, x1 + sd[0] * s), Math.min(z0, z0 + sd[1] * s)], [Math.max(x1, x1 + sd[0] * s), Math.max(z1, z1 + sd[1] * s)], [Math.min(x0, x0 + sd[0] * s), Math.max(z1, z1 + sd[1] * s)]];
+            return all.some(h => h !== g && !(groups[h] && groups[h][0].P.tgt.sl) && fpOf(h).some(o => Math.min(o.y1, f.y1) - Math.max(o.y0, f.y0) > 1 && hit(o.poly, sw, 0.5))); }); });
+        if (bad) groups[g].forEach(({ P }) => { P.tgt.sl = 0; }); } }
     /* U.17 — glisarea unităților (scoase, sertare de colț, coșurile din spate): dacă drumul unei cutii taie o piesă fixă (de ex. aripa B a corpului de colț),
        toată grupa unității rămâne închisă, ca sertarele (D-136) */
     { const cg = {};
@@ -2734,6 +2751,15 @@ function focusBounds() {
       const B = boundsOf(P.boxes);
       if (B) return { cx: B.cx + P.tgt.ex, cy: B.cy + P.tgt.ey, cz: B.cz + P.tgt.ez, rad: Math.max(B.rad, .12), size: B.size };
     }
+  }
+  /* D-295: explodat, camera cuprinde piesele acolo unde ajung, nu corpul întreg */
+  if (st.explode > 0.01 && !R.asm && !R.room) {
+    let X0 = 1e9, X1 = -1e9, Y0 = 1e9, Y1 = -1e9, Z0 = 1e9, Z1 = -1e9;
+    for (const P of R.pieces.values()) for (const b of P.boxes || []) {
+      for (const [x, z] of pcOf(b)) { X0 = Math.min(X0, x * MM + P.tgt.ex); X1 = Math.max(X1, x * MM + P.tgt.ex); Z0 = Math.min(Z0, z * MM + P.tgt.ez); Z1 = Math.max(Z1, z * MM + P.tgt.ez); }
+      Y0 = Math.min(Y0, b.y0 * MM + P.tgt.ey); Y1 = Math.max(Y1, b.y1 * MM + P.tgt.ey);
+    }
+    if (X1 > X0) { const dx = X1 - X0, dy = Y1 - Y0, dz = Z1 - Z0; return { cx: (X0 + X1) / 2, cy: (Y0 + Y1) / 2, cz: (Z0 + Z1) / 2, rad: Math.hypot(dx, dy, dz) / 2, size: Math.max(dx, dy, dz) }; }
   }
   return R.full || { cx: 0, cy: 0, cz: 0, rad: .9, size: 1 };
 }

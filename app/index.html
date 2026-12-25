@@ -776,6 +776,12 @@ table.t tr:last-child td{border-bottom:none}
 .panelbox h4{font-family:var(--font-disp);font-size:15px;font-weight:600;letter-spacing:.5px;margin-bottom:2px}
 .panelbox .eff{font-size:12px;color:var(--muted);margin-bottom:8px}
 .panelbox svg{width:100%;height:auto;display:block;border-radius:8px}
+.zoomview{position:fixed;inset:0;z-index:10050;background:#fff;color:#14181d;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.zv-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #d9ddd3}
+.zv-hint{flex:1;font-size:13px;color:#4b5548;min-width:0}
+.zv-bar button{width:44px;height:44px;flex:none;border:1px solid #c9cfc2;border-radius:10px;background:#fff;color:#14181d;font-size:20px;cursor:pointer}
+.zv-box{flex:1;min-height:0;touch-action:none;cursor:grab;overflow:hidden}
+.zv-box svg{width:100%;height:100%;display:block}
 .eff b{color:var(--ok)}
 
 /* ---------- misc ---------- */
@@ -3873,7 +3879,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
    poi cadere al primo uso: «validateLayout is not defined». Se il nucleo
    caricato non e la revisione che questa pagina si aspetta, se ne scarica
    uno con un indirizzo che nessuna cache ha mai visto, PRIMA del resto. */
-if(window.CORE_REV!=="5.199.0") document.write('<script src="./ebanist-core.js?rev=5.199.0"><\/script>');
+if(window.CORE_REV!=="5.200.0") document.write('<script src="./ebanist-core.js?rev=5.200.0"><\/script>');
 </script>
 <script src="./ebanist-hwtext.js"></script>
 <script src="./ebanist-hwindex.js"></script>
@@ -3969,6 +3975,7 @@ if(window.CORE_REV!=="5.199.0") document.write('<script src="./ebanist-core.js?r
 <script src="./ebanist-defects-i18n.js"></script>
 <script src="./ebanist-defects.js"></script>
 <script src="./ebanist-grain-i18n.js"></script>
+<script src="./ebanist-zoom.js"></script>
 <script src="./ebanist-grain.js"></script>
 <!-- D-269: decor și ambient (p.decor, p.look): modul pur + texte + panou. Numai desen; nu intră în distinctă, deviz sau piese. -->
 <script src="./ebanist-decor.js"></script>
@@ -8102,7 +8109,7 @@ function renderNest(){
       lg.innerHTML=`<span style="color:var(--ok);font-weight:700">▭ ${esc(t("nestKeep"))} ≥ ${S.stockMin} mm</span> · <span style="color:var(--muted)">▨ ${esc(t("nestWaste"))}</span>`;
       out.appendChild(lg);
     }
-    out.appendChild(frag);
+    out.appendChild(frag); EBZoom.wire(out,".panelbox svg",state.lang);
   }
   else{
     const w=document.createElement("div"); w.className="card nest-lock";
@@ -13851,6 +13858,7 @@ function openPartSheet(M,pc,face){
   $("partBody").querySelector("[data-csv]").addEventListener("click",()=>partCsv(M,pc));
   $("partBody").querySelector("[data-dxf]").addEventListener("click",()=>partDxf(M,pc));
   $("partBody").querySelector("[data-a3]").addEventListener("click",()=>partSheetPrint(M,pc,face));
+  EBZoom.wire($("partBody"),".part-draw svg",state.lang);
   if(!$("shPart").classList.contains("on")) openSheet("shPart");
 }
 /* ===== D-278: eticheta scanată, comparată cu proiectul de pe dispozitiv (ebanist-partrev.js) ===== */
@@ -18000,7 +18008,7 @@ function mShots(cfg){
   if(!gl3dOn()||!window.GL3D.capture) return null;
   try{
     const a=window.GL3D.capture(cfg,{w:1100,h:900,edges:true});
-    const x=window.GL3D.capture(cfg,{w:1100,h:900,explode:1,edges:true,zoom:.64});
+    const x=window.GL3D.capture(cfg,{w:1100,h:900,explode:1,edges:true});
     const h=window.GL3D.capture(cfg,{w:1100,h:900,mode:"hw",open:true,edges:true});
     return {a,x,h};
   }catch(e){ console.warn(e); return null; }
@@ -25445,12 +25453,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.199.0"; /* APP_VER-MARKER */
+const APP_VER="5.200.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v409";
+const SW_CACHE="ebanist-v410";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

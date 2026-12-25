@@ -188,25 +188,28 @@ export function explodeBoxes(boxes, amt) {
   boxes.forEach(b => { pcOf(b).forEach(([x, z]) => { X0 = Math.min(X0, x); X1 = Math.max(X1, x); Z0 = Math.min(Z0, z); Z1 = Math.max(Z1, z); });
     Y0 = Math.min(Y0, b.y0); Y1 = Math.max(Y1, b.y1); });
   if (X1 < X0) return boxes;
-  /* Explozia (D-136): un câmp liniar în jurul centrului, nu „mută fiecare piesă pe axa ei subțire”. Fiecare piesă (sau sertar, `grp`) se deplasează cu
+  /* Explozia (D-136): un câmp liniar în jurul centrului, nu „mută fiecare piesă pe axa ei subțire”. Fiecare piesă se deplasează cu
      k·(centru − C)/semi-extindere, pe fiecare axă. Două piese care se ating pe o față ajung departe una de alta pe axa acelei fețe (centrele lor sunt de
      o parte și de alta a ei, deci câmpul le depărtează), deci nimic nu se suprapune după explozie, oricâte despărțitoare, rafturi și sertare ar fi. Sertarul
-     iese în plus în față. Piesa se mișcă rigid: toate cutiile cu același `pk` primesc aceeași deplasare. */
+     iese în plus în față, cu toate piesele lui (D-295: și ele se depărtează între ele; înainte sertarul rămânea întreg). Piesa se mișcă rigid: toate cutiile cu același `pk` primesc aceeași deplasare. */
   const CX = (X0 + X1) / 2, CY = (Y0 + Y1) / 2, CZ = (Z0 + Z1) / 2;
   const HX = Math.max((X1 - X0) / 2, 1), HY = Math.max((Y1 - Y0) / 2, 1), HZ = Math.max((Z1 - Z0) / 2, 1);
   const k = Math.max(X1 - X0, Y1 - Y0, Z1 - Z0) * 0.32 * amt;
-  const keyOf = (b, i) => b.grp ? "g" + b.grp : (b.pk != null ? "p" + b.pk : "i" + i);
+  const keyOf = (b, i) => b.pk != null ? "p" + b.pk : "i" + i;
   const gdir = {};   /* direcția „înainte” a sertarului: aripa B a corpului de colț îl scoate pe ±x, nu pe +z */
-  boxes.forEach(b => { if (b.grp && b.rot) { const r = b.rot, int = r.k !== "ext", dx = !!r.dx; gdir["g" + b.grp] = [int ? (dx ? -1 : 1) : (dx ? 1 : -1), 0]; } });
-  const inner = {};   /* sertar în spatele unei uși (`drawerIn`): iese în față mai puțin decât ușa, ca să rămână în spatele ei */
-  boxes.forEach(b => { if (b.grp && b.sub === "drawerIn") inner["g" + b.grp] = true; });
+  boxes.forEach(b => { if (b.grp && b.rot) { const r = b.rot, int = r.k !== "ext", dx = !!r.dx; gdir[b.grp] = [int ? (dx ? -1 : 1) : (dx ? 1 : -1), 0]; } });
+  const inner = {};   /* sertar în spatele unei uși (`drawerIn`): nu iese în plus în față: câmpul îl ține în spatele ușii */
+  boxes.forEach(b => { if (b.grp && b.sub === "drawerIn") inner[b.grp] = true; });
   const ext = {};
-  boxes.forEach((b, i) => { const kk = keyOf(b, i), e = ext[kk] || (ext[kk] = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9, z0: 1e9, z1: -1e9 });
+  boxes.forEach((b, i) => { const kk = keyOf(b, i), e = ext[kk] || (ext[kk] = { g: b.grp, x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9, z0: 1e9, z1: -1e9 });
     pcOf(b).forEach(([x, z]) => { e.x0 = Math.min(e.x0, x); e.x1 = Math.max(e.x1, x); e.z0 = Math.min(e.z0, z); e.z1 = Math.max(e.z1, z); });
     e.y0 = Math.min(e.y0, b.y0); e.y1 = Math.max(e.y1, b.y1); });
+  /* fără împingere în plus la corpul de colț (sertarele celor două aripi ar ieși unul prin celălalt) și la Gola (casa sertarului ar trece prin profil): acolo
+     le depărtează numai câmpul (D-295) */
+  const noPush = Object.keys(gdir).length > 0 || boxes.some(b => b.role === "profilo");
   const off = {};
-  for (const kk in ext) { const e = ext[kk], isG = kk[0] === "g";
-    const fw = isG ? k * (inner[kk] ? 0.15 : 1.35) : 0, dr = gdir[kk] || [0, 1];
+  for (const kk in ext) { const e = ext[kk], isG = !!e.g;
+    const fw = isG && !noPush ? k * (inner[e.g] ? 0 : 1.35) : 0, dr = gdir[e.g] || [0, 1];
     off[kk] = [k * ((e.x0 + e.x1) / 2 - CX) / HX + fw * dr[0], k * ((e.y0 + e.y1) / 2 - CY) / HY, k * ((e.z0 + e.z1) / 2 - CZ) / HZ + fw * dr[1]]; }
   return boxes.map((b, i) => {
     const [ox, oy, oz] = off[keyOf(b, i)];

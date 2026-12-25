@@ -8505,6 +8505,36 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-293: 3D — schimbarea părții balamalelor mută mânerul imediat", d.fara_gl || d.hin > 20, JSON.stringify(d));
   }
 
+  /* D-295: observațiile aceluiași client — ușile vecine, vederea explodată, desenele mărite */
+  {
+    head("Uși vecine, explozie, desen mărit (D-295)");
+    const d = await pg.evaluate(async () => {
+      const o = {}; if (!(window.GL3D && GL3D.ok)) o.fara_gl = true;
+      else {
+        const box = P => { const c = P.boxes.flat(); return [0, 1, 2].map(k => [Math.min(...c.map(q => q[k])), Math.max(...c.map(q => q[k]))]); };
+        const moved = (cfg) => { GL3D.render(cfg, { explode: 0, open: 0 }); const a = GL3D.worldBoxes({ open: 0, explode: 0 }), b = GL3D.worldBoxes({ open: 1, explode: 0 });
+          return a.map((P, i) => [P, b[i]]).filter(([P]) => P.sub === "door").map(([P, Q]) => Math.round(box(Q)[2][1] - box(P)[2][1])); };
+        const mk = h => ({ ...PRESETS.armadio, name: "Ex", type: "standard", L: 600 * h.length, H: 1600, P: 600, tram: h.length - 1, doors: h.length, drawers: 0, shelves: 0, hang: 0, doorHinge: h });
+        o.uși = [["left", "left"], ["right", "right"], ["left", "right"], ["left", "left", "left", "left"]].map(h => moved(mk(h)));
+        const c = { ...PRESETS.armadio, name: "Ex2", type: "standard", L: 1000, H: 1600, P: 600, tram: 0, doors: 0, drawers: 2, shelves: 0, hang: 0, back: 1 };
+        GL3D.render(c, { explode: 0, open: 0 }); const a = GL3D.worldBoxes({}), b = GL3D.worldBoxes({ explode: 1 }), dl = {};
+        a.forEach((P, i) => { const A = box(P), B = box(b[i]); (dl[P.role] = dl[P.role] || []).push([0, 1, 2].map(k => Math.round(B[k][0] - A[k][0]))); });
+        o.expl = dl; o.jos = Math.min(...b.map(P => box(P)[1][0])) >= Math.min(...a.map(P => box(P)[1][0])) - 1;
+      }
+      const w = document.createElement("div"); w.innerHTML = '<svg viewBox="0 0 200 100"><rect width="200" height="100"/></svg>'; document.body.appendChild(w); EBZoom.wire(w, "svg", "ro");
+      const sv = w.querySelector("svg"); sv.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      const z = document.querySelector(".zoomview"); o.z0 = z.dataset.zoom; const bx = z.querySelector(".zv-box"), r = bx.getBoundingClientRect();
+      bx.dispatchEvent(new WheelEvent("wheel", { deltaY: -400, clientX: r.left + 50, clientY: r.top + 50, bubbles: true, cancelable: true })); o.z1 = +z.dataset.zoom;
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); o.închis = !document.querySelector(".zoomview") && !EBZoom.isOpen(); w.remove();
+      return o;
+    });
+    ok("D-295: 3D — se deschid toate ușile, oricum ar fi balamalele", d.fara_gl || d.uși.every(u => u.length && u.every(z => z > 400)), JSON.stringify(d.uși));
+    const E = d.expl || {}, ds = (E.schienale || [])[0], sb = (E.base || [])[0], sc = (E.cielo || [])[0];
+    ok("D-295: 3D — explodat, spatele merge în spate, tavanul se depărtează de bază", d.fara_gl || (ds && ds[2] < -100 && sb && sc && sc[1] - sb[1] > 100 && d.jos), JSON.stringify(E));
+    ok("D-295: 3D — explodat, sertarul se desface în piese", d.fara_gl || new Set((E.cassetto_fianco || []).concat(E.cassetto_fondo || []).map(String)).size > 3, JSON.stringify(E));
+    ok("D-295: desenul se deschide mare, rotița îl mărește, Esc îl închide", d.z0 === "1.00" && d.z1 > 1.5 && d.închis, JSON.stringify([d.z0, d.z1, d.închis]));
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

@@ -2,7 +2,7 @@
  *
  *   node --test test/explode.test.js
  *
- * Regula veche muta fiecare piesă pe axa ei subțire, independent de vecine, deci despărțitoarele, rafturile și sertarele se suprapuneau. Acum o piesă (sau un sertar) se
+ * Regula veche muta fiecare piesă pe axa ei subțire, independent de vecine, deci despărțitoarele, rafturile și sertarele se suprapuneau. Acum o piesă se
  * mută cu un câmp liniar în jurul centrului; două piese care se ating ajung depărtate. Aici: pe corpuri generate (cu uși, sertare, despărțitoare), piesele care nu se
  * suprapuneau închise nu se suprapun nici explodate (la 0,5 și la 1), iar o piesă se mișcă rigid.
  */
@@ -28,7 +28,7 @@ for (const [name, cfg] of Object.entries(CFGS)) for (const amt of [0.5, 1]) {
     assert.ok(bs.length > 5);
     let n = 0;
     for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
-      if ((bs[i].pk != null && bs[i].pk === bs[j].pk) || (bs[i].grp && bs[i].grp === bs[j].grp)) continue;
+      if ((bs[i].pk != null && bs[i].pk === bs[j].pk)) continue;
       if (pen(bs[i], bs[j]) > 0.5) continue;                 // se suprapuneau deja închise
       const p = pen(ex[i], ex[j]);
       if (p > 0.5) { n++; assert.fail(`${bs[i].role}#${bs[i].pk} × ${bs[j].role}#${bs[j].pk}: ${p.toFixed(1)} mm după explozie`); }
@@ -38,7 +38,7 @@ for (const [name, cfg] of Object.entries(CFGS)) for (const amt of [0.5, 1]) {
 }
 test("explozia mută o piesă rigid: toate cutiile cu același pk au aceeași deplasare; fără explozie, aceleași cutii", async () => {
   const { explodeBoxes } = await geo(), bs = boxes(CFGS["armadio cu sertare"]), ex = explodeBoxes(bs, 0.7), off = {};
-  bs.forEach((b, i) => { const d = [ex[i].x0 - b.x0, ex[i].y0 - b.y0, ex[i].z0 - b.z0].map(v => Math.round(v * 1000) / 1000).join(","); const k = b.grp ? "g" + b.grp : "p" + b.pk;
+  bs.forEach((b, i) => { const d = [ex[i].x0 - b.x0, ex[i].y0 - b.y0, ex[i].z0 - b.z0].map(v => Math.round(v * 1000) / 1000).join(","); const k = "p" + b.pk;
     if (off[k] && off[k] !== d) assert.fail(`${k}: deplasări diferite ${off[k]} ≠ ${d}`); off[k] = d; });
   assert.equal(explodeBoxes(bs, 0), bs, "fără explozie: aceleași cutii");
 });
