@@ -25,7 +25,7 @@
 
 /* La versione del motore viaggia col progetto. Un progetto calcolato col
    motore vecchio NON si ricalcola da solo: l'utente puo avere gia debitato. */
-var CORE_REV = "5.24.2";
+var CORE_REV = "5.198.0";
 var GEOM_VERSION = 7; /* GEOM_VERSION-MARKER — il verificatore di aggiornamenti
    legge questa riga dal file sul server. Se il numero e piu alto di quello
    caricato qui, il motore locale e vecchio e l'esportazione si blocca: una
@@ -1209,13 +1209,18 @@ function validateInvariants(corpo, pieces, geometry, opts) {
     if (nf && nA !== (+c.doors || 0) * nf) nf = 0;   // fogli prea stretti: l'anta e rimasta normale (con avviso)
     var nPack = nf ? Math.round(nA / nf) : nA;
     var tot = sumL + (nPack - 1) * gap + 2 * rev + (nf ? nPack * (nf - 1) * FOLD_GAP_LEAF : 0);
+    /* D-293: coloana de sertare LA VEDERE lângă uși. Ușile acoperă numai secțiunile rămase; fronturile de sertar închid restul.
+       Fiecare coloană intră o singură dată în lățime (fronturile ei stau unul peste altul), cu rostul ei față de vecin. O coloană
+       prinsă ÎNTRE uși rămâne eroare: fâșia ușilor o înghite, deci suma depășește lățimea. */
+    var colS = facadeDrawerCols(c, rows), sumS = 0;
+    if (colS.n) { sumS = colS.n * (colS.w + DRAW_GAP_COL); tot += sumS; }
     /* le ante escono arrotondate al mm: su una larghezza che non si divide
        esatta la somma non torna MAI al millesimo. Mezzo millimetro per anta
        e l'arrotondamento, non un errore. */
     rule("I4", "Σ L_fronturi + Σ jocuri == L_nom",
-      Math.abs(tot - W) <= nA * 0.5 + 0.05,
-      { L_fronturi: Math.round(sumL), n_fronturi: nA, joc: gap, reveal: rev,
-        total: Math.round(tot), L_nom: W },
+      Math.abs(tot - W) <= (nA + colS.n) * 0.5 + 0.05,
+      Object.assign({ L_fronturi: Math.round(sumL), n_fronturi: nA, joc: gap, reveal: rev,
+        total: Math.round(tot), L_nom: W }, colS.n ? { L_sertare: Math.round(sumS), n_coloane_sertare: colS.n } : {}),
       "Fronturile plus jocurile nu acoperă exact deschiderea: fie se ating, fie lasă un gol.",
       fronts.map(function (r) { return r.elemento; }));
   }
@@ -2330,6 +2335,25 @@ function evalExpr(src, env) {
 
 /* Spazio tra i fogli di un'anta pieghevole (mm). Deve coincidere con FOLD.gap_leaf di index.html. */
 var FOLD_GAP_LEAF = 3;
+var DRAW_GAP_COL = 3;   // rostul dintre coloana de sertare și vecinul ei = DRAW_GAP din index.html (probat în exportgate.test.js)
+/* D-293: câte coloane de sertare la vedere stau LÂNGĂ uși (nu sub ele) și cât de late sunt fronturile lor. Aceeași regulă ca `dBeside` din
+   buildModule: poziția «a vista», secțiuni declarate cu sertare, dar nu toate. n = 0 = regula de dinainte. */
+function facadeDrawerCols(c, rows) {
+  var none = { n: 0, w: 0 };
+  if (!(+c.drawers > 0) || c.drawerPos !== "vista" || !Array.isArray(c.secMode)) return none;
+  if ((c.partitions && c.partitions.length) || (c.drawerBlocks && c.drawerBlocks.length)) return none;
+  var n = (+c.tram || 0) + 1, flagged = 0, k = 0, i;
+  for (i = 0; i < n; i++) {
+    if (c.secMode[i] !== "drawers" && c.secMode[i] !== "drawerShelf") continue;
+    flagged++;
+    var own = Array.isArray(c.secDrawerH) && Array.isArray(c.secDrawerH[i]) ? c.secDrawerH[i].length : 0;
+    var v = Array.isArray(c.secDrawers) ? c.secDrawers[i] : null, nd = (v == null || v === "") ? +c.drawers : +v;
+    if (Math.max(own, Math.round(nd) || 0) > 0) k++;
+  }
+  if (!k || flagged >= n) return none;
+  var fr = closureRow(rows, "cassetto_frontale"), w = fr ? alongAxis(fr, "L") : null;
+  return w > 0 ? { n: k, w: w } : none;
+}
 
 /* L'ambiente e CHIUSO: solo le cote derivate, le entrate, e i pochi valori che
    riguardano i pezzi gia emessi. Un'asserzione non puo leggere altro. */

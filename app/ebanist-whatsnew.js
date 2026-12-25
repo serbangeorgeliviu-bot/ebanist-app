@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.198.0", date: "2026-12-25", t: {
+      en: { title: "Doors next to visible drawers", items: ["A unit with doors on some sections and visible drawers on others is no longer stopped by a false red check. In 3D, sloped doors keep their handles."] },
+      ro: { title: "Uși lângă sertare la vedere", items: ["Un corp cu uși pe unele secțiuni și sertare la vedere pe altele nu mai e oprit de un control roșu fals. În 3D, ușile în pantă își păstrează mânerele."] },
+      it: { title: "Ante accanto ai cassetti a vista", items: ["Un mobile con ante su alcune sezioni e cassetti a vista su altre non viene più fermato da un falso controllo rosso. In 3D le ante inclinate mantengono le maniglie."] },
+      fr: { title: "Portes à côté de tiroirs visibles", items: ["Un meuble avec des portes sur certaines sections et des tiroirs visibles sur d'autres n'est plus bloqué par un faux contrôle rouge. En 3D, les portes en pente gardent leurs poignées."] },
+      de: { title: "Türen neben sichtbaren Schubladen", items: ["Ein Möbel mit Türen in einigen Feldern und sichtbaren Schubladen in anderen wird nicht mehr durch eine falsche rote Prüfung gestoppt. In 3D behalten schräge Türen ihre Griffe."] },
+      pl: { title: "Drzwi obok widocznych szuflad", items: ["Mebel z drzwiami w jednych sekcjach i widocznymi szufladami w innych nie jest już zatrzymywany przez fałszywą czerwoną kontrolę. W 3D skośne drzwi zachowują uchwyty."] },
+      es: { title: "Puertas junto a cajones a la vista", items: ["Un mueble con puertas en unas secciones y cajones a la vista en otras ya no queda bloqueado por un falso control rojo. En 3D, las puertas inclinadas conservan sus tiradores."] }
+    } },
     { v: "5.196.0", date: "2026-12-25", t: {
       en: { title: "Home office features", items: ["Daybed cushions can be up to 200 mm thick, a desk drawer can hold a walnut pen tray and notebooks, a desk pedestal can have rounded corner posts, wooden drawers can ride on side ball slides, and upper-door pulls can sit at the bottom. Décor adds a swivel chair, a desk lamp, a desk tray and a ceiling light track."] },
       ro: { title: "Opțiuni pentru birou", items: ["Perna de pe banchetă poate avea până la 200 mm, sertarul de birou poate primi un penar de nuc și caiete, piedestalul poate avea montanți rotunjiți la colțuri, sertarele din lemn pot merge pe glisiere laterale cu bile, iar mânerele ușilor de sus pot sta jos. La decor: scaun rotativ, lampă de birou, tavă de birou și șină de lumini pe tavan."] },

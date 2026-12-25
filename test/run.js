@@ -8454,6 +8454,26 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     }
   }
 
+  /* D-293: schița unui client — două uși în pantă și trei sertare la vedere: fără control roșu, iar ușile își păstrează mânerele la a doua desenare */
+  {
+    head("Uși în pantă lângă sertare la vedere (D-293)");
+    const d = await pg.evaluate(() => {
+      const mk = o => ({ ...PRESETS.armadio, name: "Sk1", type: "standard", L: 1800, H: 1600, P: 600, plinth: 0, support: "zoccolo", tram: 2, shelves: 0, hang: 0, drawers: 3, doors: 2, back: 1,
+        secMode: ["empty", "empty", "drawers"], drawerPos: "vista", drawerZone: 0, topProfile: { axis: "x", h0: 1600, h1: 600 }, ...o });
+      const o = {}, p = proj(); p.pieces = []; p.configs = {}; p.layout = {}; generateInto(p, mk());
+      o.n = p.pieces.length; const v = assertExportable(p); o.bad = v.blocking.map(r => r.id + " " + (r.why || "")); o.exp = v.ok;
+      if (!(window.GL3D && GL3D.ok)) return Object.assign(o, { fara_gl: true });
+      const cap = c => { GL3D.render(c, { explode: 0, open: 0 }); return GL3D.capture(c, { w: 320, h: 240, yaw: .35, pitch: .16 }).img; };
+      cap(mk({ L: 1500 })); const a = cap(mk()), b = cap(mk()), c = cap(mk({ handles: "senza" }));
+      o.eq = a === b; o.man = b !== c;
+      const l = cap(mk({ doorHinge: ["left", "left"] })); cap(mk({ L: 1500 })); o.hin = l !== b && l === cap(mk({ doorHinge: ["left", "left"] }));
+      return o;
+    });
+    ok("D-293: niciun control roșu, distinta se poate exporta", d.n > 10 && d.exp && !d.bad.length, JSON.stringify(d));
+    ok("D-293: 3D — a doua desenare e identică cu prima și are mânere pe uși", d.fara_gl || (d.eq && d.man), JSON.stringify(d));
+    ok("D-293: 3D — schimbarea părții balamalelor mută mânerul imediat", d.fara_gl || d.hin, JSON.stringify(d));
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();
