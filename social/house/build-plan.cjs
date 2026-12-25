@@ -12,7 +12,7 @@ const layout = [
   R("dining", "Dining room", 5, "sufragerie-previz", 0, 12200, 0, 0),
   R("kitchen", "Kitchen", 4, "bucatarie-calma", 0, 17100, 0, 0),
   R("laundry", "Laundry room", 11, "spalatorie-calma", 0, 17200, 4300, 180),
-  R("office", "Home office", 6, "birou-calma", 0, 12300, 4300, 0),
+  R("office", "Home office", 6, "birou-previz", 0, 12300, 4300, 0),
   R("bar", "Home bar & wine room", 10, "bar-calma", 0, 8000, 5100, 180),
   R("terrace", "Terrace lounge", 12, "terasa-calma", 0, 200, 5100, 0, { open: ["S", "W"] }),
   R("stair_g", "Stair hall", null, null, 0, 5100, 5100, 0, { w: 2800, d: 5800, h: 2800 }),

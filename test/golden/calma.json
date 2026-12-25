@@ -147,34 +147,32 @@
   "cutHash": "cb4dbe9bb80cdd8f"
  },
  "birou": {
-  "bodies": 6,
-  "cutRows": 56,
-  "panelPieces": 101,
-  "operations": 672,
-  "sheets": 77,
+  "bodies": 27,
+  "cutRows": 158,
+  "panelPieces": 202,
+  "operations": 1654,
+  "sheets": 218,
   "hwLines": 47,
-  "hwQty": 229,
+  "hwQty": 465.4,
   "hwFree": 0,
-  "netto": 3611.78,
+  "netto": 5846,
   "buildWarn": {},
   "auditBlocking": 0,
-  "auditWarn": 3,
+  "auditWarn": 1,
   "opsWarn": {
-   "opsOpenNoDrill": 2,
-   "opsNoHingePanel": 1
+   "opsBothSides": 1
   },
   "hwTypes": {
-   "minifix": 40,
-   "tassello": 40,
-   "pushdunit": 4,
+   "minifix": 270,
+   "tassello": 270,
    "cerniera": 46,
-   "led": 3,
-   "leddim": 3,
-   "guida": 14,
-   "reggipiano": 52
+   "ledv": 10,
+   "maniglia": 10,
+   "guida": 12,
+   "ledh": 1
   },
-  "roomMods": 6,
-  "cutHash": "5bbcdf7941135dc0"
+  "roomMods": 27,
+  "cutHash": "7451ed36fee4c9b0"
  },
  "bar": {
   "bodies": 9,

@@ -107,7 +107,7 @@ function mirrorFrame(cfg, boxes, doorRows) {
    Cutiile primesc grupul sertarului, deci ies odată cu el; rândul e accesoriu (se cumpără), cu cotele interiorului. Cote `est`. */
 var ORG = { h: 140, th: 4, mill: { d: 52, h: 130 }, est: true };
 function drawerInsert(cfg, boxes) {
-  if (!cfg || (cfg.drwInsert !== "organizer" && cfg.drwInsert !== "linen")) return null;
+  if (!cfg || (cfg.drwInsert !== "organizer" && cfg.drwInsert !== "linen" && cfg.drwInsert !== "desk")) return null;
   var fr = (boxes || []).filter(function (b) { return b.role === "cassetto_frontale" && b.grp; });
   if (!fr.length) return { row: null, boxes: [], warn: "nodrawer" };
   fr.sort(function (a, b) { return (b.y0 - a.y0) || (b.x0 - a.x0); });
@@ -133,6 +133,27 @@ function drawerInsert(cfg, boxes) {
     });
     return { row: null, boxes: out, grp: grp, warn: null };
   }
+  /* D-292: sertarul de birou din clipul EP06 — două caiete gri în stânga și un penar de lemn cu trei stilouri în dreapta. Caietele și stilourile sunt numai desen;
+     penarul are rând-accesoriu (se face din lemn). Cotele sunt estimări de pe cadre. */
+  if (cfg.drwInsert === "desk") {
+    var nw = Math.min(210, W * 0.46), nd = Math.min(280, D0 - 50), nx = x0 + 24, nz = z0 + D0 - nd - 30;
+    put(nx, nx + nw, y0 + 1, y0 + 17, nz, nz + nd, "quaderno");
+    put(nx + 8, nx + nw - 4, y0 + 17, y0 + 30, nz + 6, nz + nd - 8, "quaderno");
+    put(nx + nw - 34, nx + nw - 27, y0 + 30, y0 + 31, nz + 6, nz + nd - 8, "penna");
+    var tw = Math.min(150, W - nw - 70), td = Math.min(240, D0 - 60), tx = x1 - tw - 22, tz = z0 + D0 - td - 30, th = 28, e = 9;
+    if (tw < 90) return { row: null, boxes: out, grp: grp, warn: "small" };
+    var f0 = out.length;
+    put(tx, tx + tw, y0, y0 + 6, tz, tz + td, "penar");
+    put(tx, tx + e, y0 + 6, y0 + th, tz, tz + td, "penar"); put(tx + tw - e, tx + tw, y0 + 6, y0 + th, tz, tz + td, "penar");
+    put(tx + e, tx + tw - e, y0 + 6, y0 + th, tz, tz + e, "penar"); put(tx + e, tx + tw - e, y0 + 6, y0 + th, tz + td - e, tz + td, "penar");
+    for (var q = f0; q < out.length; q++) out[q].matId = cfg.matFront || null;
+    [0.24, 0.5, 0.74].forEach(function (k, j) {
+      var cx = tx + tw * k, a = tz + 26 + j * 8, b = a + Math.min(150, td - 60);
+      put(cx - 6, cx + 6, y0 + 6, y0 + 18, a, b, "penna");
+      put(cx - 6.5, cx + 6.5, y0 + 6, y0 + 18.5, b - 34, b - 28, "penna_oro");
+    });
+    return { row: { elemento: "Vaschetta portapenne", lung: r1(tw), larg: r1(td), pz: 1, bordo: "", role: "accessorio", est: 1 }, boxes: out, grp: grp, warn: null };
+  }
   var cols = [0, 0.28, 0.62, 1], i;
   for (i = 0; i < cols.length; i++) { var x = x0 + (W - T) * cols[i]; put(x, x + T, y0, y1, z0, z1); }
   put(x0, x1, y0, y1, z0, z0 + T); put(x0, x1, y0, y1, z1 - T, z1);
@@ -152,5 +173,28 @@ function drawerInsert(cfg, boxes) {
   return { row: { elemento: "Organizzatore cassetto", lung: r1(W), larg: r1(D0), pz: 1, bordo: "", role: "accessorio" }, boxes: out, grp: grp, warn: null };
 }
 
-root.EBHall = { drawerInsert: drawerInsert, D: D, interior: interior, hooksOn: hooksOn, hooks: hooks, fluteBackOn: fluteBackOn, fluteBack: fluteBack, fluteParams: fluteParams, mirrorFrame: mirrorFrame };
+/* MONTANȚI RAGGIAȚI (D-292, piedestalul biroului din clipul EP06): doi montanți de lemn masiv cu colțul din față rotunjit cu raza `cfg.postR` (20–60 mm), lipiți
+   în afara lateralelor, de la soclu până sus. Sunt rânduri-accesoriu (lemn masiv profilat, nu se taie din placă), nu schimbă nicio piesă; gabaritul crește cu 2 × R. */
+function posts(cfg, boxes) {
+  if (!cfg || !(+cfg.postR > 0)) return null;
+  var R = +cfg.postR;
+  if ((cfg.type && cfg.type !== "standard") || cfg.hang || cfg.topProfile) return { rows: [], boxes: [], warn: "type" };
+  if (!(R >= 20 && R <= 60)) return { rows: [], boxes: [], warn: "range" };
+  var L = +cfg.L, H = +cfg.H, y0 = Math.max(0, +cfg.plinth || 0);
+  if (!(L > 0 && H - y0 >= 100)) return { rows: [], boxes: [], warn: "range" };
+  var zf = 0; (boxes || []).forEach(function (b) { if ((b.kind === "p" || b.kind === "f") && b.z1 > zf) zf = b.z1; });
+  if (!(zf > R)) return { rows: [], boxes: [], warn: "range" };
+  var out = [];
+  [[0, -1], [L, 1]].forEach(function (s, i) {
+    var x = s[0], d = s[1], pc = [[x, zf - R - 40]], k, a;
+    pc.push([x + d * R, zf - R - 40]);
+    for (k = 0; k <= 6; k++) { a = k / 6 * Math.PI / 2; pc.push([x + d * R * Math.cos(a), zf - R + R * Math.sin(a)]); }
+    var xs = pc.map(function (p) { return p[0]; }), zs = pc.map(function (p) { return p[1]; });
+    out.push({ x0: r1(Math.min.apply(null, xs)), x1: r1(Math.max.apply(null, xs)), y0: y0, y1: H, z0: r1(Math.min.apply(null, zs)), z1: r1(Math.max.apply(null, zs)),
+      pc: pc.map(function (p) { return [r1(p[0]), r1(p[1])]; }), kind: "m", role: "montante", matId: cfg.matFront || null, pk: 9400 + i });
+  });
+  return { rows: [{ elemento: "Montante raggiato", lung: r1(H - y0), larg: r1(R + 40), sp: r1(R), pz: 2, bordo: "", role: "accessorio", est: 1 }], boxes: out, warn: null };
+}
+
+root.EBHall = { posts: posts, drawerInsert: drawerInsert, D: D, interior: interior, hooksOn: hooksOn, hooks: hooks, fluteBackOn: fluteBackOn, fluteBack: fluteBack, fluteParams: fluteParams, mirrorFrame: mirrorFrame };
 })(typeof globalThis !== "undefined" ? globalThis : this);

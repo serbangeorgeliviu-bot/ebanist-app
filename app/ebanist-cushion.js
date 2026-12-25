@@ -2,7 +2,7 @@
    ---------------------------------------------------------------------
    Fără DOM, fără stare. `cfg.cushion` = 1 adaugă, la un corp `standard` jos, un rând-accesoriu «Cuscino imbottito» (L × 70 × P, țesătură bouclé):
    perna NU se taie din placă, nu are cant, nu are preț în catalog (se comandă la tapițer) și nu schimbă piesele corpului, închiderea, găurirea sau
-   devizul. În 3D e o cutie fără rând de piesă (`kind:"m"`, rol `cuscino`, ca aparatele din nișe), așezată PE corp: de la H la H + 70.
+   devizul. `cfg.cushionH` (40–200 mm, D-292) schimbă numai grosimea pernei; fără el e 70. În 3D e o cutie fără rând de piesă (`kind:"m"`, rol `cuscino`, ca aparatele din nișe), așezată PE corp: de la H la H + 70.
 
    PE UN RAFT DE ȘEZUT (D-264): `cfg.cushionY` = cota de sus a raftului pe care stă perna, în mm de la pardoseală, pentru o bancă ce face parte dintr-un corp ÎNALT
    (nișă cu bancă, rafturi la cote absolute). Perna ia lățimea și adâncimea raftului (`seat`), așezat între laterale; fără raft la acea cotă = avertisment `noshelf`.
@@ -14,6 +14,8 @@
 "use strict";
 
 var T = 70;          // mm, grosimea perinei (convenție, est)
+var T_MIN = 40, T_MAX = 200;   // mm, limitele pentru `cfg.cushionH` (D-292: salteaua patului de zi din clipul EP06, est)
+function thick(cfg) { var v = +(cfg && cfg.cushionH); return v >= T_MIN && v <= T_MAX ? Math.round(v) : T; }
 var MAX_H = 600;     // mm, un corp mai înalt nu mai e «bancă»
 
 function on(cfg) { var v = cfg && cfg.cushion; return v === 1 || v === true || v === "1"; }
@@ -39,13 +41,13 @@ function check(cfg) {
 /* rândul de distinctă: L × T × P; `sp` e grosimea. Întoarce null dacă perna nu se pune sau cotele lipsesc. */
 function row(cfg, mat) {
   if (!on(cfg) || check(cfg) || !(+cfg.L > 0) || !(+cfg.P > 0)) return null;
-  return { elemento: "Cuscino imbottito", lung: Math.round(+cfg.L), larg: Math.round(+cfg.P), sp: T, pz: 1, bordo: "", mat: mat, role: "accessorio", est: 1 };
+  return { elemento: "Cuscino imbottito", lung: Math.round(+cfg.L), larg: Math.round(+cfg.P), sp: thick(cfg), pz: 1, bordo: "", mat: mat, role: "accessorio", est: 1 };
 }
 
 /* cutia 3D, în coordonatele locale ale corpului (x: lățime, y: înălțime de la pardoseală, z: adâncime) */
 function box(cfg) {
   if (!on(cfg) || check(cfg) || !(+cfg.L > 0) || !(+cfg.P > 0)) return null;
-  return { x0: 0, x1: +cfg.L, y0: +cfg.H, y1: +cfg.H + T, z0: 0, z1: +cfg.P, kind: "m", role: "cuscino", pk: 9100 };
+  return { x0: 0, x1: +cfg.L, y0: +cfg.H, y1: +cfg.H + thick(cfg), z0: 0, z1: +cfg.P, kind: "m", role: "cuscino", pk: 9100 };
 }
 
 /* raftul de șezut: cutia `ripiano` a cărei față de sus e la `cushionY` (±1,5 mm), cea mai lată dacă sunt mai multe; null dacă nu există */
@@ -63,9 +65,9 @@ function seat(cfg, boxes) {
 function onSeat(cfg, mat, boxes) {
   var s = seat(cfg, boxes); if (!s) return null;
   var L = s.x1 - s.x0, P = s.z1 - s.z0;
-  return { row: { elemento: "Cuscino imbottito", lung: Math.round(L), larg: Math.round(P), sp: T, pz: 1, bordo: "", mat: mat, role: "accessorio", est: 1 },
-           box: { x0: s.x0, x1: s.x1, y0: s.y1, y1: s.y1 + T, z0: s.z0, z1: s.z1, kind: "m", role: "cuscino", pk: 9100 } };
+  return { row: { elemento: "Cuscino imbottito", lung: Math.round(L), larg: Math.round(P), sp: thick(cfg), pz: 1, bordo: "", mat: mat, role: "accessorio", est: 1 },
+           box: { x0: s.x0, x1: s.x1, y0: s.y1, y1: s.y1 + thick(cfg), z0: s.z0, z1: s.z1, kind: "m", role: "cuscino", pk: 9100 } };
 }
 
-root.EBCushion = { T: T, MAX_H: MAX_H, on: on, seatOn: seatOn, check: check, row: row, box: box, seat: seat, onSeat: onSeat };
+root.EBCushion = { T: T, T_MIN: T_MIN, T_MAX: T_MAX, thick: thick, MAX_H: MAX_H, on: on, seatOn: seatOn, check: check, row: row, box: box, seat: seat, onSeat: onSeat };
 })(typeof globalThis !== "undefined" ? globalThis : this);

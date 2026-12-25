@@ -1,0 +1,123 @@
+{
+ "id": "EP06",
+ "tag": "ep06",
+ "out": "EP06",
+ "teaser": "Next: the bar →",
+ "xf": 0.5,
+ "scenesFile": "ep06.scenes.json",
+ "music": {
+  "bpm": 120,
+  "rise": 2.0,
+  "drop": 5.5,
+  "fills": [
+   13.0,
+   24.0
+  ],
+  "seed": 6
+ },
+ "segments": [
+  {
+   "k": "ai",
+   "src": "ep06-src/EP06_Veo_A.mp4",
+   "ss": 0,
+   "d": 2.0,
+   "spd": 1.5,
+   "text": "A library with a floating desk.",
+   "zoom": [
+    1,
+    1.05
+   ],
+   "pan": [
+    330,
+    400
+   ],
+   "cw9": 1500
+  },
+  {
+   "k": "app",
+   "scene": "x_room",
+   "d": 3.5,
+   "text": "One model. 27 units."
+  },
+  {
+   "k": "ai",
+   "src": "ep06-src/EP06_Veo_A.mp4",
+   "ss": 14.5,
+   "d": 2.0,
+   "spd": 1.5,
+   "text": "A daybed, two drawers below.",
+   "zoom": [
+    1,
+    1.05
+   ],
+   "pan": [
+    500,
+    700
+   ],
+   "cw9": 1400
+  },
+  {
+   "k": "app",
+   "scene": "x_explode",
+   "d": 3.5,
+   "text": "Explode it. Number every part."
+  },
+  {
+   "k": "ai",
+   "src": "ep06-src/EP06_Veo_A.mp4",
+   "ss": 22.5,
+   "d": 3.0,
+   "spd": 1.5,
+   "text": "Notebooks and pens, on runners.",
+   "zoom": [
+    1,
+    1.04
+   ],
+   "pan": [
+    500,
+    430
+   ],
+   "cw9": 1300
+  },
+  {
+   "k": "app",
+   "scene": "x_xray",
+   "d": 3.5,
+   "text": "See through it. Open it."
+  },
+  {
+   "k": "app",
+   "scene": "x_sheet",
+   "d": 3.5,
+   "text": "The assembly sheet, generated"
+  },
+  {
+   "k": "app",
+   "scene": "x_holes",
+   "d": 2.5,
+   "text": "Every hole mapped"
+  },
+  {
+   "k": "app",
+   "scene": "x_cutlist",
+   "d": 2.0,
+   "text": "202 panel pieces, listed."
+  },
+  {
+   "k": "app",
+   "scene": "x_nest",
+   "d": 3.0,
+   "text": "Cutting plan on every board"
+  },
+  {
+   "k": "app",
+   "scene": "x_compare",
+   "d": 3.5,
+   "text": "Render. 3D. Cut list."
+  },
+  {
+   "k": "end",
+   "d": 4.5
+  }
+ ]
+}

@@ -100,7 +100,12 @@
     basket:   { w: 460, d: 460, h: 420, on: "floor", c: "sand" },
     broom:    { w: 480, d: 110, h: 1800, on: "floor", c: "sand" },
     dryrail:  { w: 860, d: 40, h: 260, on: "floor", c: "bronze" },
-    olive:    { w: 420, d: 260, h: 560, on: "top", c: "cream" }
+    olive:    { w: 420, d: 260, h: 560, on: "top", c: "cream" },
+    /* D-292: biroul din clip. Scaunul pivotant, lampa de birou, tava cu stilou și șina de lumină de pe tavan sunt numai desen; cotele sunt estimări de pe cadre. */
+    swivelchair: { w: 640, d: 620, h: 940, on: "floor", c: "cream" },
+    tasklamp: { w: 420, d: 180, h: 470, on: "top", c: "bronze" },
+    desktray: { w: 340, d: 130, h: 30, on: "top", c: "stone" },
+    lighttrack: { w: 3400, d: 2400, h: 2700, on: "floor", c: "ink" }
   };
   var TYPES = Object.keys(CATALOG);
 
@@ -429,6 +434,38 @@
         C([-510, 2328, 0], [1.8, 1.8, 744], "metal", "main"), C([510, 2328, 0], [1.8, 1.8, 744], "metal", "main"),
         B([0, 1945, 0], [1800, 34, 50], "metal", "main", 6),
         B([0, 1924, 0], [1780, 9, 40], "paper", PAPER)];
+      case "swivelchair": {   /* scaun de birou: cinci raze cu rotile, coloană, șezut rotunjit și cochilie de spătar (spătarul spre -z), tapițerie bouclé */
+        var MT = "#33302c", sw = [];
+        [0, 72, 144, 216, 288].forEach(function (a) {
+          var r = a * Math.PI / 180, ca = Math.cos(r), sa = Math.sin(r);
+          sw.push(B([ca * 150, 72, -sa * 150], [300, 26, 40], "metal", MT, 8, [0, a, 0]));
+          sw.push(S([ca * 292, 32, -sa * 292], [30, 32, 30], "metal", "#1e1c1a"));
+        });
+        sw.push(C([0, 190, 0], [34, 42, 220], "metal", MT), C([0, 330, 0], [22, 22, 90], "metal", "#8d877c"), B([0, 388, 10], [240, 46, 260], "metal", MT, 10));
+        sw.push(B([0, 468, 20], [560, 120, 520], "fab", "main", 58));
+        sw.push(B([0, 700, -218], [520, 440, 100], "fab", "main", 150, [-9, 0, 0]));
+        sw.push(B([-244, 588, -96], [72, 190, 290], "fab", "main", 36, [-4, 0, 0]), B([244, 588, -96], [72, 190, 290], "fab", "main", 36, [-4, 0, 0]));
+        return sw;
+      }
+      case "tasklamp": {   /* lampă de birou: talpă rotundă, tijă verticală, braț scurt și cap cilindric aplecat; cablul merge la o mufă din blat (-x) */
+        var tk = [C([0, 9, 0], [78, 82, 18], "metal", "main"), C([0, 232, 0], [6, 6, 428], "metal", "main"), C([40, 446, 0], [6, 6, 80], "metal", "main", [0, 0, 90])];
+        tk.push(C([104, 418, 0], [34, 34, 130], "metal", "main", [0, 0, 32]), C([136, 367, 0], [27, 27, 6], "paper", PAPER, [0, 0, 32]));
+        tk.push(B([-190, 2, 12], [110, 3, 70], "metal", "#2b2824", 1), B([-106, 5, 8], [130, 5, 5], "metal", "#1e1c1a", 1));
+        return tk;
+      }
+      case "desktray": return [
+        B([0, 8, 0], [340, 16, 130], "stone", "main", 3), B([0, 22, -59], [340, 12, 12], "stone", "main", 2), B([0, 22, 59], [340, 12, 12], "stone", "main", 2),
+        B([-164, 22, 0], [12, 12, 106], "stone", "main", 2), B([164, 22, 0], [12, 12, 106], "stone", "main", 2),
+        C([-14, 22, 6], [6, 6, 150], "metal", "#1e1c1a", [0, 0, 90]), C([76, 22, 6], [6.5, 6.5, 26], "metal", METAL, [0, 0, 90])];
+      /* șina de lumină: cadru negru îngust sub un tavan de 2700 mm, cu două tronsoane luminoase pe latura din spate */
+      case "lighttrack": {
+        var lt = [];
+        [-1200, 1200].forEach(function (z) { lt.push(B([0, 2694, z], [3400, 10, 40], "metal", "main", 1)); });
+        [-1700, 1700].forEach(function (x) { lt.push(B([x, 2694, 0], [40, 10, 2440], "metal", "main", 1)); });
+        [-950, 950].forEach(function (x) { lt.push(B([x, 2687, -1200], [460, 4, 24], "paper", PAPER, 1)); });
+        lt.forEach(function (q) { q.ns = 1; q.na = 1; });
+        return lt;
+      }
       case "blanket": return [
         B([0, 28, 0], [1300, 56, 500], "fab", "main", 18), B([40, 80, 6], [1160, 46, 440], "fab", "acc", 16, [0, 3, 0]),
         B([40, 106, 6], [1100, 4, 380], "fab", "main", 2, [0, 3, 0])];

@@ -90,7 +90,7 @@ module.exports = [
   ambience: "soft room tone, fabric foley",
   notModelled: ["washer, dryer, sink, tap, drying rail, basket, broom and curtain are decor only"] },
 
-{ ep: 6, room: "office", title: "The Home Office", set: 6, spec: "birou-calma",
+{ ep: 6, room: "office", title: "The Home Office", set: 6, spec: "birou-previz",
   hook: { callout: "Desk with built-in drawers.", vo: "Desk with built-in drawers.", target: { lx: 1600, lz: 400, y: 800 } },
   enter: { callout: "Home office · 4.8 × 4.0 m", vo: "The home office: a library with a desk built into it." },
   pan: [{ lx: 450, lz: 0, y: 1400, callout: "Library wall · 5 modules" }, { lx: 1600, lz: 0, y: 1400 }, { lx: 4400, lz: 0, y: 1400 }],
