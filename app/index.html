@@ -9270,6 +9270,24 @@ function doRestore(o){
   state.activeId=state.projects[0]?state.projects[0].id:null;
   persist(); setView("list"); render(); undoToast(t("restored"));
 }
+/* D-294: fișierul unui proiect își poartă materialele proprii (`mats`, în schema catalogului). Fără ele, pe alt dispozitiv fiecare corp ieșea «fără material» și exportul era oprit.
+   La export intră numai materialele adăugate de om pe care proiectul le folosește; la import se adaugă numai cele care lipsesc, un material existent nu se rescrie niciodată. */
+function projMats(p){
+  const add=(state.settings&&state.settings.matAdd)||[]; if(!add.length||!p) return [];
+  const used=new Set(), walk=v=>{ if(typeof v==="string") used.add(v); else if(v&&typeof v==="object") Object.keys(v).forEach(k=>{ if(k!=="svPhotos") walk(v[k]); }); };
+  walk([p.configs,p.worktops,p.pieces]);
+  return add.filter(m=>m&&used.has(m.id)).map(matToCatalog);
+}
+function projMatsIn(list){
+  if(!Array.isArray(list)) return 0;
+  const S=state.settings, clean=[]; S.matAdd=S.matAdd||[];
+  list.slice(0,200).forEach(m0=>{ const m=EBSanitize.scrub(m0); if(!m||typeof m!=="object"||typeof m.id!=="string"||!/^[A-Za-z0-9_-]{1,64}$/.test(m.id)||!(+m.spessore>0&&+m.spessore<=200)||matById(m.id)) return;
+    if(clean.some(x=>x.id===m.id)) return;
+    const x=matFromCatalog(m); x.custom=1; clean.push(x); });
+  if(!clean.length) return 0;
+  S.matAdd=S.matAdd.concat(EBSanitize.settings({matAdd:clean}).matAdd); fillMatSelects();
+  return clean.length;
+}
 function importJson(txt){
   let o=JSON.parse(txt);
   if(o&&o.ebanist_backup&&o.state&&Array.isArray(o.state.projects)){
@@ -9283,7 +9301,7 @@ function importJson(txt){
   }
   if(o&&Array.isArray(o.pieces)&&o.name){
     /* 5.154.0: proiect din afară curățat înainte de state (chei de prototip, cote nenumerice, câmpuri-șir lipsă) */
-    const origN=o.pieces.length;
+    const origN=o.pieces.length, matsIn=o.mats;
     const sr=EBImport.sanitizeProject(o); if(!sr.ok) throw 0;
     o=sr.project;
     if(!gateNewProject()) return;
@@ -9293,6 +9311,7 @@ function importJson(txt){
     const q=clean.value;
     q.id=uid(); q.pieces.forEach(x=>x.id=uid()); delete q.demo;
     svPhRestore(q.svPhotos); delete q.svPhotos;
+    delete q.mats; projMatsIn(matsIn);
     state.projects.unshift(q); state.activeId=q.id;
     try{ EBFunnel.once("first_project"); }catch(e){}
     persist(); setView("list");
@@ -9329,7 +9348,8 @@ $("btnJson").addEventListener("click",()=>{
      in ostaggio il lavoro di qualcuno proprio nel momento in cui qualcosa
      non torna. Nessuno taglia da un backup. */
   /* fără poze: descărcarea e sincronă, calea de scăpare nu așteaptă nimic */
-  const out=phs=>{ download(`${slug(p.name)}.json`,JSON.stringify(phs&&Object.keys(phs).length?{...p,svPhotos:phs}:p,null,2),"application/json"); toast(t("jsonDone")); };
+  const mats=projMats(p);
+  const out=phs=>{ download(`${slug(p.name)}.json`,JSON.stringify({...p,...(phs&&Object.keys(phs).length?{svPhotos:phs}:{}),...(mats.length?{mats}:{})},null,2),"application/json"); toast(t("jsonDone")); };
   if(p.survey&&(p.survey.photos||[]).length) svPhMap([p]).then(out,()=>out(null)); else out(null);
 });
 
