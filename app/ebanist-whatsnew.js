@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.198.0", date: "2026-12-25", t: {
+      en: { title: "Doors next to visible drawers", items: ["A unit with doors on some sections and visible drawers on others is no longer stopped by a false red check. In 3D, sloped doors keep their handles."] },
+      ro: { title: "Uși lângă sertare la vedere", items: ["Un corp cu uși pe unele secțiuni și sertare la vedere pe altele nu mai e oprit de un control roșu fals. În 3D, ușile în pantă își păstrează mânerele."] },
+      it: { title: "Ante accanto ai cassetti a vista", items: ["Un mobile con ante su alcune sezioni e cassetti a vista su altre non viene più fermato da un falso controllo rosso. In 3D le ante inclinate mantengono le maniglie."] },
+      fr: { title: "Portes à côté de tiroirs visibles", items: ["Un meuble avec des portes sur certaines sections et des tiroirs visibles sur d'autres n'est plus bloqué par un faux contrôle rouge. En 3D, les portes en pente gardent leurs poignées."] },
+      de: { title: "Türen neben sichtbaren Schubladen", items: ["Ein Möbel mit Türen in einigen Feldern und sichtbaren Schubladen in anderen wird nicht mehr durch eine falsche rote Prüfung gestoppt. In 3D behalten schräge Türen ihre Griffe."] },
+      pl: { title: "Drzwi obok widocznych szuflad", items: ["Mebel z drzwiami w jednych sekcjach i widocznymi szufladami w innych nie jest już zatrzymywany przez fałszywą czerwoną kontrolę. W 3D skośne drzwi zachowują uchwyty."] },
+      es: { title: "Puertas junto a cajones a la vista", items: ["Un mueble con puertas en unas secciones y cajones a la vista en otras ya no queda bloqueado por un falso control rojo. En 3D, las puertas inclinadas conservan sus tiradores."] }
+    } },
     { v: "5.197.0", date: "2026-12-25", t: {
       en: { title: "The home office joins Calma Materica", items: ["The demo collection now includes the home office from episode 6: walnut library, floating desk and daybed with drawers, with every part on the cut list. Open it from the demo projects."] },
       ro: { title: "Biroul intră în Calma Materica", items: ["Colecția demo are acum și biroul din episodul 6: biblioteca din nuc, biroul suspendat și canapeaua de zi cu sertare, cu toate piesele în distinctă. O deschizi din proiectele demo."] },

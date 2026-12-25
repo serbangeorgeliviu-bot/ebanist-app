@@ -85,3 +85,22 @@ test("FOLD_GAP_LEAF din nucleu = FOLD.gap_leaf din aplicație", () => {
   const vm = require("vm");
   assert.equal(S.FOLD_GAP_LEAF, vm.runInContext("FOLD", S).gap_leaf);
 });
+
+/* D-293 — schița unui client (25.12.2026): două uși și o coloană de trei sertare la vedere. I4 cerea ca ușile singure să acopere
+ * toată lățimea, deci orice corp cu sertare la vedere lângă uși era blocat la export. */
+describe("sertare la vedere lângă uși: exportul nu se blochează", () => {
+  const C = { ...BASE, L: 1800, H: 1600, plinth: 0, tram: 2, shelves: 0, drawers: 3, doors: 2, drawerPos: "vista", secMode: ["empty", "empty", "drawers"] };
+  for (const [nome, o] of [["drept", {}], ["sub pantă 1600 → 600", { topProfile: { axis: "x", h0: 1600, h1: 600 } }],
+    ["sertarele în stânga", { secMode: ["drawers", "empty", "empty"] }],
+    ["două coloane de sertare", { tram: 3, L: 2400, secMode: ["empty", "empty", "drawers", "drawers"] }],
+    ["sertare diferite pe coloană", { tram: 3, L: 2400, secMode: ["empty", "empty", "drawers", "drawers"], secDrawers: [null, null, 2, 4] }],
+    ["lățime care nu se împarte exact", { L: 1777 }], ["o singură ușă", { tram: 1, doors: 1, L: 1100, secMode: ["empty", "drawers"] }]])
+    test(nome, () => assert.deepEqual(verdict({ ...C, ...o }), { inv: [], asr: [] }));
+  test("coloana de sertare între uși rămâne blocată (ușile s-ar suprapune cu ea)", () => {
+    assert.ok(verdict({ ...C, secMode: ["empty", "drawers", "empty"] }).inv.includes("I4"));
+  });
+  test("rostul din core = DRAW_GAP din aplicație", () => {
+    const fs = require("fs"), path = require("path"), rd = f => fs.readFileSync(path.join(__dirname, "../app", f), "utf8");
+    assert.equal(rd("ebanist-core.js").match(/DRAW_GAP_COL = (\d+)/)[1], rd("index.html").match(/const DRAW_GAP=(\d+)/)[1]);
+  });
+});

@@ -1275,7 +1275,7 @@ function setModel(boxes, cfg) {
     let P = R.pieces.get(pk);
     if (P) { bs.forEach((b, i) => { P.meshes[i].userData.ao = aoOf(b); P.meshes[i].userData.tgt = restOf(b); if (b.kind === "w") P.meshes[i].userData.wall = wallInfo(b); }); }
     else {
-      P = pieceGroup(pk);
+      P = pieceGroup(pk); R.hwStale = true;   /* piesă nouă = fără feronerie și găuri, chiar dacă semnătura modelului e aceeași (D-293) */
       bs.forEach(b => { const m = makeMesh(b, cfg); m.userData.pk = pk; m.userData.ao = aoOf(b); P.meshes.push(m); P.g.add(m); if ((b.role || b.rmRole) === "fiamma" && isRectPC(b.pc)) attachFlame(P, m, b); });
     }
     P.boxes = bs; P.role = bs[0].role || null; P.sub = bs[0].sub || null; P.grp = bs[0].grp || null; P.fold = bs[0].fold || null; P.lift = bs[0].lift || null; P.cu = bs[0].cu || null; P.pocket = bs[0].pocket || null;
@@ -3021,14 +3021,14 @@ const GL3D = {
       setRoom(opts.room);
       R.cfg = cfg;
       boxes = setModel(boxes, cfg);
-      const sig = JSON.stringify(boxes.map(b => [b.pk, b.role, Math.round(b.x0), Math.round(b.x1), Math.round(b.y0), Math.round(b.y1), Math.round(b.z0), Math.round(b.z1), keyOf(b, cfg)])) + "|" + cfg.handles + "|" + cfg.shelfType + "|" + JSON.stringify(cfg.hwSel || null) + "|" + (cfg.antiWarp || "") + "|" + (cfg.flute ? "f" + (cfg.fluteW || "") + "/" + (cfg.fluteP || "") : "") + "|" + (cfg.led || "") + (cfg.ledLen || "") + (cfg.ledSw || "") + "|" + hwProdSig() + "|" + [cfg.hooks, cfg.hookY, cfg.fluteBack, cfg.fluteDrawers, cfg.mirrorFrame, cfg.ledAt, cfg.cushionY].join(",") + "|" + JSON.stringify(boxes.map(b => b.cab || b.kb || b.dev ? [b.pk, b.cab || 0, b.kb || 0] : 0).filter(Boolean));
+      const sig = JSON.stringify(boxes.map(b => [b.pk, b.role, Math.round(b.x0), Math.round(b.x1), Math.round(b.y0), Math.round(b.y1), Math.round(b.z0), Math.round(b.z1), keyOf(b, cfg)])) + "|" + cfg.handles + "|" + cfg.shelfType + "|" + JSON.stringify(cfg.hwSel || null) + "|" + (cfg.antiWarp || "") + "|" + (cfg.flute ? "f" + (cfg.fluteW || "") + "/" + (cfg.fluteP || "") : "") + "|" + (cfg.led || "") + (cfg.ledLen || "") + (cfg.ledSw || "") + "|" + hwProdSig() + "|" + [cfg.hooks, cfg.hookY, cfg.fluteBack, cfg.fluteDrawers, cfg.mirrorFrame, cfg.ledAt, cfg.cushionY, cfg.pullLow].join(",") + "|" + boxes.map(b => b.hinge || b.nohandle ? b.pk + (b.hinge || "") + (b.nohandle ? "-" : "") : "").filter(Boolean).join(",") + "|" + JSON.stringify(boxes.map(b => b.cab || b.kb || b.dev ? [b.pk, b.cab || 0, b.kb || 0] : 0).filter(Boolean));
       if (sig !== R.sig) {
-        R.sig = sig;
+        R.sig = sig; R.hwStale = false;
         R.model = computeModel(cfg, boxes, built || { pieces: [] });
         buildHardware(R.model);
         buildDims(R.model);
         if (R.st.sel != null && !R.pieces.has(String(R.st.sel))) { R.st.sel = null; R.st.iso = false; }
-      }
+      } else if (R.hwStale) { R.hwStale = false; if (R.model) buildHardware(R.model); }   /* panourile în pantă și cele curbe se refac la fiecare desenare */
       R.boxes = boxes; R.luxOpen = null;
       setRoomLeds(opts.room ? opts.leds : null);
       setDecor(opts.room ? opts.decor : null, opts.room ? opts.decorSel : null);
@@ -3267,6 +3267,11 @@ const GL3D = {
       step(); stepCamera();
       R.scene.updateMatrixWorld(true);
       if (R.flames) R.flames.forEach(f => { f.grp.userData.u.uT.value = FLAME_T0; });   /* fotografia are flacăra într-un moment fix, același la fiecare randare */
+      /* D-293: un material nou își compilează shaderul abia în primul desen, după onBeforeRender, deci cadrul acela are uniformele implicite
+         (uEbRect = 1 punea benzi gri pe piesele în pantă). O fotografie e un singur cadru: dacă există materiale noi, se desenează o dată în gol. */
+      let fresh = false;
+      R.scene.traverse(o3 => { const m3 = o3.material; if (!fresh && o3.isMesh && m3 && m3.userData && m3.userData.tp && !m3.userData.shader) fresh = true; });
+      if (fresh) renderScene();
       renderScene();
       let img;
       if (R.st.render && o.vignette !== false) {   /* vignetă ușoară, numai în Render: colțurile mai joase cu ~16 % */
