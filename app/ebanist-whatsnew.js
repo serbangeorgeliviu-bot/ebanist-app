@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.200.1", date: "2026-12-25", t: {
+      en: { title: "Full-screen drawing", items: ["The enlarged part drawing now fills the whole screen. In the previous version its lower half was cut off. The part's measurements stay at the top however far you zoom in."] },
+      ro: { title: "Desenul pe tot ecranul", items: ["Desenul mărit al piesei umple acum tot ecranul. În versiunea trecută se tăia în jumătatea de jos. Măsurile piesei rămân scrise sus oricât ai mări."] },
+      it: { title: "Disegno a tutto schermo", items: ["Il disegno ingrandito del pezzo ora occupa tutto lo schermo. Nella versione precedente veniva tagliato nella metà inferiore. Le misure del pezzo restano scritte in alto anche quando ingrandisci molto."] },
+      fr: { title: "Dessin en plein écran", items: ["Le dessin agrandi de la pièce occupe maintenant tout l'écran. Dans la version précédente, il était coupé dans la moitié inférieure. Les dimensions de la pièce restent affichées en haut, même très agrandi."] },
+      de: { title: "Zeichnung im Vollbild", items: ["Die vergrößerte Teilezeichnung füllt jetzt den ganzen Bildschirm. In der vorigen Version war sie in der unteren Hälfte abgeschnitten. Die Maße des Teils bleiben oben stehen, egal wie weit Sie zoomen."] },
+      pl: { title: "Rysunek na pełnym ekranie", items: ["Powiększony rysunek części wypełnia teraz cały ekran. W poprzedniej wersji był ucięty w dolnej połowie. Wymiary części pozostają widoczne u góry przy każdym powiększeniu."] },
+      es: { title: "Dibujo a pantalla completa", items: ["El dibujo ampliado de la pieza ocupa ahora toda la pantalla. En la versión anterior se cortaba en la mitad inferior. Las medidas de la pieza quedan escritas arriba por mucho que amplíes."] }
+    } },
     { v: "5.200.0", date: "2026-12-25", t: {
       en: { title: "See every part", items: ["The exploded view now separates every part: back, base and top come away, and drawers split into front, sides and bottom. Two doors hinged on the same side now both open. Tap the cutting plan or a part drawing to see it full screen, and zoom with the wheel or two fingers."] },
       ro: { title: "Se vede fiecare piesă", items: ["Vederea explodată separă acum toate piesele: spatele, baza și tavanul se desprind, iar sertarele se desfac în front, laterale și fund. Două uși cu balamalele pe aceeași parte se deschid amândouă. Atinge planul de tăiere sau desenul unei piese ca să-l vezi pe tot ecranul și mărește cu rotița sau cu două degete."] },
