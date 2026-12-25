@@ -207,7 +207,44 @@ function ssaoPass() {
   r.setRenderTarget(prev);
   SSAO.U.uAoTex.value = SSAO.rtB.texture; SSAO.U.uAoInv.value.set(1 / sz.x, 1 / sz.y); SSAO.U.uAoOn.value = 1;
 }
+/* D-294: oglinda care reflectă camera (`p.look.mirror="room"`, numai în Render). Scena se desenează o dată în plus, din camera oglindită față de planul celei mai mari oglinzi,
+   iar materialul oglinzii citește imaginea pe ecran (răsturnată pe orizontală). Oglinzile din alt plan păstrează aspectul de dinainte. Fără opțiune = nimic nou desenat. */
+let MIRRT = null, MIRCAM = null, MIRROOM = null; const MIRU = { uMirRes: { value: new THREE.Vector2(1, 1) } };
+const mirrorRoom = () => !!(RSTYLE && R && R.look && R.look.mirror === "room");
+const isMirrorMesh = m => { const k = m.userData.key; if (!k || k[0] === "_") return false; const i = typeof matById === "function" && matById(k); return !!(i && i.tx === "mirror"); };
+function mirrorPass() {
+  if (!mirrorRoom()) return;
+  const list = []; let best = null;
+  for (const P of R.pieces.values()) for (const m of P.meshes) if (m.visible && P.g.visible && (m.material === MIRROOM || m.material === RMIRROR) && isMirrorMesh(m)) {
+    const b = new THREE.Box3().setFromObject(m), s = b.getSize(new THREE.Vector3()), ax = s.x < s.z ? "x" : "z", q = { m, b, ax, a: s.y * Math.max(s.x, s.z) }; list.push(q); if (!best || q.a > best.a) best = q; }
+  if (!best) return;
+  const ax = best.ax, ctr = best.b.getCenter(new THREE.Vector3()), sg = R.camera.position[ax] >= ctr[ax] ? 1 : -1, at = sg > 0 ? best.b.max[ax] : best.b.min[ax];
+  list.forEach(q => { q.m.material = q.ax === ax && Math.abs((sg > 0 ? q.b.max[ax] : q.b.min[ax]) - at) < .002 ? MIRROOM : rMirror(); });
+  const sz = R.renderer.getDrawingBufferSize(new THREE.Vector2());
+  if (!MIRRT || MIRRT.width !== sz.x || MIRRT.height !== sz.y) { if (MIRRT) MIRRT.dispose(); MIRRT = new THREE.WebGLRenderTarget(sz.x, sz.y, { type: THREE.HalfFloatType, samples: 4 }); MIRROOM.map = MIRRT.texture; }
+  MIRU.uMirRes.value.copy(sz);
+  R.camera.updateMatrixWorld();
+  const F = new THREE.Matrix4(), e = F.elements; if (ax === "x") { e[0] = -1; e[12] = 2 * at; } else { e[10] = -1; e[14] = 2 * at; }
+  if (!MIRCAM) { MIRCAM = new THREE.PerspectiveCamera(); MIRCAM.matrixAutoUpdate = false; }
+  MIRCAM.matrix.copy(F).multiply(R.camera.matrixWorld).multiply(new THREE.Matrix4().makeScale(-1, 1, 1)); MIRCAM.updateMatrixWorld(true);
+  /* planul din față al camerei virtuale = planul oglinzii (proiecție oblică): peretele din spatele oglinzii nu intră în imagine */
+  const n = new THREE.Vector3(); n[ax] = sg; const p0 = ctr.clone(); p0[ax] = at + sg * .002;
+  const pl = new THREE.Plane().setFromNormalAndCoplanarPoint(n, p0).applyMatrix4(MIRCAM.matrixWorldInverse), c = new THREE.Vector4(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant), M = MIRCAM.projectionMatrix.copy(R.camera.projectionMatrix), pe = M.elements;
+  const q = new THREE.Vector4((Math.sign(c.x) + pe[8]) / pe[0], (Math.sign(c.y) + pe[9]) / pe[5], -1, (1 + pe[10]) / pe[14]); c.multiplyScalar(2 / c.dot(q));
+  pe[2] = c.x; pe[6] = c.y; pe[10] = c.z + 1; pe[14] = c.w; MIRCAM.projectionMatrixInverse.copy(M).invert();
+  const ao = SSAO.U.uAoOn.value, prev = R.renderer.getRenderTarget(); SSAO.U.uAoOn.value = 0; list.forEach(x => { x.m.visible = false; });
+  try { R.renderer.setRenderTarget(MIRRT); R.renderer.clear(); R.renderer.render(R.scene, MIRCAM); } finally { R.renderer.setRenderTarget(prev); list.forEach(x => { x.m.visible = true; }); SSAO.U.uAoOn.value = ao; }
+}
+function rMirrorRoom() {
+  if (!MIRROOM) {
+    MIRROOM = new THREE.MeshBasicMaterial({ color: 0xf0eee8, map: mirrorTexture() });
+    MIRROOM.onBeforeCompile = sh => { sh.uniforms.uMirRes = MIRU.uMirRes; sh.fragmentShader = "uniform vec2 uMirRes;\n" + sh.fragmentShader.replace("#include <map_fragment>", "vec2 mUv = gl_FragCoord.xy / uMirRes; diffuseColor.rgb *= texture2D(map, vec2(1.0 - mUv.x, mUv.y)).rgb;"); };
+    MIRROOM.customProgramCacheKey = () => "eb-mirror";
+  }
+  return MIRROOM;
+}
 function renderScene() {
+  mirrorPass();
   if (SSAO.enabled) {
     try { ssaoPass(); }
     catch (e) { console.warn("SSAO oprit:", e); SSAO.enabled = false; SSAO.U.uAoOn.value = 0; R.renderer.setRenderTarget(null); }
@@ -489,7 +526,7 @@ function materialBase(key) {
    Texturile vin din ebanist-render.js (pur, procedural, fără fișiere): parchet în spic, travertin cu vene, tencuială. Se generează o dată, la prima pornire,
    la 768 px (512 pe dispozitive „lite”). Materialele „Render” sunt alte materiale pentru aceleași chei; se aleg numai când R.st.render e pornit. */
 const ER = () => window.EBRender || null;
-const RTEX = { size: 0, vein: 1, floor: null, trav: null, plaster: null, floor_straight: null, floor_tile: null, floor_concrete: null, floor_carpet: null };
+const RTEX = { size: 0, vein: 1, floor: null, trav: null, plaster: null, floor_straight: null, floor_tile: null, floor_checker: null, floor_concrete: null, floor_carpet: null };
 function rProfile() {
   const E = ER(); if (!E) return "off";
   let gl2 = true; try { gl2 = !!(R && R.renderer && R.renderer.capabilities && R.renderer.capabilities.isWebGL2); } catch (e) {}
@@ -507,9 +544,9 @@ const cine = () => !!(ER() && R && R.look && R.look.grade === "cine");
 const lightNow = () => cine() ? ER().LIGHT_CINE : ER().LIGHT;
 function rTex(kind) {
   const E = ER(), n = E.texSize(R.rprof || rProfile());
-  if (RTEX.size !== n) { ["floor", "trav", "plaster", "floor_straight", "floor_tile", "floor_concrete", "floor_carpet"].forEach(k => { if (RTEX[k]) RTEX[k].dispose(); RTEX[k] = null; }); RTEX.size = n; for (const k of [...MAT_CACHE.keys()]) if (String(k).startsWith("R|")) { MAT_CACHE.delete(k); } }
+  if (RTEX.size !== n) { ["floor", "trav", "plaster", "floor_straight", "floor_tile", "floor_checker", "floor_concrete", "floor_carpet"].forEach(k => { if (RTEX[k]) RTEX[k].dispose(); RTEX[k] = null; }); RTEX.size = n; for (const k of [...MAT_CACHE.keys()]) if (String(k).startsWith("R|")) { MAT_CACHE.delete(k); } }
   if (!RTEX[kind]) {
-    const mk = { floor: () => E.floorHerringbone(n), trav: () => E.travertine(Math.min(n, 512), undefined, { vein: veinNow(), bold: cine() ? E.CINE.veinBold : 1 }), plaster: () => E.plaster(Math.min(n, 512)), floor_straight: () => E.floorStraight(n), floor_tile: () => E.floorTile(Math.min(n, 512)),
+    const mk = { floor: () => E.floorHerringbone(n), trav: () => E.travertine(Math.min(n, 512), undefined, { vein: veinNow(), bold: cine() ? E.CINE.veinBold : 1 }), plaster: () => E.plaster(Math.min(n, 512)), floor_straight: () => E.floorStraight(n), floor_tile: () => E.floorTile(Math.min(n, 512)), floor_checker: () => E.floorChecker(Math.min(n, 512)),
       floor_concrete: () => E.floorConcrete(Math.min(n, 512)), floor_carpet: () => E.floorCarpet(Math.min(n, 512)) }[kind];
     const T = mk(); if (kind === "trav") RTEX.vein = veinNow(); RTEX[kind] = dataTex(T, kind !== "plaster"); RTEX[kind].userData.mm = T.tileMm || 1000;
   }
@@ -545,7 +582,7 @@ function renderMaterial(key) {
   }
   if (key[0] === "_") return null;
   const info = (typeof matById === "function" && matById(key)) || null;
-  if (info && info.tx === "mirror") return rMirror();
+  if (info && info.tx === "mirror") return mirrorRoom() ? rMirrorRoom() : rMirror();
   const cls = E.classify(info);
   if (!cls) return null;
   if (cls === "travertine") {
@@ -604,7 +641,7 @@ function floorMat(room) {
     const lk = R && R.look, ft = lk && E.FLOOR_LOOK[lk.floor] ? lk.floor : "herring", FL = E.FLOOR_LOOK[ft];
     if (ft !== "herring" || (lk && lk.floorTone)) {   /* D-269: podea aleasă din ambient (p.look); fără alegere rămâne spicul de dinainte */
       const t = rTex(ft === "herring" ? "floor" : "floor_" + ft).clone(); t.needsUpdate = true; const rp = 1000 / (t.userData.mm || 1000);
-      t.repeat.set(rp, rp); t.center.set(0, 0); t.rotation = ft === "herring" ? Math.PI / 4 : 0;
+      t.repeat.set(rp, rp); t.center.set(0, 0); t.rotation = ft === "herring" || ft === "checker" ? Math.PI / 4 : 0;
       const col = lk && lk.floorTone ? parseInt(lk.floorTone.slice(1), 16) : FL.color;
       return withAO(new THREE.MeshPhysicalMaterial({ map: t, color: col, roughness: FL.rough, metalness: 0, clearcoat: FL.clear, clearcoatRoughness: .3, envMapIntensity: 1 }));
     }
@@ -815,9 +852,10 @@ function attachFlame(P, m, b) {
 
 /* ===== ambient (p.look) și decor (p.decor), D-269: numai desen, nimic din ele nu intră în piese, distinctă sau geometria corpurilor ===== */
 function setLook(look) {
-  const sig = look ? JSON.stringify([look.floor, look.floorTone, look.wall, look.ceil, look.light, look.led, look.win, look.vein, look.flame, look.grade]) : "";
+  const sig = look ? JSON.stringify([look.floor, look.floorTone, look.wall, look.ceil, look.light, look.led, look.win, look.vein, look.flame, look.grade, look.mirror]) : "";
   if (R.lookSig === sig) return;
-  R.look = look || null; R.lookSig = sig;
+  const mir0 = !!(R.look && R.look.mirror === "room"); R.look = look || null; R.lookSig = sig;
+  if (RSTYLE && mir0 !== mirrorRoom()) { for (const k of [...MAT_CACHE.keys()]) if (String(k).startsWith("R|") && typeof matById === "function" && (matById(String(k).slice(2)) || {}).tx === "mirror") MAT_CACHE.delete(k); reapplyMaterials(true); }
   const regraded = RSTYLE && ER() && syncGrade();
   if (RSTYLE && ER() && (veinNow() !== RTEX.vein || regraded)) {   /* D-272: intensitatea vinaturii schimbă textura travertinului: se face din nou, materialele se aleg din nou */
     if (RTEX.trav) { RTEX.trav.dispose(); RTEX.trav = null; }
@@ -939,10 +977,13 @@ function setDecor(list, sel) {
   if (R.decorSig === sig) return; R.decorSig = sig;
   clearDecor(); R.need = true;
   if (!sig) return;
-  const grp = new THREE.Group(), pick = new Set(sel || []);
+  const grp = new THREE.Group(), pick = new Set(sel || []); R.scN = 0;
   list.forEach(it => {
     const g = new THREE.Group(); g.userData.decorId = it.id;
     mergeDecor(D.worldPrims(it)).forEach(mesh => g.add(mesh));
+    if (it.t === "sconce" && RSTYLE && (R.scN = (R.scN || 0) + 1) <= 4) {   /* D-294: aplica luminează peretele în stilul Render (cel mult 4) */
+      const k = (it.s || 1), a = (it.r || 0) * Math.PI / 180, pl = new THREE.PointLight(0xffc98a, .55, 2.4, 2); pl.position.set((it.x + 40 * Math.sin(a)) * MM, (it.y + 1772 * k) * MM, (it.z + 40 * Math.cos(a)) * MM); pl.castShadow = false; g.add(pl);
+    }
     grp.add(g);
     if (pick.has(it.id)) {   /* conturul obiectului selectat: cutie de gabarit, muchii ambre */
       g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(g), sz = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3());
@@ -983,6 +1024,7 @@ function keyOf(b, cfg) {
   if (rl0 === "quaderno") return "__anthracite";   // D-292: caiete și stilouri în sertarul biroului (numai desen)
   if (rl0 === "penna") return "__tv";
   if (rl0 === "penna_oro") return "__brass";
+  if (rl0 === "bugna" && b.matId) return b.matId;   // D-294: câmpul bombat are materialul panoului ușii
   if ((rl0 === "penar" || rl0 === "montante") && b.matId) return b.matId;   // D-292: penarul și montanții au materialul fronturilor
   if (rl0 === "organizator" || b.dk) return "__anthracite";   // D-290: organizatorul de sertar și cutia antracit
   if (b.kind === "m" || b.role === "cassetto_metallo") return "__metal";
@@ -1233,18 +1275,34 @@ function carcassAO(boxes) {
    sticla (piesă fixă) bloca deschiderea ușii. Numai la desen: placa devine patru fâșii (ramă) cu aceeași piesă (pk, rol, balama), prima fiind traversa de jos, pe
    toată lățimea, ca pivotul să rămână cel al ușii; sticla primește `glassOf` = placa ușii și urmează ușa la deschidere (setTargets). Distinta, ops și
    documentele nu se ating (cutiile din buildModule rămân cele de dinainte). Uși rotite în cameră (pc neortogonal) rămân plăci. */
+/* rama frezată (D-294): numai la desen, placa devine spatele întreg + patru margini + câmpul din mijloc; între ele rămâne șanțul. `fr.n` = normala frontului în plan (corp: +z) */
+function frameGroove(b) {
+  const f = b.fr, n = f.n || [0, 1], ax = Math.abs(n[0]) > Math.abs(n[1]) ? "x" : "z", u = ax === "x" ? "z" : "x", s = (ax === "x" ? n[0] : n[1]) >= 0 ? 1 : -1;
+  const U0 = b[u + "0"], U1 = b[u + "1"], Y0 = b.y0, Y1 = b.y1, T0 = b[ax + "0"], T1 = b[ax + "1"], k = f.w + f.g;
+  const mk = (u0, u1, y0, y1, top) => { const o = Object.assign({}, b, { y0, y1 }); delete o.fr; o[u + "0"] = u0; o[u + "1"] = u1;
+    if (s > 0) { o[ax + "0"] = top ? T1 - f.d : T0; o[ax + "1"] = top ? T1 : T1 - f.d; } else { o[ax + "0"] = top ? T0 : T0 + f.d; o[ax + "1"] = top ? T0 + f.d : T1; }
+    if (b.pc) o.pc = [[o.x0, o.z0], [o.x1, o.z0], [o.x1, o.z1], [o.x0, o.z1]]; return o; };
+  return [mk(U0, U1, Y0, Y1, false), mk(U0, U1, Y0, Y0 + f.w, true), mk(U0, U1, Y1 - f.w, Y1, true), mk(U0, U0 + f.w, Y0 + f.w, Y1 - f.w, true), mk(U1 - f.w, U1, Y0 + f.w, Y1 - f.w, true), mk(U0 + k, U1 - k, Y0 + k, Y1 - k, true)];
+}
 function expandGlassFrames(boxes) {
   /* în cameră cutiile nu mai au `role`/`sub`, ci `rmRole`; ușa e un front fără `sub` (D-271): același desen ramă + sticlă și acolo */
   const rl = q => q.role || q.rmRole;
   const glass = boxes.filter(b => (b.kind === "g" && rl(b) === "vetro" || rl(b) === "pannello_anta") && isRectPC(b.pc));
-  if (!glass.length) return boxes;
+  const framed = q => q.fr && isRectPC(q.pc) && !q.vp && !q.prism3;   /* D-294: frontul de sertar cu ramă frezată */
+  if (!glass.length && !boxes.some(framed)) return boxes;
   const out = [], inside = (g, b) => g.x0 >= b.x0 - 1 && g.x1 <= b.x1 + 1 && g.y0 >= b.y0 - 1 && g.y1 <= b.y1 + 1 && g.z0 >= b.z0 - 1 && g.z1 <= b.z1 + 1 && g.rmMod === b.rmMod;
   const used = new Set();
   boxes.forEach(b => {
+    if (framed(b)) { frameGroove(b).forEach(q => out.push(q)); return; }
     if (b.kind === "f" && (b.sub === "door" || (!b.sub && b.rmRole === "frontale")) && isRectPC(b.pc) && !b.frameOf) {
+      boxes.forEach(g => { if (rl(g) === "bugna" && inside(g, b)) used.add(g); });   /* câmpul bombat urmează ușa la deschidere */
       const gs = glass.filter(g => inside(g, b));
       if (gs.length === 1) {
         const g = gs[0]; used.add(g);
+        if (b.z1 - b.z0 > b.x1 - b.x0) {   /* ușă pe un perete lateral al camerei: lățimea ei e pe z (D-294) */
+          const mz = (z0, z1, y0, y1) => Object.assign({}, b, { z0, z1, y0, y1, frameOf: true }, b.pc ? { pc: [[b.x0, z0], [b.x1, z0], [b.x1, z1], [b.x0, z1]] } : {});
+          out.push(mz(b.z0, b.z1, b.y0, g.y0), mz(b.z0, b.z1, g.y1, b.y1), mz(b.z0, g.z0, g.y0, g.y1), mz(g.z1, b.z1, g.y0, g.y1)); return;
+        }
         const mk = (x0, x1, y0, y1) => { const o = Object.assign({}, b, { x0, x1, y0, y1, frameOf: true }); delete o.pc; if (b.pc) o.pc = [[x0, b.z0], [x1, b.z0], [x1, b.z1], [x0, b.z1]]; return o; };
         out.push(mk(b.x0, b.x1, b.y0, g.y0), mk(b.x0, b.x1, g.y1, b.y1), mk(b.x0, g.x0, g.y0, g.y1), mk(g.x1, b.x1, g.y0, g.y1));
         return;

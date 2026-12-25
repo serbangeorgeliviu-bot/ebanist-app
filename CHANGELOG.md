@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.199.0 — 25 decembrie 2026
+
+**Fronturi clasice (D-294).** Ușa cu ramă poate avea panou bombat (rând «Bugna riportata anta», cu cote), iar sertarele la vedere o ramă frezată (rând de lucrare «Fresatura telaio cassetto»). Butoanele rotunde se desenează și în camera 3D, iar panoul ușii cu ramă se deschide odată cu ușa; ușile cu ramă de pe pereții laterali își arată corect rama. Decor nou: pardoseală în șah și douăsprezece obiecte clasice (aplice, hortensii, rame foto, felinar, sfeșnice, coroniță, plantă curgătoare, lavandă, tablou, cărți deschise la culoare, masă rustică, scaun cu spătar în X), numai desen; în Ambient, «Oglinzi care reflectă camera» (stilul Render). Reparat: o placă verticală de sub fronturi (mască de soclu) nu mai e semnalată ca ciocnire; LED-ul de sub rafturile unui corp lat nu mai oprește exportul. Un proiect fără aceste opțiuni iese cu aceeași distinctă.
+
 ## 5.198.0 — 25 decembrie 2026
 
 **Uși lângă sertare la vedere, fără control roșu fals (D-293).** Un corp cu uși pe unele secțiuni și sertare la vedere pe altele era oprit la export, deși cotele erau bune: controlul cerea ca ușile singure să acopere toată lățimea. Acum numără și coloana de sertare. Distinta nu se schimbă. În 3D, ușile în pantă și cele curbe își păstrează mânerele, mânerul se mută imediat când schimbi partea balamalelor, iar imaginile corpurilor în pantă nu mai au benzi gri.

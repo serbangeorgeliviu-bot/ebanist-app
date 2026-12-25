@@ -1164,7 +1164,8 @@ function generate1(input) {
     for (var i = 0; i < pcs.length; i++) if (pcs[i].grp === g && pcs[i].role === "cassetto_frontale") { fr = pcs[i]; break; }
     if (fr && hingeSel === "maniglia" && fr.sub === "drawer") {
       var hmS = handleOf(cfg, "drawer"), lenS = handleLen(hmS);
-      var yc = fr.ext[1] > 250 ? fr.max[1] - H.handle.from_top : (fr.min[1] + fr.max[1]) / 2;
+      var yc = fr.ext[1] > 250 && !(cfg.drwFrame > 0) ? fr.max[1] - H.handle.from_top : (fr.min[1] + fr.max[1]) / 2;
+      /* D-294: pe un front cu ramă frezată mânerul stă în mijlocul câmpului, nu pe ramă */
       if (hmS.t === "edge" || hmS.t === "edgeRec") yc = fr.max[1];
       placeHandle(out, fr, hmS, { vertical: false, x: (fr.min[0] + fr.max[0]) / 2, y: yc });
     }

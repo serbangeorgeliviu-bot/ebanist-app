@@ -3284,6 +3284,19 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       roomOpen = keepO; p.pieces = keepP; p.configs = keepC; p.layout = keepL; p.survey = keepS;
       return { none, hit, closed }; } catch (e) { return { err: String(e) }; } });
     ok("Camera 3D, «Ante aperte»: o ușă deschisă care lovește alt corp e semnalată; închis, sau fără lovitură, nu", !hitRes.err && hitRes.none.length === 0 && hitRes.hit.length >= 1 && hitRes.hit.some(h => h.hit === "HtC" || h.door === "HtC") && hitRes.closed.length === 0, JSON.stringify(hitRes).slice(0, 400));
+    /* D-294: stil clasic — panoul și câmpul bombat stau în ușa lor și când e deschisă */
+    const cls = await pg.evaluate(() => { try {
+      const p = proj(), keepP = p.pieces, keepC = p.configs, keepL = p.layout, keepS = p.survey, keepO = roomOpen;
+      p.pieces = []; p.configs = {}; p.layout = {};
+      p.survey = { walls: [{ id: "w1", len: 3000, angle: 90, bow: null }, { id: "w2", len: 2400, angle: 90, bow: null }, { id: "w3", len: 3000, angle: 90, bow: null }, { id: "w4", len: 2400, angle: 90, bow: null }], heights: [2500, 2500, 2500], obstacles: [] };
+      generateInto(p, { ...PRESETS.base, name: "Cl1", L: 900, H: 870, P: 450, plinth: 100, doors: 2, drawers: 0, front: "shaker", frameW: 65, panelRaise: 1, hang: 0 });
+      layout()["Cl1"] = { wall: "w1", from: 600, off: 0, lift: 0, rot: 0 };
+      const inDoor = () => { const b = roomBoxes().filter(q => q.rmMod === "Cl1"), d = b.filter(q => q.rmRole === "frontale"), f = b.filter(q => q.rmRole === "bugna" || q.rmRole === "pannello_anta");
+        return { d: d.length, f: f.length, ok: f.every(g => d.some(q => g.x0 >= q.x0 - 1 && g.x1 <= q.x1 + 1 && g.z0 >= q.z0 - 1 && g.z1 <= q.z1 + 1)) }; };
+      roomOpen = 0; const shut = inDoor(); roomOpen = 1; const open = inDoor();
+      roomOpen = keepO; p.pieces = keepP; p.configs = keepC; p.layout = keepL; p.survey = keepS;
+      return { shut, open }; } catch (e) { return { err: String(e) }; } });
+    ok("Stil clasic: panoul și câmpul bombat stau în ușa lor, închisă și deschisă", !cls.err && cls.shut.d === 2 && cls.shut.f >= 8 && cls.shut.ok && cls.open.d === 2 && cls.open.f === cls.shut.f && cls.open.ok, JSON.stringify(cls));
     ok("U.16: nume traduse in toate limbile", await pg.evaluate(() => { const L = ["ro", "en", "fr", "de", "pl", "es"], keep = state.lang;
       const k = L.every(l => { state.lang = l; return elName("Anta basculante") !== "Anta basculante" && t("fLift") !== "fLift" && t("wLiftRange") !== "wLiftRange" && t("opsLiftNoDrill") !== "opsLiftNoDrill"; }); state.lang = keep; return k; }));
     await pg.evaluate(() => { closeSheets(); setView("build"); document.getElementById("grpFr").open = true; buildCfg = { ...PRESETS.pensile, name: "Lf1", L: 900, H: 600, P: 330, doors: 1, drawers: 0, hang: 0, lift: "het_la_hk" }; syncBuildForm(); renderSecChips(); drawPreview(); });

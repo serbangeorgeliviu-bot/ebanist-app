@@ -120,7 +120,7 @@
   function lookTab() {
     var lk = look() || D.defaultLook(), sh = X.shelf ? X.shelf() : { n: 0, on: 0 }, h = "";
     h += '<p class="dc-sub">' + X.esc(T("lkIntro")) + "</p>";
-    h += '<div class="dc-row"><button type="button" class="chip sm' + (X.renderOn() ? " on" : "") + '" data-lkrender="1" aria-pressed="' + (X.renderOn() ? "true" : "false") + '">' + X.esc(T("lkRender")) + '</button><button type="button" class="chip sm' + (lk.grade === "cine" ? " on" : "") + '" data-lkcine="1" aria-pressed="' + (lk.grade === "cine" ? "true" : "false") + '">' + X.esc(T("lkCine")) + "</button></div>";
+    h += '<div class="dc-row"><button type="button" class="chip sm' + (X.renderOn() ? " on" : "") + '" data-lkrender="1" aria-pressed="' + (X.renderOn() ? "true" : "false") + '">' + X.esc(T("lkRender")) + '</button><button type="button" class="chip sm' + (lk.grade === "cine" ? " on" : "") + '" data-lkcine="1" aria-pressed="' + (lk.grade === "cine" ? "true" : "false") + '">' + X.esc(T("lkCine")) + '</button><button type="button" class="chip sm' + (lk.mirror === "room" ? " on" : "") + '" data-lkmirror="1" aria-pressed="' + (lk.mirror === "room" ? "true" : "false") + '">' + X.esc(T("lkMirror")) + "</button></div>";
     if (lk.grade === "cine") h += '<p class="dc-sub">' + X.esc(T("lkCineHint")) + "</p>";
     h += '<p class="dc-sub">' + X.esc(X.renderOn() ? T("lkRenderHint") : T("lkNeedRender")) + "</p>";
     h += "<h4>" + X.esc(T("lkPresets")) + '</h4><div class="dc-grid">' + D.PRESET_IDS.map(function (id) { return '<button type="button" data-preset="' + id + '" class="' + (lk.preset === id ? "on" : "") + '">' + X.esc(T("lkP_" + id)) + "</button>"; }).join("") + "</div>";
@@ -179,6 +179,7 @@
     if (d.do === "undo") { if (!hist) return; var prev = hist.undo(); if (!prev) return; var p = P(); if (prev.length) p.decor = prev; else delete p.decor;
       sel = sel.filter(function (id) { return prev.some(function (it) { return it.id === id; }); }); X.persist(); X.glDecor(prev, sel); paint(); return; }
     if (b.hasAttribute("data-lkrender")) { X.setRender(!X.renderOn()); paint(); return; }
+    if (b.hasAttribute("data-lkmirror")) { commitLook({ mirror: (look() || {}).mirror === "room" ? null : "room" }, true); return; }
     if (b.hasAttribute("data-lkcine")) { commitLook({ grade: (look() || {}).grade === "cine" ? null : "cine" }, true); return; }
     if (d.preset) { var p2 = P(); p2.look = D.applyPreset(p2.look || D.defaultLook(), d.preset); X.persist(); X.glLook(p2.look); paint(); return; }
     if (d.floor) { commitLook({ floor: d.floor }); return; }

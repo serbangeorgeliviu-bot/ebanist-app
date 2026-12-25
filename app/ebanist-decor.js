@@ -105,7 +105,20 @@
     swivelchair: { w: 640, d: 620, h: 940, on: "floor", c: "cream" },
     tasklamp: { w: 420, d: 180, h: 470, on: "top", c: "bronze" },
     desktray: { w: 340, d: 130, h: 30, on: "top", c: "stone" },
-    lighttrack: { w: 3400, d: 2400, h: 2700, on: "floor", c: "ink" }
+    lighttrack: { w: 3400, d: 2400, h: 2700, on: "floor", c: "ink" },
+    /* D-294: decor clasic, după imaginea unei cliente; numai desen, cote estimate */
+    sconce:   { w: 180, d: 200, h: 1850, on: "floor", c: "stone" },
+    hydrangea: { w: 380, d: 380, h: 430, on: "top", c: "cream" },
+    photoframe: { w: 170, d: 110, h: 230, on: "shelf", c: "cream" },
+    lantern:  { w: 200, d: 200, h: 590, on: "top", c: "stone" },
+    candlesticks: { w: 230, d: 130, h: 370, on: "top", c: "cream" },
+    wreath:   { w: 260, d: 60, h: 260, on: "shelf", c: "olive" },
+    trailplant: { w: 260, d: 260, h: 230, on: "shelf", c: "cream" },
+    lavender: { w: 190, d: 190, h: 290, on: "shelf", c: "stone" },
+    wallart:  { w: 1100, d: 40, h: 2010, on: "floor", c: "cream" },
+    farmtable: { w: 1760, d: 900, h: 760, on: "floor", c: "walnut" },
+    crosschair: { w: 460, d: 540, h: 905, on: "floor", c: "walnut" },
+    lightbooks: { w: 300, d: 200, h: 255, on: "shelf", c: "white" }
   };
   var TYPES = Object.keys(CATALOG);
 
@@ -252,6 +265,103 @@
         dr.forEach(function (q) { q.ns = 1; q.na = 1; });
         return dr;
       }
+      /* D-294: decor clasic (Provence). Forme desenate din primitive; cotele sunt estimări de pe imagine, nu de catalog. */
+      case "sconce": {   /* aplică: ancora e la pardoseală, abajurul la ~1750 mm; z = −100 e peretele */
+        var sc = [S([0, 1640, -94], [32, 52, 8], "metal", "main"), C([0, 1622, -56], [6, 6, 80], "metal", "main", [90, 0, 0]), S([0, 1622, -14], [11, 11, 11], "metal", "main"),
+          C([0, 1650, -14], [6, 6, 56], "metal", "main"), C([0, 1682, -14], [20, 14, 10], "metal", "main"), C([0, 1715, -14], [9, 9, 60], "cer", "#f4efe2"),
+          C([0, 1772, -14], [54, 88, 138], "paper", "#f0d3a0")];
+        for (var s1 = 0; s1 < 9; s1++) { var sa1 = Math.PI * s1 / 8; sc.push(S([0, 1604 - 30 * Math.sin(sa1), -88 + 74 * s1 / 8], [6, 6, 7], "metal", "main")); }
+        sc.forEach(function (q) { q.na = 1; }); return sc;
+      }
+      case "hydrangea": {   /* hortensii crem într-un vas rotund: cinci capete din flori mici, frunze late dedesubt */
+        var hy = [S([0, 78, 0], [98, 78, 98], "cer", "main"), C([0, 152, 0], [58, 66, 22], "cer", "main"), C([0, 4, 0], [56, 56, 8], "cer", "main")];
+        [[0, 330, 10, 92], [-104, 268, 22, 82], [102, 276, 14, 84], [-40, 262, 96, 78], [62, 256, 88, 74], [-30, 290, -84, 80], [56, 300, -76, 78]].forEach(function (h, hi) {
+          hy.push(S([h[0], h[1], h[2]], [h[3] * 0.86, h[3] * 0.76, h[3] * 0.86], "leaf", hi % 3 === 1 ? "#dfe3bd" : "#e9e6cc"));
+          for (var f1 = 0; f1 < 46; f1++) {
+            var ph = Math.acos(1 - 2 * (f1 + 0.5) / 46), th1 = f1 * 2.39996, rr = h[3] * 0.93, sp1 = 13 + (f1 % 3) * 2;
+            hy.push(S([h[0] + rr * Math.sin(ph) * Math.cos(th1), h[1] + rr * 0.86 * Math.cos(ph), h[2] + rr * Math.sin(ph) * Math.sin(th1)], [sp1, sp1 * 0.7, sp1], "leaf", ["#f4f0dc", "#eef0d2", "#e2e8bf"][f1 % 3]));
+          }
+        });
+        for (var lf1 = 0; lf1 < 14; lf1++) leafAt(hy, 0, 168, 0, 175, 74, lf1 * 137.5, 72 + (lf1 % 3) * 12, lf1 % 2 ? "#4f6238" : LEAF, 3);
+        return hy;
+      }
+      case "photoframe": {   /* ramă foto cu paspartu, ușor înclinată pe spate */
+        var fx = [-10, 0, 0], tz = 10 * Math.PI / 180;
+        var pf = function (y, z, d, m, c, rd) { return B([0, 116 + (y * Math.cos(tz) + z * Math.sin(tz)), z * Math.cos(tz) - y * Math.sin(tz)], d, m, c, rd, fx); };
+        var fo = [pf(0, 0, [170, 220, 14], "wood", "main", 3), pf(0, 8, [146, 196, 3], "paper", "#fbf8f0"), pf(4, 10, [92, 126, 2], "paper", "#8f8a80"),
+          pf(26, 11.5, [30, 36, 1.5], "paper", "#cfc8ba", 1), pf(-22, 11.5, [58, 56, 1.5], "paper", "#5b574f", 1), pf(99, 8, [170, 9, 5], "wood", "main", 2), pf(-99, 8, [170, 9, 5], "wood", "main", 2)];
+        fo.push(B([0, 60, -42], [36, 120, 4], "wood", "#8a7a62", 0, [16, 0, 0])); return fo;
+      }
+      case "lantern": {   /* felinar cu patru stâlpi, geamuri, lumânare și acoperiș piramidal */
+        var ln = [B([0, 10, 0], [200, 20, 200], "metal", "main", 3), B([0, 26, 0], [180, 12, 180], "metal", "main", 2), B([0, 372, 0], [196, 14, 196], "metal", "main", 2)];
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { ln.push(B([q[0] * 82, 199, q[1] * 82], [12, 334, 12], "metal", "main", 1)); });
+        [[0, 1], [0, -1], [1, 0], [-1, 0]].forEach(function (q) {
+          ln.push(B([q[0] * 82, 199, q[1] * 82], q[0] ? [2, 332, 152] : [152, 332, 2], "glass", "#ffffff"));
+          ln.push(B([q[0] * 84, 199, q[1] * 84], q[0] ? [4, 334, 6] : [6, 334, 4], "metal", "main"));
+          ln.push(B([q[0] * 84, 285, q[1] * 84], q[0] ? [4, 6, 152] : [152, 6, 4], "metal", "main"));
+        });
+        for (var rf = 0; rf < 7; rf++) ln.push(B([0, 386 + rf * 13, 0], [190 - rf * 21, 14, 190 - rf * 21], "metal", "main", 2));
+        ln.push(B([0, 490, 0], [44, 34, 44], "metal", "main", 3), B([0, 512, 0], [58, 10, 58], "metal", "main", 2), S([0, 526, 0], [9, 12, 9], "metal", "main"));
+        for (var rg = 0; rg < 12; rg++) { var ra = rg * Math.PI / 6; ln.push(S([24 * Math.cos(ra), 560 + 24 * Math.sin(ra), 0], [5, 5, 4], "metal", "main")); }
+        ln.push(C([0, 97, 0], [36, 36, 130], "paper", "#f6ecd3"), S([0, 178, 0], [7, 17, 7], "paper", "#ffc163")); return ln;
+      }
+      case "candlesticks": {   /* două sfeșnice strunjite, înălțimi diferite, cu lumânări */
+        var cs = [];
+        [[-62, 0, 190], [62, 18, 250]].forEach(function (q) {
+          var x = q[0], z = q[1], h = q[2];
+          cs.push(C([x, 8, z], [44, 50, 16], "wood", "main"), C([x, 24, z], [24, 38, 18], "wood", "main"), S([x, 52, z], [22, 22, 22], "wood", "main"), C([x, h / 2 + 20, z], [11, 16, h - 60], "wood", "main"),
+            S([x, h - 40, z], [20, 16, 20], "wood", "main"), C([x, h - 14, z], [38, 22, 18], "wood", "main"), C([x, h + 45, z], [27, 27, 100], "paper", "#f7f0dc"), S([x, h + 106, z], [5, 13, 5], "paper", "#ffc163"));
+        }); return cs;
+      }
+      case "wreath": {   /* coroniță de crenguțe, rezemată de spate */
+        var wr = [];
+        for (var w1 = 0; w1 < 40; w1++) {
+          var wa = w1 * 9 * Math.PI / 180, wx = 104 * Math.cos(wa), wy = 128 + 104 * Math.sin(wa);
+          wr.push(S([wx, wy, 0], [15, 15, 13], "wood", w1 % 2 ? "#6f6650" : "#59543f"));
+          for (var w2 = 0; w2 < 3; w2++) { var wt = w1 * 47 + w2 * 120, wl = 46 + (w1 % 3) * 6, wc = Math.cos(wa) * (w2 === 1 ? -0.5 : 0.8);
+            wr.push(Lf([wx + 13 * wc, wy + 13 * Math.sin(wa) * (w2 === 1 ? -0.5 : 0.8), 8 + w2 * 3], [12, wl, 2], "leaf", [LEAF, LEAF3, "#7d8068"][w2], [0, wt % 60 - 30, w1 * 9 + (w2 - 1) * 42])); }
+        } return wr;
+      }
+      case "trailplant": {   /* plantă curgătoare în ghiveci: smoc deasupra, lujere care coboară peste marginea raftului (spre +z) */
+        var tp = [Lt([0, 0, 0], "pot", "cer", "main", 0.5), C([0, 118, 0], [38, 38, 4], "soil", SOIL)];
+        for (var t1 = 0; t1 < 46; t1++) leafAt(tp, 0, 118, 0, 78 + (t1 % 4) * 14, 30, t1 * 137.5, 24 + (t1 % 6) * 14, t1 % 3 ? "#5f7a3e" : "#7f9a55", 2.5);
+        [[-70, 250], [-38, 330], [-6, 210], [30, 360], [64, 280]].forEach(function (q, qi) {
+          var n = Math.round(q[1] / 24);
+          for (var j = 0; j < n; j++) { var yy = 112 - j * 24, xx = q[0] * (0.7 + j * 0.03), zz = 84 + (j < 2 ? j * 6 : 12) + (qi % 2) * 6;
+            tp.push(C([xx, yy - 10, zz], [1.6, 1.6, 26], "leaf", "#6f7f4d"));
+            tp.push(Lf([xx - 15, yy, zz + 3], [22, 34, 2.5], "leaf", j % 2 ? "#6d8a48" : "#5f7a3e", [12, 0, 62]), Lf([xx + 15, yy - 12, zz + 3], [22, 34, 2.5], "leaf", j % 2 ? "#5f7a3e" : "#83a05c", [12, 0, -62])); }
+        }); return tp;
+      }
+      case "lavender": {   /* lavandă în ghiveci */
+        var lv = [Lt([0, 0, 0], "pot", "cer", "main", 0.42), C([0, 98, 0], [32, 32, 4], "soil", SOIL)];
+        for (var v1 = 0; v1 < 34; v1++) { var va = v1 * 2.39996, vt = (6 + (v1 % 7) * 5) * Math.PI / 180, vl = 130 + (v1 % 5) * 16, vx = Math.sin(vt) * Math.cos(va), vz = Math.sin(vt) * Math.sin(va), vy = Math.cos(vt);
+          lv.push(C([vx * vl / 2, 100 + vy * vl / 2, vz * vl / 2], [1.4, 1.8, vl], "leaf", "#7f8c66", [0, -va * 180 / Math.PI, -vt * 180 / Math.PI]));
+          for (var v2 = 0; v2 < 4; v2++) lv.push(S([vx * (vl + v2 * 11), 100 + vy * (vl + v2 * 11), vz * (vl + v2 * 11)], [6.5 - v2, 7, 6.5 - v2], "leaf", v2 % 2 ? "#8a7fa8" : "#6f638f")); }
+        return lv;
+      }
+      case "wallart": {   /* tablou lat pe perete, ancora la pardoseală, centrul la 1650 mm; z = −20 e peretele */
+        var wa1 = [B([0, 1650, 0], [1100, 720, 34], "paper", "main", 2), B([0, 1520, 18], [900, 16, 2], "paper", "#7e9096"), B([0, 1700, 18], [820, 12, 2], "paper", "#93a3a6")];
+        for (var a1 = 0; a1 < 9; a1++) { var ax1 = -400 + a1 * 100, ah = 60 + (a1 * 37) % 50; wa1.push(B([ax1, 1528 + ah / 2, 18], [46 + (a1 * 13) % 24, ah, 2], "paper", a1 % 2 ? "#a9b7b8" : "#6f848b", 1));
+          for (var a2 = 0; a2 < 5; a2++) wa1.push(Lf([ax1 + (a2 - 2) * 13, 1528 + ah + 34, 19], [12, 74, 1.5], "leaf", a2 % 2 ? "#8ba09f" : "#6d8587", [0, 0, (2 - a2) * 20])); }
+        for (var a3 = 0; a3 < 7; a3++) { var ax3 = -340 + a3 * 112; wa1.push(B([ax3, 1734, 18], [40, 56, 2], "paper", a3 % 2 ? "#839599" : "#b1bdbb", 1));
+          for (var a4 = 0; a4 < 4; a4++) wa1.push(Lf([ax3 + (a4 - 1.5) * 14, 1792, 19], [13, 66, 1.5], "leaf", a4 % 2 ? "#96a8a5" : "#748a8c", [0, 0, (1.5 - a4) * 24])); }
+        return wa1;
+      }
+      case "farmtable": {   /* masă de fermă din lemn, cu picioare strunjite; numai decor (masa de executat se face din tipul «Masă») */
+        var ft = [], brd = 6, bw1 = 900 / brd;
+        for (var b1 = 0; b1 < brd; b1++) ft.push(B([0, 741, -450 + (b1 + 0.5) * bw1], [1760, 38, bw1 - 3], "wood", "main", 2));
+        [-1, 1].forEach(function (s) { ft.push(B([s * 836, 741, 0], [84, 39, 900], "wood", "main", 3), B([s * 770, 668, 0], [26, 104, 700], "wood", "main", 1), B([0, 668, s * 366], [1500, 104, 26], "wood", "main", 1));
+          [-1, 1].forEach(function (z) { var X = s * 770, Z = z * 366;
+            ft.push(B([X, 655, Z], [86, 132, 86], "wood", "main", 3), C([X, 570, Z], [30, 40, 40], "wood", "main"), S([X, 530, Z], [44, 26, 44], "wood", "main"), C([X, 330, Z], [42, 26, 380], "wood", "main"), S([X, 128, Z], [38, 22, 38], "wood", "main"), C([X, 55, Z], [32, 22, 110], "wood", "main")); }); });
+        return ft;
+      }
+      case "crosschair": {   /* scaun de lemn cu spătar în X */
+        var cc = [B([0, 456, 10], [440, 26, 420], "wood", "main", 10)];
+        [-1, 1].forEach(function (s) { cc.push(C([s * 185, 222, 185], [17, 13, 444], "wood", "main"), C([s * 188, 222, -190], [17, 13, 444], "wood", "main"), C([s * 192, 670, -222], [13, 17, 440], "wood", "main", [-9, 0, 0]),
+          B([0, 646, -217], [16, 470, 12], "wood", "main", 3, [-9, 0, s * 50]), C([s * 186, 190, 0], [9, 9, 370], "wood", "main", [90, 0, 0])); });
+        cc.push(B([0, 862, -254], [452, 84, 24], "wood", "main", 10, [-9, 0, 0]), B([0, 496, -196], [380, 34, 18], "wood", "main", 4, [-9, 0, 0]), C([0, 190, 0], [9, 9, 368], "wood", "main", [0, 0, 90]));
+        return cc;
+      }
       case "vase": return [Lt([0, 0, 0], "vase", "cer")];
       case "branch": {
         var o = [Lt([0, 0, 0], "vase", "cer", 0.92)];
@@ -281,6 +391,11 @@
         for (i = 0; i < 7; i++) { bookUpright(r, x + th[i] / 2, 0, 0, th[i], hh[i], 188 - (i % 3) * 8, i === 0 ? "main" : SPINES[i % SPINES.length], 0); x += th[i] + 1.5; }
         bookUpright(r, x + 6 + th[7] / 2 * 0.9, 0, 4, th[7], hh[7], 180, SPINES[2], 13);
         return r;
+      }
+      case "lightbooks": {   /* cărți îmbrăcate în hârtie deschisă, ultima înclinată */
+        var lb = [], lx = -140, lc = ["main", "#e9e2d3", "#f1ece0", "#dfd6c4"], lw = [30, 24, 34, 27, 31, 25, 33, 28];
+        lw.forEach(function (w, k) { if (k < 7) { bookUpright(lb, lx + w / 2, 0, 0, w, 236 + (k * 7) % 18, 176 + (k % 3) * 6, lc[k % 4], 0); lx += w + 1.5; } });
+        bookUpright(lb, lx + 34, 0, 3, 28, 236, 176, lc[1], 13); return lb;
       }
       case "bowl": return [Lt([0, 0, 0], "bowl", "cer")];
       case "ceramic": return [Lt([0, 0, 0], "ceramic", "cer")];
@@ -697,7 +812,7 @@
   }
 
   /* ------------------------------------------------------------------ ambientul camerei (p.look) */
-  var FLOORS = ["herring", "straight", "tile", "concrete", "carpet"];
+  var FLOORS = ["herring", "straight", "tile", "checker", "concrete", "carpet"];
   var LIGHTS = ["day", "evening"];
   var WINS = ["left", "right", "off"];
   var FLAMES = ["anim", "still"];
@@ -723,6 +838,7 @@
     o.vein = Math.round(num(l.vein, 0, 2, 1) * 10) / 10;                     /* D-272: intensitatea vinaturii travertinului (0 = aproape uni, 2 = foarte marcată) */
     o.flame = FLAMES.indexOf(l.flame) >= 0 ? l.flame : "anim";               /* D-272: flacăra șemineului: animată sau statică */
     if (typeof l.render === "boolean") o.render = l.render;
+    if (l.mirror === "room") o.mirror = "room";                                /* D-294: oglinzile reflectă camera, numai în Render */
     if (l.grade === "cine") o.grade = "cine";                                  /* D-275: gradarea «cinematică» a stilului Render; fără câmp = lumina de dinainte */
     if (PRESET_IDS.indexOf(l.preset) >= 0) o.preset = l.preset;
     return o;
@@ -732,6 +848,7 @@
     var o = Object.assign({}, PRESETS[id], { preset: id });
     if (look && typeof look.render === "boolean") o.render = look.render;
     if (look && look.grade === "cine") o.grade = "cine";
+    if (look && look.mirror === "room") o.mirror = "room";
     return sanitizeLook(o);
   }
   function defaultLook() { return sanitizeLook(PRESETS.riviera); }
