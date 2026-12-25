@@ -7,6 +7,10 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 **Uși lângă sertare la vedere, fără control roșu fals (D-293).** Un corp cu uși pe unele secțiuni și sertare la vedere pe altele era oprit la export, deși cotele erau bune: controlul cerea ca ușile singure să acopere toată lățimea. Acum numără și coloana de sertare. Distinta nu se schimbă. În 3D, ușile în pantă și cele curbe își păstrează mânerele, mânerul se mută imediat când schimbi partea balamalelor, iar imaginile corpurilor în pantă nu mai au benzi gri.
 
+## 5.197.0 — 25 decembrie 2026
+
+**Biroul în colecția demo «Calma Materica» (D-276).** Episodul 6 e publicat: camera apare în «Proiecte demo».
+
 ## 5.196.0 — 25 decembrie 2026
 
 **Biroul din clipurile episodului 6 (D-292).** Pernă de banchetă până la 200 mm, penar de nuc și caiete în sertarul biroului, montanți rotunjiți pe piedestal, glisiere laterale cu bile la sertarele din lemn, mânerul ușilor de sus așezat jos; decor nou: scaun rotativ, lampă, tavă de birou și șină de lumini. Toate sunt opționale: un proiect fără ele iese cu aceeași distinctă.

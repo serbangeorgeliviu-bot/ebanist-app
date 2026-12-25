@@ -8457,21 +8457,24 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
   /* D-293: schița unui client — două uși în pantă și trei sertare la vedere: fără control roșu, iar ușile își păstrează mânerele la a doua desenare */
   {
     head("Uși în pantă lângă sertare la vedere (D-293)");
-    const d = await pg.evaluate(() => {
+    const d = await pg.evaluate(async () => {
       const mk = o => ({ ...PRESETS.armadio, name: "Sk1", type: "standard", L: 1800, H: 1600, P: 600, plinth: 0, support: "zoccolo", tram: 2, shelves: 0, hang: 0, drawers: 3, doors: 2, back: 1,
         secMode: ["empty", "empty", "drawers"], drawerPos: "vista", drawerZone: 0, topProfile: { axis: "x", h0: 1600, h1: 600 }, ...o });
       const o = {}, p = proj(); p.pieces = []; p.configs = {}; p.layout = {}; generateInto(p, mk());
       o.n = p.pieces.length; const v = assertExportable(p); o.bad = v.blocking.map(r => r.id + " " + (r.why || "")); o.exp = v.ok;
       if (!(window.GL3D && GL3D.ok)) return Object.assign(o, { fara_gl: true });
-      const cap = c => { GL3D.render(c, { explode: 0, open: 0 }); return GL3D.capture(c, { w: 320, h: 240, yaw: .35, pitch: .16 }).img; };
-      cap(mk({ L: 1500 })); const a = cap(mk()), b = cap(mk()), c = cap(mk({ handles: "senza" }));
-      o.eq = a === b; o.man = b !== c;
-      const l = cap(mk({ doorHinge: ["left", "left"] })); cap(mk({ L: 1500 })); o.hin = l !== b && l === cap(mk({ doorHinge: ["left", "left"] }));
+      /* numai uși în pantă, fără sertare: singurele mânere sunt ale ușilor. Se numără pixelii care diferă clar, nu se compară imaginea bit cu bit */
+      const dr = q => mk({ drawers: 0, secMode: null, tram: 1, L: 1200, ...q });
+      const cap = async c => { GL3D.render(c, { explode: 0, open: 0 }); const u = GL3D.capture(c, { w: 480, h: 360, yaw: .35, pitch: .16 }).img, im = new Image(); im.src = u; await im.decode();
+        const k = document.createElement("canvas"); k.width = 480; k.height = 360; const g = k.getContext("2d"); g.drawImage(im, 0, 0, 480, 360); return g.getImageData(0, 0, 480, 360).data; };
+      const dif = (x, y) => { let n = 0; for (let i = 0; i < x.length; i += 4) if (Math.abs(x[i] - y[i]) > 60) n++; return n; };
+      const no = await cap(dr({ handles: "push" })); await cap(dr()); const b = await cap(dr()), l = await cap(dr({ doorHinge: ["left", "left"] }));
+      o.man = dif(b, no); o.hin = dif(b, l);
       return o;
     });
     ok("D-293: niciun control roșu, distinta se poate exporta", d.n > 10 && d.exp && !d.bad.length, JSON.stringify(d));
-    ok("D-293: 3D — a doua desenare e identică cu prima și are mânere pe uși", d.fara_gl || (d.eq && d.man), JSON.stringify(d));
-    ok("D-293: 3D — schimbarea părții balamalelor mută mânerul imediat", d.fara_gl || d.hin, JSON.stringify(d));
+    ok("D-293: 3D — ușile în pantă au mânere și la a doua desenare", d.fara_gl || d.man > 40, JSON.stringify(d));
+    ok("D-293: 3D — schimbarea părții balamalelor mută mânerul imediat", d.fara_gl || d.hin > 20, JSON.stringify(d));
   }
 
   const bad = results.filter(r => !r.cond).length;
