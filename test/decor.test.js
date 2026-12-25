@@ -11,7 +11,7 @@ const D = ctx.EBDecor, J = x => JSON.parse(JSON.stringify(x));
 const SF = [{ k: "shelf", x0: 1000, x1: 1700, z0: 20, z1: 340, y: 1181 }, { k: "shelf", x0: 1000, x1: 1700, z0: 20, z1: 340, y: 1689 }, { k: "top", x0: 0, x1: 2000, z0: 0, z1: 558, y: 845 }, { k: "floor", x0: 0, x1: 6000, z0: 0, z1: 5000, y: 0 }];
 
 test("catalogul, fiecare cu primitive valide și culori din paletă", () => {
-  assert.equal(D.TYPES.length, 51);
+  assert.equal(D.TYPES.length, 63);
   for (const t of ["vase", "branch", "books", "bookrow", "bowl", "ceramic", "sofa", "coffee", "rug", "plant", "lamp", "tlamp", "cushion", "blanket", "chair", "pendant"]) assert.ok(D.CATALOG[t], t);
   for (const t of D.TYPES) {
     const P = D.prims(t); assert.ok(P.length >= 1, t);

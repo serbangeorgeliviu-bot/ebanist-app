@@ -239,6 +239,17 @@
     }
     T.tileMm = 1000; T.kind = "travertine-tile"; return T;
   }
+  /* D-294: dale în șah, alb cald și negru, 2 × 2 dale pe textură (dala de 300 mm e estimată, nu de catalog); vizorul o pune în diagonală */
+  function floorChecker(size, seed) {
+    size = size || 512; seed = seed == null ? 71 : seed;
+    var T = blank(size), d = T.data, h = size / 2, F = field(size, 6, 6, 3, seed), jw = Math.max(1, size / 340);
+    for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
+      var i = (y * size + x) * 4, dark = (Math.floor(x / h) + Math.floor(y / h)) % 2, c = fget(F, size, x / size, y / size) - 0.5;
+      var e = Math.min(x % h, h - (x % h), y % h, h - (y % h)), v = e < jw ? 128 : dark ? 40 + c * 26 : 226 + c * 22;
+      d[i] = px8(v); d[i + 1] = px8(v * 0.98); d[i + 2] = px8(v * 0.945); d[i + 3] = 255;
+    }
+    return { w: size, h: size, data: d, tileMm: 600, kind: "checker" };
+  }
   function floorConcrete(size, seed) {
     size = size || 1024; seed = seed == null ? 51 : seed;
     var T = blank(size), d = T.data, F1 = field(size, 4, 4, 4, seed), F2 = field(size, 24, 24, 2, seed + 3);
@@ -264,6 +275,7 @@
     herring:  { color: 0xa89272, rough: 0.46, clear: 0.22 },
     straight: { color: 0xa89272, rough: 0.5,  clear: 0.18 },
     tile:     { color: 0xf1ebe0, rough: 0.34, clear: 0.3 },
+    checker:  { color: 0xffffff, rough: 0.3,  clear: 0.35 },
     concrete: { color: 0xd9d4cb, rough: 0.55, clear: 0.1 },
     carpet:   { color: 0xb9b0a0, rough: 0.97, clear: 0 }
   };
@@ -359,7 +371,7 @@
   return {
     VERSION: VERSION, PALETTE: PALETTE, LIGHT: LIGHT, LIGHT_CINE: LIGHT_CINE, CINE: CINE, HB_K: HB_K, HB_M: HB_M, HB_CELL_MM: HB_CELL_MM,
     profile: profile, texSize: texSize, classify: classify, keyPosition: keyPosition, windowPosition: windowPosition,
-    floorHerringbone: floorHerringbone, floorStraight: floorStraight, floorTile: floorTile, floorConcrete: floorConcrete, floorCarpet: floorCarpet, FLOOR_LOOK: FLOOR_LOOK, travertine: travertine, plaster: plaster,
+    floorHerringbone: floorHerringbone, floorStraight: floorStraight, floorTile: floorTile, floorChecker: floorChecker, floorConcrete: floorConcrete, floorCarpet: floorCarpet, FLOOR_LOOK: FLOOR_LOOK, travertine: travertine, plaster: plaster,
     hash: hash, vnoise: vnoise, fbm: fbm, VISUALS: VISUALS
   };
 });

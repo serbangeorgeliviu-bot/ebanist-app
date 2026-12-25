@@ -3284,6 +3284,34 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       roomOpen = keepO; p.pieces = keepP; p.configs = keepC; p.layout = keepL; p.survey = keepS;
       return { none, hit, closed }; } catch (e) { return { err: String(e) }; } });
     ok("Camera 3D, «Ante aperte»: o ușă deschisă care lovește alt corp e semnalată; închis, sau fără lovitură, nu", !hitRes.err && hitRes.none.length === 0 && hitRes.hit.length >= 1 && hitRes.hit.some(h => h.hit === "HtC" || h.door === "HtC") && hitRes.closed.length === 0, JSON.stringify(hitRes).slice(0, 400));
+    /* D-294: stil clasic — panoul și câmpul bombat stau în ușa lor și când e deschisă */
+    const cls = await pg.evaluate(() => { try {
+      const p = proj(), keepP = p.pieces, keepC = p.configs, keepL = p.layout, keepS = p.survey, keepO = roomOpen;
+      p.pieces = []; p.configs = {}; p.layout = {};
+      p.survey = { walls: [{ id: "w1", len: 3000, angle: 90, bow: null }, { id: "w2", len: 2400, angle: 90, bow: null }, { id: "w3", len: 3000, angle: 90, bow: null }, { id: "w4", len: 2400, angle: 90, bow: null }], heights: [2500, 2500, 2500], obstacles: [] };
+      generateInto(p, { ...PRESETS.base, name: "Cl1", L: 900, H: 870, P: 450, plinth: 100, doors: 2, drawers: 0, front: "shaker", frameW: 65, panelRaise: 1, hang: 0 });
+      layout()["Cl1"] = { wall: "w1", from: 600, off: 0, lift: 0, rot: 0 };
+      const inDoor = () => { const b = roomBoxes().filter(q => q.rmMod === "Cl1"), d = b.filter(q => q.rmRole === "frontale"), f = b.filter(q => q.rmRole === "bugna" || q.rmRole === "pannello_anta");
+        return { d: d.length, f: f.length, ok: f.every(g => d.some(q => g.x0 >= q.x0 - 1 && g.x1 <= q.x1 + 1 && g.z0 >= q.z0 - 1 && g.z1 <= q.z1 + 1)) }; };
+      roomOpen = 0; const shut = inDoor(); roomOpen = 1; const open = inDoor();
+      roomOpen = keepO; p.pieces = keepP; p.configs = keepC; p.layout = keepL; p.survey = keepS;
+      return { shut, open }; } catch (e) { return { err: String(e) }; } });
+    ok("Stil clasic: panoul și câmpul bombat stau în ușa lor, închisă și deschisă", !cls.err && cls.shut.d === 2 && cls.shut.f >= 8 && cls.shut.ok && cls.open.d === 2 && cls.open.f === cls.shut.f && cls.open.ok, JSON.stringify(cls));
+    /* D-294: fișierul proiectului își poartă materialele proprii; importat unde lipsesc, nu mai cade niciun control; unul existent nu se rescrie; ce e greșit nu intră */
+    const pm = await pg.evaluate(() => { try {
+      const S = state.settings, keepM = S.matAdd, keepL = state.projects, keepA = state.activeId, own = [["zz19", 19], ["zz8", 8]].map(x => ({ id: x[0], custom: 1, th: x[1], price: 0, c: "#ece1cd", tx: "solid", pw: 2800, ph: 2070, l: { it: x[0] } }));
+      S.matAdd = (keepM || []).concat(own, [{ ...own[0], id: "zzNefolosit" }]);
+      const p0 = { id: "pmat1", name: "Mat", client: "", date: "", pieces: [], configs: {}, layout: {} }; state.projects = [p0]; state.activeId = p0.id;
+      generateInto(p0, { ...PRESETS.base, name: "Mt1", matBody: "zz19", matFront: "zz19", matBack: "zz8" });
+      const mats = projMats(p0), file = JSON.stringify({ ...p0, mats }), bare = JSON.stringify(p0), bad = m => blocking(auditProject(m)).length + matDrift(m).block.length;
+      S.matAdd = []; importJson(bare); const without = bad(proj());
+      S.matAdd = []; importJson(file); const withM = bad(proj()), ids = S.matAdd.map(m => m.id), left = "mats" in proj();
+      S.matAdd = [{ ...own[0], c: "#111111" }]; projMatsIn(mats); const kept = S.matAdd[0].c, n = S.matAdd.length;
+      S.matAdd = []; const junk = projMatsIn([{ id: "<b>", spessore: 19 }, { id: "zzA", spessore: "x" }, null, { id: "zzB", spessore: 900 }]);
+      S.matAdd = keepM; state.projects = keepL; state.activeId = keepA; persist();
+      return { ids: mats.map(m => m.id), without, withM, got: ids, left, kept, n, junk }; } catch (e) { return { err: String(e && e.stack || e) }; } });
+    ok("Fișierul proiectului își poartă materialele: importat fără ele cade, cu ele nu cade nimic", !pm.err && pm.ids.length === 2 && pm.without > 0 && pm.withM === 0 && pm.got.length === 2 && !pm.left, JSON.stringify(pm));
+    ok("Materialele din fișier: unul existent nu se rescrie, cele invalide nu intră", !pm.err && pm.kept === "#111111" && pm.n === 2 && pm.junk === 0, JSON.stringify(pm));
     ok("U.16: nume traduse in toate limbile", await pg.evaluate(() => { const L = ["ro", "en", "fr", "de", "pl", "es"], keep = state.lang;
       const k = L.every(l => { state.lang = l; return elName("Anta basculante") !== "Anta basculante" && t("fLift") !== "fLift" && t("wLiftRange") !== "wLiftRange" && t("opsLiftNoDrill") !== "opsLiftNoDrill"; }); state.lang = keep; return k; }));
     await pg.evaluate(() => { closeSheets(); setView("build"); document.getElementById("grpFr").open = true; buildCfg = { ...PRESETS.pensile, name: "Lf1", L: 900, H: 600, P: 330, doors: 1, drawers: 0, hang: 0, lift: "het_la_hk" }; syncBuildForm(); renderSecChips(); drawPreview(); });
