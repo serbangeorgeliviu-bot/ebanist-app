@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.200.1 — 25 decembrie 2026
+
+**Desenul mărit al piesei umple tot ecranul (D-295).** În 5.200.0 folosea numai jumătatea de sus, iar piesa și cotele se tăiau la mărire. Măsurile piesei, respectiv ale plăcii, rămân acum scrise sus oricât ai mări. Distinta și cotele nu se schimbă.
+
 ## 5.200.0 — 25 decembrie 2026
 
 **Vederea explodată separă toate piesele, ușile vecine se deschid amândouă, desenele se măresc (D-295).** Spatele, baza și tavanul se desprind, iar sertarele se desfac în fronturi, laterale și fund; camera cuprinde singură mobila explodată. Două uși cu balamalele pe aceeași parte nu se mai blochează una pe alta la «Deschide». Planul de tăiere și desenul piesei se deschid pe tot ecranul: rotiță, două degete sau +/−. Distinta și cotele nu se schimbă.

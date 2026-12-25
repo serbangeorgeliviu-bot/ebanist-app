@@ -8532,6 +8532,14 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     const E = d.expl || {}, ds = (E.schienale || [])[0], sb = (E.base || [])[0], sc = (E.cielo || [])[0];
     ok("D-295: 3D — explodat, spatele merge în spate, tavanul se depărtează de bază", d.fara_gl || (ds && ds[2] < -100 && sb && sc && sc[1] - sb[1] > 100 && d.jos), JSON.stringify(E));
     ok("D-295: 3D — explodat, sertarul se desface în piese", d.fara_gl || new Set((E.cassetto_fianco || []).concat(E.cassetto_fondo || []).map(String)).size > 3, JSON.stringify(E));
+    /* 5.200.1: desenul real al piesei (clasa .part-svg avea max-height:52vh) umple cutia, iar cotele stau în bară */
+    const zf = await pg.evaluate(() => {
+      const w = document.createElement("div"), pc = { length: 1600, width: 600, thickness: 18, outline: [{ x0: 0, x1: 1600, y0: 0, y1: 600 }], operations: [] };
+      w.innerHTML = partSVG(pc, 5, []); document.body.appendChild(w); EBZoom.wire(w, "svg", "it", "1600 × 600 × 18 mm"); w.querySelector("svg").dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      const z = document.querySelector(".zoomview"), b = z.querySelector(".zv-box").getBoundingClientRect(), s = z.querySelector("svg").getBoundingClientRect();
+      const inside = [...z.querySelectorAll("svg text")].every(x => { const r = x.getBoundingClientRect(); return r.left >= b.left - 1 && r.right <= b.right + 1 && r.top >= b.top - 1 && r.bottom <= b.bottom + 1; });
+      const o = { b: [b.width, b.height].map(Math.round), s: [s.width, s.height].map(Math.round), inside, info: z.querySelector(".zv-info").textContent }; EBZoom.close(); w.remove(); return o; });
+    ok("D-295: desenul mărit al piesei umple tot ecranul, cu cotele înăuntru și în bară", String(zf.b) === String(zf.s) && zf.inside && zf.info === "1600 × 600 × 18 mm", JSON.stringify(zf));
     ok("D-295: desenul se deschide mare, rotița îl mărește, Esc îl închide", d.z0 === "1.00" && d.z1 > 1.5 && d.închis, JSON.stringify([d.z0, d.z1, d.închis]));
   }
 

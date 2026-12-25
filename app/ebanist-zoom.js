@@ -30,12 +30,14 @@
       document.removeEventListener("keydown", c.key, true); window.removeEventListener("resize", c.reset);
       c.el.remove(); if (c.back && c.back.isConnected) c.back.focus();
     };
-    API.open = function (svg, lang, back) {
+    API.open = function (svg, lang, back, info) {
       API.close();
       const L = T[lang] || T.en, el = document.createElement("div");
       el.className = "zoomview"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", L.open);
-      el.innerHTML = '<div class="zv-bar"><span class="zv-hint"></span><button type="button" data-z="out">−</button><button type="button" data-z="in">+</button><button type="button" data-z="fit">⤢</button><button type="button" data-z="close">✕</button></div><div class="zv-box"></div>';
+      el.innerHTML = '<div class="zv-bar"><span class="zv-txt"><b class="zv-info"></b><span class="zv-hint"></span></span><button type="button" data-z="out">−</button><button type="button" data-z="in">+</button><button type="button" data-z="fit">⤢</button><button type="button" data-z="close">✕</button></div><div class="zv-box"></div>';
       el.querySelector(".zv-hint").textContent = L.hint;
+      /* cotele piesei / plăcii stau în bară: la mărire mare, cele de pe desen ies din ecran */
+      el.querySelector(".zv-info").textContent = (typeof info === "function" ? info(svg) : info) || "";
       const lab = { out: L.zout, in: L.zin, fit: L.fit, close: L.close };
       el.querySelectorAll("[data-z]").forEach(b => { b.setAttribute("aria-label", lab[b.dataset.z]); b.title = lab[b.dataset.z]; });
       const box = el.querySelector(".zv-box"), g = svg.cloneNode(true);
@@ -62,11 +64,11 @@
       cur = { el, key, reset, back }; show(); el.querySelector('[data-z="close"]').focus();
     };
     /* face un desen de pe ecran deschizabil: atingere, clic, Enter */
-    API.wire = function (host, sel, lang) {
+    API.wire = function (host, sel, lang, info) {
       host.querySelectorAll(sel).forEach(s => { if (s.dataset.zoomable) return; s.dataset.zoomable = "1"; s.style.cursor = "zoom-in";
         const L = T[lang] || T.en; s.setAttribute("role", "button"); s.setAttribute("tabindex", "0"); s.setAttribute("aria-label", L.open);
-        s.addEventListener("click", () => API.open(s, lang, s));
-        s.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); API.open(s, lang, s); } }); });
+        s.addEventListener("click", () => API.open(s, lang, s, info));
+        s.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); API.open(s, lang, s, info); } }); });
     };
   }
   if (typeof module !== "undefined" && module.exports) module.exports = API;
