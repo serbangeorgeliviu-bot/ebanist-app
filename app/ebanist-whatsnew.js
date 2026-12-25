@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.197.0", date: "2026-12-25", t: {
+      en: { title: "The home office joins Calma Materica", items: ["The demo collection now includes the home office from episode 6: walnut library, floating desk and daybed with drawers, with every part on the cut list. Open it from the demo projects."] },
+      ro: { title: "Biroul intră în Calma Materica", items: ["Colecția demo are acum și biroul din episodul 6: biblioteca din nuc, biroul suspendat și canapeaua de zi cu sertare, cu toate piesele în distinctă. O deschizi din proiectele demo."] },
+      it: { title: "Lo studio entra in Calma Materica", items: ["La collezione demo ora include lo studio dell'episodio 6: libreria in noce, scrivania sospesa e daybed con cassetti, con tutti i pezzi in distinta. Si apre dai progetti demo."] },
+      fr: { title: "Le bureau rejoint Calma Materica", items: ["La collection de démonstration contient maintenant le bureau de l'épisode 6 : bibliothèque en noyer, bureau suspendu et banquette-lit avec tiroirs, avec toutes les pièces dans la liste de débit. Ouvrez-le depuis les projets de démonstration."] },
+      de: { title: "Das Arbeitszimmer kommt zu Calma Materica", items: ["Die Demo-Sammlung enthält jetzt das Arbeitszimmer aus Folge 6: Nussbaum-Bibliothek, schwebender Schreibtisch und Daybed mit Schubladen, mit allen Teilen in der Zuschnittliste. Öffnen Sie es über die Demo-Projekte."] },
+      pl: { title: "Gabinet dołącza do Calma Materica", items: ["Kolekcja demo zawiera teraz gabinet z odcinka 6: orzechową bibliotekę, wiszące biurko i leżankę z szufladami, ze wszystkimi częściami na liście rozkroju. Otworzysz go z projektów demo."] },
+      es: { title: "El despacho llega a Calma Materica", items: ["La colección de demostración incluye ahora el despacho del episodio 6: biblioteca de nogal, escritorio suspendido y diván con cajones, con todas las piezas en la lista de corte. Ábrelo desde los proyectos de demostración."] }
+    } },
     { v: "5.196.0", date: "2026-12-25", t: {
       en: { title: "Home office features", items: ["Daybed cushions can be up to 200 mm thick, a desk drawer can hold a walnut pen tray and notebooks, a desk pedestal can have rounded corner posts, wooden drawers can ride on side ball slides, and upper-door pulls can sit at the bottom. Décor adds a swivel chair, a desk lamp, a desk tray and a ceiling light track."] },
       ro: { title: "Opțiuni pentru birou", items: ["Perna de pe banchetă poate avea până la 200 mm, sertarul de birou poate primi un penar de nuc și caiete, piedestalul poate avea montanți rotunjiți la colțuri, sertarele din lemn pot merge pe glisiere laterale cu bile, iar mânerele ușilor de sus pot sta jos. La decor: scaun rotativ, lampă de birou, tavă de birou și șină de lumini pe tavan."] },
