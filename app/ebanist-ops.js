@@ -388,7 +388,7 @@ function placeHandle(out, D, m, o) {
     /* D-221 — profil îngropat în cant: locaș la freză pe fața ușii, deschis spre muchie (W de la muchie spre interior, `depth` de la față).
        Pe muchia de sus (sertar, ușă joasă) sau pe muchia liberă (ușă înaltă), ca mânerul pe muchie. Cotele (W, depth, raza frezei) sunt
        estimări generice, nu ale unui profil anume: rămân neverificate (`hwVerified` = false) până se măsoară profilul cumpărat. */
-    var Wr = m.W || 30, dr = m.depth || 10, rr = m.r != null ? m.r : 3, topR = !o.vertical || D.max[1] < 1100;
+    var Wr = m.W || 30, dr = m.depth || 10, rr = m.r != null ? m.r : 3, lowR = !!(o.low && o.vertical && o.freeX != null), topR = !lowR && (!o.vertical || D.max[1] < 1100);
     if (zF - zB - dr < HW_DRILL.handle.edgeRecWeb) out.warnings.push({ piece: D.pk, k: "opsHandleFit" });
     if (topR) {
       var cxr = o.vertical && o.freeX != null ? o.freeX - o.freeS * (len / 2 + 30) : o.x, ytr = D.max[1];
@@ -397,6 +397,7 @@ function placeHandle(out, D, m, o) {
       inst.w = [cxr, ytr, zF]; inst.vertical = false; inst.edge = { n: 1, s: 1, at: ytr };
     } else {
       var xr = o.freeX;
+      if (lowR) o.y = D.min[1] + len / 2;   /* D-292: `cfg.pullLow` — profilul vertical pe muchia liberă, de la marginea de jos (ușile de sus ale bibliotecii) */
       D.mills.push({ ax: 2, side: 1, c: [xr - o.freeS * Wr / 2, o.y, zF], du: Wr, dv: len, r: rr, depth: dr, through: false, hw: hid, note: "locaș profil în cant" });
       inst.w = [xr, o.y, zF]; inst.vertical = true; inst.edge = { n: 0, s: o.freeS, at: xr };
     }
@@ -410,7 +411,7 @@ function placeHandle(out, D, m, o) {
   out.hw.push(inst);
 }
 /* ușă: mânerul pe partea liberă, la înălțimea obișnuită */
-function doorHandle(out, D, m, freeRight, topD) {
+function doorHandle(out, D, m, freeRight, topD, low) {
   /* span: cât ocupă pe înălțime la așezare; bara și butonul ca până acum (interaxul), restul lungimea lor */
   var len = m.knob ? HW_DRILL.handle.interaxis : (m.ia || handleLen(m)), fe = (m.t === "flush" || m.t === "flushR") ? Math.max(HW_DRILL.handle.from_edge, (m.t === "flushR" ? m.d : (m.W || 40)) / 2 + 20) : HW_DRILL.handle.from_edge;
   var ox = freeRight ? D.max[0] - fe : D.min[0] + fe;
@@ -425,7 +426,7 @@ function doorHandle(out, D, m, freeRight, topD) {
      dacă nu încape deloc, se centrează și `opsHandleFit` avertizează. */
   { var lo = D.min[1] + HW_DRILL.handle.min_edge + len / 2, hi = topD - HW_DRILL.handle.min_edge - len / 2;
     yc = lo <= hi ? Math.max(lo, Math.min(hi, yc)) : (D.min[1] + topD) / 2; }
-  placeHandle(out, D, m, { vertical: true, x: ox, y: yc, freeX: freeRight ? D.max[0] : D.min[0], freeS: freeRight ? 1 : -1 });
+  placeHandle(out, D, m, { vertical: true, low: !!low, x: ox, y: yc, freeX: freeRight ? D.max[0] : D.min[0], freeS: freeRight ? 1 : -1 });
 }
 
 /* un foro sulla stessa faccia che si sovrapporrebbe a questo? */
@@ -1008,7 +1009,7 @@ function generate1(input) {
                            note: "canal profil anti-curbare" });
         } else out.warnings.push({ piece: D.pk, k: "opsAwThin" });
       }
-      if (hingeSel === "maniglia" && !D.nohandle) doorHandle(out, D, handleOf(cfg, "door"), hingeLeft, topD);
+      if (hingeSel === "maniglia" && !D.nohandle) doorHandle(out, D, handleOf(cfg, "door"), hingeLeft, topD, cfg.pullLow);
     });
   });
 
@@ -1100,7 +1101,7 @@ function generate1(input) {
     }
     /* mânerul stă pe foaia de la capătul liber al pachetului */
     var stackLeft = ls[0].hinge === "left", D = stackLeft ? ls[ls.length - 1] : ls[0];
-    if (hingeSel === "maniglia" && D && !D.nohandle) doorHandle(out, D, handleOf(cfg, "door"), stackLeft);
+    if (hingeSel === "maniglia" && D && !D.nohandle) doorHandle(out, D, handleOf(cfg, "door"), stackLeft, undefined, cfg.pullLow);
   });
 
   /* --- 4c. gola frezată (D-89): canal pe spatele muchiei de sus, pe fiecare front --- */

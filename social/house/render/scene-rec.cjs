@@ -36,8 +36,9 @@ async function prepareCompare(pg, sc, fmt, P) {
   await pg.evaluate(() => { asmSel = ""; setView("build"); }); await wait(4200);
   await pg.evaluate(() => { document.getElementById("btnPrevBig").click(); }); await wait(900);
   const W = Math.round(P.w * P.dpr), H = Math.round(P.h * P.dpr);
-  const urls = await pg.evaluate(async ([C, W, H, ro]) => {
+  const urls = await pg.evaluate(async ([C, W, H, ro, noAO]) => {
     roomOpen = ro ? 1 : 0;
+    if (noAO) GL3D.ssao(false);   /* D-292: panouri care lipsesc din prepass-ul SSAO pe swiftshader */
     const bx = roomBoxes(), RL = roomLayout(), floor = RL.frames.map(f => { const q = toRoom(f, 0, 0, 0); return [q.x, q.y]; });
     const cfg = { matBody: (state.settings || {}).matBody || "pal18_alb", matFront: (state.settings || {}).matFront || "pal18_alb" };
     const r0 = GL3D.render; GL3D.render = function (c, o) { return r0.call(this, c, Object.assign({}, o, { boxes: bx, room: { floor, tone: lookTone(proj()) }, leds: roomLeds() }, gl3dExtras())); };
@@ -45,7 +46,7 @@ async function prepareCompare(pg, sc, fmt, P) {
     shot("render");   /* încălzire: texturile procedurale se construiesc la prima randare */
     const out = { render: shot("render"), schem: shot(undefined) };
     GL3D.render = r0; return out;
-  }, [C, W, H, !!sc.compare.open]);
+  }, [C, W, H, !!sc.compare.open, sc.compare.ssao === false]);
   await pg.evaluate(() => { roomOpen = 0; });
   await pg.evaluate(([u, lb]) => {
     const d = document.createElement("div"); d.id = "__cmp";

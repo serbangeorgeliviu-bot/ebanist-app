@@ -980,6 +980,10 @@ function keyOf(b, cfg) {
   if (rl0 === "camino") return "__bronze";   // D-265: căptușeala nișei și arzătorul șemineului: bronz
   if (rl0 === "fiamma") return "__flame";   // D-265: flacăra (schematic): emisivă
   if (rl0 === "lino") return "__fabric";   // D-291: rufe împăturite în sertar (numai desen)
+  if (rl0 === "quaderno") return "__anthracite";   // D-292: caiete și stilouri în sertarul biroului (numai desen)
+  if (rl0 === "penna") return "__tv";
+  if (rl0 === "penna_oro") return "__brass";
+  if ((rl0 === "penar" || rl0 === "montante") && b.matId) return b.matId;   // D-292: penarul și montanții au materialul fronturilor
   if (rl0 === "organizator" || b.dk) return "__anthracite";   // D-290: organizatorul de sertar și cutia antracit
   if (b.kind === "m" || b.role === "cassetto_metallo") return "__metal";
   if (b.role === "piedino") return "__hwdark";

@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.196.0 — 25 decembrie 2026
+
+**Biroul din clipurile episodului 6 (D-292).** Pernă de banchetă până la 200 mm, penar de nuc și caiete în sertarul biroului, montanți rotunjiți pe piedestal, glisiere laterale cu bile la sertarele din lemn, mânerul ușilor de sus așezat jos; decor nou: scaun rotativ, lampă, tavă de birou și șină de lumini. Toate sunt opționale: un proiect fără ele iese cu aceeași distinctă.
+
 ## 5.195.0 — 24 decembrie 2026
 
 **Spălătoria în colecția demo «Calma Materica» (D-276).** Episodul 5 e publicat: camera apare în «Proiecte demo».
