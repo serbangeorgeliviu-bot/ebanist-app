@@ -3,12 +3,12 @@
   "bodies": 8,
   "cutRows": 66,
   "panelPieces": 99,
-  "operations": 664,
+  "operations": 639,
   "sheets": 102,
   "hwLines": 47,
-  "hwQty": 199,
+  "hwQty": 192,
   "hwFree": 0,
-  "netto": 4105.01,
+  "netto": 4078.01,
   "buildWarn": {
    "drawWarn:wDrawMoreSideTh": 1
   },
@@ -16,12 +16,13 @@
   "auditWarn": 3,
   "opsWarn": {
    "opsOpenNoDrill": 2,
-   "opsBothSides": 1
+   "opsBothSides": 1,
+   "opsFixedNoDrill": 2
   },
   "hwTypes": {
    "minifix": 88,
    "tassello": 88,
-   "cerniera": 29,
+   "cerniera": 24,
    "maniglia": 3,
    "ledh": 6,
    "pushdunit": 4,
@@ -30,24 +31,24 @@
    "guida": 18
   },
   "roomMods": 8,
-  "cutHash": "2f169572e16e83ec"
+  "cutHash": "aa6d2807573cb204"
  },
  "living": {
   "bodies": 16,
   "cutRows": 84,
   "panelPieces": 127,
-  "operations": 998,
+  "operations": 936,
   "sheets": 130,
   "hwLines": 46,
-  "hwQty": 255,
+  "hwQty": 238,
   "hwFree": 0,
-  "netto": 4385.46,
+  "netto": 4321.56,
   "buildWarn": {},
   "auditBlocking": 0,
-  "auditWarn": 7,
+  "auditWarn": 6,
   "opsWarn": {
    "opsOpenNoDrill": 6,
-   "opsNoHingePanel": 1
+   "opsFixedNoDrill": 3
   },
   "hwTypes": {
    "minifix": 104,
@@ -55,14 +56,14 @@
    "pushdunit": 12,
    "ledh": 6,
    "guida": 24,
-   "cerniera": 38,
+   "cerniera": 24,
    "maniglia": 4,
    "reggipiano": 48,
    "led": 2,
    "leddim": 2
   },
   "roomMods": 16,
-  "cutHash": "8327a4483b34017b"
+  "cutHash": "6d45a19980bc22c3"
  },
  "sufragerie": {
   "bodies": 11,

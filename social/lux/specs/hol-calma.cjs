@@ -52,10 +52,10 @@ module.exports = function () {
           drawerBlocks: [{ col: 1, yStart: 118, yEnd: 442, n: 1 }, { col: 2, yStart: 118, yEnd: 442, n: 1 }],
           cushion: 1, cushionY: 460, hooks: 5, hookY: 1500, fluteBack: 1, fluteDrawers: 1, led: "top", ledSw: "hidden", ledAt: 2132, ledRuns: LED_PLINTH }, at: at(280) },
       { cfg: { name: "H02 Mirror panel", L: 600, H: 2700, P: 360, doors: 1, matFront: "specchio_6", mirrorFrame: 20, ledRuns: LED_PLINTH }, at: at(1200) },
-      /* H03a: panoul de travertin stă DEASUPRA consolei (corpul ei intră până la 520, panoul are 360): jos la 850 (5 mm peste blatul de 845), cote locale (y = 0 la fața de jos a corpului) */
+      /* H03a: panoul de travertin (panouri fixe, D-297) stă DEASUPRA consolei (corpul ei intră până la 520, panoul are 360): jos la 850 (5 mm peste blatul de 845), cote locale (y = 0 la fața de jos a corpului) */
       { cfg: { name: "H03a Travertine panel", L: 1200, H: 1850, P: 360, plinth: 0, support: "sospeso", ...FL, matFront: TRAV,
           partitions: [{ type: "ripiano", y: 412, span: "full" }, { type: "ripiano", y: 790, span: "full" }],
-          fronts: [{ x: 0, y: 0, w: 1200, h: 412, hinge: "left", handle: "none" }, { x: 0, y: 808, w: 1200, h: 1042, hinge: "left", handle: "none" }],
+          fronts: [{ x: 0, y: 0, w: 1200, h: 412, fixed: true }, { x: 0, y: 808, w: 1200, h: 1042, fixed: true }],
           led: "top", ledSw: "hidden", ledAt: 790 }, at: at(1800, 850) },
       { cfg: { name: "H03 Console", L: 1200, H: 600, P: 520, plinth: 0, support: "sospeso", drawers: 2, drawerSys: "legrabox", drawerDist: "uguali", hwSel: TIPON, ...FL, fluteDrawers: 1, matFront: OAK, top: "plin", ledRuns: [{ on: "under" }] }, at: at(1800, 200) },
       { cfg: { name: "H04 Coat cabinet", L: 700, H: 2700, P: 600, doors: 2, hang: 1, flute: 0, partitions: [{ type: "ripiano", y: 1700, span: "full" }, { type: "ripiano", y: 2000, span: "full" }, { type: "ripiano", y: 2300, span: "full" }], handles: "maniglia", hwSel: { man: "gen_edgerec1000_bronze" }, matFront: SAND, ledRuns: LED_PLINTH }, at: at(3000) },

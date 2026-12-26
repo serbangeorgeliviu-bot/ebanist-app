@@ -72,3 +72,7 @@ test("shaker: poziția aleasă rămâne pe lemn", () => {
   for (const x of [{ hdlX: 90 }, { hdlRef: "center", hdlDir: "h" }]) { const r = gen({ ...c, ...x }); assert.equal(r.warn, 1); assert.deepEqual(r.m, a.m); }
   assert.equal(gen({ ...c, hdlRef: "top", hdlY: 35, hdlDir: "h" }).warn, 0, "pe traversa de sus");
 });
+test("panoul fix (D-297) nu are mâner: înălțimea scrisă pe el nu contează și nu e eroare", () => {
+  const F = [{ x: 0, y: 0, w: 298, h: 1600, fixed: true, hy: 5000 }, { x: 302, y: 0, w: 298, h: 1600, hinge: "right", hy: 1100 }], r = gen({ doors: 2, fronts: F });
+  assert.deepEqual(r.m.map(m => m.w[1]), [1100]);
+});
