@@ -8543,6 +8543,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-295: desenul se deschide mare, rotița îl mărește, Esc îl închide", d.z0 === "1.00" && d.z1 > 1.5 && d.închis, JSON.stringify([d.z0, d.z1, d.închis]));
   }
 
+<<<<<<< HEAD
   /* D-296: ecranul Proiecte, exemplul de pornire, „Bun venit” */
   {
     head("Proiecte: proiectul activ mare, exemplul adevărat, «Bun venit» (D-296)");
@@ -8574,6 +8575,51 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     const k = await hp.evaluate(() => ({ room: proj().folder && proj().folder.id, view: currentView, asm: ASM_ON, own: ownProjects(), n: state.projects.filter(p => p.showcase === "calma").length, ex: state.projects.some(p => p.demo === 1) }));
     ok("D-296: «Deschide bucătăria exemplu în 3D» arată bucătăria întreagă, iar exemplul rămâne în listă", k.room === "bucatarie" && k.view === "build" && k.own === 0 && k.n >= 6 && k.ex && (!gl || k.asm), JSON.stringify(k));
     ok("D-296: fără erori JS", he.length === 0, he.join(" | ")); await hc.close();
+=======
+  /* ===== Ecran mic (D-296): vederea 3D se strânge, «Generează» nu acoperă rândul AI, ținte de 44 px, numele pictogramelor ===== */
+  head("Ecran mic (D-296)");
+  {
+    const cx = await browser.newContext({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+    const sp = await cx.newPage(); const errs = []; sp.on("pageerror", e => errs.push(e.message));
+    await sp.goto(`http://127.0.0.1:${server.address().port}/app/?lang=ro`);
+    await sp.waitForFunction(() => typeof MAT_LOADED !== "undefined" && MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const r = await sp.evaluate(async () => {
+      const w = ms => new Promise(z => setTimeout(z, ms)), o = {}, v = document.getElementById("bldView"), g = document.getElementById("btnGenerate"), R = e => e.getBoundingClientRect();
+      closeSheets(); setView("build"); await w(700);
+      o.away0 = document.getElementById("v-build").classList.contains("gen-away") && getComputedStyle(g).opacity === "0"; o.full0 = !v.classList.contains("mini") && v.offsetHeight > 240;
+      const L = document.getElementById("bL"), y0 = R(L).top + scrollY;
+      scrollTo(0, y0 - 380); await w(400);
+      o.mini = v.classList.contains("mini"); o.noJump = Math.abs(R(L).top + scrollY - y0) < 1.5; o.free = Math.round(R(g).top - R(v).bottom); o.genOn = getComputedStyle(g).opacity;
+      o.hit = !!document.elementFromPoint(R(L).left + 10, R(L).top + 10).closest(".f");
+      o.lbl = document.getElementById("btnVpMin").getAttribute("aria-label"); o.exp = document.getElementById("btnVpMin").getAttribute("aria-expanded");
+      document.getElementById("gl3d").parentElement.click(); await w(250); o.open = !v.classList.contains("mini"); scrollBy(0, 60); await w(250); o.stays = !v.classList.contains("mini");
+      scrollTo(0, 0); await w(250); scrollTo(0, y0 - 380); await w(300); o.auto = v.classList.contains("mini");
+      scrollTo(0, 0); await w(300); o.back = !v.classList.contains("mini") && !v.style.marginBottom;
+      document.getElementById("btnVpMin").click(); await w(200); o.manual = v.classList.contains("mini"); document.getElementById("btnVpMin").click(); await w(200); o.manual2 = !v.classList.contains("mini");
+      const b = document.getElementById("btnOpen3d"); b.click(); await w(200); const tip = document.getElementById("vTip");
+      o.tip = tip.textContent === b.getAttribute("aria-label") && getComputedStyle(tip).display !== "none" && R(tip).top >= R(document.getElementById("vp3d")).bottom - 1;
+      o.on = !b.classList.contains("on") || getComputedStyle(b.querySelector("span")).display !== "none"; b.click();
+      const small = [];
+      for (const vw of ["projects", "survey", "build", "kitchen", "list", "nest", "summary"]) { setView(vw); await w(250);
+        document.querySelectorAll(".view.on details").forEach(d => { d.open = true; }); await w(80);
+        document.querySelectorAll(".view.on .navseg button,.view.on .seg button,.view.on button.chip,.view.on .matpick").forEach(e => { if (!e.checkVisibility() || e.closest(".typestrip")) return;
+          const h = Math.max(e.offsetHeight, parseFloat(getComputedStyle(e, "::before").height) || 0); if (h < 43.5) small.push(vw + ":" + e.className + h); }); }
+      o.small = small.slice(0, 6);
+      const L7 = ["it", "ro", "en", "fr", "de", "es", "pl"]; o.i18n = L7.every(l => I18N[l].vpMin && I18N[l].vpMax) && new Set(L7.map(l => I18N[l].vpMax)).size === 7;
+      o.pure = [vpWantMini({ mode: "auto", past: 300, full: 280 }), vpWantMini({ mode: "auto", past: 100, full: 280 }), vpWantMini({ mode: "auto", past: 185, full: 280, mini: true }), vpWantMini({ mode: "open", past: 900, full: 280 }), vpWantMini({ mode: "min", past: 0, full: 280, busy: true })].join();
+      return o;
+    });
+    ok("D-296 (I-02): la 360×640 vederea 3D se strânge la derulare, cotele au ≥ 300 px și pagina nu sare", r.full0 && r.mini && r.noJump && r.free >= 300 && r.hit, JSON.stringify(r));
+    ok("D-296 (I-02): atingerea benzii o mărește și rămâne mare; sus revine la automat; butonul merge în ambele sensuri", r.open && r.stays && r.auto && r.back && r.manual && r.manual2 && r.exp === "false" && r.lbl === "Mărește vederea 3D");
+    ok("D-296 (A-02): «Generează lista» nu stă peste rândul AI și apare la cote", r.away0 && r.genOn === "1");
+    ok("D-296 (B-01): taburile, etichetele-buton și materialele au cel puțin 44 px la atingere", r.small.length === 0, r.small.join(" "));
+    ok("D-296: numele pictogramei atinse apare sub vedere, nu peste mobilier; textele în 7 limbi", r.tip && r.on && r.i18n);
+    ok("D-296: regula de strângere (automat, histerezis, cerut mare, ocupat)", r.pure === "true,false,true,false,false", r.pure);
+    await sp.setViewportSize({ width: 1440, height: 900 });
+    const d = await sp.evaluate(async () => { setView("build"); await new Promise(z => setTimeout(z, 400)); return [document.getElementById("bldView").classList.contains("mini"), getComputedStyle(document.getElementById("btnVpMin")).display, getComputedStyle(document.getElementById("btnGenerate")).opacity].join(); });
+    ok("D-296: pe ecran mare nimic nu se schimbă", d === "false,none,1" && !errs.length, d + " " + errs.join("|"));
+    await cx.close();
+>>>>>>> wip-touch
   }
 
   const bad = results.filter(r => !r.cond).length;
