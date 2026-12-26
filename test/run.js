@@ -8736,6 +8736,34 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await bx.close();
   }
 
+  /* D-302: «Se deschide tot?» — sertar în scaun, trecere îngustă, clapă care urcă, prag, arătat pe plan, deschis în 3D */
+  {
+    const cx = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" }), cp = await cx.newPage(), errs = []; cp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await cp.goto(URL + "?lang=ro"); await cp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const r = await cp.evaluate(async () => {
+      const w = ms => new Promise(z => setTimeout(z, ms)), $ = i => document.getElementById(i), o = {}; closeSheets(); delete state.settings.passMin;
+      const wl = (i, len) => ({ id: "w" + i, len, angle: 90, bow: null }), p = { id: uid(), name: "Cam", pieces: [], configs: {}, layout: {}, survey: { walls: [wl(1, 3000), wl(2, 1400), wl(3, 3000), wl(4, 1400)], heights: [2500, 2500, 2500], obstacles: [] } };
+      state.projects.unshift(p); state.activeId = p.id;
+      generateInto(p, { ...JSON.parse(JSON.stringify(PRESETS.basecass)), name: "Sertare", L: 600 }); p.layout.Sertare = { wall: "w1", from: 300, off: 0, lift: 0, rot: 0 };
+      generateInto(p, { ...JSON.parse(JSON.stringify(PRESETS.pensile)), name: "Clapa", L: 900, H: 400, P: 330, doors: 1, drawers: 0, hang: 1, lift: "blum_hk_top" }); p.layout.Clapa = { wall: "w1", from: 1500, off: 0, lift: 1500, rot: 0 };
+      const before = JSON.stringify([p.pieces, p.configs]);
+      const c = roomLayout().mods.find(m => m.name === "Clapa").swings, ys = c[0].poly.map(q => q.y), xs = c[0].poly.map(q => q.x); o.lift = [c.length, Math.round(Math.max(...xs) - Math.min(...xs)), Math.round(Math.max(...ys) - Math.min(...ys))];
+      const s = roomLayout().mods.find(m => m.name === "Sertare").swings[0].poly.map(q => q.y); o.run = Math.round(Math.max(...s) - Math.min(...s));
+      p.decor = [{ id: "d1", t: "chair", c: "sand", x: 600, y: 0, z: 1100, r: 0, s: 1, on: "floor", sn: 1 }];
+      persist(); setView("survey"); await w(200); o.btn = $("btnClear").textContent; $("btnClear").click(); await w(100);
+      const txt = () => $("clearList").textContent; o.on = $("shClear").classList.contains("on"); o.t1 = txt();
+      o.fits = $("shClear").scrollWidth <= 361; o.tap = Math.min(...[...document.querySelectorAll("#shClear .btn")].map(b => b.offsetHeight));
+      p.decor = []; $("clMinIn").value = "600"; $("clMinIn").dispatchEvent(new Event("change")); o.t2 = txt(); o.min = state.settings.passMin;
+      $("clMinIn").value = "900"; $("clMinIn").dispatchEvent(new Event("change")); document.querySelector("#clearList [data-n]").click(); await w(100); o.sel = selMod; o.closed = !$("shClear").classList.contains("on");
+      clearOpen(); $("clOpen3d").click(); await w(300); o.open = roomOpen; o.r3 = $("shRoom3D").classList.contains("on") && !!document.querySelector("#room3dChips [data-rclear]"); closeSheets(); roomOpen = 0;
+      o.same = JSON.stringify([p.pieces, p.configs]) === before;
+      return o;
+    });
+    ok("D-302: scaunul din fața sertarului și trecerea îngustă se spun; fără ele, totul se deschide; distinta neatinsă", r.on && /⚠ 2/.test(r.btn) && /Sertarul de la Sertare se lovește de scaun/.test(r.t1) && /Între Sertare și peretele 3 rămân \d+ mm/.test(r.t1) && /Totul se deschide/.test(r.t2) && r.min === 600 && r.same && !errs.length, JSON.stringify(r) + errs.join("|"));
+    ok("D-302: clapa care urcă iese în față cu înălțimea ei, sertarul cu lungimea casei; «Arată pe plan», «Vezi deschis în 3D»; încape pe 360 px", r.lift[0] === 1 && r.lift[1] > 850 && r.lift[2] > 350 && r.lift[2] < 410 && r.run > 480 && r.run < 540 && r.sel === "Sertare" && r.closed && r.open === 1 && r.r3 && r.fits && r.tap >= 44, JSON.stringify(r));
+    await cx.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();
