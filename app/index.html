@@ -1069,6 +1069,8 @@ nav button{font-family:var(--font-body);text-transform:none;letter-spacing:0;fon
 .mb-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .mb-row .ti{flex:none;width:38px;height:42px;color:var(--text);opacity:.85}
 #shBodies .btn{min-height:44px}
+.cl-h{margin:16px 0 0;font-size:14px;font-weight:700}.cl-h.w{color:var(--warn-t)}
+.cl-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.cl-row span{flex:1;min-width:0;overflow-wrap:anywhere}.cl-row .btn{flex:none;width:auto}
 .mb-tx{flex:1;min-width:0}.mb-tx b{display:block;overflow-wrap:anywhere}
 .mb-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.mb-act .btn{flex:0 1 auto;width:auto}
 
@@ -2818,6 +2820,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
           <div class="chips" style="justify-content:center;margin-top:6px">
             <button class="chip" id="btnRoom3D" data-i="svRoom3D">Camera in 3D</button>
             <button class="chip" id="btnRoomOpen" data-i="svOpenDoors">Ante aperte</button>
+            <button class="chip" id="btnClear" hidden></button>
           </div>
           <div class="sv-note" id="svPlanTap" style="text-align:center;margin-top:6px;font-size:12px"></div>
         </div>
@@ -3319,6 +3322,17 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   <div id="demoBody"></div>
   <p class="mini" style="margin-top:10px" data-i="demoNote"></p>
   <div class="btnrow" style="margin-top:12px"><button class="btn" id="demoClose" data-i="cancel">Annulla</button></div>
+</div>
+
+<!-- D-302: «Se deschide tot?» (ebanist-clear.js, pur). Lista se construiește în clearRender(). -->
+<div class="sheet" id="shClear" role="dialog" aria-modal="true" aria-labelledby="clTitleH" style="max-height:90vh;overflow-y:auto">
+  <div class="sheet-grip"></div>
+  <h3 id="clTitleH" data-i="clTitle">Se deschide tot?</h3>
+  <p class="mini" data-i="clHint"></p>
+  <div id="clearList"></div>
+  <div class="f" style="margin-top:14px"><label for="clMinIn" data-i="clMin"></label><input type="number" id="clMinIn" inputmode="numeric" min="500" max="2000" step="10"></div>
+  <p class="mini" data-i="clNote" style="margin-top:8px"></p>
+  <button class="btn red" id="clOpen3d" data-i="cl3d" style="margin-top:12px"></button>
 </div>
 
 <!-- D-300: «Corpurile mele» (ebanist-bodies.js, pur): corpurile salvate de om (settings.presetAdd). Lista se construiește în bodiesRender(). -->
@@ -4095,6 +4109,7 @@ if(window.CORE_REV!=="5.204.0") document.write('<script src="./ebanist-core.js?r
 <script src="./ebanist-glassshelf.js"></script>
 <script src="./ebanist-defects-i18n.js"></script>
 <script src="./ebanist-bodies.js"></script>
+<script src="./ebanist-clear.js"></script>
 <script src="./ebanist-defects.js"></script>
 <script src="./ebanist-grain-i18n.js"></script>
 <script src="./ebanist-zoom.js"></script>
@@ -5760,7 +5775,7 @@ if(typeof PHOTOAI_I18N!=="undefined") for(const L of Object.keys(PHOTOAI_I18N)) 
 if(typeof SLOPE_I18N!=="undefined") for(const L of Object.keys(SLOPE_I18N)) Object.assign(I18N[L],SLOPE_I18N[L]);   // D-224: calculator de pante
 if(typeof TRANSPORT_I18N!=="undefined") for(const L of Object.keys(TRANSPORT_I18N)) Object.assign(I18N[L],TRANSPORT_I18N[L]);   // D-237: transport și acces
 if(typeof SAW_I18N!=="undefined") for(const L of Object.keys(SAW_I18N)) Object.assign(I18N[L],SAW_I18N[L]);   // D-232: «La circular»
-for(const L of Object.keys(EBBodies.I18N)) Object.assign(I18N[L],EBBodies.I18N[L]);   // D-300
+for(const L of Object.keys(EBBodies.I18N)) Object.assign(I18N[L],EBBodies.I18N[L],EBClear.I18N[L]);   // D-300, D-302
 if(typeof DEFECTS_I18N!=="undefined") for(const L of Object.keys(DEFECTS_I18N)) Object.assign(I18N[L],DEFECTS_I18N[L]);
 if(typeof GRAIN_I18N!=="undefined") for(const L of Object.keys(GRAIN_I18N)) Object.assign(I18N[L],GRAIN_I18N[L]);
 if(typeof PARTREV_I18N!=="undefined") for(const L of Object.keys(PARTREV_I18N)) Object.assign(I18N[L],PARTREV_I18N[L]);
@@ -21049,9 +21064,16 @@ function placedModule(p,name,fr,pl){
         leaf:[[xm+th/2,bz],[xm+th/2,bz+F.w]].map(t=>toRoom(fr,from,t[0],t[1],off,rot,piv))});
       continue;
     }
+    if(b.sub==="lift"&&b.lift){                          // D-302: clapa urcă și iese în față cu înălțimea ei, nu se rotește într-o parte
+      const d=b.lift.motion==="parallel"?25:b.y1-b.y0;
+      swings.push({kind:"door",w:Math.round(w),yLo:b.y0+lift,yHi:b.y1+lift,
+        poly:[[bx0,bz],[bx1,bz],[bx1,bz+d],[bx0,bz+d]].map(t=>toRoom(fr,from,t[0],t[1],off,rot,piv))});
+      continue;
+    }
     if(b.sub==="drawerIn") continue;                    // sta dietro l'anta: urta l'anta, non la stanza
     if(b.sub==="drawer"){
-      const d=Math.max(250,Math.min(600,(cfg.P||500)-30));
+      /* D-302: cursa = lungimea casei (ieșire completă), nu o estimare din adâncimea corpului */
+      const gz=b.grp?Math.min.apply(null,m.boxes.filter(q=>q.grp===b.grp).map(q=>q.z0)):NaN, d=b.z0-gz>50?b.z0-gz:Math.max(250,Math.min(600,(cfg.P||500)-30));
       swings.push({kind:"drawer",yLo:b.y0+lift,yHi:b.y1+lift,
         poly:[[bx0,bz],[bx1,bz],[bx1,bz+d],[bx0,bz+d]].map(t=>toRoom(fr,from,t[0],t[1],off,rot,piv))});
       continue;
@@ -21147,6 +21169,37 @@ function roomLayout(){
   return {frames,mods,issues:uniq};
 }
 
+/* ---- D-302: «Se deschide tot?» ---- */
+const CLEAR_NOFRONT=["blat","cadru","tavolo","letto","scrivania","lambriu","boiserie","contur","tondo","angolare"];   /* nu se stă drept în fața lor sau n-au o singură față; rămân obstacole */
+function clearCheck(RL){
+  RL=RL||roomLayout(); if(!RL||!RL.mods.length) return null;
+  const p=proj();
+  const mods=RL.mods.filter(m=>!bfIsFrame(p,m.name)).map(m=>{ const a=toRoom(m.fr,m.from,0,0,m.off,m.rot,m.piv), b=toRoom(m.fr,m.from,0,100,m.off,m.rot,m.piv);
+    return {name:m.name,yLo:m.yLo,yHi:m.yHi,foot:m.foot,n:{x:(b.x-a.x)/100,y:(b.y-a.y)/100},wall:m.fr.i,off:m.off,aisle:m.d>=150&&!CLEAR_NOFRONT.includes(m.cfg.type),swings:m.swings}; });
+  const r=EBClear.check({mods,frames:RL.frames,decor:p.decor,catalog:window.EBDecor?EBDecor.CATALOG:{},passMin:state.settings.passMin});
+  r.issues=RL.issues; r.n=RL.issues.length+r.hits.length+r.pass.length; return r;
+}
+function roomIssueTxt(x){ const k={before:"svIssBefore",over:"svIssOver",hit:"svIssHit",door:"svIssDoor",drawer:"svIssDrawer",doorWall:"svIssDoorWall",drawerWall:"svIssDrawerWall"}[x.t];
+  return ts(k).replace("{a}",()=>x.a).replace("{b}",()=>x.b||"").replace("{mm}",x.mm||""); }
+function clearRender(){
+  const r=clearCheck(), box=$("clearList"), fill=(k,o)=>t(k).replace(/\{(\w+)\}/g,(m,x)=>x in o?o[x]:m);
+  $("clMinIn").value=EBClear.passMin(state.settings.passMin); $("clOpen3d").disabled=!r;
+  if(!r){ box.innerHTML=`<div class="empty"><p>${esc(ts("svNoPlaced"))}</p></div>`; return; }
+  const dn=d=>state.lang==="de"?t("dcT_"+d):t("dcT_"+d).toLowerCase();
+  const sec=(k,w,rows)=>rows.length?`<p class="cl-h${w?" w":""}">${esc((w?"⚠ ":"")+t(k))} (${rows.length})</p>`+rows.map(q=>`<div class="cl-row"><span>${esc(q[1])}</span><button class="btn sm" data-n="${esc(q[0])}">${esc(t("clShow"))}</button></div>`).join(""):"";
+  const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+  box.innerHTML=(r.n?"":`<p class="mini" style="margin-top:10px;color:var(--ok);font-weight:600">✓ ${esc(t("clOk"))}</p>`)
+    +sec("clHits",1,r.issues.map(x=>[x.a,cap(roomIssueTxt(x))]).concat(r.hits.map(h=>[h.a,cap(roomIssueTxt({t:h.t,a:h.a,b:dn(h.d)}))])))
+    +sec("clPass",1,r.pass.map(q=>[q.a,fill("clPassRow",{a:q.a,b:q.b||(q.d?dn(q.d):fill("clWall",{n:q.wall})),mm:q.mm})+(q.open!=null?" "+fill("clPassOpen",{a:q.a,mm:q.open}):"")]))
+    +sec("clBoth",0,r.both.map(q=>[q.a,fill("clBothRow",q)]));
+}
+function clearOpen(){ closeSheets(); clearRender(); openSheet("shClear"); }
+$("btnClear").addEventListener("click",clearOpen);
+$("clearList").addEventListener("click",e=>{ const b=e.target.closest("[data-n]"); if(!b) return;
+  closeSheets(); if(currentView!=="survey") setView("survey"); selectMod(b.dataset.n); $("svPlanCard").scrollIntoView({block:"center"}); });
+$("clMinIn").addEventListener("change",e=>{ state.settings.passMin=EBClear.passMin(e.target.value); persist(); clearRender(); renderPlan(); });
+$("clOpen3d").addEventListener("click",()=>{ roomOpen=1; $("btnRoomOpen").classList.add("on"); renderPlan(); $("btnRoom3D").click(); });
+
 /* camera intreaga in 3D: aceleasi cutii, mutate din coordonatele modulului in cele ale camerei */
 let roomOpen=0, roomOpenOnly=null, roomOpenK=0.55, roomHits=[];   /* D-290: prezentare — numai anumite sertare («corp|grup»), cu altă cursă; null = tot, ca înainte; D-291: când e dat, ușile stau închise */   // roomHits: [{door, hit}] — uși/sertare deschise care lovesc alt corp (D-175)
 /* ce se vede în „Camera în 3D”: tot (null), un singur corp (numele lui) sau numai filler-ele ("__filler"); pereții rămân mereu */
@@ -21160,12 +21213,13 @@ function renderRoomChips(){
   const RL=roomLayout(); const names=RL?RL.mods.map(m=>m.name):[];
   /* deschide toate ușile și sertarele direct din vizorul 3D al camerei (D-183), nu numai din butonul de la releveu */
   const gl=gl3dOn()&&names.length, rOn=gl&&window.GL3D.state.render;
-  const openChip=(names.length?`<button class="chip sm${roomOpen?" on":""}" data-ro="1">${esc(ts("room3dOpenAll"))}</button>`:"")
+  const openChip=(names.length?`<button class="chip sm${roomOpen?" on":""}" data-ro="1">${esc(ts("room3dOpenAll"))}</button><button class="chip sm" data-rclear="1">${esc(t("clTitle"))}</button>`:"")
     +(gl?`<button class="chip sm${rOn?" on":""}" data-rrender="1" aria-pressed="${rOn?"true":"false"}">${esc(t("lkRenderBtn"))}</button><button class="chip sm" data-rdecor="1">${esc(t("dcBtn"))}</button>`:"");
   const wireX=()=>{ const r=el.querySelector("[data-rrender]"), d=el.querySelector("[data-rdecor]");
     if(r) r.addEventListener("click",()=>{ lookRender(!window.GL3D.state.render); renderRoomChips(); });
     if(d) d.addEventListener("click",()=>{ if(EBDecorUI.isOpen()) EBDecorUI.close(); else EBDecorUI.open("decor"); }); };
-  const wireOpen=()=>{ const b=el.querySelector("[data-ro]"); if(!b) return; b.addEventListener("click",()=>{
+  const wireOpen=()=>{ const c=el.querySelector("[data-rclear]"); if(c) c.addEventListener("click",clearOpen);
+    const b=el.querySelector("[data-ro]"); if(!b) return; b.addEventListener("click",()=>{
     roomOpen=roomOpen?0:1; const o=$("btnRoomOpen"); if(o) o.classList.toggle("on",!!roomOpen); renderPlan(); drawRoom3D(); }); };
   if(names.length<2){ el.innerHTML=openChip; wireOpen(); wireX(); return; }
   if(roomSel&&roomSel!=="__filler"&&names.indexOf(roomSel)<0) roomSel=null;
@@ -21961,6 +22015,7 @@ $("btnBfAdd").addEventListener("click",bfAdd);
 /* lista de amplasare: fiecare modul pe ce perete si la ce cota, plus problemele */
 function renderRoomList(RL){
   const box=$("svRoomList"); if(!box) return;
+  { const CK=clearCheck(RL), b=$("btnClear"); b.hidden=!CK; if(CK) b.textContent=t("clTitle")+(CK.n?" · ⚠ "+CK.n:""); }   // D-302
   wireRefreshOnLeave(box); if(editingIn(box)) return;
   if($("btnRoom3D")){ $("btnRoom3D").textContent=ts("svRoom3D"); $("btnRoomOpen").textContent=ts("svOpenDoors"); }
   $("svRoomLbl").textContent=ts("svRoomLbl"); $("svRoomHint").textContent=ts("svRoomHint")+" "+ts("svTapDrag");
@@ -21983,10 +22038,7 @@ function renderRoomList(RL){
   const RL2=RL||roomLayout();
   if(RL2&&RL2.issues.length){
     h+=`<div class="nestwarn" style="margin-top:10px"><b>⚠ ${esc(ts("svIssues"))}</b><ul>`+
-      RL2.issues.map(function(x){
-        const k={before:"svIssBefore",over:"svIssOver",hit:"svIssHit",door:"svIssDoor",drawer:"svIssDrawer",doorWall:"svIssDoorWall",drawerWall:"svIssDrawerWall"}[x.t];
-        return "<li>"+esc(ts(k).replace("{a}",x.a).replace("{b}",x.b||"").replace("{mm}",x.mm||""))+"</li>";
-      }).join("")+`</ul></div>`;
+      RL2.issues.map(x=>"<li>"+esc(roomIssueTxt(x))+"</li>").join("")+`</ul></div>`;
   } else if(RL2&&RL2.mods.length){
     h+=`<p class="mini" style="margin-top:10px;color:var(--ok);font-weight:600">✓ ${esc(ts("svNoIssues"))}</p>`;
   }
@@ -25850,12 +25902,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.207.0"; /* APP_VER-MARKER */
+const APP_VER="5.208.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v418";
+const SW_CACHE="ebanist-v419";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
