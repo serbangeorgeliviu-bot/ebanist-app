@@ -107,7 +107,7 @@ module.exports = [
   ambience: "paper rustle, keyboard-free quiet, room tone",
   notModelled: ["travertine and walnut desk top, as one piece (desk top is the standard desk board)", "cable rosette beyond the Ø60 pass-through", "reading-bench cushion", "the 2200 mm desk of the datasheet: the model uses 1400 mm"] },
 
-{ ep: 7, room: "bar", title: "The Bar & Wine Room", set: 10, spec: "bar-calma",
+{ ep: 7, room: "bar", title: "The Bar & Wine Room", set: 10, spec: "bar-previz",
   hook: { callout: "70 bottles per glass cabinet.", vo: "Seventy bottles per cabinet.", target: { lx: 400, lz: 0, y: 1400 } },
   enter: { callout: "Bar & wine room · 4.2 × 4.2 m", vo: "The bar and wine room." },
   pan: [{ lx: 400, lz: 0, y: 1500, callout: "Wall: 800+866+867+867+800" }, { lx: 2100, lz: 0, y: 1300 }, { lx: 3800, lz: 0, y: 1500 }],

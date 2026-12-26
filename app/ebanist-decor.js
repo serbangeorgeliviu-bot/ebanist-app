@@ -72,6 +72,8 @@
     tumblers: { w: 250, d: 90, h: 100, on: "shelf", c: "white" },
     decanter: { w: 170, d: 170, h: 290, on: "shelf", c: "white" },
     bottles:  { w: 500, d: 300, h: 82, on: "shelf", c: "ink" },
+    winerow:  { w: 300, d: 80, h: 302, on: "shelf", c: "ink" },
+    spirits:  { w: 300, d: 100, h: 265, on: "shelf", c: "bronze" },
     plates:   { w: 250, d: 250, h: 70, on: "shelf", c: "white" },
     chairwood: { w: 520, d: 560, h: 830, on: "floor", c: "cream" },
     pendantshort: { w: 1500, d: 60, h: 2700, on: "floor", c: "ink" },
@@ -90,6 +92,7 @@
     smallbowls: { w: 220, d: 110, h: 110, on: "top", c: "stone" },
     utensils: { w: 130, d: 130, h: 330, on: "top", c: "cream" },
     barstool: { w: 480, d: 500, h: 885, on: "floor", c: "cream" },
+    barstoolw: { w: 480, d: 500, h: 885, on: "floor", c: "cream" },
     pendantbar: { w: 1800, d: 50, h: 2700, on: "floor", c: "bronze" },
     /* D-291: spălătoria din clipuri. Aparatele, chiuveta albă, bara de uscare, coșul și mătura sunt numai desen; cotele sunt estimări de pe cadre, nu de catalog. */
     washer:   { w: 600, d: 600, h: 850, on: "floor", c: "white" },
@@ -456,6 +459,21 @@
       case "wineglasses": return [-90, 0, 90].map(function (x, i) { return Lt([x, 0, i === 1 ? -14 : 6], "wineglass", "glass"); });
       case "tumblers": return [-84, 0, 84].map(function (x, i) { return Lt([x, 0, i === 1 ? 10 : -6], "tumbler", "glass"); });
       case "decanter": return [Lt([0, 0, 0], "decanter", "glass")];
+      case "winerow": {   /* trei sticle de vin în picioare, cu etichetă */
+        var wr = [];
+        [-100, 0, 100].forEach(function (x, i) {
+          wr.push(Lt([x, 0, 0], "wine", "bottle"));
+          wr.push(C([x, 100, 0], [40.6, 40.6, 80], "paper", i === 1 ? "#e8e0cc" : "#d9d2c0"), C([x, 291, 0], [17, 17, 24], "metal", i === 2 ? "#8e2f35" : "#2a2a2a"));
+        });
+        return wr;
+      }
+      case "spirits": {   /* trei sticle de băuturi, forme diferite, cu lichid chihlimbariu */
+        var AM = ["#8a4b18", "#a8641f", "#6e3714"], CAP2 = "#2a2a2a";
+        return [
+          B([-100, 90, 0], [78, 180, 52], "gloss", AM[0], 12), C([-100, 200, 0], [15, 15, 40], "gloss", AM[0]), C([-100, 233, 0], [19, 19, 28], "metal", CAP2), B([-100, 85, 27], [56, 72, 2], "paper", PAPER, 2),
+          S([0, 70, 0], [62, 70, 46], "gloss", AM[1]), C([0, 160, 0], [14, 14, 60], "gloss", AM[1]), S([0, 205, 0], [22, 22, 22], "metal", METAL),
+          C([100, 105, 0], [36, 36, 210], "gloss", AM[2]), C([100, 225, 0], [14, 14, 36], "gloss", AM[2]), C([100, 252, 0], [17, 17, 26], "metal", CAP2), C([100, 100, 0], [36.8, 36.8, 74], "paper", PAPER)];
+      }
       case "bottles": {   /* cinci sticle culcate, cu gâtul spre cameră (+z); pas 100 mm — pentru portsticlă */
         var bt = [], cap = ["#c9a45a", "#8e2f35", "#d8d2c4", "#2a2a2a", "#8e2f35"];
         [-200, -100, 0, 100, 200].forEach(function (x, i) {
@@ -536,8 +554,8 @@
         });
         return ut;
       }
-      case "barstool": {   /* scaun de bar: cochilie tapițată (spătarul spre -z), patru picioare subțiri de stejar ușor evazate și cadru pentru picioare */
-        var OA = "#a9845c", bs = [];
+      case "barstoolw": case "barstool": {   /* scaun de bar: cochilie tapițată (spătarul spre -z), patru picioare subțiri de stejar ușor evazate și cadru pentru picioare */
+        var OA = t === "barstoolw" ? "#4a3022" : "#a9845c", bs = [];
         [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { bs.push(C([q[0] * 185, 265, q[1] * 180], [19, 13, 536], "wood", OA, [-q[1] * 3.2, 0, q[0] * 3.2])); });
         bs.push(B([0, 200, 196], [388, 24, 22], "wood", OA, 6), B([0, 200, -196], [388, 24, 22], "wood", OA, 6), B([-200, 218, 0], [22, 22, 380], "wood", OA, 6), B([200, 218, 0], [22, 22, 380], "wood", OA, 6));
         bs.push(B([0, 572, 10], [460, 86, 440], "fab", "main", 40), B([0, 730, -196], [440, 300, 80], "fab", "main", 140, [-8, 0, 0]));

@@ -80,6 +80,7 @@ function appEngine() {
   { const tb = path.join(APP, "ebanist-table.js"); if (fs.existsSync(tb)) vm.runInContext(fs.readFileSync(tb, "utf8"), s, { filename: "ebanist-table.js" }); }
   { const cu = path.join(APP, "ebanist-cushion.js"); if (fs.existsSync(cu)) vm.runInContext(fs.readFileSync(cu, "utf8"), s, { filename: "ebanist-cushion.js" }); }
   { const ha = path.join(APP, "ebanist-hall.js"); if (fs.existsSync(ha)) vm.runInContext(fs.readFileSync(ha, "utf8"), s, { filename: "ebanist-hall.js" }); }
+  { const hb = path.join(APP, "ebanist-bar.js"); if (fs.existsSync(hb)) vm.runInContext(fs.readFileSync(hb, "utf8"), s, { filename: "ebanist-bar.js" }); }
   { const cl9 = path.join(APP, "ebanist-classic.js"); if (fs.existsSync(cl9)) vm.runInContext(fs.readFileSync(cl9, "utf8"), s, { filename: "ebanist-classic.js" }); }
   { const ma = path.join(APP, "ebanist-media.js"); if (fs.existsSync(ma)) vm.runInContext(fs.readFileSync(ma, "utf8"), s, { filename: "ebanist-media.js" }); }
   { const wk = path.join(APP, "ebanist-walkcam.js"); if (fs.existsSync(wk)) vm.runInContext(fs.readFileSync(wk, "utf8"), s, { filename: "ebanist-walkcam.js" }); }

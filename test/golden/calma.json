@@ -176,34 +176,27 @@
   "cutHash": "7451ed36fee4c9b0"
  },
  "bar": {
-  "bodies": 9,
-  "cutRows": 57,
-  "panelPieces": 195,
-  "operations": 612,
-  "sheets": 188,
+  "bodies": 32,
+  "cutRows": 121,
+  "panelPieces": 152,
+  "operations": 696,
+  "sheets": 133,
   "hwLines": 46,
-  "hwQty": 182,
+  "hwQty": 242.04,
   "hwFree": 0,
-  "netto": 4910.62,
+  "netto": 4842.19,
   "buildWarn": {},
   "auditBlocking": 0,
-  "auditWarn": 6,
-  "opsWarn": {
-   "opsWineNoDrill": 2,
-   "opsOpenNoDrill": 4
-  },
+  "auditWarn": 0,
+  "opsWarn": {},
   "hwTypes": {
-   "minifix": 48,
-   "tassello": 48,
-   "cerniera": 40,
-   "led": 2,
-   "leddim": 2,
-   "pushdunit": 8,
-   "guida": 16,
-   "reggipiano": 24
+   "minifix": 96,
+   "tassello": 96,
+   "cerniera": 36,
+   "guida": 18
   },
-  "roomMods": 9,
-  "cutHash": "fc1908cc64e64db9"
+  "roomMods": 32,
+  "cutHash": "1e3777e8983a3c6d"
  },
  "dormitor": {
   "bodies": 8,
