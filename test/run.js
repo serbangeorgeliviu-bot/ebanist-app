@@ -466,7 +466,7 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
     setView("build"); await wait(400);
     state.settings.presetAdd = []; renderPresetChips();
     out.serie = document.querySelectorAll("#presetChips .chip").length;
-    out.attesi = Object.keys(PRESETS).length + 1 + (document.getElementById("btnVanity") ? 1 : 0) + (document.getElementById("btnMirror") ? 1 : 0) + (document.getElementById("btnColumn") ? 1 : 0);   // tipi di serie + "tipo nuovo" + "baza sub lavoar" (D-200) + "dulap cu oglindă" (D-202)
+    out.attesi = Object.keys(PRESETS).length + 2 + (document.getElementById("btnVanity") ? 1 : 0) + (document.getElementById("btnMirror") ? 1 : 0) + (document.getElementById("btnColumn") ? 1 : 0);   // tipi di serie + "tipo nuovo" + "baza sub lavoar" (D-200) + "dulap cu oglindă" (D-202)
 
     // 1. salvare la configurazione corrente come tipo, con un ostacolo di cantiere presente
     buildObst = [{ x: 100, y: 200, w: 80, h: 80 }];
@@ -8702,6 +8702,38 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-297: «Fix» din editor face panou fix: jumătate din balamale și mânere, rând propriu în listă", r.keep0 === 2 && r.foc && r.title && r.opts === ",left,right,fix" && r.f.fixed === true && !r.f.hinge && r.val === "fix" && r.hw0[0] > 0 && r.hw1[0] === r.hw0[0] / 2 && r.hw1[1] === r.hw0[1] / 2 && /Pannello fisso×1/.test(r.rows) && /Anta[^,]*×1/.test(r.rows), JSON.stringify(r));
     ok("D-297: panoul fix nu are găuri, se spune că prinderea se alege; se întoarce la ușă fără urme", r.ops === 0 && r.warn && r.back && r.name === "Panou fix" && /Panou fix/.test(r.sum) && /"fixed":true/.test(r.ai) && !errs.length, JSON.stringify(r) + errs.join("|"));
     await fx.close();
+  }
+
+  /* D-300: «Corpurile mele» — salvat din Piese, pus în alt proiect, independent de Constructor, materialul propriu adus înapoi, fișier */
+  {
+    const bx = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" }), bp = await bx.newPage(), errs = []; bp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await bp.goto(URL + "?lang=ro"); await bp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const r = await bp.evaluate(async () => {
+      const w = ms => new Promise(z => setTimeout(z, ms)), $ = i => document.getElementById(i), o = {}, S = state.settings; closeSheets(); window.isPro = () => true;
+      const ans = async v => { for (let i = 0; i < 40 && !document.querySelector("#dlgOverlay.on"); i++) await w(25); const q = $("dlgInput"); if (q && v != null) q.value = v; $("dlgYes").click(); await w(80); };
+      S.presetAdd = []; S.matAdd = [{ id: "mPropriu", custom: 1, l: { ro: "Stejar atelier", it: "Rovere" }, sup: "—", th: 19, price: 10, c: "#aa8855", tx: "solid", pw: 2800, ph: 2070 }];
+      const cfg = JSON.parse(JSON.stringify({ ...PRESETS.armadio, name: "Dulap atelier", L: 800, matFront: "mPropriu", obstacles: [] }));
+      const p = { id: uid(), name: "A", pieces: [], configs: {} }, p2 = { id: uid(), name: "B", pieces: [], configs: {} }; state.projects.unshift(p, p2); state.activeId = p.id;
+      generateInto(p, cfg); persist(); setView("list"); await w(200);
+      const b = document.querySelector("[data-savebody]"), h = document.querySelector(".mod-h"); const nm = h.querySelector("h3"); o.name = nm.scrollWidth <= nm.clientWidth + 1; o.fits = o.name && h.scrollWidth <= h.clientWidth + 1 && b.getBoundingClientRect().right <= 360;
+      b.click(); await ans("Dulap atelier"); o.saved = presetUser().length === 1 && presetUser()[0].mats.length === 1 && !presetUser()[0].cfg.matStamp;
+      const rows = q => JSON.stringify(q.pieces.map(x => [x.elemento, x.lung, x.larg, x.pz, x.bordo, x.materiale]));
+      state.activeId = p2.id; S.matAdd = []; setView("build"); await w(200); $("btnBodies").click(); await w(100); o.open = $("shBodies").classList.contains("on"); o.row = $("bodiesList").textContent;
+      o.over = $("shBodies").scrollWidth <= 361; o.tap = Math.min(...[...document.querySelectorAll("#shBodies .btn")].map(x => x.offsetHeight));
+      document.querySelector('#bodiesList [data-a="ins"]').click(); await w(200);
+      o.same = rows(p2) === rows(p); o.mat = !!matById("mPropriu"); o.view = currentView; o.blk = blocking(auditModule(p2.configs["Dulap atelier"], p2.pieces)).length; closeSheets();
+      bodyInsert(presetUser()[0]); await w(150); closeSheets(); o.names = Object.keys(p2.configs).join();
+      $("btnBodies"); setView("build"); document.querySelector("#presetChips .chip-user").click(); await w(100); buildCfg.L = 999; if (buildCfg.hwSel) buildCfg.hwSel.man = "x"; if (buildCfg.partitions) buildCfg.partitions.push({}); o.indep = presetUser()[0].cfg.L === 800 && JSON.stringify(EBBodies.clean(p.configs["Dulap atelier"])) === JSON.stringify(presetUser()[0].cfg);
+      const f = JSON.stringify(EBBodies.pack(presetUser(), APP_VER)); S.presetAdd = []; importJson(f); await w(80); o.imp = presetUser().length; importJson(f); await w(80); o.imp2 = presetUser().length + $("toast").textContent;
+      const rn = bodyRename(presetUser()[0].id); await ans("Dulap nou"); await rn; o.ren = presetUser()[0].name + presetUser()[0].cfg.name;
+      S.presetAdd[0].cfg.matFront = "nuexista"; delete S.presetAdd[0].mats; const n0 = p2.pieces.length; state.activeId = p2.id; bodyInsert(presetUser()[0]); await w(150); o.miss = p2.pieces.length === n0 && currentView === "build" && /nu mai există/.test($("toast").textContent);
+      const dl = bodyDelete(presetUser()[0].id); await ans(null); await dl; o.gone = presetUser().length === 0;
+      return o;
+    });
+    ok("D-300: corpul salvat din Piese se pune în alt proiect cu aceeași distinctă, iar materialul propriu șters revine", r.saved && r.open && /Dulap atelier/.test(r.row) && r.same && r.mat && r.view === "list" && r.blk === 0 && r.names === "Dulap atelier,Dulap atelier (2)", JSON.stringify(r));
+    ok("D-300: ce se schimbă în Constructor nu intră în corpul salvat; fișierul nu dublează; redenumire, ștergere, material lipsă spus", r.indep && r.imp === 1 && /^1.*deja existente: 1/.test(r.imp2) && r.ren === "Dulap nouDulap nou" && r.miss && r.gone && !errs.length, JSON.stringify(r) + errs.join("|"));
+    ok("D-300: pe 360 px foaia și capul corpului nu ies din ecran, butoanele au 44 px", r.fits && r.over && r.tap >= 44, JSON.stringify(r));
+    await bx.close();
   }
 
   const bad = results.filter(r => !r.cond).length;
