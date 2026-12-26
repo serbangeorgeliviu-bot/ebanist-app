@@ -489,7 +489,7 @@ a.chip-dark:hover{background:rgba(255,255,255,.18)}
 .tt-play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;font-size:24px;padding-left:4px}
 .tt-meta{color:#fff;font-size:13px;line-height:1.35}
 .tt-meta b{display:block;font-weight:600;margin-bottom:4px}
-@media (max-width:860px){.tt-in{grid-template-columns:1fr}}
+@media (max-width:860px){.tt-in{grid-template-columns:minmax(0,1fr)}.tt-sec .btn{white-space:normal;text-align:center}}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px,6vw,72px);max-width:1180px}
 .tier{border:1px solid var(--line2);border-radius:20px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;background:var(--char2);box-shadow:0 20px 50px -34px rgba(25,35,15,.4)}
 .tier-pro{background:var(--green);border-color:var(--green);color:#fff}
@@ -769,6 +769,70 @@ html.xh input,html.xh textarea{cursor:text}
 .vstrip video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r);background:#0c0a09;display:block;max-height:78vh}
 .vstrip figcaption{margin-top:10px;color:var(--txt3);font-size:12px}
 @media (max-width:760px){.vstrip{grid-template-columns:1fr;max-width:340px;margin-inline:auto}}
+.pj-sec{padding-block:clamp(56px,8vw,120px) clamp(28px,4vw,56px)}
+.pj{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(20px,3.4vw,56px);align-items:center;margin-top:clamp(30px,5vw,72px)}
+.pj:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
+.pj:nth-of-type(even) .ba{order:2}
+.pj-k{color:var(--gold-ink);font-size:12px}
+.pj-h{font:400 clamp(1.9rem,3.4vw,3.2rem)/1.02 var(--serif);letter-spacing:-.025em;margin-top:12px}
+.pj-h a{text-decoration:none}
+.pj-h a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+.pj-h em{color:var(--green2)}
+.pj-p{color:var(--txt2);margin-top:14px;max-width:46ch}
+.pj-f{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line2)}
+.pj-f>div{display:flex;flex-direction:column-reverse}
+.pj-f dd{font:400 clamp(1.4rem,2vw,1.9rem)/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.pj-f dt{font-size:13px;color:var(--txt3);margin-top:3px}
+.pj-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pj-a .btn{min-height:46px;padding:0 20px}
+.ba{--p:50%;position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--graphite);cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 22px 60px -30px rgba(14,59,42,.55)}
+.ba picture,.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-height:none;border-radius:0;pointer-events:none}
+.ba-b{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p))}
+.ba-t{position:absolute;bottom:12px;z-index:2;padding:7px 11px;border-radius:999px;background:rgba(20,26,19,.72);color:#fff;font-size:12px;line-height:1;pointer-events:none;transition:opacity .25s}
+.ba-ta{left:12px}.ba-tb{right:12px}
+.ba.at-b .ba-ta,.ba.at-a .ba-tb{opacity:0}
+.ba-h{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.14);z-index:2;pointer-events:none}
+.ba-h svg{position:absolute;top:50%;left:50%;max-width:none;width:48px;height:48px;margin:-24px;padding:12px;border-radius:50%;background:#fff;color:var(--green);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 4px 16px rgba(0,0,0,.28);transition:transform .3s var(--ease)}
+.ba:hover .ba-h svg{transform:scale(1.08)}
+.ba-r{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;pointer-events:none;z-index:3}
+.ba-r:focus-visible+.ba-h svg{outline:3px solid var(--gold);outline-offset:3px}
+.is-ba .pj-f{justify-content:flex-start;margin-top:20px}
+.pj-gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);max-width:1100px;padding-block:clamp(24px,4vw,48px) clamp(48px,7vw,96px)}
+.pj-gal img{width:100%;height:auto;border-radius:var(--r)}
+.pj-gal figcaption{margin-top:8px;color:var(--txt3);font-size:12px}
+.pj-list{padding-bottom:clamp(40px,6vw,90px)}
+.pj-list .pj{margin-top:clamp(22px,3vw,40px)}
+.pj-list .pj+.pj{margin-top:clamp(40px,5vw,72px)}
+.blog-page .blog-list{max-width:var(--max)}
+.blog-list-h{margin:0 0 clamp(18px,2.4vw,30px)}
+.blog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.blog-grid .blog-card{grid-template-columns:1fr;align-content:start;gap:16px}
+.blog-grid .blog-card+.blog-card{margin-top:0}
+.blog-hero-idx{max-width:var(--max);padding-bottom:clamp(20px,3vw,36px)}
+.serie-go{margin-top:28px}
+.nav a{white-space:nowrap}
+.nav a[aria-current]{color:var(--txt);box-shadow:0 2px 0 var(--gold)}
+@media (max-width:900px){.pj,.pj:nth-of-type(even){grid-template-columns:1fr;gap:18px;margin-top:34px}.pj:nth-of-type(even) .ba{order:0}.pj-sec .ba,.pj-list .ba{aspect-ratio:4/3}.pj+.pj{margin-top:52px}}
+@media (max-width:760px){.pj-gal,.blog-grid{grid-template-columns:1fr}
+.ba-h svg{width:44px;height:44px;margin:-22px;padding:11px}}
+@media (max-width:1180px){
+#top .bar{flex-wrap:wrap;height:auto;min-height:68px;padding-block:8px 0;row-gap:0}
+#top .nav{display:flex;order:9;flex:0 0 calc(100% + 2*var(--gut));margin:0 calc(-1*var(--gut));padding:0 calc(var(--gut) - 10px);gap:2px;overflow-x:auto;scrollbar-width:none;height:46px;transition:height .3s var(--ease),opacity .2s,visibility .3s}
+#top .nav::-webkit-scrollbar{display:none}
+#top .nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 10px;font-size:15px;color:var(--txt)}
+#top.down .nav{height:0;opacity:0;visibility:hidden}
+#top .bar>:not(.nav){margin-bottom:6px}
+}
+@media (max-width:1180px){.hero{padding-top:128px}}
+@media (min-width:1181px) and (max-width:1380px){#top .nav{gap:18px;margin-left:12px}#top .langs a{padding:8px 5px}}
+@media (max-width:760px){
+.btease,.news,.vstrip{display:flex;gap:12px;max-width:none;margin-inline:calc(-1*var(--gut));padding:4px var(--gut) 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);position:relative;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.btease>*,.news>*,.vstrip>*{flex:0 0 min(80%,320px);scroll-snap-align:start}
+.vstrip>*{flex-basis:min(66%,260px)}
+}
+@media (max-width:359px){.top .bar>.tt-btn{display:none}}
+@media (max-width:760px){.panel3d{right:0}}
+.devs{overflow-x:clip}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cum eviți ciobirea la tăierea melaminei și a plăcilor laminate","description":"Margini ciobite la PAL melaminat: ce față merge sus, ce disc folosești, incizorul, banda adezivă și ordinea tăierilor. Reguli practice pentru atelier.","inLanguage":"ro","url":"https://ebanist.com/ro/blog/avoid-melamine-chipping/","image":"https://ebanist.com/site/og/blog-whats-new.jpg","datePublished":"2026-11-25","dateModified":"2026-11-25","author":{"@type":"Organization","name":"Domus Renov SRL"},"publisher":{"@type":"Organization","name":"Domus Renov SRL","email":"info@ebanist.com"},"mainEntityOfPage":"https://ebanist.com/ro/blog/avoid-melamine-chipping/"}</script>
 <script data-goatcounter="https://ebanist.goatcounter.com/count" data-goatcounter-settings='{"allow_local":false}' async src="/site/js/count.js"></script>
@@ -848,6 +912,13 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
       <span class="badge" aria-hidden="true"><svg><use href="#ebLogo"/></svg></span>
       <span>EBANIST</span>
     </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/ro/#projects">Proiecte</a>
+      <a href="/ro/blog/">Blog</a>
+      <a href="/ro/#features">Funcții</a>
+      <a href="/ro/#pricing">Preț</a>
+      <a href="/ro/help/">Ajutor</a>
+    </nav>
     <span class="sp"></span>
     <nav class="langs" aria-label="Limbă"><a href="/blog/avoid-melamine-chipping/" hreflang="en" lang="en">EN</a><a href="/ro/blog/avoid-melamine-chipping/" hreflang="ro" lang="ro" aria-current="page">RO</a></nav>
     <details class="lang-pick"><summary aria-label="Limbă: română"><span class="mono">RO</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary><nav class="lang-menu" aria-label="Limbă"><a href="/blog/avoid-melamine-chipping/" hreflang="en" lang="en"><b class="mono">EN</b><span>English</span></a><a href="/ro/blog/avoid-melamine-chipping/" hreflang="ro" lang="ro" aria-current="page"><b class="mono">RO</b><span>română</span></a></nav></details>
@@ -874,6 +945,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
       <div class="blog-item"><span class="mono">05</span><div><h2 class="case-h2">5. Taie cu adaos, apoi finisează, iar cantuirea vine la urmă</h2><p>Dacă o muchie vizibilă contează, lasă câțiva milimetri și taie la cota finală într-o trecere curată. Canturile lipite ascund defecte mici, deci planifică tăieturile astfel încât cele mai bune muchii să rămână vizibile.</p></div></div>
       <aside class="case-note"><h3>Unde ajută lista de debitare</h3><p>O listă cu cota finită și, dacă alegi, cota de tăiere minus cantul pe același rând evită retăierile care te costă plăci. Ebanist scoate ambele numere pentru fiecare piesă.</p></aside>
     </section>
+    
   </article>
 
   <section class="final case-final">
@@ -910,5 +982,6 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
     <nav class="langs langs-foot" aria-label="Limbă"><a href="/blog/avoid-melamine-chipping/" hreflang="en" lang="en">EN</a><a href="/ro/blog/avoid-melamine-chipping/" hreflang="ro" lang="ro" aria-current="page">RO</a></nav>
   </div>
 </footer>
+<script src="/site/js/compare.js?v=5.201.0.s7" defer></script>
 </body>
 </html>

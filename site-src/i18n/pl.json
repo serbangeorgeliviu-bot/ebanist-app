@@ -376,7 +376,7 @@
  "blog.idx.metaTitle": "Blog Ebanist: nowości i realne przypadki projektowania mebli",
  "blog.idx.desc": "Nowości i wersje Ebanist, aplikacji do projektowania mebli dla stolarzy.",
  "blog.idx.h": "Blog",
- "blog.idx.lead": "Nowości i wersje od twórców Ebanist.",
+ "blog.idx.lead": "Projekty, nowości i pomysły od twórców Ebanist.",
  "blog.idx.card.t": "Nowości w Ebanist 4.57–4.64",
  "blog.idx.card.p": "Pomiar sprawdzający zamknięcie, arkusze wykonania A3, połączenia od minifixa po Domino, prowadnice według kart producenta.",
  "blog.idx.read": "Przeczytaj artykuł",
@@ -518,5 +518,14 @@
  "cut.note": "Wymiary są wykończone. Okleina, etykiety, okucia i cała szafka pochodzą z projektu w Ebanist.",
  "cut.ctaH": "Zacznij od mebla, nie od listy.",
  "cut.ctaP": "W Ebanist rysujesz mebel, a lista formatek, plan cięcia, etykiety i instrukcja montażu powstają same.",
- "cut.kept": "Odpad"
+ "cut.kept": "Odpad",
+ "nav.projects": "Projekty",
+ "pj.kicker": "Najnowsze projekty",
+ "pj.h": "Prosto z <em>deski kreślarskiej.</em>",
+ "pj.sub": "Projekty narysowane w Ebanist, od ściany po ostatni element. Przeciągnij uchwyt.",
+ "pj.read": "Zobacz projekt",
+ "pj.open3d": "Otwórz w 3D",
+ "pj.drag": "Przeciągnij, aby porównać",
+ "nav.blog": "Blog",
+ "blog.idx.list": "Artykuły i nowości"
 }

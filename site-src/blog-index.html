@@ -39,6 +39,13 @@
       <span class="badge" aria-hidden="true"><svg><use href="#ebLogo"/></svg></span>
       <span>EBANIST</span>
     </a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{@home}}#projects">{{nav.projects}}</a>
+      <a href="{{@blogIdx}}" aria-current="page">{{nav.blog}}</a>
+      <a href="{{@home}}#features">{{nav.features}}</a>
+      <a href="{{@home}}#pricing">{{nav.price}}</a>
+      <a href="{{@helpIdx}}">{{help.nav}}</a>
+    </nav>
     <span class="sp"></span>
     <nav class="langs" aria-label="{{nav.langLabel}}">{{@langlinks}}</nav>
     {{@langpick}}
@@ -47,12 +54,18 @@
 </header>
 
 <main id="main" class="case blog">
-  <header class="wrap blog-hero">
+  <header class="wrap blog-hero blog-hero-idx">
     <p class="kicker mono">{{blog.idx.title}}</p>
     <h1 class="case-h1">{{blog.idx.h}}</h1>
     <p class="sub">{{blog.idx.lead}}</p>
   </header>
+  <section class="wrap pj-list" aria-label="{{pj.kicker}}">
+    <p class="kicker mono">{{pj.kicker}}</p>
+    {{@projectsTop}}
+  </section>
   <section class="wrap blog-list">
+    <h2 class="case-h2 blog-list-h">{{blog.idx.list}}</h2>
+    <div class="blog-grid">
     {{@guidecards}}
     <a class="blog-card blog-card-text" href="{{@post6Url}}" data-goatcounter-click="blog-card-6">
       <div><p class="mono">{{blog6.date}}</p><h2 class="case-h2">{{blog6.idx.card.t}}</h2><p>{{blog6.idx.card.p}}</p><span class="mono blog-read">{{blog.idx.read}} →</span></div>
@@ -64,6 +77,7 @@
       <picture><img src="{{@poster}}" width="1280" height="720" alt="" loading="lazy"></picture>
       <div><p class="mono">{{blog.date}}</p><h2 class="case-h2">{{blog.idx.card.t}}</h2><p>{{blog.idx.card.p}}</p><span class="mono blog-read">{{blog.idx.read}} →</span></div>
     </a>
+    </div>
   </section>
 </main>
 
@@ -90,5 +104,6 @@
     <nav class="langs langs-foot" aria-label="{{nav.langLabel}}">{{@langlinks}}</nav>
   </div>
 </footer>
+<script src="/site/js/compare.js?v={{@ver}}" defer></script>
 </body>
 </html>

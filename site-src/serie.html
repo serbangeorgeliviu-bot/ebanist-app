@@ -39,6 +39,13 @@
       <span class="badge" aria-hidden="true"><svg><use href="#ebLogo"/></svg></span>
       <span>EBANIST</span>
     </a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{@home}}#projects">{{nav.projects}}</a>
+      <a href="{{@blogIdx}}">{{nav.blog}}</a>
+      <a href="{{@home}}#features">{{nav.features}}</a>
+      <a href="{{@home}}#pricing">{{nav.price}}</a>
+      <a href="{{@helpIdx}}">{{help.nav}}</a>
+    </nav>
     <span class="sp"></span>
     <nav class="langs" aria-label="{{nav.langLabel}}">{{@langlinks}}</nav>
     {{@langpick}}
@@ -52,7 +59,7 @@
       <p class="kicker mono">{{@skicker}}</p>
       <h1 class="case-h1">{{@sh}}</h1>
       <p class="sub">{{@slead}}</p>
-      <p><a class="btn btn-laser btn-xl" href="{{@sdemo}}" data-goatcounter-click="serie-demo">{{@sbtn}} <span aria-hidden="true">→</span></a></p>
+      <p class="serie-go"><a class="btn btn-laser btn-xl" href="{{@sdemo}}" data-goatcounter-click="serie-demo">{{@sbtn}} <span aria-hidden="true">→</span></a></p>
       <p class="mono blog-date">{{@snote}}</p>
     </header>
 
@@ -101,5 +108,6 @@
 (function(){try{var q=new URLSearchParams(location.search),s=(q.get("utm_source")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,30);if(!s||s==="site")return;
 document.querySelectorAll('a[href^="/app/"]').forEach(function(a){var u=new URL(a.getAttribute("href"),location.origin);u.searchParams.set("utm_source",s);u.searchParams.set("utm_medium","social");a.setAttribute("href",u.pathname+u.search);});}catch(e){}})();
 </script>
+<script src="/site/js/compare.js?v={{@ver}}" defer></script>
 </body>
 </html>

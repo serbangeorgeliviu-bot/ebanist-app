@@ -376,7 +376,7 @@
  "blog.idx.metaTitle": "Blogul Ebanist: noutăți și cazuri reale de mobilier",
  "blog.idx.desc": "Noutăți și versiuni Ebanist, aplicația de proiectare mobilier pentru tâmplari.",
  "blog.idx.h": "Blog",
- "blog.idx.lead": "Noutăți și versiuni de la cei care construiesc Ebanist.",
+ "blog.idx.lead": "Proiecte, noutăți și idei de la cei care construiesc Ebanist.",
  "blog.idx.card.t": "Noutăți în Ebanist 4.57–4.64",
  "blog.idx.card.p": "Releveu care își verifică închiderea, foi A3 de fabricație, îmbinări de la minifix la Domino, ghidaje din fișele producătorului.",
  "blog.idx.read": "Citește articolul",
@@ -518,5 +518,14 @@
  "cut.note": "Cotele sunt cele finite. Cantul, etichetele, feroneria și tot corpul vin din proiectul din Ebanist.",
  "cut.ctaH": "Pornește de la corp, nu de la listă.",
  "cut.ctaP": "În Ebanist desenezi corpul, iar lista de debitare, planul, etichetele și fișa de montaj ies singure.",
- "cut.kept": "Rest"
+ "cut.kept": "Rest",
+ "nav.projects": "Proiecte",
+ "pj.kicker": "Ultimele proiecte",
+ "pj.h": "Proaspăt ieșite <em>de pe planșetă.</em>",
+ "pj.sub": "Proiecte desenate în Ebanist, de la perete la ultima piesă. Trage de mâner.",
+ "pj.read": "Vezi proiectul",
+ "pj.open3d": "Deschide în 3D",
+ "pj.drag": "Trage ca să compari",
+ "nav.blog": "Blog",
+ "blog.idx.list": "Articole și noutăți"
 }

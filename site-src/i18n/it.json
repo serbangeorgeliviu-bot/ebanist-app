@@ -376,7 +376,7 @@
  "blog.idx.metaTitle": "Blog Ebanist: novità e casi reali di progettazione mobili",
  "blog.idx.desc": "Novità e versioni di Ebanist, l'app di progettazione mobili per falegnami.",
  "blog.idx.h": "Blog",
- "blog.idx.lead": "Novità e versioni da chi costruisce Ebanist.",
+ "blog.idx.lead": "Progetti, novità e idee da chi costruisce Ebanist.",
  "blog.idx.card.t": "Novità in Ebanist 4.57–4.64",
  "blog.idx.card.p": "Rilievo che controlla la chiusura, fogli A3 di fabbricazione, giunzioni dal minifix al Domino, guide dalle schede del produttore.",
  "blog.idx.read": "Leggi l'articolo",
@@ -518,5 +518,14 @@
  "cut.note": "Le misure sono finite. Bordi, etichette, ferramenta e tutto il mobile vengono dal progetto in Ebanist.",
  "cut.ctaH": "Parti dal mobile, non dall'elenco.",
  "cut.ctaP": "In Ebanist disegni il mobile e distinta, schema di taglio, etichette e scheda di montaggio escono da soli.",
- "cut.kept": "Ritaglio"
+ "cut.kept": "Ritaglio",
+ "nav.projects": "Progetti",
+ "pj.kicker": "Ultimi progetti",
+ "pj.h": "Appena usciti <em>dal tavolo da disegno.</em>",
+ "pj.sub": "Progetti disegnati in Ebanist, dalla parete all'ultimo pezzo. Trascina il cursore.",
+ "pj.read": "Guarda il progetto",
+ "pj.open3d": "Apri in 3D",
+ "pj.drag": "Trascina per confrontare",
+ "nav.blog": "Blog",
+ "blog.idx.list": "Articoli e novità"
 }

@@ -376,7 +376,7 @@
  "blog.idx.metaTitle": "Ebanist-Blog: Neuigkeiten und Praxisfälle zur Möbelplanung",
  "blog.idx.desc": "Neuigkeiten und Versionen von Ebanist, der Möbelplanungs-App für Tischler.",
  "blog.idx.h": "Blog",
- "blog.idx.lead": "Neuigkeiten und Versionen von den Machern von Ebanist.",
+ "blog.idx.lead": "Projekte, Neuigkeiten und Ideen von den Machern von Ebanist.",
  "blog.idx.card.t": "Neu in Ebanist 4.57–4.64",
  "blog.idx.card.p": "Aufmaß mit Schlussprüfung, A3-Fertigungsblätter, Verbindungen vom Minifix bis Domino, Auszüge nach Herstellerblättern.",
  "blog.idx.read": "Artikel lesen",
@@ -518,5 +518,14 @@
  "cut.note": "Maße sind Fertigmaße. Kanten, Etiketten, Beschläge und der ganze Schrank kommen aus dem Entwurf in Ebanist.",
  "cut.ctaH": "Vom Möbel ausgehen, nicht von der Liste.",
  "cut.ctaP": "In Ebanist zeichnen Sie das Möbel, und Stückliste, Schnittplan, Etiketten und Montageblatt entstehen von selbst.",
- "cut.kept": "Rest"
+ "cut.kept": "Rest",
+ "nav.projects": "Projekte",
+ "pj.kicker": "Neueste Projekte",
+ "pj.h": "Frisch vom <em>Zeichenbrett.</em>",
+ "pj.sub": "Projekte, in Ebanist gezeichnet, von der Wand bis zum letzten Teil. Ziehen Sie am Griff.",
+ "pj.read": "Projekt ansehen",
+ "pj.open3d": "In 3D öffnen",
+ "pj.drag": "Ziehen zum Vergleichen",
+ "nav.blog": "Blog",
+ "blog.idx.list": "Artikel und Neuigkeiten"
 }

@@ -376,7 +376,7 @@
  "blog.idx.metaTitle": "Ebanist blog: updates and furniture design cases",
  "blog.idx.desc": "News and releases of Ebanist, the furniture design app for cabinetmakers.",
  "blog.idx.h": "Blog",
- "blog.idx.lead": "News and releases from the people who build Ebanist.",
+ "blog.idx.lead": "Projects, news and ideas from the people who build Ebanist.",
  "blog.idx.card.t": "What's new in Ebanist 4.57–4.64",
  "blog.idx.card.p": "Survey that checks its closing, A3 fabrication sheets, joints from minifix to Domino, runners from the manufacturer's sheets.",
  "blog.idx.read": "Read the article",
@@ -518,5 +518,14 @@
  "cut.note": "Sizes are finished sizes. Edge banding, labels, hardware and the whole cabinet come from the design in Ebanist.",
  "cut.ctaH": "Start from the cabinet, not from the list.",
  "cut.ctaP": "In Ebanist you draw the unit and the cut list, the layout, the labels and the assembly sheet come out on their own.",
- "cut.kept": "Offcut"
+ "cut.kept": "Offcut",
+ "nav.projects": "Projects",
+ "pj.kicker": "Latest projects",
+ "pj.h": "Fresh off the <em>drawing board.</em>",
+ "pj.sub": "Projects drawn in Ebanist, from the wall to the last part. Drag the handle.",
+ "pj.read": "See the project",
+ "pj.open3d": "Open in 3D",
+ "pj.drag": "Drag to compare",
+ "nav.blog": "Blog",
+ "blog.idx.list": "Articles and news"
 }

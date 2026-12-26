@@ -30,7 +30,9 @@
 
   /* ---------- antetul devine opac după primii pixeli ---------- */
   var top = $("#top");
-  function onScrollHead() { top.classList.toggle("solid", (window.scrollY || 0) > 30); }
+  var lastY = 0;
+  /* pe telefon rândul de linkuri se strânge la coborâre și revine la urcare (D-296) */
+  function onScrollHead() { var y = window.scrollY || 0; top.classList.toggle("solid", y > 30); if (Math.abs(y - lastY) > 6) { top.classList.toggle("down", y > lastY && y > 120); lastY = y; } }
   addEventListener("scroll", onScrollHead, { passive: true }); onScrollHead();
 
   /* ---------- titluri: dezvăluire pe linii, cu mască ----------

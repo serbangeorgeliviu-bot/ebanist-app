@@ -39,6 +39,13 @@
       <span class="badge" aria-hidden="true"><svg><use href="#ebLogo"/></svg></span>
       <span>EBANIST</span>
     </a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{@home}}#projects">{{nav.projects}}</a>
+      <a href="{{@blogIdx}}">{{nav.blog}}</a>
+      <a href="{{@home}}#features">{{nav.features}}</a>
+      <a href="{{@home}}#pricing">{{nav.price}}</a>
+      <a href="{{@helpIdx}}">{{help.nav}}</a>
+    </nav>
     <span class="sp"></span>
     <nav class="langs" aria-label="{{nav.langLabel}}">{{@langlinks}}</nav>
     {{@langpick}}
@@ -60,6 +67,7 @@
     <section class="wrap blog-body">
       {{@gbody}}
     </section>
+    {{@ggal}}
   </article>
 
   <section class="final case-final">
@@ -67,7 +75,7 @@
     <div class="wrap">
       <svg class="final-logo" aria-hidden="true"><use href="#ebLogo"/></svg>
       <h2 class="case-h2 case-final-h">{{@gcta}}</h2>
-      <a class="btn btn-laser btn-xl" href="{{@app}}" data-goatcounter-click="guide-cta">{{@gctaBtn}} <span aria-hidden="true">→</span></a>
+      <a class="btn btn-laser btn-xl" href="{{@gctaUrl}}" data-goatcounter-click="guide-cta">{{@gctaBtn}} <span aria-hidden="true">→</span></a>
       <p class="final-sub"><a href="{{@blogIdx}}">{{blog.idx.title}}</a> · <a href="{{@home}}">{{blog.back}}</a></p>
     </div>
   </section>
@@ -96,5 +104,6 @@
     <nav class="langs langs-foot" aria-label="{{nav.langLabel}}">{{@langlinks}}</nav>
   </div>
 </footer>
+<script src="/site/js/compare.js?v={{@ver}}" defer></script>
 </body>
 </html>

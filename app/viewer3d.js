@@ -3325,7 +3325,7 @@ const GL3D = {
     const walk0 = R.walk, fov0 = R.camera.fov, near0 = R.camera.near, far0 = R.camera.far;
     try {
       const walk = walkNorm(o.cam);   /* o.cam: {eye,target,fov} în mm; fără el, orbita ca înainte */
-      this.render(cfg, { explode: o.explode || 0 });
+      this.render(cfg, Object.assign({}, o.scene, { explode: o.explode || 0 }));   /* o.scene: {boxes, room, leds, decor, look} = camera întreagă (D-296); fără el, corpul singur */
       Object.assign(R.st, { mode: o.mode || "real", hw: !!o.hw, holes: !!o.holes, open: !!o.open,
         sel: null, iso: false, dims: false, nums: !!o.nums, warm: !!o.warm, edges: o.edges !== false, explode: o.explode || 0 });
       if (o.led != null) R.st.ledOn = !!o.led;   /* clipuri și poze de prezentare: lumina aprinsă/stinsă și atmosfera caldă se cer explicit; documentele nu trec nimic = neschimbat */

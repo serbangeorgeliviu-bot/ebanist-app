@@ -495,7 +495,7 @@ a.chip-dark:hover{background:rgba(255,255,255,.18)}
 .tt-play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;font-size:24px;padding-left:4px}
 .tt-meta{color:#fff;font-size:13px;line-height:1.35}
 .tt-meta b{display:block;font-weight:600;margin-bottom:4px}
-@media (max-width:860px){.tt-in{grid-template-columns:1fr}}
+@media (max-width:860px){.tt-in{grid-template-columns:minmax(0,1fr)}.tt-sec .btn{white-space:normal;text-align:center}}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px,6vw,72px);max-width:1180px}
 .tier{border:1px solid var(--line2);border-radius:20px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;background:var(--char2);box-shadow:0 20px 50px -34px rgba(25,35,15,.4)}
 .tier-pro{background:var(--green);border-color:var(--green);color:#fff}
@@ -775,6 +775,70 @@ html.xh input,html.xh textarea{cursor:text}
 .vstrip video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r);background:#0c0a09;display:block;max-height:78vh}
 .vstrip figcaption{margin-top:10px;color:var(--txt3);font-size:12px}
 @media (max-width:760px){.vstrip{grid-template-columns:1fr;max-width:340px;margin-inline:auto}}
+.pj-sec{padding-block:clamp(56px,8vw,120px) clamp(28px,4vw,56px)}
+.pj{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(20px,3.4vw,56px);align-items:center;margin-top:clamp(30px,5vw,72px)}
+.pj:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
+.pj:nth-of-type(even) .ba{order:2}
+.pj-k{color:var(--gold-ink);font-size:12px}
+.pj-h{font:400 clamp(1.9rem,3.4vw,3.2rem)/1.02 var(--serif);letter-spacing:-.025em;margin-top:12px}
+.pj-h a{text-decoration:none}
+.pj-h a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+.pj-h em{color:var(--green2)}
+.pj-p{color:var(--txt2);margin-top:14px;max-width:46ch}
+.pj-f{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line2)}
+.pj-f>div{display:flex;flex-direction:column-reverse}
+.pj-f dd{font:400 clamp(1.4rem,2vw,1.9rem)/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.pj-f dt{font-size:13px;color:var(--txt3);margin-top:3px}
+.pj-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pj-a .btn{min-height:46px;padding:0 20px}
+.ba{--p:50%;position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--graphite);cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 22px 60px -30px rgba(14,59,42,.55)}
+.ba picture,.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-height:none;border-radius:0;pointer-events:none}
+.ba-b{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p))}
+.ba-t{position:absolute;bottom:12px;z-index:2;padding:7px 11px;border-radius:999px;background:rgba(20,26,19,.72);color:#fff;font-size:12px;line-height:1;pointer-events:none;transition:opacity .25s}
+.ba-ta{left:12px}.ba-tb{right:12px}
+.ba.at-b .ba-ta,.ba.at-a .ba-tb{opacity:0}
+.ba-h{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.14);z-index:2;pointer-events:none}
+.ba-h svg{position:absolute;top:50%;left:50%;max-width:none;width:48px;height:48px;margin:-24px;padding:12px;border-radius:50%;background:#fff;color:var(--green);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 4px 16px rgba(0,0,0,.28);transition:transform .3s var(--ease)}
+.ba:hover .ba-h svg{transform:scale(1.08)}
+.ba-r{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;pointer-events:none;z-index:3}
+.ba-r:focus-visible+.ba-h svg{outline:3px solid var(--gold);outline-offset:3px}
+.is-ba .pj-f{justify-content:flex-start;margin-top:20px}
+.pj-gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);max-width:1100px;padding-block:clamp(24px,4vw,48px) clamp(48px,7vw,96px)}
+.pj-gal img{width:100%;height:auto;border-radius:var(--r)}
+.pj-gal figcaption{margin-top:8px;color:var(--txt3);font-size:12px}
+.pj-list{padding-bottom:clamp(40px,6vw,90px)}
+.pj-list .pj{margin-top:clamp(22px,3vw,40px)}
+.pj-list .pj+.pj{margin-top:clamp(40px,5vw,72px)}
+.blog-page .blog-list{max-width:var(--max)}
+.blog-list-h{margin:0 0 clamp(18px,2.4vw,30px)}
+.blog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.blog-grid .blog-card{grid-template-columns:1fr;align-content:start;gap:16px}
+.blog-grid .blog-card+.blog-card{margin-top:0}
+.blog-hero-idx{max-width:var(--max);padding-bottom:clamp(20px,3vw,36px)}
+.serie-go{margin-top:28px}
+.nav a{white-space:nowrap}
+.nav a[aria-current]{color:var(--txt);box-shadow:0 2px 0 var(--gold)}
+@media (max-width:900px){.pj,.pj:nth-of-type(even){grid-template-columns:1fr;gap:18px;margin-top:34px}.pj:nth-of-type(even) .ba{order:0}.pj-sec .ba,.pj-list .ba{aspect-ratio:4/3}.pj+.pj{margin-top:52px}}
+@media (max-width:760px){.pj-gal,.blog-grid{grid-template-columns:1fr}
+.ba-h svg{width:44px;height:44px;margin:-22px;padding:11px}}
+@media (max-width:1180px){
+#top .bar{flex-wrap:wrap;height:auto;min-height:68px;padding-block:8px 0;row-gap:0}
+#top .nav{display:flex;order:9;flex:0 0 calc(100% + 2*var(--gut));margin:0 calc(-1*var(--gut));padding:0 calc(var(--gut) - 10px);gap:2px;overflow-x:auto;scrollbar-width:none;height:46px;transition:height .3s var(--ease),opacity .2s,visibility .3s}
+#top .nav::-webkit-scrollbar{display:none}
+#top .nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 10px;font-size:15px;color:var(--txt)}
+#top.down .nav{height:0;opacity:0;visibility:hidden}
+#top .bar>:not(.nav){margin-bottom:6px}
+}
+@media (max-width:1180px){.hero{padding-top:128px}}
+@media (min-width:1181px) and (max-width:1380px){#top .nav{gap:18px;margin-left:12px}#top .langs a{padding:8px 5px}}
+@media (max-width:760px){
+.btease,.news,.vstrip{display:flex;gap:12px;max-width:none;margin-inline:calc(-1*var(--gut));padding:4px var(--gut) 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);position:relative;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.btease>*,.news>*,.vstrip>*{flex:0 0 min(80%,320px);scroll-snap-align:start}
+.vstrip>*{flex-basis:min(66%,260px)}
+}
+@media (max-width:359px){.top .bar>.tt-btn{display:none}}
+@media (max-width:760px){.panel3d{right:0}}
+.devs{overflow-x:clip}
 </style>
 <link rel="preload" as="image" href="/site/img/hero-carcass-900.avif" type="image/avif" media="(max-width:900px)" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ebanist","applicationCategory":"DesignApplication","operatingSystem":"Web, Android","url":"https://ebanist.com/","inLanguage":"en","installUrl":"https://play.google.com/store/apps/details?id=com.domusrenov.ebanist","description":"Cabinet design app: cut list, part labels, assembly sheet and quotes from your phone. Works offline. Free for 1 project.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro","price":"9","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"9","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","name":"Founders","price":"149","priceCurrency":"EUR"}],"publisher":{"@type":"Organization","name":"Domus Renov SRL","email":"info@ebanist.com","sameAs":["https://www.tiktok.com/@ebanist.app","https://www.instagram.com/ebanistapp/","https://www.facebook.com/profile.php?id=1338321806034355","https://play.google.com/store/apps/details?id=com.domusrenov.ebanist"]}}</script>
@@ -1041,9 +1105,10 @@ c66 -3 133 -12 160 -22z"/>
       <span>EBANIST</span>
     </a>
     <nav class="nav" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="/blog/" data-goatcounter-click="nav-blog">Blog</a>
       <a href="#story">How it works</a>
       <a href="#features">Features</a>
-      <a href="#output">Output</a>
       <a href="#pricing">Pricing</a>
       <a href="/help/">Help</a>
     </nav>
@@ -1086,6 +1151,52 @@ c66 -3 133 -12 160 -22z"/>
       <div class="dims" id="heroDims" aria-hidden="true"></div>
       <figcaption class="drag mono">Drag to rotate</figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="sec pj-sec" id="projects">
+  <div class="wrap">
+    <p class="kicker mono rv">Latest projects</p>
+    <h2 class="h2 split">Fresh off the <em>drawing board.</em></h2>
+    <p class="sub rv">Projects drawn in Ebanist, from the wall to the last part. Drag the handle.</p>
+    <article class="pj">
+      <div class="ba" data-ba><picture><source type="image/avif" srcset="/site/img/projects/nancy-closed-800.avif 800w, /site/img/projects/nancy-closed-1600.avif 1600w" sizes="(max-width:900px) 100vw, 800px"><img src="/site/img/projects/nancy-closed-1600.webp" srcset="/site/img/projects/nancy-closed-800.webp 800w, /site/img/projects/nancy-closed-1600.webp 1600w" sizes="(max-width:900px) 100vw, 800px" width="1600" height="900" alt="Classic ivory sideboard with bookcases and an oak top, rendered in Ebanist" loading="lazy" draggable="false"></picture><div class="ba-b"><picture><source type="image/avif" srcset="/site/img/projects/nancy-open-800.avif 800w, /site/img/projects/nancy-open-1600.avif 1600w" sizes="(max-width:900px) 100vw, 800px"><img src="/site/img/projects/nancy-open-1600.webp" srcset="/site/img/projects/nancy-open-800.webp 800w, /site/img/projects/nancy-open-1600.webp 1600w" sizes="(max-width:900px) 100vw, 800px" width="1600" height="900" alt="" loading="lazy" draggable="false"></picture></div>
+      <span class="ba-t ba-ta mono" aria-hidden="true">Closed</span><span class="ba-t ba-tb mono" aria-hidden="true">Open</span>
+      <input class="ba-r" type="range" min="0" max="100" value="50" step="1" aria-label="Closed / Open — Drag to compare"><span class="ba-h" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+      <div class="pj-c"><p class="mono pj-k">Project · Classic style</p><h3 class="pj-h"><a href="/blog/nancy-classic-sideboard/" data-goatcounter-click="project-nancy-classic-sideboard">Nancy's <em>sideboard.</em></a></h3><p class="pj-p">Nancy wanted a classic ivory wall with oak and warm light. We drew all of it in Ebanist, from the cornice down to the last shelf.</p>
+        <dl class="pj-f"><div><dt>wall length</dt><dd>4.66 m</dd></div><div><dt>board parts</dt><dd>182</dd></div><div><dt>of board</dt><dd>41.8 m²</dd></div></dl>
+        <p class="pj-a"><a class="btn btn-laser btn-sm" href="/blog/nancy-classic-sideboard/" data-goatcounter-click="project-btn-nancy-classic-sideboard">See the project <span aria-hidden="true">→</span></a></p></div>
+    </article>
+    <article class="pj">
+      <div class="ba" data-ba><picture><source type="image/avif" srcset="/site/img/projects/calma-kitchen-day-800.avif 800w, /site/img/projects/calma-kitchen-day-1600.avif 1600w" sizes="(max-width:900px) 100vw, 800px"><img src="/site/img/projects/calma-kitchen-day-1600.webp" srcset="/site/img/projects/calma-kitchen-day-800.webp 800w, /site/img/projects/calma-kitchen-day-1600.webp 1600w" sizes="(max-width:900px) 100vw, 800px" width="1600" height="900" alt="Calma Materica kitchen with a travertine island, rendered in Ebanist" loading="lazy" draggable="false"></picture><div class="ba-b"><picture><source type="image/avif" srcset="/site/img/projects/calma-kitchen-evening-800.avif 800w, /site/img/projects/calma-kitchen-evening-1600.avif 1600w" sizes="(max-width:900px) 100vw, 800px"><img src="/site/img/projects/calma-kitchen-evening-1600.webp" srcset="/site/img/projects/calma-kitchen-evening-800.webp 800w, /site/img/projects/calma-kitchen-evening-1600.webp 1600w" sizes="(max-width:900px) 100vw, 800px" width="1600" height="900" alt="" loading="lazy" draggable="false"></picture></div>
+      <span class="ba-t ba-ta mono" aria-hidden="true">Day</span><span class="ba-t ba-tb mono" aria-hidden="true">Evening</span>
+      <input class="ba-r" type="range" min="0" max="100" value="50" step="1" aria-label="Day / Evening — Drag to compare"><span class="ba-h" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+      <div class="pj-c"><p class="mono pj-k">Project · Riviera 2027</p><h3 class="pj-h"><a href="/blog/calma-materica-riviera-2027/" data-goatcounter-click="project-calma-materica-riviera-2027">Calma <em>Materica.</em></a></h3><p class="pj-p">A Riviera house drawn room by room in Ebanist. The idea is simple: what the render shows is exactly what gets built.</p>
+        <dl class="pj-f"><div><dt>rooms you can open</dt><dd>6</dd></div><div><dt>board parts</dt><dd>771</dd></div><div><dt>modules</dt><dd>84</dd></div></dl>
+        <p class="pj-a"><a class="btn btn-laser btn-sm" href="/blog/calma-materica-riviera-2027/" data-goatcounter-click="project-btn-calma-materica-riviera-2027">See the project <span aria-hidden="true">→</span></a><a class="btn btn-line btn-sm" href="/app/?lang=en&demo=calma&utm_source=site&utm_medium=web&utm_campaign=calma-materica-riviera-2027" data-goatcounter-click="project-3d-calma-materica-riviera-2027">Open in 3D</a></p></div>
+    </article>
+  </div>
+</section>
+
+<section class="sec btease-sec" id="blog">
+  <div class="wrap">
+    <p class="kicker mono rv">From the blog</p>
+    <h2 class="h2 split">News and ideas for <em>cabinet makers.</em></h2>
+    <div class="btease">
+      <a class="btease-card rv" href="/blog/whats-new-december-2026/" data-goatcounter-click="teaser-whats-new-december-2026">
+      <figure class="blog-thumb"><picture><source type="image/avif" srcset="/site/img/3d-explode-1200.avif"><img src="/site/img/3d-explode-1200.webp" width="1200" height="872" alt="" loading="lazy"></picture></figure>
+      <div><p class="mono">21 December 2026</p><h3>What's new in Ebanist: 21 November – 21 December 2026</h3><p>Site mode on the phone, step-by-step assembly sheets, bathroom furniture, lift-up beds, Shaker doors, an at-the-saw screen and designing from a photo with your own AI.</p></div>
+    </a>
+      <a class="btease-card rv" href="/blog/bathroom-furniture-vanity-mirror-column/" data-goatcounter-click="teaser-bathroom-furniture-vanity-mirror-column">
+      <figure class="blog-thumb"><picture><source type="image/avif" srcset="/site/img/case/bagno-finished-900.avif"><img src="/site/img/case/bagno-finished-900.webp" width="900" height="1200" alt="" loading="lazy"></picture></figure>
+      <div><p class="mono">21 December 2026</p><h3>Designing bathroom furniture: vanity unit, mirror cabinet and column</h3><p>How to plan bathroom furniture that survives damp and plumbing: the siphon decides the drawer, sealed edges, mirror cabinet with LED, tall column, wall hanging.</p></div>
+    </a>
+      <a class="btease-card rv" href="/blog/design-furniture-from-a-photo-ai/" data-goatcounter-click="teaser-design-furniture-from-a-photo-ai">
+      <figure class="blog-thumb"><picture><source type="image/avif" srcset="/site/img/3d-closed-1200.avif"><img src="/site/img/3d-closed-1200.webp" width="1200" height="872" alt="" loading="lazy"></picture></figure>
+      <div><p class="mono">21 December 2026</p><h3>Design furniture from a photo with the AI you already use</h3><p>Turn a photo of a room into a furniture project with ChatGPT, Claude or Gemini: you give the size, Ebanist writes the request and checks the answer. No server, no extra cost.</p></div>
+    </a>
+    </div>
+    <p class="btease-all rv"><a class="btn btn-line" href="/blog/" data-goatcounter-click="teaser-all">All articles <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
@@ -1291,28 +1402,6 @@ c66 -3 133 -12 160 -22z"/>
   </div>
 </section>
 
-<section class="sec btease-sec" id="blog">
-  <div class="wrap">
-    <p class="kicker mono rv">From the blog</p>
-    <h2 class="h2 split">News and ideas for <em>cabinet makers.</em></h2>
-    <div class="btease">
-      <a class="btease-card rv" href="/blog/whats-new-december-2026/" data-goatcounter-click="teaser-whats-new-december-2026">
-      <figure class="blog-thumb"><picture><source type="image/avif" srcset="/site/img/3d-explode-1200.avif"><img src="/site/img/3d-explode-1200.webp" width="1200" height="872" alt="" loading="lazy"></picture></figure>
-      <div><p class="mono">21 December 2026</p><h3>What's new in Ebanist: 21 November – 21 December 2026</h3><p>Site mode on the phone, step-by-step assembly sheets, bathroom furniture, lift-up beds, Shaker doors, an at-the-saw screen and designing from a photo with your own AI.</p></div>
-    </a>
-      <a class="btease-card rv" href="/blog/bathroom-furniture-vanity-mirror-column/" data-goatcounter-click="teaser-bathroom-furniture-vanity-mirror-column">
-      <figure class="blog-thumb"><picture><source type="image/avif" srcset="/site/img/case/bagno-finished-900.avif"><img src="/site/img/case/bagno-finished-900.webp" width="900" height="1200" alt="" loading="lazy"></picture></figure>
-      <div><p class="mono">21 December 2026</p><h3>Designing bathroom furniture: vanity unit, mirror cabinet and column</h3><p>How to plan bathroom furniture that survives damp and plumbing: the siphon decides the drawer, sealed edges, mirror cabinet with LED, tall column, wall hanging.</p></div>
-    </a>
-      <a class="btease-card rv" href="/blog/design-furniture-from-a-photo-ai/" data-goatcounter-click="teaser-design-furniture-from-a-photo-ai">
-      <figure class="blog-thumb"><picture><source type="image/avif" srcset="/site/img/3d-closed-1200.avif"><img src="/site/img/3d-closed-1200.webp" width="1200" height="872" alt="" loading="lazy"></picture></figure>
-      <div><p class="mono">21 December 2026</p><h3>Design furniture from a photo with the AI you already use</h3><p>Turn a photo of a room into a furniture project with ChatGPT, Claude or Gemini: you give the size, Ebanist writes the request and checks the answer. No server, no extra cost.</p></div>
-    </a>
-    </div>
-    <p class="btease-all rv"><a class="btn btn-line" href="/blog/" data-goatcounter-click="teaser-all">All articles <span aria-hidden="true">→</span></a></p>
-  </div>
-</section>
-
 <section class="sec vstrip-sec" id="video">
   <div class="wrap">
     <p class="kicker mono rv">In action</p>
@@ -1463,8 +1552,9 @@ c66 -3 133 -12 160 -22z"/>
 <div class="xhair" id="xhair" aria-hidden="true"><i class="xh-h"></i><i class="xh-v"></i><span class="mono" id="xhairTxt"></span></div>
 
 <script src="/app/config/billing.js"></script>
-<script>window.EB={"lang":"en","langs":["en","ro","it","fr","de","pl","es"],"home":{"en":"/","ro":"/ro/","it":"/it/","fr":"/fr/","de":"/de/","pl":"/pl/","es":"/es/"},"langNames":{"en":"English","ro":"română","it":"italiano","fr":"français","de":"Deutsch","pl":"Polski","es":"Español"},"suggest":{"en":{"text":"This page is also in {lang}.","go":"Switch"},"ro":{"text":"Pagina e disponibilă și în {lang}.","go":"Schimbă"},"it":{"text":"Questa pagina è disponibile anche in {lang}.","go":"Cambia"},"fr":{"text":"Cette page existe aussi en {lang}.","go":"Changer"},"de":{"text":"Diese Seite gibt es auch in dieser Sprache: {lang}.","go":"Wechseln"},"pl":{"text":"Ta strona jest dostępna także w języku: {lang}.","go":"Przełącz"},"es":{"text":"Esta página también está disponible en: {lang}.","go":"Cambiar"}},"yearly":"Yearly — {y} · over three months free","pieces":["SIDE L","SIDE R","DIVIDER","SHELF","SHELF","PLINTH","DRAWER SIDE","DRAWER SIDE","DRAWER SIDE"],"app":"/app/?lang=en&utm_source=site&utm_medium=web&utm_campaign=site-en","ver":"5.200.1.s6"};</script>
-<script src="/site/js/main.js?v=5.200.1.s6" defer></script>
-<script src="/site/js/sheets.js?v=5.200.1.s6" defer></script>
+<script>window.EB={"lang":"en","langs":["en","ro","it","fr","de","pl","es"],"home":{"en":"/","ro":"/ro/","it":"/it/","fr":"/fr/","de":"/de/","pl":"/pl/","es":"/es/"},"langNames":{"en":"English","ro":"română","it":"italiano","fr":"français","de":"Deutsch","pl":"Polski","es":"Español"},"suggest":{"en":{"text":"This page is also in {lang}.","go":"Switch"},"ro":{"text":"Pagina e disponibilă și în {lang}.","go":"Schimbă"},"it":{"text":"Questa pagina è disponibile anche in {lang}.","go":"Cambia"},"fr":{"text":"Cette page existe aussi en {lang}.","go":"Changer"},"de":{"text":"Diese Seite gibt es auch in dieser Sprache: {lang}.","go":"Wechseln"},"pl":{"text":"Ta strona jest dostępna także w języku: {lang}.","go":"Przełącz"},"es":{"text":"Esta página también está disponible en: {lang}.","go":"Cambiar"}},"yearly":"Yearly — {y} · over three months free","pieces":["SIDE L","SIDE R","DIVIDER","SHELF","SHELF","PLINTH","DRAWER SIDE","DRAWER SIDE","DRAWER SIDE"],"app":"/app/?lang=en&utm_source=site&utm_medium=web&utm_campaign=site-en","ver":"5.201.0.s7"};</script>
+<script src="/site/js/main.js?v=5.201.0.s7" defer></script>
+<script src="/site/js/compare.js?v=5.201.0.s7" defer></script>
+<script src="/site/js/sheets.js?v=5.201.0.s7" defer></script>
 </body>
 </html>
