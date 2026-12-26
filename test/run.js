@@ -8543,6 +8543,35 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-295: desenul se deschide mare, rotița îl mărește, Esc îl închide", d.z0 === "1.00" && d.z1 > 1.5 && d.închis, JSON.stringify([d.z0, d.z1, d.închis]));
   }
 
+  /* D-298: poziția mânerelor aleasă de om, rotirea desenului mărit */
+  {
+    head("Poziția mânerelor, desenul rotit (D-298)");
+    const d = await pg.evaluate(() => {
+      const o = {}, vis = id => !!document.getElementById(id).offsetParent || document.getElementById(id).style.display !== "none";
+      const old = JSON.parse(JSON.stringify(buildCfg)), set = (id, v) => { const e = $(id); e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); };
+      buildCfg = { ...PRESETS.armadio, name: "Hdl", type: "standard", L: 600, H: 1600, P: 600, plinth: 0, tram: 0, doors: 1, drawers: 0, shelves: 0, hang: 0, handles: "maniglia", doorHinge: ["left"] }; syncBuildForm();
+      const mans = c => generateOperations({ boxes: buildModule(c).boxes, cfg: c, G: deriveCarcass(carcassParams(c, {})) }).hw.filter(h => h.type === "maniglia").map(h => h.w.map(Math.round));
+      o.gol = Object.keys(hdlRead()).length; o.auto = mans(cfgFromForm());
+      set("bHdlRef", "base"); o.y = vis("rowHdlY"); set("bHdlY", "900"); set("bHdlX", "55"); const c = cfgFromForm(); o.c = [c.hdlRef, c.hdlY, c.hdlX]; o.om = mans(c);
+      buildCfg = c; syncBuildForm(); o.back = [$("bHdlRef").value, $("bHdlY").value, $("bHdlX").value];
+      o.ctx = JSON.parse(aiContext("genera")).hdlY; o.ai = aiNormCfg({ hdlRef: "top", hdlY: 300, hdlDir: "v", hdsRef: "center" }, []);
+      set("bHdlY", "1595"); drawPreview(); o.nota = $("angHint").textContent.split(t("opsHandlePos")).length - 1;
+      set("bHandles", "push"); o.push = [vis("rowHdl"), Object.keys(hdlRead()).length];
+      buildCfg = old; syncBuildForm(); drawPreview();
+      const w = document.createElement("div"), pc = { length: 1600, width: 600, thickness: 18, outline: [{ x0: 0, x1: 1600, y0: 0, y1: 600 }], operations: [] };
+      w.innerHTML = partSVG(pc, 5, []); document.body.appendChild(w); EBZoom.wire(w, "svg", "it", "x"); w.querySelector("svg").dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      const z = document.querySelector(".zoomview"), sv = z.querySelector("svg"), vb = () => sv.getAttribute("viewBox").trim().split(/\s+/).map(Number), b = z.querySelector(".zv-box").getBoundingClientRect(), a0 = vb(), rot = z.querySelector('[data-z="rot"]');
+      const ins = () => [...sv.querySelectorAll("text")].every(x => { const r = x.getBoundingClientRect(); return r.left >= b.left - 1 && r.right <= b.right + 1 && r.top >= b.top - 1 && r.bottom <= b.bottom + 1; });
+      rot.click(); o.r1 = [z.dataset.turn, ins(), Math.abs(vb()[2] - a0[3]) < .1 || vb()[3] > vb()[2]]; rot.click(); o.r2 = ins(); rot.click(); o.r3 = ins(); rot.click(); o.r4 = String(vb()) === String(a0); o.et = rot.getAttribute("aria-label");
+      EBZoom.close(); w.remove(); return o;
+    });
+    ok("D-298: câmpuri goale = nimic în corp, mânerul automat", d.gol === 0 && d.auto.length === 1, JSON.stringify(d.auto));
+    ok("D-298: înălțimea și distanța scrise de om ajung la mâner și rămân în formular", d.y && String(d.c) === "base,900,55" && d.om[0][1] === 900 && d.om[0][0] !== d.auto[0][0] && String(d.back) === "base,900,55", JSON.stringify(d));
+    ok("D-298: poziția imposibilă se spune; la «Push» câmpurile dispar", d.nota === 1 && String(d.push) === "false,0", JSON.stringify([d.nota, d.push]));
+    ok("D-298: asistentul primește și scrie poziția", d.ctx === 900 && d.ai.hdlRef === "top" && d.ai.hdlY === 300 && d.ai.hdsRef === "center", JSON.stringify([d.ctx, d.ai]));
+    ok("D-298: desenul mărit se rotește, cu toate cotele înăuntru, și revine după patru sferturi", String(d.r1) === "1,true,true" && d.r2 && d.r3 && d.r4 && d.et === "Ruota", JSON.stringify([d.r1, d.r2, d.r3, d.r4, d.et]));
+  }
+
   /* D-296: ecranul Proiecte, exemplul de pornire, „Bun venit” */
   {
     head("Proiecte: proiectul activ mare, exemplul adevărat, «Bun venit» (D-296)");

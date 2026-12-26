@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.203.0 — 26 decembrie 2026
+
+**Mânerele stau unde alegi tu (D-298).** În «Proiectează», la «Mânere», alegi înălțimea mânerului la uși (de la marginea de sus sau de jos a ușii, la mijloc ori de la pardoseală), distanța găurii de la muchia de deschidere și direcția (vertical sau orizontal); la sertare, distanța de la marginea de sus ori la mijloc. În «Cote la cotă» fiecare ușă poate avea înălțimea ei. Găurile, fișa piesei, fișa de montaj și 3D-ul urmează poziția aleasă. Câmpurile goale lasă poziția automată, ca până acum. Dacă poziția nu are loc (iese din front, prea aproape de margine, peste o balama, pe sticla sau panoul unei uși cu ramă), aplicația o spune și păstrează poziția automată. **Desenul mărit se rotește**, câte un sfert de tură, din butonul ⟳ sau tasta R. Lista de debitare nu se schimbă.
+
 ## 5.202.0 — 26 decembrie 2026
 
 **Panou frontal fix (D-297).** Un front la cote exacte poate fi acum panou fix, nu numai ușă: „Fix (nu se deschide)” în lista balamalei, sau cerut în rândul AI. Are rândul lui în distinctă («Panou fix»), cu aceleași cote și același cant ca o ușă, dar fără balamale, cupe, mâner, push sau profil anti-curbare; în 3D și în cameră rămâne închis și nu lovește nimic. Fișa de montaj îl spune separat. Găurile de prindere nu se generează: prinderea se alege în atelier, iar aplicația avertizează. Rândul AI păstrează acum și «fără mâner» pe o ușă anume (până acum îl pierdea). În demo-ul «Calma Materica», panourile de travertin din living și din hol sunt acum fixe: devizul nu mai cuprinde 19 balamale care nu existau. Un corp fără panou fix are distinta de dinainte; proiectele salvate și copiile demo-ului nu se schimbă singure.
