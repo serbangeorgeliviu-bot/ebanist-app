@@ -231,6 +231,15 @@ function jointData(kind, id) {
   if (v) for (k in v) o[k] = v[k];
   return o;
 }
+/* D-299 — placa cea mai subțire în care intră, fără s-o străpungă, partea îmbinării din fața piesei F; null = nu se știe sau se adaptează singură (tenoanele DOMINO) */
+var JOINT_WEB = 1, JOINT_HW = /^(minifix|tassello|biscuit|domino|clamex|tenso|bisco|kv|cabineo|invis|divario|housing|plug)$/;
+function jointMinT(id) {
+  var kind = JOINT_OF_ID[id]; if (!kind || kind === "confirmat" || OPEN_KINDS[kind]) return null;
+  var J = jointData(kind, id); if (J.tenon_len) return null;
+  if (kind === "kv") return J.t_min;
+  var d = kind === "invis" ? J.f_depth : kind === "cabineo" ? Math.max(J.scr_depth, J.depth) : kind === "divario" ? J.depth : J.depth_face != null ? J.depth_face : J.face_depth;
+  return d > 0 ? d + JOINT_WEB : null;
+}
 function jointId(input) {
   var cfg = (input && input.cfg) || {}, id = cfg.hwSel && cfg.hwSel.conn;
   if (!id && typeof root.jointDefaultId === "function") id = root.jointDefaultId();
@@ -1725,10 +1734,26 @@ function generate1(input) {
     }
   }
 
+  /* D-299: o gaură oarbă de îmbinare mai adâncă decât placa ar ieși pe fața cealaltă. Găurile acelei îmbinări nu se generează, pe niciuna dintre piese, și se spune
+     (ca la «nodrill»): nu se scurtează singure, fiindcă elementul are lungimea lui. Ceilalți conectori ai corpului rămân. */
+  var thin = {};
+  out.hw.forEach(function (h) { if (JOINT_HW.test(h.type)) thin[h.id] = null; });
+  pcs.forEach(function (p) {
+    if (!(p.T > 0) || p.curved) return;
+    p.holes.concat(p.slots).forEach(function (h) {
+      if (h.through || h.ax !== p.tAx || !(h.hw in thin) || p.T - h.depth >= JOINT_WEB - 0.01) return;
+      if (!thin[h.hw]) { thin[h.hw] = { v: h.depth, hi: p.T }; out.warnings.push({ piece: p.pk, k: "opsJointThin", v: h.depth, hi: p.T }); }
+    });
+  });
+  if (Object.keys(thin).some(function (k) { return thin[k]; })) {
+    pcs.forEach(function (p) { ["holes", "slots"].forEach(function (k) { p[k] = p[k].filter(function (h) { return !thin[h.hw]; }); }); });
+    out.hw.forEach(function (h) { if (thin[h.id]) h.noDrill = true; });
+  }
+
   /* șuruburi, bolțuri sau dibluri care vin din cele două fețe ale unui despărțitor în același loc: împreună sunt mai lungi decât grosimea lui
      (bolț 11 + 11, diblu 12 + 12, șurub de glisieră 13 + 13 în 19 mm). Găurile rămân unde cere feroneria; se spune, o dată pe piesă. */
   pcs.forEach(function (p) {
-    var L = p.curved ? [] : p.holes.filter(function (h) { return h.ax === p.tAx && /^(perno|tassello|guida|confirmat)/.test(h.note) && !/cerniera/.test(h.note); });
+    var L = p.curved ? [] : p.holes.filter(function (h) { return h.ax === p.tAx && /^(perno|tassello|guida|confirmat|foro invis|foro vite)/.test(h.note) && !/cerniera/.test(h.note); });
     if (L.some(function (a, i) { return L.slice(i + 1).some(function (b) {
       if (a.side === b.side || a.depth + b.depth < p.T + 0.5) return false;
       var d2 = 0; for (var k = 0; k < 3; k++) if (k !== a.ax) d2 += (a.w[k] - b.w[k]) * (a.w[k] - b.w[k]);
@@ -2151,7 +2176,7 @@ function dxfForPiece(pc, opts) {
   return out.concat(body, ["0", "ENDSEC", "0", "EOF"]).join("\n") + "\n";
 }
 
-var API = { HW_DRILL: HW_DRILL, dxfForPiece: dxfForPiece, slidePositions: slidePositions, generateOperations: generate, matchOpsRow: matchRow, matchOpsRows: matchRows, dimensionSpec: dimensionSpec };
+var API = { HW_DRILL: HW_DRILL, dxfForPiece: dxfForPiece, slidePositions: slidePositions, generateOperations: generate, matchOpsRow: matchRow, matchOpsRows: matchRows, dimensionSpec: dimensionSpec, jointMinT: jointMinT };
 if (typeof module !== "undefined" && module.exports) module.exports = API;
 for (var k in API) if (Object.prototype.hasOwnProperty.call(API, k)) root[k] = API[k];
 

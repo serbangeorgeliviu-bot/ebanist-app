@@ -7,10 +7,10 @@ const E = require("./engine.js");
 const S = E.appEngine(), MM = E.MM;
 vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "app", "ebanist-ops.js"), "utf8"), S, { filename: "ebanist-ops.js" });
 const ARM = { type: "standard", L: 1000, H: 2200, P: 600, plinth: 80, tram: 1, shelves: 3, drawers: 0, doors: 2, back: 1, hang: 0, support: "zoccolo", shelfType: "mobile" };
-function gen(conn, cfg) {
+function gen(conn, cfg, th) {
   S.handleIsProfile = () => false;
   S.state.settings = { panelL: 2800, panelW: 2070, kerf: 4, matBody: "__b", matFront: "__b", matBack: "__k", matOvr: {},
-    matAdd: [MM("__b", 19), MM("__k", 3)], hwProd: { guida: "blum_tandem" } };
+    matAdd: [MM("__b", th || 19), MM("__k", 3)], hwProd: { guida: "blum_tandem" } };
   const full = Object.assign({ name: "M", matBody: "__b", matFront: "__b", matBack: "__k" }, ARM, cfg || {}, conn ? { hwSel: { conn } } : {});
   const b = S.buildModule(full), G = S.deriveCarcass(S.carcassParams(full, {}));
   return JSON.parse(JSON.stringify(S.generateOperations({ boxes: b.boxes, cfg: full, G })));
@@ -140,7 +140,7 @@ for (const [id, scr] of [["lam_cabineo_8", 8], ["lam_cabineo_12", 12]]) {
 }
 for (const [id, fd] of [["lam_invis_mx2_30", 32], ["lam_invis_mx2_14", 14]]) {
   test(`${id}: două găuri Ø12 coaxiale, 37 mm în E și ${fd} mm în F, axa la 9–15 mm de fața lui E`, () => {
-    const o = gen(id); assert.equal(o.joint, "invis");
+    const o = gen(id, null, fd === 32 ? 36 : 19); assert.equal(o.joint, "invis");
     const hws = o.hw.filter(h => h.type === "invis"); assert.ok(hws.length > 0 && hws.every(h => h.catalog === id));
     for (const h of hws) {
       const all = ops(o).filter(x => x.hw === h.id); assert.equal(all.length, 2); all.forEach(x => assert.equal(x.dia, 12));
@@ -168,4 +168,28 @@ test("balamale: ușă de 83 mm → opsHingeShort; ușă normală → fără", ()
   assert.ok(short.warnings.some(w => w.k === "opsHingeShort"), "ușa joasă trebuie să avertizeze: " + JSON.stringify(short.warnings));
   const ok = gen(null, {});
   assert.ok(!ok.warnings.some(w => w.k === "opsHingeShort"), "ușa normală nu avertizează");
+});
+
+/* D-299: partea din față a îmbinării nu străpunge niciodată placa */
+const JT = /^(minifix|tassello|biscuit|domino|clamex|tenso|bisco|kv|cabineo|invis|divario|housing|plug)$/;
+const ALL = [...new Set([...Object.keys(S.HW_DRILL.joints.variants), "gen_confirmat", "gen_biscuit", "gen_dowel", "fes_domino", "haf_minifix"])];
+test("nicio îmbinare din catalog nu străpunge placa, la nicio grosime de 12–36 mm; ce nu încape se spune", () => {
+  for (const id of ALL) for (const th of [12, 16, 18, 19, 22, 25, 30, 36]) {
+    const o = gen(id, null, th), kind = Object.fromEntries(o.hw.map(h => [h.id, h]));
+    ops(o).filter(x => x.hw && JT.test(kind[x.hw].type) && !x.through && x.face >= 5).forEach(x => assert.ok(x.depth <= x.pc.thickness - 0.99, `${id} ${th}: ${x.note} ${x.depth}`));
+    const no = o.hw.filter(h => h.noDrill);
+    assert.equal(no.length > 0, o.warnings.some(w => w.k === "opsJointThin"), `${id} ${th}`);
+    no.forEach(h => assert.ok(!ops(o).some(x => x.hw === h.id), "jumătate de îmbinare găurită"));
+    const mt = S.jointMinT(id); if (mt != null && th < mt) assert.ok(no.length, `${id} ${th}: selectorul refuză, găurirea nu`);
+  }
+});
+test("Invis Mx2: știftul de 30 mm cere 33 mm, cel de 14 mm merge de la 16 mm; feroneria rămâne numărată", () => {
+  assert.equal(S.jointMinT("lam_invis_mx2_30"), 33); assert.equal(S.jointMinT("lam_invis_mx2_14"), 15); assert.equal(S.jointMinT("fes_domino_8x50"), null);
+  const o = gen("lam_invis_mx2_30"), w = o.warnings.find(x => x.k === "opsJointThin");
+  assert.deepEqual([w.v, w.hi], [32, 19]); assert.ok(!ops(o).some(x => x.note === "foro invis"));
+  assert.equal(o.hw.filter(h => h.type === "invis").length, gen("lam_invis_mx2_14").hw.filter(h => h.type === "invis").length);
+  assert.ok(!gen("lam_invis_mx2_14", null, 16).warnings.some(x => x.k === "opsJointThin"));
+});
+test("Minifix pe placă de 12 mm: numai dornul (12 mm) cade, Minifixul rămâne", () => {
+  const o = gen(null, null, 12); assert.ok(ops(o).some(x => x.note === "eccentrico minifix") && !ops(o).some(x => x.note === "tassello"));
 });
