@@ -844,7 +844,7 @@ hr.sep{border:none;border-top:1px solid var(--line);margin:16px 0}
 .aibtn.rec{background:var(--danger);border-color:var(--danger)}
 .aibtn.rec svg{stroke:#fff}
 .aisend{flex:1;min-width:120px;height:46px;border-radius:12px;background:var(--red);color:#fff;
-  font-family:var(--font-disp);font-size:15px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;
+  font-family:var(--font-body);font-size:15px;font-weight:600;
   color:var(--on-accent);box-shadow:var(--sh-2)}
 .aisend:disabled{opacity:.55;box-shadow:none}
 .aithumb{width:46px;height:46px;border-radius:12px;object-fit:cover;border:1px solid var(--line)}
@@ -1823,6 +1823,47 @@ input,select,textarea{border-radius:12px;background:var(--field);border-color:va
   .hbtn::before,.iconbtn::before,.vsel-x::before,.cm-share::before,.sheet-x::before,.cm-exit::before,.pc-check::before{
     content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
 }
+/* ===== D-296: ecranul mic în Proiectează =====
+   I-02: când formularul urcă sub vederea 3D, aceasta se strânge într-o bandă (miniatură + cotele), ca pe 360×640 să rămână loc
+   de câmpuri. Înălțimea lipsă trece în margine, deci pagina nu sare. A-02: «Generează lista» nu stă peste rândul AI. */
+.vmin,.vtip{display:none}
+@media (max-width:759px),(max-width:1023px) and (max-height:500px){
+  .vmin{display:grid;place-items:center;flex:none;width:44px;height:44px;margin:-7px -8px -7px auto;border-radius:10px;color:var(--muted)}
+  .vmin svg{width:20px;height:20px;transition:transform .18s}
+  .vmin:active{background:var(--raised)}
+  #bldView.mini:not(.full){display:flex;align-items:stretch;height:88px;cursor:pointer}
+  #bldView.mini:not(.full) .vp{width:112px;flex:none;height:86px;min-height:0;border-right:1px solid var(--line-soft)}
+  #bldView.mini:not(.full) .vp>*{pointer-events:none!important}
+  #bldView.mini:not(.full) .vt,#bldView.mini:not(.full) .chips,#bldView.mini:not(.full) .vsel{display:none!important}
+  #bldView.mini:not(.full) .vfoot{flex:1;min-width:0;border-top:0;padding:7px 12px}
+  #bldView.mini:not(.full) #buildInfo{font-size:13px;color:var(--text)}
+  #bldView.mini:not(.full) .vmin svg{transform:rotate(180deg)}
+  #bldView.full .vmin{display:none}
+}
+@media (max-width:1023px){
+  #v-build #btnGenerate{transition:opacity .16s,transform .16s}
+  body:not(.kb-open) #v-build.gen-away #btnGenerate:not(:focus-visible){opacity:0;transform:translateY(14px);pointer-events:none}
+  /* sub butonul lipit și sub bara de jos nu se mai văd rânduri tăiate */
+  #v-build::after{content:"";position:fixed;left:0;right:0;bottom:0;z-index:29;pointer-events:none;
+    height:calc(var(--nav-h) + 58px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 72%,transparent)}
+  #v-build.gen-away::after{height:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom))}
+  body.kb-open #v-build::after{display:none}
+  #v-build input,#v-build select,#v-build summary,#v-build .matpick{scroll-margin-top:166px;scroll-margin-bottom:calc(var(--nav-h) + 90px + env(safe-area-inset-bottom))}
+}
+/* telefon: bara 3D are numai pictograme — modul pornit își arată numele în buton, iar atingerea îl scrie în josul vederii, nu peste mobilier */
+@media (max-width:560px){
+  .vt-top{top:3px;padding-top:5px;padding-bottom:5px}
+  .vt-top .vtb.on:has(span){width:auto;padding:0 10px}
+  .vt-top .vtb.on span{display:inline}
+  .vfoot.tip>.mini{display:none}
+  .vfoot.tip>.vtip{display:block;flex:1;min-width:0;font-size:12.5px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+/* B-01: 44 px la atingere pentru taburi, etichete-buton și materiale */
+@media (pointer:coarse){
+  .navseg button,.matpick,.seg button,.hwp-sug .btn{min-height:44px}
+  button.chip{min-height:38px;position:relative}
+  button.chip::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+}
 </style>
 </head>
 <body>
@@ -2208,7 +2249,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
         <div class="vsel" id="vSel" hidden></div>
       </div>
       <div class="chips" id="buildAsm" style="display:none;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px 8px 0"></div>
-      <div class="vfoot"><span class="mini" id="buildInfo"></span><span class="mini vhint" data-i="vtHint">Trascina per ruotare · tocca un pezzo</span></div>
+      <div class="vfoot"><span class="mini" id="buildInfo"></span><span class="mini vhint" data-i="vtHint">Trascina per ruotare · tocca un pezzo</span><span class="vtip" id="vTip" aria-hidden="true"></span><button type="button" class="vmin" id="btnVpMin" aria-expanded="true" aria-controls="vp3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div>
     </div>
 
     <aside class="bld-side" id="bldSide">
@@ -3937,8 +3978,6 @@ if(window.CORE_REV!=="5.200.1") document.write('<script src="./ebanist-core.js?r
 <script src="./ebanist-cncplan.js"></script>
 <script src="./ebanist-cncnest.js"></script>
 <script src="./ebanist-cnc-i18n.js"></script>
-<script src="./ebanist-cncplan.js"></script>
-<script src="./ebanist-cnc-i18n.js"></script>
 <script src="./ebanist-lift.js"></script>
 <script src="./ebanist-suppliers.js"></script>
 <script src="./ebanist-order.js"></script>
@@ -5079,6 +5118,14 @@ Object.assign(I18N.fr,{nestKeep:"Chute à garder",nestWaste:"Perte"});
 Object.assign(I18N.de,{nestKeep:"Wiederverwendbarer Rest",nestWaste:"Verschnitt"});
 Object.assign(I18N.pl,{nestKeep:"Resztka do zachowania",nestWaste:"Odpad"});
 Object.assign(I18N.es,{nestKeep:"Retal reutilizable",nestWaste:"Desperdicio"});
+/* D-296: butonul care strânge / mărește vederea 3D pe telefon */
+Object.assign(I18N.it,{vpMin:"Riduci la vista 3D",vpMax:"Ingrandisci la vista 3D"});
+Object.assign(I18N.ro,{vpMin:"Micșorează vederea 3D",vpMax:"Mărește vederea 3D"});
+Object.assign(I18N.en,{vpMin:"Shrink the 3D view",vpMax:"Enlarge the 3D view"});
+Object.assign(I18N.fr,{vpMin:"Réduire la vue 3D",vpMax:"Agrandir la vue 3D"});
+Object.assign(I18N.de,{vpMin:"3D-Ansicht verkleinern",vpMax:"3D-Ansicht vergrößern"});
+Object.assign(I18N.pl,{vpMin:"Zmniejsz widok 3D",vpMax:"Powiększ widok 3D"});
+Object.assign(I18N.es,{vpMin:"Reducir la vista 3D",vpMax:"Ampliar la vista 3D"});
 Object.assign(I18N.it,{vtDims:"Quote"});
 Object.assign(I18N.ro,{vtDims:"Cote"});
 Object.assign(I18N.en,{vtDims:"Dimensions"});
@@ -7611,6 +7658,7 @@ function setView(v,fromBack){
   $("fab").classList.toggle("on",v==="list"&&!!proj());
   render();
   window.scrollTo({top:0});
+  if(typeof vpSoon==="function") vpSoon();
   if(!fromBack) navSync();
 }
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
@@ -7659,6 +7707,7 @@ function applyLang(){
   if(typeof aiMount==="function") aiMount();
   if(typeof fsRelabel==="function") fsRelabel();
   if(typeof bldStepsSync==="function") bldStepsSync();
+  if(typeof vpSync==="function") vpSync();
 }
 
 /* ================= RENDER ================= */
@@ -25618,6 +25667,50 @@ window.addEventListener("resize",kbUpdate);
 if(window.visualViewport){ window.visualViewport.addEventListener("resize",kbUpdate); window.visualViewport.addEventListener("scroll",kbUpdate); }
 document.addEventListener("focusin",e=>{ if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) setTimeout(kbUpdate,350); });
 document.addEventListener("focusout",()=>setTimeout(kbUpdate,250));
+/* ================= ECRANUL MIC (D-296) =================
+   vpMode: "auto" = se strânge singură când formularul a urcat destul; "open" = omul a cerut-o mare (până revine sus);
+   "min" = omul a strâns-o. În "auto", înălțimea scoasă trece în margine, deci câmpurile nu se mișcă. Numai prezentare. */
+const VP_MINI=88, VP_MQ=window.matchMedia("(max-width:759px),(max-width:1023px) and (max-height:500px)");
+let vpMode="auto", _vpFull=0, _vpRaf=0, _vpTipT=null;
+function vpWantMini(o){ /* {mode,past,full,mini,busy} — pură, testată în e2e */
+  if(o.busy) return false;
+  if(o.mode!=="auto") return o.mode==="min";
+  const d=o.full-VP_MINI; return d>40&&o.past>(o.mini?d-12:d);
+}
+function vpSync(){
+  const v=$("bldView"), b=$("btnVpMin"), box=v&&v.parentElement; if(!v||!b) return;
+  if(currentView==="build"&&VP_MQ.matches&&!v.classList.contains("full")&&!document.body.classList.contains("kb-open")){
+    let mini=v.classList.contains("mini"); if(!mini) _vpFull=v.offsetHeight;
+    const past=(parseFloat(getComputedStyle(v).top)||0)-box.getBoundingClientRect().top;
+    if(vpMode==="open"&&past<=0) vpMode="auto";
+    const busy=$("aiVeilBuild").classList.contains("on")||$("btnAsm3d").classList.contains("on")||!$("vSel").hidden;
+    const want=vpWantMini({mode:vpMode,past,full:_vpFull,mini,busy});
+    if(want!==mini){ v.classList.toggle("mini",want); mini=want; }
+    v.style.marginBottom=mini&&vpMode==="auto"?(12+_vpFull-VP_MINI)+"px":"";
+  }else if(!VP_MQ.matches&&v.classList.contains("mini")){ v.classList.remove("mini"); v.style.marginBottom=""; }
+  const mini=v.classList.contains("mini"), l=t(mini?"vpMax":"vpMin");
+  if(b.title!==l){ b.title=l; b.setAttribute("aria-label",l); } b.setAttribute("aria-expanded",mini?"false":"true");
+  /* A-02: cât timp rândul AI e în dreptul butonului lipit sau sub el, butonul se dă la o parte */
+  const ai=$("aiBarBuild").getBoundingClientRect(), g=$("btnGenerate"), bot=parseFloat(getComputedStyle(g).bottom)||0;
+  $("v-build").classList.toggle("gen-away",currentView==="build"&&window.innerWidth<1024&&ai.height>0&&ai.bottom>window.innerHeight-bot-g.offsetHeight);
+}
+function vpSoon(){ if(currentView==="build"&&!_vpRaf) _vpRaf=requestAnimationFrame(()=>{ _vpRaf=0; vpSync(); }); }
+function vpToggle(){
+  const v=$("bldView"), mini=v.classList.contains("mini");
+  if(mini) vpMode="open";
+  else{ vpMode="auto"; vpSync(); if(!v.classList.contains("mini")) vpMode="min"; }
+  vpSync();
+}
+window.addEventListener("scroll",vpSoon,{passive:true});
+window.addEventListener("resize",vpSoon);
+if(window.ResizeObserver) new ResizeObserver(vpSoon).observe($("aiBarBuild"));
+$("btnVpMin").addEventListener("click",e=>{ e.stopPropagation(); vpToggle(); });
+$("bldView").addEventListener("click",()=>{ const c=$("bldView").classList; if(c.contains("mini")&&!c.contains("full")) vpToggle(); });
+/* numele butonului atins, în josul vederii; se vede numai pe telefon (CSS) */
+document.querySelectorAll("#vp3d .vtb").forEach(b=>b.addEventListener("click",()=>{
+  const l=b.getAttribute("aria-label")||b.title, f=$("vTip").parentElement; if(!l) return;
+  $("vTip").textContent=l; f.classList.add("tip"); clearTimeout(_vpTipT); _vpTipT=setTimeout(()=>f.classList.remove("tip"),2200);
+}));
 let _updChk=0;
 async function updateNotice(){
   if(!(location.protocol.startsWith("http")) || document.getElementById("updBar")) return;
