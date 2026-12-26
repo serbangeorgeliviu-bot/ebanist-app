@@ -8543,7 +8543,6 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-295: desenul se deschide mare, rotița îl mărește, Esc îl închide", d.z0 === "1.00" && d.z1 > 1.5 && d.închis, JSON.stringify([d.z0, d.z1, d.închis]));
   }
 
-<<<<<<< HEAD
   /* D-296: ecranul Proiecte, exemplul de pornire, „Bun venit” */
   {
     head("Proiecte: proiectul activ mare, exemplul adevărat, «Bun venit» (D-296)");
@@ -8575,7 +8574,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     const k = await hp.evaluate(() => ({ room: proj().folder && proj().folder.id, view: currentView, asm: ASM_ON, own: ownProjects(), n: state.projects.filter(p => p.showcase === "calma").length, ex: state.projects.some(p => p.demo === 1) }));
     ok("D-296: «Deschide bucătăria exemplu în 3D» arată bucătăria întreagă, iar exemplul rămâne în listă", k.room === "bucatarie" && k.view === "build" && k.own === 0 && k.n >= 6 && k.ex && (!gl || k.asm), JSON.stringify(k));
     ok("D-296: fără erori JS", he.length === 0, he.join(" | ")); await hc.close();
-=======
+  }
   /* ===== Ecran mic (D-296): vederea 3D se strânge, «Generează» nu acoperă rândul AI, ținte de 44 px, numele pictogramelor ===== */
   head("Ecran mic (D-296)");
   {
@@ -8619,7 +8618,6 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     const d = await sp.evaluate(async () => { setView("build"); await new Promise(z => setTimeout(z, 400)); return [document.getElementById("bldView").classList.contains("mini"), getComputedStyle(document.getElementById("btnVpMin")).display, getComputedStyle(document.getElementById("btnGenerate")).opacity].join(); });
     ok("D-296: pe ecran mare nimic nu se schimbă", d === "false,none,1" && !errs.length, d + " " + errs.join("|"));
     await cx.close();
->>>>>>> wip-touch
   }
 
   const bad = results.filter(r => !r.cond).length;
