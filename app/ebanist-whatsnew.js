@@ -29,7 +29,7 @@
   };
 
   var RELEASES = [
-    { v: "5.202.0", date: "2026-12-26", t: {
+    { v: "5.203.0", date: "2026-12-26", t: {
       en: { title: "Handles where you want them", items: ["Choose the handle position in Design: height from the top, bottom or middle of the door or from the floor, distance from the opening edge, vertical or horizontal. Drawers too.", "With “Absolute dimensions”, each door can have its own handle height. Holes and 3D follow your choice; empty fields stay automatic.", "The enlarged drawing can now be rotated with the ⟳ button."] },
       ro: { title: "Mânerele unde vrei tu", items: ["Alegi poziția mânerului în Proiectează: înălțimea de sus, de jos, de la mijlocul ușii sau de la pardoseală, distanța de la muchia de deschidere, vertical sau orizontal. La fel la sertare.", "În «Cote la cotă», fiecare ușă poate avea înălțimea ei. Găurile și 3D-ul urmează alegerea; câmpurile goale rămân automate.", "Desenul mărit se poate roti acum din butonul ⟳."] },
       it: { title: "Maniglie dove vuoi tu", items: ["Scegli la posizione della maniglia in «Progetta»: altezza dal bordo superiore, inferiore, dal centro dell'anta o da terra, distanza dal bordo di apertura, verticale o orizzontale. Anche per i cassetti.", "In «Quote assolute» ogni anta può avere la sua altezza. I fori e il 3D seguono la scelta; i campi vuoti restano automatici.", "Il disegno ingrandito ora si può ruotare con il pulsante ⟳."] },

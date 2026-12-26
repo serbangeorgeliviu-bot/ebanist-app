@@ -8543,9 +8543,9 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-295: desenul se deschide mare, rotița îl mărește, Esc îl închide", d.z0 === "1.00" && d.z1 > 1.5 && d.închis, JSON.stringify([d.z0, d.z1, d.închis]));
   }
 
-  /* D-297: poziția mânerelor aleasă de om, rotirea desenului mărit */
+  /* D-298: poziția mânerelor aleasă de om, rotirea desenului mărit */
   {
-    head("Poziția mânerelor, desenul rotit (D-297)");
+    head("Poziția mânerelor, desenul rotit (D-298)");
     const d = await pg.evaluate(() => {
       const o = {}, vis = id => !!document.getElementById(id).offsetParent || document.getElementById(id).style.display !== "none";
       const old = JSON.parse(JSON.stringify(buildCfg)), set = (id, v) => { const e = $(id); e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); };
@@ -8565,11 +8565,11 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       rot.click(); o.r1 = [z.dataset.turn, ins(), Math.abs(vb()[2] - a0[3]) < .1 || vb()[3] > vb()[2]]; rot.click(); o.r2 = ins(); rot.click(); o.r3 = ins(); rot.click(); o.r4 = String(vb()) === String(a0); o.et = rot.getAttribute("aria-label");
       EBZoom.close(); w.remove(); return o;
     });
-    ok("D-297: câmpuri goale = nimic în corp, mânerul automat", d.gol === 0 && d.auto.length === 1, JSON.stringify(d.auto));
-    ok("D-297: înălțimea și distanța scrise de om ajung la mâner și rămân în formular", d.y && String(d.c) === "base,900,55" && d.om[0][1] === 900 && d.om[0][0] !== d.auto[0][0] && String(d.back) === "base,900,55", JSON.stringify(d));
-    ok("D-297: poziția imposibilă se spune; la «Push» câmpurile dispar", d.nota === 1 && String(d.push) === "false,0", JSON.stringify([d.nota, d.push]));
-    ok("D-297: asistentul primește și scrie poziția", d.ctx === 900 && d.ai.hdlRef === "top" && d.ai.hdlY === 300 && d.ai.hdsRef === "center", JSON.stringify([d.ctx, d.ai]));
-    ok("D-297: desenul mărit se rotește, cu toate cotele înăuntru, și revine după patru sferturi", String(d.r1) === "1,true,true" && d.r2 && d.r3 && d.r4 && d.et === "Ruota", JSON.stringify([d.r1, d.r2, d.r3, d.r4, d.et]));
+    ok("D-298: câmpuri goale = nimic în corp, mânerul automat", d.gol === 0 && d.auto.length === 1, JSON.stringify(d.auto));
+    ok("D-298: înălțimea și distanța scrise de om ajung la mâner și rămân în formular", d.y && String(d.c) === "base,900,55" && d.om[0][1] === 900 && d.om[0][0] !== d.auto[0][0] && String(d.back) === "base,900,55", JSON.stringify(d));
+    ok("D-298: poziția imposibilă se spune; la «Push» câmpurile dispar", d.nota === 1 && String(d.push) === "false,0", JSON.stringify([d.nota, d.push]));
+    ok("D-298: asistentul primește și scrie poziția", d.ctx === 900 && d.ai.hdlRef === "top" && d.ai.hdlY === 300 && d.ai.hdsRef === "center", JSON.stringify([d.ctx, d.ai]));
+    ok("D-298: desenul mărit se rotește, cu toate cotele înăuntru, și revine după patru sferturi", String(d.r1) === "1,true,true" && d.r2 && d.r3 && d.r4 && d.et === "Ruota", JSON.stringify([d.r1, d.r2, d.r3, d.r4, d.et]));
   }
 
   /* D-296: ecranul Proiecte, exemplul de pornire, „Bun venit” */

@@ -3,9 +3,9 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
-## 5.202.0 — 26 decembrie 2026
+## 5.203.0 — 26 decembrie 2026
 
-**Mânerele stau unde alegi tu (D-297).** În «Proiectează», la «Mânere», alegi înălțimea mânerului la uși (de la marginea de sus sau de jos a ușii, la mijloc ori de la pardoseală), distanța găurii de la muchia de deschidere și direcția (vertical sau orizontal); la sertare, distanța de la marginea de sus ori la mijloc. În «Cote la cotă» fiecare ușă poate avea înălțimea ei. Găurile, fișa piesei, fișa de montaj și 3D-ul urmează poziția aleasă. Câmpurile goale lasă poziția automată, ca până acum. Dacă poziția nu are loc (iese din front, prea aproape de margine, peste o balama, pe sticla sau panoul unei uși cu ramă), aplicația o spune și păstrează poziția automată. **Desenul mărit se rotește**, câte un sfert de tură, din butonul ⟳ sau tasta R. Lista de debitare nu se schimbă.
+**Mânerele stau unde alegi tu (D-298).** În «Proiectează», la «Mânere», alegi înălțimea mânerului la uși (de la marginea de sus sau de jos a ușii, la mijloc ori de la pardoseală), distanța găurii de la muchia de deschidere și direcția (vertical sau orizontal); la sertare, distanța de la marginea de sus ori la mijloc. În «Cote la cotă» fiecare ușă poate avea înălțimea ei. Găurile, fișa piesei, fișa de montaj și 3D-ul urmează poziția aleasă. Câmpurile goale lasă poziția automată, ca până acum. Dacă poziția nu are loc (iese din front, prea aproape de margine, peste o balama, pe sticla sau panoul unei uși cu ramă), aplicația o spune și păstrează poziția automată. **Desenul mărit se rotește**, câte un sfert de tură, din butonul ⟳ sau tasta R. Lista de debitare nu se schimbă.
 
 ## 5.201.0 — 26 decembrie 2026
 

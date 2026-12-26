@@ -1,4 +1,4 @@
-/* Poziția mânerelor aleasă de om (D-297): hdlRef/hdlY/hdlX/hdlDir la uși, hdsRef/hdsY la sertare, fronts[].hy la o ușă.   node --test handlepos.test.js */
+/* Poziția mânerelor aleasă de om (D-298): hdlRef/hdlY/hdlX/hdlDir la uși, hdsRef/hdsY la sertare, fronts[].hy la o ușă.   node --test handlepos.test.js */
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs"), vm = require("vm"), path = require("path");

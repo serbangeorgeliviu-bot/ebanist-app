@@ -410,7 +410,7 @@ function placeHandle(out, D, m, o) {
   }
   out.hw.push(inst);
 }
-/* D-297 — poziția mânerului aleasă de om. Uși: `hdlRef` (top | bottom | center față de ușă, base = de la baza corpului) + `hdlY` până la centrul
+/* D-298 — poziția mânerului aleasă de om. Uși: `hdlRef` (top | bottom | center față de ușă, base = de la baza corpului) + `hdlY` până la centrul
    mânerului, `hdlX` de la muchia liberă la gaura cea mai apropiată, `hdlDir` (v | h); `fronts[].hy` = înălțimea centrului pentru o singură ușă, în
    cotele corpului. Sertare: `hdsRef` (top | center) + `hdsY`. Câmpurile lipsă rămân automate, separat. O poziție care nu are loc (gaura la sub
    15 mm de muchie, peste cupa balamalei) nu se mută pe ascuns: rămâne cea automată și se spune (`opsHandlePos`). */
@@ -1209,7 +1209,7 @@ function generate1(input) {
       var yc = fr.ext[1] > 250 && !(cfg.drwFrame > 0) ? fr.max[1] - H.handle.from_top : (fr.min[1] + fr.max[1]) / 2;
       /* D-294: pe un front cu ramă frezată mânerul stă în mijlocul câmpului, nu pe ramă */
       if (hmS.t === "edge" || hmS.t === "edgeRec") yc = fr.max[1];
-      var ys = cfg.hdsRef === "center" ? (fr.min[1] + fr.max[1]) / 2 : cfg.hdsRef === "top" && +cfg.hdsY > 0 ? fr.max[1] - +cfg.hdsY : null;   /* D-297 */
+      var ys = cfg.hdsRef === "center" ? (fr.min[1] + fr.max[1]) / 2 : cfg.hdsRef === "top" && +cfg.hdsY > 0 ? fr.max[1] - +cfg.hdsY : null;   /* D-298 */
       if (ys != null) {
         if (hmS.t !== "edge" && hmS.t !== "edgeRec" && handlePosFits(fr, hmS, (fr.min[0] + fr.max[0]) / 2, ys, false, fr.max[1])) yc = ys;
         else out.warnings.push({ piece: fr.pk, k: "opsHandlePos" });

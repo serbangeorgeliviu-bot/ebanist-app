@@ -25,7 +25,7 @@
 
 /* La versione del motore viaggia col progetto. Un progetto calcolato col
    motore vecchio NON si ricalcola da solo: l'utente puo avere gia debitato. */
-var CORE_REV = "5.202.0";
+var CORE_REV = "5.203.0";
 var GEOM_VERSION = 7; /* GEOM_VERSION-MARKER — il verificatore di aggiornamenti
    legge questa riga dal file sul server. Se il numero e piu alto di quello
    caricato qui, il motore locale e vecchio e l'esportazione si blocca: una
@@ -1566,7 +1566,7 @@ function validateFronts(fronts, W, H) {
     var tag = "anta " + (i + 1);
     if (!finiteNum(f.x) || !finiteNum(f.y) || !finiteNum(f.w) || !finiteNum(f.h)) { errors.push(tag + ": x, y, w, h trebuie să fie numere"); continue; }
     var o = { n: i + 1, x: +f.x, y: +f.y, w: +f.w, h: +f.h, hinge: (f.hinge === "left" || f.hinge === "right") ? f.hinge : null, handle: f.handle === "none" ? "none" : null };
-    /* D-297: înălțimea centrului mânerului acestei uși, în cotele corpului */
+    /* D-298: înălțimea centrului mânerului acestei uși, în cotele corpului */
     if (f.hy != null) { if (finiteNum(f.hy) && +f.hy >= o.y + 15 && +f.hy <= o.y + o.h - 15) o.hy = +f.hy; else errors.push(tag + ": mânerul la " + f.hy + " mm iese din ușă (" + fmt01(o.y) + "–" + fmt01(o.y + o.h) + ")"); }
     if (!(o.w >= 60 && o.h >= 60)) errors.push(tag + ": " + fmt01(o.w) + "×" + fmt01(o.h) + " e sub 60 mm");
     if (o.x < -LAYOUT_EPS || o.y < -LAYOUT_EPS || o.x + o.w > W + LAYOUT_EPS || o.y + o.h > H + LAYOUT_EPS)
