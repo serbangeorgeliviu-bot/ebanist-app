@@ -15,3 +15,10 @@ test("textele: aceleași chei în 7 limbi", () => {
   const k = Object.keys(Z.T.ro).sort(); assert.deepEqual(Object.keys(Z.T).sort(), ["de", "en", "es", "fr", "it", "pl", "ro"]);
   for (const l in Z.T) { assert.deepEqual(Object.keys(Z.T[l]).sort(), k); for (const x of k) assert.ok(Z.T[l][x].trim()); }
 });
+test("rotirea: colțurile desenului rotit cad exact în cutia nouă; patru sferturi = la loc", () => {
+  const b = [-20, 10, 300, 120], R = (q, x, y) => q === 1 ? [-y, x] : q === 2 ? [-x, -y] : q === 3 ? [y, -x] : [x, y];
+  for (let q = 0; q < 5; q++) {
+    const p = [R(q % 4, b[0], b[1]), R(q % 4, b[0] + b[2], b[1] + b[3])], t = Z.turn(b, q);
+    assert.deepEqual(t.map(v => v + 0), [Math.min(p[0][0], p[1][0]), Math.min(p[0][1], p[1][1]), Math.abs(p[0][0] - p[1][0]), Math.abs(p[0][1] - p[1][1])].map(v => v + 0));
+  }
+});

@@ -2691,6 +2691,18 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
             <select id="bRazaCorner"><option value="auto" data-i="razaAuto">Automat</option><option value="top" data-i="razaTop">Sus</option><option value="bottom" data-i="razaBottom">Jos</option><option value="both" data-i="razaBoth">Sus și jos</option></select></div>
         </div>
         <p class="mini" id="razaHint" data-i="razaHint" style="margin:0 0 6px;display:none"></p>
+        <div id="rowHdl" style="display:none">
+          <div class="f2" id="rowHdlD">
+            <div class="f"><label data-i="fHdlRef" for="bHdlRef"></label><select id="bHdlRef"><option value="" data-i="hdlAuto"></option><option value="top" data-i="hdlTop"></option><option value="bottom" data-i="hdlBottom"></option><option value="center" data-i="hdlCenter"></option><option value="base" data-i="hdlBase"></option></select></div>
+            <div class="f" id="rowHdlY"><label data-i="fHdlY" for="bHdlY"></label><input id="bHdlY" type="number" inputmode="numeric" min="15" max="3000"></div></div>
+          <div class="f2" id="rowHdlD2">
+            <div class="f"><label data-i="fHdlDir" for="bHdlDir"></label><select id="bHdlDir"><option value="" data-i="hdlAuto"></option><option value="v" data-i="hdlV"></option><option value="h" data-i="hdlH"></option></select></div>
+            <div class="f"><label data-i="fHdlX" for="bHdlX"></label><input id="bHdlX" type="number" inputmode="numeric" min="15" max="1000" placeholder="40"></div></div>
+          <div class="f2" id="rowHdlS">
+            <div class="f"><label data-i="fHdsRef" for="bHdsRef"></label><select id="bHdsRef"><option value="" data-i="hdlAuto"></option><option value="top" data-i="hdsTop"></option><option value="center" data-i="hdlCenter"></option></select></div>
+            <div class="f" id="rowHdsY"><label data-i="fHdsY" for="bHdsY"></label><input id="bHdsY" type="number" inputmode="numeric" min="15" max="1000"></div></div>
+          <p class="mini" id="hdlHint" data-i="hdlHint" style="margin:0 0 6px"></p>
+        </div>
         <div class="f2" id="rowTop">
           <div class="f"><label data-i="fTop" for="bTop">Chiusura in alto</label>
             <select id="bTop"><option value="plin" data-i="topPlin">Cielo pieno</option><option value="traverse" data-i="topRails">Due traverse</option><option value="none" data-i="topNone">Nessuna</option></select></div>
@@ -3972,7 +3984,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
    poi cadere al primo uso: «validateLayout is not defined». Se il nucleo
    caricato non e la revisione che questa pagina si aspetta, se ne scarica
    uno con un indirizzo che nessuna cache ha mai visto, PRIMA del resto. */
-if(window.CORE_REV!=="5.201.0") document.write('<script src="./ebanist-core.js?rev=5.201.0"><\/script>');
+if(window.CORE_REV!=="5.202.0") document.write('<script src="./ebanist-core.js?rev=5.202.0"><\/script>');
 </script>
 <script src="./ebanist-hwtext.js"></script>
 <script src="./ebanist-hwindex.js"></script>
@@ -4998,6 +5010,14 @@ Object.assign(I18N.de,{fGolaType:"Griffleisten-Typ",golaTL:"L- + C-Profil im Kor
 Object.assign(I18N.pl,{fGolaType:"Typ gola",golaTL:"Profile L + C w korpusie",golaTJ:"Profil J na froncie",golaTF:"Gola frezowana we froncie (bez profilu)",golaHintJ:"Profil J na górnej krawędzi każdych drzwi i szuflady: siedzi w szczelinie nad frontem. Bez profili w korpusie, bez wycięć w bokach.",golaHintF:"Uchwyt frezowany pod kątem 45° z tyłu górnej krawędzi każdego frontu: bez profilu. Wymiary frezowania nie trafią do maszyny, dopóki ich nie sprawdzisz.",hwGolaJ:"Profile gola J (m)"});
 Object.assign(I18N.es,{fGolaType:"Tipo de gola",golaTL:"Perfiles L + C en el módulo",golaTJ:"Perfil J en el frente",golaTF:"Gola fresada en el frente (sin perfil)",golaHintJ:"Perfil J en el canto superior de cada puerta y cajón: va en la ranura sobre el frente. Sin perfiles en el módulo, sin rebajes en los laterales.",golaHintF:"Agarre fresado a 45° en la parte trasera del canto superior de cada frente: sin perfil. Las medidas del fresado no van a la máquina hasta que las verifiques.",hwGolaJ:"Perfiles gola J (m)"});
 /* U.15 — front cu decupaj în rază (D-117) */
+/* D-297: poziția mânerelor */
+Object.assign(I18N.it,{"fHdlRef": "Altezza maniglia ante", "hdlAuto": "Automatica", "hdlTop": "Dal bordo superiore", "hdlBottom": "Dal bordo inferiore", "hdlCenter": "Al centro dell'anta", "hdlBase": "Da terra", "fHdlY": "Distanza al centro maniglia (mm)", "fHdlX": "Foro dal bordo di apertura (mm)", "fHdlDir": "Verso maniglia ante", "hdlV": "Verticale", "hdlH": "Orizzontale", "fHdsRef": "Altezza maniglia cassetti", "hdsTop": "Dal bordo superiore del frontale", "fHdsY": "Distanza dal bordo (mm)", "hdlHint": "Vuoto = posizione automatica. I fori e il 3D seguono la posizione scelta. Per un'altezza diversa su ogni anta usa «Quote assolute».", "opsHandlePos": "La posizione scelta per la maniglia non è possibile su questo frontale (fuori dal pezzo, troppo vicina al bordo o sopra una cerniera): resta quella automatica.", "absHandleY": "Maniglia y"});
+Object.assign(I18N.ro,{"fHdlRef": "Înălțime mâner uși", "hdlAuto": "Automată", "hdlTop": "De la marginea de sus", "hdlBottom": "De la marginea de jos", "hdlCenter": "La mijlocul ușii", "hdlBase": "De la pardoseală", "fHdlY": "Distanța până la centrul mânerului (mm)", "fHdlX": "Gaura de la muchia de deschidere (mm)", "fHdlDir": "Direcție mâner uși", "hdlV": "Vertical", "hdlH": "Orizontal", "fHdsRef": "Înălțime mâner sertare", "hdsTop": "De la marginea de sus a frontului", "fHdsY": "Distanța de la margine (mm)", "hdlHint": "Gol = poziția automată. Găurile și 3D-ul urmează poziția aleasă. Pentru altă înălțime la fiecare ușă, folosește «Cote la cotă».", "opsHandlePos": "Poziția aleasă a mânerului nu e posibilă pe acest front (iese din piesă, e prea aproape de margine sau peste o balama): rămâne cea automată.", "absHandleY": "Mâner y"});
+Object.assign(I18N.en,{"fHdlRef": "Door handle height", "hdlAuto": "Automatic", "hdlTop": "From the top edge", "hdlBottom": "From the bottom edge", "hdlCenter": "Middle of the door", "hdlBase": "From the floor", "fHdlY": "Distance to handle centre (mm)", "fHdlX": "Hole from the opening edge (mm)", "fHdlDir": "Door handle direction", "hdlV": "Vertical", "hdlH": "Horizontal", "fHdsRef": "Drawer handle height", "hdsTop": "From the top edge of the front", "fHdsY": "Distance from the edge (mm)", "hdlHint": "Empty = automatic position. Holes and 3D follow the position you choose. For a different height on each door, use “Absolute dimensions”.", "opsHandlePos": "The chosen handle position is not possible on this front (outside the part, too close to the edge or over a hinge): the automatic one is kept.", "absHandleY": "Handle y"});
+Object.assign(I18N.fr,{"fHdlRef": "Hauteur poignée portes", "hdlAuto": "Automatique", "hdlTop": "Depuis le bord supérieur", "hdlBottom": "Depuis le bord inférieur", "hdlCenter": "Au milieu de la porte", "hdlBase": "Depuis le sol", "fHdlY": "Distance au centre de la poignée (mm)", "fHdlX": "Perçage depuis le chant d'ouverture (mm)", "fHdlDir": "Sens de la poignée des portes", "hdlV": "Vertical", "hdlH": "Horizontal", "fHdsRef": "Hauteur poignée tiroirs", "hdsTop": "Depuis le bord supérieur de la façade", "fHdsY": "Distance du bord (mm)", "hdlHint": "Vide = position automatique. Les perçages et la 3D suivent la position choisie. Pour une hauteur différente sur chaque porte, utilisez « Cotes absolues ».", "opsHandlePos": "La position choisie pour la poignée n'est pas possible sur cette façade (hors de la pièce, trop près du bord ou sur une charnière) : la position automatique est conservée.", "absHandleY": "Poignée y"});
+Object.assign(I18N.de,{"fHdlRef": "Griffhöhe Türen", "hdlAuto": "Automatisch", "hdlTop": "Von der Oberkante", "hdlBottom": "Von der Unterkante", "hdlCenter": "Mitte der Tür", "hdlBase": "Vom Boden", "fHdlY": "Abstand zur Griffmitte (mm)", "fHdlX": "Bohrung ab Öffnungskante (mm)", "fHdlDir": "Griffrichtung Türen", "hdlV": "Senkrecht", "hdlH": "Waagerecht", "fHdsRef": "Griffhöhe Schubladen", "hdsTop": "Von der Oberkante der Front", "fHdsY": "Abstand von der Kante (mm)", "hdlHint": "Leer = automatische Position. Bohrungen und 3D folgen der gewählten Position. Für eine eigene Höhe je Tür „Absolute Maße“ verwenden.", "opsHandlePos": "Die gewählte Griffposition ist an dieser Front nicht möglich (außerhalb des Teils, zu nah an der Kante oder über einem Scharnier): die automatische bleibt.", "absHandleY": "Griff y"});
+Object.assign(I18N.pl,{"fHdlRef": "Wysokość uchwytu drzwi", "hdlAuto": "Automatyczna", "hdlTop": "Od górnej krawędzi", "hdlBottom": "Od dolnej krawędzi", "hdlCenter": "Na środku drzwi", "hdlBase": "Od podłogi", "fHdlY": "Odległość do środka uchwytu (mm)", "fHdlX": "Otwór od krawędzi otwierania (mm)", "fHdlDir": "Kierunek uchwytu drzwi", "hdlV": "Pionowo", "hdlH": "Poziomo", "fHdsRef": "Wysokość uchwytu szuflad", "hdsTop": "Od górnej krawędzi frontu", "fHdsY": "Odległość od krawędzi (mm)", "hdlHint": "Puste = pozycja automatyczna. Otwory i widok 3D podążają za wybraną pozycją. Inną wysokość dla każdych drzwi ustawisz w „Wymiary bezwzględne”.", "opsHandlePos": "Wybrana pozycja uchwytu nie jest możliwa na tym froncie (poza elementem, zbyt blisko krawędzi lub nad zawiasem): zostaje automatyczna.", "absHandleY": "Uchwyt y"});
+Object.assign(I18N.es,{"fHdlRef": "Altura del tirador en puertas", "hdlAuto": "Automática", "hdlTop": "Desde el borde superior", "hdlBottom": "Desde el borde inferior", "hdlCenter": "En el centro de la puerta", "hdlBase": "Desde el suelo", "fHdlY": "Distancia al centro del tirador (mm)", "fHdlX": "Taladro desde el borde de apertura (mm)", "fHdlDir": "Dirección del tirador en puertas", "hdlV": "Vertical", "hdlH": "Horizontal", "fHdsRef": "Altura del tirador en cajones", "hdsTop": "Desde el borde superior del frente", "fHdsY": "Distancia desde el borde (mm)", "hdlHint": "Vacío = posición automática. Los taladros y el 3D siguen la posición elegida. Para una altura distinta en cada puerta, usa «Medidas absolutas».", "opsHandlePos": "La posición elegida del tirador no es posible en este frente (fuera de la pieza, demasiado cerca del borde o sobre una bisagra): se mantiene la automática.", "absHandleY": "Tirador y"});
 Object.assign(I18N.it,{"hRaza": "Raggio nell'anta", "fRazaR": "Raggio (mm)", "fRazaCorner": "Angolo arrotondato", "razaAuto": "Automatico", "razaTop": "In alto", "razaBottom": "In basso", "razaBoth": "Alto e basso", "razaHint": "Senza maniglia: l'angolo dell'anta dal lato dell'apertura è arrotondato e il vuoto che resta è la presa delle dita. Bordare un raggio richiede una bordatrice adatta: chiedi al laboratorio.", "op_razaCorner": "Angolo arrotondato (presa)", "opsRazaSmall": "Il raggio scelto è più piccolo della fresa: i frontali restano dritti.", "opsRazaBig": "Il raggio è troppo grande per questo frontale: resta dritto.", "opsRazaGrip": "Con questo raggio il vuoto per le dita è piccolo: aumenta il raggio."});
 Object.assign(I18N.ro,{"hRaza": "Rază în ușă", "fRazaR": "Raza (mm)", "fRazaCorner": "Colț rotunjit", "razaAuto": "Automat", "razaTop": "Sus", "razaBottom": "Jos", "razaBoth": "Sus și jos", "razaHint": "Fără mâner: colțul ușii, de partea de deschidere, e rotunjit, iar golul rămas e priza degetelor. Cantul pe rază cere o mașină de cantuit potrivită: întreabă atelierul.", "op_razaCorner": "Colț rotunjit (priză)", "opsRazaSmall": "Raza aleasă e mai mică decât freza: fronturile rămân drepte.", "opsRazaBig": "Raza e prea mare pentru acest front: rămâne dreaptă.", "opsRazaGrip": "Cu raza aceasta golul pentru degete e mic: mărește raza."});
 Object.assign(I18N.en,{"hRaza": "Radius cut-out", "fRazaR": "Radius (mm)", "fRazaCorner": "Rounded corner", "razaAuto": "Automatic", "razaTop": "Top", "razaBottom": "Bottom", "razaBoth": "Top and bottom", "razaHint": "No handle: the door corner on the opening side is rounded and the gap it leaves is the finger grip. Edge-banding a radius needs a suitable edge bander: ask the workshop.", "op_razaCorner": "Rounded corner (grip)", "opsRazaSmall": "The chosen radius is smaller than the router bit: the fronts stay square.", "opsRazaBig": "The radius is too large for this front: it stays square.", "opsRazaGrip": "With this radius the finger gap is small: increase the radius."});
@@ -11361,7 +11381,8 @@ function buildCore(cfg){
         bx(q[0],q[1],q[2],q[3],P,P+tA,"f",0,0,"door");
         if(awOn(cfg,f.h)) boxes[boxes.length-1].aw=true;
         if(f.hinge) boxes[boxes.length-1].hinge=f.hinge;
-        if(f.handle==="none") boxes[boxes.length-1].nohandle=true; });   /* fără mâner pe această ușă (D-182): ușile de sus, cu apăsare */
+        if(f.handle==="none") boxes[boxes.length-1].nohandle=true;
+        if(f.hy!=null) boxes[boxes.length-1].hy=f.hy; });   /* fără mâner pe această ușă (D-182): ușile de sus, cu apăsare */
       /* grila, ca placă subțire în gaură: se vede că e o deschidere, nu o ușă ruptă; aceeași piesă ca ușa, deci se mișcă cu ea */
       vs.forEach(v=>{ bxSame=true; bx(v.ax,v.ax+v.w,v.ay,v.ay+v.h,P+tA/2-1,P+tA/2+1,"m",0,0,"vent"); });
     });
@@ -14959,6 +14980,7 @@ function cfgFromForm(){
     golaH:$("bHandles").value==="gola"&&v("bGolaH",0)>0?Math.max(5,Math.min(200,v("bGolaH",0))):null,
     golaC:$("bHandles").value==="gola"&&v("bGolaC",0)>0?Math.max(5,Math.min(200,v("bGolaC",0))):null,
     razaR:$("bHandles").value==="raza"&&v("bRazaR",0)>0?Math.max(10,Math.min(300,v("bRazaR",0))):null,
+    ...hdlRead(),
     razaCorner:$("bHandles").value==="raza"&&$("bRazaCorner").value!=="auto"?$("bRazaCorner").value:null,
     boxes:parseInt($("bBoxes").value,10), corner:$("bCorner").value, cornerKind:$("bCornerKind").value,
     drawerSys:$("bDrawSys").value||"legno", drawerDist:$("bDrawDist").value||"uguali",
@@ -15065,7 +15087,7 @@ function ledRows(){
 }
 function syncBuildForm(){
   $("bFront").value=buildCfg.front||"piena"; $("bSupport").value=buildCfg.support||"zoccolo";
-  $("bHandles").value=buildCfg.handles||"maniglia"; $("bRazaR").value=buildCfg.razaR||""; $("bRazaCorner").value=buildCfg.razaCorner||"auto"; $("bGolaH").value=buildCfg.golaH||""; $("bGolaType").value=golaType(buildCfg); $("bGolaC").value=buildCfg.golaC||""; $("bShelfT").value=buildCfg.shelfType||"mobile";
+  hdlSync(buildCfg); $("bHandles").value=buildCfg.handles||"maniglia"; $("bRazaR").value=buildCfg.razaR||""; $("bRazaCorner").value=buildCfg.razaCorner||"auto"; $("bGolaH").value=buildCfg.golaH||""; $("bGolaType").value=golaType(buildCfg); $("bGolaC").value=buildCfg.golaC||""; $("bShelfT").value=buildCfg.shelfType||"mobile";
   $("bBoxes").value=buildCfg.boxes===0||buildCfg.boxes==="0"?"0":"1";
   $("bLed").value=ledMode(buildCfg); $("bLedLen").value=buildCfg.ledLen>0?buildCfg.ledLen:""; $("bLedSw").value=["hidden","door"].includes(buildCfg.ledSw)?buildCfg.ledSw:"visible"; if($("bLedShelves")) $("bLedShelves").value=buildCfg.ledShelves?"1":""; ledRows();
   $("bCorner").value=buildCfg.corner||"sx";
@@ -15252,7 +15274,7 @@ function renderSecChips(){
   renderSecPull();
   renderDoorHinge();
   renderTop();
-  renderGola(); renderRaza();
+  renderGola(); renderRaza(); renderHdl();
   renderAbs();
 }
 /* U.12 — i ripiani di una sezione escono su guide. Si accende solo dove
@@ -15301,6 +15323,23 @@ function renderGola(){
   const gt=($("bGolaType")&&$("bGolaType").value)||"L", d=GOLA_TYPES[gt]||GOLA_TYPES.L;
   $("bGolaH").placeholder=d.h; $("bGolaC").placeholder=d.c;
   $("golaHint").textContent=t({L:"golaHint",J:"golaHintJ",fresata:"golaHintF"}[gt]||"golaHint");
+}
+/* D-297 — poziția mânerelor: numai cu «Mânere»; câmpurile goale nu intră în corp (distinta și găurile de dinainte) */
+function hdlRead(){
+  const o={}; if($("bHandles").value!=="maniglia") return o;
+  const n=(id,mx)=>{ const v=parseFloat($(id).value); return isFinite(v)&&v>0?Math.max(15,Math.min(mx,v)):null; };
+  const r=$("bHdlRef").value, y=n("bHdlY",3000); if(r==="center") o.hdlRef=r; else if(r&&y){ o.hdlRef=r; o.hdlY=y; }
+  const x=n("bHdlX",1000); if(x) o.hdlX=x;
+  if($("bHdlDir").value) o.hdlDir=$("bHdlDir").value;
+  const s=$("bHdsRef").value, z=n("bHdsY",1000); if(s==="center") o.hdsRef=s; else if(s&&z){ o.hdsRef=s; o.hdsY=z; }
+  return o;
+}
+function hdlSync(c){ $("bHdlRef").value=c.hdlRef||""; $("bHdlY").value=c.hdlY||""; $("bHdlX").value=c.hdlX||""; $("bHdlDir").value=c.hdlDir||""; $("bHdsRef").value=c.hdsRef||""; $("bHdsY").value=c.hdsY||""; }
+function renderHdl(){
+  const on=$("bHandles").value==="maniglia"&&!["tavolo","letto","lambriu","boiserie","riflaj","contur"].includes($("bTipo").value), show=(id,v)=>{ $(id).style.display=v?"":"none"; };
+  show("rowHdl",on); if(!on) return;
+  const r=$("bHdlRef").value, s=$("bHdsRef").value;
+  show("rowHdlY",r&&r!=="center"); show("rowHdsY",s==="top");
 }
 /* U.15 — raza si colțul apar numai cu «Raza» (D-117) */
 function renderRaza(){
@@ -15531,6 +15570,7 @@ function absRow(k,i,o){
   }else if(k==="fronts"){
     h=f("x","x",o.x)+f("y","y",o.y)+f("w",ts2("absW"),o.w)+f("h",ts2("absH"),o.h)
       +sel("hinge",ts2("absHinge"),o.hinge||"",[["",t("hingeAuto")],["left",t("hingeL")],["right",t("hingeR")]])
+      +f("hy",ts2("absHandleY"),o.hy==null?"":o.hy)
       +f("ventB",ts2("absVentB"),ventTxt(o,"bottom"),84)+f("ventT",ts2("absVentT"),ventTxt(o,"top"),84);
   }else if(k==="drawerBlocks"){
     h=f("col",ts2("absCol"),o.col,48)+f("yStart",ts2("absYs"),o.yStart)+f("yEnd",ts2("absYe"),o.yEnd)
@@ -15845,6 +15885,7 @@ function drawPreview(){
       const len=m=>m?(m.t==="flushR"?m.d:(m.L||m.ia||0)):0;
       const big=(m,re)=>m&&pieces.some(x=>re.test(x.elemento||"")&&!/interno/i.test(x.elemento||"")&&Math.max(x.lung,x.larg)-40<len(m));
       if(big(handleModel(buildCfg,"door"),/^anta/i)||big(handleModel(buildCfg,"drawer"),/^frontale cassetto/i)) notes.push("⚠︎ "+t("opsHandleFit"));
+      if((buildCfg.hdlRef||buildCfg.hdlX||buildCfg.hdlDir||buildCfg.hdsRef||(buildCfg.fronts||[]).some(f=>f&&f.hy!=null))&&opsAllOf(buildCfg).some(w=>w.k==="opsHandlePos")) notes.push("⚠︎ "+t("opsHandlePos"));
     }
   }catch(e){}
   if(wn.foldLY) notes.push("⚠︎ "+t("wFoldLY"));
@@ -16110,7 +16151,7 @@ function renderBuild(){
   [60,350].forEach(ms=>setTimeout(()=>{ if(currentView!=="build") return; try{ if(gl3dOn()) window.GL3D.resize(); drawPreview(); }catch(e){} },ms));
   if(!buildFormReady){
     syncBuildForm();
-    ["bName","bTipo","bL","bL2","bH","bP","bAngL","bAngR","bMatBody","bMatFront","bMatBack","bPlinth","bTram","bShelves","bDrawers","bDoors","bBack","bHang","bFront","bSupport","bHandles","bShelfT","bBoxes","bCorner","bCornerKind","bHangGap","bShelfEven","bShelfStep","bShelfTilt","bShelfLip","bWineCols","bWineRows","bShelfMat","bBow","bRc","bOpen","bOpenDoor","bOpenDr","bLiftUp","bDeskKb","bDeskKbW","bDeskCab","bDeskPed","bDeskPedW","bDeskPedDr","bTblExt","bCushion","bHooks","bHookY","bFluteBack","bFluteDrw","bMirFrame","bTv","bTvY","bFire","bFireW","bFireH","bReveal","bFlute","bFluteW","bFluteP","bTblR","bLegShape","bLegD","bDeskRet","bDeskRetLeg","bDeskRetL","bDeskRetW","bDeskShelf","bDeskShelfY","bDeskDrw","bDeskMod","bDeskModH","bBedDay","bBedFootH","bBedStor","bBedFrame","bBedMat","bBedFrameKg","bBedBox","bBedBoxN",
+    ["bName","bTipo","bL","bL2","bH","bP","bAngL","bAngR","bMatBody","bMatFront","bMatBack","bPlinth","bTram","bShelves","bDrawers","bDoors","bBack","bHang","bFront","bSupport","bHandles","bHdlRef","bHdlY","bHdlX","bHdlDir","bHdsRef","bHdsY","bShelfT","bBoxes","bCorner","bCornerKind","bHangGap","bShelfEven","bShelfStep","bShelfTilt","bShelfLip","bWineCols","bWineRows","bShelfMat","bBow","bRc","bOpen","bOpenDoor","bOpenDr","bLiftUp","bDeskKb","bDeskKbW","bDeskCab","bDeskPed","bDeskPedW","bDeskPedDr","bTblExt","bCushion","bHooks","bHookY","bFluteBack","bFluteDrw","bMirFrame","bTv","bTvY","bFire","bFireW","bFireH","bReveal","bFlute","bFluteW","bFluteP","bTblR","bLegShape","bLegD","bDeskRet","bDeskRetLeg","bDeskRetL","bDeskRetW","bDeskShelf","bDeskShelfY","bDeskDrw","bDeskMod","bDeskModH","bBedDay","bBedFootH","bBedStor","bBedFrame","bBedMat","bBedFrameKg","bBedBox","bBedBoxN",
      "bDrawSys","bDrawDist","bDrawFH","bDrawZone","bDrawH","bDrawInset","bDrawPos","bStepH","bStepP"]
       .forEach(id=>{ $(id).addEventListener("input",drawPreview); $(id).addEventListener("change",drawPreview); });
     /* il pannello cassetti si ridisegna prima dell'anteprima: cambiando sistema
@@ -16136,6 +16177,7 @@ function renderBuild(){
   $("bLedLen").addEventListener("input",()=>{ ledRows(); drawPreview(); });
   $("bHandles").addEventListener("change",renderGola);
     $("bHandles").addEventListener("change",renderRaza);
+    ["bHandles","bHdlRef","bHdsRef","bTipo"].forEach(id=>$(id).addEventListener("change",renderHdl));
     $("bGolaType").addEventListener("change",()=>{ renderGola(); drawPreview(); });
     $("bAW").addEventListener("change",renderAW);
     $("bFold").addEventListener("change",renderFold);
@@ -16744,7 +16786,7 @@ function opsAllOf(cfg){
 function mm1(v){ const n=Number(v); return Number.isFinite(n)?Math.round(n*10)/10:v; }
 function shelfHingeOf(cfg){ return opsAllOf(cfg).filter(w=>w.k==="opsShelfVsHinge"&&w.blocking); }
 /* restul avertismentelor motorului de găurire (neblocante): fiecare cheie o dată, cu text în limba aplicației */
-const OPS_NOTES=["opsTableRoundNote","opsKekuNarrow","opsDrawMoreNoHoles","opsBedFit","opsBandSeg","opsHingeNoGeom","opsNoHingePanel","opsPinMoved","opsPinUneven","opsSlideHole","opsPlateOut","opsBothSides","opsSlope","opsCurved","opsAwThin","opsHingeTB","opsKekuNoPanel","opsNoRailPanel","opsHandleFit","opsRazaSmall","opsRazaBig","opsRazaGrip","opsTiltNoDrill","opsWineNoDrill","opsGlassNoDrill","opsWaterfallNoDrill"];
+const OPS_NOTES=["opsTableRoundNote","opsKekuNarrow","opsDrawMoreNoHoles","opsBedFit","opsBandSeg","opsHingeNoGeom","opsNoHingePanel","opsPinMoved","opsPinUneven","opsSlideHole","opsPlateOut","opsBothSides","opsSlope","opsCurved","opsAwThin","opsHingeTB","opsKekuNoPanel","opsNoRailPanel","opsHandleFit","opsHandlePos","opsRazaSmall","opsRazaBig","opsRazaGrip","opsTiltNoDrill","opsWineNoDrill","opsGlassNoDrill","opsWaterfallNoDrill"];
 if(window.EBOpen) EBOpen.OPS_NOTES.forEach(k=>OPS_NOTES.push(k));
 if(typeof HINGES_MORE_OPS_KEYS!=="undefined") OPS_NOTES.push(...HINGES_MORE_OPS_KEYS);
 /* textul unui avertisment al găuririi, cu {tb} și valorile verificărilor balamalelor ({v} {lo} {hi} {n}) */
@@ -18409,7 +18451,7 @@ function mSteps(M,hw,items){
       const key=m.knob||m.t==="knob"||m.t==="knobSq"||m.t==="ring"?"ms21k":(m.t==="flush"||m.t==="flushR")?"ms21f":m.t==="edge"?"ms21e":m.t==="edgeRec"?"ms21r":"ms21";
       let s=t(key).replace("{n}",g.length).replace("{ia}",g[0].ia).replace("{p}",nm);
       const gv=g.filter(h=>h.vertical), go=g.filter(h=>!h.vertical);
-      if(key==="ms21"&&gv.length) s+=" "+t("ms21v").replace("{y}",mList(gv.map(h=>h.w[1]))).replace("{e}",HW_DRILL.handle.from_edge);
+      if(key==="ms21"&&gv.length) s+=" "+t("ms21v").replace("{y}",mList(gv.map(h=>h.w[1]))).replace("{e}",mList(gv.map(h=>h.e!=null?h.e:HW_DRILL.handle.from_edge)));
       if(key==="ms21"&&go.length) s+=" "+t("ms21o");
       add(s);
     });
@@ -24095,7 +24137,7 @@ const AI_ENUM={
   type:["standard","angolare","scorrevole","scrivania","tavolo","letto","tondo","raccordato","lambriu","boiserie","contur"], lamDir:["v","o"], cShape:["rect","round","arch","scoop"], cOri:["v","o"],
   led:["top","manual"], shelfMat:["vetro_chiaro_8","vetro_fume_8"], legShape:["round","fluted"],
   front:["piena","vetro","shaker","curvo"], support:["zoccolo","piedini","cadru","sospeso"],
-  handles:["maniglia","push","gola","raza"], razaCorner:["auto","top","bottom","both"], shelfType:["mobile","fisso"], top:["plin","traverse","none"],
+  handles:["maniglia","push","gola","raza"], razaCorner:["auto","top","bottom","both"], hdlRef:["top","bottom","center","base"], hdlDir:["v","h"], hdsRef:["top","center"], shelfType:["mobile","fisso"], top:["plin","traverse","none"],
   corner:["sx","dx"], cornerKind:["int","ext"],
   secMode:["hangShelf","hang","shelf","empty","drawers","drawerShelf"],
   drawerSys:DRAWSYS_IDS, drawerDist:["fix","uguali","cucina"], drawerPos:["auto","vista","interno"],
@@ -24225,6 +24267,12 @@ function aiSchema(mode){
         golaH:{type:"integer",minimum:5,maximum:200,description:"With handles=\"gola\": height of the top L profile in mm (replaces the top gap of the fronts). Default 40."},
         golaC:{type:"integer",minimum:5,maximum:200,description:"With handles=\"gola\": gap between two stacked fronts, where the C profile sits, mm. Default 60."},
         razaR:{type:"integer",minimum:10,maximum:300,description:"With handles=\"raza\": radius of the rounded door corner, mm. Default 60."},
+        hdlRef:{type:"string",enum:AI_ENUM.hdlRef,description:"With handles=\"maniglia\": what the door handle height hdlY is measured from: top / bottom edge of the door, base of the unit; center = middle of the door (no hdlY). Omit for the automatic position."},
+        hdlY:{type:"integer",minimum:15,maximum:3000,description:"Distance in mm from hdlRef to the centre of the door handle."},
+        hdlX:{type:"integer",minimum:15,maximum:1000,description:"Distance in mm from the door's opening edge to the handle hole. Default 40."},
+        hdlDir:{type:"string",enum:AI_ENUM.hdlDir,description:"Door handle direction: v vertical, h horizontal."},
+        hdsRef:{type:"string",enum:AI_ENUM.hdsRef,description:"Drawer handle height: top = hdsY mm from the top edge of the front, center = middle of the front."},
+        hdsY:{type:"integer",minimum:15,maximum:1000,description:"With hdsRef=\"top\": distance in mm."},
         razaCorner:{type:"string",enum:["auto","top","bottom","both"],description:"With handles=\"raza\": which end of the opening edge is rounded. auto = top, or bottom when the front is above 1400 mm."},
         golaType:{type:"string",enum:["L","J","fresata"],description:"With handles=\"gola\": L = L profile on top + C profiles between drawers in the carcass (default); J = J profile on the top edge of every front; fresata = grip milled into the top back edge of every front, no profile."},
         corner:{type:"string",enum:AI_ENUM.corner}, cornerKind:{type:"string",enum:AI_ENUM.cornerKind},
@@ -24315,6 +24363,7 @@ function aiSchema(mode){
           items:{type:"object",properties:{x:num(0,6000),y:num(0,3500),w:num(60,3000),h:num(60,3500),
             hinge:{type:"string",enum:AI_ENUM.hinge},
             handle:{type:"string",enum:["none"],description:"\"none\" = no handle on this door (a push-to-open top door); omit for the unit's handle."},
+            hy:{type:"integer",minimum:0,maximum:3500,description:"Height of the handle centre of this door, from the floor (same reference as y); omit for the unit's rule."},
             vents:{type:"array",maxItems:4,description:"Ventilation grille openings cut through this door, in door-local terms.",
               items:{type:"object",properties:{at:{type:"string",enum:AI_ENUM.ventAt,description:"Near the top or the bottom edge of the door."},
                 w:num(20,1500),h:num(20,1500),off:{type:"integer",minimum:20,maximum:1500,description:"Distance from the door's top/bottom edge to the near edge of the opening (default 40)."},
@@ -24364,7 +24413,7 @@ function aiContext(mode){
   if(mode==="genera"){
     const c=cfgFromForm(), keep={};
     ["name","type","L","L2","H","P","matBody","matFront","matBack","plinth","tram","shelves","drawers",
-     "doors","back","hang","boxes","front","support","handles","shelfType","corner","cornerKind","top","topRailW","golaH","golaC","golaType","razaR","razaCorner",
+     "doors","back","hang","boxes","front","support","handles","shelfType","corner","cornerKind","top","topRailW","golaH","golaC","golaType","razaR","razaCorner","hdlRef","hdlY","hdlX","hdlDir","hdsRef","hdsY",
      "angL","angR","hangGap","shelfEven","shelfStep","shelfTilt","shelfLip","wineCols","wineRows","shelfAt","wineShelfAt","wineZone","wineStyle","aluFrame","aluFin","aluPullY","tableR","legShape","legD","cushion","cushionH","postR","pullLow","woodSlide","hooks","hookY","fluteBack","fluteDrawers","mirrorFrame","panelRaise","drwFrame","tv","tvY","fireplace","fireW","fireH","reveal","cushionY","shelfMat","secMode","secDrawers","secDrawerH","secDrawerNL","secPull",
      "drawerSys","drawerDist","drawerFH","drawerZone","drawerH","drawerInset","drawerPos",
      "backMode","partitions","fronts","depthProfile","customCuts","drawerBlocks","backCols","backCutouts","backRails","fillers"].forEach(k=>{ if(c[k]!=null) keep[k]=c[k]; });
@@ -24415,14 +24464,14 @@ async function aiCall(mode,text,imgs){
 const AI_CFG_INT={L:[100,6000],L2:[300,6000],H:[100,3500],P:[100,1200],plinth:[0,400],tram:[0,MAX_TRAM],
   shelves:[0,10],drawers:[0,8],doors:[0,MAX_DOORS],back:[0,1],hang:[0,1],boxes:[0,1],shelfEven:[0,1],
   shelfStep:[60,900],hangGap:[0,3000],drawerFH:[60,900],drawerZone:[0,3000],drawerInset:[0,200],
-  bow:[0,200],frameW:[45,120],shelfTilt:[0,30],shelfLip:[0,60],wineCols:[0,12],wineRows:[0,8],tableR:[0,1000],cushion:[0,1],cushionH:[0,200],postR:[0,60],pullLow:[0,1],hooks:[0,12],hookY:[0,3000],fluteBack:[0,1],fluteDrawers:[0,1],mirrorFrame:[0,60],panelRaise:[0,1],drwFrame:[0,90],tv:[0,86],tvY:[0,3000],fireplace:[0,1],fireW:[0,2000],fireH:[0,600],reveal:[0,40],cushionY:[0,2000],legD:[40,120],mirror:[0,1],flute:[0,1],fluteW:[3,40],fluteP:[10,200],ledLen:[1,20000],rcorner:[10,400],rOpen:[0,800],rDoor:[0,1],liftUpper:[0,1500],rDrawers:[0,8],lamW:[10,300],lamGap:[0,200],rfW:[20,200],rfTarget:[100,1500],rfRows:[1,8],wall2:[0,1],rfInset:[0,1],cR:[0,2000],cRise:[0,2000],cPz:[1,20],cEdge:[0,1],topRailW:[30,400],golaH:[5,200],golaC:[5,200],razaR:[10,300]};
+  bow:[0,200],frameW:[45,120],shelfTilt:[0,30],shelfLip:[0,60],wineCols:[0,12],wineRows:[0,8],tableR:[0,1000],cushion:[0,1],cushionH:[0,200],postR:[0,60],pullLow:[0,1],hooks:[0,12],hookY:[0,3000],fluteBack:[0,1],fluteDrawers:[0,1],mirrorFrame:[0,60],panelRaise:[0,1],drwFrame:[0,90],tv:[0,86],tvY:[0,3000],fireplace:[0,1],fireW:[0,2000],fireH:[0,600],reveal:[0,40],cushionY:[0,2000],legD:[40,120],mirror:[0,1],flute:[0,1],fluteW:[3,40],fluteP:[10,200],ledLen:[1,20000],rcorner:[10,400],rOpen:[0,800],rDoor:[0,1],liftUpper:[0,1500],rDrawers:[0,8],lamW:[10,300],lamGap:[0,200],rfW:[20,200],rfTarget:[100,1500],rfRows:[1,8],wall2:[0,1],rfInset:[0,1],cR:[0,2000],cRise:[0,2000],cPz:[1,20],cEdge:[0,1],topRailW:[30,400],golaH:[5,200],golaC:[5,200],razaR:[10,300],hdlY:[15,3000],hdlX:[15,1000],hdsY:[15,1000]};
 function aiInt(v,lo,hi){ const n=Math.round(parseFloat(v)); return isFinite(n)?Math.max(lo,Math.min(hi,n)):null; }
 function aiNormCfg(raw,warn){
   const out={};
   if(!raw||typeof raw!=="object") return out;
   for(const k in AI_CFG_INT){ if(raw[k]==null) continue;
     const v=aiInt(raw[k],AI_CFG_INT[k][0],AI_CFG_INT[k][1]); if(v!=null) out[k]=v; }
-  for(const k of ["led","type","front","support","handles","razaCorner","shelfType","corner","cornerKind","drawerSys","drawerDist","drawerPos","top","lamDir","cShape","cOri","shelfMat","legShape"]){
+  for(const k of ["led","type","front","support","handles","razaCorner","hdlRef","hdlDir","hdsRef","shelfType","corner","cornerKind","drawerSys","drawerDist","drawerPos","top","lamDir","cShape","cOri","shelfMat","legShape"]){
     if(raw[k]==null) continue;
     if(AI_ENUM[k].indexOf(raw[k])>=0) out[k]=raw[k]; else warn.push(`${k}: "${raw[k]}" ?`); }
   if(typeof raw.cHoles==="string"){ const r=EBContour.parseHoles(raw.cHoles); if(r.ok) out.cHoles=raw.cHoles.slice(0,2000); else warn.push("cHoles: ?"); }
@@ -24518,6 +24567,8 @@ function aiNormAbs(raw,out,warn){
       const o={x:I(q.x,0,6000),y:I(q.y,0,3500),w:I(q.w,60,3000),h:I(q.h,60,3500)};
       if(Object.keys(o).some(k=>o[k]==null||!isFinite(o[k]))){ warn.push(`fronts ${i+1} ?`); return; }
       if(q.hinge!=null){ if(AI_ENUM.hinge.indexOf(q.hinge)<0){ warn.push(`fronts ${i+1} hinge "${q.hinge}" ?`); return; } o.hinge=q.hinge; }
+      if(q.handle==="none") o.handle="none";
+      if(q.hy!=null){ const f=I(q.hy,0,3500); if(f!=null&&isFinite(f)) o.hy=f; }
       if(Array.isArray(q.vents)&&q.vents.length){
         const vs=[];
         for(const [vi,v0] of q.vents.slice(0,4).entries()){ const v=v0||{};
@@ -24725,7 +24776,7 @@ function aiNormLayout(raw,warn,nWalls){
 function aiLbl(k){
   const map={L:t("fWidth"),L2:t("fL2"),H:t("fHeight"),P:t("fDepth"),plinth:t("fPlinth"),tram:t("fTram"),
     shelves:t("fShelvesSec"),drawers:t("fDrawersSec"),doors:t("fDoorsN"),back:t("fBack"),hang:t("fHang"),
-    front:t("fFront"),support:t("fSupport"),handles:t("fHandles"),shelfType:t("fShelfT"),type:t("fType"),top:t("fTop"),topRailW:t("fTopRail"),golaH:t("fGolaH"),golaC:t("fGolaC"),razaR:t("fRazaR"),razaCorner:t("fRazaCorner"),
+    front:t("fFront"),support:t("fSupport"),handles:t("fHandles"),shelfType:t("fShelfT"),type:t("fType"),top:t("fTop"),topRailW:t("fTopRail"),golaH:t("fGolaH"),golaC:t("fGolaC"),razaR:t("fRazaR"),hdlRef:t("fHdlRef"),hdlY:t("fHdlY"),hdlX:t("fHdlX"),hdlDir:t("fHdlDir"),hdsRef:t("fHdsRef"),hdsY:t("fHdsY"),razaCorner:t("fRazaCorner"),
     matBody:t("matBody"),matFront:t("matFront"),matBack:t("matBack"),angL:t("fAngL"),angR:t("fAngR"),
     hangGap:t("fHangGap"),shelfEven:t("fShelfEven"),shelfStep:t("fShelfStep"),shelfTilt:t("fShelfTilt"),shelfLip:t("fShelfLip"),wineCols:t("fWineCols"),wineRows:t("fWineRows"),cushion:t("fCushion"),hooks:t("fHooks"),hookY:t("fHookY"),fluteBack:t("fFluteBack"),fluteDrawers:t("fFluteDrw"),mirrorFrame:t("fMirrorFrame"),panelRaise:t("fPanelRaise"),drwFrame:t("fDrwFrame"),tv:t("fTv"),tvY:t("fTvY"),fireplace:t("fFire"),fireW:t("fFireW"),fireH:t("fFireH"),reveal:t("fReveal"),tableR:t("fTblR"),legShape:t("fLegShape"),legD:t("fLegD"),shelfMat:t("fShelfMat"),secMode:t("fSections"),
     boxes:t("fBoxes"),corner:t("fCorner"),cornerKind:t("fCornerKind"),name:t("fModule"),
@@ -24754,6 +24805,7 @@ function aiVal(k,v){
   if(k==="lamCuts") return Array.isArray(v)&&v.length?v.map(c=>`${c.wall==="B"?"B ":""}${c.w}×${c.h} @ ${c.x}/${c.y}`).join(" · "):"—";
   if(k==="wall2") return v?t("optYes"):t("optNo");
   if(["back","hang","boxes","shelfEven","wall2","rfInset","cEdge"].indexOf(k)>=0) return v?t("optYes"):t("optNo");
+  if(["hdlRef","hdlDir","hdsRef"].indexOf(k)>=0){ const m={top:k==="hdsRef"?"hdsTop":"hdlTop",bottom:"hdlBottom",center:"hdlCenter",base:"hdlBase",v:"hdlV",h:"hdlH"}; return m[v]?t(m[v]):v; }
   if(["type","front","support","handles","razaCorner","shelfType","corner","cornerKind","top","lamDir","cShape","cOri"].indexOf(k)>=0){
     const m={standard:"typeStandard",angolare:"typeCorner",scorrevole:"typeSliding",scrivania:"typeDesk",
       tavolo:"typeTable",letto:"typeBed",piena:"frontFull",vetro:"frontGlass",shaker:"frontShaker",zoccolo:"supPlinth",
@@ -25645,12 +25697,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.201.0"; /* APP_VER-MARKER */
+const APP_VER="5.202.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v412";
+const SW_CACHE="ebanist-v413";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

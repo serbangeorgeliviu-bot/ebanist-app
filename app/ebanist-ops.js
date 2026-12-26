@@ -272,7 +272,7 @@ function physicalPieces(boxes) {
     var b = boxes[i];
     if (!b || b.pk == null || !PANEL_ROLES[b.role] || b.kind === "g" || b.kind === "m") continue;
     var k = String(b.pk);
-    if (!map[k]) { map[k] = { pk: b.pk, role: b.role, boxes: [], sub: b.sub || null, grp: b.grp || null, wing: b.wing || null, hinge: b.hinge || null, nohandle: !!b.nohandle, aw: !!b.aw, fold: b.fold || null, slideSys: (b.slide && b.slide.sys) || (b.pocket && b.pocket.sys) || (b.fold && b.fold.wing) || null, curved: false, sloped: false, dim: null, edgeH: null }; order.push(k); }
+    if (!map[k]) { map[k] = { pk: b.pk, role: b.role, boxes: [], sub: b.sub || null, grp: b.grp || null, wing: b.wing || null, hinge: b.hinge || null, nohandle: !!b.nohandle, hy: b.hy != null ? b.hy : null, aw: !!b.aw, fold: b.fold || null, slideSys: (b.slide && b.slide.sys) || (b.pocket && b.pocket.sys) || (b.fold && b.fold.wing) || null, curved: false, sloped: false, dim: null, edgeH: null }; order.push(k); }
     map[k].boxes.push(b);
     if (!isRect(b)) map[k].curved = true;
     /* panou pe pantă (D-86): conturul în planul vertical și, la tavanul înclinat, dimensiunile reale
@@ -410,12 +410,54 @@ function placeHandle(out, D, m, o) {
   }
   out.hw.push(inst);
 }
-/* ușă: mânerul pe partea liberă, la înălțimea obișnuită */
-function doorHandle(out, D, m, freeRight, topD, low) {
+/* D-297 — poziția mânerului aleasă de om. Uși: `hdlRef` (top | bottom | center față de ușă, base = de la baza corpului) + `hdlY` până la centrul
+   mânerului, `hdlX` de la muchia liberă la gaura cea mai apropiată, `hdlDir` (v | h); `fronts[].hy` = înălțimea centrului pentru o singură ușă, în
+   cotele corpului. Sertare: `hdsRef` (top | center) + `hdsY`. Câmpurile lipsă rămân automate, separat. O poziție care nu are loc (gaura la sub
+   15 mm de muchie, peste cupa balamalei) nu se mută pe ascuns: rămâne cea automată și se spune (`opsHandlePos`). */
+var HPOS_EDGE = 15, HPOS_WEB = 3;
+function handlePosFits(D, m, x, y, vertical, topD, frameW) {
+  var pocket = m.t === "flush" || m.t === "flushR", half = m.knob ? 0 : pocket ? handleLen(m) / 2 : (m.ia || 0) / 2;
+  var hw = pocket ? (m.t === "flushR" ? m.d : (m.W || 40)) / 2 : 0, dx = vertical ? hw : half, dy = vertical ? half : hw;
+  if (x - dx < D.min[0] + HPOS_EDGE || x + dx > D.max[0] - HPOS_EDGE || y - dy < D.min[1] + HPOS_EDGE || y + dy > topD - HPOS_EDGE) return false;
+  /* ușă cu ramă (vitrină, Shaker): găurile numai pe ramă, nu pe sticlă sau pe panoul subțire */
+  if (frameW && (pocket || [-1, 1].some(function (s) {
+    var hx = x + s * dx, hy = y + s * dy;
+    return Math.min(hx - D.min[0], D.max[0] - hx, hy - D.min[1], topD - hy) > frameW - HPOS_EDGE;
+  }))) return false;
+  var r = pocket ? 0 : HW_DRILL.handle.dia / 2;
+  return !D.holes.some(function (h) {
+    if (h.ax !== 2) return false;
+    var need = h.dia / 2 + r + HPOS_WEB, px, py;
+    if (pocket) { px = Math.max(x - dx, Math.min(x + dx, h.w[0])); py = Math.max(y - dy, Math.min(y + dy, h.w[1])); return Math.hypot(h.w[0] - px, h.w[1] - py) < need; }
+    return [-1, 1].some(function (s) { return Math.hypot(h.w[0] - (x + s * dx), h.w[1] - (y + s * dy)) < need; });
+  });
+}
+/* ușă: mânerul pe partea liberă, la înălțimea obișnuită; `cfg` aduce poziția aleasă */
+function doorHandle(out, D, m, freeRight, topD, low, cfg) {
   /* span: cât ocupă pe înălțime la așezare; bara și butonul ca până acum (interaxul), restul lungimea lor */
   var len = m.knob ? HW_DRILL.handle.interaxis : (m.ia || handleLen(m)), fe = (m.t === "flush" || m.t === "flushR") ? Math.max(HW_DRILL.handle.from_edge, (m.t === "flushR" ? m.d : (m.W || 40)) / 2 + 20) : HW_DRILL.handle.from_edge;
   var ox = freeRight ? D.max[0] - fe : D.min[0] + fe;
   topD = topD != null ? topD : D.max[1];
+  cfg = cfg || {};
+  var ref = ["top", "bottom", "center", "base"].indexOf(cfg.hdlRef) >= 0 && (cfg.hdlRef === "center" || +cfg.hdlY > 0) ? cfg.hdlRef : null;
+  var hy = D.hy != null && isFinite(+D.hy) ? +D.hy : null, ex = +cfg.hdlX > 0 ? +cfg.hdlX : null, dir = cfg.hdlDir === "v" || cfg.hdlDir === "h" ? cfg.hdlDir : null;
+  if (ref || hy != null || ex != null || dir) {
+    var fw = cfg.front === "vetro" || cfg.front === "shaker" ? Math.max(45, Math.min(120, +cfg.frameW || 70)) : 0;
+    if (fw && !(D.ext[1] > 300 && D.ext[0] > 250 && D.ext[0] - 2 * fw >= 60 && D.ext[1] - 2 * fw >= 60)) fw = 0;   /* aceeași regulă ca în buildModule: fără loc de câmp, ușa rămâne plină */
+    var small = m.t === "bar" && topD - D.min[1] < len + 2 * HW_DRILL.handle.min_edge && D.ext[0] >= len + fe + HW_DRILL.handle.min_edge;
+    var vert = dir ? dir === "v" : !small, lv = vert ? len : 0, fs = freeRight ? 1 : -1, fx = freeRight ? D.max[0] : D.min[0];
+    var pocketL = m.t === "flush" || m.t === "flushR", lh = m.knob ? 0 : pocketL ? handleLen(m) : (m.ia || 0);
+    var px = fx - fs * ((ex != null ? ex : vert || !pocketL ? fe : 40) + (vert ? 0 : lh / 2));
+    var py = hy != null ? hy : ref === "top" ? topD - +cfg.hdlY : ref === "bottom" ? D.min[1] + +cfg.hdlY : ref === "center" ? (D.min[1] + topD) / 2 : ref === "base" ? +cfg.hdlY
+      : small && !vert ? (D.min[1] + topD) / 2 : topD < 1100 ? topD - HW_DRILL.handle.from_top - lv / 2 : D.min[1] > 1300 ? D.min[1] + HW_DRILL.handle.from_top + lv / 2
+      : Math.max(D.min[1] + 60 + lv / 2, Math.min(topD - 60 - lv / 2, HW_DRILL.handle.tall_y));
+    if (m.t !== "edge" && m.t !== "edgeRec" && handlePosFits(D, m, px, py, vert, topD, fw)) {
+      placeHandle(out, D, m, { vertical: vert, x: px, y: py, freeX: fx, freeS: fs });
+      out.hw[out.hw.length - 1].e = Math.abs(fx - px) - (vert ? 0 : lh / 2);
+      return;
+    }
+    out.warnings.push({ piece: D.pk, k: "opsHandlePos" });
+  }
   /* ușă mai joasă decât interaxul pe verticală (ușiță deasupra sertarelor): mânerul se pune culcat, altfel găurile ies din piesă */
   if (m.t === "bar" && topD - D.min[1] < len + 2 * HW_DRILL.handle.min_edge && D.ext[0] >= len + fe + HW_DRILL.handle.min_edge)
     return placeHandle(out, D, m, { vertical: false, x: freeRight ? D.max[0] - fe - len / 2 : D.min[0] + fe + len / 2, y: (D.min[1] + topD) / 2 });
@@ -1009,7 +1051,7 @@ function generate1(input) {
                            note: "canal profil anti-curbare" });
         } else out.warnings.push({ piece: D.pk, k: "opsAwThin" });
       }
-      if (hingeSel === "maniglia" && !D.nohandle) doorHandle(out, D, handleOf(cfg, "door"), hingeLeft, topD, cfg.pullLow);
+      if (hingeSel === "maniglia" && !D.nohandle) doorHandle(out, D, handleOf(cfg, "door"), hingeLeft, topD, cfg.pullLow, cfg);
     });
   });
 
@@ -1101,7 +1143,7 @@ function generate1(input) {
     }
     /* mânerul stă pe foaia de la capătul liber al pachetului */
     var stackLeft = ls[0].hinge === "left", D = stackLeft ? ls[ls.length - 1] : ls[0];
-    if (hingeSel === "maniglia" && D && !D.nohandle) doorHandle(out, D, handleOf(cfg, "door"), stackLeft, undefined, cfg.pullLow);
+    if (hingeSel === "maniglia" && D && !D.nohandle) doorHandle(out, D, handleOf(cfg, "door"), stackLeft, undefined, cfg.pullLow, cfg);
   });
 
   /* --- 4c. gola frezată (D-89): canal pe spatele muchiei de sus, pe fiecare front --- */
@@ -1167,6 +1209,11 @@ function generate1(input) {
       var yc = fr.ext[1] > 250 && !(cfg.drwFrame > 0) ? fr.max[1] - H.handle.from_top : (fr.min[1] + fr.max[1]) / 2;
       /* D-294: pe un front cu ramă frezată mânerul stă în mijlocul câmpului, nu pe ramă */
       if (hmS.t === "edge" || hmS.t === "edgeRec") yc = fr.max[1];
+      var ys = cfg.hdsRef === "center" ? (fr.min[1] + fr.max[1]) / 2 : cfg.hdsRef === "top" && +cfg.hdsY > 0 ? fr.max[1] - +cfg.hdsY : null;   /* D-297 */
+      if (ys != null) {
+        if (hmS.t !== "edge" && hmS.t !== "edgeRec" && handlePosFits(fr, hmS, (fr.min[0] + fr.max[0]) / 2, ys, false, fr.max[1])) yc = ys;
+        else out.warnings.push({ piece: fr.pk, k: "opsHandlePos" });
+      }
       placeHandle(out, fr, hmS, { vertical: false, x: (fr.min[0] + fr.max[0]) / 2, y: yc });
     }
     if (!body.length) return;

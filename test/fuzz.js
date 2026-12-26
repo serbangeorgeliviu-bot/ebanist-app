@@ -96,6 +96,11 @@ for (let i = 0; i < N; i++) {
   if (rnd() < .5) cfg.shelves = ri(0, 10);
   if (rnd() < .3) cfg.handles = pick(["maniglia", "push", "gola", "raza"]);
   if (cfg.handles === "raza" && rnd() < .6) { cfg.razaR = pick([10, 25, 40, 60, 90, 150]); cfg.razaCorner = pick(["auto", "top", "bottom", "both"]); }
+  /* D-297: poziția mânerelor */
+  if ((cfg.handles || "maniglia") === "maniglia" && rnd() < .4) {
+    cfg.hdlRef = pick(["top", "bottom", "center", "base"]); cfg.hdlY = ri(15, 1500); if (rnd() < .5) cfg.hdlX = ri(15, 300); if (rnd() < .5) cfg.hdlDir = pick(["v", "h"]);
+    cfg.hdsRef = pick(["top", "center"]); cfg.hdsY = ri(15, 200);
+  }
   /* D-89: tipul de gola */
   if (cfg.handles === "gola" && rnd() < .6) cfg.golaType = pick(["L", "J", "fresata"]);
   if (rnd() < .2) cfg.top = pick(["traverse", "none"]);
