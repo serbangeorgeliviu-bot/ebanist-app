@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.202.0 — 26 decembrie 2026
+
+**Panou frontal fix (D-297).** Un front la cote exacte poate fi acum panou fix, nu numai ușă: „Fix (nu se deschide)” în lista balamalei, sau cerut în rândul AI. Are rândul lui în distinctă («Panou fix»), cu aceleași cote și același cant ca o ușă, dar fără balamale, cupe, mâner, push sau profil anti-curbare; în 3D și în cameră rămâne închis și nu lovește nimic. Fișa de montaj îl spune separat. Găurile de prindere nu se generează: prinderea se alege în atelier, iar aplicația avertizează. Rândul AI păstrează acum și «fără mâner» pe o ușă anume (până acum îl pierdea). În demo-ul «Calma Materica», panourile de travertin din living și din hol sunt acum fixe: devizul nu mai cuprinde 19 balamale care nu existau. Un corp fără panou fix are distinta de dinainte; proiectele salvate și copiile demo-ului nu se schimbă singure.
+
 ## 5.201.0 — 26 decembrie 2026
 
 **Ecranul Proiecte începe cu proiectul la care lucrezi, mare, în 3D (D-296).** Imaginea e a proiectului, făcută pe aparat și ținută numai în memorie; pe aparatele slabe rămâne desenul simplu. «Deschide în 3D» arată toată camera. «Proiect nou» și «Proiecte demo» stau primele, celelalte unelte pe un rând. «Bun venit» deschide o bucătărie exemplu în 3D, iar la o instalare nouă exemplul e chiar un dulap cu 2 uși, generat, cu 3D, găuri și documente; exemplele deja existente nu se schimbă. Filele alunecă din partea lor, iar cifrele cresc la deschidere, numai dacă telefonul nu cere mișcare redusă. Pe telefoanele mici, ecranul Proiectează lasă mai mult loc formularului, iar butoanele se ating mai ușor. Distinta și cotele nu se schimbă.

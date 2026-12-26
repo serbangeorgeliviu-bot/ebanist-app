@@ -25,7 +25,7 @@
 
 /* La versione del motore viaggia col progetto. Un progetto calcolato col
    motore vecchio NON si ricalcola da solo: l'utente puo avere gia debitato. */
-var CORE_REV = "5.201.0";
+var CORE_REV = "5.202.0";
 var GEOM_VERSION = 7; /* GEOM_VERSION-MARKER — il verificatore di aggiornamenti
    legge questa riga dal file sul server. Se il numero e piu alto di quello
    caricato qui, il motore locale e vecchio e l'esportazione si blocca: una
@@ -1555,7 +1555,8 @@ function derivePartitions(G, partitions, opts) {
            box: { xIn0: xIn0, xIn1: xIn1, yIn0: yIn0, yIn1: yIn1 } };
 }
 
-/* Le ante a cote assolute: {x, y, w, h, hinge}. x dalla faccia esterna del
+/* `fixed:true` (D-297) = panou frontal fix: aceleași cote și aceleași controale ca o ușă, dar fără balama, mâner sau mișcare.
+   Le ante a cote assolute: {x, y, w, h, hinge}. x dalla faccia esterna del
    fianco sinistro, y dal pavimento. Dentro il gabarito, nessuna
    sovrapposizione. L'anta puo arrivare fino al filo del corpo, non oltre. */
 function validateFronts(fronts, W, H) {
@@ -1566,10 +1567,11 @@ function validateFronts(fronts, W, H) {
     var tag = "anta " + (i + 1);
     if (!finiteNum(f.x) || !finiteNum(f.y) || !finiteNum(f.w) || !finiteNum(f.h)) { errors.push(tag + ": x, y, w, h trebuie să fie numere"); continue; }
     var o = { n: i + 1, x: +f.x, y: +f.y, w: +f.w, h: +f.h, hinge: (f.hinge === "left" || f.hinge === "right") ? f.hinge : null, handle: f.handle === "none" ? "none" : null };
+    if (f.fixed === true) { o.fixed = true; o.hinge = null; o.handle = "none"; }
     if (!(o.w >= 60 && o.h >= 60)) errors.push(tag + ": " + fmt01(o.w) + "×" + fmt01(o.h) + " e sub 60 mm");
     if (o.x < -LAYOUT_EPS || o.y < -LAYOUT_EPS || o.x + o.w > W + LAYOUT_EPS || o.y + o.h > H + LAYOUT_EPS)
       errors.push(tag + ": " + fmt01(o.w) + "×" + fmt01(o.h) + " la (" + fmt01(o.x) + ", " + fmt01(o.y) + ") iese din gabaritul " + W + "×" + H);
-    if (f.hinge != null && !o.hinge) errors.push(tag + ": balama '" + f.hinge + "' — doar left / right");
+    if (f.hinge != null && !o.hinge && !o.fixed) errors.push(tag + ": balama '" + f.hinge + "' — doar left / right");
     /* grilele de aerisire (D-103): decupaje prin ușă, în cotele ușii. Numai la ușile cu cote absolute. */
     if (f.vents != null) { var vr = resolveVents(f.vents, o, tag, errors); if (vr.length) o.vents = vr; }
     out.push(o);

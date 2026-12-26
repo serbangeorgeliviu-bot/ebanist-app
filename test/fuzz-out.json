@@ -1,236 +1,13 @@
 {
- "build:eroare-declarată [standard]": [
-  {
-   "cfg": {
-    "name": "F1",
-    "type": "standard",
-    "L": 647,
-    "L2": 900,
-    "H": 1800,
-    "P": 632,
-    "plinth": 80,
-    "tram": 6,
-    "shelves": 3,
-    "drawers": 0,
-    "doors": 0,
-    "back": 1,
-    "hang": 0,
-    "front": "vetro",
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "lift": "haf_free_fold",
-    "liftUpper": 337,
-    "support": "piedini",
-    "backCols": [
-     1,
-     5,
-     7
-    ],
-    "backCutouts": [
-     {
-      "x": 551,
-      "y": 157,
-      "w": 37,
-      "h": 105
-     },
-     {
-      "x": 130,
-      "y": 421,
-      "w": 18,
-      "h": 84
-     },
-     {
-      "x": 549,
-      "y": 516,
-      "w": 32,
-      "h": 106
-     }
-    ]
-   },
-   "extra": "Spate / rinforzo / filler: decupaj spate 2: 18×84 la x 130 cade în coloana 2, care nu are spate"
-  },
-  {
-   "cfg": {
-    "name": "F11",
-    "type": "standard",
-    "L": 2186,
-    "L2": 900,
-    "H": 720,
-    "P": 453,
-    "plinth": 100,
-    "tram": 0,
-    "shelves": 0,
-    "drawers": 8,
-    "doors": 5,
-    "back": 0,
-    "hang": 0,
-    "drawerSys": "legrabox",
-    "drawerDist": "cucina",
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "handles": "push",
-    "antiWarp": "all",
-    "partitions": [
-     {
-      "type": "ripiano",
-      "y": 293,
-      "span": "full"
-     },
-     {
-      "type": "ripiano",
-      "y": 212,
-      "span": "full"
-     }
-    ]
-   },
-   "extra": "Cote absolute: «Cassetti/sez.» nu se combină cu partiții la cote absolute: pune sertarele în `drawerBlocks`, pe coloană, la cotă"
-  }
- ],
- "build:eroare-declarată [tondo]": [
-  {
-   "cfg": {
-    "name": "F2",
-    "type": "tondo",
-    "L": 900,
-    "L2": 900,
-    "H": 1721,
-    "P": 450,
-    "plinth": 0,
-    "tram": 0,
-    "shelves": 4,
-    "drawers": 4,
-    "doors": 0,
-    "back": 0,
-    "hang": 0,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "rOpen": 174,
-    "rDoor": 1,
-    "handles": "push",
-    "antiWarp": "all"
-   },
-   "extra": "Corp rotund: deschiderea în față trebuie să fie între 20° și 160° (acum 174°): sub ea nu se vede nimic, peste ea rafturile nu mai au pe ce se sprijini"
-  },
-  {
-   "cfg": {
-    "name": "F172",
-    "type": "tondo",
-    "L": 335,
-    "L2": 900,
-    "H": 800,
-    "P": 229,
-    "plinth": 0,
-    "tram": 0,
-    "shelves": 4,
-    "drawers": 0,
-    "doors": 0,
-    "back": 0,
-    "hang": 1,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "rOpen": 170,
-    "rDoor": 1,
-    "doorHinge": [
-     "right"
-    ],
-    "handles": "raza",
-    "razaR": 10,
-    "razaCorner": "bottom"
-   },
-   "extra": "Corp rotund: deschiderea în față trebuie să fie între 20° și 160° (acum 170°): sub ea nu se vede nimic, peste ea rafturile nu mai au pe ce se sprijini"
-  }
- ],
- "build:eroare-declarată [raccordato]": [
-  {
-   "cfg": {
-    "name": "F8",
-    "type": "raccordato",
-    "L": 979,
-    "L2": 900,
-    "H": 2349,
-    "P": 450,
-    "plinth": 0,
-    "tram": 0,
-    "shelves": 7,
-    "drawers": 0,
-    "doors": 0,
-    "back": 1,
-    "hang": 0,
-    "rcorner": 80,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "rOpen": 324,
-    "rDrawers": 3,
-    "antiWarp": "auto",
-    "support": "cadru",
-    "drawerSys": "legrabox"
-   },
-   "extra": "Corp racordat: cu sertare în deschidere numărul de rafturi trebuie să fie 0 (un raft pe toată lățimea ar trece prin corpul cu sertare)"
-  },
-  {
-   "cfg": {
-    "name": "F123",
-    "type": "raccordato",
-    "L": 1349,
-    "L2": 900,
-    "H": 1400,
-    "P": 612,
-    "plinth": 0,
-    "tram": 4,
-    "shelves": 3,
-    "drawers": 6,
-    "doors": 0,
-    "back": 1,
-    "hang": 0,
-    "rcorner": 80,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "rOpen": 129,
-    "rDrawers": 4,
-    "handles": "raza",
-    "razaR": 10,
-    "razaCorner": "top",
-    "antiWarp": "auto"
-   },
-   "extra": "Corp racordat: cu sertare în deschidere numărul de rafturi trebuie să fie 0 (un raft pe toată lățimea ar trece prin corpul cu sertare)"
-  }
- ],
  "ops:opsSlideHole [standard]": [
   {
    "cfg": {
-    "name": "F9",
+    "name": "F0",
     "type": "standard",
-    "L": 1187,
+    "L": 727,
     "L2": 900,
-    "H": 2200,
-    "P": 500,
-    "plinth": 80,
-    "tram": 4,
-    "shelves": 5,
-    "drawers": 5,
-    "doors": 2,
-    "back": 1,
-    "hang": 1,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "support": "zoccolo"
-   }
-  },
-  {
-   "cfg": {
-    "name": "F16",
-    "type": "standard",
-    "L": 710,
-    "L2": 900,
-    "H": 347,
-    "P": 305,
+    "H": 1079,
+    "P": 417,
     "plinth": 80,
     "tram": 2,
     "shelves": 2,
@@ -241,102 +18,140 @@
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "top": "none",
+    "handles": "gola",
+    "golaType": "fresata",
     "antiWarp": "all",
-    "support": "cadru",
-    "topProfile": {
-     "axis": "x",
-     "h0": 295,
-     "h1": 347
-    }
+    "support": "zoccolo"
+   }
+  },
+  {
+   "cfg": {
+    "name": "F8",
+    "type": "standard",
+    "L": 1800,
+    "L2": 900,
+    "H": 2641,
+    "P": 743,
+    "plinth": 80,
+    "tram": 8,
+    "shelves": 2,
+    "drawers": 2,
+    "doors": 1,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "handles": "raza",
+    "drawerSys": "legno"
    }
   }
  ],
  "ops:opsBothSides [standard]": [
   {
    "cfg": {
-    "name": "F9",
+    "name": "F0",
     "type": "standard",
-    "L": 1187,
+    "L": 727,
     "L2": 900,
-    "H": 2200,
-    "P": 500,
+    "H": 1079,
+    "P": 417,
     "plinth": 80,
-    "tram": 4,
-    "shelves": 5,
-    "drawers": 5,
-    "doors": 2,
+    "tram": 2,
+    "shelves": 2,
+    "drawers": 2,
+    "doors": 0,
     "back": 1,
     "hang": 1,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
+    "handles": "gola",
+    "golaType": "fresata",
+    "antiWarp": "all",
     "support": "zoccolo"
    }
   },
   {
    "cfg": {
-    "name": "F16",
+    "name": "F8",
     "type": "standard",
-    "L": 710,
+    "L": 1800,
     "L2": 900,
-    "H": 347,
-    "P": 305,
+    "H": 2641,
+    "P": 743,
     "plinth": 80,
-    "tram": 2,
+    "tram": 8,
     "shelves": 2,
     "drawers": 2,
-    "doors": 0,
+    "doors": 1,
     "back": 1,
     "hang": 1,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "top": "none",
-    "antiWarp": "all",
-    "support": "cadru",
-    "topProfile": {
-     "axis": "x",
-     "h0": 295,
-     "h1": 347
-    }
+    "handles": "raza",
+    "drawerSys": "legno"
    }
   }
  ],
- "ops:opsShelfVsHinge [standard]": [
+ "build:eroare-declarată [standard]": [
   {
    "cfg": {
-    "name": "F10",
+    "name": "F1",
     "type": "standard",
-    "L": 1490,
+    "L": 600,
     "L2": 900,
-    "H": 2100,
-    "P": 249,
+    "H": 2651,
+    "P": 717,
     "plinth": 100,
     "tram": 0,
-    "shelves": 2,
+    "shelves": 3,
     "drawers": 0,
-    "doors": 2,
-    "back": 0,
-    "hang": 0,
+    "doors": 4,
+    "back": 1,
+    "hang": 1,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "handles": "gola",
-    "top": "traverse"
-   }
+    "lift": "haf_free_fold",
+    "liftUpper": 337,
+    "top": "none",
+    "drawerSys": "legrabox",
+    "backCutouts": [
+     {
+      "x": 89,
+      "y": 2056,
+      "w": 198,
+      "h": 438
+     },
+     {
+      "x": 355,
+      "y": 2324,
+      "w": 135,
+      "h": 471
+     },
+     {
+      "x": 202,
+      "y": 339,
+      "w": 54,
+      "h": 547
+     }
+    ]
+   },
+   "extra": "Spate / rinforzo / filler: decupaj spate 2: y 2324–2795 iese din spate (111–2651)"
   },
   {
    "cfg": {
-    "name": "F20",
+    "name": "F9",
     "type": "standard",
-    "L": 1093,
+    "L": 369,
     "L2": 900,
-    "H": 2011,
-    "P": 415,
+    "H": 2049,
+    "P": 264,
     "plinth": 100,
     "tram": 0,
-    "shelves": 1,
+    "shelves": 4,
     "drawers": 0,
     "doors": 2,
     "back": 1,
@@ -344,164 +159,290 @@
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "antiWarp": "all",
-    "support": "sospeso",
-    "drawerSys": "tandembox"
-   }
+    "drawerSys": "legrabox",
+    "topProfile": {
+     "axis": "x",
+     "h0": 1097,
+     "h1": 2049
+    }
+   },
+   "extra": "deriveCarcass: panta (70.8°) depășește 60°"
+  }
+ ],
+ "build:eroare-declarată [lambriu]": [
+  {
+   "cfg": {
+    "name": "F2",
+    "type": "lambriu",
+    "L": 419,
+    "L2": 1232,
+    "H": 992,
+    "P": 698,
+    "plinth": 0,
+    "tram": 7,
+    "shelves": 0,
+    "drawers": 0,
+    "doors": 8,
+    "back": 1,
+    "hang": 0,
+    "lamW": 268,
+    "lamGap": 34,
+    "lamDir": "v",
+    "matBody": "__b",
+    "matBack": "__k",
+    "matFront": "__b",
+    "lamCuts": [
+     {
+      "x": 186,
+      "y": 342,
+      "w": 95,
+      "h": 110
+     },
+     {
+      "x": 296,
+      "y": 697,
+      "w": 70,
+      "h": 81
+     },
+     {
+      "x": 753,
+      "y": 1189,
+      "w": 28,
+      "h": 42,
+      "wall": "B"
+     }
+    ],
+    "wall2": 1,
+    "corner": "sx",
+    "cornerKind": "ext"
+   },
+   "extra": "lamErrCut"
+  },
+  {
+   "cfg": {
+    "name": "F19",
+    "type": "lambriu",
+    "L": 2400,
+    "L2": 900,
+    "H": 2842,
+    "P": 591,
+    "plinth": 0,
+    "tram": 0,
+    "shelves": 0,
+    "drawers": 8,
+    "doors": 0,
+    "back": 1,
+    "hang": 0,
+    "lamW": 185,
+    "lamGap": 199,
+    "lamDir": "v",
+    "matBody": "__b",
+    "matBack": "__k",
+    "matFront": "__b",
+    "lamCuts": [
+     {
+      "x": 1735,
+      "y": 169,
+      "w": 132,
+      "h": 43
+     }
+    ]
+   },
+   "extra": "lamErrLen"
   }
  ],
  "ops:opsSlope [standard]": [
   {
    "cfg": {
+    "name": "F5",
+    "type": "standard",
+    "L": 2029,
+    "L2": 900,
+    "H": 2415,
+    "P": 529,
+    "plinth": 0,
+    "tram": 8,
+    "shelves": 0,
+    "drawers": 0,
+    "doors": 0,
+    "back": 1,
+    "hang": 0,
+    "support": "sospeso",
+    "handles": "push",
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "top": "none",
+    "topProfile": {
+     "axis": "x",
+     "h0": 2415,
+     "h1": 2216
+    }
+   }
+  },
+  {
+   "cfg": {
     "name": "F16",
     "type": "standard",
-    "L": 710,
+    "L": 1051,
     "L2": 900,
-    "H": 347,
-    "P": 305,
-    "plinth": 80,
-    "tram": 2,
-    "shelves": 2,
-    "drawers": 2,
+    "H": 730,
+    "P": 306,
+    "plinth": 100,
+    "tram": 0,
+    "shelves": 5,
+    "drawers": 3,
     "doors": 0,
+    "back": 1,
+    "hang": 0,
+    "drawerSys": "legrabox",
+    "drawerDist": "cucina",
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "antiWarp": "all",
+    "topProfile": {
+     "axis": "x",
+     "h0": 290,
+     "h1": 730
+    }
+   }
+  }
+ ],
+ "ops:opsRazaBig [angolare]": [
+  {
+   "cfg": {
+    "name": "F7",
+    "type": "angolare",
+    "L": 540,
+    "L2": 900,
+    "H": 660,
+    "P": 600,
+    "plinth": 80,
+    "tram": 0,
+    "shelves": 7,
+    "drawers": 5,
+    "doors": 7,
     "back": 1,
     "hang": 1,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "top": "none",
-    "antiWarp": "all",
-    "support": "cadru",
-    "topProfile": {
-     "axis": "x",
-     "h0": 295,
-     "h1": 347
-    }
+    "handles": "raza",
+    "razaR": 60,
+    "razaCorner": "auto",
+    "antiWarp": "auto"
    }
   },
   {
    "cfg": {
-    "name": "F24",
-    "type": "standard",
-    "L": 1044,
+    "name": "F1082",
+    "type": "angolare",
+    "L": 649,
     "L2": 900,
-    "H": 902,
-    "P": 282,
-    "plinth": 0,
+    "H": 1281,
+    "P": 600,
+    "plinth": 80,
     "tram": 0,
-    "shelves": 2,
+    "shelves": 6,
     "drawers": 0,
-    "doors": 3,
+    "doors": 7,
     "back": 1,
-    "hang": 0,
+    "hang": 1,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "support": "piedini",
-    "drawerSys": "legno",
-    "topProfile": {
-     "axis": "x",
-     "h0": 332,
-     "h1": 902
-    }
+    "handles": "raza",
+    "top": "traverse"
    }
   }
  ],
- "ops:opsPinMoved [standard]": [
+ "build:eroare-declarată [raccordato]": [
   {
    "cfg": {
-    "name": "F20",
-    "type": "standard",
-    "L": 1093,
+    "name": "F10",
+    "type": "raccordato",
+    "L": 1832,
     "L2": 900,
-    "H": 2011,
-    "P": 415,
-    "plinth": 100,
-    "tram": 0,
-    "shelves": 1,
+    "H": 1798,
+    "P": 665,
+    "plinth": 0,
+    "tram": 8,
+    "shelves": 9,
     "drawers": 0,
-    "doors": 2,
+    "doors": 0,
     "back": 1,
-    "hang": 0,
+    "hang": 1,
+    "rcorner": 80,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "antiWarp": "all",
-    "support": "sospeso",
-    "drawerSys": "tandembox"
-   }
+    "rOpen": 770,
+    "rDrawers": 5,
+    "antiWarp": "auto",
+    "drawerSys": "matrix"
+   },
+   "extra": "Corp racordat: cu sertare în deschidere numărul de rafturi trebuie să fie 0 (un raft pe toată lățimea ar trece prin corpul cu sertare)"
   },
   {
    "cfg": {
     "name": "F81",
-    "type": "standard",
-    "L": 1014,
+    "type": "raccordato",
+    "L": 499,
     "L2": 900,
-    "H": 2617,
-    "P": 556,
-    "plinth": 80,
-    "tram": 1,
+    "H": 741,
+    "P": 302,
+    "plinth": 0,
+    "tram": 0,
     "shelves": 3,
     "drawers": 1,
     "doors": 4,
     "back": 1,
     "hang": 0,
-    "front": "vetro",
+    "rcorner": 80,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "drawerSys": "movento",
-    "backCols": [
-     1
-    ],
-    "backCutouts": [
-     {
-      "x": 133,
-      "y": 460,
-      "w": 177,
-      "h": 223
-     }
-    ],
-    "backRails": [
-     {
-      "y": 673
-     }
-    ],
-    "fillers": [
-     {
-      "side": "left",
-      "size": 71
-     }
-    ]
-   }
+    "rOpen": 643,
+    "antiWarp": "all"
+   },
+   "extra": "Corp racordat: deschiderea în față trebuie să fie între 100 și 337 mm (frontul drept are 339 mm între raze); acum 643 mm"
   }
  ],
  "ops:opsNoHingePanel [standard]": [
   {
    "cfg": {
-    "name": "F22",
+    "name": "F18",
     "type": "standard",
-    "L": 800,
+    "L": 1086,
     "L2": 900,
-    "H": 2199,
-    "P": 628,
+    "H": 1614,
+    "P": 551,
     "plinth": 0,
-    "tram": 0,
+    "tram": 2,
     "shelves": 0,
     "drawers": 0,
-    "doors": 4,
+    "doors": 6,
     "back": 1,
-    "hang": 0,
-    "support": "sospeso",
+    "hang": 1,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "handles": "maniglia",
-    "top": "traverse",
+    "support": "cadru",
     "partitions": [
      {
       "type": "ripiano",
-      "y": 1633,
+      "y": 867,
+      "span": "full"
+     },
+     {
+      "type": "ripiano",
+      "y": 210,
+      "span": "full"
+     },
+     {
+      "type": "ripiano",
+      "y": 788,
       "span": "full"
      }
     ]
@@ -509,224 +450,654 @@
   },
   {
    "cfg": {
-    "name": "F24",
+    "name": "F66",
     "type": "standard",
-    "L": 1044,
+    "L": 1995,
     "L2": 900,
-    "H": 902,
-    "P": 282,
-    "plinth": 0,
-    "tram": 0,
-    "shelves": 2,
-    "drawers": 0,
-    "doors": 3,
-    "back": 1,
-    "hang": 0,
+    "H": 2200,
+    "P": 500,
+    "plinth": 80,
+    "tram": 2,
+    "shelves": 4,
+    "drawers": 6,
+    "doors": 8,
+    "back": 0,
+    "hang": 1,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "support": "piedini",
-    "drawerSys": "legno",
+    "support": "sospeso",
+    "drawerSys": "matrix",
     "topProfile": {
      "axis": "x",
-     "h0": 332,
-     "h1": 902
+     "h0": 2200,
+     "h1": 2093
     }
    }
   }
  ],
- "coliziune asta × ripiano (cu avertisment) [scorrevole]": [
+ "ops:opsKekuNarrow [standard]": [
   {
    "cfg": {
-    "name": "F25",
-    "type": "scorrevole",
-    "L": 2400,
+    "name": "F29",
+    "type": "standard",
+    "L": 600,
     "L2": 900,
-    "H": 698,
-    "P": 484,
-    "plinth": 0,
-    "tram": 8,
-    "shelves": 6,
+    "H": 2100,
+    "P": 533,
+    "plinth": 100,
+    "tram": 0,
+    "shelves": 4,
     "drawers": 0,
     "doors": 2,
     "back": 0,
-    "hang": 1,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k"
-   }
-  }
- ],
- "build:eroare-declarată [boiserie]": [
-  {
-   "cfg": {
-    "name": "F32",
-    "type": "boiserie",
-    "L": 310,
-    "L2": 900,
-    "H": 2600,
-    "P": 220,
-    "plinth": 0,
-    "tram": 7,
-    "shelves": 0,
-    "drawers": 0,
-    "doors": 4,
-    "back": 0,
     "hang": 0,
-    "rfW": 143,
-    "rfTarget": 600,
-    "rfRows": 2,
     "matBody": "__b",
-    "matBack": "__k",
     "matFront": "__b",
-    "top": "none"
-   },
-   "extra": "rfErrDim"
-  },
-  {
-   "cfg": {
-    "name": "F249",
-    "type": "boiserie",
-    "L": 1283,
-    "L2": 900,
-    "H": 787,
-    "P": 628,
-    "plinth": 0,
-    "tram": 0,
-    "shelves": 0,
-    "drawers": 0,
-    "doors": 0,
-    "back": 1,
-    "hang": 0,
-    "rfW": 188,
-    "rfTarget": 191,
-    "rfRows": 7,
-    "matBody": "__b",
     "matBack": "__k",
-    "matFront": "__b",
-    "top": "none",
-    "support": "piedini",
-    "drawerSys": "tandembox",
-    "lamCuts": [
+    "handles": "raza",
+    "razaR": 10,
+    "razaCorner": "both",
+    "top": "traverse",
+    "backRails": [
      {
-      "x": 927,
-      "y": 476,
-      "w": 127,
-      "h": 178
+      "y": 1767,
+      "h": 237
+     }
+    ],
+    "fillers": [
+     {
+      "side": "right",
+      "size": 16
+     },
+     {
+      "side": "left",
+      "size": 128,
+      "scribe": 41
      }
     ]
-   },
-   "extra": "rfErrDim"
-  }
- ],
- "ops:opsPinMoved [angolare]": [
+   }
+  },
   {
    "cfg": {
-    "name": "F36",
-    "type": "angolare",
-    "L": 1844,
+    "name": "F161",
+    "type": "standard",
+    "L": 2582,
     "L2": 900,
-    "H": 2200,
-    "P": 415,
-    "plinth": 80,
-    "tram": 7,
-    "shelves": 6,
-    "drawers": 0,
+    "H": 1849,
+    "P": 660,
+    "plinth": 0,
+    "tram": 6,
+    "shelves": 0,
+    "drawers": 2,
     "doors": 1,
+    "back": 1,
+    "hang": 0,
+    "support": "piedini",
+    "handles": "push",
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "backCols": [
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "backCutouts": [
+     {
+      "x": 1324,
+      "y": 595,
+      "w": 305,
+      "h": 525
+     },
+     {
+      "x": 1888,
+      "y": 56,
+      "w": 328,
+      "h": 155
+     }
+    ],
+    "fillers": [
+     {
+      "side": "right",
+      "size": 106
+     },
+     {
+      "side": "left",
+      "size": 11,
+      "scribe": 30
+     }
+    ]
+   }
+  }
+ ],
+ "ops:opsRazaGrip [standard]": [
+  {
+   "cfg": {
+    "name": "F29",
+    "type": "standard",
+    "L": 600,
+    "L2": 900,
+    "H": 2100,
+    "P": 533,
+    "plinth": 100,
+    "tram": 0,
+    "shelves": 4,
+    "drawers": 0,
+    "doors": 2,
+    "back": 0,
+    "hang": 0,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "handles": "raza",
+    "razaR": 10,
+    "razaCorner": "both",
+    "top": "traverse",
+    "backRails": [
+     {
+      "y": 1767,
+      "h": 237
+     }
+    ],
+    "fillers": [
+     {
+      "side": "right",
+      "size": 16
+     },
+     {
+      "side": "left",
+      "size": 128,
+      "scribe": 41
+     }
+    ]
+   }
+  },
+  {
+   "cfg": {
+    "name": "F345",
+    "type": "standard",
+    "L": 1997,
+    "L2": 900,
+    "H": 775,
+    "P": 664,
+    "plinth": 0,
+    "tram": 8,
+    "shelves": 0,
+    "drawers": 5,
+    "doors": 0,
+    "back": 0,
+    "hang": 0,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "handles": "raza",
+    "razaR": 25,
+    "razaCorner": "auto",
+    "support": "zoccolo"
+   }
+  }
+ ],
+ "coliziune asta × ripiano (cu avertisment) [angolare]": [
+  {
+   "cfg": {
+    "name": "F35",
+    "type": "angolare",
+    "L": 1882,
+    "L2": 900,
+    "H": 863,
+    "P": 233,
+    "plinth": 80,
+    "tram": 0,
+    "shelves": 6,
+    "drawers": 6,
+    "doors": 4,
+    "back": 0,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "handles": "push",
+    "antiWarp": "auto"
+   }
+  },
+  {
+   "cfg": {
+    "name": "F247",
+    "type": "angolare",
+    "L": 1440,
+    "L2": 900,
+    "H": 996,
+    "P": 600,
+    "plinth": 80,
+    "tram": 1,
+    "shelves": 10,
+    "drawers": 0,
+    "doors": 8,
     "back": 1,
     "hang": 1,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "handles": "gola",
-    "golaType": "L"
+    "handles": "push",
+    "top": "traverse",
+    "support": "sospeso"
+   }
+  }
+ ],
+ "ops:opsNoHingePanel [angolare]": [
+  {
+   "cfg": {
+    "name": "F35",
+    "type": "angolare",
+    "L": 1882,
+    "L2": 900,
+    "H": 863,
+    "P": 233,
+    "plinth": 80,
+    "tram": 0,
+    "shelves": 6,
+    "drawers": 6,
+    "doors": 4,
+    "back": 0,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "handles": "push",
+    "antiWarp": "auto"
    }
   },
   {
    "cfg": {
-    "name": "F46",
+    "name": "F49",
     "type": "angolare",
-    "L": 1000,
+    "L": 2054,
     "L2": 900,
-    "H": 1309,
-    "P": 792,
+    "H": 1735,
+    "P": 600,
     "plinth": 80,
     "tram": 0,
     "shelves": 3,
     "drawers": 0,
-    "doors": 1,
+    "doors": 5,
     "back": 1,
-    "hang": 0,
+    "hang": 1,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "top": "traverse",
-    "antiWarp": "all"
+    "support": "sospeso"
    }
   }
  ],
  "ops:opsShelfVsHinge [angolare]": [
   {
    "cfg": {
-    "name": "F36",
+    "name": "F35",
     "type": "angolare",
-    "L": 1844,
+    "L": 1882,
     "L2": 900,
-    "H": 2200,
-    "P": 415,
+    "H": 863,
+    "P": 233,
+    "plinth": 80,
+    "tram": 0,
+    "shelves": 6,
+    "drawers": 6,
+    "doors": 4,
+    "back": 0,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "handles": "push",
+    "antiWarp": "auto"
+   }
+  },
+  {
+   "cfg": {
+    "name": "F104",
+    "type": "angolare",
+    "L": 364,
+    "L2": 900,
+    "H": 1177,
+    "P": 600,
     "plinth": 80,
     "tram": 7,
-    "shelves": 6,
-    "drawers": 0,
-    "doors": 1,
+    "shelves": 3,
+    "drawers": 8,
+    "doors": 5,
     "back": 1,
     "hang": 1,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
     "handles": "gola",
-    "golaType": "L"
+    "golaType": "L",
+    "top": "none",
+    "drawerSys": "movento"
+   }
+  }
+ ],
+ "ops:opsShelfVsHinge [standard]": [
+  {
+   "cfg": {
+    "name": "F63",
+    "type": "standard",
+    "L": 1817,
+    "L2": 900,
+    "H": 2149,
+    "P": 437,
+    "plinth": 80,
+    "tram": 6,
+    "shelves": 3,
+    "drawers": 5,
+    "doors": 2,
+    "back": 1,
+    "hang": 0,
+    "front": "vetro",
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "antiWarp": "auto",
+    "support": "sospeso",
+    "drawerSys": "legrabox"
    }
   },
   {
    "cfg": {
-    "name": "F46",
-    "type": "angolare",
-    "L": 1000,
+    "name": "F120",
+    "type": "standard",
+    "L": 336,
     "L2": 900,
-    "H": 1309,
-    "P": 792,
-    "plinth": 80,
-    "tram": 0,
-    "shelves": 3,
+    "H": 2100,
+    "P": 449,
+    "plinth": 100,
+    "tram": 2,
+    "shelves": 0,
     "drawers": 0,
-    "doors": 1,
+    "doors": 2,
     "back": 1,
     "hang": 0,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "top": "traverse",
-    "antiWarp": "all"
+    "handles": "push",
+    "top": "none",
+    "drawerSys": "matrix",
+    "partitions": [
+     {
+      "type": "ripiano",
+      "y": 161,
+      "span": "full"
+     }
+    ]
    }
   }
  ],
- "ops:opsSlideHole [angolare]": [
+ "build:eroare-declarată [tavolo]": [
   {
    "cfg": {
-    "name": "F50",
+    "name": "F86",
+    "type": "tavolo",
+    "L": 522,
+    "L2": 900,
+    "H": 760,
+    "P": 247,
+    "plinth": 0,
+    "tram": 4,
+    "shelves": 0,
+    "drawers": 7,
+    "doors": 0,
+    "back": 0,
+    "hang": 0,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "handles": "raza",
+    "razaR": 10,
+    "razaCorner": "both",
+    "antiWarp": "all"
+   },
+   "extra": "Masă: prea mică (522×247 mm): picioarele de 70 mm și zargile nu încap; minim 281 mm pe fiecare latură"
+  },
+  {
+   "cfg": {
+    "name": "F343",
+    "type": "tavolo",
+    "L": 978,
+    "L2": 900,
+    "H": 692,
+    "P": 248,
+    "plinth": 0,
+    "tram": 5,
+    "shelves": 0,
+    "drawers": 5,
+    "doors": 0,
+    "back": 0,
+    "hang": 0,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "handles": "gola",
+    "top": "none",
+    "antiWarp": "auto"
+   },
+   "extra": "Masă: prea mică (978×248 mm): picioarele de 70 mm și zargile nu încap; minim 281 mm pe fiecare latură"
+  }
+ ],
+ "coliziune asta × cassetto_fianco/dbox (cu avertisment) [angolare]": [
+  {
+   "cfg": {
+    "name": "F99",
     "type": "angolare",
     "L": 1000,
     "L2": 900,
-    "H": 2560,
-    "P": 390,
+    "H": 1410,
+    "P": 600,
     "plinth": 80,
-    "tram": 3,
-    "shelves": 3,
-    "drawers": 2,
-    "doors": 1,
+    "tram": 0,
+    "shelves": 2,
+    "drawers": 6,
+    "doors": 7,
     "back": 1,
     "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "handles": "push",
+    "antiWarp": "auto",
+    "drawerSys": "legno"
+   }
+  },
+  {
+   "cfg": {
+    "name": "F149",
+    "type": "angolare",
+    "L": 1684,
+    "L2": 900,
+    "H": 770,
+    "P": 600,
+    "plinth": 80,
+    "tram": 0,
+    "shelves": 3,
+    "drawers": 4,
+    "doors": 3,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "support": "cadru",
+    "drawerSys": "movento"
+   }
+  }
+ ],
+ "ops:opsHingeShort [angolare]": [
+  {
+   "cfg": {
+    "name": "F99",
+    "type": "angolare",
+    "L": 1000,
+    "L2": 900,
+    "H": 1410,
+    "P": 600,
+    "plinth": 80,
+    "tram": 0,
+    "shelves": 2,
+    "drawers": 6,
+    "doors": 7,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "handles": "push",
+    "antiWarp": "auto",
+    "drawerSys": "legno"
+   }
+  }
+ ],
+ "ops:opsPinMoved [angolare]": [
+  {
+   "cfg": {
+    "name": "F104",
+    "type": "angolare",
+    "L": 364,
+    "L2": 900,
+    "H": 1177,
+    "P": 600,
+    "plinth": 80,
+    "tram": 7,
+    "shelves": 3,
+    "drawers": 8,
+    "doors": 5,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "handles": "gola",
+    "golaType": "L",
+    "top": "none",
+    "drawerSys": "movento"
+   }
+  },
+  {
+   "cfg": {
+    "name": "F116",
+    "type": "angolare",
+    "L": 1021,
+    "L2": 900,
+    "H": 1343,
+    "P": 600,
+    "plinth": 80,
+    "tram": 4,
+    "shelves": 3,
+    "drawers": 8,
+    "doors": 4,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "antiWarp": "all",
+    "support": "cadru",
+    "drawerSys": "legrabox"
+   }
+  }
+ ],
+ "build:eroare-declarată [boiserie]": [
+  {
+   "cfg": {
+    "name": "F107",
+    "type": "boiserie",
+    "L": 752,
+    "L2": 900,
+    "H": 853,
+    "P": 286,
+    "plinth": 0,
+    "tram": 0,
+    "shelves": 0,
+    "drawers": 2,
+    "doors": 0,
+    "back": 0,
+    "hang": 0,
+    "rfW": 146,
+    "rfTarget": 600,
+    "rfRows": 8,
+    "matBody": "__b",
+    "matBack": "__k",
+    "matFront": "__p",
+    "lamCuts": [
+     {
+      "x": 564,
+      "y": 201,
+      "w": 186,
+      "h": 150
+     },
+     {
+      "x": 439,
+      "y": 96,
+      "w": 148,
+      "h": 27
+     }
+    ],
+    "rfInset": 1
+   },
+   "extra": "rfErrDim"
+  },
+  {
+   "cfg": {
+    "name": "F131",
+    "type": "boiserie",
+    "L": 2534,
+    "L2": 900,
+    "H": 689,
+    "P": 34,
+    "plinth": 0,
+    "tram": 4,
+    "shelves": 0,
+    "drawers": 7,
+    "doors": 0,
+    "back": 1,
+    "hang": 0,
+    "rfW": 199,
+    "rfTarget": 962,
+    "rfRows": 3,
+    "matBody": "__b",
+    "matBack": "__k",
+    "matFront": "__b",
+    "support": "piedini",
+    "lamCuts": [
+     {
+      "x": 1375,
+      "y": 563,
+      "w": 125,
+      "h": 124
+     }
+    ]
+   },
+   "extra": "rfErrDim"
+  }
+ ],
+ "ops:opsHandleFit [standard]": [
+  {
+   "cfg": {
+    "name": "F140",
+    "type": "standard",
+    "L": 422,
+    "L2": 900,
+    "H": 1007,
+    "P": 386,
+    "plinth": 100,
+    "tram": 2,
+    "shelves": 6,
+    "drawers": 3,
+    "doors": 2,
+    "back": 1,
+    "hang": 0,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
@@ -735,60 +1106,494 @@
   },
   {
    "cfg": {
-    "name": "F88",
-    "type": "angolare",
-    "L": 947,
+    "name": "F351",
+    "type": "standard",
+    "L": 938,
     "L2": 900,
-    "H": 2200,
-    "P": 600,
+    "H": 1800,
+    "P": 400,
     "plinth": 80,
-    "tram": 2,
-    "shelves": 4,
-    "drawers": 8,
+    "tram": 4,
+    "shelves": 6,
+    "drawers": 4,
+    "doors": 3,
+    "back": 1,
+    "hang": 0,
+    "front": "vetro",
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "antiWarp": "auto",
+    "support": "cadru",
+    "drawerSys": "legno"
+   }
+  }
+ ],
+ "ops:opsPinMoved [standard]": [
+  {
+   "cfg": {
+    "name": "F147",
+    "type": "standard",
+    "L": 600,
+    "L2": 900,
+    "H": 2045,
+    "P": 705,
+    "plinth": 100,
+    "tram": 0,
+    "shelves": 10,
+    "drawers": 0,
+    "doors": 2,
+    "back": 1,
+    "hang": 0,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "antiWarp": "all",
+    "topProfile": {
+     "axis": "x",
+     "h0": 1437,
+     "h1": 2045
+    }
+   }
+  },
+  {
+   "cfg": {
+    "name": "F151",
+    "type": "standard",
+    "L": 1663,
+    "L2": 900,
+    "H": 462,
+    "P": 761,
+    "plinth": 100,
+    "tram": 6,
+    "shelves": 1,
+    "drawers": 5,
+    "doors": 2,
+    "back": 1,
+    "hang": 0,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "topProfile": {
+     "axis": "x",
+     "h0": 462,
+     "h1": 291
+    }
+   }
+  }
+ ],
+ "build:eroare-declarată [tondo]": [
+  {
+   "cfg": {
+    "name": "F169",
+    "type": "tondo",
+    "L": 2271,
+    "L2": 900,
+    "H": 2350,
+    "P": 649,
+    "plinth": 0,
+    "tram": 5,
+    "shelves": 3,
+    "drawers": 1,
     "doors": 0,
+    "back": 1,
+    "hang": 0,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "rOpen": 173
+   },
+   "extra": "Corp rotund: deschiderea în față trebuie să fie între 20° și 160° (acum 173°): sub ea nu se vede nimic, peste ea rafturile nu mai au pe ce se sprijini"
+  },
+  {
+   "cfg": {
+    "name": "F177",
+    "type": "tondo",
+    "L": 1054,
+    "L2": 900,
+    "H": 2278,
+    "P": 354,
+    "plinth": 0,
+    "tram": 0,
+    "shelves": 1,
+    "drawers": 6,
+    "doors": 0,
+    "back": 0,
+    "hang": 0,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "rOpen": 165,
+    "antiWarp": "all",
+    "drawerSys": "tandembox"
+   },
+   "extra": "Corp rotund: deschiderea în față trebuie să fie între 20° și 160° (acum 165°): sub ea nu se vede nimic, peste ea rafturile nu mai au pe ce se sprijini"
+  }
+ ],
+ "ops:opsLiftNoDrill [standard]": [
+  {
+   "cfg": {
+    "name": "F170",
+    "type": "standard",
+    "L": 2449,
+    "L2": 900,
+    "H": 1545,
+    "P": 217,
+    "plinth": 100,
+    "tram": 0,
+    "shelves": 0,
+    "drawers": 0,
+    "doors": 2,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "lift": "het_la_hf",
+    "partitions": [
+     {
+      "type": "ripiano",
+      "y": 157,
+      "span": "full"
+     },
+     {
+      "type": "ripiano",
+      "y": 846,
+      "span": "full"
+     }
+    ]
+   }
+  },
+  {
+   "cfg": {
+    "name": "F235",
+    "type": "standard",
+    "L": 387,
+    "L2": 900,
+    "H": 1111,
+    "P": 790,
+    "plinth": 0,
+    "tram": 0,
+    "shelves": 0,
+    "drawers": 0,
+    "doors": 6,
+    "back": 1,
+    "hang": 0,
+    "support": "zoccolo",
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "lift": "haf_free_fold",
+    "handles": "gola",
+    "golaType": "J",
+    "antiWarp": "auto",
+    "partitions": [
+     {
+      "type": "ripiano",
+      "y": 926,
+      "span": "full"
+     }
+    ]
+   }
+  }
+ ],
+ "ops:opsHandleFit [angolare]": [
+  {
+   "cfg": {
+    "name": "F171",
+    "type": "angolare",
+    "L": 687,
+    "L2": 900,
+    "H": 1717,
+    "P": 599,
+    "plinth": 80,
+    "tram": 0,
+    "shelves": 3,
+    "drawers": 7,
+    "doors": 1,
     "back": 1,
     "hang": 1,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k"
    }
-  }
- ],
- "ops:opsBothSides [angolare]": [
+  },
   {
    "cfg": {
-    "name": "F50",
+    "name": "F217",
     "type": "angolare",
     "L": 1000,
     "L2": 900,
-    "H": 2560,
-    "P": 390,
+    "H": 2440,
+    "P": 600,
     "plinth": 80,
-    "tram": 3,
+    "tram": 7,
     "shelves": 3,
-    "drawers": 2,
-    "doors": 1,
+    "drawers": 3,
+    "doors": 4,
     "back": 1,
     "hang": 1,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "top": "none"
+    "top": "traverse"
+   }
+  }
+ ],
+ "ops:opsSlideHole [angolare]": [
+  {
+   "cfg": {
+    "name": "F178",
+    "type": "angolare",
+    "L": 2359,
+    "L2": 900,
+    "H": 2204,
+    "P": 702,
+    "plinth": 80,
+    "tram": 7,
+    "shelves": 0,
+    "drawers": 7,
+    "doors": 1,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k"
    }
   },
   {
    "cfg": {
-    "name": "F88",
+    "name": "F217",
     "type": "angolare",
-    "L": 947,
+    "L": 1000,
     "L2": 900,
-    "H": 2200,
+    "H": 2440,
     "P": 600,
     "plinth": 80,
-    "tram": 2,
-    "shelves": 4,
-    "drawers": 8,
+    "tram": 7,
+    "shelves": 3,
+    "drawers": 3,
+    "doors": 4,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "top": "traverse"
+   }
+  }
+ ],
+ "ops:opsBothSides [angolare]": [
+  {
+   "cfg": {
+    "name": "F178",
+    "type": "angolare",
+    "L": 2359,
+    "L2": 900,
+    "H": 2204,
+    "P": 702,
+    "plinth": 80,
+    "tram": 7,
+    "shelves": 0,
+    "drawers": 7,
+    "doors": 1,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k"
+   }
+  },
+  {
+   "cfg": {
+    "name": "F217",
+    "type": "angolare",
+    "L": 1000,
+    "L2": 900,
+    "H": 2440,
+    "P": 600,
+    "plinth": 80,
+    "tram": 7,
+    "shelves": 3,
+    "drawers": 3,
+    "doors": 4,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "top": "traverse"
+   }
+  }
+ ],
+ "ops-pre:V1 [angolare]": [
+  {
+   "cfg": {
+    "name": "F217",
+    "type": "angolare",
+    "L": 1000,
+    "L2": 900,
+    "H": 2440,
+    "P": 600,
+    "plinth": 80,
+    "tram": 7,
+    "shelves": 3,
+    "drawers": 3,
+    "doors": 4,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "top": "traverse"
+   },
+   "extra": [
+    85,
+    {
+     "rule": "V1",
+     "level": "error",
+     "op": "op_001"
+    },
+    "cassetto_frontale",
+    {
+     "t": "drill",
+     "note": "maniglia",
+     "f": 5,
+     "x": 100,
+     "y": 124.9,
+     "dia": 5
+    },
+    [
+     200,
+     121.9,
+     19
+    ]
+   ]
+  },
+  {
+   "cfg": {
+    "name": "F217",
+    "type": "angolare",
+    "L": 1000,
+    "L2": 900,
+    "H": 2440,
+    "P": 600,
+    "plinth": 80,
+    "tram": 7,
+    "shelves": 3,
+    "drawers": 3,
+    "doors": 4,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "top": "traverse"
+   },
+   "extra": [
+    85,
+    {
+     "rule": "V1",
+     "level": "error",
+     "op": "op_002"
+    },
+    "cassetto_frontale",
+    {
+     "t": "drill",
+     "note": "maniglia",
+     "f": 5,
+     "x": 100,
+     "y": -3.1,
+     "dia": 5
+    },
+    [
+     200,
+     121.9,
+     19
+    ]
+   ]
+  }
+ ],
+ "coliziune asta × cassetto_fondo/dbox (cu avertisment) [angolare]": [
+  {
+   "cfg": {
+    "name": "F281",
+    "type": "angolare",
+    "L": 421,
+    "L2": 900,
+    "H": 999,
+    "P": 749,
+    "plinth": 80,
+    "tram": 0,
+    "shelves": 3,
+    "drawers": 6,
     "doors": 0,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "handles": "raza"
+   }
+  },
+  {
+   "cfg": {
+    "name": "F1755",
+    "type": "angolare",
+    "L": 806,
+    "L2": 900,
+    "H": 530,
+    "P": 701,
+    "plinth": 80,
+    "tram": 0,
+    "shelves": 3,
+    "drawers": 3,
+    "doors": 3,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "drawerSys": "movento"
+   }
+  }
+ ],
+ "coliziune asta × cassetto_fianco/dbox (cu avertisment) [standard]": [
+  {
+   "cfg": {
+    "name": "F336",
+    "type": "standard",
+    "L": 2277,
+    "L2": 900,
+    "H": 593,
+    "P": 500,
+    "plinth": 80,
+    "tram": 2,
+    "shelves": 2,
+    "drawers": 2,
+    "doors": 0,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "handles": "raza",
+    "antiWarp": "all"
+   }
+  },
+  {
+   "cfg": {
+    "name": "F697",
+    "type": "standard",
+    "L": 1072,
+    "L2": 900,
+    "H": 500,
+    "P": 500,
+    "plinth": 80,
+    "tram": 2,
+    "shelves": 2,
+    "drawers": 2,
+    "doors": 4,
     "back": 1,
     "hang": 1,
     "matBody": "__b",
@@ -800,383 +1605,73 @@
  "coliziune cassetto_frontale/drawer × frontale/door (cu avertisment) [standard]": [
   {
    "cfg": {
-    "name": "F84",
+    "name": "F390",
     "type": "standard",
-    "L": 2229,
+    "L": 1288,
     "L2": 900,
-    "H": 1648,
-    "P": 531,
+    "H": 809,
+    "P": 668,
     "plinth": 0,
-    "tram": 2,
-    "shelves": 6,
-    "drawers": 3,
-    "doors": 1,
-    "back": 1,
-    "hang": 1,
-    "drawerSys": "legno",
-    "drawerDist": "uguali",
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "handles": "gola",
-    "golaType": "J",
-    "backCols": [
-     2,
-     3
-    ],
-    "backCutouts": [
-     {
-      "x": 1282,
-      "y": 129,
-      "w": 362,
-      "h": 46
-     },
-     {
-      "x": 738,
-      "y": 1143,
-      "w": 217,
-      "h": 463
-     }
-    ],
-    "backRails": [
-     {
-      "y": 179
-     },
-     {
-      "y": 429,
-      "h": 105,
-      "cols": [
-       2
-      ]
-     },
-     {
-      "y": 1111,
-      "h": 232,
-      "cols": [
-       2
-      ]
-     }
-    ],
-    "fillers": [
-     {
-      "side": "top",
-      "size": 109,
-      "scribe": 38
-     },
-     {
-      "side": "right",
-      "size": 28
-     },
-     {
-      "side": "left",
-      "size": 131,
-      "scribe": 2
-     }
-    ],
-    "fronts": [
-     {
-      "x": 3,
-      "y": 86,
-      "w": 2220,
-      "h": 654,
-      "hinge": "right",
-      "vents": [
-       {
-        "at": "bottom",
-        "w": 1599,
-        "h": 145
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "cfg": {
-    "name": "F120",
-    "type": "standard",
-    "L": 413,
-    "L2": 900,
-    "H": 1394,
-    "P": 560,
-    "plinth": 100,
-    "tram": 2,
-    "shelves": 0,
-    "drawers": 1,
-    "doors": 4,
-    "back": 0,
-    "hang": 0,
-    "drawerSys": "legno",
-    "drawerDist": "cucina",
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "backRails": [
-     {
-      "y": 909,
-      "h": 34
-     },
-     {
-      "y": 698
-     },
-     {
-      "y": 310,
-      "h": 221
-     }
-    ],
-    "fillers": [
-     {
-      "side": "top",
-      "size": 96
-     }
-    ],
-    "fronts": [
-     {
-      "x": 3,
-      "y": 59,
-      "w": 98,
-      "h": 579,
-      "hinge": "right"
-     },
-     {
-      "x": 104,
-      "y": 58,
-      "w": 98,
-      "h": 891,
-      "hinge": "left"
-     },
-     {
-      "x": 205,
-      "y": 145,
-      "w": 98,
-      "h": 581,
-      "hinge": "left"
-     },
-     {
-      "x": 306,
-      "y": 41,
-      "w": 98,
-      "h": 737,
-      "hinge": "right"
-     }
-    ]
-   }
-  }
- ],
- "ops:opsKekuNoPanel [standard]": [
-  {
-   "cfg": {
-    "name": "F84",
-    "type": "standard",
-    "L": 2229,
-    "L2": 900,
-    "H": 1648,
-    "P": 531,
-    "plinth": 0,
-    "tram": 2,
-    "shelves": 6,
-    "drawers": 3,
-    "doors": 1,
-    "back": 1,
-    "hang": 1,
-    "drawerSys": "legno",
-    "drawerDist": "uguali",
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "handles": "gola",
-    "golaType": "J",
-    "backCols": [
-     2,
-     3
-    ],
-    "backCutouts": [
-     {
-      "x": 1282,
-      "y": 129,
-      "w": 362,
-      "h": 46
-     },
-     {
-      "x": 738,
-      "y": 1143,
-      "w": 217,
-      "h": 463
-     }
-    ],
-    "backRails": [
-     {
-      "y": 179
-     },
-     {
-      "y": 429,
-      "h": 105,
-      "cols": [
-       2
-      ]
-     },
-     {
-      "y": 1111,
-      "h": 232,
-      "cols": [
-       2
-      ]
-     }
-    ],
-    "fillers": [
-     {
-      "side": "top",
-      "size": 109,
-      "scribe": 38
-     },
-     {
-      "side": "right",
-      "size": 28
-     },
-     {
-      "side": "left",
-      "size": 131,
-      "scribe": 2
-     }
-    ],
-    "fronts": [
-     {
-      "x": 3,
-      "y": 86,
-      "w": 2220,
-      "h": 654,
-      "hinge": "right",
-      "vents": [
-       {
-        "at": "bottom",
-        "w": 1599,
-        "h": 145
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "cfg": {
-    "name": "F306",
-    "type": "standard",
-    "L": 332,
-    "L2": 900,
-    "H": 2200,
-    "P": 500,
-    "plinth": 80,
     "tram": 4,
-    "shelves": 2,
-    "drawers": 5,
-    "doors": 1,
-    "back": 1,
-    "hang": 1,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "fillers": [
-     {
-      "side": "top",
-      "size": 41
-     },
-     {
-      "side": "left",
-      "size": 150,
-      "scribe": 1
-     }
-    ]
-   }
-  }
- ],
- "ops:opsKekuNarrow [standard]": [
-  {
-   "cfg": {
-    "name": "F84",
-    "type": "standard",
-    "L": 2229,
-    "L2": 900,
-    "H": 1648,
-    "P": 531,
-    "plinth": 0,
-    "tram": 2,
-    "shelves": 6,
+    "shelves": 0,
     "drawers": 3,
-    "doors": 1,
+    "doors": 2,
     "back": 1,
     "hang": 1,
-    "drawerSys": "legno",
-    "drawerDist": "uguali",
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "handles": "gola",
-    "golaType": "J",
+    "support": "zoccolo",
     "backCols": [
      2,
-     3
+     4
     ],
     "backCutouts": [
      {
-      "x": 1282,
-      "y": 129,
-      "w": 362,
-      "h": 46
+      "x": 883,
+      "y": 175,
+      "w": 50,
+      "h": 593
      },
      {
-      "x": 738,
-      "y": 1143,
-      "w": 217,
-      "h": 463
-     }
-    ],
-    "backRails": [
-     {
-      "y": 179
+      "x": 491,
+      "y": 115,
+      "w": 26,
+      "h": 266
      },
      {
-      "y": 429,
-      "h": 105,
-      "cols": [
-       2
-      ]
-     },
-     {
-      "y": 1111,
-      "h": 232,
-      "cols": [
-       2
-      ]
-     }
-    ],
-    "fillers": [
-     {
-      "side": "top",
-      "size": 109,
-      "scribe": 38
-     },
-     {
-      "side": "right",
-      "size": 28
-     },
-     {
-      "side": "left",
-      "size": 131,
-      "scribe": 2
+      "x": 278,
+      "y": 332,
+      "w": 181,
+      "h": 282
      }
     ],
     "fronts": [
      {
       "x": 3,
-      "y": 86,
-      "w": 2220,
-      "h": 654,
+      "y": 62,
+      "w": 638,
+      "h": 481,
       "hinge": "right",
       "vents": [
        {
         "at": "bottom",
-        "w": 1599,
-        "h": 145
+        "w": 512,
+        "h": 106
+       }
+      ]
+     },
+     {
+      "x": 644,
+      "y": 4,
+      "w": 638,
+      "h": 376,
+      "hinge": "right",
+      "vents": [
+       {
+        "at": "bottom",
+        "w": 278,
+        "h": 88
        }
       ]
      }
@@ -1185,56 +1680,65 @@
   },
   {
    "cfg": {
-    "name": "F158",
+    "name": "F539",
     "type": "standard",
-    "L": 1800,
+    "L": 1227,
     "L2": 900,
-    "H": 2200,
-    "P": 365,
-    "plinth": 80,
-    "tram": 7,
-    "shelves": 2,
-    "drawers": 2,
-    "doors": 7,
+    "H": 2355,
+    "P": 678,
+    "plinth": 100,
+    "tram": 0,
+    "shelves": 4,
+    "drawers": 4,
+    "doors": 2,
     "back": 1,
-    "hang": 1,
+    "hang": 0,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "handles": "push",
-    "backCols": [
-     1,
-     2,
-     3,
-     4,
-     8
-    ],
-    "backCutouts": [
-     {
-      "x": 454,
-      "y": 209,
-      "w": 48,
-      "h": 499
-     },
-     {
-      "x": 286,
-      "y": 1719,
-      "w": 233,
-      "h": 313
-     }
-    ],
+    "support": "sospeso",
+    "drawerSys": "legno",
     "fillers": [
      {
-      "side": "top",
-      "size": 25
-     },
-     {
       "side": "right",
-      "size": 108
+      "size": 16
+     }
+    ],
+    "fronts": [
+     {
+      "x": 3,
+      "y": 128,
+      "w": 607,
+      "h": 486,
+      "hinge": "left",
+      "vents": [
+       {
+        "at": "top",
+        "w": 475,
+        "h": 76
+       }
+      ]
      },
      {
-      "side": "left",
-      "size": 34
+      "x": 613,
+      "y": 41,
+      "w": 607,
+      "h": 817,
+      "hinge": "left",
+      "vents": [
+       {
+        "at": "top",
+        "w": 272,
+        "h": 192
+       },
+       {
+        "at": "bottom",
+        "w": 41,
+        "h": 60,
+        "off": 113,
+        "x": 143
+       }
+      ]
      }
     ]
    }
@@ -1243,416 +1747,287 @@
  "ops:opsRazaBig [standard]": [
   {
    "cfg": {
-    "name": "F96",
+    "name": "F449",
     "type": "standard",
-    "L": 900,
+    "L": 600,
     "L2": 900,
-    "H": 1647,
-    "P": 400,
-    "plinth": 80,
+    "H": 517,
+    "P": 560,
+    "plinth": 100,
     "tram": 0,
-    "shelves": 3,
-    "drawers": 7,
-    "doors": 2,
-    "back": 1,
-    "hang": 1,
-    "front": "vetro",
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "handles": "raza",
-    "razaR": 150,
-    "razaCorner": "bottom",
-    "antiWarp": "all",
-    "support": "zoccolo"
-   }
-  },
-  {
-   "cfg": {
-    "name": "F485",
-    "type": "standard",
-    "L": 450,
-    "L2": 900,
-    "H": 600,
-    "P": 767,
-    "plinth": 0,
-    "tram": 7,
     "shelves": 0,
-    "drawers": 7,
-    "doors": 6,
-    "back": 1,
-    "hang": 0,
-    "drawerSys": "legno",
-    "drawerDist": "uguali",
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "handles": "raza",
-    "support": "zoccolo",
-    "backCols": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "backCutouts": [
-     {
-      "x": 202,
-      "y": 54,
-      "w": 20,
-      "h": 156
-     }
-    ],
-    "backRails": [
-     {
-      "y": 293
-     },
-     {
-      "y": 309,
-      "h": 71,
-      "cols": [
-       5
-      ]
-     },
-     {
-      "y": 425,
-      "h": 141
-     }
-    ],
-    "fillers": [
-     {
-      "side": "top",
-      "size": 86
-     },
-     {
-      "side": "right",
-      "size": 144
-     }
-    ]
-   }
-  }
- ],
- "ops:opsLiftNoDrill [standard]": [
-  {
-   "cfg": {
-    "name": "F100",
-    "type": "standard",
-    "L": 800,
-    "L2": 900,
-    "H": 1423,
-    "P": 320,
-    "plinth": 0,
-    "tram": 8,
-    "shelves": 0,
-    "drawers": 0,
-    "doors": 8,
-    "back": 1,
-    "hang": 1,
-    "support": "sospeso",
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "lift": "haf_free_fold",
-    "liftUpper": 460,
-    "handles": "push",
-    "antiWarp": "auto",
-    "partitions": [
-     {
-      "type": "ripiano",
-      "y": 1071,
-      "span": "full"
-     }
-    ]
-   }
-  },
-  {
-   "cfg": {
-    "name": "F169",
-    "type": "standard",
-    "L": 507,
-    "L2": 900,
-    "H": 1800,
-    "P": 402,
-    "plinth": 80,
-    "tram": 0,
-    "shelves": 3,
-    "drawers": 0,
-    "doors": 2,
-    "back": 1,
-    "hang": 0,
-    "front": "vetro",
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "lift": "blum_hk_s",
-    "top": "traverse",
-    "support": "zoccolo"
-   }
-  }
- ],
- "build:eroare-declarată [lambriu]": [
-  {
-   "cfg": {
-    "name": "F107",
-    "type": "lambriu",
-    "L": 609,
-    "L2": 1232,
-    "H": 3075,
-    "P": 526,
-    "plinth": 0,
-    "tram": 8,
-    "shelves": 3,
-    "drawers": 0,
-    "doors": 0,
-    "back": 1,
-    "hang": 0,
-    "lamW": 81,
-    "lamGap": 119,
-    "lamDir": "v",
-    "matBody": "__b",
-    "matBack": "__k",
-    "matFront": "__b",
-    "handles": "maniglia",
-    "lamCuts": [
-     {
-      "x": 252,
-      "y": 976,
-      "w": 243,
-      "h": 226
-     },
-     {
-      "x": 120,
-      "y": 1316,
-      "w": 63,
-      "h": 23,
-      "wall": "B"
-     }
-    ],
-    "wall2": 1,
-    "corner": "sx",
-    "cornerKind": "ext"
-   },
-   "extra": "lamErrLen"
-  },
-  {
-   "cfg": {
-    "name": "F185",
-    "type": "lambriu",
-    "L": 975,
-    "L2": 900,
-    "H": 3033,
-    "P": 34,
-    "plinth": 0,
-    "tram": 4,
-    "shelves": 0,
-    "drawers": 0,
-    "doors": 0,
-    "back": 1,
-    "hang": 0,
-    "lamW": 183,
-    "lamGap": 20,
-    "lamDir": "o",
-    "matBody": "__b",
-    "matBack": "__k",
-    "matFront": "__b",
-    "handles": "gola",
-    "golaType": "J",
-    "lamCuts": [
-     {
-      "x": 279,
-      "y": 1970,
-      "w": 60,
-      "h": 182
-     },
-     {
-      "x": 123,
-      "y": 708,
-      "w": 231,
-      "h": 127
-     }
-    ]
-   },
-   "extra": "lamErrLen"
-  }
- ],
- "ops:opsNoHingePanel [angolare]": [
-  {
-   "cfg": {
-    "name": "F109",
-    "type": "angolare",
-    "L": 1800,
-    "L2": 900,
-    "H": 2200,
-    "P": 458,
-    "plinth": 80,
-    "tram": 7,
-    "shelves": 3,
     "drawers": 4,
-    "doors": 6,
-    "back": 1,
-    "hang": 0,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "antiWarp": "auto",
-    "drawerSys": "movento"
-   }
-  },
-  {
-   "cfg": {
-    "name": "F180",
-    "type": "angolare",
-    "L": 736,
-    "L2": 900,
-    "H": 2386,
-    "P": 600,
-    "plinth": 80,
-    "tram": 0,
-    "shelves": 3,
-    "drawers": 6,
-    "doors": 4,
-    "back": 1,
-    "hang": 1,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "antiWarp": "all",
-    "support": "cadru",
-    "drawerSys": "legrabox"
-   }
-  }
- ],
- "ops:opsHandleFit [standard]": [
-  {
-   "cfg": {
-    "name": "F120",
-    "type": "standard",
-    "L": 413,
-    "L2": 900,
-    "H": 1394,
-    "P": 560,
-    "plinth": 100,
-    "tram": 2,
-    "shelves": 0,
-    "drawers": 1,
-    "doors": 4,
-    "back": 0,
-    "hang": 0,
-    "drawerSys": "legno",
-    "drawerDist": "cucina",
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "backRails": [
-     {
-      "y": 909,
-      "h": 34
-     },
-     {
-      "y": 698
-     },
-     {
-      "y": 310,
-      "h": 221
-     }
-    ],
-    "fillers": [
-     {
-      "side": "top",
-      "size": 96
-     }
-    ],
-    "fronts": [
-     {
-      "x": 3,
-      "y": 59,
-      "w": 98,
-      "h": 579,
-      "hinge": "right"
-     },
-     {
-      "x": 104,
-      "y": 58,
-      "w": 98,
-      "h": 891,
-      "hinge": "left"
-     },
-     {
-      "x": 205,
-      "y": 145,
-      "w": 98,
-      "h": 581,
-      "hinge": "left"
-     },
-     {
-      "x": 306,
-      "y": 41,
-      "w": 98,
-      "h": 737,
-      "hinge": "right"
-     }
-    ]
-   }
-  },
-  {
-   "cfg": {
-    "name": "F147",
-    "type": "standard",
-    "L": 944,
-    "L2": 900,
-    "H": 2595,
-    "P": 560,
-    "plinth": 0,
-    "tram": 4,
-    "shelves": 7,
-    "drawers": 1,
     "doors": 0,
     "back": 1,
     "hang": 0,
-    "drawerSys": "legno",
-    "drawerDist": "uguali",
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "support": "zoccolo"
-   }
-  }
- ],
- "coliziune asta × ripiano (cu avertisment) [standard]": [
-  {
-   "cfg": {
-    "name": "F127",
-    "type": "standard",
-    "L": 2260,
-    "L2": 900,
-    "H": 745,
-    "P": 216,
-    "plinth": 100,
-    "tram": 2,
-    "shelves": 5,
-    "drawers": 1,
-    "doors": 0,
-    "back": 0,
-    "hang": 1,
     "drawerSys": "legrabox",
     "drawerDist": "cucina",
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "handles": "gola"
+    "handles": "raza",
+    "top": "none"
    }
   },
   {
    "cfg": {
-    "name": "F337",
+    "name": "F592",
     "type": "standard",
-    "L": 800,
+    "L": 2365,
     "L2": 900,
-    "H": 917,
-    "P": 281,
+    "H": 2439,
+    "P": 522,
     "plinth": 100,
-    "tram": 7,
-    "shelves": 8,
+    "tram": 0,
+    "shelves": 0,
+    "drawers": 6,
+    "doors": 0,
+    "back": 1,
+    "hang": 0,
+    "drawerSys": "legrabox",
+    "drawerDist": "cucina",
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "handles": "raza",
+    "razaR": 150,
+    "razaCorner": "both",
+    "topProfile": {
+     "axis": "x",
+     "h0": 1336,
+     "h1": 2439
+    }
+   }
+  }
+ ],
+ "ops:opsKekuNoPanel [standard]": [
+  {
+   "cfg": {
+    "name": "F532",
+    "type": "standard",
+    "L": 962,
+    "L2": 900,
+    "H": 450,
+    "P": 528,
+    "plinth": 60,
+    "tram": 1,
+    "shelves": 1,
+    "drawers": 1,
+    "doors": 0,
+    "back": 1,
+    "hang": 0,
+    "support": "piedini",
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "top": "none",
+    "backCutouts": [
+     {
+      "x": 477,
+      "y": 97,
+      "w": 94,
+      "h": 280
+     },
+     {
+      "x": 796,
+      "y": 155,
+      "w": 18,
+      "h": 121
+     }
+    ],
+    "fillers": [
+     {
+      "side": "top",
+      "size": 55,
+      "scribe": 25
+     },
+     {
+      "side": "right",
+      "size": 114
+     },
+     {
+      "side": "left",
+      "size": 89
+     }
+    ]
+   }
+  },
+  {
+   "cfg": {
+    "name": "F746",
+    "type": "standard",
+    "L": 1800,
+    "L2": 900,
+    "H": 1067,
+    "P": 260,
+    "plinth": 80,
+    "tram": 4,
+    "shelves": 0,
+    "drawers": 6,
+    "doors": 2,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "support": "sospeso",
+    "drawerSys": "movento",
+    "backCols": [
+     4
+    ],
+    "backCutouts": [
+     {
+      "x": 1136,
+      "y": 292,
+      "w": 239,
+      "h": 50
+     }
+    ],
+    "backRails": [
+     {
+      "y": 322
+     }
+    ],
+    "fillers": [
+     {
+      "side": "top",
+      "size": 110
+     },
+     {
+      "side": "left",
+      "size": 105
+     }
+    ]
+   }
+  }
+ ],
+ "build:eroare-declarată [letto]": [
+  {
+   "cfg": {
+    "name": "F680",
+    "type": "letto",
+    "L": 1660,
+    "L2": 900,
+    "H": 669,
+    "P": 226,
+    "plinth": 0,
+    "tram": 0,
+    "shelves": 0,
+    "drawers": 1,
+    "doors": 3,
+    "back": 0,
+    "hang": 0,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "drawerSys": "tandembox"
+   },
+   "extra": "Pat: lungime prea mică (226 mm) pentru doage"
+  },
+  {
+   "cfg": {
+    "name": "F732",
+    "type": "letto",
+    "L": 2350,
+    "L2": 900,
+    "H": 583,
+    "P": 202,
+    "plinth": 0,
+    "tram": 0,
+    "shelves": 3,
+    "drawers": 0,
+    "doors": 0,
+    "back": 1,
+    "hang": 0,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "support": "sospeso"
+   },
+   "extra": "Pat: lungime prea mică (202 mm) pentru doage"
+  }
+ ],
+ "coliziune asta × ripiano (cu avertisment) [standard]": [
+  {
+   "cfg": {
+    "name": "F850",
+    "type": "standard",
+    "L": 1336,
+    "L2": 900,
+    "H": 478,
+    "P": 282,
+    "plinth": 0,
+    "tram": 3,
+    "shelves": 2,
+    "drawers": 0,
+    "doors": 1,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "topProfile": {
+     "axis": "x",
+     "h0": 322,
+     "h1": 478
+    }
+   }
+  },
+  {
+   "cfg": {
+    "name": "F1101",
+    "type": "standard",
+    "L": 1565,
+    "L2": 900,
+    "H": 435,
+    "P": 343,
+    "plinth": 80,
+    "tram": 2,
+    "shelves": 2,
+    "drawers": 5,
+    "doors": 8,
+    "back": 0,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "support": "piedini",
+    "drawerSys": "matrix"
+   }
+  }
+ ],
+ "coliziune asta × ripiano (cu avertisment) [scorrevole]": [
+  {
+   "cfg": {
+    "name": "F991",
+    "type": "scorrevole",
+    "L": 1371,
+    "L2": 900,
+    "H": 1177,
+    "P": 276,
+    "plinth": 0,
+    "tram": 2,
+    "shelves": 9,
+    "drawers": 0,
+    "doors": 2,
+    "back": 1,
+    "hang": 1,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k"
+   }
+  },
+  {
+   "cfg": {
+    "name": "F1229",
+    "type": "scorrevole",
+    "L": 803,
+    "L2": 900,
+    "H": 757,
+    "P": 790,
+    "plinth": 0,
+    "tram": 2,
+    "shelves": 6,
     "drawers": 7,
     "doors": 2,
     "back": 1,
@@ -1660,423 +2035,186 @@
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "lift": "haf_free_flap_315",
-    "support": "zoccolo"
+    "support": "zoccolo",
+    "drawerSys": "movento"
    }
-  }
- ],
- "coliziune asta × cassetto_fianco/dbox (cu avertisment) [standard]": [
-  {
-   "cfg": {
-    "name": "F188",
-    "type": "standard",
-    "L": 451,
-    "L2": 900,
-    "H": 600,
-    "P": 462,
-    "plinth": 0,
-    "tram": 0,
-    "shelves": 8,
-    "drawers": 3,
-    "doors": 7,
-    "back": 0,
-    "hang": 1,
-    "drawerSys": "legno",
-    "drawerDist": "uguali",
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "handles": "push",
-    "antiWarp": "all",
-    "support": "cadru",
-    "topProfile": {
-     "axis": "x",
-     "h0": 265,
-     "h1": 600
-    }
-   }
-  },
-  {
-   "cfg": {
-    "name": "F276",
-    "type": "standard",
-    "L": 450,
-    "L2": 900,
-    "H": 515,
-    "P": 332,
-    "plinth": 0,
-    "tram": 0,
-    "shelves": 9,
-    "drawers": 3,
-    "doors": 0,
-    "back": 1,
-    "hang": 1,
-    "drawerSys": "legno",
-    "drawerDist": "uguali",
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "topProfile": {
-     "axis": "z",
-     "h0": 426,
-     "h1": 515
-    }
-   }
-  }
- ],
- "ops:opsHandleFit [angolare]": [
-  {
-   "cfg": {
-    "name": "F193",
-    "type": "angolare",
-    "L": 1000,
-    "L2": 900,
-    "H": 869,
-    "P": 417,
-    "plinth": 80,
-    "tram": 4,
-    "shelves": 3,
-    "drawers": 6,
-    "doors": 1,
-    "back": 1,
-    "hang": 1,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k"
-   }
-  },
-  {
-   "cfg": {
-    "name": "F837",
-    "type": "angolare",
-    "L": 1000,
-    "L2": 900,
-    "H": 1219,
-    "P": 600,
-    "plinth": 80,
-    "tram": 5,
-    "shelves": 3,
-    "drawers": 3,
-    "doors": 1,
-    "back": 1,
-    "hang": 1,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k"
-   }
-  }
- ],
- "coliziune asta × ripiano (cu avertisment) [angolare]": [
-  {
-   "cfg": {
-    "name": "F258",
-    "type": "angolare",
-    "L": 1578,
-    "L2": 900,
-    "H": 1277,
-    "P": 439,
-    "plinth": 80,
-    "tram": 0,
-    "shelves": 9,
-    "drawers": 0,
-    "doors": 1,
-    "back": 0,
-    "hang": 1,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "handles": "maniglia",
-    "support": "cadru"
-   }
-  },
-  {
-   "cfg": {
-    "name": "F442",
-    "type": "angolare",
-    "L": 2106,
-    "L2": 900,
-    "H": 1143,
-    "P": 403,
-    "plinth": 80,
-    "tram": 3,
-    "shelves": 3,
-    "drawers": 3,
-    "doors": 1,
-    "back": 1,
-    "hang": 1,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "drawerSys": "legrabox"
-   }
-  }
- ],
- "build:eroare-declarată [tavolo]": [
-  {
-   "cfg": {
-    "name": "F263",
-    "type": "tavolo",
-    "L": 1600,
-    "L2": 900,
-    "H": 760,
-    "P": 244,
-    "plinth": 0,
-    "tram": 3,
-    "shelves": 0,
-    "drawers": 7,
-    "doors": 1,
-    "back": 0,
-    "hang": 0,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "handles": "gola",
-    "golaType": "L",
-    "antiWarp": "auto",
-    "support": "piedini"
-   },
-   "extra": "Masă: prea mică (1600×244 mm): picioarele de 70 mm și zargile nu încap; minim 281 mm pe fiecare latură"
-  },
-  {
-   "cfg": {
-    "name": "F517",
-    "type": "tavolo",
-    "L": 1117,
-    "L2": 900,
-    "H": 608,
-    "P": 279,
-    "plinth": 0,
-    "tram": 0,
-    "shelves": 0,
-    "drawers": 4,
-    "doors": 7,
-    "back": 0,
-    "hang": 0,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "handles": "push"
-   },
-   "extra": "Masă: prea mică (1117×279 mm): picioarele de 70 mm și zargile nu încap; minim 281 mm pe fiecare latură"
   }
  ],
  "ops-pre:V5 [standard]": [
   {
    "cfg": {
-    "name": "F265",
+    "name": "F1043",
     "type": "standard",
-    "L": 438,
+    "L": 716,
     "L2": 900,
-    "H": 1690,
-    "P": 400,
-    "plinth": 60,
-    "tram": 6,
-    "shelves": 0,
-    "drawers": 4,
-    "doors": 6,
-    "back": 0,
-    "hang": 0,
-    "support": "piedini",
+    "H": 2150,
+    "P": 500,
+    "plinth": 80,
+    "tram": 8,
+    "shelves": 2,
+    "drawers": 8,
+    "doors": 1,
+    "back": 1,
+    "hang": 1,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "antiWarp": "all"
+    "support": "sospeso",
+    "backCols": [
+     2,
+     3,
+     4,
+     9
+    ],
+    "backRails": [
+     {
+      "y": 2070,
+      "h": 41
+     }
+    ],
+    "fillers": [
+     {
+      "side": "left",
+      "size": 93,
+      "scribe": 36
+     }
+    ],
+    "fronts": [
+     {
+      "x": 3,
+      "y": 3,
+      "w": 707,
+      "h": 539,
+      "hinge": "right"
+     }
+    ]
    },
    "extra": [
-    11,
+    33,
     {
      "rule": "V5",
      "level": "error",
-     "op": "op_007/op_014"
+     "op": "op_002/op_004"
     },
-    "frontale",
+    "traversa_spate",
     {
      "t": "drill",
-     "note": "tazza cerniera",
+     "note": "eccentrico minifix",
      "f": 5,
-     "x": 1049,
-     "y": 22.5,
-     "dia": 35
+     "x": 34,
+     "y": 20.5,
+     "dia": 15
     },
     [
-     1624,
-     69,
+     58.4,
+     41,
      19
     ]
    ]
   },
   {
    "cfg": {
-    "name": "F265",
+    "name": "F1043",
     "type": "standard",
-    "L": 438,
+    "L": 716,
     "L2": 900,
-    "H": 1690,
-    "P": 400,
-    "plinth": 60,
-    "tram": 6,
-    "shelves": 0,
-    "drawers": 4,
-    "doors": 6,
-    "back": 0,
-    "hang": 0,
-    "support": "piedini",
+    "H": 2150,
+    "P": 500,
+    "plinth": 80,
+    "tram": 8,
+    "shelves": 2,
+    "drawers": 8,
+    "doors": 1,
+    "back": 1,
+    "hang": 1,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "antiWarp": "all"
+    "support": "sospeso",
+    "backCols": [
+     2,
+     3,
+     4,
+     9
+    ],
+    "backRails": [
+     {
+      "y": 2070,
+      "h": 41
+     }
+    ],
+    "fillers": [
+     {
+      "side": "left",
+      "size": 93,
+      "scribe": 36
+     }
+    ],
+    "fronts": [
+     {
+      "x": 3,
+      "y": 3,
+      "w": 707,
+      "h": 539,
+      "hinge": "right"
+     }
+    ]
    },
    "extra": [
-    12,
+    34,
     {
      "rule": "V5",
      "level": "error",
-     "op": "op_007/op_014"
+     "op": "op_002/op_004"
     },
-    "frontale",
+    "traversa_spate",
     {
      "t": "drill",
-     "note": "tazza cerniera",
+     "note": "eccentrico minifix",
      "f": 5,
-     "x": 1049,
-     "y": 46.5,
-     "dia": 35
+     "x": 34,
+     "y": 20.5,
+     "dia": 15
     },
     [
-     1624,
-     69,
+     58.4,
+     41,
      19
     ]
    ]
-  }
- ],
- "coliziune asta × cassetto_fondo/dbox (cu avertisment) [standard]": [
-  {
-   "cfg": {
-    "name": "F276",
-    "type": "standard",
-    "L": 450,
-    "L2": 900,
-    "H": 515,
-    "P": 332,
-    "plinth": 0,
-    "tram": 0,
-    "shelves": 9,
-    "drawers": 3,
-    "doors": 0,
-    "back": 1,
-    "hang": 1,
-    "drawerSys": "legno",
-    "drawerDist": "uguali",
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "topProfile": {
-     "axis": "z",
-     "h0": 426,
-     "h1": 515
-    }
-   }
-  },
-  {
-   "cfg": {
-    "name": "F1289",
-    "type": "standard",
-    "L": 1415,
-    "L2": 900,
-    "H": 720,
-    "P": 448,
-    "plinth": 100,
-    "tram": 4,
-    "shelves": 0,
-    "drawers": 4,
-    "doors": 2,
-    "back": 1,
-    "hang": 1,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "support": "cadru"
-   }
-  }
- ],
- "coliziune asta × cassetto_fianco/dbox (cu avertisment) [angolare]": [
-  {
-   "cfg": {
-    "name": "F412",
-    "type": "angolare",
-    "L": 1000,
-    "L2": 900,
-    "H": 1186,
-    "P": 600,
-    "plinth": 80,
-    "tram": 3,
-    "shelves": 0,
-    "drawers": 8,
-    "doors": 0,
-    "back": 0,
-    "hang": 1,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "handles": "push",
-    "top": "traverse"
-   }
-  }
- ],
- "coliziune asta × cassetto_fondo/dbox (cu avertisment) [angolare]": [
-  {
-   "cfg": {
-    "name": "F412",
-    "type": "angolare",
-    "L": 1000,
-    "L2": 900,
-    "H": 1186,
-    "P": 600,
-    "plinth": 80,
-    "tram": 3,
-    "shelves": 0,
-    "drawers": 8,
-    "doors": 0,
-    "back": 0,
-    "hang": 1,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "handles": "push",
-    "top": "traverse"
-   }
   }
  ],
  "ops-pre:V1 [standard]": [
   {
    "cfg": {
-    "name": "F430",
+    "name": "F1129",
     "type": "standard",
-    "L": 631,
+    "L": 870,
     "L2": 900,
-    "H": 823,
-    "P": 299,
-    "plinth": 0,
-    "tram": 4,
+    "H": 720,
+    "P": 727,
+    "plinth": 100,
+    "tram": 6,
     "shelves": 0,
     "drawers": 3,
-    "doors": 1,
+    "doors": 0,
     "back": 1,
     "hang": 0,
-    "drawerSys": "legno",
-    "drawerDist": "uguali",
+    "drawerSys": "movento",
+    "drawerDist": "cucina",
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
+    "handles": "maniglia",
+    "support": "sospeso",
     "topProfile": {
-     "axis": "x",
-     "h0": 449,
-     "h1": 823
+     "axis": "z",
+     "h0": 720,
+     "h1": 373
     }
    },
    "extra": [
-    10,
+    12,
     {
      "rule": "V1",
      "level": "error",
@@ -2087,45 +2225,47 @@
      "t": "drill",
      "note": "maniglia",
      "f": 5,
-     "x": 73.2,
-     "y": 125.5,
+     "x": -3.4,
+     "y": 60.5,
      "dia": 5
     },
     [
-     146.3,
-     123,
+     121.1,
+     121,
      19
     ]
    ]
   },
   {
    "cfg": {
-    "name": "F430",
+    "name": "F1129",
     "type": "standard",
-    "L": 631,
+    "L": 870,
     "L2": 900,
-    "H": 823,
-    "P": 299,
-    "plinth": 0,
-    "tram": 4,
+    "H": 720,
+    "P": 727,
+    "plinth": 100,
+    "tram": 6,
     "shelves": 0,
     "drawers": 3,
-    "doors": 1,
+    "doors": 0,
     "back": 1,
     "hang": 0,
-    "drawerSys": "legno",
-    "drawerDist": "uguali",
+    "drawerSys": "movento",
+    "drawerDist": "cucina",
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
+    "handles": "maniglia",
+    "support": "sospeso",
     "topProfile": {
-     "axis": "x",
-     "h0": 449,
-     "h1": 823
+     "axis": "z",
+     "h0": 720,
+     "h1": 373
     }
    },
    "extra": [
-    10,
+    12,
     {
      "rule": "V1",
      "level": "error",
@@ -2136,315 +2276,170 @@
      "t": "drill",
      "note": "maniglia",
      "f": 5,
-     "x": 73.2,
-     "y": -2.5,
+     "x": 124.6,
+     "y": 60.5,
      "dia": 5
     },
     [
-     146.3,
-     123,
+     121.1,
+     121,
      19
     ]
    ]
   }
  ],
- "coliziune cassetto_fianco/dbox × cielo (cu avertisment) [standard]": [
+ "build:eroare-declarată [scorrevole]": [
   {
    "cfg": {
-    "name": "F437",
-    "type": "standard",
-    "L": 2544,
+    "name": "F1141",
+    "type": "scorrevole",
+    "L": 2400,
     "L2": 900,
-    "H": 375,
-    "P": 511,
-    "plinth": 80,
-    "tram": 1,
-    "shelves": 2,
-    "drawers": 7,
-    "doors": 3,
-    "back": 1,
-    "hang": 0,
-    "secMode": [
-     "hang",
-     "drawerShelf"
-    ],
-    "drawerSys": "legno",
-    "drawerDist": "uguali",
-    "drawerZone": 640,
-    "drawerInset": 35,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "lift": "haf_free_up",
-    "handles": "raza",
-    "backCols": [
-     1,
-     2
-    ]
-   }
-  }
- ],
- "coliziune cassetto_fianco/dbox × cassetto_fianco/dbox (cu avertisment) [standard]": [
-  {
-   "cfg": {
-    "name": "F437",
-    "type": "standard",
-    "L": 2544,
-    "L2": 900,
-    "H": 375,
-    "P": 511,
-    "plinth": 80,
-    "tram": 1,
-    "shelves": 2,
-    "drawers": 7,
-    "doors": 3,
-    "back": 1,
-    "hang": 0,
-    "secMode": [
-     "hang",
-     "drawerShelf"
-    ],
-    "drawerSys": "legno",
-    "drawerDist": "uguali",
-    "drawerZone": 640,
-    "drawerInset": 35,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "lift": "haf_free_up",
-    "handles": "raza",
-    "backCols": [
-     1,
-     2
-    ]
-   }
-  }
- ],
- "ops:opsRazaGrip [standard]": [
-  {
-   "cfg": {
-    "name": "F479",
-    "type": "standard",
-    "L": 2417,
-    "L2": 900,
-    "H": 1788,
-    "P": 684,
-    "plinth": 80,
-    "tram": 0,
-    "shelves": 4,
-    "drawers": 0,
-    "doors": 7,
-    "back": 1,
-    "hang": 0,
-    "front": "vetro",
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "handles": "raza",
-    "razaR": 10,
-    "razaCorner": "bottom",
-    "topProfile": {
-     "axis": "z",
-     "h0": 1147,
-     "h1": 1788
-    }
-   }
-  },
-  {
-   "cfg": {
-    "name": "F1519",
-    "type": "standard",
-    "L": 900,
-    "L2": 900,
-    "H": 2503,
-    "P": 362,
-    "plinth": 80,
-    "tram": 0,
-    "shelves": 3,
-    "drawers": 0,
-    "doors": 2,
-    "back": 1,
-    "hang": 0,
-    "front": "vetro",
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "handles": "raza",
-    "razaR": 25,
-    "razaCorner": "bottom",
-    "drawerSys": "matrix"
-   }
-  }
- ],
- "ops:opsRazaBig [angolare]": [
-  {
-   "cfg": {
-    "name": "F784",
-    "type": "angolare",
-    "L": 1945,
-    "L2": 900,
-    "H": 2200,
-    "P": 600,
-    "plinth": 80,
-    "tram": 4,
-    "shelves": 3,
-    "drawers": 3,
-    "doors": 0,
-    "back": 0,
-    "hang": 1,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "handles": "raza",
-    "razaR": 150,
-    "razaCorner": "auto",
-    "support": "zoccolo"
-   }
-  }
- ],
- "build:eroare-declarată [letto]": [
-  {
-   "cfg": {
-    "name": "F985",
-    "type": "letto",
-    "L": 779,
-    "L2": 900,
-    "H": 1469,
-    "P": 253,
+    "H": 1772,
+    "P": 203,
     "plinth": 0,
-    "tram": 4,
-    "shelves": 2,
+    "tram": 1,
+    "shelves": 10,
     "drawers": 2,
-    "doors": 5,
-    "back": 0,
-    "hang": 0,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k"
-   },
-   "extra": "Pat: lungime prea mică (253 mm) pentru doage"
-  },
-  {
-   "cfg": {
-    "name": "F1022",
-    "type": "letto",
-    "L": 2396,
-    "L2": 900,
-    "H": 1909,
-    "P": 216,
-    "plinth": 0,
-    "tram": 4,
-    "shelves": 1,
-    "drawers": 0,
-    "doors": 1,
-    "back": 0,
-    "hang": 0,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k"
-   },
-   "extra": "Pat: lungime prea mică (216 mm) pentru doage"
-  }
- ],
- "ops:opsPlateOut [standard]": [
-  {
-   "cfg": {
-    "name": "F1130",
-    "type": "standard",
-    "L": 405,
-    "L2": 900,
-    "H": 1352,
-    "P": 694,
-    "plinth": 0,
-    "tram": 2,
-    "shelves": 9,
-    "drawers": 6,
-    "doors": 5,
-    "back": 1,
-    "hang": 0,
-    "matBody": "__b",
-    "matFront": "__b",
-    "matBack": "__k",
-    "backCols": [
-     1,
-     2,
-     3
-    ],
-    "backCutouts": [
-     {
-      "x": 43,
-      "y": 961,
-      "w": 76,
-      "h": 299
-     }
-    ]
-   }
-  },
-  {
-   "cfg": {
-    "name": "F2106",
-    "type": "standard",
-    "L": 600,
-    "L2": 900,
-    "H": 1391,
-    "P": 759,
-    "plinth": 100,
-    "tram": 0,
-    "shelves": 4,
-    "drawers": 6,
     "doors": 2,
     "back": 1,
     "hang": 1,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "support": "piedini"
-   }
+    "top": "traverse"
+   },
+   "extra": "deriveCarcass: două traverse de 100 mm nu încap în adâncimea 203 (rămâne sub 30 mm între ele)"
   }
  ],
  "ops:opsHingeShort [standard]": [
   {
    "cfg": {
-    "name": "F1469",
+    "name": "F1309",
     "type": "standard",
-    "L": 1754,
+    "L": 2233,
     "L2": 900,
-    "H": 1114,
-    "P": 661,
-    "plinth": 0,
+    "H": 1800,
+    "P": 626,
+    "plinth": 80,
+    "tram": 8,
+    "shelves": 3,
+    "drawers": 8,
+    "doors": 1,
+    "back": 1,
+    "hang": 0,
+    "front": "vetro",
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "drawerSys": "legrabox"
+   }
+  },
+  {
+   "cfg": {
+    "name": "F1399",
+    "type": "standard",
+    "L": 600,
+    "L2": 900,
+    "H": 389,
+    "P": 789,
+    "plinth": 100,
     "tram": 0,
     "shelves": 0,
-    "drawers": 5,
-    "doors": 8,
+    "drawers": 1,
+    "doors": 3,
+    "back": 0,
+    "hang": 0,
+    "drawerSys": "legrabox",
+    "drawerDist": "cucina",
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "antiWarp": "auto"
+   }
+  }
+ ],
+ "ops:opsPlateOut [standard]": [
+  {
+   "cfg": {
+    "name": "F1513",
+    "type": "standard",
+    "L": 2521,
+    "L2": 900,
+    "H": 519,
+    "P": 447,
+    "plinth": 0,
+    "tram": 7,
+    "shelves": 0,
+    "drawers": 2,
+    "doors": 4,
     "back": 1,
     "hang": 0,
     "support": "sospeso",
     "handles": "push",
     "matBody": "__b",
     "matFront": "__b",
-    "matBack": "__k",
-    "top": "traverse"
+    "matBack": "__k"
    }
-  },
+  }
+ ],
+ "coliziune cassetto_fianco/dbox × cassetto_fianco/dbox (cu avertisment) [standard]": [
   {
    "cfg": {
-    "name": "F2106",
+    "name": "F1534",
     "type": "standard",
-    "L": 600,
+    "L": 2670,
     "L2": 900,
-    "H": 1391,
-    "P": 759,
-    "plinth": 100,
-    "tram": 0,
-    "shelves": 4,
-    "drawers": 6,
+    "H": 374,
+    "P": 600,
+    "plinth": 80,
+    "tram": 7,
+    "shelves": 0,
+    "drawers": 3,
     "doors": 2,
     "back": 1,
+    "hang": 1,
+    "secMode": [
+     "hang",
+     "drawerShelf"
+    ],
+    "drawerSys": "legno",
+    "drawerDist": "uguali",
+    "drawerZone": 640,
+    "drawerInset": 35,
+    "matBody": "__b",
+    "matFront": "__b",
+    "matBack": "__k",
+    "lift": "haf_free_fold",
+    "support": "piedini",
+    "topProfile": {
+     "axis": "x",
+     "h0": 374,
+     "h1": 274
+    }
+   }
+  }
+ ],
+ "coliziune asta × cassetto_fondo/dbox (cu avertisment) [standard]": [
+  {
+   "cfg": {
+    "name": "F1543",
+    "type": "standard",
+    "L": 1600,
+    "L2": 900,
+    "H": 409,
+    "P": 544,
+    "plinth": 80,
+    "tram": 4,
+    "shelves": 9,
+    "drawers": 2,
+    "doors": 0,
+    "back": 0,
     "hang": 1,
     "matBody": "__b",
     "matFront": "__b",
     "matBack": "__k",
-    "support": "piedini"
+    "support": "cadru"
    }
   }
  ]

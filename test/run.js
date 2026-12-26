@@ -8634,6 +8634,32 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await tx.close();
   }
 
+  /* D-297: panou frontal fix — din listă până în feronerie, găurire, cameră și textul scurt */
+  {
+    const fx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), fp = await fx.newPage(), errs = []; fp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await fp.goto(URL + "?lang=ro"); await fp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const r = await fp.evaluate(async () => {
+      const w = ms => new Promise(z => setTimeout(z, ms)), o = {}; closeSheets(); window.isPro = () => true; setView("build");
+      buildCfg = aiMerge(cfgFromForm(), { L: 900, H: 2000, P: 400, doors: 2, drawers: 0, plinth: 0, support: "sospeso", handles: "maniglia", fronts: [{ x: 0, y: 0, w: 448, h: 2000 }, { x: 452, y: 0, w: 448, h: 2000 }] });
+      syncBuildForm(); drawPreview(); await w(300);
+      const hw = c => { const p = { name: "x", pieces: buildModule(c).pieces.map(q => ({ ...q, modulo: "F", gen: "F" })), configs: { F: c } }, h = computeHardware(p), g = k => (h.items || h).filter(i => i.k === k).reduce((s, i) => s + i.qty, 0); return [g("hwCern"), g("hwMan")]; };
+      const c0 = JSON.parse(JSON.stringify(cfgFromForm())); o.keep0 = (c0.fronts || []).length; o.hw0 = hw(c0);
+      const sel = document.querySelector('#absBody select[data-k="fronts"][data-f="hinge"][data-i="0"]'); o.opts = [...sel.options].map(x => x.value).join();
+      sel.closest("details") && (sel.closest("details").open = true); sel.focus(); o.foc = document.activeElement === sel; sel.value = "fix"; sel.dispatchEvent(new Event("change", { bubbles: true })); await w(300);
+      const c1 = JSON.parse(JSON.stringify(cfgFromForm())); o.f = c1.fronts[0]; o.hw1 = hw(c1);
+      const s2 = document.querySelector('#absBody select[data-k="fronts"][data-f="hinge"][data-i="0"]'); o.val = s2.value; o.title = /Panou fix/.test(document.getElementById("absBody").textContent) && document.activeElement === s2;
+      const b = buildModule(c1), O = generateOperations({ boxes: b.boxes, cfg: c1, G: b.G }); o.rows = b.pieces.filter(x => x.role === "frontale").map(x => x.elemento + "×" + x.pz).sort().join();
+      const pf = O.pieces.find(x => x.sub === "fixfront"); o.ops = pf.operations.length; o.warn = O.warnings.some(x => x.k === "opsFixedNoDrill" && x.piece === pf.pk);
+      o.name = elName("Pannello fisso"); o.sum = layoutSummary(c1);
+      s2.value = "left"; s2.dispatchEvent(new Event("change", { bubbles: true })); await w(300); const c2 = cfgFromForm(); o.back = c2.fronts[0].hinge === "left" && !("fixed" in c2.fronts[0]);
+      o.ai = JSON.stringify(aiMerge(c0, { fronts: [{ x: 0, y: 0, w: 448, h: 2000, fixed: true }] }).fronts);
+      return o;
+    });
+    ok("D-297: «Fix» din editor face panou fix: jumătate din balamale și mânere, rând propriu în listă", r.keep0 === 2 && r.foc && r.title && r.opts === ",left,right,fix" && r.f.fixed === true && !r.f.hinge && r.val === "fix" && r.hw0[0] > 0 && r.hw1[0] === r.hw0[0] / 2 && r.hw1[1] === r.hw0[1] / 2 && /Pannello fisso×1/.test(r.rows) && /Anta[^,]*×1/.test(r.rows), JSON.stringify(r));
+    ok("D-297: panoul fix nu are găuri, se spune că prinderea se alege; se întoarce la ușă fără urme", r.ops === 0 && r.warn && r.back && r.name === "Panou fix" && /Panou fix/.test(r.sum) && /"fixed":true/.test(r.ai) && !errs.length, JSON.stringify(r) + errs.join("|"));
+    await fx.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

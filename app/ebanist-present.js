@@ -32,6 +32,7 @@ function presentFacts(cfg) {
   var items = [];
   if (CARCASS[ty] || ty === "angolare") {
     var nd = Math.max(0, cfg.doors | 0), nr = Math.max(0, cfg.drawers | 0), ns = Math.max(0, cfg.shelves | 0);
+    if (Array.isArray(cfg.fronts) && cfg.fronts.length) nd = Math.max(0, nd - cfg.fronts.filter(function (f) { return f && f.fixed === true; }).length);   // D-297: panoul fix nu e ușă
     if (nd > 0) items.push({ k: sliding ? "sliding" : "doors", n: nd });
     if (nr > 0) items.push({ k: "drawers", n: nr });
     if (ns > 0) items.push({ k: "shelves", n: ns });

@@ -929,6 +929,8 @@ function generate1(input) {
          se non c'e, prima meta a sinistra, seconda a destra. */
   /* U.16: ușa basculantă nu are cupă de balama, iar găurile mecanismului (pe lateral și pe ușă) NU se generează: cotele din desenele
      producătorilor nu sunt încă confruntate cu un produs real (sensul unor cote a fost citit din imagine). Se spune, nu se inventează. */
+  /* D-297: panoul frontal fix nu are balamale, cupe sau mâner; prinderea lui (lipire, șuruburi din spate, conectori) o alege atelierul: se spune, nu se inventează */
+  pcs.forEach(function (p) { if (p.role === "frontale" && p.sub === "fixfront") out.warnings.push({ piece: p.pk, k: "opsFixedNoDrill" }); });
   pcs.forEach(function (p) { if (p.role === "frontale" && p.sub === "lift") out.warnings.push({ piece: p.pk, k: "opsLiftNoDrill" }); });
   /* push / acționare electrică / suspendare alese explicit pe corp (ebanist-open.js): instanțe pentru 3D, găurile TIP-ON și Tipmatic, avertismente */
   if (root.EBOpen && root.EBOpen.opsDevices && cfg.hwSel && (cfg.hwSel.push || cfg.hwSel.pushd || cfg.hwSel.susp)) root.EBOpen.opsDevices(out, { pcs: pcs, cfg: cfg, hole: hole, HW_DRILL: H });
