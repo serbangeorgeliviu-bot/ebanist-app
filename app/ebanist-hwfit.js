@@ -222,6 +222,11 @@
   }
   function checkConn(e, ctx) {
     var O = R("EBOpen"), it = openItem(e), res = newRes(); res.fam = "conn";
+    /* D-299: conectorii din HW_DRILL.joints: numai refuzul (placă mai subțire decât cere partea din față), niciodată «Recomandat» */
+    if (!(it && it._cat === "conn") && ctx.fx && ctx.sideT > 0 && typeof root.jointMinT === "function") {
+      var mt = root.jointMinT(e.id);
+      if (mt != null && ctx.sideT < mt - 0.01) { push(res, { k: "connT", v: ctx.sideT, lo: mt, hi: null }); return finish(res); }
+    }
     if (!it || it._cat !== "conn" || !ctx.fx || !(ctx.sideT > 0)) return nodata("conn");
     O.connCheck(it, ctx.sideT).forEach(function (i) { mapOpen(res, i); });
     if (known(it.T)) { res.checks++; res.rank = Math.max(0, r1((it.T[1] != null ? it.T[1] : ctx.sideT) - ctx.sideT)); } else res.unknown = true;

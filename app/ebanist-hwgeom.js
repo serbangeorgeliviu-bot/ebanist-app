@@ -58,6 +58,7 @@
      ctx: { thickF } — grosimea piesei F pe direcția conectorului (pentru Confirmat). */
   function connectorShapes(h, ops, D, ctx) {
     ops = ops || []; ctx = ctx || {};
+    if (h.noDrill) return [];   /* D-299: îmbinarea nu încape în placă: fără găuri, deci fără element în 3D */
     var out = [], w = h.w;
     if (h.type === "minifix") {
       var cam = byNote(ops, /eccentrico/)[0], bolt = byNote(ops, /perno/)[0], shank = byNote(ops, /gambo/)[0];

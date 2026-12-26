@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.204.0 — 26 decembrie 2026
+
+**Un conector mai lung decât placa nu o mai străpunge (D-299).** Lamello Invis Mx2 cu știft de 30 mm primea o gaură de 32 mm în fața plăcii, oricât de subțire era aceasta: într-un lateral de 19 mm ieșea pe partea cealaltă, fără avertisment. Acum, când partea din față a unei îmbinări nu încape în placă, găurile ei nu se generează, iar aplicația spune de ce; selectorul de feronerie o arată la «nu se potrivește». Regula e pentru toți conectorii, nu numai pentru Invis: pe plăci de 12 mm cad la fel dornul de 35 mm, DOMINO 8×40, lamela #20 și Clamex P-14. Știftul de 14 mm merge de la 16 mm în sus. **Dacă ai găurit deja după o fișă cu Invis Mx2 de 30 mm, verifică piesele.** Cotele și lista de debitare nu se schimbă.
+
 ## 5.203.0 — 26 decembrie 2026
 
 **Mânerele stau unde alegi tu (D-298).** În «Proiectează», la «Mânere», alegi înălțimea mânerului la uși (de la marginea de sus sau de jos a ușii, la mijloc ori de la pardoseală), distanța găurii de la muchia de deschidere și direcția (vertical sau orizontal); la sertare, distanța de la marginea de sus ori la mijloc. În «Cote la cotă» fiecare ușă poate avea înălțimea ei. Găurile, fișa piesei, fișa de montaj și 3D-ul urmează poziția aleasă. Câmpurile goale lasă poziția automată, ca până acum. Dacă poziția nu are loc (iese din front, prea aproape de margine, peste o balama, pe sticla sau panoul unei uși cu ramă), aplicația o spune și păstrează poziția automată. **Desenul mărit se rotește**, câte un sfert de tură, din butonul ⟳ sau tasta R. Lista de debitare nu se schimbă.

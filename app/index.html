@@ -3984,7 +3984,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
    poi cadere al primo uso: «validateLayout is not defined». Se il nucleo
    caricato non e la revisione che questa pagina si aspetta, se ne scarica
    uno con un indirizzo che nessuna cache ha mai visto, PRIMA del resto. */
-if(window.CORE_REV!=="5.203.0") document.write('<script src="./ebanist-core.js?rev=5.203.0"><\/script>');
+if(window.CORE_REV!=="5.204.0") document.write('<script src="./ebanist-core.js?rev=5.204.0"><\/script>');
 </script>
 <script src="./ebanist-hwtext.js"></script>
 <script src="./ebanist-hwindex.js"></script>
@@ -5010,6 +5010,14 @@ Object.assign(I18N.de,{fGolaType:"Griffleisten-Typ",golaTL:"L- + C-Profil im Kor
 Object.assign(I18N.pl,{fGolaType:"Typ gola",golaTL:"Profile L + C w korpusie",golaTJ:"Profil J na froncie",golaTF:"Gola frezowana we froncie (bez profilu)",golaHintJ:"Profil J na górnej krawędzi każdych drzwi i szuflady: siedzi w szczelinie nad frontem. Bez profili w korpusie, bez wycięć w bokach.",golaHintF:"Uchwyt frezowany pod kątem 45° z tyłu górnej krawędzi każdego frontu: bez profilu. Wymiary frezowania nie trafią do maszyny, dopóki ich nie sprawdzisz.",hwGolaJ:"Profile gola J (m)"});
 Object.assign(I18N.es,{fGolaType:"Tipo de gola",golaTL:"Perfiles L + C en el módulo",golaTJ:"Perfil J en el frente",golaTF:"Gola fresada en el frente (sin perfil)",golaHintJ:"Perfil J en el canto superior de cada puerta y cajón: va en la ranura sobre el frente. Sin perfiles en el módulo, sin rebajes en los laterales.",golaHintF:"Agarre fresado a 45° en la parte trasera del canto superior de cada frente: sin perfil. Las medidas del fresado no van a la máquina hasta que las verifiques.",hwGolaJ:"Perfiles gola J (m)"});
 /* U.15 — front cu decupaj în rază (D-117) */
+/* D-299: conector mai lung decât placa */
+Object.assign(I18N.it,{"opsJointThin":"Il connettore scelto entra per {v} mm nella faccia di un pannello da {hi} mm e lo attraverserebbe: i suoi fori non vengono generati. Scegli un connettore più corto o un pannello più spesso."});
+Object.assign(I18N.ro,{"opsJointThin":"Conectorul ales intră {v} mm în fața unei plăci de {hi} mm și ar străpunge-o: găurile lui nu se generează. Alege un conector mai scurt sau o placă mai groasă."});
+Object.assign(I18N.en,{"opsJointThin":"The chosen connector goes {v} mm into the face of a {hi} mm panel and would break through: its holes are not generated. Choose a shorter connector or a thicker panel."});
+Object.assign(I18N.fr,{"opsJointThin":"Le connecteur choisi entre de {v} mm dans la face d'un panneau de {hi} mm et le traverserait : ses perçages ne sont pas générés. Choisissez un connecteur plus court ou un panneau plus épais."});
+Object.assign(I18N.de,{"opsJointThin":"Der gewählte Verbinder reicht {v} mm in die Fläche einer {hi}-mm-Platte und würde sie durchstoßen: Seine Bohrungen werden nicht erzeugt. Wählen Sie einen kürzeren Verbinder oder eine dickere Platte."});
+Object.assign(I18N.pl,{"opsJointThin":"Wybrany łącznik wchodzi {v} mm w powierzchnię płyty {hi} mm i przebiłby ją: jego otwory nie są generowane. Wybierz krótszy łącznik lub grubszą płytę."});
+Object.assign(I18N.es,{"opsJointThin":"El conector elegido entra {v} mm en la cara de un panel de {hi} mm y lo atravesaría: sus taladros no se generan. Elige un conector más corto o un panel más grueso."});
 /* D-298: poziția mânerelor */
 Object.assign(I18N.it,{"fHdlRef": "Altezza maniglia ante", "hdlAuto": "Automatica", "hdlTop": "Dal bordo superiore", "hdlBottom": "Dal bordo inferiore", "hdlCenter": "Al centro dell'anta", "hdlBase": "Da terra", "fHdlY": "Distanza al centro maniglia (mm)", "fHdlX": "Foro dal bordo di apertura (mm)", "fHdlDir": "Verso maniglia ante", "hdlV": "Verticale", "hdlH": "Orizzontale", "fHdsRef": "Altezza maniglia cassetti", "hdsTop": "Dal bordo superiore del frontale", "fHdsY": "Distanza dal bordo (mm)", "hdlHint": "Vuoto = posizione automatica. I fori e il 3D seguono la posizione scelta. Per un'altezza diversa su ogni anta usa «Quote assolute».", "opsHandlePos": "La posizione scelta per la maniglia non è possibile su questo frontale (fuori dal pezzo, troppo vicina al bordo o sopra una cerniera): resta quella automatica.", "absHandleY": "Maniglia y"});
 Object.assign(I18N.ro,{"fHdlRef": "Înălțime mâner uși", "hdlAuto": "Automată", "hdlTop": "De la marginea de sus", "hdlBottom": "De la marginea de jos", "hdlCenter": "La mijlocul ușii", "hdlBase": "De la pardoseală", "fHdlY": "Distanța până la centrul mânerului (mm)", "fHdlX": "Gaura de la muchia de deschidere (mm)", "fHdlDir": "Direcție mâner uși", "hdlV": "Vertical", "hdlH": "Orizontal", "fHdsRef": "Înălțime mâner sertare", "hdsTop": "De la marginea de sus a frontului", "fHdsY": "Distanța de la margine (mm)", "hdlHint": "Gol = poziția automată. Găurile și 3D-ul urmează poziția aleasă. Pentru altă înălțime la fiecare ușă, folosește «Cote la cotă».", "opsHandlePos": "Poziția aleasă a mânerului nu e posibilă pe acest front (iese din piesă, e prea aproape de margine sau peste o balama): rămâne cea automată.", "absHandleY": "Mâner y"});
@@ -15901,6 +15909,8 @@ function drawPreview(){
       if((buildCfg.hdlRef||buildCfg.hdlX||buildCfg.hdlDir||buildCfg.hdsRef||(buildCfg.fronts||[]).some(f=>f&&f.hy!=null))&&opsAllOf(buildCfg).some(w=>w.k==="opsHandlePos")) notes.push("⚠︎ "+t("opsHandlePos"));
     }
   }catch(e){}
+  /* D-299: conectorul ales e mai lung decât placa în care intră */
+  try{ if(jointMinT((hwItemFor(buildCfg,"conn")||{}).id)!=null){ const w=opsAllOf(buildCfg).find(w=>w.k==="opsJointThin"); if(w) notes.push("⚠︎ "+opsMsg(w)); } }catch(e){}
   if(wn.foldLY) notes.push("⚠︎ "+t("wFoldLY"));
   if(wn.foldFront) notes.push("⚠︎ "+t("wFoldFront"));
   if(wn.foldReach) notes.push(t("wFoldReach").replace("{w}",wn.foldReach));
@@ -16799,7 +16809,7 @@ function opsAllOf(cfg){
 function mm1(v){ const n=Number(v); return Number.isFinite(n)?Math.round(n*10)/10:v; }
 function shelfHingeOf(cfg){ return opsAllOf(cfg).filter(w=>w.k==="opsShelfVsHinge"&&w.blocking); }
 /* restul avertismentelor motorului de găurire (neblocante): fiecare cheie o dată, cu text în limba aplicației */
-const OPS_NOTES=["opsTableRoundNote","opsKekuNarrow","opsDrawMoreNoHoles","opsBedFit","opsBandSeg","opsHingeNoGeom","opsNoHingePanel","opsPinMoved","opsPinUneven","opsSlideHole","opsPlateOut","opsBothSides","opsSlope","opsCurved","opsAwThin","opsHingeTB","opsKekuNoPanel","opsNoRailPanel","opsHandleFit","opsHandlePos","opsRazaSmall","opsRazaBig","opsRazaGrip","opsTiltNoDrill","opsWineNoDrill","opsGlassNoDrill","opsWaterfallNoDrill"];
+const OPS_NOTES=["opsTableRoundNote","opsKekuNarrow","opsDrawMoreNoHoles","opsBedFit","opsBandSeg","opsHingeNoGeom","opsNoHingePanel","opsPinMoved","opsPinUneven","opsSlideHole","opsPlateOut","opsBothSides","opsSlope","opsCurved","opsAwThin","opsHingeTB","opsKekuNoPanel","opsNoRailPanel","opsHandleFit","opsHandlePos","opsJointThin","opsRazaSmall","opsRazaBig","opsRazaGrip","opsTiltNoDrill","opsWineNoDrill","opsGlassNoDrill","opsWaterfallNoDrill"];
 if(window.EBOpen) EBOpen.OPS_NOTES.forEach(k=>OPS_NOTES.push(k));
 if(typeof HINGES_MORE_OPS_KEYS!=="undefined") OPS_NOTES.push(...HINGES_MORE_OPS_KEYS);
 /* textul unui avertisment al găuririi, cu {tb} și valorile verificărilor balamalelor ({v} {lo} {hi} {n}) */
@@ -25716,12 +25726,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.203.0"; /* APP_VER-MARKER */
+const APP_VER="5.204.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v414";
+const SW_CACHE="ebanist-v415";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

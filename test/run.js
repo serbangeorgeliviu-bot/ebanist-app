@@ -8572,6 +8572,21 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-298: desenul mărit se rotește, cu toate cotele înăuntru, și revine după patru sferturi", String(d.r1) === "1,true,true" && d.r2 && d.r3 && d.r4 && d.et === "Ruota", JSON.stringify([d.r1, d.r2, d.r3, d.r4, d.et]));
   }
 
+  /* D-299: conectorul mai lung decât placa nu o străpunge, se spune, iar selectorul îl refuză */
+  {
+    head("Conector prea lung pentru placă (D-299)");
+    const d = await pg.evaluate(() => {
+      const o = {}, old = JSON.parse(JSON.stringify(buildCfg)), txt = () => $("angHint").textContent;
+      const run = id => { buildCfg = { ...PRESETS.armadio, name: "Inv", type: "standard", L: 600, H: 1000, P: 500, plinth: 0, tram: 0, doors: 0, drawers: 0, shelves: 1, hang: 0, hwSel: id ? { conn: id } : {} }; syncBuildForm(); drawPreview();
+        const c = cfgFromForm(), w = opsAllOf(c).find(x => x.k === "opsJointThin"), g = generateOperations({ boxes: buildModule(c).boxes, cfg: c, G: deriveCarcass(carcassParams(c, {})) });
+        return { conn: (c.hwSel || {}).conn || null, w: !!w, spus: !!w && txt().includes(opsMsg(w)), acolade: /[{}]/.test(txt()), gauri: g.pieces.reduce((n, p) => n + p.operations.filter(q => q.note === "foro invis").length, 0) }; };
+      o.lung = run("lam_invis_mx2_30"); o.scurt = run("lam_invis_mx2_14"); o.gol = run(null);
+      buildCfg = old; syncBuildForm(); drawPreview(); return o;
+    });
+    ok("D-299: Invis cu știft de 30 mm în placă subțire: fără găuri, cu explicație în Constructor", d.lung.conn === "lam_invis_mx2_30" && d.lung.w && d.lung.spus && !d.lung.acolade && d.lung.gauri === 0, JSON.stringify(d.lung));
+    ok("D-299: știftul de 14 mm și corpul fără alegere merg ca înainte", !d.scurt.w && d.scurt.gauri > 0 && !d.gol.w && d.gol.gauri === 0, JSON.stringify([d.scurt, d.gol]));
+  }
+
   /* D-296: ecranul Proiecte, exemplul de pornire, „Bun venit” */
   {
     head("Proiecte: proiectul activ mare, exemplul adevărat, «Bun venit» (D-296)");
