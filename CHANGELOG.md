@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.207.0 — 26 decembrie 2026
+
+**Barul în colecția demo «Calma Materica» (D-276).** Episodul 7 e publicat: camera apare în «Proiecte demo».
+
 ## 5.206.0 — 26 decembrie 2026
 
 **Barul și crama «Calma Materica» din episodul 7 (D-301).** Camera barului din colecția demo e refăcută după clipuri: două vitrine de vin cu uși din profil negru și sticlă, rastel din doage, nișă de travertin cu polițe luminate, blat cu chiuvetă și insulă cu «cascadă», 9 sertare și panouri rigate (camera apare în aplicație când se publică episodul). Pentru asta, opțiuni noi pe corp, toate opționale și cu cote estimate: rastel din doage (`slatAt`, `slatPitch`), LED pe fețele interioare (`ledInner`), sertar de bar cu organizator (`drwInsert: "bar"`), pe blatul folosit ca panou nume de rând, rigaturi și LED dedesubt. Deocamdată nu au câmpuri în «Proiectează». Se văd în aplicație: trei obiecte de decor noi (sticle de vin, sticle de băuturi, scaun de bar cu picioare închise), iar în camera 3D ușile din profil de aluminiu își păstrează rama. Corpurile fără aceste opțiuni au distinta de dinainte.

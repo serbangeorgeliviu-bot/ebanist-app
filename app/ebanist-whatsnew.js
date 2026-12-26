@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.207.0", date: "2026-12-26", t: {
+      en: { title: "The bar and wine room joins Calma Materica", items: ["The demo collection now includes the bar and wine room from episode 7: two wine cabinets with framed glass doors, a lit travertine niche and a waterfall island with drawers. Open it from the demo projects."] },
+      ro: { title: "Barul intră în Calma Materica", items: ["Colecția demo are acum și barul din episodul 7: două vitrine de vin cu uși de sticlă în ramă, nișa de travertin luminată și insula în cascadă cu sertare. Îl deschizi din proiectele demo."] },
+      it: { title: "Il bar entra in Calma Materica", items: ["La collezione demo ora include il bar dell'episodio 7: due vetrine per il vino con ante in vetro a telaio, la nicchia in travertino illuminata e l'isola a cascata con cassetti. Si apre dai progetti demo."] },
+      fr: { title: "Le bar rejoint Calma Materica", items: ["La collection de démonstration contient maintenant le bar de l'épisode 7 : deux caves à vin aux portes vitrées encadrées, une niche en travertin éclairée et un îlot en cascade avec tiroirs. Ouvrez-le depuis les projets de démonstration."] },
+      de: { title: "Die Bar kommt zu Calma Materica", items: ["Die Demo-Sammlung enthält jetzt die Bar aus Folge 7: zwei Weinschränke mit gerahmten Glastüren, eine beleuchtete Travertinnische und eine Wasserfall-Insel mit Schubladen. Öffnen Sie sie über die Demo-Projekte."] },
+      pl: { title: "Bar dołącza do Calma Materica", items: ["Kolekcja demo zawiera teraz bar z odcinka 7: dwie witryny na wino z przeszklonymi drzwiami w ramie, podświetlaną niszę z trawertynu i wyspę kaskadową z szufladami. Otworzysz go z projektów demo."] },
+      es: { title: "El bar llega a Calma Materica", items: ["La colección de demostración incluye ahora el bar del episodio 7: dos vinotecas con puertas de cristal enmarcadas, un nicho de travertino iluminado y una isla en cascada con cajones. Ábrelo desde los proyectos de demostración."] }
+    } },
     { v: "5.206.0", date: "2026-12-26", t: {
       en: { title: "Bar and wine room details", items: ["Three new decor objects: standing wine bottles, spirit bottles and a bar stool with dark legs.", "In the 3D room, doors with an aluminium profile now keep their black or bronze frame instead of taking the wood colour."] },
       ro: { title: "Detalii de bar și cramă", items: ["Trei obiecte de decor noi: sticle de vin în picioare, sticle de băuturi și un scaun de bar cu picioare închise la culoare.", "În camera 3D, ușile din profil de aluminiu își păstrează rama neagră sau bronz, nu mai iau culoarea lemnului."] },
