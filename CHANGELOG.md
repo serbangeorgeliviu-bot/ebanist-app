@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.205.0 — 26 decembrie 2026
+
+**Corpurile mele (D-300).** Un corp reglat o dată se pune în orice proiect. Se salvează din «Proiectează» («Salvează corpul», fostul «Tip nou») sau din «Piese», cu semnul de carte de lângă numele corpului. «Corpurile mele» le arată pe toate, cu mărimea și materialul: «Pune în proiect» (cu nume liber și aceleași verificări ca «Generează lista»), «Deschide în Proiectează», «Redenumește», «Șterge». Corpul își poartă materialele și articolele de feronerie proprii: dacă le-ai șters, revin; dacă materialul nu se mai găsește deloc, aplicația o spune și nu pune altul în loc. Biblioteca se salvează într-un fișier și se adaugă pe alt aparat; la adăugare nimic nu se rescrie. Tipurile proprii salvate până acum sunt aici, neschimbate. În banda de tipuri, ultimele patru corpuri salvate stau acum primele, nu după tipurile aplicației. Reparat: după ce alegeai un tip salvat, o schimbare de feronerie în Constructor putea modifica și tipul salvat. Pe telefon, în «Piese», numele corpului se citește întreg.
+
 ## 5.204.0 — 26 decembrie 2026
 
 **Un conector mai lung decât placa nu o mai străpunge (D-299).** Lamello Invis Mx2 cu știft de 30 mm primea o gaură de 32 mm în fața plăcii, oricât de subțire era aceasta: într-un lateral de 19 mm ieșea pe partea cealaltă, fără avertisment. Acum, când partea din față a unei îmbinări nu încape în placă, găurile ei nu se generează, iar aplicația spune de ce; selectorul de feronerie o arată la «nu se potrivește». Regula e pentru toți conectorii, nu numai pentru Invis: pe plăci de 12 mm cad la fel dornul de 35 mm, DOMINO 8×40, lamela #20 și Clamex P-14. Știftul de 14 mm merge de la 16 mm în sus. **Dacă ai găurit deja după o fișă cu Invis Mx2 de 30 mm, verifică piesele.** Cotele și lista de debitare nu se schimbă.
