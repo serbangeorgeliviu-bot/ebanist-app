@@ -828,6 +828,8 @@ table.t tr:last-child td{border-bottom:none}
   padding:11px 18px;border-radius:10px;font-size:14px;z-index:70;opacity:0;transition:.25s;white-space:nowrap;max-width:92vw;
   overflow:hidden;text-overflow:ellipsis}
 .toast.on{opacity:1;transform:translateX(-50%)}
+/* D-296: fond plin sub sticla translucidă, ca mesajul să se citească peste orice */
+.toast{background:linear-gradient(var(--raised),var(--raised)),var(--surface)}
 .danger{color:var(--danger)}
 .mini{font-size:12px;color:var(--faint)}
 hr.sep{border:none;border-top:1px solid var(--line);margin:16px 0}
@@ -1456,7 +1458,9 @@ body.client-on{overflow:hidden}
   .cm-hero h1{font-size:22px} .cm-hero h1::after{margin-top:6px;width:40px;height:2px}
   .cm-eb{font-size:10.5px;letter-spacing:1.3px}
   .cm-dims,.cm-hint{display:none}
-  .cm-tools{bottom:8px;gap:5px;flex-wrap:nowrap} .cm-tools .vtb{height:34px;padding:0 11px;font-size:13px}
+  /* D-296: bara se derulează lateral; marginile auto țin primul buton la îndemână când nu încap toate */
+  .cm-tools{bottom:4px;gap:6px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:4px 10px} .cm-tools::-webkit-scrollbar{display:none}
+  .cm-tools .vtb{height:44px;padding:0 13px;font-size:13px;flex:none;width:auto;white-space:nowrap} .cm-tools>:first-child{margin-left:auto} .cm-tools>:last-child{margin-right:auto}
 }
 
 /* ---- scheda di montaggio 4.31 ---- */

@@ -8620,6 +8620,20 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cx.close();
   }
 
+  /* D-296: mesajul scurt are fond plin; bara modului Client se poate derula de la primul buton, ținte de 44 px */
+  {
+    const tx = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, reducedMotion: "reduce", colorScheme: "dark" }), tp = await tx.newPage();
+    await tp.goto(URL + "?lang=ro"); await tp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const r = await tp.evaluate(async () => {
+      closeSheets(); window.isPro = () => true; toast("x"); const cs = getComputedStyle(document.querySelector(".toast")), o = { bg: cs.backgroundColor };
+      clientOpen(); await new Promise(z => setTimeout(z, 900));
+      const e = document.querySelector(".cm-tools"); e.scrollLeft = 0; const k = [...e.children].map(x => x.getBoundingClientRect());
+      o.left = Math.round(k[0].left); o.h = Math.min(...k.map(x => Math.round(x.height))); e.scrollLeft = 9999; o.right = Math.round([...e.children].pop().getBoundingClientRect().right); return o;
+    });
+    ok("D-296: mesajul scurt are fond plin, bara modului Client ajunge la toate butoanele", /^rgb\(/.test(r.bg) && r.left >= 0 && r.right <= 360 && r.h >= 44, JSON.stringify(r));
+    await tx.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();
