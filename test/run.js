@@ -1751,7 +1751,7 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
     const c = await cp.evaluate(() => {
       const o = {};
       try { closeSheets(); } catch (e) {}
-      const p = proj();
+      const p = proj(); p.pieces = []; p.configs = {};          // senza l'armadio dell'esempio (D-296): qui si contano tre corpi
       generateInto(p, { ...PRESETS.armadio, name: "Armadio", L: 1000, H: 2200, P: 600 });
       generateInto(p, { ...PRESETS.libreria, name: "Libreria" });
       generateInto(p, { ...PRESETS.cassettiera, name: "Cassettiera" });
@@ -2063,8 +2063,8 @@ head("Interfața — miniatură pe card, ținte de 44 px, listă grupată, glisa
       state.projects.push(EBDemo.prepare(j, { lang: "ro", uid, names: state.projects.map(x => x.name), today: "2026-11-26" }));
       setView("projects"); renderProjects();
       const cards = [...document.querySelectorAll("#projectList .card")];
-      const withThumb = cards.filter(c => c.querySelector(".pj-th svg polygon")).length;
-      const allHaveTile = cards.every(c => c.querySelector(".pj-th"));
+      const withThumb = cards.filter(c => c.querySelector(".pj-th svg polygon,.pj-photo svg polygon")).length;
+      const allHaveTile = cards.every(c => c.querySelector(".pj-th,.pj-photo"));   // proiectul activ are imaginea mare (D-296)
       const icons = cards[0].querySelectorAll(".pj-stat span svg").length;
       const card = cards[cards.length - 1], wrap = card.parentElement;
       const mk = (t, x) => new PointerEvent(t, { pointerId: 9, pointerType: "touch", clientX: x, clientY: 300, bubbles: true, cancelable: true });
@@ -7516,7 +7516,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     lp.on("dialog", d => d.accept());
     await lp.goto(URL); await lp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 });
     await lp.waitForTimeout(3300);
-    await lp.evaluate(() => closeSheets());
+    await lp.evaluate(() => { closeSheets(); generateInto(proj(), { ...PRESETS.libreria, name: "Libreria" }); persist(); });   // două unități: recepția cu una montată e parțială
     const vis = () => lp.evaluate(() => { const e = document.getElementById("siteMode"); return !!e && !e.hidden; });
     const o = {};
     o.btn = await lp.evaluate(() => !!document.getElementById("btnSiteMode"));
@@ -8541,6 +8541,39 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       const o = { b: [b.width, b.height].map(Math.round), s: [s.width, s.height].map(Math.round), inside, info: z.querySelector(".zv-info").textContent }; EBZoom.close(); w.remove(); return o; });
     ok("D-295: desenul mărit al piesei umple tot ecranul, cu cotele înăuntru și în bară", String(zf.b) === String(zf.s) && zf.inside && zf.info === "1600 × 600 × 18 mm", JSON.stringify(zf));
     ok("D-295: desenul se deschide mare, rotița îl mărește, Esc îl închide", d.z0 === "1.00" && d.z1 > 1.5 && d.închis, JSON.stringify([d.z0, d.z1, d.închis]));
+  }
+
+  /* D-296: ecranul Proiecte, exemplul de pornire, „Bun venit” */
+  {
+    head("Proiecte: proiectul activ mare, exemplul adevărat, «Bun venit» (D-296)");
+    const hc = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), hp = await hc.newPage(), he = [];
+    hp.on("pageerror", e => he.push(String(e)));
+    await hp.addInitScript(() => { window.EB_HOME_TEST = 1; });            // fotografia și mișcarea sunt oprite în teste; aici se cer
+    await hp.goto(URL + "?lang=ro"); await hp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 20000 });
+    await hp.waitForFunction(() => document.getElementById("shIntro").classList.contains("on"), null, { timeout: 20000 });
+    const a = await hp.evaluate(() => { const p = proj(), s = document.getElementById("shIntro"), im = s.querySelector("img");
+      return { demo: p.demo, cfg: Object.keys(p.configs || {}), usi: p.pieces.filter(x => /^Anta/.test(x.elemento)).reduce((n, x) => n + x.pz, 0), block: blocking(auditProject(p)).length, own: ownProjects(),
+        emoji: /\p{Extended_Pictographic}/u.test(s.textContent), svg: s.querySelectorAll("li svg").length, img: im.complete && im.naturalWidth > 300, ids: ["btnIntroGo", "btnIntroHelp", "btnIntroDemo"].every(i => s.querySelector("#" + i)) }; });
+    ok("D-296: la prima pornire exemplul e un dulap cu 2 uși generat, fără control roșu, în afara limitei gratuite", a.demo === 1 && a.cfg.length === 1 && a.usi === 2 && a.block === 0 && a.own === 0, JSON.stringify(a));
+    ok("D-296: «Bun venit» are o imagine din aplicație, pictograme SVG, niciun emoji", !a.emoji && a.svg === 4 && a.img && a.ids, JSON.stringify(a));
+    await hp.locator("#btnIntroGo").click(); await hp.waitForTimeout(300);
+    const gl = await hp.evaluate(() => gl3dOn());
+    if (gl) await hp.waitForFunction(() => document.querySelector(".pj-photo img.on"), null, { timeout: 30000 }).catch(() => {});
+    const h = await hp.evaluate(() => { const c = document.querySelector("#projectList > .pj-wrap"), im = c.querySelector(".pj-photo img");
+      return { hero: c.classList.contains("pj-hero"), n: document.querySelectorAll("#projectList .card").length, w: im.naturalWidth, src: im.src.slice(0, 15), saved: JSON.stringify(state).indexOf("data:image") >= 0,
+        ids: ["btnNewProject", "btnDemo", "btnNewColl", "btnDrawCalc", "btnPhotoAI", "btnImport", "btnSiteMode"].every(i => document.querySelector("#v-projects #" + i)), over: document.documentElement.scrollWidth - innerWidth }; });
+    ok("D-296: proiectul activ e primul, mare, o singură dată; toate butoanele au rămas; nimic nu iese din ecran", h.hero && h.n === 1 && h.ids && h.over <= 0, JSON.stringify(h));
+    ok("D-296: fotografia vine din 3D și nu se scrie în proiect", !gl || (h.w === 960 && h.src === "data:image/jpeg" && !h.saved), JSON.stringify(h));
+    const v = await hp.evaluate(async () => { const o = {}, c = x => document.getElementById("v-" + x).className;
+      setView("list"); o.f = c("list"); setView("projects"); o.b = c("projects"); await new Promise(r => setTimeout(r, 900));
+      o.txt = [...document.querySelectorAll(".pj-hero .pj-stat b")].map(b => b.textContent).join("|"); const T = computeTotals(proj());
+      o.exp = [T.panelPcs, new Set(proj().pieces.map(x => x.modulo)).size, fmt(T.panelArea), fmt(T.edge, 1)].join("|"); return o; });
+    ok("D-296: filele alunecă din partea lor, cifrele ajung exact la totaluri", /vw-f/.test(v.f) && /vw-b/.test(v.b) && v.txt === v.exp, JSON.stringify(v));
+    await hp.evaluate(() => openSheet("shIntro")); await hp.locator("#btnIntroDemo").click();
+    await hp.waitForFunction(() => currentView === "build" && proj().showcase === "calma", null, { timeout: 20000 }).catch(() => {}); await hp.waitForTimeout(800);
+    const k = await hp.evaluate(() => ({ room: proj().folder && proj().folder.id, view: currentView, asm: ASM_ON, own: ownProjects(), n: state.projects.filter(p => p.showcase === "calma").length, ex: state.projects.some(p => p.demo === 1) }));
+    ok("D-296: «Deschide bucătăria exemplu în 3D» arată bucătăria întreagă, iar exemplul rămâne în listă", k.room === "bucatarie" && k.view === "build" && k.own === 0 && k.n >= 6 && k.ex && (!gl || k.asm), JSON.stringify(k));
+    ok("D-296: fără erori JS", he.length === 0, he.join(" | ")); await hc.close();
   }
 
   const bad = results.filter(r => !r.cond).length;

@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.201.0 — 26 decembrie 2026
+
+**Ecranul Proiecte începe cu proiectul la care lucrezi, mare, în 3D (D-296).** Imaginea e a proiectului, făcută pe aparat și ținută numai în memorie; pe aparatele slabe rămâne desenul simplu. «Deschide în 3D» arată toată camera. «Proiect nou» și «Proiecte demo» stau primele, celelalte unelte pe un rând. «Bun venit» deschide o bucătărie exemplu în 3D, iar la o instalare nouă exemplul e chiar un dulap cu 2 uși, generat, cu 3D, găuri și documente; exemplele deja existente nu se schimbă. Filele alunecă din partea lor, iar cifrele cresc la deschidere, numai dacă telefonul nu cere mișcare redusă. Pe telefoanele mici, ecranul Proiectează lasă mai mult loc formularului, iar butoanele se ating mai ușor. Distinta și cotele nu se schimbă.
+
 ## 5.200.1 — 25 decembrie 2026
 
 **Desenul mărit al piesei umple tot ecranul (D-295).** În 5.200.0 folosea numai jumătatea de sus, iar piesa și cotele se tăiau la mărire. Măsurile piesei, respectiv ale plăcii, rămân acum scrise sus oricât ai mări. Distinta și cotele nu se schimbă.

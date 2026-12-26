@@ -1095,12 +1095,22 @@ nav button{font-family:var(--font-body);text-transform:none;letter-spacing:0;fon
 @media (max-width:560px){ .vt-top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;
   -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);padding-right:22px}
   .vt-top::-webkit-scrollbar{display:none} .vt-top .vtb{flex:none} }
-/* ecranul „Bun venit”: trei rânduri cu pictogramă, nu un bloc de text */
-#shIntro .f{display:grid;gap:10px;margin:8px 0 12px}
-#shIntro .f p{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;margin:0;padding:10px 12px;
-  border:1px solid var(--line);border-radius:12px;background:var(--raised)}
-#shIntro .f p b{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;font-size:20px;
-  background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.28)}
+/* ecranul „Bun venit” (D-296): o cameră reală din aplicație, apoi patru rânduri */
+#shIntro{max-height:92vh;overflow-y:auto}
+.intro-pic{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;background:#1c2a22;text-align:left}
+.intro-pic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 62%}
+.intro-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,20,13,.82))}
+.intro-pic span{position:absolute;left:16px;right:52px;bottom:12px;z-index:1;color:#fff}
+.intro-pic b{display:block;font:650 17px/1.25 var(--font-body)}
+.intro-pic i{display:block;font:400 13px/1.35 var(--font-body);opacity:.86;margin-top:2px}
+.intro-pic span::after{content:"→";position:absolute;right:-36px;bottom:2px;font-size:22px;line-height:1;color:#e9cf7d}
+#shIntro .f{list-style:none;display:grid;margin:8px 0 14px;padding:0}
+#shIntro .f li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:center;padding:9px 2px;font-size:14px;line-height:1.4;border-bottom:1px solid var(--line)}
+#shIntro .f li:last-child{border-bottom:0}
+#shIntro .f svg{width:24px;height:24px;color:var(--gold-ink,var(--red))}
+.demo-pic{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 62%;border-radius:12px;margin-bottom:12px}
+.intro-go{display:flex;gap:10px}
+.intro-go .btn{flex:1;min-width:0}
 /* telefon îngust: antetul dă mai mult loc numelui proiectului */
 @media (max-width:420px){ header{gap:6px;padding-left:12px;padding-right:12px} .brand{gap:8px} }
 .vsel{position:absolute;left:8px;right:52px;bottom:8px;z-index:3;background:var(--veil);backdrop-filter:blur(12px);
@@ -1207,6 +1217,7 @@ table.ops tr.bad td{background:rgba(192,47,47,.08);color:var(--danger)}
   h2.vtitle{font-size:22px}
   #projectList{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
   #projectList>.card{margin:0}
+  #projectList>.pj-hero{grid-column:1/-1}
   .kpis{grid-template-columns:repeat(4,1fr)!important}
   /* il generatore diventa un banco a pannelli: parametri a sinistra, vista
      al centro, pezzi sotto o a destra. Ogni pannello scorre per conto suo. */
@@ -1651,11 +1662,42 @@ input,select,textarea{border-radius:12px;background:var(--field);border-color:va
 .pj-a svg{width:22px;height:22px}
 .pj-a.dup{background:#3a7bd5}
 .pj-a.del{background:#d64545}
-.pj-th{flex:none;width:64px;height:64px;border-radius:14px;background:linear-gradient(#f4f4f0,#e3e5dd);display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
+.pj-th{flex:none;width:84px;height:84px;border-radius:14px;background:linear-gradient(#f4f4f0,#e3e5dd);display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
+.pj-th img{width:100%;height:100%;object-fit:cover;display:block}
 .pj-th svg{width:100%!important;height:100%;padding:5px;box-sizing:border-box}
 .pj-th.ic{background:var(--raised);color:var(--faint)}
 .pj-th.ic svg{width:30px!important;height:30px;padding:0}
 .pj-stat span svg{width:11px;height:11px;margin-right:4px;vertical-align:-1px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* D-296 — ecranul Proiecte: două acțiuni principale, uneltele pe un rând, proiectul activ mare, cu fotografia lui 3D */
+.pj-main{margin:0 0 8px}
+.pj-tools{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin:8px -16px 14px;padding:0 16px}
+.pj-tools::-webkit-scrollbar{display:none}
+.pj-tools .btn{flex:none;white-space:nowrap;font-weight:550;color:var(--text)}
+.pj-tools .btn svg{width:16px;height:16px;color:var(--muted)}
+.pj-photo{position:relative;display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:pointer;aspect-ratio:16/10;color:inherit;margin-bottom:12px;
+  background:radial-gradient(120% 90% at 50% 20%,#f6f5ef,#dfe3d8)}
+.pj-photo>svg{position:absolute;inset:0;width:100%!important;height:100%;padding:18px;box-sizing:border-box}
+.pj-photo.ic{background:var(--raised);color:var(--faint)}
+.pj-photo.ic>svg{width:72px!important;height:72px;inset:0;margin:auto;padding:0}
+.pj-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.pj-photo img.on{opacity:1}
+.pj-photo em{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border-radius:99px;background:rgba(9,30,20,.78);color:#fff;font:600 13px/1 var(--font-body);font-style:normal}
+.pj-photo em svg{width:16px;height:16px}
+.pj-photo:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pj-kick{display:block;color:var(--gold-ink,var(--red));font:600 12.5px/1.3 var(--font-body);margin-bottom:3px}
+.pj-hero .pj-name{font-size:23px;line-height:1.15}
+.pj-hero .pj-stat b{display:block;font-size:24px}
+@media (hover:hover){ .pj-photo:hover img.on{transform:scale(1.025)} }
+@media (min-width:900px){
+  .pj-tools{margin:8px 0 16px;padding:0;flex-wrap:wrap}
+  .pj-hero>.card{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:0 24px;padding:16px;align-items:center}
+  .pj-hero .pj-photo{margin:0;aspect-ratio:auto;height:100%;min-height:300px}
+}
+/* fila nouă vine din partea în care stă în bară */
+.view.on.vw-f{animation-name:vwF}
+.view.on.vw-b{animation-name:vwB}
+@keyframes vwF{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes vwB{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
 /* D-266: colecții de proiecte (colecție → foldere → proiecte) */
 #projectList>.coll{grid-column:1/-1;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:6px 4px 8px;margin:0 0 6px}
 .coll-h,.fold-h{display:flex;align-items:center;gap:4px}
@@ -1683,7 +1725,7 @@ input,select,textarea{border-radius:12px;background:var(--field);border-color:va
 .fold .coll-chev{width:16px;height:16px}
 .fold-body .pj-wrap{margin-bottom:0}
 .pj-compact .pj-next,.pj-compact .pj-add{display:none}
-.pj-compact .pj-th{width:52px;height:52px;border-radius:12px}
+.pj-compact .pj-th{width:60px;height:60px;border-radius:12px}
 .pj-compact .pj-name{font-size:16px;line-height:1.25}
 .pj-compact .prog,.pj-compact .prog+.mini{display:none}
 .coll-pick{display:grid;gap:2px;max-height:38vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px}
@@ -2104,7 +2146,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   <section class="view" id="v-projects">
     <h2 class="vtitle" data-i="projects">Progetti</h2>
     <p class="vsub" data-i="projectsSub">Gestisci i tuoi progetti di taglio</p>
-    <div class="btnrow">
+    <div class="btnrow pj-main">
       <button class="btn red" id="btnNewProject">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
         <span data-i="newProject">Nuovo progetto</span>
@@ -2113,19 +2155,21 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>
         <span data-i="demoBtn">Progetti demo</span>
       </button>
-      <button class="btn" id="btnNewColl">
+    </div>
+    <div class="pj-tools">
+      <button class="btn sm ghost" id="btnNewColl">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6M9 14h6"/></svg>
         <span data-i="collNew">Nuova collezione</span>
       </button>
-      <button class="btn" id="btnDrawCalc">
+      <button class="btn sm ghost" id="btnDrawCalc">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M10 7h4M10 17h4"/></svg>
         <span data-i="dwcBtn">Calcolatore cassetti</span>
       </button>
-      <button class="btn" id="btnPhotoAI">
+      <button class="btn sm ghost" id="btnPhotoAI">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
         <span data-i="paBtn">Da una foto</span>
       </button>
-      <button class="btn" id="btnImport">
+      <button class="btn sm ghost" id="btnImport">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
         <span data-i="import">Importa</span>
       </button>
@@ -3653,17 +3697,17 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   <div id="proBody"></div>
 </div>
 
-<div class="sheet" id="shIntro" style="max-height:86vh;overflow-y:auto">
+<div class="sheet" id="shIntro">
   <div class="sheet-grip"></div>
   <h3 data-i="introTitle">Benvenuto in Ebanist</h3>
-  <div class="f" style="line-height:1.5;font-size:14.5px">
-    <p><b>🛠 </b><span data-i="intro1">Genera mobili parametrici: scegli tipologia, misure e opzioni — distinta di taglio, ferramenta e 3D si calcolano da soli.</span></p>
-    <p><b>📐 </b><span data-i="intro2">Ottieni documenti di produzione: nesting, etichette, scheda di montaggio illustrata, disegno tecnico e preventivo PDF.</span></p>
-    <p><b>📷 </b><span data-i="intro3">Mostra il mobile nella foto della stanza del cliente ed esporta il JPG su WhatsApp.</span></p>
-    <p><b>☁ </b><span data-i="intro4">Crea un account per avere i progetti (e il Pro) su ogni dispositivo.</span></p>
-  </div>
-  <button class="btn red" id="btnIntroGo" data-i="introGo" style="margin-top:8px">Inizia</button>
-  <button class="btn" id="btnIntroHelp" style="margin-top:8px"></button>
+  <button type="button" class="intro-pic" id="btnIntroDemo"><img src="img/intro-kitchen.webp" width="800" height="600" alt="" decoding="async"><span><b data-i="introDemo">Apri la cucina di esempio in 3D</b><i data-i="introDemoSub">Disegnata in Ebanist, pezzo per pezzo</i></span></button>
+  <ul class="f">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg><span data-i="intro1">Genera mobili parametrici: scegli tipologia, misure e opzioni — distinta di taglio, ferramenta e 3D si calcolano da soli.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span data-i="intro2">Ottieni documenti di produzione: nesting, etichette, scheda di montaggio illustrata, disegno tecnico e preventivo PDF.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span data-i="intro3">Mostra il mobile nella foto della stanza del cliente ed esporta il JPG su WhatsApp.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.95A6 6 0 0 1 18 9.5 4.3 4.3 0 0 1 17.5 18z"/></svg><span data-i="intro4">Crea un account per avere i progetti (e il Pro) su ogni dispositivo.</span></li>
+  </ul>
+  <div class="intro-go"><button class="btn red" id="btnIntroGo" data-i="introGo">Inizia</button><button class="btn" id="btnIntroHelp"></button></div>
 </div>
 
 <div class="sheet" id="shPack" style="max-height:80vh;overflow-y:auto">
@@ -3883,7 +3927,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
    poi cadere al primo uso: «validateLayout is not defined». Se il nucleo
    caricato non e la revisione che questa pagina si aspetta, se ne scarica
    uno con un indirizzo che nessuna cache ha mai visto, PRIMA del resto. */
-if(window.CORE_REV!=="5.200.1") document.write('<script src="./ebanist-core.js?rev=5.200.1"><\/script>');
+if(window.CORE_REV!=="5.201.0") document.write('<script src="./ebanist-core.js?rev=5.201.0"><\/script>');
 </script>
 <script src="./ebanist-hwtext.js"></script>
 <script src="./ebanist-hwindex.js"></script>
@@ -3901,7 +3945,7 @@ if(window.CORE_REV!=="5.200.1") document.write('<script src="./ebanist-core.js?r
 <script src="./ebanist-transport-i18n.js"></script>
 <script src="./ebanist-transport.js"></script>
 <script src="./ebanist-demo.js"></script>
-<script src="./ebanist-collections.js"></script>
+<script src="./ebanist-collections.js"></script><script src="./ebanist-home.js"></script>
 <script src="./ebanist-hwui-i18n.js"></script>
 <script src="./ebanist-hwui.js"></script>
 <script src="./ebanist-lift-data.js"></script>
@@ -4984,6 +5028,14 @@ Object.assign(I18N.de,{"frontShaker": "Rahmen + Füllung (Shaker)", "fFrameW": "
 Object.assign(I18N.pl,{"frontShaker": "Rama + płyta (Shaker)", "fFrameW": "Szerokość ramy (mm)", "wFrameNarrow": "Drzwi z ramą: wolne pole miałoby poniżej {m} mm (lub drzwi są za małe). Drzwi pozostają pełne: zmniejsz ramę lub poszerz drzwi."});
 Object.assign(I18N.es,{"frontShaker": "Marco + panel (Shaker)", "fFrameW": "Ancho del marco (mm)", "wFrameNarrow": "Puerta con marco: el campo libre quedaría por debajo de {m} mm (o la puerta es demasiado pequeña). La puerta queda lisa: reduce el marco o ensancha la puerta."});
 /* D-186: contul în ecranul Pro și la prima pornire */
+/* D-296: ecranul Proiecte și „Bun venit” */
+Object.assign(I18N.it,{"pjCont": "Riprendi da dove eri rimasto", "pjSample": "Progetto di esempio", "pjOpen3d": "Apri in 3D", "pjSampleUnit": "Armadio", "introDemo": "Apri la cucina di esempio in 3D", "introDemoSub": "Disegnata in Ebanist, pezzo per pezzo"});
+Object.assign(I18N.ro,{"pjCont": "Continuă de unde ai rămas", "pjSample": "Proiect exemplu", "pjOpen3d": "Deschide în 3D", "pjSampleUnit": "Dulap", "introDemo": "Deschide bucătăria exemplu în 3D", "introDemoSub": "Desenată în Ebanist, piesă cu piesă"});
+Object.assign(I18N.en,{"pjCont": "Continue where you left off", "pjSample": "Example project", "pjOpen3d": "Open in 3D", "pjSampleUnit": "Wardrobe", "introDemo": "Open the example kitchen in 3D", "introDemoSub": "Drawn in Ebanist, part by part"});
+Object.assign(I18N.fr,{"pjCont": "Reprendre là où vous en étiez", "pjSample": "Projet d'exemple", "pjOpen3d": "Ouvrir en 3D", "pjSampleUnit": "Armoire", "introDemo": "Ouvrir la cuisine d'exemple en 3D", "introDemoSub": "Dessinée dans Ebanist, pièce par pièce"});
+Object.assign(I18N.de,{"pjCont": "Dort weitermachen, wo Sie aufgehört haben", "pjSample": "Beispielprojekt", "pjOpen3d": "In 3D öffnen", "pjSampleUnit": "Schrank", "introDemo": "Beispielküche in 3D öffnen", "introDemoSub": "In Ebanist gezeichnet, Teil für Teil"});
+Object.assign(I18N.pl,{"pjCont": "Kontynuuj tam, gdzie skończyłeś", "pjSample": "Projekt przykładowy", "pjOpen3d": "Otwórz w 3D", "pjSampleUnit": "Szafa", "introDemo": "Otwórz przykładową kuchnię w 3D", "introDemoSub": "Narysowana w Ebanist, część po części"});
+Object.assign(I18N.es,{"pjCont": "Sigue donde lo dejaste", "pjSample": "Proyecto de ejemplo", "pjOpen3d": "Abrir en 3D", "pjSampleUnit": "Armario", "introDemo": "Abrir la cocina de ejemplo en 3D", "introDemoSub": "Dibujada en Ebanist, pieza a pieza"});
 Object.assign(I18N.it,{"intro4":"Crea un account per avere i progetti (e il Pro) su ogni dispositivo.","proAcctHint":"Hai già pagato il Pro? Accedi con il tuo account (stessa email del pagamento): il Pro si attiva da solo, su ogni dispositivo.","proAcctBtn":"Accedi o crea account","proAcctIn":"Connesso come {e}. Se hai pagato con un altro indirizzo, usa il codice qui sotto.","proAcctRecheck":"Controlla di nuovo dall'account","proAcctNone":"Nessun abbonamento Pro trovato per questa email. Se hai pagato con un altro indirizzo, usa il codice.","proAcctUnconf":"Conferma prima la tua email (controlla la posta), poi riprova."});
 Object.assign(I18N.ro,{"intro4":"Creează un cont ca să ai proiectele (și Pro) pe orice dispozitiv.","proAcctHint":"Ai plătit deja Pro? Autentifică-te cu contul tău (aceeași adresă de e-mail ca la plată): Pro se activează singur, pe orice dispozitiv.","proAcctBtn":"Conectează-te sau creează cont","proAcctIn":"Conectat ca {e}. Dacă ai plătit cu altă adresă, folosește codul de mai jos.","proAcctRecheck":"Verifică din nou din cont","proAcctNone":"Nu am găsit niciun abonament Pro pentru această adresă. Dacă ai plătit cu altă adresă, folosește codul.","proAcctUnconf":"Confirmă întâi adresa de e-mail (verifică poșta), apoi încearcă din nou."});
 Object.assign(I18N.en,{"intro4":"Create an account to have your projects (and Pro) on every device.","proAcctHint":"Already paid for Pro? Sign in with your account (same e-mail as the payment): Pro turns on by itself, on every device.","proAcctBtn":"Sign in or create account","proAcctIn":"Signed in as {e}. If you paid with another address, use the code below.","proAcctRecheck":"Check again from the account","proAcctNone":"No Pro subscription found for this e-mail. If you paid with another address, use the code.","proAcctUnconf":"Confirm your e-mail first (check your inbox), then try again."});
@@ -7599,11 +7651,19 @@ $("scrim").addEventListener("click",closeSheets);
 
 /* 5.117.0 — cinci file: Bucătăria și Debitarea sunt în aceeași filă cu Generatorul, respectiv Lista, printr-un selector */
 const NAV_TAB={kitchen:"build",nest:"list"};
+/* ce știe aplicația despre aparat, pentru regulile din ebanist-home.js (D-296) */
+function homeEnv(){
+  let red=false; try{ red=matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+  const c=navigator.connection||{};
+  return {reduced:red,webdriver:!!navigator.webdriver&&!window.EB_HOME_TEST,gl:gl3dOn(),memory:navigator.deviceMemory||0,cores:navigator.hardwareConcurrency||0,saveData:!!c.saveData};
+}
 function setView(v,fromBack){
   if(currentView==="cnc"&&v!=="cnc"&&typeof cncStop==="function") cncStop();
   if(v==="cnc"&&!(typeof entOn==="function"&&entOn())) v="projects";
+  const dir=EBHome.motionOn(homeEnv())?EBHome.direction(currentView,v):0;
   currentView=v;
-  document.querySelectorAll(".view").forEach(el=>el.classList.remove("on"));
+  document.querySelectorAll(".view").forEach(el=>el.classList.remove("on","vw-f","vw-b"));
+  if(dir) $("v-"+v).classList.add(dir>0?"vw-f":"vw-b");
   $("v-"+v).classList.add("on");
   const tab=NAV_TAB[v]||v;
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.view===tab));
@@ -7691,6 +7751,62 @@ function projThumb(p){
   }
   return "";
 }
+/* D-296 — fotografia 3D a proiectului activ: camera întreagă dacă are, altfel primul corp. Stă numai în memorie (nu în proiect, nu în backup),
+   se face după ce ecranul s-a desenat și omul nu atinge nimic; până atunci și oriunde nu se poate, rămâne desenul izometric. */
+const pjPhotos=new Map();                 // cheia fotografiei → JPEG; "" = nu s-a putut, nu se mai încearcă
+let pjPhotoT=0, pjTouchAt=0;
+["pointerdown","wheel","keydown","scroll"].forEach(ev=>addEventListener(ev,()=>{ pjTouchAt=Date.now(); },{passive:true,capture:true}));
+function pjPhotoKey(p){ let dark=true; try{ dark=getComputedStyle(document.documentElement).colorScheme.indexOf("light")<0; }catch(e){} return EBHome.photoKey(p,dark); }
+function pjFirstCfg(p){ for(const n of Object.keys(p.configs||{})) if(p.configs[n]) return Object.assign({},p.configs[n],{name:n}); return null; }
+function pjPhotoShoot(p){
+  const G=window.GL3D; let scene=null;
+  if(Object.keys(p.configs||{}).length>1||p.survey){
+    let bx=null; try{ bx=roomBoxes(); }catch(e){}
+    if(bx&&bx.length&&bx.some(b=>b.kind!=="w")){
+      const RL=roomLayout(), floor=RL.frames.map(f=>{ const q=toRoom(f,0,0,0); return [q.x,q.y]; });
+      scene=Object.assign({boxes:bx,room:{floor,tone:lookTone(p)},leds:roomLeds()},gl3dExtras(p));
+    }
+  }
+  const cfg=scene?{matBody:(state.settings||{}).matBody||"pal18_alb",matFront:(state.settings||{}).matFront||"pal18_alb"}:pjFirstCfg(p);
+  if(!cfg) return "";
+  const pretty=!!(p.look&&p.look.render)&&G.renderProfile()==="full";
+  const o={w:960,h:600,edges:false,warm:!pretty,scene}; if(pretty) o.style="render";
+  Object.assign(o,scene?{yaw:.55,pitch:.3,zoom:1.45}:{yaw:.62,pitch:.22,zoom:.8});
+  const r=G.capture(cfg,o); if(scene) G.leaveRoom();
+  return (r&&r.img)||"";
+}
+function pjPhotoLater(p,img){
+  clearTimeout(pjPhotoT);
+  const key=pjPhotoKey(p); if(!key) return;
+  const put=src=>{ if(!src||!img.isConnected) return; img.onload=()=>img.classList.add("on"); img.src=src; };
+  if(pjPhotos.has(key)){ const v=pjPhotos.get(key); if(v){ img.src=v; img.classList.add("on"); } return; }
+  const go=()=>{
+    if(currentView!=="projects"||state.activeId!==p.id||!img.isConnected) return;
+    if(document.hidden||document.querySelector(".sheet.on")||document.getElementById("splash")||Date.now()-pjTouchAt<700){ pjPhotoT=setTimeout(go,900); return; }
+    if(!EBHome.photoOn(homeEnv())) return;
+    let src=""; try{ src=pjPhotoShoot(p); }catch(e){ src=""; }
+    if(pjPhotos.size>=8) pjPhotos.delete(pjPhotos.keys().next().value);
+    pjPhotos.set(key,src); put(src);
+  };
+  pjPhotoT=setTimeout(()=>{ if(window.requestIdleCallback) requestIdleCallback(go,{timeout:2500}); else go(); },700);
+}
+/* cifrele cresc o singură dată pe proiect; textul final e cel scris de renderProjects() */
+let pjCounted="";
+function pjCount(card,p){
+  if(pjCounted===p.id) return; pjCounted=p.id;
+  if(!EBHome.motionOn(homeEnv())) return;
+  const L=[...card.querySelectorAll(".pj-stat b[data-n]")].map(b=>({b,n:+b.dataset.n,d:+b.dataset.d,txt:b.textContent})), t0=performance.now();
+  const f=now=>{ const k=(now-t0)/650; L.forEach(x=>{ x.b.textContent=k>=1?x.txt:(x.d?fmt(EBHome.countAt(x.n,k,x.d),x.d):String(EBHome.countAt(x.n,k,0))); }); if(k<1&&card.isConnected) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+/* proiectul în 3D: camera întreagă dacă are mai multe corpuri așezate, altfel primul corp */
+function openProject3D(p){
+  state.activeId=p.id; listQ=""; listMatF=""; $("listSearch").value=""; persist();
+  const c=pjFirstCfg(p); if(c){ buildCfg={...c}; asmSel=""; if(buildFormReady) syncBuildForm(); }
+  setView("build");
+  /* camera deschisă de aici umple ecranul; intrarea obișnuită în Proiectează își păstrează depărtarea */
+  setTimeout(()=>{ if(currentView==="build"&&ASM_ON&&state.activeId===p.id){ VIEW.zoom=.95; redrawCam(); } },120);
+}
 const PJ_IC={
   cube:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg>',
   layers:'<svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
@@ -7715,7 +7831,7 @@ function renderProjects(){
   }
   const tc=new Map(), totOf=p=>{ let v=tc.get(p); if(!v){ v=computeTotals(p); tc.set(p,v); } return v; };
   /* cardul unui proiect: același în lista plată și în colecții (compact = fără „pasul următor” și fără butoanele de adăugare, ca 12 camere să încapă pe un ecran) */
-  const mkCard=(p,compact)=>{
+  const mkCard=(p,compact,hero)=>{
     const tot=totOf(p);
     const mods=new Set(p.pieces.map(x=>x.modulo)).size;
     const donePz=p.pieces.reduce((s,x)=>s+(x.done&&!isAccPiece(x)?x.pz:0),0);
@@ -7728,24 +7844,26 @@ function renderProjects(){
     }
     const div=document.createElement("div");
     div.className="card"+(p.id===state.activeId?" pj-active":"")+(compact?" pj-compact":"");
-    const th=projThumb(p);
-    div.innerHTML=`
+    const th=projThumb(p), shot=hero?"":(pjPhotos.get(pjPhotoKey(p))||"");
+    if(hero) div.innerHTML=`<button type="button" class="pj-photo${th?"":" ic"}" data-open3d aria-label="${esc(t("pjOpen3d"))}: ${esc(p.name)}">${th||PJ_IC.cube}<img alt=""><em>${PJ_IC.cube}${esc(t("pjOpen3d"))}</em></button><div class="pj-body"></div>`;
+    (hero?div.querySelector(".pj-body"):div).innerHTML=`
       <div class="row">
-        ${th?`<div class="pj-th" aria-hidden="true">${th}</div>`:`<div class="pj-th ic" aria-hidden="true">${PJ_IC.cube}</div>`}
+        ${hero?"":shot?`<div class="pj-th" aria-hidden="true"><img src="${shot}" alt=""></div>`:th?`<div class="pj-th" aria-hidden="true">${th}</div>`:`<div class="pj-th ic" aria-hidden="true">${PJ_IC.cube}</div>`}
         <div class="grow">
+          ${hero?`<span class="pj-kick">${esc(t(p.demo?"pjSample":"pjCont"))}</span>`:""}
           <div class="pj-name">${esc(p.name)}</div>
           <div class="pj-meta">${esc(p.client||"")}${p.client?" · ":""}${esc(p.date||"")}${dl}</div>
         </div>
-        ${p.id===state.activeId?`<span class="tag-active">${esc(t("active"))}</span>`:""}
+        ${p.id===state.activeId&&!hero?`<span class="tag-active">${esc(t("active"))}</span>`:""}
         ${shareMap[p.id]?`<span class="tag-active" style="background:#e6efe8;color:#0E3B2A">${esc(ta("shBadge"))} · ${esc(shRoleLabel(shareMap[p.id].role))}</span>`:""}
         <button class="iconbtn" data-org title="${esc(t("collMoveBtn"))}" aria-label="${esc(t("collMoveBtn"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
         <button class="iconbtn" data-edit title="${esc(t("editProject"))}" aria-label="${esc(t("editProject"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button>
       </div>
       <div class="pj-stats">
-        <div class="pj-stat"><b>${tot.panelPcs}</b><span>${PJ_IC.layers}${esc(t("pieces"))}</span></div>
-        <div class="pj-stat"><b>${mods}</b><span>${PJ_IC.cube.replace(/ fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/,"")}${esc(t("modules"))}</span></div>
-        <div class="pj-stat"><b>${fmt(tot.panelArea)}</b><span>${PJ_IC.area}m²</span></div>
-        <div class="pj-stat"><b>${fmt(tot.edge,1)}</b><span>${PJ_IC.ruler}${esc(tat("docMl"))}</span></div>
+        <div class="pj-stat"><b data-n="${tot.panelPcs}" data-d="0">${tot.panelPcs}</b><span>${PJ_IC.layers}${esc(t("pieces"))}</span></div>
+        <div class="pj-stat"><b data-n="${mods}" data-d="0">${mods}</b><span>${PJ_IC.cube.replace(/ fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/,"")}${esc(t("modules"))}</span></div>
+        <div class="pj-stat"><b data-n="${tot.panelArea}" data-d="2">${fmt(tot.panelArea)}</b><span>${PJ_IC.area}m²</span></div>
+        <div class="pj-stat"><b data-n="${tot.edge}" data-d="1">${fmt(tot.edge,1)}</b><span>${PJ_IC.ruler}${esc(tat("docMl"))}</span></div>
       </div>
       ${tot.panelPcs?`<div class="prog"><i style="width:${pct}%"></i></div><div class="mini" style="margin-top:4px">${donePz}/${tot.panelPcs} · ${pct}%</div>`:""}
       ${(ns=>`<button class="pj-next" data-next="${ns.view}">${esc(t(ns.key))}</button>`)(nextStep(tot,pct))}
@@ -7757,6 +7875,7 @@ function renderProjects(){
       if(Date.now()-pjSwipedAt<400) return;                       // atingerea de la sfârșitul glisării nu deschide proiectul
       if(wrap.classList.contains("pj-open")){ closeSwipe(); return; }
       if(e.target.closest("[data-edit]")){openProjectEditor(p.id);return;}
+      if(e.target.closest("[data-open3d]")){openProject3D(p);return;}
       if(e.target.closest("[data-org]")){collSheet({mode:"move",id:p.id});return;}
       const act=()=>{ state.activeId=p.id; listQ=""; listMatF=""; $("listSearch").value=""; persist(); };
       const nx=e.target.closest("[data-next]");
@@ -7766,7 +7885,7 @@ function renderProjects(){
       act(); setView("list");
     });
     /* glisare spre stânga (numai atingere): Duplică / Șterge; ștergerea trece prin același dialog și are „Anulează” */
-    const wrap=document.createElement("div"); wrap.className="pj-wrap";
+    const wrap=document.createElement("div"); wrap.className="pj-wrap"+(hero?" pj-hero":"");
     const act=document.createElement("div"); act.className="pj-act";
     act.innerHTML=`<button class="pj-a dup" aria-label="${esc(t("dupProject"))}" title="${esc(t("dupProject"))}">${PJ_IC.dup}</button><button class="pj-a del" aria-label="${esc(t("deleteProject"))}" title="${esc(t("deleteProject"))}">${PJ_IC.del}</button>`;
     wrap.appendChild(act); wrap.appendChild(div);
@@ -7790,7 +7909,11 @@ function renderProjects(){
     div.addEventListener("pointerup",endSwipe); div.addEventListener("pointercancel",endSwipe);
     return wrap;
   };
+  /* proiectul activ stă primul, mare; dacă e într-o colecție, rămâne și la locul lui în folder */
+  const cur=proj();
+  if(cur){ const h=mkCard(cur,false,true); box.appendChild(h); pjPhotoLater(cur,h.querySelector(".pj-photo img")); pjCount(h,cur); }
   for(const it of EBColl.group(state.projects).items){
+    if(it.type==="proj"&&it.p===cur) continue;
     if(it.type==="proj"){ box.appendChild(mkCard(it.p,false)); continue; }
     box.appendChild(collBlock(it,mkCard,totOf));
   }
@@ -8685,7 +8808,7 @@ if(window.EbanistAndroid) $("fileInput").removeAttribute("accept");
 $("btnImport").addEventListener("click",()=>$("fileInput").click());
 /* ===== PROIECTE DEMO (FAZA T, ebanist-demo.js): o COPIE a proiectului, niciodată peste proiectele utilizatorului; copia neatinsă se redeschide, nu se dublează ===== */
 function demoSheet(){
-  $("demoBody").innerHTML=EBDemo.list().map(d=>`<div class="card" data-demo="${d.id}"><div class="pj-name">${esc(t("demoN_"+d.id))}</div>
+  $("demoBody").innerHTML=EBDemo.list().map(d=>`<div class="card" data-demo="${d.id}">${d.id==="calma"?`<img class="demo-pic" src="img/intro-kitchen.webp" width="800" height="600" alt="" loading="lazy">`:""}<div class="pj-name">${esc(t("demoN_"+d.id))}</div>
     <p class="mini" style="margin:6px 0">${esc(t("demoD_"+d.id))}</p>
     <div style="display:flex;flex-wrap:wrap;gap:6px">${(d.collection?[t("demoChipRooms").replace("{n}",d.rooms.length),t("demoChipFolders")]:d.feat.map(demoFeat)).map(f=>`<span class="chip sm">${esc(f)}</span>`).join("")}</div>
     <button class="btn red sm" data-open style="margin-top:10px">${esc(t("demoOpen"))}</button></div>`).join("");
@@ -25309,6 +25432,12 @@ async function bootDurable(){
      riguardarlo. */
   const d=state.projects.find(q=>q.demo);
   if(d&&d.name!==t("demoName")){ d.name=t("demoName"); persist(); render(); }
+  /* D-296: la prima pornire, exemplul chiar e dulapul din nume: generat, cu 3D, găuri și documente. Un exemplu deschis deja sau atins rămâne cum e. */
+  if(d&&MAT_LOADED&&!state.seenIntro&&!OrderRail.active()&&EBHome.seedUntouched(d,SEED_PIECES)) try{
+    const q={id:d.id,pieces:[],configs:{},geomVersion:GEOM_VERSION};
+    generateInto(q,Object.assign({},PRESETS.armadio,{name:t("pjSampleUnit"),matBody:"bianco_19",matFront:"bianco_19",matBack:"pfl3"}));
+    if(q.pieces.length){ d.pieces=q.pieces; d.configs=q.configs; d.geomVersion=GEOM_VERSION; persist(); render(); }
+  }catch(e){ /* rămâne exemplul vechi: pornirea nu se blochează */ }
 
   /* Modul atelier pornește ÎNAINTE de intro și de invitațiile de backup:
      el decide limba, identitatea din header și corpul implicit, iar un
@@ -25372,6 +25501,12 @@ function backupReminder(){
   toast(state.lastBk?t("bkManualOld"):t("bkRemind"));
 }
 document.addEventListener("click",e=>{ if(e.target&&e.target.id==="btnIntroGo") closeSheets(); });
+/* „Bun venit” → colecția demo, direct în bucătărie, în 3D (copie: proiectele omului nu se ating) */
+$("btnIntroDemo").addEventListener("click",async()=>{
+  await demoLoad("calma");
+  const L=EBDemo.existingAll(state.projects,"calma"), k=L.find(p=>p.folder&&p.folder.id==="bucatarie")||L.find(p=>Object.keys(p.configs||{}).length>=8)||L[0];
+  if(k) openProject3D(k);
+});
 /* ================= AJUTOR (D-109) =================
    Textele sunt în ebanist-help.js (EBHelp), aceeași sursă pe care o citește
    și site-ul. Aici e doar încastrarea: foaia, căutarea, subiectele pliabile. */
@@ -25457,12 +25592,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.200.1"; /* APP_VER-MARKER */
+const APP_VER="5.201.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v411";
+const SW_CACHE="ebanist-v412";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
