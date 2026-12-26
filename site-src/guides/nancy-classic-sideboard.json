@@ -1,0 +1,376 @@
+{
+ "date": "2026-12-26",
+ "langs": [
+  "en",
+  "ro",
+  "it",
+  "fr",
+  "de",
+  "es",
+  "pl"
+ ],
+ "rank": 0,
+ "project": true,
+ "cover": "/site/img/projects/nancy-closed-1600",
+ "coverW": 1600,
+ "coverH": 900,
+ "pair": [
+  "/site/img/projects/nancy-closed",
+  "/site/img/projects/nancy-open"
+ ],
+ "shots": [
+  "/site/img/projects/nancy-corner-1200",
+  "/site/img/projects/nancy-details-1200"
+ ],
+ "og": "project-nancy.jpg",
+ "en": {
+  "title": "A classic sideboard for Nancy: 4.66 m, 182 parts",
+  "desc": "Three lit bookcases, an oak top that runs into the corner, raised-panel doors. Drag the slider and the same furniture opens its doors.",
+  "kicker": "Project · Classic style",
+  "h": "Nancy's <em>sideboard.</em>",
+  "lead": "Nancy wanted a classic ivory wall with oak and warm light. We drew all of it in Ebanist, from the cornice down to the last shelf.",
+  "alt": "Classic ivory sideboard with bookcases and an oak top, rendered in Ebanist",
+  "cap": "Both images come from the app, from the same project: doors closed and doors open.",
+  "pa": "Closed",
+  "pb": "Open",
+  "facts": [
+   [
+    "4.66 m",
+    "wall length"
+   ],
+   [
+    "182",
+    "board parts"
+   ],
+   [
+    "41.8 m²",
+    "of board"
+   ]
+  ],
+  "shots": [
+   "The corner view: the oak top turns with the wall",
+   "Raised-panel doors, framed drawers, round knobs"
+  ],
+  "sections": [
+   {
+    "h": "One wall, read as one piece",
+    "p": "Three open bookcases with light stand on two-door bases. In the middle, a lower unit with three drawers and a framed mirror above it. The oak top ties everything together, all the way into the corner."
+   },
+   {
+    "h": "Classic fronts, real dimensions",
+    "p": "The doors have a frame and an applied raised panel; the drawers get a milled frame. Every part has its own row, with its dimensions, in the cut list. The flowers, the lanterns and the checkered floor are only drawing: they never enter the list."
+   },
+   {
+    "h": "What the client sees, what the workshop gets",
+    "p": "The client sees the room, with the lights on and the doors open. The workshop gets, from the same project, 182 board parts with dimensions to a tenth of a millimetre. Nobody redraws anything in between."
+   }
+  ],
+  "note": {
+   "h": "Design stage",
+   "p": "This is a design, not a photo: the furniture has not been built yet. The images are made only with the Render mode in the app."
+  },
+  "cta": "Your next project can look like this",
+  "ctaBtn": "Open Ebanist",
+  "date": "26 December 2026"
+ },
+ "ro": {
+  "title": "O credență clasică pentru Nancy: 4,66 m, 182 de piese",
+  "desc": "Trei biblioteci luminate, blat de stejar până în colț, uși cu panou bombat. Tragi de glisor și aceeași mobilă își deschide ușile.",
+  "kicker": "Proiect · Stil clasic",
+  "h": "Credența lui <em>Nancy.</em>",
+  "lead": "Nancy a vrut un perete clasic, ivoriu, cu stejar și lumină caldă. L-am desenat în întregime în Ebanist, de la cornișă până la ultimul raft.",
+  "alt": "Credență clasică ivorie cu biblioteci și blat de stejar, randată în Ebanist",
+  "cap": "Ambele imagini ies din aplicație, din același proiect: cu ușile închise și cu ușile deschise.",
+  "pa": "Închis",
+  "pb": "Deschis",
+  "facts": [
+   [
+    "4,66 m",
+    "lungimea peretelui"
+   ],
+   [
+    "182",
+    "piese de placă"
+   ],
+   [
+    "41,8 m²",
+    "de placă"
+   ]
+  ],
+  "shots": [
+   "Vederea din colț: blatul de stejar se întoarce odată cu peretele",
+   "Uși cu panou bombat, sertare cu ramă, butoni rotunzi"
+  ],
+  "sections": [
+   {
+    "h": "Un perete, citit ca o singură piesă",
+    "p": "Trei biblioteci deschise, cu lumină, stau pe baze cu două uși. La mijloc, un corp mai jos cu trei sertare și o oglindă cu ramă deasupra. Blatul de stejar le leagă pe toate, până în colț."
+   },
+   {
+    "h": "Fronturi clasice, cote reale",
+    "p": "Ușile au ramă și panou bombat aplicat, iar sertarele au ramă frezată. Fiecare piesă are rândul ei, cu cote, în lista de debitare. Florile, felinarele și pardoseala în șah sunt numai desen: nu intră niciodată în listă."
+   },
+   {
+    "h": "Ce vede clienta, ce primește atelierul",
+    "p": "Clienta vede camera, cu lumina aprinsă și cu ușile deschise. Atelierul primește, din același proiect, 182 de piese de placă, cu cote la zecimea de milimetru. Nimeni nu redesenează nimic pe drum."
+   }
+  ],
+  "note": {
+   "h": "În faza de proiect",
+   "p": "Acesta e un proiect, nu o fotografie: mobila nu e construită încă. Imaginile sunt făcute numai cu modul Render din aplicație."
+  },
+  "cta": "Următorul tău proiect poate arăta așa",
+  "ctaBtn": "Deschide Ebanist",
+  "date": "26 decembrie 2026"
+ },
+ "it": {
+  "title": "Una credenza classica per Nancy: 4,66 m, 182 pezzi",
+  "desc": "Tre librerie illuminate, piano in rovere fino all'angolo, ante con bugna. Trascina il cursore e lo stesso mobile apre le ante.",
+  "kicker": "Progetto · Stile classico",
+  "h": "La credenza di <em>Nancy.</em>",
+  "lead": "Nancy voleva una parete classica, avorio, con rovere e luce calda. L'abbiamo disegnata tutta in Ebanist, dalla cornice all'ultimo ripiano.",
+  "alt": "Credenza classica avorio con librerie e piano in rovere, renderizzata in Ebanist",
+  "cap": "Le due immagini escono dall'app, dallo stesso progetto: ante chiuse e ante aperte.",
+  "pa": "Chiuso",
+  "pb": "Aperto",
+  "facts": [
+   [
+    "4,66 m",
+    "lunghezza parete"
+   ],
+   [
+    "182",
+    "pezzi di pannello"
+   ],
+   [
+    "41,8 m²",
+    "di pannello"
+   ]
+  ],
+  "shots": [
+   "La vista dall'angolo: il piano in rovere gira con la parete",
+   "Ante con bugna, cassetti con telaio, pomoli tondi"
+  ],
+  "sections": [
+   {
+    "h": "Una parete, letta come un pezzo solo",
+    "p": "Tre librerie a giorno, con luce, poggiano su basi a due ante. Al centro un corpo più basso con tre cassetti e sopra uno specchio con cornice. Il piano in rovere lega tutto, fino all'angolo."
+   },
+   {
+    "h": "Frontali classici, misure vere",
+    "p": "Le ante hanno telaio e bugna applicata, i cassetti un telaio fresato. Ogni pezzo ha la sua riga, con le misure, nella distinta di taglio. Fiori, lanterne e pavimento a scacchi sono solo disegno: non entrano mai in distinta."
+   },
+   {
+    "h": "Cosa vede la cliente, cosa riceve il laboratorio",
+    "p": "La cliente vede la stanza, con la luce accesa e le ante aperte. Il laboratorio riceve, dallo stesso progetto, 182 pezzi di pannello con misure al decimo di millimetro. Nel mezzo nessuno ridisegna nulla."
+   }
+  ],
+  "note": {
+   "h": "In fase di progetto",
+   "p": "Questo è un progetto, non una fotografia: il mobile non è ancora stato costruito. Le immagini sono fatte solo con la modalità Render dell'app."
+  },
+  "cta": "Il tuo prossimo progetto può presentarsi così",
+  "ctaBtn": "Apri Ebanist",
+  "date": "26 dicembre 2026"
+ },
+ "fr": {
+  "title": "Un buffet classique pour Nancy : 4,66 m, 182 pièces",
+  "desc": "Trois bibliothèques éclairées, un plateau en chêne jusque dans l'angle, des portes à panneau bombé. Faites glisser le curseur : le même meuble ouvre ses portes.",
+  "kicker": "Projet · Style classique",
+  "h": "Le buffet de <em>Nancy.</em>",
+  "lead": "Nancy voulait un mur classique, ivoire, avec du chêne et une lumière chaude. Nous l'avons entièrement dessiné dans Ebanist, de la corniche à la dernière étagère.",
+  "alt": "Buffet classique ivoire avec bibliothèques et plateau en chêne, rendu dans Ebanist",
+  "cap": "Les deux images sortent de l'application, du même projet : portes fermées et portes ouvertes.",
+  "pa": "Fermé",
+  "pb": "Ouvert",
+  "facts": [
+   [
+    "4,66 m",
+    "longueur du mur"
+   ],
+   [
+    "182",
+    "pièces de panneau"
+   ],
+   [
+    "41,8 m²",
+    "de panneau"
+   ]
+  ],
+  "shots": [
+   "La vue d'angle : le plateau en chêne tourne avec le mur",
+   "Portes à panneau bombé, tiroirs à cadre, boutons ronds"
+  ],
+  "sections": [
+   {
+    "h": "Un mur, lu comme un seul meuble",
+    "p": "Trois bibliothèques ouvertes et éclairées reposent sur des bas à deux portes. Au centre, un élément plus bas avec trois tiroirs, surmonté d'un miroir encadré. Le plateau en chêne relie le tout, jusque dans l'angle."
+   },
+   {
+    "h": "Façades classiques, cotes réelles",
+    "p": "Les portes ont un cadre et un panneau bombé rapporté, les tiroirs un cadre fraisé. Chaque pièce a sa ligne, avec ses cotes, dans la liste de débit. Les fleurs, les lanternes et le sol en damier ne sont que du dessin : ils n'entrent jamais dans la liste."
+   },
+   {
+    "h": "Ce que voit la cliente, ce que reçoit l'atelier",
+    "p": "La cliente voit la pièce, lumière allumée et portes ouvertes. L'atelier reçoit, du même projet, 182 pièces de panneau cotées au dixième de millimètre. Entre les deux, personne ne redessine rien."
+   }
+  ],
+  "note": {
+   "h": "En phase de projet",
+   "p": "C'est un projet, pas une photo : le meuble n'est pas encore construit. Les images sont faites uniquement avec le mode Rendu de l'application."
+  },
+  "cta": "Votre prochain projet peut ressembler à ça",
+  "ctaBtn": "Ouvrir Ebanist",
+  "date": "26 décembre 2026"
+ },
+ "de": {
+  "title": "Ein klassisches Sideboard für Nancy: 4,66 m, 182 Teile",
+  "desc": "Drei beleuchtete Regale, eine Eichenplatte bis in die Ecke, Türen mit abgeplatteter Füllung. Regler ziehen, und dasselbe Möbel öffnet seine Türen.",
+  "kicker": "Projekt · Klassischer Stil",
+  "h": "Nancys <em>Sideboard.</em>",
+  "lead": "Nancy wollte eine klassische Wand in Elfenbein, mit Eiche und warmem Licht. Wir haben sie komplett in Ebanist gezeichnet, vom Kranzprofil bis zum letzten Boden.",
+  "alt": "Klassisches Sideboard in Elfenbein mit Regalen und Eichenplatte, gerendert in Ebanist",
+  "cap": "Beide Bilder kommen aus der App, aus demselben Projekt: Türen geschlossen und Türen offen.",
+  "pa": "Geschlossen",
+  "pb": "Offen",
+  "facts": [
+   [
+    "4,66 m",
+    "Wandlänge"
+   ],
+   [
+    "182",
+    "Plattenteile"
+   ],
+   [
+    "41,8 m²",
+    "Platte"
+   ]
+  ],
+  "shots": [
+   "Blick aus der Ecke: Die Eichenplatte läuft mit der Wand um",
+   "Türen mit Füllung, Schubladen mit Rahmen, runde Knöpfe"
+  ],
+  "sections": [
+   {
+    "h": "Eine Wand, gelesen wie ein Möbel",
+    "p": "Drei offene, beleuchtete Regale stehen auf zweitürigen Unterschränken. In der Mitte ein niedrigeres Element mit drei Schubladen, darüber ein gerahmter Spiegel. Die Eichenplatte verbindet alles, bis in die Ecke."
+   },
+   {
+    "h": "Klassische Fronten, echte Maße",
+    "p": "Die Türen haben einen Rahmen und eine aufgesetzte Füllung, die Schubladen einen gefrästen Rahmen. Jedes Teil hat seine eigene Zeile mit Maßen in der Zuschnittliste. Blumen, Laternen und Schachbrettboden sind nur Zeichnung: Sie kommen nie in die Liste."
+   },
+   {
+    "h": "Was die Kundin sieht, was die Werkstatt bekommt",
+    "p": "Die Kundin sieht den Raum, mit Licht und offenen Türen. Die Werkstatt bekommt aus demselben Projekt 182 Plattenteile mit Maßen auf den Zehntelmillimeter. Dazwischen zeichnet niemand etwas neu."
+   }
+  ],
+  "note": {
+   "h": "In der Entwurfsphase",
+   "p": "Das ist ein Entwurf, kein Foto: Das Möbel ist noch nicht gebaut. Die Bilder entstanden nur mit dem Render-Modus der App."
+  },
+  "cta": "So kann Ihr nächstes Projekt aussehen",
+  "ctaBtn": "Ebanist öffnen",
+  "date": "26. Dezember 2026"
+ },
+ "es": {
+  "title": "Un aparador clásico para Nancy: 4,66 m, 182 piezas",
+  "desc": "Tres librerías iluminadas, encimera de roble hasta la esquina, puertas con plafón. Arrastra el control y el mismo mueble abre sus puertas.",
+  "kicker": "Proyecto · Estilo clásico",
+  "h": "El aparador de <em>Nancy.</em>",
+  "lead": "Nancy quería una pared clásica, marfil, con roble y luz cálida. La dibujamos entera en Ebanist, de la cornisa al último estante.",
+  "alt": "Aparador clásico marfil con librerías y encimera de roble, renderizado en Ebanist",
+  "cap": "Las dos imágenes salen de la aplicación, del mismo proyecto: puertas cerradas y puertas abiertas.",
+  "pa": "Cerrado",
+  "pb": "Abierto",
+  "facts": [
+   [
+    "4,66 m",
+    "largo de pared"
+   ],
+   [
+    "182",
+    "piezas de tablero"
+   ],
+   [
+    "41,8 m²",
+    "de tablero"
+   ]
+  ],
+  "shots": [
+   "La vista desde la esquina: la encimera de roble gira con la pared",
+   "Puertas con plafón, cajones con marco, pomos redondos"
+  ],
+  "sections": [
+   {
+    "h": "Una pared, leída como un solo mueble",
+    "p": "Tres librerías abiertas, con luz, descansan sobre bajos de dos puertas. En el centro, un cuerpo más bajo con tres cajones y un espejo con marco encima. La encimera de roble lo une todo, hasta la esquina."
+   },
+   {
+    "h": "Frentes clásicos, medidas reales",
+    "p": "Las puertas llevan marco y plafón aplicado; los cajones, un marco fresado. Cada pieza tiene su fila, con sus medidas, en la lista de despiece. Las flores, los faroles y el suelo de damero son solo dibujo: nunca entran en la lista."
+   },
+   {
+    "h": "Lo que ve la clienta, lo que recibe el taller",
+    "p": "La clienta ve la habitación, con la luz encendida y las puertas abiertas. El taller recibe, del mismo proyecto, 182 piezas de tablero con medidas a la décima de milímetro. Por el camino nadie redibuja nada."
+   }
+  ],
+  "note": {
+   "h": "En fase de proyecto",
+   "p": "Esto es un proyecto, no una foto: el mueble aún no está construido. Las imágenes están hechas solo con el modo Render de la aplicación."
+  },
+  "cta": "Tu próximo proyecto puede verse así",
+  "ctaBtn": "Abrir Ebanist",
+  "date": "26 de diciembre de 2026"
+ },
+ "pl": {
+  "title": "Klasyczny kredens dla Nancy: 4,66 m, 182 elementy",
+  "desc": "Trzy podświetlone regały, dębowy blat aż do narożnika, drzwi z płyciną. Przesuń suwak, a ten sam mebel otworzy drzwi.",
+  "kicker": "Projekt · Styl klasyczny",
+  "h": "Kredens <em>Nancy.</em>",
+  "lead": "Nancy chciała klasycznej ściany w kolorze kości słoniowej, z dębem i ciepłym światłem. Narysowaliśmy ją w całości w Ebanist, od gzymsu po ostatnią półkę.",
+  "alt": "Klasyczny kredens w kolorze kości słoniowej z regałami i dębowym blatem, render z Ebanist",
+  "cap": "Oba obrazy pochodzą z aplikacji, z tego samego projektu: drzwi zamknięte i drzwi otwarte.",
+  "pa": "Zamknięte",
+  "pb": "Otwarte",
+  "facts": [
+   [
+    "4,66 m",
+    "długość ściany"
+   ],
+   [
+    "182",
+    "elementy z płyty"
+   ],
+   [
+    "41,8 m²",
+    "płyty"
+   ]
+  ],
+  "shots": [
+   "Widok z narożnika: dębowy blat skręca razem ze ścianą",
+   "Drzwi z płyciną, szuflady z ramą, okrągłe gałki"
+  ],
+  "sections": [
+   {
+    "h": "Jedna ściana, czytana jak jeden mebel",
+    "p": "Trzy otwarte, podświetlone regały stoją na dwudrzwiowych szafkach. Pośrodku niższy korpus z trzema szufladami, a nad nim lustro w ramie. Dębowy blat łączy wszystko, aż do narożnika."
+   },
+   {
+    "h": "Klasyczne fronty, prawdziwe wymiary",
+    "p": "Drzwi mają ramę i nakładaną płycinę, a szuflady frezowaną ramę. Każdy element ma swój wiersz z wymiarami na liście cięcia. Kwiaty, latarnie i podłoga w szachownicę to tylko rysunek: nigdy nie trafiają na listę."
+   },
+   {
+    "h": "Co widzi klientka, co dostaje warsztat",
+    "p": "Klientka widzi pokój, z włączonym światłem i otwartymi drzwiami. Warsztat dostaje z tego samego projektu 182 elementy z płyty, z wymiarami do dziesiątej części milimetra. Po drodze nikt niczego nie przerysowuje."
+   }
+  ],
+  "note": {
+   "h": "Na etapie projektu",
+   "p": "To projekt, nie zdjęcie: mebel nie został jeszcze zbudowany. Obrazy powstały wyłącznie w trybie Render aplikacji."
+  },
+  "cta": "Twój następny projekt może tak wyglądać",
+  "ctaBtn": "Otwórz Ebanist",
+  "date": "26 grudnia 2026"
+ }
+}

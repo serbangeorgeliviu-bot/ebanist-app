@@ -1,11 +1,9 @@
 {
  "demo": "calma",
- "video": {
-  "default": {
-   "src": "/site/video/ebanist-montaj.mp4",
-   "poster": "/site/video/poster-montaj.webp"
-  }
- },
+ "pair": [
+  "/site/img/projects/calma-living-day",
+  "/site/img/projects/calma-living-evening"
+ ],
  "en": {
   "title": "Calma Materica: the render that can be built",
   "desc": "Open a TV wall in Ebanist: what you see in 3D is made of real panels, with a cut list. No account.",
@@ -29,7 +27,10 @@
     "h": "For client and maker",
     "p": "The client sees the room, the maker sees the parts, from the same project."
    }
-  ]
+  ],
+  "pa": "Day",
+  "pb": "Evening",
+  "alt": "What you see can be built"
  },
  "ro": {
   "title": "Calma Materica: randarea care se poate construi",
@@ -54,7 +55,10 @@
     "h": "Pentru client și meșter",
     "p": "Clientul vede camera, meșterul vede piesele, din același proiect."
    }
-  ]
+  ],
+  "pa": "Ziua",
+  "pb": "Seara",
+  "alt": "Ce vezi se poate construi"
  },
  "it": {
   "title": "Calma Materica: il render che si può costruire",
@@ -79,7 +83,10 @@
     "h": "Per cliente e falegname",
     "p": "Il cliente vede la stanza, il falegname vede i pezzi, dallo stesso progetto."
    }
-  ]
+  ],
+  "pa": "Giorno",
+  "pb": "Sera",
+  "alt": "Quello che vedi si può costruire"
  },
  "fr": {
   "title": "Calma Materica : le rendu qui se construit",
@@ -104,7 +111,10 @@
     "h": "Pour le client et l’artisan",
     "p": "Le client voit la pièce, l’artisan voit les pièces à couper, dans le même projet."
    }
-  ]
+  ],
+  "pa": "Jour",
+  "pb": "Soir",
+  "alt": "Ce que vous voyez peut être construit"
  },
  "de": {
   "title": "Calma Materica: das Rendering, das man bauen kann",
@@ -129,7 +139,10 @@
     "h": "Für Kunde und Schreiner",
     "p": "Der Kunde sieht den Raum, der Schreiner die Teile, aus demselben Projekt."
    }
-  ]
+  ],
+  "pa": "Tag",
+  "pb": "Abend",
+  "alt": "Was Sie sehen, lässt sich bauen"
  },
  "es": {
   "title": "Calma Materica: el render que se puede construir",
@@ -154,7 +167,10 @@
     "h": "Para cliente y carpintero",
     "p": "El cliente ve la habitación y el carpintero ve las piezas, desde el mismo proyecto."
    }
-  ]
+  ],
+  "pa": "Día",
+  "pb": "Noche",
+  "alt": "Lo que ves se puede construir"
  },
  "pl": {
   "title": "Calma Materica: wizualizacja, którą da się zbudować",
@@ -179,6 +195,9 @@
     "h": "Dla klienta i stolarza",
     "p": "Klient widzi pokój, stolarz widzi części, z tego samego projektu."
    }
-  ]
+  ],
+  "pa": "Dzień",
+  "pb": "Wieczór",
+  "alt": "To, co widzisz, da się zbudować"
  }
 }

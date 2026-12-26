@@ -376,7 +376,7 @@
  "blog.idx.metaTitle": "Blog Ebanist : nouveautés et cas réels de conception",
  "blog.idx.desc": "Nouveautés et versions d'Ebanist, l'application de conception de meubles pour les ébénistes.",
  "blog.idx.h": "Blog",
- "blog.idx.lead": "Nouveautés et versions de l'équipe qui construit Ebanist.",
+ "blog.idx.lead": "Projets, nouveautés et idées de l'équipe qui construit Ebanist.",
  "blog.idx.card.t": "Nouveautés d'Ebanist 4.57–4.64",
  "blog.idx.card.p": "Relevé qui contrôle sa fermeture, fiches de fabrication A3, assemblages du minifix au Domino, coulisses d'après les fiches du fabricant.",
  "blog.idx.read": "Lire l'article",
@@ -518,5 +518,14 @@
  "cut.note": "Les cotes sont finies. Chants, étiquettes, quincaillerie et tout le meuble viennent du projet dans Ebanist.",
  "cut.ctaH": "Partez du meuble, pas de la liste.",
  "cut.ctaP": "Dans Ebanist vous dessinez le meuble et la liste de débit, le plan de coupe, les étiquettes et la fiche de montage sortent seuls.",
- "cut.kept": "Chute"
+ "cut.kept": "Chute",
+ "nav.projects": "Projets",
+ "pj.kicker": "Derniers projets",
+ "pj.h": "Tout juste sortis <em>de la planche à dessin.</em>",
+ "pj.sub": "Des projets dessinés dans Ebanist, du mur à la dernière pièce. Faites glisser la poignée.",
+ "pj.read": "Voir le projet",
+ "pj.open3d": "Ouvrir en 3D",
+ "pj.drag": "Faites glisser pour comparer",
+ "nav.blog": "Blog",
+ "blog.idx.list": "Articles et nouveautés"
 }

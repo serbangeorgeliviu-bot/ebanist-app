@@ -49,9 +49,10 @@
       <span>EBANIST</span>
     </a>
     <nav class="nav" aria-label="Main">
+      <a href="#projects">{{nav.projects}}</a>
+      <a href="{{@blogIdx}}" data-goatcounter-click="nav-blog">{{nav.blog}}</a>
       <a href="#story">{{nav.how}}</a>
       <a href="#features">{{nav.features}}</a>
-      <a href="#output">{{nav.output}}</a>
       <a href="#pricing">{{nav.price}}</a>
       <a href="{{@helpIdx}}">{{help.nav}}</a>
     </nav>
@@ -95,6 +96,28 @@
       <div class="dims" id="heroDims" aria-hidden="true"></div>
       <figcaption class="drag mono">{{hero.drag}}</figcaption>
     </figure>
+  </div>
+</section>
+
+<!-- ======================= 1b · ULTIMELE PROIECTE (D-296) ======================= -->
+<section class="sec pj-sec" id="projects">
+  <div class="wrap">
+    <p class="kicker mono rv">{{pj.kicker}}</p>
+    <h2 class="h2 split">{{pj.h}}</h2>
+    <p class="sub rv">{{pj.sub}}</p>
+    {{@projects}}
+  </div>
+</section>
+
+<!-- ======================= 1c · DIN BLOG ======================= -->
+<section class="sec btease-sec" id="blog">
+  <div class="wrap">
+    <p class="kicker mono rv">{{bt.kicker}}</p>
+    <h2 class="h2 split">{{bt.h}}</h2>
+    <div class="btease">
+      {{@blogteaser}}
+    </div>
+    <p class="btease-all rv"><a class="btn btn-line" href="{{@blogIdx}}" data-goatcounter-click="teaser-all">{{bt.all}} <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
@@ -304,18 +327,6 @@
   </div>
 </section>
 
-<!-- ======================= 6b · DIN BLOG ======================= -->
-<section class="sec btease-sec" id="blog">
-  <div class="wrap">
-    <p class="kicker mono rv">{{bt.kicker}}</p>
-    <h2 class="h2 split">{{bt.h}}</h2>
-    <div class="btease">
-      {{@blogteaser}}
-    </div>
-    <p class="btease-all rv"><a class="btn btn-line" href="{{@blogIdx}}" data-goatcounter-click="teaser-all">{{bt.all}} <span aria-hidden="true">→</span></a></p>
-  </div>
-</section>
-
 <!-- ======================= 6b2 · VIDEO ======================= -->
 <section class="sec vstrip-sec" id="video">
   <div class="wrap">
@@ -474,6 +485,7 @@
 <script src="/app/config/billing.js"></script>
 <script>window.EB={{@runtime}};</script>
 <script src="/site/js/main.js?v={{@ver}}" defer></script>
+<script src="/site/js/compare.js?v={{@ver}}" defer></script>
 <script src="/site/js/sheets.js?v={{@ver}}" defer></script>
 </body>
 </html>

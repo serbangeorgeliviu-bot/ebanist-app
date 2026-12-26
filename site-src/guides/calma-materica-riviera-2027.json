@@ -1,0 +1,393 @@
+{
+ "date": "2026-12-26",
+ "langs": [
+  "en",
+  "ro",
+  "it",
+  "fr",
+  "de",
+  "es",
+  "pl"
+ ],
+ "rank": 1,
+ "project": true,
+ "cover": "/site/img/projects/calma-kitchen-evening-1600",
+ "coverW": 1600,
+ "coverH": 900,
+ "pair": [
+  "/site/img/projects/calma-kitchen-day",
+  "/site/img/projects/calma-kitchen-evening"
+ ],
+ "shots": [
+  "/site/img/projects/calma-dining-1200",
+  "/site/img/projects/calma-office-1200",
+  "/site/img/projects/calma-laundry-1200",
+  "/site/img/projects/calma-hall-1200"
+ ],
+ "og": "project-calma.jpg",
+ "demo": "calma",
+ "en": {
+  "title": "Calma Materica: six rooms, 771 real parts",
+  "desc": "Kitchen, living room, dining room, office, hall and laundry in walnut, travertine and warm sand. Drag from day to evening, then open the rooms yourself.",
+  "kicker": "Project · Riviera 2027",
+  "h": "Calma <em>Materica.</em>",
+  "lead": "A Riviera house drawn room by room in Ebanist. The idea is simple: what the render shows is exactly what gets built.",
+  "alt": "Calma Materica kitchen with a travertine island, rendered in Ebanist",
+  "cap": "The same kitchen, the same project: daylight and evening.",
+  "pa": "Day",
+  "pb": "Evening",
+  "facts": [
+   [
+    "6",
+    "rooms you can open"
+   ],
+   [
+    "771",
+    "board parts"
+   ],
+   [
+    "84",
+    "modules"
+   ]
+  ],
+  "shots": [
+   "Dining room: lit glass cabinets and a wine rack",
+   "Office: lit bookcase, corner desk and daybed",
+   "Laundry: washer, dryer and folding worktop",
+   "Hall: bench, mirror and coat cabinet"
+  ],
+  "sections": [
+   {
+    "h": "One palette, six rooms",
+    "p": "Walnut, travertine, sand tones and warm light repeat from the hall to the office. The fluted fronts and the lit shelves tie the rooms together without making them identical."
+   },
+   {
+    "h": "Behind the render there are parts",
+    "p": "The kitchen alone has 185 board parts. Each one has a row in the cut list, a place on the cutting plan and a drawing. If you change a unit, the image and the list change together."
+   },
+   {
+    "h": "Open it, turn it, check it",
+    "p": "The six rooms are in the demo projects. You open them in the browser, without an account: turn the room, open the drawers, look at the parts list."
+   }
+  ],
+  "note": {
+   "h": "A demonstration house",
+   "p": "Calma Materica is a series designed in the app, not a house already built. New rooms are added as the episodes come out."
+  },
+  "cta": "See the rooms from the inside",
+  "ctaBtn": "Open Ebanist",
+  "date": "26 December 2026"
+ },
+ "ro": {
+  "title": "Calma Materica: șase camere, 771 de piese reale",
+  "desc": "Bucătărie, living, sufragerie, birou, hol și spălătorie în nuc, travertin și nisip cald. Treci de la zi la seară cu glisorul, apoi deschizi camerele chiar tu.",
+  "kicker": "Proiect · Riviera 2027",
+  "h": "Calma <em>Materica.</em>",
+  "lead": "O casă de pe Riviera, desenată cameră cu cameră în Ebanist. Ideea e simplă: ce arată randarea e exact ce se construiește.",
+  "alt": "Bucătăria Calma Materica cu insulă de travertin, randată în Ebanist",
+  "cap": "Aceeași bucătărie, același proiect: ziua și seara.",
+  "pa": "Ziua",
+  "pb": "Seara",
+  "facts": [
+   [
+    "6",
+    "camere de deschis"
+   ],
+   [
+    "771",
+    "piese de placă"
+   ],
+   [
+    "84",
+    "corpuri"
+   ]
+  ],
+  "shots": [
+   "Sufrageria: vitrine luminate și rastel de vin",
+   "Biroul: bibliotecă luminată, birou în colț și banchetă",
+   "Spălătoria: mașină de spălat, uscător și blat de împăturit",
+   "Holul: banchetă, oglindă și dulap de haine"
+  ],
+  "sections": [
+   {
+    "h": "O paletă, șase camere",
+    "p": "Nucul, travertinul, tonurile de nisip și lumina caldă se repetă din hol până în birou. Fronturile riflate și rafturile luminate leagă camerele fără să le facă identice."
+   },
+   {
+    "h": "În spatele randării sunt piese",
+    "p": "Numai bucătăria are 185 de piese de placă. Fiecare are un rând în lista de debitare, un loc pe planul de tăiere și un desen. Schimbi un corp, iar imaginea și lista se schimbă împreună."
+   },
+   {
+    "h": "Deschide, rotește, verifică",
+    "p": "Cele șase camere sunt în proiectele demo. Le deschizi în browser, fără cont: rotești camera, deschizi sertarele, te uiți pe lista de piese."
+   }
+  ],
+  "note": {
+   "h": "O casă demonstrativă",
+   "p": "Calma Materica e o serie proiectată în aplicație, nu o casă deja construită. Camerele noi se adaugă pe măsură ce apar episoadele."
+  },
+  "cta": "Vezi camerele din interior",
+  "ctaBtn": "Deschide Ebanist",
+  "date": "26 decembrie 2026"
+ },
+ "it": {
+  "title": "Calma Materica: sei stanze, 771 pezzi reali",
+  "desc": "Cucina, soggiorno, sala da pranzo, studio, ingresso e lavanderia in noce, travertino e sabbia calda. Passa dal giorno alla sera con il cursore, poi apri tu le stanze.",
+  "kicker": "Progetto · Riviera 2027",
+  "h": "Calma <em>Materica.</em>",
+  "lead": "Una casa in Riviera disegnata stanza per stanza in Ebanist. L'idea è semplice: quello che mostra il render è esattamente quello che si costruisce.",
+  "alt": "Cucina Calma Materica con isola in travertino, renderizzata in Ebanist",
+  "cap": "La stessa cucina, lo stesso progetto: di giorno e di sera.",
+  "pa": "Giorno",
+  "pb": "Sera",
+  "facts": [
+   [
+    "6",
+    "stanze da aprire"
+   ],
+   [
+    "771",
+    "pezzi di pannello"
+   ],
+   [
+    "84",
+    "moduli"
+   ]
+  ],
+  "shots": [
+   "Sala da pranzo: vetrine illuminate e portabottiglie",
+   "Studio: libreria illuminata, scrivania ad angolo e daybed",
+   "Lavanderia: lavatrice, asciugatrice e piano per piegare",
+   "Ingresso: panca, specchio e armadio guardaroba"
+  ],
+  "sections": [
+   {
+    "h": "Una palette, sei stanze",
+    "p": "Noce, travertino, toni sabbia e luce calda si ripetono dall'ingresso allo studio. I frontali cannettati e i ripiani illuminati legano le stanze senza renderle uguali."
+   },
+   {
+    "h": "Dietro il render ci sono pezzi",
+    "p": "Solo la cucina ha 185 pezzi di pannello. Ognuno ha una riga nella distinta, un posto nel piano di taglio e un disegno. Se cambi un modulo, immagine e distinta cambiano insieme."
+   },
+   {
+    "h": "Apri, gira, controlla",
+    "p": "Le sei stanze sono nei progetti demo. Si aprono nel browser, senza account: giri la stanza, apri i cassetti, guardi la distinta."
+   }
+  ],
+  "note": {
+   "h": "Una casa dimostrativa",
+   "p": "Calma Materica è una serie progettata nell'app, non una casa già costruita. Le nuove stanze si aggiungono man mano che escono gli episodi."
+  },
+  "cta": "Guarda le stanze dall'interno",
+  "ctaBtn": "Apri Ebanist",
+  "date": "26 dicembre 2026"
+ },
+ "fr": {
+  "title": "Calma Materica : six pièces, 771 éléments réels",
+  "desc": "Cuisine, salon, salle à manger, bureau, entrée et buanderie en noyer, travertin et sable chaud. Passez du jour au soir avec le curseur, puis ouvrez les pièces vous-même.",
+  "kicker": "Projet · Riviera 2027",
+  "h": "Calma <em>Materica.</em>",
+  "lead": "Une maison sur la Riviera, dessinée pièce par pièce dans Ebanist. L'idée est simple : ce que montre le rendu est exactement ce qui se construit.",
+  "alt": "Cuisine Calma Materica avec îlot en travertin, rendue dans Ebanist",
+  "cap": "La même cuisine, le même projet : le jour et le soir.",
+  "pa": "Jour",
+  "pb": "Soir",
+  "facts": [
+   [
+    "6",
+    "pièces à ouvrir"
+   ],
+   [
+    "771",
+    "éléments de panneau"
+   ],
+   [
+    "84",
+    "modules"
+   ]
+  ],
+  "shots": [
+   "Salle à manger : vitrines éclairées et casier à vin",
+   "Bureau : bibliothèque éclairée, bureau d'angle et banquette",
+   "Buanderie : lave-linge, sèche-linge et plan de pliage",
+   "Entrée : banc, miroir et penderie"
+  ],
+  "sections": [
+   {
+    "h": "Une palette, six pièces",
+    "p": "Le noyer, le travertin, les tons sable et la lumière chaude se répètent de l'entrée au bureau. Les façades cannelées et les étagères éclairées relient les pièces sans les rendre identiques."
+   },
+   {
+    "h": "Derrière le rendu, il y a des pièces à débiter",
+    "p": "La cuisine compte à elle seule 185 éléments de panneau. Chacun a sa ligne dans la liste de débit, sa place sur le plan de coupe et son dessin. Si vous changez un module, l'image et la liste changent ensemble."
+   },
+   {
+    "h": "Ouvrez, tournez, vérifiez",
+    "p": "Les six pièces se trouvent dans les projets démo. Elles s'ouvrent dans le navigateur, sans compte : tournez la pièce, ouvrez les tiroirs, regardez la liste."
+   }
+  ],
+  "note": {
+   "h": "Une maison de démonstration",
+   "p": "Calma Materica est une série conçue dans l'application, pas une maison déjà construite. De nouvelles pièces s'ajoutent au fil des épisodes."
+  },
+  "cta": "Voir les pièces de l'intérieur",
+  "ctaBtn": "Ouvrir Ebanist",
+  "date": "26 décembre 2026"
+ },
+ "de": {
+  "title": "Calma Materica: sechs Räume, 771 echte Teile",
+  "desc": "Küche, Wohnzimmer, Esszimmer, Büro, Diele und Waschküche in Nussbaum, Travertin und warmem Sand. Mit dem Regler vom Tag zum Abend, dann öffnen Sie die Räume selbst.",
+  "kicker": "Projekt · Riviera 2027",
+  "h": "Calma <em>Materica.</em>",
+  "lead": "Ein Haus an der Riviera, Raum für Raum in Ebanist gezeichnet. Die Idee ist einfach: Was das Rendering zeigt, ist genau das, was gebaut wird.",
+  "alt": "Küche Calma Materica mit Travertin-Insel, gerendert in Ebanist",
+  "cap": "Dieselbe Küche, dasselbe Projekt: am Tag und am Abend.",
+  "pa": "Tag",
+  "pb": "Abend",
+  "facts": [
+   [
+    "6",
+    "Räume zum Öffnen"
+   ],
+   [
+    "771",
+    "Plattenteile"
+   ],
+   [
+    "84",
+    "Module"
+   ]
+  ],
+  "shots": [
+   "Esszimmer: beleuchtete Vitrinen und Weinregal",
+   "Büro: beleuchtete Bibliothek, Eckschreibtisch und Daybed",
+   "Waschküche: Waschmaschine, Trockner und Falttisch",
+   "Diele: Bank, Spiegel und Garderobenschrank"
+  ],
+  "sections": [
+   {
+    "h": "Eine Palette, sechs Räume",
+    "p": "Nussbaum, Travertin, Sandtöne und warmes Licht wiederholen sich von der Diele bis ins Büro. Geriffelte Fronten und beleuchtete Böden verbinden die Räume, ohne sie gleich zu machen."
+   },
+   {
+    "h": "Hinter dem Rendering stehen Teile",
+    "p": "Allein die Küche hat 185 Plattenteile. Jedes hat eine Zeile in der Zuschnittliste, einen Platz im Schnittplan und eine Zeichnung. Ändern Sie ein Modul, ändern sich Bild und Liste gemeinsam."
+   },
+   {
+    "h": "Öffnen, drehen, prüfen",
+    "p": "Die sechs Räume liegen in den Demoprojekten. Sie öffnen sie im Browser, ohne Konto: Raum drehen, Schubladen öffnen, Zuschnittliste ansehen."
+   }
+  ],
+  "note": {
+   "h": "Ein Demonstrationshaus",
+   "p": "Calma Materica ist eine in der App entworfene Serie, kein bereits gebautes Haus. Neue Räume kommen mit den Episoden dazu."
+  },
+  "cta": "Sehen Sie sich die Räume von innen an",
+  "ctaBtn": "Ebanist öffnen",
+  "date": "26. Dezember 2026"
+ },
+ "es": {
+  "title": "Calma Materica: seis estancias, 771 piezas reales",
+  "desc": "Cocina, salón, comedor, despacho, recibidor y lavandería en nogal, travertino y arena cálida. Pasa del día a la noche con el control y luego abre tú las estancias.",
+  "kicker": "Proyecto · Riviera 2027",
+  "h": "Calma <em>Materica.</em>",
+  "lead": "Una casa en la Riviera dibujada estancia por estancia en Ebanist. La idea es sencilla: lo que muestra el render es exactamente lo que se construye.",
+  "alt": "Cocina Calma Materica con isla de travertino, renderizada en Ebanist",
+  "cap": "La misma cocina, el mismo proyecto: de día y de noche.",
+  "pa": "Día",
+  "pb": "Noche",
+  "facts": [
+   [
+    "6",
+    "estancias para abrir"
+   ],
+   [
+    "771",
+    "piezas de tablero"
+   ],
+   [
+    "84",
+    "módulos"
+   ]
+  ],
+  "shots": [
+   "Comedor: vitrinas iluminadas y botellero",
+   "Despacho: librería iluminada, escritorio en esquina y diván",
+   "Lavandería: lavadora, secadora y encimera para doblar",
+   "Recibidor: banco, espejo y armario ropero"
+  ],
+  "sections": [
+   {
+    "h": "Una paleta, seis estancias",
+    "p": "El nogal, el travertino, los tonos arena y la luz cálida se repiten del recibidor al despacho. Los frentes acanalados y los estantes iluminados unen las estancias sin hacerlas idénticas."
+   },
+   {
+    "h": "Detrás del render hay piezas",
+    "p": "Solo la cocina tiene 185 piezas de tablero. Cada una tiene una fila en la lista de despiece, un sitio en el plano de corte y un dibujo. Si cambias un módulo, la imagen y la lista cambian juntas."
+   },
+   {
+    "h": "Abre, gira, comprueba",
+    "p": "Las seis estancias están en los proyectos demo. Se abren en el navegador, sin cuenta: gira la estancia, abre los cajones, mira la lista de piezas."
+   }
+  ],
+  "note": {
+   "h": "Una casa de demostración",
+   "p": "Calma Materica es una serie diseñada en la aplicación, no una casa ya construida. Se añaden estancias nuevas a medida que salen los episodios."
+  },
+  "cta": "Mira las estancias por dentro",
+  "ctaBtn": "Abrir Ebanist",
+  "date": "26 de diciembre de 2026"
+ },
+ "pl": {
+  "title": "Calma Materica: sześć pomieszczeń, 771 prawdziwych elementów",
+  "desc": "Kuchnia, salon, jadalnia, gabinet, hol i pralnia w orzechu, trawertynie i ciepłym piasku. Suwakiem przechodzisz od dnia do wieczoru, a potem sam otwierasz pomieszczenia.",
+  "kicker": "Projekt · Riviera 2027",
+  "h": "Calma <em>Materica.</em>",
+  "lead": "Dom na Riwierze narysowany w Ebanist pomieszczenie po pomieszczeniu. Idea jest prosta: to, co pokazuje render, jest dokładnie tym, co się buduje.",
+  "alt": "Kuchnia Calma Materica z wyspą z trawertynu, render z Ebanist",
+  "cap": "Ta sama kuchnia, ten sam projekt: w dzień i wieczorem.",
+  "pa": "Dzień",
+  "pb": "Wieczór",
+  "facts": [
+   [
+    "6",
+    "pomieszczeń do otwarcia"
+   ],
+   [
+    "771",
+    "elementów z płyty"
+   ],
+   [
+    "84",
+    "moduły"
+   ]
+  ],
+  "shots": [
+   "Jadalnia: podświetlone witryny i stojak na wino",
+   "Gabinet: podświetlona biblioteka, biurko narożne i leżanka",
+   "Pralnia: pralka, suszarka i blat do składania",
+   "Hol: ławka, lustro i szafa na płaszcze"
+  ],
+  "sections": [
+   {
+    "h": "Jedna paleta, sześć pomieszczeń",
+    "p": "Orzech, trawertyn, odcienie piasku i ciepłe światło powtarzają się od holu po gabinet. Ryflowane fronty i podświetlone półki łączą pomieszczenia, ale nie czynią ich identycznymi."
+   },
+   {
+    "h": "Za renderem stoją elementy",
+    "p": "Sama kuchnia ma 185 elementów z płyty. Każdy ma wiersz na liście cięcia, miejsce na planie cięcia i rysunek. Gdy zmieniasz moduł, obraz i lista zmieniają się razem."
+   },
+   {
+    "h": "Otwórz, obróć, sprawdź",
+    "p": "Sześć pomieszczeń znajdziesz w projektach demo. Otwierasz je w przeglądarce, bez konta: obracasz pokój, otwierasz szuflady, przeglądasz listę elementów."
+   }
+  ],
+  "note": {
+   "h": "Dom pokazowy",
+   "p": "Calma Materica to seria zaprojektowana w aplikacji, a nie zbudowany już dom. Nowe pomieszczenia dochodzą wraz z kolejnymi odcinkami."
+  },
+  "cta": "Zobacz pomieszczenia od środka",
+  "ctaBtn": "Otwórz Ebanist",
+  "date": "26 grudnia 2026"
+ }
+}
