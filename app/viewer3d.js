@@ -1020,6 +1020,8 @@ function keyOf(b, cfg) {
   if (rl0 === "tv") return "__tv";   // D-265: televizor pe perete (decor): sticlă neagră lucioasă
   if (rl0 === "camino") return "__bronze";   // D-265: căptușeala nișei și arzătorul șemineului: bronz
   if (rl0 === "fiamma") return "__flame";   // D-265: flacăra (schematic): emisivă
+  if (rl0 === "doga_bar") { if (b.matId) return b.matId; return "gen_noce_scuro_18"; }   // D-301: doagele rastelului de vin (lemn)
+  if (rl0 === "ledstrip") return "__ledon";   // D-301: banda LED interioară a vitrinei
   if (rl0 === "lino") return "__fabric";   // D-291: rufe împăturite în sertar (numai desen)
   if (rl0 === "quaderno") return "__anthracite";   // D-292: caiete și stilouri în sertarul biroului (numai desen)
   if (rl0 === "penna") return "__tv";
@@ -2332,7 +2334,7 @@ function luxFlutes(P, on) {
     const wantF = !!(fp && !fp.flat && (fp.on || luxOn));
     const isDrw = !!(b && b.kind === "f" && rl === "cassetto_frontale" && fp && fp.drw && fp.on);
     const isBack = !!(b && b.flb && rl === "schienale");   /* D-264: spate rigat — canale verticale pe fața dinspre interior */
-    const okF = b && base && (gl || (wantF && ((b.kind === "f" && rl === "frontale" && (b.sub === "door" || b.sub === "fixfront" || !b.sub)) || isDrw))) && isRectPC(b.pc) && !b.vp && !b.prism3 && (b.x1 - b.x0) > 120 && (b.y1 - b.y0) > (isDrw ? 100 : 200) && (b.z1 - b.z0) < 40;
+    const okF = b && base && (gl || (wantF && ((b.kind === "f" && rl === "frontale" && (b.sub === "door" || b.sub === "fixfront" || !b.sub)) || (b.kind === "f" && rl === "blat" && wantF) || isDrw))) && isRectPC(b.pc) && !b.vp && !b.prism3 && (b.x1 - b.x0) > 120 && (b.y1 - b.y0) > (isDrw ? 100 : 200) && (b.z1 - b.z0) < 40;
     const okB = isBack && base && isRectPC(b.pc) && !b.vp && !b.prism3 && (b.x1 - b.x0) > 120 && (b.y1 - b.y0) > 200;
     const ok = okF || okB, pp = okB ? b.flb : fp;
     P.lux = new THREE.Group(); P.lux.userData.fkey = fkey; P.lux.userData.luxOk = !!ok; P.lux.userData.glass = gl;
@@ -2367,7 +2369,7 @@ function luxShelfLed(P, on) {
   if (!on) { if (P.luxLed) P.luxLed.visible = false; return; }
   if (!P.luxLed) {
     const b = P.boxes && P.boxes[0];
-    const open = b && (b.role || b.rmRole) === "ripiano" && isRectPC(b.pc) && !b.vp && !b.prism3 && (b.x1 - b.x0) > 150 && luxOpenBody(b);
+    const open = b && ((b.role || b.rmRole) === "ripiano" || ((b.role || b.rmRole) === "blat" && (b.rmLs || (R.cfg && R.cfg.ledShelves)))) && isRectPC(b.pc) && !b.vp && !b.prism3 && (b.x1 - b.x0) > 150 && luxOpenBody(b);
     P.luxLed = new THREE.Group(); P.luxLed.userData.ok = !!open;
     if (open) {
       const w = b.x1 - b.x0 - 20, cx = (b.x0 + b.x1) / 2, zf = b.z1;

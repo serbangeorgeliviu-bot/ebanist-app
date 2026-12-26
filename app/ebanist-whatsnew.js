@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.206.0", date: "2026-12-26", t: {
+      en: { title: "Bar and wine room details", items: ["Three new decor objects: standing wine bottles, spirit bottles and a bar stool with dark legs.", "In the 3D room, doors with an aluminium profile now keep their black or bronze frame instead of taking the wood colour."] },
+      ro: { title: "Detalii de bar și cramă", items: ["Trei obiecte de decor noi: sticle de vin în picioare, sticle de băuturi și un scaun de bar cu picioare închise la culoare.", "În camera 3D, ușile din profil de aluminiu își păstrează rama neagră sau bronz, nu mai iau culoarea lemnului."] },
+      it: { title: "Dettagli per bar e cantina", items: ["Tre nuovi oggetti d'arredo: bottiglie di vino in piedi, bottiglie di liquore e uno sgabello da bar con gambe scure.", "Nella stanza 3D le ante con profilo in alluminio mantengono il telaio nero o bronzo invece di prendere il colore del legno."] },
+      fr: { title: "Détails pour bar et cave", items: ["Trois nouveaux objets de décor : bouteilles de vin debout, bouteilles de spiritueux et un tabouret de bar à pieds foncés.", "Dans la pièce 3D, les portes à profil aluminium gardent leur cadre noir ou bronze au lieu de prendre la couleur du bois."] },
+      de: { title: "Details für Bar und Weinraum", items: ["Drei neue Dekorobjekte: stehende Weinflaschen, Spirituosenflaschen und ein Barhocker mit dunklen Beinen.", "Im 3D-Raum behalten Türen mit Aluminiumprofil ihren schwarzen oder bronzefarbenen Rahmen, statt die Holzfarbe anzunehmen."] },
+      pl: { title: "Detale do baru i winiarni", items: ["Trzy nowe elementy dekoracji: stojące butelki wina, butelki alkoholi i hoker z ciemnymi nogami.", "W pokoju 3D drzwi z profilu aluminiowego zachowują czarną lub brązową ramę zamiast koloru drewna."] },
+      es: { title: "Detalles para bar y bodega", items: ["Tres objetos de decoración nuevos: botellas de vino de pie, botellas de licor y un taburete de bar de patas oscuras.", "En la habitación 3D las puertas de perfil de aluminio conservan su marco negro o bronce en lugar de tomar el color de la madera."] }
+    } },
     { v: "5.205.0", date: "2026-12-26", t: {
       en: { title: "My cabinets", items: ["Set up a cabinet once and reuse it: “Save cabinet” in Design, or the bookmark next to a cabinet in Parts. It keeps its materials and hardware.", "“My cabinets” in Design lists them all. Add one straight to the project, with the same checks as a new cabinet, or open, rename or delete it.", "You can save them to a file and add them on another device. The types you had already saved are there too."] },
       ro: { title: "Corpurile mele", items: ["Reglezi un corp o dată și îl refolosești: „Salvează corpul” în Proiectează sau semnul de carte de lângă un corp din Piese. Își păstrează materialele și feroneria.", "În Proiectează, „Corpurile mele” le arată pe toate. Pui unul direct în proiect, cu aceleași verificări ca la un corp nou, sau îl deschizi, îl redenumești ori îl ștergi.", "Le poți salva într-un fișier și adăuga pe alt aparat. Tipurile salvate până acum sunt tot acolo."] },

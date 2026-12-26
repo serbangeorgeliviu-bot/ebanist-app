@@ -1,0 +1,140 @@
+{
+ "id": "EP07",
+ "tag": "ep07",
+ "out": "EP07",
+ "teaser": "Next: upstairs →",
+ "xf": 0.5,
+ "scenesFile": "ep07.scenes.json",
+ "music": {
+  "bpm": 120,
+  "rise": 2,
+  "drop": 5.5,
+  "fills": [
+   13,
+   24
+  ],
+  "seed": 7
+ },
+ "segments": [
+  {
+   "k": "ai",
+   "src": "ep07-src/EP07_Veo_C.mp4",
+   "ss": 0,
+   "d": 2,
+   "spd": 1.5,
+   "text": "A bar in travertine and walnut.",
+   "zoom": [
+    1,
+    1.05
+   ],
+   "pan": [
+    380,
+    420
+   ],
+   "cw9": 1500
+  },
+  {
+   "k": "app",
+   "scene": "x_room",
+   "d": 3.5,
+   "text": "One model. 32 units."
+  },
+  {
+   "k": "ai",
+   "src": "ep07-src/EP07_Veo_C.mp4",
+   "ss": 14,
+   "d": 2.5,
+   "spd": 1.5,
+   "text": "Wine cabinets, lit from inside.",
+   "zoom": [
+    1,
+    1.04
+   ],
+   "pan": [
+    200,
+    300
+   ],
+   "cw9": 1300
+  },
+  {
+   "k": "app",
+   "scene": "x_explode",
+   "d": 3.5,
+   "text": "Explode it. Number every part."
+  },
+  {
+   "k": "ai",
+   "src": "ep07-src/EP07_Veo_C.mp4",
+   "ss": 20.5,
+   "d": 3,
+   "spd": 1.5,
+   "text": "Nine drawers on the service side.",
+   "zoom": [
+    1,
+    1.04
+   ],
+   "pan": [
+    300,
+    380
+   ],
+   "cw9": 1400
+  },
+  {
+   "k": "app",
+   "scene": "x_xray",
+   "d": 3.5,
+   "text": "See through it. Open it."
+  },
+  {
+   "k": "ai",
+   "src": "ep07-src/EP07_Veo_C.mp4",
+   "ss": 27,
+   "d": 2,
+   "spd": 1.3,
+   "text": "Bar tools, each in its place.",
+   "zoom": [
+    1,
+    1.04
+   ],
+   "pan": [
+    300,
+    360
+   ],
+   "cw9": 1400
+  },
+  {
+   "k": "app",
+   "scene": "x_sheet",
+   "d": 3.5,
+   "text": "The assembly sheet, generated"
+  },
+  {
+   "k": "app",
+   "scene": "x_holes",
+   "d": 2.5,
+   "text": "Every hole mapped"
+  },
+  {
+   "k": "app",
+   "scene": "x_cutlist",
+   "d": 2,
+   "text": "152 panel pieces, listed."
+  },
+  {
+   "k": "app",
+   "scene": "x_nest",
+   "d": 3,
+   "text": "Cutting plan on every board"
+  },
+  {
+   "k": "app",
+   "scene": "x_compare",
+   "d": 3.5,
+   "text": "Render. 3D. Cut list."
+  },
+  {
+   "k": "end",
+   "d": 4.5
+  }
+ ]
+}

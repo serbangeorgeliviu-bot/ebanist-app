@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.206.0 — 26 decembrie 2026
+
+**Barul și crama «Calma Materica» din episodul 7 (D-301).** Camera barului din colecția demo e refăcută după clipuri: două vitrine de vin cu uși din profil negru și sticlă, rastel din doage, nișă de travertin cu polițe luminate, blat cu chiuvetă și insulă cu «cascadă», 9 sertare și panouri rigate (camera apare în aplicație când se publică episodul). Pentru asta, opțiuni noi pe corp, toate opționale și cu cote estimate: rastel din doage (`slatAt`, `slatPitch`), LED pe fețele interioare (`ledInner`), sertar de bar cu organizator (`drwInsert: "bar"`), pe blatul folosit ca panou nume de rând, rigaturi și LED dedesubt. Deocamdată nu au câmpuri în «Proiectează». Se văd în aplicație: trei obiecte de decor noi (sticle de vin, sticle de băuturi, scaun de bar cu picioare închise), iar în camera 3D ușile din profil de aluminiu își păstrează rama. Corpurile fără aceste opțiuni au distinta de dinainte.
+
 ## 5.205.0 — 26 decembrie 2026
 
 **Corpurile mele (D-300).** Un corp reglat o dată se pune în orice proiect. Se salvează din «Proiectează» («Salvează corpul», fostul «Tip nou») sau din «Piese», cu semnul de carte de lângă numele corpului. «Corpurile mele» le arată pe toate, cu mărimea și materialul: «Pune în proiect» (cu nume liber și aceleași verificări ca «Generează lista»), «Deschide în Proiectează», «Redenumește», «Șterge». Corpul își poartă materialele și articolele de feronerie proprii: dacă le-ai șters, revin; dacă materialul nu se mai găsește deloc, aplicația o spune și nu pune altul în loc. Biblioteca se salvează într-un fișier și se adaugă pe alt aparat; la adăugare nimic nu se rescrie. Tipurile proprii salvate până acum sunt aici, neschimbate. În banda de tipuri, ultimele patru corpuri salvate stau acum primele, nu după tipurile aplicației. Reparat: după ce alegeai un tip salvat, o schimbare de feronerie în Constructor putea modifica și tipul salvat. Pe telefon, în «Piese», numele corpului se citește întreg.

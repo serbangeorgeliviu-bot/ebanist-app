@@ -107,7 +107,7 @@ function mirrorFrame(cfg, boxes, doorRows) {
    Cutiile primesc grupul sertarului, deci ies odată cu el; rândul e accesoriu (se cumpără), cu cotele interiorului. Cote `est`. */
 var ORG = { h: 140, th: 4, mill: { d: 52, h: 130 }, est: true };
 function drawerInsert(cfg, boxes) {
-  if (!cfg || (cfg.drwInsert !== "organizer" && cfg.drwInsert !== "linen" && cfg.drwInsert !== "desk")) return null;
+  if (!cfg || (cfg.drwInsert !== "organizer" && cfg.drwInsert !== "linen" && cfg.drwInsert !== "desk" && cfg.drwInsert !== "bar")) return null;
   var fr = (boxes || []).filter(function (b) { return b.role === "cassetto_frontale" && b.grp; });
   if (!fr.length) return { row: null, boxes: [], warn: "nodrawer" };
   fr.sort(function (a, b) { return (b.y0 - a.y0) || (b.x0 - a.x0); });
@@ -132,6 +132,24 @@ function drawerInsert(cfg, boxes) {
       });
     });
     return { row: null, boxes: out, grp: grp, warn: null };
+  }
+  /* D-301: sertarul de bar din clipul EP07 — grilă de despărțitoare din lemn (rând-accesoriu) cu unelte de bar (numai desen: nu se cumpără odată cu mobila). Cote `est`. */
+  if (cfg.drwInsert === "bar") {
+    var e2 = 8, hh = Math.min(45, y1 - y0), xs = [0, 0.3, 0.55, 0.77, 1].map(function (k) { return x0 + k * (W - e2); }), zm = z0 + D0 * 0.45;
+    var f1 = out.length;
+    xs.forEach(function (x) { put(x, x + e2, y0, y0 + hh, z0, z1, "penar"); });
+    [z0, zm, z1 - e2].forEach(function (z) { put(x0, x1, y0, y0 + hh - 1, z, z + e2, "penar"); });
+    for (var q2 = f1; q2 < out.length; q2++) out[q2].matId = cfg.matFront || null;
+    var at = function (i, a) { return xs[i] + e2 + a * (xs[i + 1] - xs[i] - e2); }, zf = function (a) { return z0 + e2 + a * (D0 - 2 * e2); };
+    var bar = function (i, a, b, c, d, h, role) { put(at(i, a), at(i, b), y0 + 1, y0 + 1 + h, zf(c), zf(d), role); };
+    bar(0, 0.3, 0.7, 0.55, 0.92, 22, "utensile"); bar(0, 0.2, 0.8, 0.68, 0.74, 30, "utensile"); bar(0, 0.42, 0.58, 0.45, 0.6, 14, "utensile");   /* tirbușon */
+    bar(1, 0.2, 0.34, 0.5, 0.94, 18, "penna"); bar(1, 0.55, 0.69, 0.5, 0.94, 18, "penna"); bar(1, 0.2, 0.69, 0.5, 0.56, 20, "penna");   /* clește de gheață */
+    bar(2, 0.3, 0.7, 0.55, 0.68, 36, "penna_oro"); bar(2, 0.4, 0.6, 0.68, 0.76, 24, "penna_oro"); bar(2, 0.3, 0.7, 0.76, 0.9, 36, "penna_oro");   /* jigger */
+    [[0.2, 0.8, 0.1, 0.16], [0.2, 0.8, 0.32, 0.38], [0.14, 0.24, 0.14, 0.34], [0.76, 0.86, 0.14, 0.34]].forEach(function (r) { bar(2, r[0], r[1], r[2], r[3], 14, "utensile"); });   /* sită */
+    bar(3, 0.2, 0.28, 0.45, 0.95, 8, "utensile"); bar(3, 0.14, 0.34, 0.4, 0.48, 8, "utensile"); bar(3, 0.45, 0.68, 0.48, 0.95, 30, "penar"); out[out.length - 1].matId = cfg.matFront || null;   /* lingură, pistil */
+    bar(3, 0.82, 0.88, 0.45, 0.95, 8, "penna_oro"); bar(3, 0.78, 0.92, 0.38, 0.47, 8, "penna_oro");
+    bar(0, 0.2, 0.8, 0.12, 0.2, 14, "penna"); bar(1, 0.3, 0.7, 0.14, 0.3, 14, "penna_oro"); bar(3, 0.2, 0.8, 0.14, 0.24, 26, "penar"); out[out.length - 1].matId = cfg.matFront || null;
+    return { row: { elemento: "Divisorio utensili bar", lung: r1(W), larg: r1(D0), sp: r1(hh), pz: 1, bordo: "", role: "accessorio", est: 1 }, boxes: out, grp: grp, warn: null };
   }
   /* D-292: sertarul de birou din clipul EP06 — două caiete gri în stânga și un penar de lemn cu trei stilouri în dreapta. Caietele și stilourile sunt numai desen;
      penarul are rând-accesoriu (se face din lemn). Cotele sunt estimări de pe cadre. */
