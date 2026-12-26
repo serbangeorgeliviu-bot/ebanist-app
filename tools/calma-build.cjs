@@ -36,7 +36,9 @@ async function main() {
   const b = await chromium.launch({ executablePath: exe, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-sandbox"] });
   const GOLD = path.join(ROOT, "test", "golden", "calma.json"), gold = {}, projects = [];
   let exit = 0;
-  for (let i = 0; i < ROOMS.length; i++) {
+  /* câte 4 camere deodată, fiecare în contextul ei de browser; rezultatul se așază după indice, deci fișierul e același în orice ordine */
+  const golds = [];
+  const one = async i => {
     const room = ROOMS[i];
     const spec = require(path.join(ROOT, "social", "lux", "specs", room.spec + ".cjs"))(0);
     const ctx = await b.newContext({ viewport: { width: 1280, height: 720 } });
@@ -54,7 +56,7 @@ async function main() {
     console.log(`\n== ${i + 1}/12 ${room.id} (${((Date.now() - t0) / 1000).toFixed(0)} s)`); console.log(JSON.stringify(res.info));
     bad.forEach(x => console.log("  ✗", x)); errs.forEach(x => console.log("  !", x));
     if (bad.length || errs.length) exit = 1;
-    gold[room.id] = goldenOf(res.info, sig);
+    golds[i] = goldenOf(res.info, sig);
     const out = JSON.parse(JSON.stringify(res.project));
     delete out.id; delete out.demo; out.date = "2026-12-21"; out.client = "";
     out.pieces.forEach(x => { delete x.id; });
@@ -65,9 +67,12 @@ async function main() {
     if (spec.demoDecor && spec.look) out.look = JSON.parse(JSON.stringify(spec.look));
     out.names = long; delete out.name;
     out.room = { id: room.id, ord: i + 1, names: Object.fromEntries(LANGS.map((l, k) => [l, room.f[k]])) };
-    projects.push(out);
+    projects[i] = out;
     await ctx.close();
-  }
+  };
+  let next = 0;
+  await Promise.all([0, 1, 2, 3].map(async () => { while (next < ROOMS.length) await one(next++); }));
+  ROOMS.forEach((r, i) => { gold[r.id] = golds[i]; });
   await b.close(); srv.close();
   if (write && !exit) {
     fs.mkdirSync(outDir, { recursive: true });

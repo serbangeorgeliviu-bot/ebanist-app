@@ -16,9 +16,9 @@ module.exports = function () {
   const lowD = (n, L, from) => ({ cfg: { name: n, L, H: 1650, P: 360, support: "sospeso", doors: 2, shelves: 3, matFront: SAND, handles: "maniglia", hwSel: { man: "gen_edgerec300_bronze" } }, at: { wall: "w1", from: OFF + from, lift: TOP } });
   const upD = (n, L, from) => ({ cfg: { name: n, L, H: 420, P: 360, support: "sospeso", doors: 2, shelves: 0, matFront: SAND }, at: { wall: "w1", from: OFF + from, lift: TOP + 1650 } });
   const lib = (n, from) => ({ cfg: { name: n, L: 700, H: 2070, P: 360, support: "sospeso", shelves: 3, led: "top", ledShelves: 1, ledSw: "hidden", matFront: NUC }, at: { wall: "w1", from: OFF + from, lift: TOP } });
-  /* panoul de travertin: corp plat P 200, trei fronturi la cote absolute în jurul nișei (x 300…1600, y 0…330, lățimea televizorului de 58"); TV și șemineu = EBMedia */
+  /* panoul de travertin: corp plat P 200, trei panouri fixe (D-297) la cote absolute în jurul nișei (x 300…1600, y 0…330, lățimea televizorului de 58"); TV și șemineu = EBMedia */
   const panel = (n, from) => ({ cfg: { name: n, L: 1900, H: 2070, P: 200, support: "sospeso", matFront: TRAV, handles: "push",
-      fronts: [{ x: 0, y: 0, w: 298, h: 2070, hinge: "left", handle: "none" }, { x: 1602, y: 0, w: 298, h: 2070, hinge: "right", handle: "none" }, { x: 300, y: 332, w: 1300, h: 1738, hinge: "left", handle: "none" }],
+      fronts: [{ x: 0, y: 0, w: 298, h: 2070, fixed: true }, { x: 1602, y: 0, w: 298, h: 2070, fixed: true }, { x: 300, y: 332, w: 1300, h: 1738, fixed: true }],
       tv: 58, tvY: 600, fireplace: 1, fireW: 1300, fireH: 330 }, at: { wall: "w1", from: OFF + from, lift: TOP } });
 
   /* D-269: decorul din clipul A (aceleași obiecte, în catalogul aplicației): rafturile bibliotecilor, canapeaua și măsuța spre perete, plantă și lampadar. Doar desen. */

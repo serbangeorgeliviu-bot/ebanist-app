@@ -2332,7 +2332,7 @@ function luxFlutes(P, on) {
     const wantF = !!(fp && !fp.flat && (fp.on || luxOn));
     const isDrw = !!(b && b.kind === "f" && rl === "cassetto_frontale" && fp && fp.drw && fp.on);
     const isBack = !!(b && b.flb && rl === "schienale");   /* D-264: spate rigat — canale verticale pe fața dinspre interior */
-    const okF = b && base && (gl || (wantF && ((b.kind === "f" && rl === "frontale" && (b.sub === "door" || !b.sub)) || isDrw))) && isRectPC(b.pc) && !b.vp && !b.prism3 && (b.x1 - b.x0) > 120 && (b.y1 - b.y0) > (isDrw ? 100 : 200) && (b.z1 - b.z0) < 40;
+    const okF = b && base && (gl || (wantF && ((b.kind === "f" && rl === "frontale" && (b.sub === "door" || b.sub === "fixfront" || !b.sub)) || isDrw))) && isRectPC(b.pc) && !b.vp && !b.prism3 && (b.x1 - b.x0) > 120 && (b.y1 - b.y0) > (isDrw ? 100 : 200) && (b.z1 - b.z0) < 40;
     const okB = isBack && base && isRectPC(b.pc) && !b.vp && !b.prism3 && (b.x1 - b.x0) > 120 && (b.y1 - b.y0) > 200;
     const ok = okF || okB, pp = okB ? b.flb : fp;
     P.lux = new THREE.Group(); P.lux.userData.fkey = fkey; P.lux.userData.luxOk = !!ok; P.lux.userData.glass = gl;
@@ -2386,7 +2386,7 @@ function luxShelfLed(P, on) {
 function ledShelvesOf(P) { const b = P.boxes && P.boxes[0]; return !!(b && (b.rmLs || (R.cfg && R.cfg.ledShelves && !b.rmMod))); }
 /* un corp e „deschis" dacă nu are nicio ușă sau sticlă (același rmMod; în afara camerei, toate cutiile sunt un singur corp) */
 function luxOpenBody(b) {
-  if (!R.luxOpen) { const doors = new Set(); (R.boxes || []).forEach(q => { if ((q.kind === "f" && (q.role || q.rmRole) === "frontale" && (q.sub === "door" || !q.sub)) || (q.kind === "g")) doors.add(String(q.rmMod || "")); }); R.luxOpen = doors; }
+  if (!R.luxOpen) { const doors = new Set(); (R.boxes || []).forEach(q => { if ((q.kind === "f" && (q.role || q.rmRole) === "frontale" && (q.sub === "door" || q.sub === "fixfront" || !q.sub)) || (q.kind === "g")) doors.add(String(q.rmMod || "")); }); R.luxOpen = doors; }
   return !R.luxOpen.has(String(b.rmMod || ""));
 }
 function luxBg() {
