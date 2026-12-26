@@ -36,6 +36,6 @@
     "audit3d": "node audit3d.cjs && node audit3d.cjs armadio,cassettiera,libreria,pensile,base,basecass,colonna,vetrina,tv,dressing,bagno,scorrevole,scrivania,letto,tavolo,boiserie,lambriu,tondo,ovale,raccordato,contur 6 33"
   },
   "devDependencies": {
-    "playwright": "^1.66.0"
+    "playwright": "^1.66.1"
   }
 }
