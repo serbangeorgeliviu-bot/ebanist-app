@@ -8833,7 +8833,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     const cx = await browser.newContext({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" }), cp = await cx.newPage(), errs = []; cp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
     await cp.goto(URL + "?lang=ro"); await cp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
     const r = await cp.evaluate(async () => {
-      const w = ms => new Promise(z => setTimeout(z, ms)), $ = i => document.getElementById(i), o = {}, cm = () => !$("clientMode").hidden, pro = () => $("shPro").classList.contains("on"); closeSheets(); o.free = !isPro();
+      const w = ms => new Promise(z => setTimeout(z, ms)), $ = i => document.getElementById(i), o = {}, cm = () => !$("clientMode").hidden, pro = () => $("shPro").classList.contains("on"); licWrite(null); closeSheets(); o.free = !isPro();   /* suita pornește ca Pro (PRO_INIT) */
       const seed = proj(); o.seedMods = Object.keys(seed.configs).length; clientOpen(); await w(200); o.seed = [!!seed.demo, cm(), pro()]; clientClose(); closeSheets();
       const c = Object.values(seed.configs)[0]; generateInto(seed, { ...JSON.parse(JSON.stringify(PRESETS.base)), name: "Al meu" }); clientOpen(); await w(60); o.seedOwn = [cm(), pro()]; closeSheets();
       const mine = { id: uid(), name: "Al meu", pieces: [], configs: {}, layout: {}, geomVersion: GEOM_VERSION }; state.projects.unshift(mine); state.activeId = mine.id; generateInto(mine, { ...JSON.parse(JSON.stringify(PRESETS.base)), name: "Corp" });
