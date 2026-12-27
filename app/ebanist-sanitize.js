@@ -166,7 +166,7 @@
       if (!Array.isArray(c[k])) return;
       c[k] = c[k].filter(isObj).map(function (m) {
         if ("img" in m) m.img = dataImage(m.img);
-        ["price", "th", "pw", "ph", "spessore", "prezzo_mq"].forEach(function (f) { if (f in m && m[f] != null) { var n = finite(m[f]); m[f] = n; } });
+        ["price", "th", "pw", "ph", "spessore", "prezzo_mq", "dens"].forEach(function (f) { if (f in m && m[f] != null) { var n = finite(m[f]); m[f] = n; } });
         if ("id" in m) m.id = text(m.id);
         return m;
       });

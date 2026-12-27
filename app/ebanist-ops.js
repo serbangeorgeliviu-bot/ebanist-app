@@ -281,7 +281,7 @@ function physicalPieces(boxes) {
     var b = boxes[i];
     if (!b || b.pk == null || !PANEL_ROLES[b.role] || b.kind === "g" || b.kind === "m") continue;
     var k = String(b.pk);
-    if (!map[k]) { map[k] = { pk: b.pk, role: b.role, boxes: [], sub: b.sub || null, grp: b.grp || null, wing: b.wing || null, hinge: b.hinge || null, nohandle: !!b.nohandle, hy: b.hy != null ? b.hy : null, aw: !!b.aw, fold: b.fold || null, slideSys: (b.slide && b.slide.sys) || (b.pocket && b.pocket.sys) || (b.fold && b.fold.wing) || null, curved: false, sloped: false, dim: null, edgeH: null }; order.push(k); }
+    if (!map[k]) { map[k] = { pk: b.pk, role: b.role, boxes: [], sub: b.sub || null, grp: b.grp || null, wing: b.wing || null, hinge: b.hinge || null, nohandle: !!b.nohandle, hy: b.hy != null ? b.hy : null, hgs: b.hgs || null, aw: !!b.aw, fold: b.fold || null, slideSys: (b.slide && b.slide.sys) || (b.pocket && b.pocket.sys) || (b.fold && b.fold.wing) || null, curved: false, sloped: false, dim: null, edgeH: null }; order.push(k); }
     map[k].boxes.push(b);
     if (!isRect(b)) map[k].curved = true;
     /* panou pe pantă (D-86): conturul în planul vertical și, la tavanul înclinat, dimensiunile reale
@@ -418,6 +418,11 @@ function placeHandle(out, D, m, o) {
     inst.note = "Maniglia " + ia + " mm";
   }
   out.hw.push(inst);
+}
+/* D-307: pozițiile cupelor pe o ușă: cele alese de om (corp sau ușă) ori cele automate */
+function hingePick(cfg, D, h, nH, eo) {
+  if (root.hingeLayout) return root.hingeLayout(h, nH, eo, root.hingeOpt(cfg, D.hgs));
+  return { ys: root.positionsHinges ? root.positionsHinges(h, nH, eo) : [eo, h - eo], custom: false, bad: false };
 }
 /* D-298 — poziția mânerului aleasă de om. Uși: `hdlRef` (top | bottom | center față de ușă, base = de la baza corpului) + `hdlY` până la centrul
    mânerului, `hdlX` de la muchia liberă la gaura cea mai apropiată, `hdlDir` (v | h); `fronts[].hy` = înălțimea centrului pentru o singură ușă, în
@@ -1012,7 +1017,9 @@ function generate1(input) {
         });
       }
       var eo = (G && G.in && G.in.edge_offset) || 100;
-      var ys = root.positionsHinges ? root.positionsHinges(h, nH, eo) : [eo, h - eo];
+      var HL = hingePick(cfg, D, h, nH, eo), ys = HL.ys;
+      if (HL.bad) out.warnings.push({ piece: D.pk, k: "opsHingePos" });
+      else if (HL.custom && ys.length < nH) out.warnings.push({ piece: D.pk, k: "opsHingeFew", v: ys.length, n: nH });
       var distCant = (G && G.foratura && G.foratura.dist_cant) || 5, cupD = (G && G.foratura && G.foratura.prof) || 12.5;
       if (HG.tb && (distCant < HG.tb[0] || distCant > HG.tb[1])) out.warnings.push({ piece: D.pk, k: "opsHingeTB", tb: distCant });
       /* adâncimea cupei: a balamalei, unde sursa o dă; unde dă numai minimul, cea mai mare dintre minim și setarea proiectului */
@@ -1140,7 +1147,8 @@ function generate1(input) {
     for (var j = 0; j < ls.length - 1 && !ls[0].fold.wing; j++) {   /* U.17: la sistemele „wing” balamalele centrale sunt ale sistemului (nu se găuresc cupe generice) */
       var A = ls[j], B = ls[j + 1];
       var h = A.ext[1], nH = root.hingeCount ? root.hingeCount(h) : (h < 900 ? 2 : h < 1600 ? 3 : h < 2000 ? 4 : 5);
-      var ys = root.positionsHinges ? root.positionsHinges(h, nH, eo) : [eo, h - eo];
+      var HL = hingePick(cfg, A, h, nH, eo), ys = HL.ys;
+      if (HL.bad && !j) out.warnings.push({ piece: A.pk, k: "opsHingePos" });
       var cx = A.max[0] - (F.dist_cant + F.cup_dia / 2), zA = A.min[2], zB = B.min[2];
       ys.forEach(function (yy) {
         var y = A.min[1] + yy, id = "hw_" + out.hw.length;
@@ -1990,6 +1998,7 @@ function localize(p) {
     operations: ops, preflight: warns
   };
   if (poly) { res.poly = poly; res.cut = cut; if (polyHoles.length) res.polyHoles = polyHoles; }
+  if (p.hgs) res.hgs = p.hgs.slice();
   if (p.tilt) res.tilt = { deg: p.tilt.deg };
   if (p.sloped) res.sloped = true;      /* panou pe pantă (D-86): numai când e cazul, ca modelul vechi să rămână identic */
   return res;
@@ -2024,7 +2033,7 @@ function matchRows(pieces, rows) {
       if (r.role !== p.role && !(r.role === "base_cielo" && (p.role === "base" || p.role === "cielo"))) return;
       var b = srt(r.lung, r.larg), d0 = Math.abs(a[0] - b[0]), d1 = Math.abs(a[1] - b[1]);
       if (d0 > 2.5 || d1 > 2.5) return;
-      var d = Math.round((d0 + d1) * 10) + (n > 0 ? 0 : 1000);
+      var d = Math.round((d0 + d1) * 10) + (n > 0 ? 0 : 1000) + (String(p.hgs || "") === String(r.hgs || "") ? 0 : 500);   /* D-307: uși egale, balamale la altă înălțime = rânduri diferite */
       if (d < bd) { bd = d; best = r; }
     });
     if (!best) return matchRow(p, rows);

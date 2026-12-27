@@ -41,7 +41,7 @@
   /* densitatea frontului / corpului: regula aplicației (ebanist-advice.js, pe familie de material; 700 când familia nu are una — ca în Constructor) */
   function densOf(label) {
     var AD = R("EBAdvice"); if (!AD) return null;
-    return (AD.DATA.density[AD.famOf(label)]) || 700;
+    return AD.densOf ? AD.densOf(label) : (AD.DATA.density[AD.famOf(label)]) || 700;
   }
 
   /* ===================================================================== contextul */
@@ -51,7 +51,7 @@
     var pieces = (built && built.pieces) || [], boxes = (built && built.boxes) || [];
     var mat = function (id) { return env.matById && cfg[id] ? env.matById(cfg[id]) : null; };
     var mF = mat("matFront"), mB = mat("matBody"), mK = mat("matBack");
-    var dF = densOf(mF && mF.label), dB = densOf(mB && mB.label);
+    var dF = densOf(mF), dB = densOf(mB);
     var sideT = env.structTh ? env.structTh(cfg) : (G ? G.sp_fianco : null);
     var ctx = { cfg: cfg, fx: !!fx, type: cfg.type || "standard", hung: cfg.support === "sospeso", sideT: sideT > 0 ? sideT : null, backT: mK && +mK.th > 0 ? +mK.th : null,
                 densFront: dF, densBody: dB, env: env, _memo: {} };
