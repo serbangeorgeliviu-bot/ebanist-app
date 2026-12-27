@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.214.0 — 27 decembrie 2026
+
+**Seara e seară și la fereastră (D-308, N-07).** În Render cu lumina de seară, peretele vitrat arată amurgul (cer albastru închis, orizont cald, grădina în siluetă, două lumini la terasă), în locul priveliștii de zi, iar perdelele nu mai par luminate din spate. Schimbarea zi/seară se face pe loc. Randările de zi și vederea schematică sunt identice bit cu bit cu cele dinainte; piesele, distinta și prețul nu se ating.
+
 ## 5.213.0 — 27 decembrie 2026
 
 **Balamale la înălțimea aleasă, greutatea ușii, cât ține raftul (D-307).** Trei cereri ale unui client care probează aplicația, toate direct în «Proiectează».

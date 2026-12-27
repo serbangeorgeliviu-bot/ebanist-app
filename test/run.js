@@ -8915,6 +8915,28 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cx.close();
   }
 
+  /* D-308: seara, în Render, peretele vitrat arată amurgul; ziua și schematicul nu se schimbă, nici după un dus-întors */
+  {
+    const cx = await browser.newContext({ viewport: { width: 1000, height: 700 } }), cp = await cx.newPage(), errs = []; cp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await cp.goto(URL + "?lang=ro"); await cp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const r = await cp.evaluate(async () => {
+      closeSheets(); await demoLoad("calma"); const o = {}, p = state.projects.find(q => q.showcase === "calma" && /insul/i.test(q.name)); state.activeId = p.id;
+      const pieces = JSON.stringify(p.pieces), RL = roomLayout(), floor = RL.frames.map(f => { const z = toRoom(f, 0, 0, 0); return [z.x, z.y]; }), base = p.look;
+      const shot = (light, render, grade) => { p.look = { ...base, light, render, flame: "still" }; if (!grade) delete p.look.grade;
+        const m = GL3D.capture({ matBody: "pal18_alb", matFront: "pal18_alb" }, { w: 320, h: 210, edges: false, yaw: .75, pitch: .2, zoom: 1.3, ...(render ? { style: "render" } : {}), scene: { boxes: roomBoxes(), room: { floor, tone: lookTone(p) }, leds: roomLeds(), ...gl3dExtras(p) } });
+        return m.img; };
+      shot("day", true, 1); shot("day", true, 0);   /* prima randare după deschidere încălzește scena: diferă puțin, cu sau fără D-308 */
+      const d1 = shot("day", true, 1), e = shot("evening", true, 1), d2 = shot("day", true, 1), n = shot("evening", true, 0), dn = shot("day", true, 0), s = shot("evening", false, 1), sd = shot("day", false, 1); GL3D.leaveRoom();
+      /* luminozitatea medie a zonei care se schimbă cel mai mult (geamul) */
+      const px = src => new Promise(z => { const i = new Image(); i.onload = () => { const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const g = c.getContext("2d"); g.drawImage(i, 0, 0); z(g.getImageData(0, 0, c.width, c.height).data); }; i.src = src; });
+      const dusk = async (a, b) => { const A = await px(a), B = await px(b); let k = 0; for (let i = 0; i < A.length; i += 4) if (A[i] > 190 && B[i] < 95 && B[i + 2] > B[i]) k++; return k; };
+      o.cine = await dusk(d1, e); o.plain = await dusk(dn, n); o.back = d1 === d2; o.schem = s === sd; o.same = JSON.stringify(p.pieces) === pieces; return o;
+    });
+    ok("D-308: seara, în Render, geamul arată amurgul (și fără gradare); ziua revine identică", r.cine > 200 && r.plain > 200 && r.back && !errs.length, JSON.stringify(r) + errs.join("|"));
+    ok("D-308: vederea schematică și distinta nu se schimbă cu lumina de seară", r.schem && r.same, JSON.stringify(r));
+    await cx.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

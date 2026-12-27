@@ -711,6 +711,7 @@ function setRenderStyle(on, full) {
   const graded = on && syncGrade();
   reapplyMaterials(on);
   if (graded || (!on && R.matGrade)) syncGradeObjects();
+  relightDecor();
   if (R.floor) applyRoomStyle(); else if (R.ceil) applyRoomStyle();
   for (const P of R.pieces.values()) if (P.lux) P.lux.children.forEach(m => { m.receiveShadow = on; });
   R.scene.background = gradientBg(R.dark, !!R.st.lux, on);
@@ -869,12 +870,34 @@ function setLook(look) {
     if (R.floor) applyRoomStyle();
     applyMood(); updateLed();
     if (R.boxes) updateBoundsAndLights(R.boxes);
+    relightDecor();
   }
   R.need = true;
 }
 const DECOR_GEO = new Map(), DECOR_MAT = new Map();
 /* D-275: priveliștea din spatele peretelui vitrat în gradarea «cinematică» (cer, zid de tencuială, verdeață, terasă); pictată determinist, fără fișiere */
-let VIEWTEX = null;
+let VIEWTEX = null, DUSKTEX = null;
+/* D-308: seara (`look.light:"evening"`, numai în Render) în fereastră e amurg: cerul albastru închis cu dunga caldă la orizont, aceeași grădină ca ziua, în siluetă,
+   și două lumini la terasă. Fără tone mapping, ca să rămână mai întunecat decât camera luminată. */
+const isDusk = () => !!(RSTYLE && R && R.look && R.look.light === "evening");
+function duskTexture() {
+  if (DUSKTEX) return DUSKTEX;
+  const cv = document.createElement("canvas"); cv.width = cv.height = 512; const g = cv.getContext("2d");
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const gr = g.createLinearGradient(0, 0, 0, 512); [[0, "#141d30"], [.3, "#26344e"], [.52, "#4a5164"], [.65, "#7d6a62"], [.715, "#9c7657"], [.73, "#1d1f22"], [1, "#24221f"]].forEach(q => gr.addColorStop(q[0], q[1]));
+  g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
+  [[70, 250, 62, 70], [260, 290, 46, 50], [440, 235, 70, 84]].forEach(q => {
+    g.strokeStyle = "#15171a"; g.lineWidth = 5; g.beginPath(); g.moveTo(q[0], 385); g.lineTo(q[0] + 6, q[1]); g.stroke();
+    for (let i = 0; i < 420; i++) { const a = rnd() * 6.283, r = Math.sqrt(rnd()); g.fillStyle = ["rgba(16,21,22,.8)", "rgba(22,29,28,.7)", "rgba(30,37,35,.6)"][i % 3]; g.beginPath(); g.ellipse(q[0] + 4 + Math.cos(a) * r * q[2], q[1] + Math.sin(a) * r * q[3], 3 + rnd() * 7, 2 + rnd() * 3, rnd() * 3.14, 0, 6.283); g.fill(); }
+    g.fillStyle = "#1b1a19"; g.beginPath(); g.moveTo(q[0] - 24, 362); g.lineTo(q[0] + 30, 362); g.lineTo(q[0] + 22, 404); g.lineTo(q[0] - 16, 404); g.fill();
+  });
+  [[165, 392], [352, 392]].forEach(q => { const l = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], 58); l.addColorStop(0, "rgba(255,190,110,.75)"); l.addColorStop(.12, "rgba(240,160,85,.34)"); l.addColorStop(1, "rgba(240,160,85,0)"); g.fillStyle = l; g.fillRect(q[0] - 60, q[1] - 60, 120, 120); });
+  DUSKTEX = new THREE.CanvasTexture(cv); DUSKTEX.colorSpace = THREE.SRGBColorSpace; return DUSKTEX;
+}
+/* decorul care depinde de oră își schimbă materialul pe loc, fără reconstruire */
+function relightDecor() {
+  if (R.decorG) R.decorG.traverse(o => { const q = o.userData && o.userData.dm; if (q) o.material = decorMat(q[0], q[1]); });
+}
 function viewTexture() {
   if (VIEWTEX) return VIEWTEX;
   const cv = document.createElement("canvas"); cv.width = cv.height = 512; const g = cv.getContext("2d");
@@ -887,7 +910,8 @@ function viewTexture() {
 }
 function decorMat(m, col) {
   const cn = RSTYLE && cine() && (m === "glass" || m === "sky" || m === "sheer");
-  const k = m + "|" + col + (cn ? "|c" : ""); if (DECOR_MAT.has(k)) return DECOR_MAT.get(k);
+  const dusk = (m === "sky" || m === "sheer") && isDusk();
+  const k = m + "|" + col + (cn ? "|c" : "") + (dusk ? "|e" : ""); if (DECOR_MAT.has(k)) return DECOR_MAT.get(k);
   const c = new THREE.Color(col); let mat;
   if (m === "fab") mat = new THREE.MeshPhysicalMaterial({ color: c, roughness: .95, metalness: 0, sheen: .6, sheenRoughness: .8, sheenColor: new THREE.Color(0xfff6e8) });
   else if (m === "cer") mat = new THREE.MeshPhysicalMaterial({ color: c, roughness: .4, metalness: 0, clearcoat: .22, clearcoatRoughness: .4, side: THREE.DoubleSide });
@@ -895,6 +919,8 @@ function decorMat(m, col) {
   else if (m === "paper") mat = new THREE.MeshStandardMaterial({ color: c, roughness: .9, metalness: 0, emissive: c, emissiveIntensity: .2, side: THREE.DoubleSide });
   else if (m === "leaf") mat = new THREE.MeshStandardMaterial({ color: c, roughness: .72, metalness: 0, emissive: c, emissiveIntensity: .10, side: THREE.DoubleSide });
   else if (m === "stone") mat = new THREE.MeshStandardMaterial({ color: c, roughness: .55, metalness: 0 });
+  else if (m === "sky" && dusk) mat = new THREE.MeshBasicMaterial({ map: duskTexture(), toneMapped: false });
+  else if (m === "sheer" && dusk) mat = new THREE.MeshStandardMaterial({ color: c, roughness: 1, metalness: 0, transparent: true, opacity: cn ? .66 : .9, depthWrite: !cn });   /* perdeaua nu mai e luminată de ziua din spate */
   else if (m === "glass" && cn) mat = new THREE.MeshPhysicalMaterial({ color: 0x8d8a80, roughness: .03, metalness: .6, transparent: true, opacity: .26, clearcoat: 1, envMapIntensity: 2.2, side: THREE.FrontSide, depthWrite: false });
   else if (m === "sheer" && cn) mat = new THREE.MeshStandardMaterial({ color: c, roughness: 1, metalness: 0, emissive: c, emissiveIntensity: .1, transparent: true, opacity: .66, depthWrite: false });
   else if (m === "sky" && cn) mat = new THREE.MeshBasicMaterial({ map: viewTexture(), toneMapped: false });
@@ -964,7 +990,7 @@ function mergeDecor(items) {
   return [...by.values()].map(b => {
     const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(b.pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(b.nor, 3));
     if (b.uv.length) g.setAttribute("uv", new THREE.Float32BufferAttribute(b.uv, 2));
-    g.computeBoundingSphere(); const mesh = new THREE.Mesh(g, decorMat(b.m, b.col)); mesh.castShadow = !b.ns; mesh.receiveShadow = true; mesh.userData.ownGeo = 1; if (b.na) mesh.userData.noAO = 1; return mesh;
+    g.computeBoundingSphere(); const mesh = new THREE.Mesh(g, decorMat(b.m, b.col)); mesh.castShadow = !b.ns; mesh.receiveShadow = true; mesh.userData.ownGeo = 1; if (b.na) mesh.userData.noAO = 1; if (b.m === "sky" || b.m === "sheer") mesh.userData.dm = [b.m, b.col]; return mesh;
   });
 }
 function clearDecor() {
