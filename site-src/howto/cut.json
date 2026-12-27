@@ -1,0 +1,83 @@
+{
+ "items": [
+  {
+   "id": "btnSaw",
+   "els": [
+    "btnSaw"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "La circular",
+     "use": "Când tai: vezi piesele una câte una, în ordinea tăierii, cu cote mari.",
+     "steps": [
+      "Deschide **Piese**, apoi **Debitare**.",
+      "Apasă **La circular**.",
+      "După fiecare piesă tăiată, treci la următoarea."
+     ],
+     "tip": "Ordinea e cea din planul de tăiere."
+    },
+    "en": {
+     "title": "La circular",
+     "use": "Când tai: vezi piesele una câte una, în ordinea tăierii, cu cote mari.",
+     "steps": [
+      "Deschide **Piese**, apoi **Debitare**.",
+      "Apasă **La circular**.",
+      "După fiecare piesă tăiată, treci la următoarea."
+     ],
+     "tip": "Ordinea e cea din planul de tăiere."
+    },
+    "it": {
+     "title": "La circular",
+     "use": "Când tai: vezi piesele una câte una, în ordinea tăierii, cu cote mari.",
+     "steps": [
+      "Deschide **Piese**, apoi **Debitare**.",
+      "Apasă **La circular**.",
+      "După fiecare piesă tăiată, treci la următoarea."
+     ],
+     "tip": "Ordinea e cea din planul de tăiere."
+    },
+    "fr": {
+     "title": "La circular",
+     "use": "Când tai: vezi piesele una câte una, în ordinea tăierii, cu cote mari.",
+     "steps": [
+      "Deschide **Piese**, apoi **Debitare**.",
+      "Apasă **La circular**.",
+      "După fiecare piesă tăiată, treci la următoarea."
+     ],
+     "tip": "Ordinea e cea din planul de tăiere."
+    },
+    "de": {
+     "title": "La circular",
+     "use": "Când tai: vezi piesele una câte una, în ordinea tăierii, cu cote mari.",
+     "steps": [
+      "Deschide **Piese**, apoi **Debitare**.",
+      "Apasă **La circular**.",
+      "După fiecare piesă tăiată, treci la următoarea."
+     ],
+     "tip": "Ordinea e cea din planul de tăiere."
+    },
+    "pl": {
+     "title": "La circular",
+     "use": "Când tai: vezi piesele una câte una, în ordinea tăierii, cu cote mari.",
+     "steps": [
+      "Deschide **Piese**, apoi **Debitare**.",
+      "Apasă **La circular**.",
+      "După fiecare piesă tăiată, treci la următoarea."
+     ],
+     "tip": "Ordinea e cea din planul de tăiere."
+    },
+    "es": {
+     "title": "La circular",
+     "use": "Când tai: vezi piesele una câte una, în ordinea tăierii, cu cote mari.",
+     "steps": [
+      "Deschide **Piese**, apoi **Debitare**.",
+      "Apasă **La circular**.",
+      "După fiecare piesă tăiată, treci la următoarea."
+     ],
+     "tip": "Ordinea e cea din planul de tăiere."
+    }
+   }
+  }
+ ]
+}

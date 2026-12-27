@@ -1946,6 +1946,8 @@ input,select,textarea{border-radius:12px;background:var(--field);border-color:va
 .tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .tl-it{min-height:48px;padding:9px 12px;border-radius:12px;text-align:left;font-size:14px;font-weight:550;line-height:1.25;color:var(--text);background:var(--raised);border:1px solid var(--line);border-left:3px solid var(--cc)}
 .tl-it:hover{border-color:var(--cc)}
+.tl-row{display:flex;gap:4px}.tl-row .tl-it{flex:1;min-width:0;overflow-wrap:anywhere}.tl-q{flex:none;display:grid;place-items:center;width:44px;min-height:48px;border-radius:12px;font-weight:700;color:var(--cc);border:1px solid var(--line);text-decoration:none}.tl-q:hover{border-color:var(--cc)}
+.hp-how{text-decoration:none;color:inherit}
 .tl-hit{outline:3px solid var(--gold);outline-offset:2px}
 .tl-fold{margin:0 0 10px;min-height:44px}
 .grp[data-cat]{border-left:3px solid var(--cc)}.grp[data-cat]>summary::before{background:var(--cc)!important}
@@ -7891,20 +7893,21 @@ function openSheet(id){
 }
 /* D-313: «Toate funcțiile»: numele vin de pe butoanele adevărate, deci sunt mereu aceleași ca în ecran și în limba aleasă */
 let tlCat="";
-function tlName(it){ const e=$(it.el); if(!e) return ""; const m=e.querySelector("b,strong,[data-i],.hw-t"); return ((it.lb&&tAny(it.lb))||(m&&m.textContent.trim())||e.title||e.getAttribute("aria-label")||e.textContent).replace(/\s+/g," ").replace(/^[+＋✓⚠·\s]+/,"").trim(); }
-function tlItems(){ return EBTools.ITEMS.filter(it=>{ const e=$(it.el); return e&&((!e.hidden&&e.style.display!=="none")||it.lb&&proj()); }).map(it=>({it,name:tlName(it)})).filter(x=>x.name); }
+function tlName(it){ const e=$(it.el); if(it.lb&&tAny(it.lb)) return tAny(it.lb); if(!e) return ""; const m=e.querySelector("b,strong,[data-i],.hw-t"); return ((m&&m.textContent.trim())||e.title||e.getAttribute("aria-label")||e.textContent).replace(/\s+/g," ").replace(/^[+＋✓⚠·\s]+/,"").trim(); }
+function tlItems(){ return EBTools.ITEMS.filter(it=>{ const e=$(it.el); return (e&&!e.hidden&&e.style.display!=="none")||(it.lb&&proj()); }).map(it=>({it,name:tlName(it)})).filter(x=>x.name); }
 function tlRender(){
   const T=k=>EBTools.t(state.lang,k), q=$("tlQ").value, L=tlItems(), found=EBTools.search(L.map(x=>({...x,cat:x.it.cat,catName:T("c_"+x.it.cat)})),q);
   $("tlChips").innerHTML=[""].concat(EBTools.ALL).map(c=>`<button class="chip${c===tlCat?" on":""}" aria-pressed="${c===tlCat}" data-c="${c}"${c?` data-cat="${c}"`:""}>${esc(c?T("c_"+c):T("all"))}</button>`).join("");
   const cats=EBTools.ALL.filter(c=>(!tlCat||q||c===tlCat)&&found.some(x=>x.cat===c));
-  $("tlList").innerHTML=cats.length?cats.map(c=>`<section class="tl-sec" data-cat="${c}"><h4>${EBTools.icon(c)}<span>${esc(T("c_"+c))}</span></h4><p class="mini">${esc(T("d_"+c))}</p><div class="tl-grid">${found.filter(x=>x.cat===c).map(x=>`<button class="tl-it" data-el="${x.it.el}">${esc(x.name)}</button>`).join("")}</div></section>`).join(""):`<p class="mini" role="status">${esc(T("none"))}</p>`;
+  $("tlList").innerHTML=cats.length?cats.map(c=>`<section class="tl-sec" data-cat="${c}"><h4>${EBTools.icon(c)}<span>${esc(T("c_"+c))}</span></h4><p class="mini">${esc(T("d_"+c))}</p><div class="tl-grid">${found.filter(x=>x.cat===c).map(x=>`<div class="tl-row"><button class="tl-it" data-el="${x.it.el}">${esc(x.name)}</button><a class="tl-q" href="${EBTools.howUrl(state.lang,x.it)}" target="_blank" rel="noopener" aria-label="${esc(T("howSee")+": "+x.name)}" title="${esc(T("howSee"))}">?</a></div>`).join("")}</div></section>`).join(""):`<p class="mini" role="status">${esc(T("none"))}</p>`;
 }
 function tlOpen(cat){ tlCat=cat||""; $("tlQ").value=""; tlRender(); openSheet("shTools"); $("shTools").scrollTop=0; }
 function tlGo(id){
-  const it=EBTools.ITEMS.find(x=>x.el===id), e=$(id); if(!it||!e) return;
+  const it=EBTools.ITEMS.find(x=>x.el===id); let e=$(id); if(!it||!e&&!it.v) return;
   closeSheets();
   if(it.proj&&!proj()){ setView("projects"); toast(t("noProjects")); return; }
   if(it.v) setView(it.v);
+  e=$(id); if(!e) return;   // unele butoane se nasc abia când se deschide ecranul lor
   for(let d=e.closest("details");d;d=d.parentElement&&d.parentElement.closest("details")) d.open=true;
   if(it.v) e.scrollIntoView({block:"center"});
   e.classList.add("tl-hit"); setTimeout(()=>e.classList.remove("tl-hit"),1800);
@@ -26311,6 +26314,7 @@ function helpRender(){
   $("helpQ").placeholder=U.search; $("helpQ").setAttribute("aria-label",U.search);
   const N=window.EBWhatsNew, NU=N&&N.ui(L);
   let h=N?'<button type="button" class="hp-news" id="btnNews"><span>'+H.esc(NU.title)+'<small> · '+H.esc(NU.version)+' '+H.esc(APP_VER)+'</small></span><span aria-hidden="true">›</span></button>':"";
+  h+='<a class="hp-news hp-how" id="btnHowto" href="'+EBTools.howUrl(L)+'" target="_blank" rel="noopener"><span>'+H.esc(EBTools.t(L,"how"))+'</span><span aria-hidden="true">↗</span></a>';
   h+='<div class="hp-h">'+H.esc(U.topics)+'</div>';
   H.TOPICS.forEach((tp,i)=>{
     h+='<details class="hp-item" data-q="'+H.esc(helpNorm(H.topicText(tp,L)))+'"'+(i===0?' data-def="1" open':"")+'><summary>'+H.esc(H.plain(H.tx(tp,L).title))+'</summary><div class="hp-in">'+H.topicBody(tp,L)+'</div></details>';
@@ -26355,6 +26359,10 @@ document.addEventListener("click",e=>{
 document.addEventListener("click",e=>{ if(e.target&&e.target.closest&&e.target.closest("#btnNews")) newsOpen(); });
 document.addEventListener("input",e=>{ if(e.target&&e.target.id==="helpQ") helpFilter(); });
 if(location.hash==="#help") setTimeout(helpOpen,600);
+/* D-315: butonul «Încearcă în aplicație» din ghiduri: #fn=<buton> deschide funcția; numai cele din EBTools.ITEMS */
+function fnHash(){ const m=/^#fn=([A-Za-z0-9]+)$/.exec(location.hash); if(!m||!EBTools.ITEMS.some(x=>x.el===m[1])) return; history.replaceState(null,"",location.pathname+location.search); tlGo(m[1]); }
+if(/^#fn=/.test(location.hash)) setTimeout(fnHash,1500);
+window.addEventListener("hashchange",fnHash);
 if(location.hash==="#news") setTimeout(newsOpen,600);
 /* 5.85.0: codul QR al piesei (#p=…) deschide fișa piesei, fără autentificare și fără comandă */
 function openPieceCode(m){
@@ -26386,12 +26394,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.220.0"; /* APP_VER-MARKER */
+const APP_VER="5.221.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v431";
+const SW_CACHE="ebanist-v432";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
