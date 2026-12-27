@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.218.0", date: "2026-12-27", t: {
+      en: { title: "Labels on a thermal roll", items: ["Documents → Roll labels 100 × 50: one label per piece for a 4-inch thermal printer, with larger dimensions and a QR code that is easier to scan than on A4.", "Print from a computer, on 100 × 50 mm paper, with no margins and at 100% scale."] },
+      ro: { title: "Etichete pe rolă termică", items: ["Documente → Etichete pe rolă 100 × 50: câte o etichetă pentru fiecare piesă, pe imprimantă termică de 4 inch, cu cotele mai mari și un cod QR mai ușor de scanat decât pe A4.", "Se tipărește de pe calculator, pe hârtie de 100 × 50 mm, fără margini, la scara 100 %."] },
+      it: { title: "Etichette su rotolo termico", items: ["Documenti → Etichette su rotolo 100 × 50: un’etichetta per ogni pezzo, per stampante termica da 4 pollici, con misure più grandi e un codice QR più facile da leggere che su A4.", "Si stampa da computer, su formato 100 × 50 mm, senza margini, in scala 100 %."] },
+      fr: { title: "Étiquettes en rouleau thermique", items: ["Documents → Étiquettes en rouleau 100 × 50 : une étiquette par pièce, pour imprimante thermique 4 pouces, avec des cotes plus grandes et un code QR plus facile à lire que sur A4.", "À imprimer depuis un ordinateur, au format 100 × 50 mm, sans marges, à l’échelle 100 %."] },
+      de: { title: "Etiketten auf Thermorolle", items: ["Dokumente → Rollenetiketten 100 × 50: ein Etikett je Teil für einen 4-Zoll-Thermodrucker, mit größeren Maßen und einem QR-Code, der sich leichter scannen lässt als auf A4.", "Gedruckt wird am Computer, auf Papier 100 × 50 mm, ohne Ränder, Skalierung 100 %."] },
+      pl: { title: "Etykiety z rolki termicznej", items: ["Dokumenty → Etykiety z rolki 100 × 50: jedna etykieta na element, dla drukarki termicznej 4 cale, z większymi wymiarami i kodem QR łatwiejszym do zeskanowania niż na A4.", "Drukuje się z komputera, na papierze 100 × 50 mm, bez marginesów, w skali 100%."] },
+      es: { title: "Etiquetas en rollo térmico", items: ["Documentos → Etiquetas en rollo 100 × 50: una etiqueta por pieza, para impresora térmica de 4 pulgadas, con medidas más grandes y un código QR más fácil de escanear que en A4.", "Se imprime desde un ordenador, en papel de 100 × 50 mm, sin márgenes, a escala 100 %."] }
+    } },
     { v: "5.217.0", date: "2026-12-27", t: {
       en: { title: "Easier with a screen reader", items: ["Fields and icon buttons in Kitchen, Catalog, List, Survey and Builder now have a name that a screen reader can read out.", "The 3D room has a warm, neutral background instead of green, so colours are easier to judge."] },
       ro: { title: "Mai ușor cu un cititor de ecran", items: ["Câmpurile și butoanele cu pictogramă din Bucătărie, Catalog, Listă, Releveu și Generator au acum un nume pe care cititorul de ecran îl poate citi.", "Camera în 3D are un fundal cald, neutru, în loc de verde, ca să judeci mai ușor culorile."] },

@@ -3016,6 +3016,10 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
         <span data-i="lblBtn">Etichette</span>
       </button>
+      <button class="btn" id="btnLabelsRoll">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="7"/><circle cx="9" cy="9" r="2"/><path d="M9 16h12v5H9M16 9v7"/></svg>
+        <span id="btnLabelsRollLbl">Etichette su rotolo 100 × 50</span>
+      </button>
       <button class="btn" id="btnLab">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
         <span data-i="labBtn">Al laboratorio</span>
@@ -3037,6 +3041,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
         <span data-i="share">Condividi CSV</span>
       </button>
     </div>
+      <p class="mini" id="lrHint" style="margin:8px 0 0"></p>
       </div>
     </details>
     <details class="grp sg" id="sgExp_expSite" data-ic="building">
@@ -4161,6 +4166,7 @@ if(window.CORE_REV!=="5.213.0") document.write('<script src="./ebanist-core.js?r
 <script src="./ebanist-grain-i18n.js"></script>
 <script src="./ebanist-zoom.js"></script>
 <script src="./ebanist-a11y.js"></script>
+<script src="./ebanist-labelroll.js"></script>
 <script src="./ebanist-grain.js"></script>
 <!-- D-269: decor și ambient (p.decor, p.look): modul pur + texte + panou. Numai desen; nu intră în distinctă, deviz sau piese. -->
 <script src="./ebanist-decor.js"></script>
@@ -7911,6 +7917,7 @@ function applyLang(){
   if(typeof helpApply==="function") helpApply();
   if(typeof aiMount==="function") aiMount();
   if(typeof fsRelabel==="function") fsRelabel();
+  $("btnLabelsRollLbl").textContent=EBLabelRoll.t(state.lang,"btn"); $("lrHint").textContent=EBLabelRoll.t(state.lang,"hint");
   if(typeof bldStepsSync==="function") bldStepsSync();
   if(typeof vpSync==="function") vpSync();
 }
@@ -19859,6 +19866,16 @@ function labelRows(p){
 $("btnLabels").addEventListener("click",()=>{
   const p=proj(); if(!p){toast(t("selectProject"));return;}
   if(!proGateSample("doc")) return;
+  labelsPrint(p,false);
+});
+/* D-312: aceleași etichete, una pe pagină de 100 × 50 mm, pentru rola termică. Aplicația Android trimite tipărirea ca A4, deci acolo se spune de unde se tipărește. */
+$("btnLabelsRoll").addEventListener("click",()=>{
+  const p=proj(); if(!p){toast(t("selectProject"));return;}
+  if(window.EbanistAndroid){ toast(EBLabelRoll.t(state.lang,"pc")); return; }
+  if(!proGateSample("doc")) return;
+  labelsPrint(p,true);
+});
+function labelsPrint(p,roll){
   // ordina come la distinta e espandi pz → un'etichetta per pezzo fisico
   const rows=labelRows(p);   // D-253 (F-10): accesoriile (asta, LED, sticlă…) nu primesc etichetă
   const N=rows.length;
@@ -19870,7 +19887,7 @@ $("btnLabels").addEventListener("click",()=>{
   let staleOrder="";
   try{ const st=EBAtelier.flagOn(window)?atJobState(p):"none"; staleOrder=st==="stale"?tat("atLabelStale"):st==="unver"?t("pvUnver"):""; if(st==="unver") atJobsVerify(); if(!staleOrder&&lq&&lq.noPair) staleOrder=t("pvOldOrder"); }catch(e){}
   const gm=EBGrain.marks(p,cutLW);   /* D-277: locul piesei în setul cu fibră continuă (A1, A2…) */
-  let html=`<div class="lbl-grid">`;
+  let html=roll?`<style>${EBLabelRoll.CSS}</style>`:`<div class="lbl-grid">`;
   /* numele lung (germană, spaniolă): litera scade cât să se vadă și „(2/6)”; materialul se scurtează la mijloc, ca grosimea și decorul de la coadă să rămână */
   const lblL2=(x,q,extra)=>{ const n=elName(x.elemento).length+(x.nTot>1?String(x.nOf+x.nTot).length+4:0)+extra, room=(64-(q?q+1:0))/1.62, st=[]; if(q>16) st.push(`padding-right:${q+1}mm`); if(n>room) st.push(`font-size:${Math.max(6,8.5*room/n).toFixed(1)}pt`); return st.length?` style="${st.join(";")}"`:""; };
   const midCut=(s,n)=>s.length>n?s.slice(0,Math.ceil(n/2)-1).trimEnd()+"…"+s.slice(-(n-Math.ceil(n/2))).trimStart():s;
@@ -19890,6 +19907,18 @@ $("btnLabels").addEventListener("click",()=>{
       edge:bandingMm(x.bordo,x.lung,x.larg,x.angL,x.angR,x.shape,x.perim)>0,
       shape:!!((pc&&fsHasRouter(pc))||scList(x).length),
       drill:!!(hingeInfo(x)||(pc&&fsHasHoles(pc)))}).map(st=>tat("stl_"+st)).join(" › ");
+    if(roll){
+      const R=EBLabelRoll, B=qr?R.qrBox(R.modulesOf(qr)):{mm:0}, tw=R.textW(B.mm), nm=elName(x.elemento)+(x.nTot>1?` (${x.nOf}/${x.nTot})`:""), dim=`${x.lung} × ${x.larg}`;
+      const extra=(gk?5:0)+(scList(x).length?scTxt(x).length+3:0);
+      html+=`<div class="lr${i===N-1?" last":""}" style="--tw:${tw}mm">${qr?`<div class="qr" style="width:${B.mm}mm;height:${B.mm}mm">${qr}</div><div class="qk" style="top:${3+B.mm+1}mm;width:${B.mm}mm">${qk}</div>`:""}
+      <div class="l1"><b>${esc(x.modulo)}</b> · ${esc(p.name)}</div>
+      <div class="l2" style="font-size:${R.fitPt((nm.length+extra)*0.6,tw,13,7.5,0.56)}pt">${esc(nm)}${gk?` <b class="lbl-gs" style="border:0.3mm solid #000;border-radius:1mm;padding:0 1mm">≡ ${esc(gk)}</b>`:""}${scList(x).length?` ✂ ${esc(scTxt(x))}`:""}</div>
+      <div class="dim" style="font-size:${R.fitPt(dim.length,tw,28,14,0.46)}pt">${dim}</div>
+      ${hingeInfo(x)?`<div class="l-hinge">⌀35: ${hingeInfo(x).pos.join(" · ")}</div>`:""}
+      <div class="l3"><span>${esc(matShort)}<br><b>#${String(i+1).padStart(3,"0")}/${N}</b> · r${x._ri+1}${route?`<br><b>${esc(route)}</b>`:""}</span>${edgeSvg(x.bordo,46,pc?EBPartCut.edgeSides(p.pieces[x._ri],pc):null,pc)}</div>
+    </div>`;
+      return;
+    }
     html+=`<div class="lbl${qr?" hasqr":""}">${qr?`<div class="qr"${qmm>16?` style="width:${qmm}mm;height:${qmm}mm"`:""}>${qr}</div><div class="qk" style="top:${2+qmm}mm;width:${qmm}mm">${qk}</div>`:""}
       <div class="l1"${qmm>16?` style="padding-right:${qmm+1}mm"`:""}>${esc(p.name)} · ${esc(x.modulo)}</div>
       <div class="l2"${lblL2(x,qr?qmm:0,(gk?4:0)+(scList(x).length?scTxt(x).length+3:0))}>${esc(elName(x.elemento))}${x.nTot>1?` (${x.nOf}/${x.nTot})`:""}${gk?` <b class="lbl-gs" style="border:0.3mm solid #000;border-radius:1mm;padding:0 1mm">≡ ${esc(gk)}</b>`:""}${scList(x).length?` <span style="font-weight:700">✂ ${esc(scTxt(x))}</span>`:""}</div>
@@ -19898,11 +19927,11 @@ $("btnLabels").addEventListener("click",()=>{
       <div class="l3"><span>${esc(matShort)}<br>#${String(i+1).padStart(3,"0")}/${N} · r${x._ri+1}${route?` · <b>${esc(route)}</b>`:""}</span>${edgeSvg(x.bordo,0,pc?EBPartCut.edgeSides(p.pieces[x._ri],pc):null,pc)}</div>
     </div>`;
   });
-  html+=`</div>`;
+  if(!roll) html+=`</div>`;
   $("printArea").innerHTML=html;
   printOut();
   if(staleOrder) setTimeout(()=>toast(staleOrder),1500);
-});
+}
 $("btnLab").addEventListener("click",async()=>{
   const p=proj(); if(!p){toast(t("selectProject"));return;}
   if(!proGate("lab")) return;
@@ -24099,7 +24128,7 @@ function fsRender(){
   const p=proj(), body=$("stBody");
   if(!p||!p.pieces||!p.pieces.length){ body.innerHTML='<p>'+esc(tat("fsNoProject"))+'</p>'; return; }
   const c=fsCounts(p);
-  const BTN={magazzino:[["order","fsB_order"]],sezionatrice:[["saw","fsB_saw"],["labels","fsB_labels"]],toupie:[["router","fsB_router"]],
+  const BTN={magazzino:[["order","fsB_order"]],sezionatrice:[["saw","fsB_saw"],["labels","fsB_labels"],["roll","lrBtn"]],toupie:[["router","fsB_router"]],
     bordatrice:[["edge","fsB_edge"]],foratura:[["drill","fsB_drill"]],assemblaggio:[["mont","fsB_mont"]],spedizione:[["hand","fsB_hand"]]};
   let h='<div style="'+AT_BOX+'"><div style="font-size:17px;font-weight:700">'+esc(tat("fsB_route"))+'</div><div class="mini" style="margin:2px 0 8px">'+esc(tat("fsDesc_route"))+'</div>'+
      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn red" data-fs="all" style="flex:1;min-width:140px">'+esc(tat("fsB_all"))+'</button>'+
@@ -24110,7 +24139,7 @@ function fsRender(){
     h+='<div style="'+AT_BOX+(none?';opacity:.6':'')+'"><div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:17px">'+(i+1)+'. '+esc(tat("st_"+st))+'</b>'+
        '<span class="mini" style="margin-left:auto">'+esc(none?tat("fsNothing"):tat((st==="assemblaggio"||st==="spedizione")?"fsUnits":(st==="toupie"||st==="foratura")?"fsSheets":"fsPieces").replace("{n}",n))+'</span></div>'+
        '<div class="mini" style="margin:2px 0 8px">'+esc(tat("fsDesc_"+st))+'</div><div style="display:flex;gap:8px;flex-wrap:wrap">'+
-       BTN[st].map(([a,k])=>'<button class="btn'+(a==="saw"||a==="order"?" red":"")+'" data-fs="'+a+'" style="flex:1;min-width:120px"'+(none?" disabled":"")+'>'+esc(tat(k))+'</button>').join("")+'</div></div>';
+       BTN[st].map(([a,k])=>'<button class="btn'+(a==="saw"||a==="order"?" red":"")+'" data-fs="'+a+'" style="flex:1;min-width:120px"'+(none?" disabled":"")+'>'+esc(k==="lrBtn"?EBLabelRoll.t(state.lang,"btn"):tat(k))+'</button>').join("")+'</div></div>';
   });
   body.innerHTML=h;
 }
@@ -24118,7 +24147,7 @@ $("btnStations").addEventListener("click",()=>{ fsRender(); openSheet("shStation
 $("stBody").addEventListener("click",e=>{
   const el=e.target.closest("[data-fs]"); if(!el||el.disabled) return;
   const a=el.dataset.fs, p=proj(); if(!p) return;
-  const viaButton={order:"btnOrder",labels:"btnLabels",mont:"btnMont",hand:"btnHandover"};
+  const viaButton={order:"btnOrder",labels:"btnLabels",roll:"btnLabelsRoll",mont:"btnMont",hand:"btnHandover"};
   closeSheets();
   setTimeout(()=>{
     if(viaButton[a]){ $(viaButton[a]).click(); return; }
@@ -26239,12 +26268,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.217.0"; /* APP_VER-MARKER */
+const APP_VER="5.218.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v428";
+const SW_CACHE="ebanist-v429";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

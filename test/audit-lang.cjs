@@ -61,7 +61,7 @@ const IN = async ([PART, L, SCR, TIP]) => {
       try { p = mk(k, v); } catch (e) { state.lang = L; try { mk(k, v); } catch (e2) { e = e2; } addD(auT(e.message), at + ">refuz"); continue; }
       state.lang = L; applyLang(); render();
       p.pieces.forEach(x => { addD(elName(x.elemento), at + ">piesă"); addD(matLabelUI(x.materiale), at + ">material"); });
-      for (const [nm, id] of [["distinta", "btnPdf"], ["montaj", "btnMont"], ["etichete", "btnLabels"], ["comandă", "btnOrder"], ["ofertă", "btnQuote"], ["pașaport", "btnPassport"], ["predare", "btnHandover"], ["csv", "btnCsv"], ["feronerie csv", "btnOrderSend"], ["desen", "btnDraw"], ["elevații", "btnElab"]]) {
+      for (const [nm, id] of [["distinta", "btnPdf"], ["montaj", "btnMont"], ["etichete", "btnLabels"], ["etichete rolă", "btnLabelsRoll"], ["comandă", "btnOrder"], ["ofertă", "btnQuote"], ["pașaport", "btnPassport"], ["predare", "btnHandover"], ["csv", "btnCsv"], ["feronerie csv", "btnOrderSend"], ["desen", "btnDraw"], ["elevații", "btnElab"]]) {
         if ((nm === "desen" || nm === "elevații") && p.configs.Zzq) { try { buildCfg = JSON.parse(JSON.stringify(p.configs.Zzq)); fillForm && fillForm(buildCfg); } catch (e) {} }
         await cap(at + ">" + nm, async () => { $(id).click(); await w(nm === "ofertă" || nm === "feronerie csv" ? 30 : 0); }); }
       await cap(at + ">dosar", () => { if (asmModules(p).length) printSheetsA3(packBuild(p, { cover: true, client: true, report: true, elev: true, asm: true, parts: false })); else PRINT_CAPTURE.push(""); });
