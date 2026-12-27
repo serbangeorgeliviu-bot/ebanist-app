@@ -30,16 +30,54 @@ describe("presentFacts", () => {
   });
 });
 
+/* cutii ca ale lui buildModule: 1000×2200×600, două uși, un sertar în spatele ușii din dreapta, un raft */
+const B = (x0, x1, y0, y1, z0, z1, kind, role, pk, o) => ({ x0, x1, y0, y1, z0, z1, kind, role, pk, ...o });
+const shell = [B(0, 19, 0, 2200, 0, 600, "p", "fianco", 1), B(981, 1000, 0, 2200, 0, 600, "p", "fianco", 2), B(11, 989, 91, 2189, 10, 13, "p", "schienale", 3), B(510, 979, 1200, 1219, 13, 580, "p", "ripiano", 4)];
+const doors = [B(2, 497, 83, 2197, 600, 619, "f", "frontale", 5, { sub: "door" }), B(500, 995, 83, 2197, 600, 619, "f", "frontale", 6, { sub: "door" })];
+const inner = B(513, 977, 101, 311, 546, 565, "f", "cassetto_frontale", 7, { sub: "drawerIn" });
+const C0 = { type: "standard", L: 1000, H: 2200, P: 600, doors: 2, drawers: 3, shelves: 2, handles: "maniglia" };
+const count = (svg, c) => (svg.match(new RegExp('class="[^"]*' + c + '[ "]', "g")) || []).length;
+
+describe("schema din model (D-306)", () => {
+  test("sertarul din spatele ușii nu se desenează, iar lista îl numără separat", () => {
+    const s = P.presentElevation(C0, { boxes: [...shell, ...doors, inner], uid: "t" });
+    assert.equal(count(s, "pe-door"), 2); assert.equal(count(s, "pe-drw"), 0); assert.equal(count(s, "pe-part"), 3, "raftul e ascuns, lateralele și spatele nu");
+    const F = J(P.presentFacts(C0, [...shell, ...doors, inner]).items).filter(i => i.n).map(i => i.k + i.n).join();
+    assert.equal(F, "doors2,drawersIn1,shelves1");
+  });
+  test("fără uși, același sertar și raftul se văd, sertarul la cota lui", () => {
+    const s = P.presentElevation({ ...C0, doors: 0 }, { boxes: [...shell, inner], uid: "t" });
+    assert.equal(count(s, "pe-drw"), 1); assert.equal(count(s, "pe-part"), 4);
+    const h = +/class="pe-door pe-drw"[^>]*height="([\d.]+)"/.exec(s)[1], H = +/class="pe-part"[^>]*height="([\d.]+)"/.exec(s)[1];
+    assert.ok(Math.abs(h / H - 210 / 2200) < 0.01, h + "/" + H);
+  });
+  test("cote absolute (doors 0, drawers 0 în cfg): lista numără fronturile din model; panoul fix nu e ușă", () => {
+    const c = { ...C0, doors: 0, drawers: 0, shelves: 0 }, dr = B(3, 997, 100, 300, 600, 618, "f", "cassetto_frontale", 8, { sub: "drawer" }), fix = B(2, 497, 400, 900, 600, 619, "f", "frontale", 9, { sub: "fixfront" });
+    assert.equal(J(P.presentFacts(c, [...shell, doors[0], dr, fix]).items).filter(i => i.n).map(i => i.k + i.n).join(), "doors1,drawers1,shelves1");
+  });
+  test("ușa cu sticlă lasă interiorul la vedere; panta și mânerul se desenează", () => {
+    const g = B(570, 925, 153, 2127, 602, 617, "g", "vetro", 10), s = P.presentElevation(C0, { boxes: [...shell, ...doors, g], handles: [{ w: [470, 1100, 619], vertical: true, ia: 160 }], uid: "t" });
+    assert.equal(count(s, "pe-glass"), 1); assert.ok(/evenodd/.test(s)); assert.equal(count(s, "pe-handle"), 1); assert.equal(count(s, "pe-part"), 4, "raftul se vede prin sticlă");
+    const v = P.presentElevation({ ...C0, topProfile: { axis: "x", h0: 2200, h1: 1500 } }, { boxes: [{ ...doors[0], vp: { ax: "x", pts: [[2, 83], [497, 83], [497, 1849], [2, 2197]] } }], uid: "t" });
+    assert.ok(/<polygon class="pe-door"/.test(v)); assert.ok(!/NaN|undefined/.test(s + v));
+  });
+  test("fără cutii: numai gabaritul, nicio împărțire inventată; cutii stricate nu strică desenul", () => {
+    assert.equal(count(P.presentElevation(C0, {}), "pe-door"), 0);
+    assert.ok(!/NaN|undefined|Infinity/.test(P.presentElevation(C0, { boxes: [null, {}, B(0, NaN, 0, 1, 0, 1, "p", "x", 1), ...doors], handles: [null, { w: [NaN, 1, 1] }] })));
+  });
+  test("culoarea unei piese nu iese din atribut", () => assert.ok(!/<script/.test(P.presentElevation(C0, { boxes: [{ ...doors[0], matId: "x" }], mat: () => ({ c: '"><script>' }) }))));
+});
+
 describe("presentElevation", () => {
-  const svg = P.presentElevation(cfg, { front: { c: "#b08a5a", wood: true }, body: { c: "#e8e6df" }, uid: "t" });
+  const svg = P.presentElevation(cfg, { boxes: doors, front: { c: "#b08a5a", wood: true }, body: { c: "#e8e6df" }, uid: "t" });
   test("SVG valid, cu cotele de gabarit și fără coduri", () => {
     assert.ok(svg.startsWith("<svg") && svg.endsWith("</svg>"));
     assert.equal((svg.match(/<svg/g) || []).length, 1);
     for (const n of ["1800", "2200", "600"]) assert.ok(svg.includes(">" + n + "<"), n);
     assert.ok(!/NaN|undefined|Infinity/.test(svg));
   });
-  test("uși și sertare desenate; lemnul poartă model", () => {
-    assert.equal((svg.match(/class="pe-door"/g) || []).length, 3 + 2);
+  test("fronturile desenate; lemnul poartă model", () => {
+    assert.equal((svg.match(/class="pe-door"/g) || []).length, 2);
     assert.ok(/<pattern id="petf"/.test(svg));
   });
   test("culori invalide și valori absurde nu strică desenul", () => {

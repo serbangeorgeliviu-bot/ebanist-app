@@ -1401,10 +1401,10 @@ body.client-on{overflow:hidden}
 .pe-body{stroke:currentColor;stroke-opacity:.5;stroke-width:1.1}
 .pe-door{stroke:rgba(0,0,0,.34);stroke-width:.9}
 .pe-side{stroke:rgba(0,0,0,.28);stroke-width:.9}
-.pe-foot{fill:#6d7168}
 .pe-handle{fill:#33372f}
-.pe-gola{stroke:#2b2e29;stroke-width:2.2;stroke-opacity:.7}
-.pe-shelf{stroke:currentColor;stroke-opacity:.45;stroke-dasharray:3 3;stroke-width:1}
+.pe-part{stroke:rgba(0,0,0,.3);stroke-width:.6}
+.pe-frame{stroke:rgba(0,0,0,.34);stroke-width:.8}
+.pe-glass{stroke:rgba(0,0,0,.25);stroke-width:.6}
 .pe-dim line{stroke:currentColor;stroke-opacity:.5;stroke-width:1}
 .pe-dim text{fill:currentColor;font:600 14px var(--font-body);font-variant-numeric:tabular-nums}
 .pe-dim .pe-d{opacity:.6}
@@ -14485,6 +14485,7 @@ const PR_ICON={
   doors:'<path d="M5 3h14v18H5zM12 3v18M9.5 11v2.4M14.5 11v2.4"/>',
   sliding:'<path d="M3 5h18v14H3zM12 5v14M7 10.5h2M15 10.5h2"/>',
   drawers:'<path d="M4 4h16v16H4zM4 9.5h16M4 14.8h16M10 6.8h4M10 12.1h4M10 17.4h4"/>',
+  drawersIn:'<path d="M4 4h16v16H4z" opacity=".45"/><path d="M7 8h10v9H7zM7 12.5h10M11 10.2h2M11 14.8h2"/>',
   shelves:'<path d="M4 3v18M20 3v18M4 9h16M4 15h16"/>',
   hang:'<path d="M12 6.2a1.9 1.9 0 1 1 1.9 1.9L12 9.5 3.6 15.4a1 1 0 0 0 .6 1.8h15.6a1 1 0 0 0 .6-1.8L12 9.5"/>',
   led:'<path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.4 10.9c.6.5 1 1.2 1 2.1h4.8c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
@@ -14494,15 +14495,23 @@ const PR_ICON={
   gola:'<path d="M3.5 8.5h17v3.5h-17zM3.5 12v7.5h17V12"/>'
 };
 function prFinish(cfg,key){ const m=matById(cfg[key]); return m?{c:m.c||"#d9d4c7",wood:m.tx==="wood"}:null; }
-function cmLookHtml(cfg){
+/* D-306: schema și „ce include” se citesc din modelul corpului, ca 3D-ul; null = numai gabaritul */
+function cmModel(cfg){
+  try{
+    const m=buildModule(JSON.parse(JSON.stringify(cfg))); if(!m||!m.boxes||!m.boxes.length) return null;
+    let handles=[]; try{ handles=(generateOperations({boxes:m.boxes,cfg,G:deriveCarcass(carcassParams(cfg))}).hw||[]).filter(h=>h.type==="maniglia"); }catch(e){}
+    return {boxes:m.boxes,handles};
+  }catch(e){ return null; }
+}
+function cmLookHtml(cfg,M){
   if(typeof presentElevation!=="function") return "";
-  const svg=presentElevation(cfg,{front:prFinish(cfg,"matFront"),body:prFinish(cfg,"matBody"),uid:String(CM.mods.indexOf(CM.cur)+1)});
+  const svg=presentElevation(cfg,{boxes:M&&M.boxes,handles:M&&M.handles,mat:id=>{ const m=matById(id); return m?{c:m.c}:null; },front:prFinish(cfg,"matFront"),body:prFinish(cfg,"matBody"),uid:String(CM.mods.indexOf(CM.cur)+1)});
   return `<div class="cm-sec"><h4>${esc(ts("prSecLook"))}</h4><figure class="cm-look">${svg}<figcaption>${esc(ts("prSchema"))}</figcaption></figure></div>`;
 }
-function cmIncHtml(cfg){
+function cmIncHtml(cfg,M){
   if(typeof presentFacts!=="function") return "";
-  const F=presentFacts(cfg); if(!F.items.length) return "";
-  const lab={doors:"prDoors",sliding:"prSliding",drawers:"prDrawers",shelves:"prShelves",hang:"prHang",led:"prLed",plinth:"prPlinth",back:"prBack",
+  const F=presentFacts(cfg,M&&M.boxes); if(!F.items.length) return "";
+  const lab={doors:"prDoors",sliding:"prSliding",drawers:"prDrawers",drawersIn:"prDrawersIn",shelves:"prShelves",hang:"prHang",led:"prLed",plinth:"prPlinth",back:"prBack",
     h_maniglia:"hManiglia",h_push:"hPush",h_gola:"hGola",h_raza:"hRaza"};
   const cell=it=>{
     const ico=(k)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${PR_ICON[k]||PR_ICON.back}</svg>`;
@@ -14638,7 +14647,7 @@ function cmPaint(){
   if(CM.mods.length>1) h+=`<div class="cm-sec"><h4>${esc(t("cmPieces"))}</h4><div class="cm-mods">`+CM.mods.map(n=>{ const c=cmCfg(n);
       return `<button class="cm-mod${n===CM.cur?" on":""}" data-mod="${esc(n)}">${presetIcon(c)}<span><b>${esc(n)}</b><small>${c?cfgDimsTxt(c):""}</small></span></button>`; }).join("")+`</div></div>`;
   const cfg=cmCfg(CM.cur);
-  h+=cmLookHtml(cfg)+cmIncHtml(cfg);
+  const M=cmModel(cfg); h+=cmLookHtml(cfg,M)+cmIncHtml(cfg,M);
   for(const [key,lbl] of [["matFront","cmFront"],["matBody","cmBody"]]){
     const list=cmChoices(cfg,key); if(list.length<2&&key==="matBody"&&cfg.matBody===cfg.matFront) continue;
     const fams=[...new Set(list.map(m=>m.famiglia||"tinta_unita"))];
@@ -26115,12 +26124,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.211.0"; /* APP_VER-MARKER */
+const APP_VER="5.212.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v422";
+const SW_CACHE="ebanist-v423";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

@@ -8860,6 +8860,32 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cx.close();
   }
 
+  /* D-306: schița «Cum arată» și «Ce include» vin din model — pe tipologiile standard și pe toate corpurile demo */
+  {
+    const cx = await browser.newContext({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" }), cp = await cx.newPage(), errs = []; cp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await cp.goto(URL + "?lang=ro"); await cp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const r = await cp.evaluate(async () => {
+      const o = { n: 0, bad: [] }, all = Object.entries(PRESETS).map(([k, c]) => [k, { ...c }]);
+      for (const f of ["living", "kitchen", "bedroom", "calma-materica"]) { const j = await (await fetch("demo/" + f + ".json")).json(); for (const q of j.projects || [j.project || j]) for (const n in q.configs || {}) all.push([f + "/" + n, q.configs[n]]); }
+      for (const [k, c] of all) {
+        if (!["standard", "scorrevole", undefined].includes(c.type)) continue;
+        o.n++; const M = cmModel(c), d = document.createElement("div"); if (!M) { o.bad.push(k + " fără model"); continue; }
+        d.innerHTML = cmLookHtml(c, M); const F = presentFacts(c, M.boxes).items, g = x => (F.find(i => i.k === x) || { n: 0 }).n, drw = d.querySelectorAll(".pe-drw").length, dr = d.querySelectorAll(".pe-door").length - drw;
+        const dist = re => buildModule(c).pieces.filter(x => re.test(x.elemento)).reduce((s, x) => s + x.pz, 0), fix = M.boxes.filter(b => b.sub === "fixfront").length;
+        if (/NaN|undefined/.test(d.innerHTML)) o.bad.push(k + " NaN");
+        if (drw !== g("drawers") || g("drawers") + g("drawersIn") !== dist(/^Frontale cassetto/)) o.bad.push(k + " sertare " + [drw, g("drawers"), g("drawersIn"), dist(/^Frontale cassetto/)]);
+        if (!M.boxes.some(b => b.fold) && dr !== g("doors") + g("sliding") + fix) o.bad.push(k + " uși " + [dr, g("doors"), g("sliding"), fix]);
+      }
+      closeSheets(); clientOpen(); await new Promise(z => setTimeout(z, 300)); const P = document.getElementById("cmPanel"), v = P.querySelector(".pe-svg");
+      o.seed = [v.querySelectorAll(".pe-door").length, v.querySelectorAll(".pe-drw").length, v.querySelectorAll(".pe-handle").length].join(); o.inc = P.querySelector(".cm-inc").textContent; o.fits = P.scrollWidth <= P.clientWidth + 1;
+      return o;
+    });
+    if (process.env.SHOT) { await cp.evaluate(() => document.querySelector(".pe-svg").scrollIntoView({ block: "start" })); await cp.waitForTimeout(300); await cp.screenshot({ path: process.env.SHOT + "/s1.png" }); }
+    ok("D-306: schița arată fiecare ușă și sertar din model, iar «Ce include» numără la fel, pe toate corpurile standard și demo", r.n > 100 && !r.bad.length && !errs.length, r.n + " " + r.bad.slice(0, 6).join(" | ") + errs.join("|"));
+    ok("D-306: la dulapul din exemplu sertarele stau în spatele ușilor: 2 uși, 0 sertare la vedere, 3 în interior", r.seed === "2,0,2" && /3\s*Sertare în interior/.test(r.inc) && r.fits, JSON.stringify(r));
+    await cx.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

@@ -16,6 +16,7 @@ prSchema: ["Schema indicativa, quote in mm", "Schemă orientativă, cote în mm"
 prSecInc: ["Cosa comprende", "Ce include", "What is included", "Ce qui est inclus", "Das ist enthalten", "Co zawiera", "Qué incluye"],
 prDoors: ["Ante", "Uși", "Doors", "Portes", "Türen", "Drzwi", "Puertas"],
 prSliding: ["Ante scorrevoli", "Uși glisante", "Sliding doors", "Portes coulissantes", "Schiebetüren", "Drzwi przesuwne", "Puertas correderas"],
+prDrawersIn: ["Cassetti interni", "Sertare în interior", "Inner drawers", "Tiroirs intérieurs", "Innenschubladen", "Szuflady wewnętrzne", "Cajones interiores"],
 prDrawers: ["Cassetti", "Sertare", "Drawers", "Tiroirs", "Schubladen", "Szuflady", "Cajones"],
 prShelves: ["Ripiani", "Rafturi", "Shelves", "Étagères", "Einlegeböden", "Półki", "Baldas"],
 prHang: ["Barra appendiabiti", "Bară de haine", "Hanging rail", "Tringle de penderie", "Kleiderstange", "Drążek na ubrania", "Barra para colgar"],
