@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.218.0 — 27 decembrie 2026
+
+**Etichete pe rolă termică, 100 × 50 mm (D-312).** Buton nou în «Documente», grupa atelierului, și în «Foi pe postazione»: aceleași piese, numere și coduri ca pe coala A4, una pe pagină. Codul QR are 4–6 puncte întregi pe modul la 203 dpi (0,5 mm sau mai mult; pe A4, 0,28 mm); cotele, până la 28 pt; totul negru. În aplicația Android butonul spune că se tipărește de pe calculator. Eticheta A4 e neschimbată.
+
 ## 5.217.0 — 27 decembrie 2026
 
 **Nume pentru cititorul de ecran (D-311, N-10).** Un câmp cu eticheta deasupra e legat singur de ea (`ebanist-a11y.js`), și în foile desenate mai târziu; butoanele-pictogramă din Listă, filtrul de furnizor și câmpurile din rânduri au nume, în 7 limbi. Nimic nu se schimbă pe ecran, în afară de indicația de pe butoanele din Listă.

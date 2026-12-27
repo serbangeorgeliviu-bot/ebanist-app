@@ -47,7 +47,7 @@ describe("modul Client pe demo (D-305): se deschide gratuit, nu iese nimic făr�
 });
 
 describe("documentul de probă gratuit, cu filigran (D-180)", () => {
-  const PRINT_BTNS = [["btnPdf", "pdf"], ["btnDraw", "doc"], ["btnElab", "doc"], ["btnAsmA3", "doc"], ["btnMont", "doc"], ["btnPassport", "doc"], ["btnHandover", "doc"], ["btnOrder", "doc"], ["btnLabels", "doc"]];
+  const PRINT_BTNS = [["btnPdf", "pdf"], ["btnDraw", "doc"], ["btnElab", "doc"], ["btnAsmA3", "doc"], ["btnMont", "doc"], ["btnPassport", "doc"], ["btnHandover", "doc"], ["btnOrder", "doc"], ["btnLabels", "doc"], ["btnLabelsRoll", "doc"]];
   for (const [id, why] of PRINT_BTNS)
     test(id + " are poarta de probă „" + why + "”", () => assert.ok(gatedS(after('$("' + id + '").addEventListener("click"', 260), why)));
   test("documentele atelierului (cant, vopsea, tăiere) au poarta de probă", () => assert.ok(gatedS(after('if(act==="docedge"||act==="docpaint"||act==="docsaw"){', 260), "doc")));

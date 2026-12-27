@@ -4634,8 +4634,8 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     });
     const all = [].concat(...Object.values(x));
     ok("export: trei grupe cu titlu", Object.keys(x).join() === "expClient,expShop,expSite", Object.keys(x).join());
-    ok("export: fiecare dintre cele 13 butoane (12 + „Foi pe postazione”, D-187) e într-o grupă, o singură dată",
-      all.length === 13 && new Set(all).size === 13 && ["btnStations","btnPdf","btnQuote","btnPassport","btnHandover","btnMont","btnLabels","btnLab","btnOrder","btnOrderSend","btnTransp","btnCsv","btnShare"].every(i => all.includes(i)), all.join());
+    ok("export: fiecare dintre cele 14 butoane (12 + „Foi pe postazione”, D-187 + rola, D-312) e într-o grupă, o singură dată",
+      all.length === 14 && new Set(all).size === 14 && ["btnLabelsRoll","btnStations","btnPdf","btnQuote","btnPassport","btnHandover","btnMont","btnLabels","btnLab","btnOrder","btnOrderSend","btnTransp","btnCsv","btnShare"].every(i => all.includes(i)), all.join());
     ok("export: oferta și pașaportul sunt la client, montajul la atelier", x.expClient.join() === "btnQuote,btnPassport" && x.expSite.includes("btnMont") && x.expShop.includes("btnPdf"));
   }
 
@@ -8984,6 +8984,35 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cp.waitForFunction(() => { const s = document.querySelector("#room3dGL canvas"); if (!s || !s.width) return false; const v = document.createElement("canvas"); v.width = v.height = 1; const g = v.getContext("2d"); g.drawImage(s, 12, 12, 1, 1, 0, 0, 1, 1); return g.getImageData(0, 0, 1, 1).data[3] === 255; }, null, { timeout: 30000, polling: 250 }).catch(() => {});   // prima imagine 3D vine târziu fără placă video
     const c = await cp.evaluate(() => { const at = (x, y) => { const s = [...document.querySelectorAll("#room3dGL canvas")].sort((a, b) => b.width - a.width)[0]; if (!s) return null; const v = document.createElement("canvas"); v.width = v.height = 1; const g = v.getContext("2d"); g.drawImage(s, x, y, 1, 1, 0, 0, 1, 1); return [...g.getImageData(0, 0, 1, 1).data]; }; return at(12, 12); });
     ok("D-311: în tema închisă, fundalul camerei schematice e neutru, nu verde", !!c && c[3] === 255 && c[0] >= c[1] && c[1] >= c[2] && !errs.length, JSON.stringify(c) + errs.join("|"));
+    await cx.close();
+  }
+
+  /* D-312: etichete pe rolă — una pe pagină, aceleași piese și coduri ca pe A4, codul la puncte întregi, nimic tăiat sau sub cod */
+  {
+    const cx = await browser.newContext(), cp = await cx.newPage(), errs = []; cp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await cp.addInitScript(() => { window.__pr = 0; window.print = () => { window.__pr++; }; });
+    await cp.goto(URL + "?lang=de"); await cp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    await cp.evaluate(async () => {
+      closeSheets(); await demoLoad("kitchen"); const real = EBQR.svg;
+      const go = id => { const u = []; EBQR.svg = (x, o) => { u.push(x); return real(x, o); }; document.getElementById(id).click(); EBQR.svg = real; return u; };
+      const now = Date.now(); Date.now = () => now;   /* codul poartă ora tipăririi */
+      window.__a4 = go("btnLabels"); window.__a4n = document.querySelectorAll("#printArea .lbl").length; window.__roll = go("btnLabelsRoll");
+    });
+    await cp.waitForTimeout(800); await cp.emulateMedia({ media: "print" });
+    const r = await cp.evaluate(() => {
+      const l = [...document.querySelectorAll("#printArea .lr")], bad = [];
+      l.forEach((e, i) => { const B = e.getBoundingClientRect(), Q = e.querySelector(".qr").getBoundingClientRect(); let y = 0;
+        [...e.children].forEach(c => { const C = c.getBoundingClientRect(), txt = !/^q[rk]$/.test(c.className);
+          if (C.bottom > B.bottom - 3 || (txt && (C.top < y - 1 || C.right > Q.left - 3 || c.scrollWidth > c.clientWidth + 1))) bad.push(i + c.className); if (txt) y = C.bottom; }); });
+      return { n: l.length, a4: window.__a4n, same: JSON.stringify(window.__a4) === JSON.stringify(window.__roll), bad: bad.slice(0, 6), pr: window.__pr,
+        dots: Math.min(...l.map(e => EBLabelRoll.qrBox(EBLabelRoll.modulesOf(e.querySelector(".qr").innerHTML)).dots)), btn: document.getElementById("btnLabelsRollLbl").textContent };
+    });
+    const pdf = await cp.pdf({ preferCSSPageSize: true, printBackground: true }), pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
+    ok("D-312: etichetele pe rolă sunt aceleași piese și coduri ca pe A4, una pe pagină", r.n > 100 && r.n === r.a4 && r.same && pages === r.n && r.pr === 2 && !errs.length, JSON.stringify({ ...r, pages }) + errs.join("|"));
+    ok("D-312: codul are cel puțin 4 puncte pe modul la 203 dpi, iar textul nu iese din etichetă și nu intră sub cod", r.dots >= 4 && !r.bad.length && /^Rollenetiketten/.test(r.btn), JSON.stringify(r));
+    await cp.emulateMedia({ media: null });
+    const an = await cp.evaluate(() => { window.EbanistAndroid = window.EbanistAndroid || {}; const n = window.__pr; document.getElementById("btnLabelsRoll").click(); return new Promise(z => setTimeout(() => z({ same: window.__pr === n, msg: document.body.textContent.includes(EBLabelRoll.t("de", "pc")) }), 600)); });
+    ok("D-312: în aplicația Android nu se tipărește greșit pe A4, ci se spune de unde", an.same && an.msg, JSON.stringify(an));
     await cx.close();
   }
 
