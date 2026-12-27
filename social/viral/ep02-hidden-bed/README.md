@@ -24,3 +24,6 @@ LANG_CLIP=en|it python cut.py <cadre> <out.wav> <fonturi Inter> <out.mp4>
 ```
 
 Decor: Poly Haven (CC0). Voci: vidIQ. Efecte: Creative Claw. Cadrele, vocile și mp4-urile nu se comit.
+
+**Publicat:** 27.12.2026, IT 16:34 și EN 16:37 (ora Italiei), pe Instagram, TikTok, Facebook, Threads, LinkedIn, YouTube Shorts + Story IG/FB; `utm_campaign=ep02-hidden-bed-it|en`.
+**De reținut:** un obiect care intră în scenă pornește din afara cadrului; un salt mare între două cadre se caută automat înainte de trimitere.
