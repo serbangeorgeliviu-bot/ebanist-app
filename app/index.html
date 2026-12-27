@@ -1074,6 +1074,8 @@ nav button{font-family:var(--font-body);text-transform:none;letter-spacing:0;fon
 .ms-to{display:flex;align-items:center;gap:10px;width:100%;text-align:left}.ms-to span:last-child{flex:1;min-width:0;overflow-wrap:anywhere}
 .ms-cost{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .ms-u{padding:4px 0;border-bottom:1px solid var(--line)}.ms-u label{display:flex;align-items:center;gap:10px;min-height:44px}.ms-u label b{flex:1;min-width:0;overflow-wrap:anywhere}.ms-u input{width:22px;height:22px;flex:none}
+.wk-r{display:flex;align-items:center;gap:10px;min-height:56px;border-bottom:1px solid var(--line)}.wk-r>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.wk-r .mini{display:block}.wk-r .btn{width:auto;min-width:104px;min-height:44px;flex:none}.wk-r input{width:96px;flex:none}.wk-over{color:var(--warn-t)}
+#wkBody details>summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}#wkBody summary::before,.ms-u summary::before{content:"▸";flex:none;width:14px}#wkBody details[open]>summary::before,.ms-u details[open]>summary::before{content:"▾"}
 .ms-u summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--warn-t);font-size:13px}
 .mb-tx{flex:1;min-width:0}.mb-tx b{display:block;overflow-wrap:anywhere}
 .mb-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.mb-act .btn{flex:0 1 auto;width:auto}
@@ -2252,7 +2254,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
       <button class="btn sm red" id="btnAddMod">＋ <span data-i="addFurniture">Mobile</span></button>
       <button class="btn sm ghost" id="btnAddPiece">＋ <span data-i="addPlainPiece">Pezzo singolo</span></button>
     </div>
-    <div class="chips" style="margin:0 0 10px"><button class="chip" id="btnMatSwap" data-i="msBtn">Schimbă materialul</button></div>
+    <div class="chips" style="margin:0 0 10px"><button class="chip" id="btnMatSwap" data-i="msBtn">Schimbă materialul</button><button class="chip" data-wk-open></button></div>
     <div class="filterbar"><input id="listSearch" autocomplete="off"><select id="listMat"></select></div>
     <div id="pieceList"></div>
   </section>
@@ -2987,6 +2989,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
       <summary><span data-i="costs">Costi stimati</span></summary>
       <div class="grp-body">
         <div class="card card-tbl"><table class="t" id="costTable"></table></div>
+        <button class="btn" data-wk-open style="margin-top:10px"></button>
       </div>
     </details>
     <div id="offerList" hidden></div>
@@ -3327,6 +3330,14 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   <div id="demoBody"></div>
   <p class="mini" style="margin-top:10px" data-i="demoNote"></p>
   <div class="btnrow" style="margin-top:12px"><button class="btn" id="demoClose" data-i="cancel">Annulla</button></div>
+</div>
+
+<!-- D-304: orele lucrate pe etapă (ebanist-hours.js, pur). Conținutul se construiește în wkRender(). -->
+<div class="sheet" id="shHours" role="dialog" aria-modal="true" aria-labelledby="wkTitleH" style="max-height:90vh;overflow-y:auto">
+  <div class="sheet-grip"></div>
+  <h3 id="wkTitleH" data-i="wkTitle">Ore lucrate pe etapă</h3>
+  <p class="mini" data-i="wkHint"></p>
+  <div id="wkBody"></div>
 </div>
 
 <!-- D-303: schimbarea unui material în tot proiectul (ebanist-matswap.js, pur). Conținutul se construiește în msRender(). -->
@@ -4129,6 +4140,7 @@ if(window.CORE_REV!=="5.204.0") document.write('<script src="./ebanist-core.js?r
 <script src="./ebanist-bodies.js"></script>
 <script src="./ebanist-clear.js"></script>
 <script src="./ebanist-matswap.js"></script>
+<script src="./ebanist-hours.js"></script>
 <script src="./ebanist-defects.js"></script>
 <script src="./ebanist-grain-i18n.js"></script>
 <script src="./ebanist-zoom.js"></script>
@@ -5794,7 +5806,7 @@ if(typeof PHOTOAI_I18N!=="undefined") for(const L of Object.keys(PHOTOAI_I18N)) 
 if(typeof SLOPE_I18N!=="undefined") for(const L of Object.keys(SLOPE_I18N)) Object.assign(I18N[L],SLOPE_I18N[L]);   // D-224: calculator de pante
 if(typeof TRANSPORT_I18N!=="undefined") for(const L of Object.keys(TRANSPORT_I18N)) Object.assign(I18N[L],TRANSPORT_I18N[L]);   // D-237: transport și acces
 if(typeof SAW_I18N!=="undefined") for(const L of Object.keys(SAW_I18N)) Object.assign(I18N[L],SAW_I18N[L]);   // D-232: «La circular»
-for(const L of Object.keys(EBBodies.I18N)) Object.assign(I18N[L],EBBodies.I18N[L],EBClear.I18N[L],EBMatSwap.I18N[L]);   // D-300, D-302, D-303
+for(const L of Object.keys(EBBodies.I18N)) Object.assign(I18N[L],EBBodies.I18N[L],EBClear.I18N[L],EBMatSwap.I18N[L],EBHours.I18N[L]);   // D-300, D-302, D-303, D-304
 if(typeof DEFECTS_I18N!=="undefined") for(const L of Object.keys(DEFECTS_I18N)) Object.assign(I18N[L],DEFECTS_I18N[L]);
 if(typeof GRAIN_I18N!=="undefined") for(const L of Object.keys(GRAIN_I18N)) Object.assign(I18N[L],GRAIN_I18N[L]);
 if(typeof PARTREV_I18N!=="undefined") for(const L of Object.keys(PARTREV_I18N)) Object.assign(I18N[L],PARTREV_I18N[L]);
@@ -7878,6 +7890,7 @@ function render(){
   const p=proj();
   $("hProject").textContent = p ? p.name + (p.client? " · "+p.client : "") : t("selectProject");
   if(currentView==="projects") renderProjects();
+  wkLabels();
   if(currentView==="survey") renderSurvey();
   if(currentView==="kitchen"&&typeof renderKitchen==="function") renderKitchen();
   if(currentView==="list") renderList();
@@ -16754,6 +16767,58 @@ function msRender(){
       +(!u.why&&u.warn.length?`<details><summary>${esc(t("msNotes"))} (${u.warn.length})</summary>${u.warn.map(x=>`<p class="mini">${esc(x)}</p>`).join("")}</details>`:"")+`</div>`).join("")
     +(r.left?`<p class="mini" style="margin-top:8px">${esc(fill("msLeft",{n:r.left}))}</p>`:"");
 }
+/* ================= ORE LUCRATE PE ETAPĂ (D-304) =================
+   Datele: p.work (EBHours). Cronometrul pornit stă numai pe dispozitiv, în afara lui `state`: nici «Anulează», nici sincronizarea,
+   nici copia de siguranță nu-l pot porni sau opri. Nimic de aici nu ajunge pe documente. */
+const WK_KEY="ebanist_work_run"; let WK_FORM=null;
+function wkRun(){ try{ const r=EBHours.normRun(JSON.parse(localStorage.getItem(WK_KEY)||"null")); return r&&state.projects.some(q=>q.id===r.p)?r:null; }catch(e){ return null; } }
+function wkRunSet(r){ try{ if(r) localStorage.setItem(WK_KEY,JSON.stringify(r)); else localStorage.removeItem(WK_KEY); }catch(e){} }
+const wkFill=(k,o)=>t(k).replace(/\{(\w+)\}/g,(m,x)=>x in o?o[x]:m), wkRO=p=>!!(p&&shareMap[p.id]&&!EBShare.canEdit(shareMap[p.id].role));
+function wkLabels(){
+  const p=proj(), r=wkRun(), here=r&&p&&r.p===p.id, m=p?EBHours.sums(p.work).total:0;
+  document.querySelectorAll("[data-wk-open]").forEach(b=>{ b.hidden=!p; b.classList.toggle("on",!!here&&b.classList.contains("chip")); b.textContent=here?`● ${t("wk_"+r.s)} · ${EBHours.dur(EBHours.runMin(r,Date.now()))}`:t("wkBtn")+(m?` · ${EBHours.dur(m)}`:""); });
+}
+function wkWrite(p,w){ if(w) p.work=w; else delete p.work; persist(); }
+/* oprește ce merge, în orice proiect ar fi; un cronometru uitat (peste 10 ore) deschide formularul, nu scrie singur */
+function wkStop(){
+  const r=wkRun(); if(!r) return true; const q=state.projects.find(x=>x.id===r.p), s=EBHours.stopRun(r,Date.now());
+  if(s.long){ if(state.activeId!==q.id){ state.activeId=q.id; persist(); render(); } wkRunSet(null); WK_FORM={s:r.s,at:s.at,long:s.min}; return false; }
+  if(!s.short){ const w=EBHours.add(q.work,{id:uid(),s:r.s,min:s.min,at:s.at}); if(!w) return true; wkWrite(q,w); }
+  wkRunSet(null); toast(s.short?t("wkShort"):wkFill("wkMoved",{x:t("wk_"+r.s)+" · "+EBHours.dur(s.min)})); return true;
+}
+function wkRender(){
+  const p=proj(); if(!p) return; const C=projectCosts(p), R=EBHours.report(p.work,{hours:C.hours,hourly:C.hourly,quote:C.cLabor}), r=wkRun(), D=EBHours.dur, ro=wkRO(p), w=EBHours.norm(p.work)||{log:[],plan:{}}, F=WK_FORM||{};
+  const open=k=>{ const d=$("wkBody").querySelector(`[data-wkd="${k}"]`); return d&&d.open?" open":""; }, oF=WK_FORM?" open":open("form"), oP=open("plan"), oL=open("log");
+  const money=R.total?(R.diff===null?wkFill("wkCostOnly",{a:fmt(R.cost),h:fmt(C.hourly)}):wkFill("wkCost",{a:fmt(R.cost),b:fmt(R.quote)})+" "+(Math.abs(R.diff)<0.005?t("wkEven"):wkFill(R.diff>0?"wkOver":"wkLeft",{d:fmt(Math.abs(R.diff))}))):"";
+  const runRow=x=>r&&r.p===p.id&&r.s===x.s;
+  $("wkBody").innerHTML=`<div class="ms-cost"><div class="kpi${R.diff>0?" hl":""}"><b>${esc(D(R.total))}</b><span>${esc(t("wkWorked"))}</span></div><div class="kpi"><b>${C.hours>0?esc(D(C.hours*60)):"—"}</b><span>${esc(t("wkQuoted"))}</span></div></div>`
+    +(money?`<p id="wkMoney" class="${R.diff>0?"wk-over":""}" style="margin-top:10px">${R.diff>0?"⚠ ":""}${esc(money)}</p>`:"")+(R.quote>0?"":`<p class="mini" style="margin-top:8px">${esc(t("wkNoQuote"))}</p>`)
+    +`<div style="margin-top:8px">`+R.rows.map(x=>`<div class="wk-r"><span>${esc(t("wk_"+x.s))}<span class="mini${x.over?" wk-over":""}" data-wkt="${x.s}">${x.over?"⚠ ":""}${esc(D(x.min+(runRow(x)?EBHours.runMin(r,Date.now()):0)))}${x.plan?" / "+esc(D(x.plan*60)):""}</span></span>${ro?"":`<button class="btn${runRow(x)?" red":""}" data-wkgo="${x.s}" aria-pressed="${runRow(x)}" aria-label="${esc(t(runRow(x)?"wkStop":"wkStart")+": "+t("wk_"+x.s))}">${runRow(x)?"■":"▶"} ${esc(t(runRow(x)?"wkStop":"wkStart"))}</button>`}</div>`).join("")+`</div>`
+    +(ro?"":`<details data-wkd="form"${oF}><summary>${esc(t("wkAdd"))}</summary>${F.long?`<p class="wk-over" role="alert">⚠ ${esc(wkFill("wkLong",{x:D(F.long)}))}</p>`:""}
+      <div class="f"><label for="wkS">${esc(t("wkStage"))}</label><select id="wkS">${EBHours.STAGES.map(k=>`<option value="${k}"${k===F.s?" selected":""}>${esc(t("wk_"+k))}</option>`).join("")}</select></div>
+      <div class="ms-cost" style="margin:10px 0"><div class="f"><label for="wkH">${esc(t("wkHours"))}</label><input id="wkH" type="number" inputmode="decimal" min="0" max="24" step="0.25"></div><div class="f"><label for="wkD">${esc(t("wkDate"))}</label><input id="wkD" type="date" value="${F.at||EBHours.day(Date.now())}"></div></div>
+      <button class="btn" id="wkAddBtn">${esc(t("wkSave"))}</button></details>
+      <details data-wkd="plan"${oP}><summary>${esc(t("wkPlan"))}${R.planH?` · ${esc(D(R.planH*60))}`:""}</summary><p class="mini">${esc(t("wkPlanHint"))}</p>`
+      +EBHours.STAGES.map(k=>`<div class="wk-r"><span><label for="wkP_${k}">${esc(t("wk_"+k))}</label></span><input id="wkP_${k}" data-wkp="${k}" type="number" inputmode="decimal" min="0" step="0.5" value="${w.plan[k]||""}"></div>`).join("")
+      +(R.planH?`<p style="margin:10px 0">${esc(wkFill("wkPlanSum",{h:fmt(R.planH,1)}))}</p>`+(Math.abs(R.planH-C.hours)>0.001?`<button class="btn" id="wkUse">${esc(wkFill("wkPlanUse",{h:fmt(R.planH,1)}))}</button>`:""):"")+`</details>`)
+    +(w.log.length?`<details data-wkd="log"${oL}><summary>${esc(t("wkLog"))} (${w.log.length})</summary>`+w.log.slice().reverse().sort((a,b)=>a.at<b.at?1:a.at>b.at?-1:0).map(e=>{ const x=`${t("wk_"+e.s)} · ${D(e.min)}`; return `<div class="wk-r"><span>${esc(x)}<span class="mini">${esc(docDate(e.at))}</span></span>${ro?"":`<button class="btn" style="min-width:44px" data-wkdel="${esc(e.id)}" aria-label="${esc(wkFill("wkDel",{x:x+" · "+docDate(e.at)}))}">✕</button>`}</div>`; }).join("")+`</details>`:"");
+}
+function wkOpen(){ if(!proj()) return; WK_FORM=null; $("wkBody").innerHTML=""; wkRender(); closeSheets(); $("shHours").scrollTop=0; openSheet("shHours"); }
+const wkDraw=()=>{ render(); wkRender(); };
+document.querySelectorAll("[data-wk-open]").forEach(b=>b.addEventListener("click",wkOpen));
+$("wkBody").addEventListener("click",e=>{
+  const p=proj(), b=e.target.closest("button"); if(!p||!b||wkRO(p)) return;
+  if(b.dataset.wkgo){ const r=wkRun(), same=r&&r.p===p.id&&r.s===b.dataset.wkgo; WK_FORM=null;
+    if(wkStop()&&!same) wkRunSet({p:p.id,s:b.dataset.wkgo,at:Date.now()});
+    wkDraw(); const f=WK_FORM?$("wkH"):$("wkBody").querySelector(`[data-wkgo="${b.dataset.wkgo}"]`); if(f) f.focus(); }
+  else if(b.id==="wkAddBtn"){ const min=Math.round((parseFloat($("wkH").value)||0)*60), s=$("wkS").value, w=EBHours.add(p.work,{id:uid(),s,min,at:$("wkD").value}); if(!w){ toast(t("wkBad")); $("wkH").focus(); return; }
+    snapUndo(); wkWrite(p,w); WK_FORM=null; wkDraw(); undoToast(wkFill("wkSaved",{x:t("wk_"+s)+" · "+EBHours.dur(min)})); }
+  else if(b.dataset.wkdel){ snapUndo(); wkWrite(p,EBHours.del(p.work,b.dataset.wkdel)); wkDraw(); undoToast(t("deleted")); }
+  else if(b.id==="wkUse"){ snapUndo(); p.hours=EBHours.report(p.work,{}).planH; persist(); wkDraw(); undoToast(t("saved")); }
+});
+$("wkBody").addEventListener("change",e=>{ const k=e.target.dataset&&e.target.dataset.wkp, p=proj(); if(!k||!p) return; wkWrite(p,EBHours.setPlan(p.work,k,parseFloat(e.target.value)||0)); const n=document.activeElement&&document.activeElement.id; setTimeout(()=>{ const a=document.activeElement&&document.activeElement.id||n; wkDraw(); if(a&&$(a)) $(a).focus(); },0); });
+/* cât merge cronometrul, minutele se împrospătează fără să se redeseneze foaia (nu se pierde ce scrii în ea) */
+setInterval(()=>{ const r=wkRun(); if(!r||document.hidden) return; wkLabels(); const p=proj(), el=p&&r.p===p.id&&$("wkBody").querySelector(`[data-wkt="${r.s}"]`); if(el){ const x=EBHours.report(p.work,{}).rows.find(q=>q.s===r.s); el.textContent=EBHours.dur(x.min+EBHours.runMin(r,Date.now()))+(x.plan?" / "+EBHours.dur(x.plan*60):""); } },15000);
 $("btnMatSwap").addEventListener("click",()=>msOpen());
 $("msFrom").addEventListener("change",e=>{ MSW.from=e.target.value; MSW.scope="all"; MSW.flip={}; msRender(); });
 $("msScope").addEventListener("click",e=>{ const b=e.target.closest("[data-sc]"); if(b){ MSW.scope=b.dataset.sc; MSW.flip={}; msRender(); } });
@@ -21112,7 +21177,7 @@ $("btnProjectDup").addEventListener("click",()=>{
      aggirava aprendo un progetto e premendo «Duplica». */
   if(!gateNewProject()) return;
   const c=JSON.parse(JSON.stringify(src));
-  delete c.demo; delete c.showcase; delete c.site; delete c.saw; delete c.defects; delete c.offers;   /* oferta semnată e a lucrării de origine, cu data și prețul ei */   /* colile cu defecte sunt ale lucrării de origine (D-233) */   /* montajul și recepția semnată sunt ale șantierului de origine (D-192) */
+  delete c.demo; delete c.showcase; delete c.site; delete c.saw; delete c.defects; delete c.offers; if(c.work) c.work.log=[];   /* D-304: orele lucrate rămân la lucrarea lor; estimarea pe etape se copiază */   /* oferta semnată e a lucrării de origine, cu data și prețul ei */   /* colile cu defecte sunt ale lucrării de origine (D-233) */   /* montajul și recepția semnată sunt ale șantierului de origine (D-192) */
   c.id=uid(); c.name=src.name+" "+t("copySuffix"); c.date=new Date().toISOString().slice(0,10);
   const ids={}; c.pieces.forEach(x=>{const o=x.id;x.id=uid();ids[o]=x.id;x.done=0;});
   (Array.isArray(c.grainSets)?c.grainSets:[]).forEach(s=>((s&&s.parts)||[]).forEach(q=>{ if(q&&ids[q.id]) q.id=ids[q.id]; }));   // seturile de fibră arată spre piesele copiei
@@ -26035,12 +26100,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.209.0"; /* APP_VER-MARKER */
+const APP_VER="5.210.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v420";
+const SW_CACHE="ebanist-v421";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
