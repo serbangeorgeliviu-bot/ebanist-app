@@ -1,6 +1,14 @@
 {
   "date": "2026-11-25",
-  "langs": ["en", "ro"],
+  "langs": [
+    "en",
+    "ro",
+    "it",
+    "fr",
+    "de",
+    "es",
+    "pl"
+  ],
   "en": {
     "title": "Part labels for cabinet making: what to print on each piece",
     "desc": "What a good part label shows: job, size, material, edge banding and position. Printable 70 × 37 mm labels and a QR code that opens the part sheet.",
@@ -9,13 +17,31 @@
     "h": "Part labels for cabinet making: <em>what goes on each piece.</em>",
     "lead": "Twenty minutes of cutting can turn into two hours of searching if the parts are not labelled. A good label answers one question quickly: what is this, and where does it go?",
     "sections": [
-      { "h": "1. Which piece it is", "p": "A part number that matches the cut list and the assembly sheet, plus the name of the part (left side, shelf, back). If the three documents use different numbers, the label does more harm than none." },
-      { "h": "2. Which job and which cabinet", "p": "Several cabinets can share the same shop floor. Put the job and the cabinet on the label, so a stray shelf never ends up in the wrong carcass." },
-      { "h": "3. Finished size and material", "p": "The finished size, thickness and material. Anyone can then check a part with a tape measure without opening the project." },
-      { "h": "4. Which edges are banded", "p": "Show the banded edges on a small drawing of the part rather than as a code you have to decode. In Ebanist’s 70 × 37 mm label the edges that get banding are drawn thicker on the part outline." },
-      { "h": "5. A way to the full sheet", "p": "A QR code on the label that opens the full part sheet, with the drilling and slot positions, saves a trip back to the office. In Ebanist the QR opens the part sheet in the app; without an order it carries the part data in the code itself, and no account is needed." }
+      {
+        "h": "1. Which piece it is",
+        "p": "A part number that matches the cut list and the assembly sheet, plus the name of the part (left side, shelf, back). If the three documents use different numbers, the label does more harm than none."
+      },
+      {
+        "h": "2. Which job and which cabinet",
+        "p": "Several cabinets can share the same shop floor. Put the job and the cabinet on the label, so a stray shelf never ends up in the wrong carcass."
+      },
+      {
+        "h": "3. Finished size and material",
+        "p": "The finished size, thickness and material. Anyone can then check a part with a tape measure without opening the project."
+      },
+      {
+        "h": "4. Which edges are banded",
+        "p": "Show the banded edges on a small drawing of the part rather than as a code you have to decode. In Ebanist’s 70 × 37 mm label the edges that get banding are drawn thicker on the part outline."
+      },
+      {
+        "h": "5. A way to the full sheet",
+        "p": "A QR code on the label that opens the full part sheet, with the drilling and slot positions, saves a trip back to the office. In Ebanist the QR opens the part sheet in the app; without an order it carries the part data in the code itself, and no account is needed."
+      }
     ],
-    "note": { "h": "What is free, what is Pro", "p": "You can see every label on screen for free. Printing the label sheets is Pro." },
+    "note": {
+      "h": "What is free, what is Pro",
+      "p": "You can see every label on screen for free. Printing the label sheets is Pro."
+    },
     "cta": "Generate labels from your own drawing",
     "ctaBtn": "Open Ebanist"
   },
@@ -27,14 +53,212 @@
     "h": "Etichete pentru piesele de mobilă: <em>ce scrii pe fiecare piesă.</em>",
     "lead": "Douăzeci de minute de debitare se pot transforma în două ore de căutat piese dacă nu sunt etichetate. O etichetă bună răspunde repede la o singură întrebare: ce e asta și unde merge?",
     "sections": [
-      { "h": "1. Ce piesă e", "p": "Un număr de piesă care coincide cu lista de debitare și cu fișa de montaj, plus numele piesei (lateral stânga, raft, spate). Dacă cele trei documente au numere diferite, eticheta face mai mult rău decât lipsa ei." },
-      { "h": "2. Ce lucrare și ce corp", "p": "Mai multe corpuri pot sta pe același loc în atelier. Pune lucrarea și corpul pe etichetă, ca un raft rătăcit să nu ajungă în alt corp." },
-      { "h": "3. Cota finită și materialul", "p": "Cota finită, grosimea și materialul. Oricine poate atunci verifica o piesă cu ruleta, fără să deschidă proiectul." },
-      { "h": "4. Ce canturi se lipesc", "p": "Arată canturile cu cant pe un desen mic al piesei, nu printr-un cod pe care trebuie să-l descifrezi. În eticheta Ebanist de 70 × 37 mm muchiile cu cant sunt trase mai gros pe conturul piesei." },
-      { "h": "5. Drum spre fișa întreagă", "p": "Un cod QR pe etichetă care deschide fișa completă a piesei, cu pozițiile găurilor și ale canalelor, te scutește de un drum înapoi la birou. În Ebanist QR-ul deschide fișa piesei în aplicație; fără comandă, datele piesei stau chiar în cod, iar contul nu e necesar." }
+      {
+        "h": "1. Ce piesă e",
+        "p": "Un număr de piesă care coincide cu lista de debitare și cu fișa de montaj, plus numele piesei (lateral stânga, raft, spate). Dacă cele trei documente au numere diferite, eticheta face mai mult rău decât lipsa ei."
+      },
+      {
+        "h": "2. Ce lucrare și ce corp",
+        "p": "Mai multe corpuri pot sta pe același loc în atelier. Pune lucrarea și corpul pe etichetă, ca un raft rătăcit să nu ajungă în alt corp."
+      },
+      {
+        "h": "3. Cota finită și materialul",
+        "p": "Cota finită, grosimea și materialul. Oricine poate atunci verifica o piesă cu ruleta, fără să deschidă proiectul."
+      },
+      {
+        "h": "4. Ce canturi se lipesc",
+        "p": "Arată canturile cu cant pe un desen mic al piesei, nu printr-un cod pe care trebuie să-l descifrezi. În eticheta Ebanist de 70 × 37 mm muchiile cu cant sunt trase mai gros pe conturul piesei."
+      },
+      {
+        "h": "5. Drum spre fișa întreagă",
+        "p": "Un cod QR pe etichetă care deschide fișa completă a piesei, cu pozițiile găurilor și ale canalelor, te scutește de un drum înapoi la birou. În Ebanist QR-ul deschide fișa piesei în aplicație; fără comandă, datele piesei stau chiar în cod, iar contul nu e necesar."
+      }
     ],
-    "note": { "h": "Ce e gratuit, ce e Pro", "p": "Poți vedea gratuit toate etichetele pe ecran. Tipărirea foilor de etichete e în Pro." },
+    "note": {
+      "h": "Ce e gratuit, ce e Pro",
+      "p": "Poți vedea gratuit toate etichetele pe ecran. Tipărirea foilor de etichete e în Pro."
+    },
     "cta": "Generează etichete din propriul tău desen",
     "ctaBtn": "Deschide Ebanist"
+  },
+  "it": {
+    "title": "Etichette per i pezzi di un mobile: cosa stampare su ognuno",
+    "desc": "Cosa mostra una buona etichetta: lavoro, misura, materiale, bordi e posizione. Etichette 70 × 37 mm da stampare e un codice QR che apre la scheda del pezzo.",
+    "kicker": "Guida · Etichette",
+    "date": "25 novembre 2026",
+    "h": "Etichette per i pezzi di un mobile: <em>cosa va su ognuno.</em>",
+    "lead": "Venti minuti di taglio possono diventare due ore di ricerca se i pezzi non sono etichettati. Una buona etichetta risponde in fretta a una domanda: che pezzo è e dove va?",
+    "sections": [
+      {
+        "h": "1. Che pezzo è",
+        "p": "Un numero che coincide con la distinta e con la scheda di montaggio, più il nome del pezzo (fianco sinistro, ripiano, schienale). Se i tre documenti usano numeri diversi, l'etichetta fa più danni che se non ci fosse."
+      },
+      {
+        "h": "2. Quale lavoro e quale mobile",
+        "p": "Più mobili possono stare insieme in laboratorio. Scrivi sull'etichetta il lavoro e il mobile, così un ripiano smarrito non finisce mai nella struttura sbagliata."
+      },
+      {
+        "h": "3. Misura finita e materiale",
+        "p": "La misura finita, lo spessore e il materiale. Così chiunque può controllare un pezzo con il metro senza aprire il progetto."
+      },
+      {
+        "h": "4. Quali lati sono bordati",
+        "p": "Mostra i lati bordati su un piccolo disegno del pezzo, non con un codice da decifrare. Nell'etichetta 70 × 37 mm di Ebanist i lati da bordare sono disegnati più spessi sul contorno del pezzo."
+      },
+      {
+        "h": "5. Un modo per arrivare alla scheda completa",
+        "p": "Un codice QR sull'etichetta che apre la scheda del pezzo, con la posizione di fori e canali, evita un viaggio in ufficio. In Ebanist il QR apre la scheda nell'app; senza un ordine, i dati del pezzo stanno nel codice stesso e non serve un account."
+      }
+    ],
+    "note": {
+      "h": "Cosa è gratis, cosa è Pro",
+      "p": "Puoi vedere gratis ogni etichetta sullo schermo. La stampa dei fogli di etichette è Pro."
+    },
+    "cta": "Genera le etichette dal tuo disegno",
+    "ctaBtn": "Apri Ebanist"
+  },
+  "fr": {
+    "title": "Étiquettes de pièces en menuiserie : que mettre sur chaque pièce",
+    "desc": "Ce que montre une bonne étiquette : chantier, cote, matériau, chants et position. Étiquettes 70 × 37 mm à imprimer et un QR code qui ouvre la fiche de la pièce.",
+    "kicker": "Guide · Étiquettes",
+    "date": "25 novembre 2026",
+    "h": "Étiquettes de pièces en menuiserie : <em>que mettre sur chacune.</em>",
+    "lead": "Vingt minutes de découpe peuvent devenir deux heures de recherche si les pièces ne sont pas étiquetées. Une bonne étiquette répond vite à une question : qu'est-ce que c'est, et où cela va-t-il ?",
+    "sections": [
+      {
+        "h": "1. De quelle pièce il s'agit",
+        "p": "Un numéro identique dans la liste de débit et la fiche de montage, plus le nom de la pièce (côté gauche, étagère, dos). Si les trois documents utilisent des numéros différents, l'étiquette fait plus de mal que son absence."
+      },
+      {
+        "h": "2. Quel chantier et quel meuble",
+        "p": "Plusieurs meubles peuvent se partager le même atelier. Indiquez le chantier et le meuble sur l'étiquette : une étagère égarée ne finira jamais dans le mauvais caisson."
+      },
+      {
+        "h": "3. Cote finie et matériau",
+        "p": "La cote finie, l'épaisseur et le matériau. Chacun peut alors contrôler une pièce au mètre sans ouvrir le projet."
+      },
+      {
+        "h": "4. Quels côtés ont un chant",
+        "p": "Montrez les côtés plaqués sur un petit dessin de la pièce plutôt qu'avec un code à déchiffrer. Sur l'étiquette 70 × 37 mm d'Ebanist, les côtés à plaquer sont tracés plus épais sur le contour de la pièce."
+      },
+      {
+        "h": "5. Un accès à la fiche complète",
+        "p": "Un QR code sur l'étiquette qui ouvre la fiche de la pièce, avec la position des perçages et des rainures, évite un aller-retour au bureau. Dans Ebanist, le QR ouvre la fiche dans l'application ; sans commande, il contient lui-même les données de la pièce et aucun compte n'est nécessaire."
+      }
+    ],
+    "note": {
+      "h": "Ce qui est gratuit, ce qui est Pro",
+      "p": "Vous pouvez voir gratuitement chaque étiquette à l'écran. L'impression des planches d'étiquettes est Pro."
+    },
+    "cta": "Générez les étiquettes à partir de votre dessin",
+    "ctaBtn": "Ouvrir Ebanist"
+  },
+  "de": {
+    "title": "Teileetiketten im Möbelbau: was auf jedes Teil gehört",
+    "desc": "Was ein gutes Etikett zeigt: Auftrag, Maß, Material, Kanten und Position. Druckbare Etiketten 70 × 37 mm und ein QR-Code, der das Teileblatt öffnet.",
+    "kicker": "Ratgeber · Etiketten",
+    "date": "25. November 2026",
+    "h": "Teileetiketten im Möbelbau: <em>was auf jedes Teil gehört.</em>",
+    "lead": "Aus zwanzig Minuten Zuschnitt werden leicht zwei Stunden Suchen, wenn die Teile nicht beschriftet sind. Ein gutes Etikett beantwortet schnell eine Frage: Was ist das, und wohin gehört es?",
+    "sections": [
+      {
+        "h": "1. Welches Teil es ist",
+        "p": "Eine Teilenummer, die mit Zuschnittliste und Montageblatt übereinstimmt, dazu der Name des Teils (linke Seite, Boden, Rückwand). Verwenden die drei Unterlagen verschiedene Nummern, schadet das Etikett mehr, als es nützt."
+      },
+      {
+        "h": "2. Welcher Auftrag und welcher Schrank",
+        "p": "In der Werkstatt stehen oft mehrere Schränke gleichzeitig. Schreiben Sie Auftrag und Schrank auf das Etikett, dann landet ein verirrter Boden nie im falschen Korpus."
+      },
+      {
+        "h": "3. Fertigmaß und Material",
+        "p": "Fertigmaß, Dicke und Material. So kann jeder ein Teil mit dem Maßband prüfen, ohne das Projekt zu öffnen."
+      },
+      {
+        "h": "4. Welche Kanten ein Kantenband bekommen",
+        "p": "Zeigen Sie die Kanten auf einer kleinen Zeichnung des Teils statt mit einem Code, den man entschlüsseln muss. Auf dem Etikett 70 × 37 mm von Ebanist sind die Kanten mit Kantenband im Umriss dicker gezeichnet."
+      },
+      {
+        "h": "5. Ein Weg zum vollständigen Blatt",
+        "p": "Ein QR-Code auf dem Etikett, der das Teileblatt mit den Positionen von Bohrungen und Nuten öffnet, erspart den Weg ins Büro. In Ebanist öffnet der QR-Code das Teileblatt in der App; ohne Auftrag stehen die Teiledaten im Code selbst, und es ist kein Konto nötig."
+      }
+    ],
+    "note": {
+      "h": "Was kostenlos ist, was Pro ist",
+      "p": "Auf dem Bildschirm sehen Sie jedes Etikett kostenlos. Das Drucken der Etikettenbögen gehört zu Pro."
+    },
+    "cta": "Erzeugen Sie Etiketten aus Ihrer eigenen Zeichnung",
+    "ctaBtn": "Ebanist öffnen"
+  },
+  "pl": {
+    "title": "Etykiety elementów mebli: co wydrukować na każdym z nich",
+    "desc": "Co pokazuje dobra etykieta: zlecenie, wymiar, materiał, obrzeża i miejsce. Etykiety 70 × 37 mm do druku i kod QR, który otwiera kartę elementu.",
+    "kicker": "Poradnik · Etykiety",
+    "date": "25 listopada 2026",
+    "h": "Etykiety elementów mebli: <em>co umieścić na każdym z nich.</em>",
+    "lead": "Dwadzieścia minut cięcia może zmienić się w dwie godziny szukania, jeśli elementy nie są opisane. Dobra etykieta szybko odpowiada na jedno pytanie: co to jest i gdzie ma trafić?",
+    "sections": [
+      {
+        "h": "1. Który to element",
+        "p": "Numer zgodny z listą cięcia i kartą montażu oraz nazwa elementu (bok lewy, półka, plecy). Jeśli te trzy dokumenty mają różne numery, etykieta szkodzi bardziej niż jej brak."
+      },
+      {
+        "h": "2. Które zlecenie i która szafka",
+        "p": "W warsztacie może stać naraz kilka szafek. Umieść na etykiecie zlecenie i szafkę, a zagubiona półka nigdy nie trafi do niewłaściwego korpusu."
+      },
+      {
+        "h": "3. Wymiar gotowy i materiał",
+        "p": "Wymiar gotowy, grubość i materiał. Wtedy każdy sprawdzi element miarką, bez otwierania projektu."
+      },
+      {
+        "h": "4. Które krawędzie są oklejone",
+        "p": "Pokaż oklejone krawędzie na małym rysunku elementu, a nie jako kod do odszyfrowania. Na etykiecie 70 × 37 mm w Ebanist krawędzie do oklejenia są na obrysie narysowane grubszą linią."
+      },
+      {
+        "h": "5. Droga do pełnej karty",
+        "p": "Kod QR na etykiecie, który otwiera kartę elementu z położeniem otworów i rowków, oszczędza drogi do biura. W Ebanist kod QR otwiera kartę elementu w aplikacji; bez zlecenia dane elementu są w samym kodzie i konto nie jest potrzebne."
+      }
+    ],
+    "note": {
+      "h": "Co jest darmowe, a co w Pro",
+      "p": "Każdą etykietę możesz zobaczyć na ekranie za darmo. Drukowanie arkuszy etykiet należy do Pro."
+    },
+    "cta": "Wygeneruj etykiety z własnego rysunku",
+    "ctaBtn": "Otwórz Ebanist"
+  },
+  "es": {
+    "title": "Etiquetas para las piezas de un mueble: qué poner en cada una",
+    "desc": "Qué muestra una buena etiqueta: trabajo, medida, material, cantos y posición. Etiquetas de 70 × 37 mm para imprimir y un código QR que abre la ficha de la pieza.",
+    "kicker": "Guía · Etiquetas",
+    "date": "25 de noviembre de 2026",
+    "h": "Etiquetas para las piezas de un mueble: <em>qué va en cada una.</em>",
+    "lead": "Veinte minutos de corte pueden convertirse en dos horas de búsqueda si las piezas no llevan etiqueta. Una buena etiqueta responde rápido a una pregunta: ¿qué es esto y dónde va?",
+    "sections": [
+      {
+        "h": "1. Qué pieza es",
+        "p": "Un número que coincida con la lista de corte y la hoja de montaje, más el nombre de la pieza (lateral izquierdo, estante, trasera). Si los tres documentos usan números distintos, la etiqueta hace más daño que no tenerla."
+      },
+      {
+        "h": "2. Qué trabajo y qué mueble",
+        "p": "Varios muebles pueden compartir el mismo taller. Pon el trabajo y el mueble en la etiqueta, y un estante perdido nunca acabará en el casco equivocado."
+      },
+      {
+        "h": "3. Medida acabada y material",
+        "p": "La medida acabada, el grosor y el material. Así cualquiera puede comprobar una pieza con el metro sin abrir el proyecto."
+      },
+      {
+        "h": "4. Qué lados llevan canto",
+        "p": "Muestra los lados canteados en un pequeño dibujo de la pieza, no con un código que haya que descifrar. En la etiqueta de 70 × 37 mm de Ebanist, los lados que llevan canto se dibujan más gruesos en el contorno."
+      },
+      {
+        "h": "5. Un camino a la ficha completa",
+        "p": "Un código QR en la etiqueta que abre la ficha de la pieza, con la posición de taladros y ranuras, ahorra un viaje a la oficina. En Ebanist el QR abre la ficha en la aplicación; sin un pedido, los datos de la pieza van en el propio código y no hace falta cuenta."
+      }
+    ],
+    "note": {
+      "h": "Qué es gratis y qué es Pro",
+      "p": "Puedes ver gratis cada etiqueta en pantalla. Imprimir las hojas de etiquetas es Pro."
+    },
+    "cta": "Genera etiquetas a partir de tu propio dibujo",
+    "ctaBtn": "Abrir Ebanist"
   }
 }

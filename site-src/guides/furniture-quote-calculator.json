@@ -1,6 +1,14 @@
 {
   "date": "2026-11-25",
-  "langs": ["en", "ro"],
+  "langs": [
+    "en",
+    "ro",
+    "it",
+    "fr",
+    "de",
+    "es",
+    "pl"
+  ],
   "en": {
     "title": "How to price a furniture job: a quote calculator that counts everything",
     "desc": "How to price custom furniture without losing money: boards, offcuts, hardware, edge banding, labour and margin. A free calculator inside Ebanist.",
@@ -9,14 +17,35 @@
     "h": "How to price a furniture job: <em>count everything once.</em>",
     "lead": "Most underpriced jobs are not underpriced on purpose. Something was left out: the offcuts, a hinge count, an hour of installation. Here is the checklist, and how to get each number from the project instead of from memory.",
     "sections": [
-      { "h": "1. Boards, not square metres of parts", "p": "You buy whole boards. The parts of a cabinet never fill them completely, so the cost is the number of boards from the cutting plan, not the total area of the parts. Ebanist gives the number of boards from the layout, so the quote starts from what you will really buy." },
-      { "h": "2. Edge banding by the metre", "p": "Edge banding is cheap per metre and easy to forget in a long job. It should come from the same list as the parts, with the edges marked, not from a guess." },
-      { "h": "3. Hardware counted once", "p": "Hinges, runners, handles, connectors, feet. Count them from the project, per cabinet, and use the real catalogue price. Ebanist counts hardware once and uses the same count in the quote and in the assembly sheet, so the two never disagree. You can edit prices, and add your own articles." },
-      { "h": "4. Labour in hours, by operation", "p": "Cutting, edging, drilling, assembly, delivery, installation. Estimate hours per operation from jobs you have already timed. A single lump sum hides the operation you always underestimate." },
-      { "h": "5. Margin on top, then tax", "p": "Costs first, then your margin, then VAT where it applies. Keep them as separate lines so you can see what a discount really costs you." },
-      { "h": "6. Show the client, not a spreadsheet", "p": "A clear quote with the cabinet drawn next to the price closes faster than a table. In Ebanist the offer is built from the same project; client mode lets the customer choose between variants and sign on screen." }
+      {
+        "h": "1. Boards, not square metres of parts",
+        "p": "You buy whole boards. The parts of a cabinet never fill them completely, so the cost is the number of boards from the cutting plan, not the total area of the parts. Ebanist gives the number of boards from the layout, so the quote starts from what you will really buy."
+      },
+      {
+        "h": "2. Edge banding by the metre",
+        "p": "Edge banding is cheap per metre and easy to forget in a long job. It should come from the same list as the parts, with the edges marked, not from a guess."
+      },
+      {
+        "h": "3. Hardware counted once",
+        "p": "Hinges, runners, handles, connectors, feet. Count them from the project, per cabinet, and use the real catalogue price. Ebanist counts hardware once and uses the same count in the quote and in the assembly sheet, so the two never disagree. You can edit prices, and add your own articles."
+      },
+      {
+        "h": "4. Labour in hours, by operation",
+        "p": "Cutting, edging, drilling, assembly, delivery, installation. Estimate hours per operation from jobs you have already timed. A single lump sum hides the operation you always underestimate."
+      },
+      {
+        "h": "5. Margin on top, then tax",
+        "p": "Costs first, then your margin, then VAT where it applies. Keep them as separate lines so you can see what a discount really costs you."
+      },
+      {
+        "h": "6. Show the client, not a spreadsheet",
+        "p": "A clear quote with the cabinet drawn next to the price closes faster than a table. In Ebanist the offer is built from the same project; client mode lets the customer choose between variants and sign on screen."
+      }
     ],
-    "note": { "h": "What is free, what is Pro", "p": "Free: one project and the quote on screen. Pro: the PDF quote, client mode with variants and signature, and unlimited projects." },
+    "note": {
+      "h": "What is free, what is Pro",
+      "p": "Free: one project and the quote on screen. Pro: the PDF quote, client mode with variants and signature, and unlimited projects."
+    },
     "cta": "Price your next job from the drawing",
     "ctaBtn": "Open Ebanist"
   },
@@ -28,15 +57,236 @@
     "h": "Cum prețuiești o lucrare de mobilă: <em>numeri totul o singură dată.</em>",
     "lead": "Cele mai multe lucrări subprețuite nu sunt subprețuite dinadins. Ceva a rămas pe dinafară: resturile, numărul de balamale, o oră de montaj. Iată lista de verificat și cum scoți fiecare număr din proiect, nu din memorie.",
     "sections": [
-      { "h": "1. Plăci întregi, nu metri pătrați de piese", "p": "Cumperi plăci întregi. Piesele unui corp nu le umplu niciodată complet, deci costul e numărul de plăci din planul de tăiere, nu suprafața totală a pieselor. Ebanist dă numărul de plăci din vederea Debitare, așa că devizul pornește de la ce vei cumpăra de fapt." },
-      { "h": "2. Cantul, la metru", "p": "Cantul e ieftin pe metru și ușor de uitat într-o lucrare lungă. Trebuie să vină din aceeași listă ca piesele, cu canturile marcate, nu din presupuneri." },
-      { "h": "3. Feroneria, numărată o singură dată", "p": "Balamale, glisiere, mânere, conectori, picioare. Numără-le din proiect, pe corp, și folosește prețul real din catalog. Ebanist numără feroneria o singură dată și folosește același număr în deviz și în fișa de montaj, deci cele două nu se contrazic. Poți edita prețurile și adăuga articole proprii." },
-      { "h": "4. Manopera, în ore, pe operații", "p": "Debitare, cantuire, găurire, montaj în atelier, transport, montaj la client. Estimează orele pe operație din lucrări pe care le-ai cronometrat deja. O sumă globală ascunde operația pe care o subestimezi mereu." },
-      { "h": "5. Marja deasupra, apoi TVA-ul", "p": "Costurile întâi, apoi marja ta, apoi TVA unde se aplică. Ține-le pe rânduri separate ca să vezi cât te costă de fapt un discount." },
-      { "h": "6. Arată-i clientului desenul, nu un tabel", "p": "O ofertă clară, cu corpul desenat lângă preț, se închide mai repede decât un tabel. În Ebanist oferta se face din același proiect; modul Client lasă clientul să aleagă între variante și să semneze pe ecran." }
+      {
+        "h": "1. Plăci întregi, nu metri pătrați de piese",
+        "p": "Cumperi plăci întregi. Piesele unui corp nu le umplu niciodată complet, deci costul e numărul de plăci din planul de tăiere, nu suprafața totală a pieselor. Ebanist dă numărul de plăci din vederea Debitare, așa că devizul pornește de la ce vei cumpăra de fapt."
+      },
+      {
+        "h": "2. Cantul, la metru",
+        "p": "Cantul e ieftin pe metru și ușor de uitat într-o lucrare lungă. Trebuie să vină din aceeași listă ca piesele, cu canturile marcate, nu din presupuneri."
+      },
+      {
+        "h": "3. Feroneria, numărată o singură dată",
+        "p": "Balamale, glisiere, mânere, conectori, picioare. Numără-le din proiect, pe corp, și folosește prețul real din catalog. Ebanist numără feroneria o singură dată și folosește același număr în deviz și în fișa de montaj, deci cele două nu se contrazic. Poți edita prețurile și adăuga articole proprii."
+      },
+      {
+        "h": "4. Manopera, în ore, pe operații",
+        "p": "Debitare, cantuire, găurire, montaj în atelier, transport, montaj la client. Estimează orele pe operație din lucrări pe care le-ai cronometrat deja. O sumă globală ascunde operația pe care o subestimezi mereu."
+      },
+      {
+        "h": "5. Marja deasupra, apoi TVA-ul",
+        "p": "Costurile întâi, apoi marja ta, apoi TVA unde se aplică. Ține-le pe rânduri separate ca să vezi cât te costă de fapt un discount."
+      },
+      {
+        "h": "6. Arată-i clientului desenul, nu un tabel",
+        "p": "O ofertă clară, cu corpul desenat lângă preț, se închide mai repede decât un tabel. În Ebanist oferta se face din același proiect; modul Client lasă clientul să aleagă între variante și să semneze pe ecran."
+      }
     ],
-    "note": { "h": "Ce e gratuit, ce e Pro", "p": "Gratuit: un proiect și devizul pe ecran. Pro: oferta PDF, modul Client cu variante și semnătură, și proiecte nelimitate." },
+    "note": {
+      "h": "Ce e gratuit, ce e Pro",
+      "p": "Gratuit: un proiect și devizul pe ecran. Pro: oferta PDF, modul Client cu variante și semnătură, și proiecte nelimitate."
+    },
     "cta": "Prețuiește următoarea lucrare direct din desen",
     "ctaBtn": "Deschide Ebanist"
+  },
+  "it": {
+    "title": "Come fare il prezzo di un mobile: un preventivo che conta tutto",
+    "desc": "Come fare il prezzo di un mobile su misura senza rimetterci: pannelli, sfridi, ferramenta, bordi, manodopera e margine. Un calcolatore gratuito in Ebanist.",
+    "kicker": "Guida · Preventivi",
+    "date": "25 novembre 2026",
+    "h": "Come fare il prezzo di un mobile: <em>conta tutto una volta sola.</em>",
+    "lead": "Quasi nessuno chiede poco apposta. È rimasto fuori qualcosa: gli sfridi, qualche cerniera, un'ora di montaggio. Ecco la lista di controllo e come ricavare ogni numero dal progetto invece che dalla memoria.",
+    "sections": [
+      {
+        "h": "1. Pannelli, non metri quadri di pezzi",
+        "p": "Si comprano pannelli interi. I pezzi di un mobile non li riempiono mai del tutto, quindi il costo è il numero di pannelli del piano di taglio, non la superficie totale dei pezzi. Ebanist ricava il numero di pannelli dal piano, così il preventivo parte da quello che comprerai davvero."
+      },
+      {
+        "h": "2. Il bordo al metro",
+        "p": "Il bordo costa poco al metro ed è facile dimenticarlo in un lavoro lungo. Deve arrivare dalla stessa distinta dei pezzi, con i lati segnati, non da una stima."
+      },
+      {
+        "h": "3. La ferramenta contata una volta",
+        "p": "Cerniere, guide, maniglie, giunzioni, piedini. Contali dal progetto, mobile per mobile, e usa il prezzo vero del catalogo. Ebanist conta la ferramenta una volta sola e usa lo stesso conteggio nel preventivo e nella scheda di montaggio, così i due non si contraddicono mai. Puoi modificare i prezzi e aggiungere i tuoi articoli."
+      },
+      {
+        "h": "4. La manodopera in ore, per lavorazione",
+        "p": "Taglio, bordatura, foratura, assemblaggio, consegna, montaggio. Stima le ore per lavorazione partendo da lavori che hai già cronometrato. Una cifra unica nasconde proprio la lavorazione che sottovaluti sempre."
+      },
+      {
+        "h": "5. Prima il margine, poi l'IVA",
+        "p": "Prima i costi, poi il tuo margine, poi l'IVA dove si applica. Tienili su righe separate: così vedi quanto ti costa davvero uno sconto."
+      },
+      {
+        "h": "6. Mostra il mobile al cliente, non un foglio di calcolo",
+        "p": "Un preventivo chiaro, con il mobile disegnato accanto al prezzo, si chiude prima di una tabella. In Ebanist l'offerta nasce dallo stesso progetto; la modalità Cliente permette di scegliere tra le varianti e firmare sullo schermo."
+      }
+    ],
+    "note": {
+      "h": "Cosa è gratis, cosa è Pro",
+      "p": "Gratis: un progetto e il preventivo sullo schermo. Pro: il preventivo in PDF, la modalità Cliente con varianti e firma, e progetti illimitati."
+    },
+    "cta": "Fai il prezzo del prossimo lavoro partendo dal disegno",
+    "ctaBtn": "Apri Ebanist"
+  },
+  "fr": {
+    "title": "Chiffrer un meuble sur mesure : un devis qui compte tout",
+    "desc": "Chiffrer un meuble sur mesure sans perdre d'argent : panneaux, chutes, quincaillerie, chants, main-d'œuvre et marge. Un calculateur gratuit dans Ebanist.",
+    "kicker": "Guide · Devis",
+    "date": "25 novembre 2026",
+    "h": "Chiffrer un meuble sur mesure : <em>tout compter, une seule fois.</em>",
+    "lead": "Personne ne chiffre trop bas exprès. Quelque chose a été oublié : les chutes, quelques charnières, une heure de pose. Voici la liste de contrôle, et comment tirer chaque chiffre du projet plutôt que de mémoire.",
+    "sections": [
+      {
+        "h": "1. Des panneaux, pas des mètres carrés de pièces",
+        "p": "Vous achetez des panneaux entiers. Les pièces d'un meuble ne les remplissent jamais complètement : le coût est donc le nombre de panneaux du plan de découpe, pas la surface totale des pièces. Ebanist donne le nombre de panneaux à partir du plan ; le devis part ainsi de ce que vous achèterez vraiment."
+      },
+      {
+        "h": "2. Le chant au mètre",
+        "p": "Le chant ne coûte pas cher au mètre et s'oublie facilement sur un long chantier. Il doit venir de la même liste que les pièces, avec les côtés marqués, pas d'une estimation."
+      },
+      {
+        "h": "3. La quincaillerie comptée une seule fois",
+        "p": "Charnières, coulisses, poignées, assemblages, pieds. Comptez-les à partir du projet, meuble par meuble, avec le vrai prix du catalogue. Ebanist compte la quincaillerie une seule fois et utilise le même compte dans le devis et dans la fiche de montage : les deux ne se contredisent jamais. Vous pouvez modifier les prix et ajouter vos propres articles."
+      },
+      {
+        "h": "4. La main-d'œuvre en heures, par opération",
+        "p": "Découpe, placage de chant, perçage, assemblage, livraison, pose. Estimez les heures par opération à partir de chantiers déjà chronométrés. Un forfait unique cache justement l'opération que vous sous-estimez toujours."
+      },
+      {
+        "h": "5. La marge ensuite, puis la TVA",
+        "p": "D'abord les coûts, puis votre marge, puis la TVA lorsqu'elle s'applique. Gardez des lignes séparées pour voir ce qu'une remise vous coûte vraiment."
+      },
+      {
+        "h": "6. Montrez le meuble au client, pas un tableur",
+        "p": "Un devis clair, avec le meuble dessiné à côté du prix, se signe plus vite qu'un tableau. Dans Ebanist, l'offre vient du même projet ; le mode Client permet de choisir entre des variantes et de signer à l'écran."
+      }
+    ],
+    "note": {
+      "h": "Ce qui est gratuit, ce qui est Pro",
+      "p": "Gratuit : un projet et le devis à l'écran. Pro : le devis en PDF, le mode Client avec variantes et signature, et des projets illimités."
+    },
+    "cta": "Chiffrez votre prochain chantier à partir du dessin",
+    "ctaBtn": "Ouvrir Ebanist"
+  },
+  "de": {
+    "title": "Möbel richtig kalkulieren: ein Angebot, das alles zählt",
+    "desc": "Maßmöbel kalkulieren, ohne draufzuzahlen: Platten, Verschnitt, Beschläge, Kanten, Arbeitszeit und Marge. Ein kostenloser Rechner in Ebanist.",
+    "kicker": "Ratgeber · Angebote",
+    "date": "25. November 2026",
+    "h": "Möbel richtig kalkulieren: <em>alles genau einmal zählen.</em>",
+    "lead": "Kaum jemand kalkuliert absichtlich zu niedrig. Etwas wurde vergessen: der Verschnitt, ein paar Scharniere, eine Stunde Montage. Hier ist die Checkliste, und so holen Sie jede Zahl aus dem Projekt statt aus dem Gedächtnis.",
+    "sections": [
+      {
+        "h": "1. Platten, nicht Quadratmeter Teile",
+        "p": "Sie kaufen ganze Platten. Die Teile eines Schranks füllen sie nie vollständig. Die Kosten ergeben sich also aus der Plattenzahl im Schnittplan, nicht aus der Gesamtfläche der Teile. Ebanist nimmt die Plattenzahl aus der Aufteilung, so beginnt das Angebot mit dem, was Sie wirklich kaufen."
+      },
+      {
+        "h": "2. Kantenband nach Metern",
+        "p": "Kantenband ist pro Meter günstig und wird bei großen Aufträgen leicht vergessen. Es sollte aus derselben Liste kommen wie die Teile, mit markierten Kanten, nicht aus einer Schätzung."
+      },
+      {
+        "h": "3. Beschläge genau einmal gezählt",
+        "p": "Scharniere, Auszüge, Griffe, Verbinder, Füße. Zählen Sie sie aus dem Projekt, Schrank für Schrank, mit dem echten Katalogpreis. Ebanist zählt die Beschläge einmal und verwendet dieselbe Zahl im Angebot und im Montageblatt, daher widersprechen sich beide nie. Preise können Sie ändern und eigene Artikel ergänzen."
+      },
+      {
+        "h": "4. Arbeit in Stunden, je Arbeitsgang",
+        "p": "Zuschnitt, Bekanten, Bohren, Zusammenbau, Lieferung, Montage. Schätzen Sie die Stunden je Arbeitsgang anhand von Aufträgen, deren Zeit Sie schon gemessen haben. Eine einzige Pauschale verdeckt genau den Arbeitsgang, den Sie immer unterschätzen."
+      },
+      {
+        "h": "5. Erst die Marge, dann die Mehrwertsteuer",
+        "p": "Zuerst die Kosten, dann Ihre Marge, dann die Mehrwertsteuer, wo sie anfällt. Führen Sie getrennte Zeilen, damit Sie sehen, was ein Rabatt Sie wirklich kostet."
+      },
+      {
+        "h": "6. Dem Kunden das Möbel zeigen, keine Tabelle",
+        "p": "Ein klares Angebot mit dem gezeichneten Möbel neben dem Preis führt schneller zum Auftrag als eine Tabelle. In Ebanist entsteht das Angebot aus demselben Projekt; im Kundenmodus kann der Kunde zwischen Varianten wählen und auf dem Bildschirm unterschreiben."
+      }
+    ],
+    "note": {
+      "h": "Was kostenlos ist, was Pro ist",
+      "p": "Kostenlos: ein Projekt und das Angebot auf dem Bildschirm. Pro: das Angebot als PDF, der Kundenmodus mit Varianten und Unterschrift und unbegrenzt viele Projekte."
+    },
+    "cta": "Kalkulieren Sie Ihren nächsten Auftrag aus der Zeichnung",
+    "ctaBtn": "Ebanist öffnen"
+  },
+  "pl": {
+    "title": "Jak wycenić mebel na wymiar: kalkulator, który liczy wszystko",
+    "desc": "Jak wycenić mebel na wymiar i nie stracić: płyty, odpady, okucia, obrzeża, robocizna i marża. Darmowy kalkulator w Ebanist.",
+    "kicker": "Poradnik · Wyceny",
+    "date": "25 listopada 2026",
+    "h": "Jak wycenić mebel na wymiar: <em>policz wszystko raz.</em>",
+    "lead": "Mało kto wycenia za nisko celowo. Coś zostało pominięte: odpady, kilka zawiasów, godzina montażu. Oto lista kontrolna i sposób, jak wziąć każdą liczbę z projektu, a nie z pamięci.",
+    "sections": [
+      {
+        "h": "1. Płyty, nie metry kwadratowe elementów",
+        "p": "Kupujesz całe płyty. Elementy szafki nigdy nie wypełniają ich w całości, więc kosztem jest liczba płyt z planu cięcia, a nie łączna powierzchnia elementów. Ebanist bierze liczbę płyt z rozkroju, więc wycena zaczyna się od tego, co naprawdę kupisz."
+      },
+      {
+        "h": "2. Obrzeże na metry",
+        "p": "Obrzeże jest tanie za metr i łatwo o nim zapomnieć przy dużym zleceniu. Powinno pochodzić z tej samej listy co elementy, z zaznaczonymi krawędziami, a nie z szacunku."
+      },
+      {
+        "h": "3. Okucia policzone raz",
+        "p": "Zawiasy, prowadnice, uchwyty, złącza, nóżki. Policz je z projektu, szafka po szafce, z prawdziwą ceną z katalogu. Ebanist liczy okucia raz i używa tej samej liczby w wycenie i na karcie montażu, więc nigdy sobie nie przeczą. Możesz zmieniać ceny i dodawać własne pozycje."
+      },
+      {
+        "h": "4. Robocizna w godzinach, według operacji",
+        "p": "Cięcie, oklejanie, wiercenie, składanie, dostawa, montaż. Oszacuj godziny na operację na podstawie zleceń, w których czas był już mierzony. Jedna kwota ryczałtowa ukrywa właśnie tę operację, której zawsze nie doszacowujesz."
+      },
+      {
+        "h": "5. Najpierw marża, potem VAT",
+        "p": "Najpierw koszty, potem Twoja marża, potem VAT tam, gdzie obowiązuje. Trzymaj je w osobnych wierszach, żeby widzieć, ile naprawdę kosztuje Cię rabat."
+      },
+      {
+        "h": "6. Pokaż klientowi mebel, a nie arkusz",
+        "p": "Czytelna wycena z meblem narysowanym obok ceny szybciej kończy się zleceniem niż tabela. W Ebanist oferta powstaje z tego samego projektu; w trybie Klient można wybrać wariant i podpisać na ekranie."
+      }
+    ],
+    "note": {
+      "h": "Co jest darmowe, a co w Pro",
+      "p": "Za darmo: jeden projekt i wycena na ekranie. Pro: wycena w PDF, tryb Klient z wariantami i podpisem oraz projekty bez limitu."
+    },
+    "cta": "Wyceń następne zlecenie na podstawie rysunku",
+    "ctaBtn": "Otwórz Ebanist"
+  },
+  "es": {
+    "title": "Cómo presupuestar un mueble a medida sin olvidar nada",
+    "desc": "Cómo poner precio a un mueble a medida sin perder dinero: tableros, retales, herrajes, cantos, mano de obra y margen. Una calculadora gratuita en Ebanist.",
+    "kicker": "Guía · Presupuestos",
+    "date": "25 de noviembre de 2026",
+    "h": "Cómo presupuestar un mueble a medida: <em>cuéntalo todo una sola vez.</em>",
+    "lead": "Casi nadie cobra de menos a propósito. Algo se quedó fuera: los retales, unas bisagras, una hora de montaje. Aquí tienes la lista de control y cómo sacar cada número del proyecto y no de memoria.",
+    "sections": [
+      {
+        "h": "1. Tableros, no metros cuadrados de piezas",
+        "p": "Compras tableros enteros. Las piezas de un mueble nunca los llenan del todo, así que el coste es el número de tableros del plano de corte, no la superficie total de las piezas. Ebanist saca el número de tableros de la distribución, y el presupuesto parte de lo que vas a comprar de verdad."
+      },
+      {
+        "h": "2. El canto, por metros",
+        "p": "El canto es barato por metro y fácil de olvidar en un trabajo largo. Debe salir de la misma lista que las piezas, con los lados marcados, no de una estimación."
+      },
+      {
+        "h": "3. Los herrajes, contados una vez",
+        "p": "Bisagras, guías, tiradores, uniones, patas. Cuéntalos desde el proyecto, mueble por mueble, con el precio real del catálogo. Ebanist cuenta los herrajes una sola vez y usa el mismo recuento en el presupuesto y en la hoja de montaje, así que nunca se contradicen. Puedes cambiar precios y añadir tus propios artículos."
+      },
+      {
+        "h": "4. La mano de obra en horas, por operación",
+        "p": "Corte, canteado, taladrado, ensamblaje, entrega, montaje. Estima las horas por operación a partir de trabajos que ya has cronometrado. Una cifra única esconde justo la operación que siempre calculas a la baja."
+      },
+      {
+        "h": "5. Primero el margen, después el IVA",
+        "p": "Primero los costes, luego tu margen y después el IVA cuando corresponda. Mantenlos en líneas separadas para ver lo que te cuesta de verdad un descuento."
+      },
+      {
+        "h": "6. Enseña el mueble al cliente, no una hoja de cálculo",
+        "p": "Un presupuesto claro, con el mueble dibujado junto al precio, se cierra antes que una tabla. En Ebanist la oferta sale del mismo proyecto; el modo Cliente permite elegir entre variantes y firmar en pantalla."
+      }
+    ],
+    "note": {
+      "h": "Qué es gratis y qué es Pro",
+      "p": "Gratis: un proyecto y el presupuesto en pantalla. Pro: el presupuesto en PDF, el modo Cliente con variantes y firma, y proyectos ilimitados."
+    },
+    "cta": "Presupuesta tu próximo trabajo a partir del dibujo",
+    "ctaBtn": "Abrir Ebanist"
   }
 }
