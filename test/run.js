@@ -8937,6 +8937,23 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cx.close();
   }
 
+  /* D-309: în fila «Documente», documentele vin înaintea tabelelor, iar «PDF listă» se vede pe telefon fără derulare */
+  {
+    const cx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), cp = await cx.newPage(), errs = []; cp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await cp.goto(URL + "?lang=ro"); await cp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    await cp.evaluate(async () => { closeSheets(); await demoLoad("kitchen"); }); await cp.click('nav [data-view="summary"]'); await cp.waitForTimeout(500);
+    const r = await cp.evaluate(() => {
+      window.scrollTo(0, 0); const y = id => document.getElementById(id).getBoundingClientRect(), pdf = y("btnPdf"), nav = document.querySelector('nav [data-view="summary"]');
+      const hit = document.elementFromPoint(pdf.left + 40, pdf.top + pdf.height / 2);
+      return { pdf: Math.round(pdf.bottom), nav: Math.round(nav.getBoundingClientRect().top), hit: !!(hit && hit.closest("#btnPdf")), h: Math.round(pdf.height),
+        order: ["sumKpis", "sgExp_expClient", "sgExp_expShop", "sgExp_expSite", "btnSummary", "btnJson", "sgSumMat", "sgSumHw", "sgSumNest", "sgSumCost"].map(i => y(i).top).every((v, i, a) => !i || v > a[i - 1]),
+        one: document.querySelectorAll("#btnPdf,#btnLabels,#btnMont,#btnQuote,#btnCsv,#offerList").length, title: document.querySelector("#v-summary .vtitle").textContent, tab: nav.textContent.trim(), rows: document.querySelectorAll("#matTable tr").length };
+    });
+    ok("D-309: pe telefon, «PDF listă» se vede în fila Documente fără derulare", r.hit && r.pdf < r.nav && r.h >= 44 && !errs.length, JSON.stringify(r) + errs.join("|"));
+    ok("D-309: documentele sunt înaintea tabelelor, o singură dată, sub titlul filei", r.order && r.one === 6 && r.title === r.tab && r.rows > 1, JSON.stringify(r));
+    await cx.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

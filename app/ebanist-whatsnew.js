@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.215.0", date: "2026-12-27", t: {
+      en: { title: "Documents are at the top", items: ["In the Documents tab, the PDFs, labels, supplier order and assembly sheet now come first, right under the totals. Materials, hardware and costs follow below.", "The page title now matches the tab: Documents."] },
+      ro: { title: "Documentele sunt sus", items: ["În fila Documente, PDF-urile, etichetele, comanda la furnizor și fișa de montaj sunt acum primele, imediat sub totaluri. Materialele, feroneria și costurile vin dedesubt.", "Titlul paginii e acum același cu al filei: Documente."] },
+      it: { title: "I documenti sono in alto", items: ["Nella scheda Documenti, i PDF, le etichette, l’ordine al fornitore e la scheda di montaggio sono ora i primi, subito sotto i totali. Materiali, ferramenta e costi seguono sotto.", "Il titolo della pagina ora è uguale a quello della scheda: Documenti."] },
+      fr: { title: "Les documents sont en haut", items: ["Dans l’onglet Documents, les PDF, les étiquettes, la commande fournisseur et la fiche de montage viennent maintenant en premier, juste sous les totaux. Matériaux, quincaillerie et coûts suivent en dessous.", "Le titre de la page est maintenant celui de l’onglet : Documents."] },
+      de: { title: "Die Dokumente stehen oben", items: ["Im Reiter Dokumente stehen PDFs, Etiketten, Lieferantenbestellung und Montageblatt jetzt zuerst, direkt unter den Summen. Material, Beschläge und Kosten folgen darunter.", "Der Seitentitel heißt jetzt wie der Reiter: Dokumente."] },
+      pl: { title: "Dokumenty są na górze", items: ["W zakładce Dokumenty pliki PDF, etykiety, zamówienie do dostawcy i karta montażu są teraz na początku, tuż pod sumami. Materiały, okucia i koszty są niżej.", "Tytuł strony jest teraz taki sam jak nazwa zakładki: Dokumenty."] },
+      es: { title: "Los documentos están arriba", items: ["En la pestaña Documentos, los PDF, las etiquetas, el pedido al proveedor y la hoja de montaje van ahora primero, justo debajo de los totales. Materiales, herrajes y costes siguen debajo.", "El título de la página ahora coincide con la pestaña: Documentos."] }
+    } },
     { v: "5.214.0", date: "2026-12-27", t: {
       en: { title: "Evening looks like evening", items: ["In Render, with Evening light, the glass wall now shows dusk: a dark blue sky, a warm horizon and the garden in silhouette. Until now it was still daytime outside.", "The curtains no longer look lit by the sun in the evening. Daytime renders are unchanged."] },
       ro: { title: "Seara e seară și afară", items: ["În Render, cu lumina de seară, peretele vitrat arată acum amurgul: cer albastru închis, orizont cald și grădina în siluetă. Până acum, afară era tot zi.", "Seara, perdelele nu mai par luminate de soare. Randările de zi au rămas neschimbate."] },
