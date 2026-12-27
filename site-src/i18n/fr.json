@@ -390,8 +390,8 @@
  "help.meta.desc": "Guides pas à pas d'Ebanist avec captures réelles : première liste de débit, 3D, documents, relevé, mode Client, sauvegardes et Pro. Aussi hors ligne.",
  "help.h": "Maîtrisez Ebanist en dix minutes.",
  "help.lead": "Des guides courts, pas à pas, avec des captures de la vraie application. Le même guide est dans l'application et fonctionne hors ligne.",
- "news.kicker": "Nouveautés",
- "news.h": "Ebanist <em>continue de grandir.</em>",
+ "news.kicker": "Par catégorie",
+ "news.h": "Vous savez quoi faire. <em>Vous trouvez tout de suite où.</em>",
  "news.1.t": "Mode Client : finitions et quincaillerie",
  "news.1.d": "Sur la tablette, le client choisit les finitions et, quand aucune cote ne change, charnières, coulisses et poignées. Le prix suit le calcul du devis.",
  "news.2.t": "Un seul sélecteur de quincaillerie",
@@ -527,5 +527,8 @@
  "pj.open3d": "Ouvrir en 3D",
  "pj.drag": "Faites glisser pour comparer",
  "nav.blog": "Blog",
- "blog.idx.list": "Articles et nouveautés"
+ "blog.idx.list": "Articles et nouveautés",
+ "blog.f.all": "Tous",
+ "blog.f.guide": "Guides",
+ "blog.f.news": "Nouveautés"
 }

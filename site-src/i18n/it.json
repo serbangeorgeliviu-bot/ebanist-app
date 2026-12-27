@@ -390,8 +390,8 @@
  "help.meta.desc": "Guide passo passo per Ebanist con immagini dell'app vera: prima distinta, 3D, documenti, rilievo, modalità Cliente, backup e Pro. Anche nell'app, offline.",
  "help.h": "Impara Ebanist in dieci minuti.",
  "help.lead": "Guide brevi, passo passo, con immagini prese dall'app vera. La stessa guida è dentro l'app e funziona offline.",
- "news.kicker": "Novità",
- "news.h": "Ebanist <em>continua a crescere.</em>",
+ "news.kicker": "Per categoria",
+ "news.h": "Sai cosa vuoi fare. <em>Trovi subito dove.</em>",
  "news.1.t": "Modalità Cliente: finiture e ferramenta",
  "news.1.d": "Sul tablet il cliente sceglie le finiture e, dove non cambia nessuna misura, cerniere, guide e maniglie. Il prezzo segue il calcolo del preventivo.",
  "news.2.t": "Un solo selettore di ferramenta",
@@ -527,5 +527,8 @@
  "pj.open3d": "Apri in 3D",
  "pj.drag": "Trascina per confrontare",
  "nav.blog": "Blog",
- "blog.idx.list": "Articoli e novità"
+ "blog.idx.list": "Articoli e novità",
+ "blog.f.all": "Tutti",
+ "blog.f.guide": "Guide",
+ "blog.f.news": "Novità"
 }

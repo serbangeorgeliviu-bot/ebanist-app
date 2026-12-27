@@ -38,6 +38,7 @@ const tplCut = read("cutlist.html");
 const tplSerie = read("serie.html");
 const SERIES = fs.readdirSync(path.join(SRC, "series")).filter(f => f.endsWith(".json")).sort().map(f => ({ slug: f.slice(0, -5), file: `series/${f}`, ...JSON.parse(read(`series/${f}`)) }));
 /* ajutorul: conținutul e al aplicației (app/ebanist-help.js), nu al site-ului — o singură sursă (D-109) */
+const EBTools = new Function(fs.readFileSync(path.join(ROOT, "app/ebanist-tools.js"), "utf8") + "\nreturn globalThis.EBTools;")();
 const EBHelp = new Function(fs.readFileSync(path.join(ROOT, "app/ebanist-help.js"), "utf8") + "\nreturn globalThis.EBHelp;")();
 const pieces = JSON.parse(read("data/wardrobe-pieces.json"));
 /* CSS-ul intră în pagină: fără cerere care blochează prima randare */
@@ -357,13 +358,28 @@ function guideMedia(L, g) {
   if (g.cover) return `<figure class="wrap blog-hero-img">${guidePic(g, c, false)}${c.cap ? `<figcaption class="mono">${esc(c.cap)}</figcaption>` : ""}</figure>`;
   return "";
 }
+/* D-313: aceleași șase categorii ca în aplicație (nume, descriere, iconiță din app/ebanist-tools.js); textele funcțiilor sunt cele din news.* */
+const CAT_NEWS = { measure: [9], design: [8, 5], hw: [2, 7, 3, 4], cut: [6], client: [1], site: [10] };
+const catCards = L => EBTools.CATS.map(c => `<article class="cat rv" data-cat="${c}"><h3>${EBTools.icon(c)}<span>${esc(EBTools.t(L, "c_" + c))}</span></h3><p class="cat-d">${esc(EBTools.t(L, "d_" + c))}</p>
+        ${CAT_NEWS[c].map(n => `<details><summary>${t(L, `news.${n}.t`)}</summary><p>${t(L, `news.${n}.d`)}</p></details>`).join("")}</article>`).join("\n      ");
+/* articol fără fotografie: desen simplu pe tema lui, nu o poză care ar promite altceva */
+const ART = {
+  "avoid-melamine-chipping": ["cut", '<rect x="20" y="96" width="280" height="22" rx="2"/><path d="M20 104h280" opacity=".5"/><circle cx="160" cy="92" r="52"/><circle cx="160" cy="92" r="9"/><path d="M160 40l7-9 5 11M212 92l9 7-11 5M108 92l-9-7 11-5M197 55l11-1-4 11M123 55l-1-11 11 4"/>'],
+  "cut-list-software": ["cut", '<rect x="40" y="30" width="240" height="140" rx="3"/><path d="M130 30v140M130 100h150M205 30v70M130 135h95M225 100v70M40 120h90"/><path d="M232 142l42 22M232 164l42-22" opacity=".45"/>'],
+  "furniture-quote-calculator": ["client", '<rect x="96" y="22" width="128" height="156" rx="10"/><rect x="112" y="38" width="96" height="32" rx="4"/><path d="M196 47a11 11 0 1 0 0 14M176 51h13M176 57h11"/><path d="M118 90h14M153 90h14M188 90h14M118 116h14M153 116h14M188 116h14M118 142h14M153 142h14M188 142h14" stroke-width="9"/>'],
+  "panel-labels-edge-banding": ["cut", '<path d="M44 44h176l56 56-56 56H44z"/><circle cx="238" cy="100" r="8"/><path d="M62 66h30v30H62zM70 74h14v14H70zM104 66h10M104 80h22M116 92h10M62 108h12M84 108h8M100 108h26M62 124h30M104 124h12"/><path d="M146 74h52M146 92h40M146 126h52" stroke-width="6"/>'],
+  news: ["design", '<path d="M160 26 92 60v80l68 34 68-34V60z"/><path d="m92 60 68 34 68-34M160 94v80"/><path d="M252 34v24M240 46h24M66 132v18M57 141h18"/>']
+};
+const artPic = k => { const [c, d] = ART[k] || ART.news; return `<figure class="blog-thumb blog-art" data-cat="${c}" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d}</svg></figure>`; };
+const blogKind = g => /^whats-new/.test(g.slug) ? "news" : "guide";
 function guideCards(L) {
   return GUIDES.filter(g => !g.project && g.langs.includes(L)).map(g => g.cover
-    ? `<a class="blog-card blog-card-img" href="${guideHome(L, g.slug)}" data-goatcounter-click="blog-guide-${g.slug}">
+    ? `<a class="blog-card blog-card-img" data-kind="${blogKind(g)}" href="${guideHome(L, g.slug)}" data-goatcounter-click="blog-guide-${g.slug}">
       <figure class="blog-thumb">${guidePic(g, { alt: "" })}</figure>
       <div><p class="mono">${esc(g[L].date)}</p><h2 class="case-h2">${esc(g[L].title)}</h2><p>${esc(g[L].desc)}</p><span class="mono blog-read">${t(L, "blog.idx.read")} →</span></div>
     </a>`
-    : `<a class="blog-card blog-card-text" href="${guideHome(L, g.slug)}" data-goatcounter-click="blog-guide-${g.slug}">
+    : `<a class="blog-card blog-card-img" data-kind="${blogKind(g)}" href="${guideHome(L, g.slug)}" data-goatcounter-click="blog-guide-${g.slug}">
+      ${artPic(g.slug)}
       <div><p class="mono">${esc(g[L].date)}</p><h2 class="case-h2">${esc(g[L].title)}</h2><p>${esc(g[L].desc)}</p><span class="mono blog-read">${t(L, "blog.idx.read")} →</span></div>
     </a>`).join("\n    ");
 }
@@ -403,7 +419,7 @@ function render(L, tplSrc = tpl, mode = null) {
     css: CSS, icoIg: ICO_IG, icoFb: ICO_FB, logo: LOGO, splash: SPLASH, lang: L, caseAssetLang: caseAsset(L), url: pageUrl(L), play: `${cfg.PLAY_URL}&hl=${L}&referrer=utm_source%3Debanist-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-${L}`, home: home(L), app: `${cfg.APP_URL}?lang=${L}&utm_source=site&utm_medium=web&utm_campaign=site-${L}`, ver: SITE_VER,
     hreflang: hreflang(), langlinks: langLinks(L), langpick: langPick(L), jsonld: jsonld(L), runtime: runtime(L),
     cutrows: cutRows(L), labels: labels(L), assembly: assembly(L), types: types(L), swatches: swatches(),
-    sheets: sheets(L), caseUrl: caseHome(L), caserows: caseRows(L), priceMonthly: esc(PRICE_M), blogIdx: blogHome(L), helpIdx: helpHome(L), cutIdx: cutHome(L), postUrl: postHome(L), post5Url: post5Home(L), post6Url: post6Home(L), video: `/site/video/ebanist-whats-new-${vidLang(L)}.mp4`, poster: `/site/video/poster-${vidLang(L)}.webp`, og: "blog-whats-new.jpg", guidecards: guideCards(L), blogteaser: blogTeaser(L), projects: projectRows(L), projectsTop: projectRows(L, false), priceFounders: esc(PRICE_F), cmp: cmpRows(L), yearly: esc(t(L, "price.yearly").replace("{y}", PRICE_Y))
+    sheets: sheets(L), cats: catCards(L), artNews: artPic("news"), caseUrl: caseHome(L), caserows: caseRows(L), priceMonthly: esc(PRICE_M), blogIdx: blogHome(L), helpIdx: helpHome(L), cutIdx: cutHome(L), postUrl: postHome(L), post5Url: post5Home(L), post6Url: post6Home(L), video: `/site/video/ebanist-whats-new-${vidLang(L)}.mp4`, poster: `/site/video/poster-${vidLang(L)}.webp`, og: "blog-whats-new.jpg", guidecards: guideCards(L), blogteaser: blogTeaser(L), projects: projectRows(L), projectsTop: projectRows(L, false), priceFounders: esc(PRICE_F), cmp: cmpRows(L), yearly: esc(t(L, "price.yearly").replace("{y}", PRICE_Y))
   };
   if (isCase) Object.assign(blocks, { url: caseUrl(L), hreflang: hreflang(caseUrl), langlinks: langLinks(L, caseHome), langpick: langPick(L, caseHome), jsonld: caseJsonld(L) });
   if (mode === "post") Object.assign(blocks, { url: postUrl(L), hreflang: hreflang(postUrl), langlinks: langLinks(L, postHome), langpick: langPick(L, postHome), jsonld: postJsonld(L) });

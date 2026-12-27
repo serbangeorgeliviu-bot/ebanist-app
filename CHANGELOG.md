@@ -3,6 +3,12 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.219.0 — 27 decembrie 2026
+
+**Toate funcțiile, pe categorii (D-313).** Buton nou sus: funcțiile cu buton propriu, în șase categorii colorate, cu căutare; numele vin de pe butoanele adevărate, iar atingerea deschide ecranul și pornește funcția. Aceleași șase culori pe ecranul Proiecte și în Documente. Lista de piese începe strânsă la proiectele cu peste 6 corpuri, cu buton «Deschide / Strânge toate corpurile». Corpurile de sub vederea 3D stau pe un singur rând derulabil. Pe telefon îngust, Ajutorul e în «Toate funcțiile».
+
+**Site.** Prima pagină: funcțiile pe aceleași șase categorii, în locul listei de noutăți din toamnă. Blog: filtru Ghiduri / Noutăți și desene pentru articolele fără fotografie.
+
 ## 5.218.0 — 27 decembrie 2026
 
 **Etichete pe rolă termică, 100 × 50 mm (D-312).** Buton nou în «Documente», grupa atelierului, și în «Foi pe postazione»: aceleași piese, numere și coduri ca pe coala A4, una pe pagină. Codul QR are 4–6 puncte întregi pe modul la 203 dpi (0,5 mm sau mai mult; pe A4, 0,28 mm); cotele, până la 28 pt; totul negru. În aplicația Android butonul spune că se tipărește de pe calculator. Eticheta A4 e neschimbată.

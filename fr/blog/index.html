@@ -838,6 +838,24 @@ html.xh input,html.xh textarea{cursor:text}
 @media (max-width:359px){.top .bar>.tt-btn{display:none}}
 @media (max-width:760px){.panel3d{right:0}}
 .devs{overflow-x:clip}
+[data-cat=measure]{--cc:#1f6391}[data-cat=design]{--cc:#17694a}[data-cat=hw]{--cc:#6b4fa0}[data-cat=cut]{--cc:#a8480f}[data-cat=client]{--cc:#7d5c00}[data-cat=site]{--cc:#a3324f}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(28px,4vw,56px);align-items:start}
+.cat{padding:clamp(18px,2vw,26px);border-radius:var(--r);background:color-mix(in srgb,var(--cc) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--cc) 26%,transparent);border-top:4px solid var(--cc)}
+.cat h3{display:flex;align-items:center;gap:12px;font:400 clamp(1.35rem,1.9vw,1.7rem)/1.15 var(--serif);color:var(--cc)}
+.cat .tl-ic{width:28px;height:28px;flex:none}
+.cat-d{margin:8px 0 10px;color:var(--txt2);font-size:15px}
+.cat details{border-top:1px solid color-mix(in srgb,var(--cc) 20%,transparent)}
+.cat summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:8px 0;cursor:pointer;font-weight:600;font-size:15px;list-style:none}
+.cat summary::-webkit-details-marker{display:none}.cat summary::after{content:"+";color:var(--cc);font-size:20px;font-weight:400}.cat details[open] summary::after{content:"–"}
+.cat details p{margin:0 0 14px;color:var(--txt2);font-size:15px}
+.blog-f{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.blog-f[hidden],.blog-card[hidden]{display:none}
+.blog-f button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line2);background:var(--paper);color:var(--txt);font:600 15px/1 var(--sans);cursor:pointer}
+.blog-f button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.blog-card-img .blog-art{display:grid;place-items:center;color:var(--cc);background:color-mix(in srgb,var(--cc) 12%,var(--paper))}
+.blog-art svg{width:72%;height:auto;transition:transform 1.2s var(--ease)}.blog-card-img:hover .blog-art svg{transform:scale(1.05)}
+@media (max-width:960px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.cats{grid-template-columns:1fr;gap:10px}}
+@media (max-width:620px){.types{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Ebanist","inLanguage":"fr","url":"https://ebanist.com/fr/blog/","publisher":{"@type":"Organization","name":"Domus Renov SRL"},"blogPost":[{"@type":"BlogPosting","headline":"Nouveautés d’Ebanist 5.79–5.98","url":"https://ebanist.com/fr/blog/whats-new-5-98/","datePublished":"2026-11-21"},{"@type":"BlogPosting","headline":"Nouveautés d’Ebanist 5.46–5.78","url":"https://ebanist.com/fr/blog/whats-new-5-78/","datePublished":"2026-11-17"},{"@type":"BlogPosting","headline":"Nouveautés d'Ebanist 4.57–4.64","url":"https://ebanist.com/fr/blog/whats-new-4-63/","datePublished":"2026-10-18"}]}</script>
 <script data-goatcounter="https://ebanist.goatcounter.com/count" data-goatcounter-settings='{"allow_local":false}' async src="/site/js/count.js"></script>
@@ -958,26 +976,29 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   </section>
   <section class="wrap blog-list">
     <h2 class="case-h2 blog-list-h">Articles et nouveautés</h2>
+    <div class="blog-f" role="group" aria-label="Articles et nouveautés" hidden><button type="button" data-f="" aria-pressed="true">Tous</button><button type="button" data-f="guide" aria-pressed="false">Guides</button><button type="button" data-f="news" aria-pressed="false">Nouveautés</button></div>
     <div class="blog-grid">
-    <a class="blog-card blog-card-img" href="/fr/blog/whats-new-december-2026/" data-goatcounter-click="blog-guide-whats-new-december-2026">
+    <a class="blog-card blog-card-img" data-kind="news" href="/fr/blog/whats-new-december-2026/" data-goatcounter-click="blog-guide-whats-new-december-2026">
       <figure class="blog-thumb"><picture><source type="image/avif" srcset="/site/img/3d-explode-1200.avif"><img src="/site/img/3d-explode-1200.webp" width="1200" height="872" alt="" loading="lazy"></picture></figure>
       <div><p class="mono">21 décembre 2026</p><h2 class="case-h2">Nouveautés d'Ebanist : du 21 novembre au 21 décembre 2026</h2><p>Mode chantier sur le téléphone, fiche de montage pas à pas, meubles de salle de bains, lits coffre, portes Shaker, écran « À la scie » et conception à partir d'une photo avec votre IA.</p><span class="mono blog-read">Lire l'article →</span></div>
     </a>
-    <a class="blog-card blog-card-img" href="/fr/blog/bathroom-furniture-vanity-mirror-column/" data-goatcounter-click="blog-guide-bathroom-furniture-vanity-mirror-column">
+    <a class="blog-card blog-card-img" data-kind="guide" href="/fr/blog/bathroom-furniture-vanity-mirror-column/" data-goatcounter-click="blog-guide-bathroom-furniture-vanity-mirror-column">
       <figure class="blog-thumb"><picture><source type="image/avif" srcset="/site/img/case/bagno-finished-900.avif"><img src="/site/img/case/bagno-finished-900.webp" width="900" height="1200" alt="" loading="lazy"></picture></figure>
       <div><p class="mono">21 décembre 2026</p><h2 class="case-h2">Concevoir des meubles de salle de bains : sous-vasque, armoire à miroir et colonne</h2><p>Comment planifier des meubles de salle de bains qui résistent à l'humidité et à la plomberie : le siphon décide du tiroir, chant scellé, armoire à miroir avec LED, colonne haute, suspension murale.</p><span class="mono blog-read">Lire l'article →</span></div>
     </a>
-    <a class="blog-card blog-card-img" href="/fr/blog/design-furniture-from-a-photo-ai/" data-goatcounter-click="blog-guide-design-furniture-from-a-photo-ai">
+    <a class="blog-card blog-card-img" data-kind="guide" href="/fr/blog/design-furniture-from-a-photo-ai/" data-goatcounter-click="blog-guide-design-furniture-from-a-photo-ai">
       <figure class="blog-thumb"><picture><source type="image/avif" srcset="/site/img/3d-closed-1200.avif"><img src="/site/img/3d-closed-1200.webp" width="1200" height="872" alt="" loading="lazy"></picture></figure>
       <div><p class="mono">21 décembre 2026</p><h2 class="case-h2">Concevoir des meubles à partir d'une photo avec l'IA que vous utilisez déjà</h2><p>Transformez la photo d'une pièce en projet de meubles avec ChatGPT, Claude ou Gemini : vous donnez les cotes, Ebanist rédige la demande et vérifie la réponse. Sans serveur, sans coût en plus.</p><span class="mono blog-read">Lire l'article →</span></div>
     </a>
-    <a class="blog-card blog-card-text" href="/fr/blog/whats-new-5-98/" data-goatcounter-click="blog-card-6">
+    <a class="blog-card blog-card-img" data-kind="news" href="/fr/blog/whats-new-5-98/" data-goatcounter-click="blog-card-6">
+      <figure class="blog-thumb blog-art" data-cat="design" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M160 26 92 60v80l68 34 68-34V60z"/><path d="m92 60 68 34 68-34M160 94v80"/><path d="M252 34v24M240 46h24M66 132v18M57 141h18"/></svg></figure>
       <div><p class="mono">21 novembre 2026</p><h2 class="case-h2">Nouveautés d’Ebanist 5.79–5.98</h2><p>Mode Client, un seul sélecteur de quincaillerie, portes relevables, projets partagés et 109 décors Egger.</p><span class="mono blog-read">Lire l'article →</span></div>
     </a>
-    <a class="blog-card blog-card-text" href="/fr/blog/whats-new-5-78/" data-goatcounter-click="blog-card-5">
+    <a class="blog-card blog-card-img" data-kind="news" href="/fr/blog/whats-new-5-78/" data-goatcounter-click="blog-card-5">
+      <figure class="blog-thumb blog-art" data-cat="design" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M160 26 92 60v80l68 34 68-34V60z"/><path d="m92 60 68 34 68-34M160 94v80"/><path d="M252 34v24M240 46h24M66 132v18M57 141h18"/></svg></figure>
       <div><p class="mono">17 novembre 2026</p><h2 class="case-h2">Nouveautés d’Ebanist 5.46–5.78</h2><p>Quincaillerie en 3D, contrôles avec solutions, cuisines, QR sur les étiquettes, LED dans le devis et montage animé.</p><span class="mono blog-read">Lire l'article →</span></div>
     </a>
-    <a class="blog-card" href="/fr/blog/whats-new-4-63/" data-goatcounter-click="blog-card">
+    <a class="blog-card" data-kind="news" href="/fr/blog/whats-new-4-63/" data-goatcounter-click="blog-card">
       <picture><img src="/site/video/poster-fr.webp" width="1280" height="720" alt="" loading="lazy"></picture>
       <div><p class="mono">18 octobre 2026</p><h2 class="case-h2">Nouveautés d'Ebanist 4.57–4.64</h2><p>Relevé qui contrôle sa fermeture, fiches de fabrication A3, assemblages du minifix au Domino, coulisses d'après les fiches du fabricant.</p><span class="mono blog-read">Lire l'article →</span></div>
     </a>
@@ -1008,6 +1029,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
     <nav class="langs langs-foot" aria-label="Langue"><a href="/blog/" hreflang="en" lang="en">EN</a><a href="/ro/blog/" hreflang="ro" lang="ro">RO</a><a href="/it/blog/" hreflang="it" lang="it">IT</a><a href="/fr/blog/" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="/de/blog/" hreflang="de" lang="de">DE</a><a href="/pl/blog/" hreflang="pl" lang="pl">PL</a><a href="/es/blog/" hreflang="es" lang="es">ES</a></nav>
   </div>
 </footer>
-<script src="/site/js/compare.js?v=5.218.0.s7" defer></script>
+<script src="/site/js/compare.js?v=5.219.0.s7" defer></script>
+<script src="/site/js/blog.js?v=5.219.0.s7" defer></script>
 </body>
 </html>

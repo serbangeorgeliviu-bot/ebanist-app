@@ -390,8 +390,8 @@
  "help.meta.desc": "Przewodniki krok po kroku do Ebanist z prawdziwymi zrzutami: pierwsza lista formatek, 3D, dokumenty, pomiar, tryb Klient, kopie i Pro. Też offline.",
  "help.h": "Poznaj Ebanist w dziesięć minut.",
  "help.lead": "Krótkie przewodniki krok po kroku ze zrzutami ekranu z prawdziwej aplikacji. Ten sam przewodnik jest w aplikacji i działa offline.",
- "news.kicker": "Nowości",
- "news.h": "Ebanist <em>stale rośnie.</em>",
+ "news.kicker": "Według kategorii",
+ "news.h": "Wiesz, co chcesz zrobić. <em>Od razu znajdziesz gdzie.</em>",
  "news.1.t": "Tryb Klienta: wykończenia i okucia",
  "news.1.d": "Na tablecie klient wybiera wykończenia i, gdy nie zmienia to żadnego wymiaru, zawiasy, prowadnice i uchwyty. Cena wynika z kalkulacji wyceny.",
  "news.2.t": "Jeden selektor okuć",
@@ -527,5 +527,8 @@
  "pj.open3d": "Otwórz w 3D",
  "pj.drag": "Przeciągnij, aby porównać",
  "nav.blog": "Blog",
- "blog.idx.list": "Artykuły i nowości"
+ "blog.idx.list": "Artykuły i nowości",
+ "blog.f.all": "Wszystkie",
+ "blog.f.guide": "Poradniki",
+ "blog.f.news": "Nowości"
 }

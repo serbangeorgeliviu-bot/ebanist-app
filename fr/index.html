@@ -839,6 +839,24 @@ html.xh input,html.xh textarea{cursor:text}
 @media (max-width:359px){.top .bar>.tt-btn{display:none}}
 @media (max-width:760px){.panel3d{right:0}}
 .devs{overflow-x:clip}
+[data-cat=measure]{--cc:#1f6391}[data-cat=design]{--cc:#17694a}[data-cat=hw]{--cc:#6b4fa0}[data-cat=cut]{--cc:#a8480f}[data-cat=client]{--cc:#7d5c00}[data-cat=site]{--cc:#a3324f}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(28px,4vw,56px);align-items:start}
+.cat{padding:clamp(18px,2vw,26px);border-radius:var(--r);background:color-mix(in srgb,var(--cc) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--cc) 26%,transparent);border-top:4px solid var(--cc)}
+.cat h3{display:flex;align-items:center;gap:12px;font:400 clamp(1.35rem,1.9vw,1.7rem)/1.15 var(--serif);color:var(--cc)}
+.cat .tl-ic{width:28px;height:28px;flex:none}
+.cat-d{margin:8px 0 10px;color:var(--txt2);font-size:15px}
+.cat details{border-top:1px solid color-mix(in srgb,var(--cc) 20%,transparent)}
+.cat summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:8px 0;cursor:pointer;font-weight:600;font-size:15px;list-style:none}
+.cat summary::-webkit-details-marker{display:none}.cat summary::after{content:"+";color:var(--cc);font-size:20px;font-weight:400}.cat details[open] summary::after{content:"–"}
+.cat details p{margin:0 0 14px;color:var(--txt2);font-size:15px}
+.blog-f{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.blog-f[hidden],.blog-card[hidden]{display:none}
+.blog-f button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line2);background:var(--paper);color:var(--txt);font:600 15px/1 var(--sans);cursor:pointer}
+.blog-f button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.blog-card-img .blog-art{display:grid;place-items:center;color:var(--cc);background:color-mix(in srgb,var(--cc) 12%,var(--paper))}
+.blog-art svg{width:72%;height:auto;transition:transform 1.2s var(--ease)}.blog-card-img:hover .blog-art svg{transform:scale(1.05)}
+@media (max-width:960px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.cats{grid-template-columns:1fr;gap:10px}}
+@media (max-width:620px){.types{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}}
 </style>
 <link rel="preload" as="image" href="/site/img/hero-carcass-900.avif" type="image/avif" media="(max-width:900px)" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ebanist","applicationCategory":"DesignApplication","operatingSystem":"Web, Android","url":"https://ebanist.com/fr/","inLanguage":"fr","installUrl":"https://play.google.com/store/apps/details?id=com.domusrenov.ebanist","description":"Application de conception de meubles : liste de débit, étiquettes, fiche de montage et devis depuis le téléphone. Hors ligne. Gratuit pour 1 projet.","offers":[{"@type":"Offer","name":"Gratuit","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro","price":"9","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"9","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","name":"Founders","price":"149","priceCurrency":"EUR"}],"publisher":{"@type":"Organization","name":"Domus Renov SRL","email":"info@ebanist.com","sameAs":["https://www.tiktok.com/@ebanist.app","https://www.instagram.com/ebanistapp/","https://www.facebook.com/profile.php?id=1338321806034355","https://play.google.com/store/apps/details?id=com.domusrenov.ebanist"]}}</script>
@@ -1329,19 +1347,20 @@ c66 -3 133 -12 160 -22z"/>
 
 <section class="sec news-sec" id="news">
   <div class="wrap">
-    <p class="kicker mono rv">Nouveautés</p>
-    <h2 class="h2 split">Ebanist <em>continue de grandir.</em></h2>
-    <div class="news">
-      <article class="card rv" tabindex="0"><h3>Mode Client : finitions et quincaillerie</h3><p>Sur la tablette, le client choisit les finitions et, quand aucune cote ne change, charnières, coulisses et poignées. Le prix suit le calcul du devis.</p></article>
-      <article class="card rv" tabindex="0"><h3>Un seul sélecteur de quincaillerie</h3><p>Plus de mille articles sous une seule recherche, avec en tête ce qui convient au meuble et la raison pour le reste. Rien ne s’applique tout seul.</p></article>
-      <article class="card rv" tabindex="0"><h3>Une 3D qui montre la quincaillerie</h3><p>Charnières, coulisses Blum, connecteurs Lamello et Festool dessinés d’après les données du fabricant, vrai fil du bois, modes de qualité pour tout téléphone.</p></article>
-      <article class="card rv" tabindex="0"><h3>Portes relevables</h3><p>16 systèmes Blum, Hettich et Häfele, avec la variante de force du tableau du fabricant, des alertes et une porte qui s’ouvre vers le haut en 3D.</p></article>
-      <article class="card rv" tabindex="0"><h3>Projets partagés, sur tous les appareils</h3><p>Ce que vous faites sur le téléphone apparaît sur le PC. Invitez un collègue en lecteur, commentateur ou éditeur, avec un code valable 7 jours.</p></article>
-      <article class="card rv" tabindex="0"><h3>QR sur chaque étiquette</h3><p>Vous scannez l’étiquette à l’atelier et la fiche de la pièce s’ouvre, avec cotes et perçages. Commandes et statuts pour l’équipe.</p></article>
-      <article class="card rv" tabindex="0"><h3>109 décors Egger</h3><p>Unis, bois, pierre, textile, métal et béton, avec le code et le nom officiels, plus trois projets démo prêts à montrer aux clients.</p></article>
-      <article class="card rv" tabindex="0"><h3>Cuisines, LED, bureaux, lits, caissons ronds</h3><p>Niches d’appareils, LED dans le devis, tablette clavier, lits à coffre relevable, caissons ronds, ovales et raccordés avec ouverture en façade.</p></article>
-      <article class="card rv" tabindex="0"><h3>Mode Chantier sur le téléphone</h3><p>Une seule entrée plein écran avec de gros boutons, pensée pour les gants et la faible lumière : relevé, photos, pose meuble par meuble et un procès-verbal de réception avec défauts et signature sur l'écran.</p></article>
-      <article class="card rv" tabindex="0"><h3>Fiche de montage, pas à pas</h3><p>Phases, pièces numérotées, ce qu'il faut à chaque étape, icônes pour deux personnes et fixation au mur. Pour tous les types de meubles : tables, lits, bureaux, corps ronds.</p></article>
+    <p class="kicker mono rv">Par catégorie</p>
+    <h2 class="h2 split">Vous savez quoi faire. <em>Vous trouvez tout de suite où.</em></h2>
+    <div class="cats"><article class="cat rv" data-cat="measure"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16 16 3l5 5L8 21z"/><path d="m7 12 2 2M10 9l2 2M13 6l2 2"/></svg><span>Mesurer</span></h3><p class="cat-d">Murs, hauteurs, obstacles, pièce en 3D</p>
+        <details><summary>Mode Chantier sur le téléphone</summary><p>Une seule entrée plein écran avec de gros boutons, pensée pour les gants et la faible lumière : relevé, photos, pose meuble par meuble et un procès-verbal de réception avec défauts et signature sur l'écran.</p></details></article>
+      <article class="cat rv" data-cat="design"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7.3 12 12l8.7-4.7M12 22V12"/></svg><span>Concevoir</span></h3><p class="cat-d">Projets, meubles, aspect 3D</p>
+        <details><summary>Cuisines, LED, bureaux, lits, caissons ronds</summary><p>Niches d’appareils, LED dans le devis, tablette clavier, lits à coffre relevable, caissons ronds, ovales et raccordés avec ouverture en façade.</p></details><details><summary>Projets partagés, sur tous les appareils</summary><p>Ce que vous faites sur le téléphone apparaît sur le PC. Invitez un collègue en lecteur, commentateur ou éditeur, avec un code valable 7 jours.</p></details></article>
+      <article class="cat rv" data-cat="hw"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><path d="M11 12h10M17 8v8"/><path d="M7 8h.01M7 16h.01"/></svg><span>Matériaux et quincaillerie</span></h3><p class="cat-d">Catalogue, tiroirs, perçages, matériaux</p>
+        <details><summary>Un seul sélecteur de quincaillerie</summary><p>Plus de mille articles sous une seule recherche, avec en tête ce qui convient au meuble et la raison pour le reste. Rien ne s’applique tout seul.</p></details><details><summary>109 décors Egger</summary><p>Unis, bois, pierre, textile, métal et béton, avec le code et le nom officiels, plus trois projets démo prêts à montrer aux clients.</p></details><details><summary>Une 3D qui montre la quincaillerie</summary><p>Charnières, coulisses Blum, connecteurs Lamello et Festool dessinés d’après les données du fabricant, vrai fil du bois, modes de qualité pour tout téléphone.</p></details><details><summary>Portes relevables</summary><p>16 systèmes Blum, Hettich et Häfele, avec la variante de force du tableau du fabricant, des alertes et une porte qui s’ouvre vers le haut en 3D.</p></details></article>
+      <article class="cat rv" data-cat="cut"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><span>Débiter</span></h3><p class="cat-d">Plan de coupe, listes, étiquettes, fournisseur</p>
+        <details><summary>QR sur chaque étiquette</summary><p>Vous scannez l’étiquette à l’atelier et la fiche de la pièce s’ouvre, avec cotes et perçages. Commandes et statuts pour l’équipe.</p></details></article>
+      <article class="cat rv" data-cat="client"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.5l7 3 3 7z"/><path d="m10 13.5 4-4"/></svg><span>Montrer au client</span></h3><p class="cat-d">Présentation, devis, animation</p>
+        <details><summary>Mode Client : finitions et quincaillerie</summary><p>Sur la tablette, le client choisit les finitions et, quand aucune cote ne change, charnières, coulisses et poignées. Le prix suit le calcul du devis.</p></details></article>
+      <article class="cat rv" data-cat="site"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-7h6v7"/></svg><span>Montage et atelier</span></h3><p class="cat-d">Dessins, montage, réception, heures</p>
+        <details><summary>Fiche de montage, pas à pas</summary><p>Phases, pièces numérotées, ce qu'il faut à chaque étape, icônes pour deux personnes et fixation au mur. Pour tous les types de meubles : tables, lits, bureaux, corps ronds.</p></details></article>
     </div>
   </div>
 </section>
@@ -1552,9 +1571,9 @@ c66 -3 133 -12 160 -22z"/>
 <div class="xhair" id="xhair" aria-hidden="true"><i class="xh-h"></i><i class="xh-v"></i><span class="mono" id="xhairTxt"></span></div>
 
 <script src="/app/config/billing.js"></script>
-<script>window.EB={"lang":"fr","langs":["en","ro","it","fr","de","pl","es"],"home":{"en":"/","ro":"/ro/","it":"/it/","fr":"/fr/","de":"/de/","pl":"/pl/","es":"/es/"},"langNames":{"en":"English","ro":"română","it":"italiano","fr":"français","de":"Deutsch","pl":"Polski","es":"Español"},"suggest":{"en":{"text":"This page is also in {lang}.","go":"Switch"},"ro":{"text":"Pagina e disponibilă și în {lang}.","go":"Schimbă"},"it":{"text":"Questa pagina è disponibile anche in {lang}.","go":"Cambia"},"fr":{"text":"Cette page existe aussi en {lang}.","go":"Changer"},"de":{"text":"Diese Seite gibt es auch in dieser Sprache: {lang}.","go":"Wechseln"},"pl":{"text":"Ta strona jest dostępna także w języku: {lang}.","go":"Przełącz"},"es":{"text":"Esta página también está disponible en: {lang}.","go":"Cambiar"}},"yearly":"Annuel — {y} · plus de trois mois offerts","pieces":["CÔTÉ G","CÔTÉ D","SÉPARATION","ÉTAGÈRE","ÉTAGÈRE","SOCLE","CÔTÉ TIROIR","CÔTÉ TIROIR","CÔTÉ TIROIR"],"app":"/app/?lang=fr&utm_source=site&utm_medium=web&utm_campaign=site-fr","ver":"5.218.0.s7"};</script>
-<script src="/site/js/main.js?v=5.218.0.s7" defer></script>
-<script src="/site/js/compare.js?v=5.218.0.s7" defer></script>
-<script src="/site/js/sheets.js?v=5.218.0.s7" defer></script>
+<script>window.EB={"lang":"fr","langs":["en","ro","it","fr","de","pl","es"],"home":{"en":"/","ro":"/ro/","it":"/it/","fr":"/fr/","de":"/de/","pl":"/pl/","es":"/es/"},"langNames":{"en":"English","ro":"română","it":"italiano","fr":"français","de":"Deutsch","pl":"Polski","es":"Español"},"suggest":{"en":{"text":"This page is also in {lang}.","go":"Switch"},"ro":{"text":"Pagina e disponibilă și în {lang}.","go":"Schimbă"},"it":{"text":"Questa pagina è disponibile anche in {lang}.","go":"Cambia"},"fr":{"text":"Cette page existe aussi en {lang}.","go":"Changer"},"de":{"text":"Diese Seite gibt es auch in dieser Sprache: {lang}.","go":"Wechseln"},"pl":{"text":"Ta strona jest dostępna także w języku: {lang}.","go":"Przełącz"},"es":{"text":"Esta página también está disponible en: {lang}.","go":"Cambiar"}},"yearly":"Annuel — {y} · plus de trois mois offerts","pieces":["CÔTÉ G","CÔTÉ D","SÉPARATION","ÉTAGÈRE","ÉTAGÈRE","SOCLE","CÔTÉ TIROIR","CÔTÉ TIROIR","CÔTÉ TIROIR"],"app":"/app/?lang=fr&utm_source=site&utm_medium=web&utm_campaign=site-fr","ver":"5.219.0.s7"};</script>
+<script src="/site/js/main.js?v=5.219.0.s7" defer></script>
+<script src="/site/js/compare.js?v=5.219.0.s7" defer></script>
+<script src="/site/js/sheets.js?v=5.219.0.s7" defer></script>
 </body>
 </html>

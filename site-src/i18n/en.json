@@ -390,8 +390,8 @@
  "help.meta.desc": "Step-by-step Ebanist guides with real app screenshots: first cut list, 3D, documents, site survey, Client mode, backups and Pro. Also offline in the app.",
  "help.h": "Learn Ebanist in ten minutes.",
  "help.lead": "Short, step-by-step guides with screenshots taken from the real app. The same guide is inside the app and works offline.",
- "news.kicker": "What’s new",
- "news.h": "Ebanist keeps <em>growing.</em>",
+ "news.kicker": "By category",
+ "news.h": "You know the job. <em>Now you know where to tap.</em>",
  "news.1.t": "Client mode: finishes and hardware",
  "news.1.d": "On the tablet the client picks finishes and, where no dimension changes, hinges, runners and handles. The price follows the quote’s own calculation.",
  "news.2.t": "One hardware selector",
@@ -527,5 +527,8 @@
  "pj.open3d": "Open in 3D",
  "pj.drag": "Drag to compare",
  "nav.blog": "Blog",
- "blog.idx.list": "Articles and news"
+ "blog.idx.list": "Articles and news",
+ "blog.f.all": "All",
+ "blog.f.guide": "Guides",
+ "blog.f.news": "News"
 }

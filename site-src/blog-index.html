@@ -65,15 +65,18 @@
   </section>
   <section class="wrap blog-list">
     <h2 class="case-h2 blog-list-h">{{blog.idx.list}}</h2>
+    <div class="blog-f" role="group" aria-label="{{blog.idx.list}}" hidden><button type="button" data-f="" aria-pressed="true">{{blog.f.all}}</button><button type="button" data-f="guide" aria-pressed="false">{{blog.f.guide}}</button><button type="button" data-f="news" aria-pressed="false">{{blog.f.news}}</button></div>
     <div class="blog-grid">
     {{@guidecards}}
-    <a class="blog-card blog-card-text" href="{{@post6Url}}" data-goatcounter-click="blog-card-6">
+    <a class="blog-card blog-card-img" data-kind="news" href="{{@post6Url}}" data-goatcounter-click="blog-card-6">
+      {{@artNews}}
       <div><p class="mono">{{blog6.date}}</p><h2 class="case-h2">{{blog6.idx.card.t}}</h2><p>{{blog6.idx.card.p}}</p><span class="mono blog-read">{{blog.idx.read}} →</span></div>
     </a>
-    <a class="blog-card blog-card-text" href="{{@post5Url}}" data-goatcounter-click="blog-card-5">
+    <a class="blog-card blog-card-img" data-kind="news" href="{{@post5Url}}" data-goatcounter-click="blog-card-5">
+      {{@artNews}}
       <div><p class="mono">{{blog5.date}}</p><h2 class="case-h2">{{blog5.idx.card.t}}</h2><p>{{blog5.idx.card.p}}</p><span class="mono blog-read">{{blog.idx.read}} →</span></div>
     </a>
-    <a class="blog-card" href="{{@postUrl}}" data-goatcounter-click="blog-card">
+    <a class="blog-card" data-kind="news" href="{{@postUrl}}" data-goatcounter-click="blog-card">
       <picture><img src="{{@poster}}" width="1280" height="720" alt="" loading="lazy"></picture>
       <div><p class="mono">{{blog.date}}</p><h2 class="case-h2">{{blog.idx.card.t}}</h2><p>{{blog.idx.card.p}}</p><span class="mono blog-read">{{blog.idx.read}} →</span></div>
     </a>
@@ -105,5 +108,6 @@
   </div>
 </footer>
 <script src="/site/js/compare.js?v={{@ver}}" defer></script>
+<script src="/site/js/blog.js?v={{@ver}}" defer></script>
 </body>
 </html>

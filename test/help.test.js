@@ -53,12 +53,12 @@ test("FAQ: complet în toate limbile", () => {
 
 test("numele de butoane din **text** există în aplicație", () => {
   /* nu verifică limba (dicționarele sunt în index.html, nu în module), dar prinde eticheta redenumită sau tastată greșit */
-  const miss = [];
+  const miss = [], TOOLS = fs.readFileSync(path.join(__dirname, "../app/ebanist-tools.js"), "utf8");
   for (const o of [...H.TOPICS, ...H.FAQ]) for (const l of L7) {
     const c = o.t[l];
     for (const s of [c.title, c.lead, ...(c.steps || []), c.tip, c.q, c.a].filter(Boolean))
       for (const m of s.matchAll(/\*\*([^*]+)\*\*/g))
-        if (!APP.includes('"' + m[1] + '"')) miss.push(`${o.id}.${l}: «${m[1]}»`);
+        if (!(APP + TOOLS).includes('"' + m[1] + '"')) miss.push(`${o.id}.${l}: «${m[1]}»`);
   }
   assert.deepStrictEqual(miss, [], "etichete care nu există în aplicație:\n" + miss.join("\n"));
 });
