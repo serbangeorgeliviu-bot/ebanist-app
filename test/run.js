@@ -9035,6 +9035,26 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cx.close();
   }
 
+  /* D-314: Simplu / Complet: numai prezentare, la orice tip de corp; nimic schimbat nu rămâne ascuns */
+  {
+    const cx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), cp = await cx.newPage(), errs = []; cp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await cp.addInitScript(() => Object.defineProperty(navigator, "webdriver", { get: () => false }));
+    await cp.goto(URL + "?lang=ro"); await cp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    await cp.evaluate(() => { closeSheets(); setView("build"); }); await cp.waitForTimeout(900);
+    const r = await cp.evaluate(() => {
+      const G = ["grpBase", "grpMat", "grpIn", "grpFr", "grpAbs"], vis = () => { G.forEach(g => { document.getElementById(g).open = true; }); return G.flatMap(g => [...document.querySelectorAll(`#${g} input[id],#${g} select[id]`)]).filter(e => e.getClientRects().length).map(e => e.id); };
+      const o = { start: localStorage.getItem("ebanist_ui"), simple: vis(), diff: [], lost: [] }, set = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); };
+      sxSet("full"); o.full = vis().length;
+      for (const x of [...document.getElementById("bTipo").options].map(x => x.value)) { set("bTipo", x); sxSet("simple"); const a = JSON.stringify(cfgFromForm()); sxSet("full"); if (a !== JSON.stringify(cfgFromForm())) o.diff.push(x); }
+      set("bTipo", "standard");
+      for (const [id, v] of [["bShelfTilt", "15"], ["bTv", "55"], ["bHngN", "4"], ["bShelfStep", "250"], ["bAngL", "80"], ["bTop", "traverse"]]) { set(id, v); sxSet("simple"); if (!vis().includes(id)) o.lost.push(id); sxSet("full"); }
+      return o;
+    });
+    ok("D-314: instalarea nouă pornește pe Simplu, cu cel mult 20 de câmpuri", r.start === "simple" && r.simple.length <= 20 && ["bL", "bH", "bP", "bDoors", "bShelves", "bDrawers"].every(i => r.simple.includes(i)) && r.full > 50, JSON.stringify([r.simple, r.full]));
+    ok("D-314: comutarea nu schimbă corpul la niciun tip, iar ce e schimbat rămâne la vedere", !r.diff.length && !r.lost.length && !errs.length, JSON.stringify([r.diff, r.lost]) + errs.join("|"));
+    await cx.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

@@ -53,7 +53,7 @@ test("FAQ: complet în toate limbile", () => {
 
 test("numele de butoane din **text** există în aplicație", () => {
   /* nu verifică limba (dicționarele sunt în index.html, nu în module), dar prinde eticheta redenumită sau tastată greșit */
-  const miss = [], TOOLS = fs.readFileSync(path.join(__dirname, "../app/ebanist-tools.js"), "utf8");
+  const miss = [], TOOLS = fs.readFileSync(path.join(__dirname, "../app/ebanist-tools.js"), "utf8") + fs.readFileSync(path.join(__dirname, "../app/ebanist-simple.js"), "utf8");
   for (const o of [...H.TOPICS, ...H.FAQ]) for (const l of L7) {
     const c = o.t[l];
     for (const s of [c.title, c.lead, ...(c.steps || []), c.tip, c.q, c.a].filter(Boolean))

@@ -1950,6 +1950,8 @@ input,select,textarea{border-radius:12px;background:var(--field);border-color:va
 .tl-fold{margin:0 0 10px;min-height:44px}
 .grp[data-cat]{border-left:3px solid var(--cc)}.grp[data-cat]>summary::before{background:var(--cc)!important}
 #buildAsm{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:8px 10px 6px;scrollbar-width:thin}#buildAsm .chip{flex:none;white-space:nowrap}
+/* D-314 */
+.sx-off{display:none!important}.sx-bar{margin:0 0 12px}.sx-bar .navseg{margin:0}.sx-bar .mini{margin:6px 2px 0}.sx-bar .navseg button{min-height:44px}
 @media (min-width:900px){.tl-tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
 /* pe telefon îngust Ajutorul stă în «Toate funcțiile», ca numele proiectului să rămână lizibil sus */
 @media (max-width:479px){#btnHelp{display:none}}
@@ -2364,6 +2366,8 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
     <!-- cote assolute attive: si vede che i campi sezioni/ripiani/ante sono sostituiti -->
     <div class="laybar" id="layBar" style="display:none"><span id="layBarTxt"></span><button class="btn sm" id="btnLayClear"><span></span></button></div>
 
+    <!-- D-314: Simplu / Complet, numai prezentare -->
+    <div class="sx-bar"><div class="navseg" id="sxSeg" role="group"><button type="button" data-sx="simple"></button><button type="button" data-sx="full"></button></div><p class="mini" id="sxHint"></p></div>
     <details class="grp" id="grpBase" data-ic="cube" open>
       <summary><span data-i="grpBase">Corpo e misure</span><i class="grp-sum" id="sumBase"></i></summary>
       <div class="grp-body">
@@ -2813,6 +2817,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
       </div>
     </details>
 
+    <button type="button" class="btn" id="sxMore" data-sx="full" style="width:100%"></button>
     <button class="btn red" id="btnGenerate" style="margin-top:10px">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
       <span data-i="generate">Genera distinta</span>
@@ -4207,6 +4212,7 @@ if(window.CORE_REV!=="5.213.0") document.write('<script src="./ebanist-core.js?r
 <script src="./ebanist-a11y.js"></script>
 <script src="./ebanist-labelroll.js"></script>
 <script src="./ebanist-tools.js"></script>
+<script src="./ebanist-simple.js"></script>
 <script src="./ebanist-grain.js"></script>
 <!-- D-269: decor și ambient (p.decor, p.look): modul pur + texte + panou. Numai desen; nu intră în distinctă, deviz sau piese. -->
 <script src="./ebanist-decor.js"></script>
@@ -16273,6 +16279,38 @@ function drawPreview(){
   updGrpSums(built);
 }
 
+/* D-314: modul Simplu ascunde câmpurile care nu sunt esențiale și au valoarea de pornire; valorile nu se ating niciodată */
+let sxMode=null;
+function sxOn(){
+  if(!sxMode){ let st=null; try{ st=localStorage.getItem(EBSimple.KEY); }catch(e){}
+    sxMode=EBSimple.start({stored:st,seen:!!state.seenIntro||state.projects.some(p=>!p.demo),auto:!!navigator.webdriver});
+    try{ if(!st) localStorage.setItem(EBSimple.KEY,sxMode); }catch(e){} }
+  return sxMode==="simple";
+}
+function sxSet(m){ sxOn(); sxMode=m; try{ localStorage.setItem(EBSimple.KEY,m); }catch(e){} sxSync(buildCfg||cfgFromForm()); }
+function sxSync(c){
+  const on=sxOn(), L=state.lang, V=$("v-build"), off=(e,x)=>e&&e.classList.toggle("sx-off",x);
+  V.querySelectorAll("[data-sx]").forEach(b=>{ if(b.id==="sxMore") return; const k=b.dataset.sx; b.textContent=EBSimple.t(L,k); b.classList.toggle("on",(k==="simple")===on); b.setAttribute("aria-pressed",String((k==="simple")===on)); });
+  $("sxSeg").setAttribute("aria-label",EBSimple.t(L,"aria")); $("sxHint").textContent=EBSimple.t(L,"hint"); $("sxMore").textContent=EBSimple.t(L,"more"); off($("sxHint"),!on); off($("sxMore"),!on);
+  if(!on){ V.querySelectorAll(".sx-off").forEach(e=>{ if(e.id!=="sxHint"&&e.id!=="sxMore") e.classList.remove("sx-off"); }); sxSteps(); return; }
+  const def=e=>e.tagName==="SELECT"?((([...e.options].find(o=>o.defaultSelected))||e.options[0]||{}).value||""):e.type==="checkbox"?String(e.defaultChecked):e.defaultValue;
+  const keepF=e=>EBSimple.isCore(e.id)||EBSimple.isSet(e.id,e.type==="checkbox"?String(e.checked):e.value,def(e))||e===document.activeElement;
+  ["grpBase","grpMat","grpIn","grpFr"].forEach(g=>{
+    const body=$(g).querySelector(".grp-body"), keep=new Set();
+    body.querySelectorAll("input[id],select[id],textarea[id]").forEach(e=>{ if(g==="grpBase"?!/^bAng[LR]$/.test(e.id)||keepF(e):keepF(e)) for(let x=e.parentElement;x&&x!==body;x=x.parentElement) keep.add(x); });
+    ["secModeWrap"].concat(["secPullWrap","secDrawWrap","doorHingeWrap","grpMatRoles"].filter(id=>EBSimple.groupSet(id,c))).forEach(id=>{ for(let x=$(id);x&&x!==body;x=x.parentElement) keep.add(x); });
+    /* un text explicativ urmează rândul de deasupra lui, la orice nivel */
+    const walk=box=>{ let last=true; [...box.children].forEach(x=>{ if(x.matches("input,select,textarea,button,label,summary")) return;
+      if(x.querySelector("input[id],select[id],textarea[id],.chips")){ last=keep.has(x); off(x,!last); if(last) walk(x); } else if(x.classList.contains("mini")) off(x,!last); }); };
+    walk(body);
+  });
+  const warn=$("hwpWarnBtn"); off($("grpHw"),!EBSimple.groupSet("grpHw",c)&&!(warn&&warn.isConnected&&warn.style.display!=="none"&&!warn.hidden));
+  off($("grpAbs"),!EBSimple.groupSet("grpAbs",c));
+  sxSteps();
+}
+function sxSteps(){ document.querySelectorAll("#bldSteps [data-step]").forEach(b=>b.classList.toggle("sx-off",$(b.dataset.step).classList.contains("sx-off"))); }
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-sx]"); if(b) sxSet(b.dataset.sx); });
+
 /* riassunto di ogni gruppo chiuso: si legge il valore senza aprirlo */
 function updGrpSums(built){
   const c=buildCfg||cfgFromForm(), sel=id=>{const e=$(id); return e&&e.selectedIndex>=0?e.options[e.selectedIndex].text:"";};
@@ -16293,6 +16331,7 @@ function updGrpSums(built){
   try{ const kg=built?doorLoads(c,built).map(d=>d.kg).filter(v=>v>0):[]; if(kg.length) fr.push(kg1(Math.max(...kg))+" kg"); }catch(e){}   // D-307: ușa cea mai grea
   fr.push(sel("bSupport"));
   put("sumFr",fr.filter(Boolean).join(" · "));
+  sxSync(c);
 }
 function fillMatSelects(){
   const fill=(id,minTh)=>{ const el=$(id); if(!el) return; const cur=el.value;
@@ -26180,6 +26219,7 @@ async function bootDurable(){
   if(!MAT_LOADED) toast(t("matCatMissing"));
   else { fillMatSelects(); render(); }
 
+  sxOn();   // D-314: modul de pornire se hotărăște înainte ca ecranul de bun venit să marcheze aplicația ca văzută
   /* Il progetto di esempio prende il nome nella lingua giusta. Appena
      l'utente lo tocca perde il marchio `demo` e questa riga smette di
      riguardarlo. */
@@ -26346,12 +26386,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.219.0"; /* APP_VER-MARKER */
+const APP_VER="5.220.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v430";
+const SW_CACHE="ebanist-v431";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

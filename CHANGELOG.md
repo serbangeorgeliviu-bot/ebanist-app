@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.220.0 — 27 decembrie 2026
+
+**Simplu / Complet în Proiectează (D-314).** Simplu arată 14 câmpuri la un dulap, plus cele trei materiale, în loc de 99. Un câmp cu altă valoare decât cea de pornire se vede și în Simplu, iar valorile ascunse rămân în corp: distinta e aceeași. Pornesc pe Simplu numai instalările noi; cine folosește deja aplicația rămâne pe Complet. Alegerea e a dispozitivului.
+
 ## 5.219.0 — 27 decembrie 2026
 
 **Toate funcțiile, pe categorii (D-313).** Buton nou sus: funcțiile cu buton propriu, în șase categorii colorate, cu căutare; numele vin de pe butoanele adevărate, iar atingerea deschide ecranul și pornește funcția. Aceleași șase culori pe ecranul Proiecte și în Documente. Lista de piese începe strânsă la proiectele cu peste 6 corpuri, cu buton «Deschide / Strânge toate corpurile». Corpurile de sub vederea 3D stau pe un singur rând derulabil. Pe telefon îngust, Ajutorul e în «Toate funcțiile».
