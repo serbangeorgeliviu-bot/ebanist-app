@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.216.0 — 27 decembrie 2026
+
+**Demo-ul Calma Materica în limba aplicației (D-310, N-09).** Numele corpurilor și ale blaturilor (122 de nume, 7 limbi) se traduc la încărcare; codul din față («K01») rămâne. Piesele, cotele, așezarea și prețul sunt identice în toate limbile. Reparat pe drum: la traducere, un corp cu nume la fel în două limbi sărea la începutul listei (și în demo-ul «Living»). Copiile deja încărcate își păstrează numele.
+
 ## 5.215.0 — 27 decembrie 2026
 
 **Documentele stau sus în fila «Documente» (D-309, N-03).** Grupele de documente vin imediat sub totaluri, înaintea tabelelor de materiale, feronerie și costuri: pe un telefon de 390 × 844, «PDF listă» e la 534 px de sus, în loc de 3096. Titlul paginii e același cu al filei; Ajutorul trimitea la «Rezumat» și acum trimite la «Documente». Aceleași butoane, aceleași documente.

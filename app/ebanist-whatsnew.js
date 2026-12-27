@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.216.0", date: "2026-12-27", t: {
+      en: { title: "The Calma Materica demo in your language", items: ["Unit names in the Calma Materica demo now follow the app language, in the lists, documents and Client mode.", "A copy you already have keeps its names. To get the new ones, delete the collection and open the demo again."] },
+      ro: { title: "Demo-ul Calma Materica, în limba ta", items: ["Numele corpurilor din demo-ul Calma Materica apar acum în limba aplicației, în liste, documente și modul Client.", "O copie pe care o ai deja își păstrează numele. Ca să le primești pe cele noi, șterge colecția și deschide din nou demo-ul."] },
+      it: { title: "La demo Calma Materica nella tua lingua", items: ["I nomi dei mobili nella demo Calma Materica seguono ora la lingua dell’app, negli elenchi, nei documenti e in modalità Cliente.", "Una copia che hai già mantiene i suoi nomi. Per avere quelli nuovi, elimina la collezione e riapri la demo."] },
+      fr: { title: "La démo Calma Materica dans votre langue", items: ["Les noms des meubles de la démo Calma Materica suivent maintenant la langue de l’application, dans les listes, les documents et le mode Client.", "Une copie que vous avez déjà garde ses noms. Pour obtenir les nouveaux, supprimez la collection et rouvrez la démo."] },
+      de: { title: "Die Demo Calma Materica in Ihrer Sprache", items: ["Die Namen der Möbel in der Demo Calma Materica erscheinen jetzt in der Sprache der App, in Listen, Dokumenten und im Kundenmodus.", "Eine vorhandene Kopie behält ihre Namen. Für die neuen Namen löschen Sie die Sammlung und öffnen die Demo erneut."] },
+      pl: { title: "Demo Calma Materica w Twoim języku", items: ["Nazwy mebli w demo Calma Materica są teraz w języku aplikacji: na listach, w dokumentach i w trybie Klienta.", "Kopia, którą już masz, zachowuje swoje nazwy. Aby dostać nowe, usuń kolekcję i otwórz demo ponownie."] },
+      es: { title: "La demo Calma Materica en tu idioma", items: ["Los nombres de los muebles de la demo Calma Materica siguen ahora el idioma de la aplicación, en las listas, los documentos y el modo Cliente.", "Una copia que ya tienes conserva sus nombres. Para obtener los nuevos, borra la colección y vuelve a abrir la demo."] }
+    } },
     { v: "5.215.0", date: "2026-12-27", t: {
       en: { title: "Documents are at the top", items: ["In the Documents tab, the PDFs, labels, supplier order and assembly sheet now come first, right under the totals. Materials, hardware and costs follow below.", "The page title now matches the tab: Documents."] },
       ro: { title: "Documentele sunt sus", items: ["În fila Documente, PDF-urile, etichetele, comanda la furnizor și fișa de montaj sunt acum primele, imediat sub totaluri. Materialele, feroneria și costurile vin dedesubt.", "Titlul paginii e acum același cu al filei: Documente."] },

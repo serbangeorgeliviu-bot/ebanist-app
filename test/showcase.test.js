@@ -171,3 +171,9 @@ describe("Instantaneul de referință (test/golden/showcase.json)", () => {
     for (const id of ids) assert.ok(GOLD[id].hwFree >= 1, id);
   });
 });
+
+test("D-310: ordinea corpurilor din fișier rămâne la traducere, în toate limbile (și când un nume e la fel în două limbi)", () => {
+  for (const id of ids) { const src = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "app", "demo", id + ".json"), "utf8"));
+    const pos = p => JSON.stringify(Object.values(p.configs).map(c => [c.tipo || c.type, c.L, c.H, c.P]));
+    for (const lang of ["ro", "it", "en", "fr", "de", "pl", "es"]) { let n = 0; const p = EBDemo.prepare(src, { lang, uid: () => "q" + (++n), names: [] }); assert.equal(pos(p), pos(src), id + " " + lang); assert.deepEqual([...Object.keys(p.configs)], [...Object.values(p.configs)].map(c => c.name), id + " " + lang); } }
+});
