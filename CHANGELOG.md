@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.215.0 — 27 decembrie 2026
+
+**Documentele stau sus în fila «Documente» (D-309, N-03).** Grupele de documente vin imediat sub totaluri, înaintea tabelelor de materiale, feronerie și costuri: pe un telefon de 390 × 844, «PDF listă» e la 534 px de sus, în loc de 3096. Titlul paginii e același cu al filei; Ajutorul trimitea la «Rezumat» și acum trimite la «Documente». Aceleași butoane, aceleași documente.
+
 ## 5.214.0 — 27 decembrie 2026
 
 **Seara e seară și la fereastră (D-308, N-07).** În Render cu lumina de seară, peretele vitrat arată amurgul (cer albastru închis, orizont cald, grădina în siluetă, două lumini la terasă), în locul priveliștii de zi, iar perdelele nu mai par luminate din spate. Schimbarea zi/seară se face pe loc. Randările de zi și vederea schematică sunt identice bit cu bit cu cele dinainte; piesele, distinta și prețul nu se ating.
