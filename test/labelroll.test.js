@@ -9,6 +9,6 @@ test("fiecare cod până la 450 de caractere (plafonul codului piesei) are ≥ 4
 });
 test("litera scade cu lungimea textului, între limite", () => { assert.equal(R.fitPt(5, 52, 28, 14, .46), 28); assert.ok(R.fitPt(15, 52, 28, 14, .46) < 28); assert.equal(R.fitPt(500, 52, 28, 14, .46), 14); });
 test("textele în 7 limbi, cu mărimea; modulul e în pagină și în SHELL", () => {
-  assert.equal(Object.keys(R.T).length, 7); for (const l in R.T) { assert.match(R.T[l].btn, /100 × 50/); assert.match(R.T[l].hint, /100 × 50/); assert.match(R.T[l].pc, /ebanist\.com\/app/); }
+  assert.equal(Object.keys(R.T).length, 7); for (const l in R.T) { assert.match(R.T[l].btn, /100 × 50/); assert.match(R.T[l].hint, /100 × 50/); assert.ok(R.T[l].pc.split(" ").some(w => w === "ebanist.com/app"), l); }
   assert.ok(rd("sw.js").includes('"./ebanist-labelroll.js"') && rd("index.html").includes('src="./ebanist-labelroll.js"'));
 });
