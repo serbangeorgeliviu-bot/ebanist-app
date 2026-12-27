@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.212.0 — 27 decembrie 2026
+
+**Schița «Cum arată» din modul Client vine din model (D-306, N-11).** Schița ghicea frontul din numărul de uși și sertare: punea mereu sertarele sub uși, iar la corpurile cu cote absolute (bucătării) nu arăta și nu număra nimic. Acum schița și lista «Ce include» se citesc din cutiile lui `buildModule`, aceleași cu 3D-ul: fronturi la cota lor, sertare interioare ascunse de uși și trecute separat, uși cu sticlă, oglindă, tavan înclinat, rafturi deschise, mânerele din Modelul de Operații. Distinta, prețul și geometria nu se ating.
+
 ## 5.211.0 — 27 decembrie 2026
 
 **Modul Client gratuit pe proiectele demo (D-305).** Pe copiile demo și pe exemplul de pornire neatins, modul Client se deschide fără Pro: 3D, finisaje, feronerie, extra și preț. În locul butonului «Acceptă și semnează» se spune ce aduce Pro, cu «Vezi Pro». Semnătura, trimiterea propunerii și PDF-ul ofertei cer în continuare Pro, pe orice drum. Pe un proiect al omului nimic nu se schimbă, dar ecranul Pro are acum «Încearcă gratuit pe un proiect demo», care deschide direct o bucătărie. Pe demo scena pornește cu toată compoziția.
