@@ -8543,9 +8543,9 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-295: desenul se deschide mare, rotița îl mărește, Esc îl închide", d.z0 === "1.00" && d.z1 > 1.5 && d.închis, JSON.stringify([d.z0, d.z1, d.închis]));
   }
 
-  /* D-306: balamale la înălțimea aleasă, greutatea ușii, cât ține raftul */
+  /* D-307: balamale la înălțimea aleasă, greutatea ușii, cât ține raftul */
   {
-    head("Balamale, greutatea ușii, sarcina raftului (D-306)");
+    head("Balamale, greutatea ușii, sarcina raftului (D-307)");
     const d = await pg.evaluate(() => {
       const o = {}, old = JSON.parse(JSON.stringify(buildCfg)), S = state.settings, ovr = JSON.stringify(S.matOvr || {}), set = (id, v) => { const e = $(id); e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); };
       const vis = id => $(id).style.display !== "none", num = s => (s.match(/(\d+[.,]?\d*) kg/) || [])[1];
@@ -8564,13 +8564,13 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       set("bDoors", "0"); o.off = vis("rowHng");
       buildCfg = old; syncBuildForm(); drawPreview(); return o;
     });
-    ok("D-306: fără câmpuri nimic în corp; greutatea ușii și sarcina raftului se văd din prima, și în titlul grupului", d.gol === 0 && String(d.vis) === "true,true" && /\d kg/.test(d.info) && /\d kg/.test(d.sum) && /≤ \d+ kg/.test(d.sumIn) && /\d kg/.test(d.sh), JSON.stringify([d.vis, d.info, d.sum, d.sumIn, d.sh]));
-    ok("D-306: densitatea dublată pe material dublează greutatea ușii", d.dbl, d.over);
-    ok("D-306: înălțimile scrise ajung la găuri, în deviz și în text", String(d.ys) === "100,700,1300,1880" && d.n1 === 4 && d.count === 4 && /100 \/ 700 \/ 1300 \/ 1880/.test(d.info1), JSON.stringify([d.ys, d.n0, d.n1, d.count, d.hgs, d.info1]));
-    ok("D-306: listele cu virgulă, punct și virgulă sau bară se citesc corect", JSON.stringify(d.lista) === "[[100,480,900],[100,480.5,900],[37.5,100]]", JSON.stringify(d.lista));
-    ok("D-306: raftul spune dacă ține greutatea scrisă și ce ar trebui", /⚠/.test(d.bad) && !/⚠/.test(d.okk) && String(d.back) === "100 / 700 / 1300 / 1880,5", JSON.stringify([d.bad, d.okk, d.back]));
-    ok("D-306: asistentul primește și scrie câmpurile", String(d.ctx) === "100,700,1300,1880,5" && d.ai.hngN === 4 && d.ai.hngTop === 120 && String(d.ai.hngYs) === "100,800" && d.ai.shelfKg === 30 && String(d.ai.fronts[0].hgs) === "100,700", JSON.stringify([d.ctx, d.ai]));
-    ok("D-306: pozițiile fără loc se spun; fără uși câmpurile dispar", d.pos && d.off === false, JSON.stringify([d.pos, d.off]));
+    ok("D-307: fără câmpuri nimic în corp; greutatea ușii și sarcina raftului se văd din prima, și în titlul grupului", d.gol === 0 && String(d.vis) === "true,true" && /\d kg/.test(d.info) && /\d kg/.test(d.sum) && /≤ \d+ kg/.test(d.sumIn) && /\d kg/.test(d.sh), JSON.stringify([d.vis, d.info, d.sum, d.sumIn, d.sh]));
+    ok("D-307: densitatea dublată pe material dublează greutatea ușii", d.dbl, d.over);
+    ok("D-307: înălțimile scrise ajung la găuri, în deviz și în text", String(d.ys) === "100,700,1300,1880" && d.n1 === 4 && d.count === 4 && /100 \/ 700 \/ 1300 \/ 1880/.test(d.info1), JSON.stringify([d.ys, d.n0, d.n1, d.count, d.hgs, d.info1]));
+    ok("D-307: listele cu virgulă, punct și virgulă sau bară se citesc corect", JSON.stringify(d.lista) === "[[100,480,900],[100,480.5,900],[37.5,100]]", JSON.stringify(d.lista));
+    ok("D-307: raftul spune dacă ține greutatea scrisă și ce ar trebui", /⚠/.test(d.bad) && !/⚠/.test(d.okk) && String(d.back) === "100 / 700 / 1300 / 1880,5", JSON.stringify([d.bad, d.okk, d.back]));
+    ok("D-307: asistentul primește și scrie câmpurile", String(d.ctx) === "100,700,1300,1880,5" && d.ai.hngN === 4 && d.ai.hngTop === 120 && String(d.ai.hngYs) === "100,800" && d.ai.shelfKg === 30 && String(d.ai.fronts[0].hgs) === "100,700", JSON.stringify([d.ctx, d.ai]));
+    ok("D-307: pozițiile fără loc se spun; fără uși câmpurile dispar", d.pos && d.off === false, JSON.stringify([d.pos, d.off]));
   }
   /* D-298: poziția mânerelor aleasă de om, rotirea desenului mărit */
   {
@@ -8886,6 +8886,32 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     if (process.env.SHOT) { await cp.evaluate(() => { state.activeId = state.projects.find(q => q.name === "Al meu").id; closeSheets(); render(); clientOpen(); }); await cp.waitForTimeout(500); await cp.screenshot({ path: process.env.SHOT + "/d3.png" }); }
     ok("D-305: modul Client se deschide gratuit pe demo și pe exemplul neatins; pe proiectul omului apare Pro, cu încercarea pe un demo la o atingere", r.free && r.seedMods === 1 && r.seed.join() === "true,true,false" && r.seedOwn.join() === "false,true" && r.own.join() === "false,true,true" && r.tap >= 44 && r.demo.join() === "kitchen,true,false,true" && !errs.length, JSON.stringify(r) + errs.join("|"));
     ok("D-305: pe demo se aleg finisajele fără să se schimbe proiectul; semnătura și trimiterea cer Pro pe orice drum; cu Pro totul e ca înainte", r.ui.join() === "false,true,true,true,true,true" && r.sel && r.same && s.see.join() === "false,true,false" && s.sign === "true,false,true,true" && s.send === "true,false,true,true" && s.go === "true,false,true,true" && s.offers === 0 && s.pro.join() === "true,true,true,false", JSON.stringify([r, s]));
+    await cx.close();
+  }
+
+  /* D-306: schița «Cum arată» și «Ce include» vin din model — pe tipologiile standard și pe toate corpurile demo */
+  {
+    const cx = await browser.newContext({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" }), cp = await cx.newPage(), errs = []; cp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await cp.goto(URL + "?lang=ro"); await cp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const r = await cp.evaluate(async () => {
+      const o = { n: 0, bad: [] }, all = Object.entries(PRESETS).map(([k, c]) => [k, { ...c }]);
+      for (const f of ["living", "kitchen", "bedroom", "calma-materica"]) { const j = await (await fetch("demo/" + f + ".json")).json(); for (const q of j.projects || [j.project || j]) for (const n in q.configs || {}) all.push([f + "/" + n, q.configs[n]]); }
+      for (const [k, c] of all) {
+        if (!["standard", "scorrevole", undefined].includes(c.type)) continue;
+        o.n++; const M = cmModel(c), d = document.createElement("div"); if (!M) { o.bad.push(k + " fără model"); continue; }
+        d.innerHTML = cmLookHtml(c, M); const F = presentFacts(c, M.boxes).items, g = x => (F.find(i => i.k === x) || { n: 0 }).n, drw = d.querySelectorAll(".pe-drw").length, dr = d.querySelectorAll(".pe-door").length - drw;
+        const dist = re => buildModule(c).pieces.filter(x => re.test(x.elemento)).reduce((s, x) => s + x.pz, 0), fix = M.boxes.filter(b => b.sub === "fixfront").length;
+        if (/NaN|undefined/.test(d.innerHTML)) o.bad.push(k + " NaN");
+        if (drw !== g("drawers") || g("drawers") + g("drawersIn") !== dist(/^Frontale cassetto/)) o.bad.push(k + " sertare " + [drw, g("drawers"), g("drawersIn"), dist(/^Frontale cassetto/)]);
+        if (!M.boxes.some(b => b.fold) && dr !== g("doors") + g("sliding") + fix) o.bad.push(k + " uși " + [dr, g("doors"), g("sliding"), fix]);
+      }
+      closeSheets(); clientOpen(); await new Promise(z => setTimeout(z, 300)); const P = document.getElementById("cmPanel"), v = P.querySelector(".pe-svg");
+      o.seed = [v.querySelectorAll(".pe-door").length, v.querySelectorAll(".pe-drw").length, v.querySelectorAll(".pe-handle").length].join(); o.inc = P.querySelector(".cm-inc").textContent; o.fits = P.scrollWidth <= P.clientWidth + 1;
+      return o;
+    });
+    if (process.env.SHOT) { await cp.evaluate(() => document.querySelector(".pe-svg").scrollIntoView({ block: "start" })); await cp.waitForTimeout(300); await cp.screenshot({ path: process.env.SHOT + "/s1.png" }); }
+    ok("D-306: schița arată fiecare ușă și sertar din model, iar «Ce include» numără la fel, pe toate corpurile standard și demo", r.n > 100 && !r.bad.length && !errs.length, r.n + " " + r.bad.slice(0, 6).join(" | ") + errs.join("|"));
+    ok("D-306: la dulapul din exemplu sertarele stau în spatele ușilor: 2 uși, 0 sertare la vedere, 3 în interior", r.seed === "2,0,2" && /3\s*Sertare în interior/.test(r.inc) && r.fits, JSON.stringify(r));
     await cx.close();
   }
 

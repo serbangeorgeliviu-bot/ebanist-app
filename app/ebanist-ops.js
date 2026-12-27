@@ -419,7 +419,7 @@ function placeHandle(out, D, m, o) {
   }
   out.hw.push(inst);
 }
-/* D-306: pozițiile cupelor pe o ușă: cele alese de om (corp sau ușă) ori cele automate */
+/* D-307: pozițiile cupelor pe o ușă: cele alese de om (corp sau ușă) ori cele automate */
 function hingePick(cfg, D, h, nH, eo) {
   if (root.hingeLayout) return root.hingeLayout(h, nH, eo, root.hingeOpt(cfg, D.hgs));
   return { ys: root.positionsHinges ? root.positionsHinges(h, nH, eo) : [eo, h - eo], custom: false, bad: false };
@@ -2033,7 +2033,7 @@ function matchRows(pieces, rows) {
       if (r.role !== p.role && !(r.role === "base_cielo" && (p.role === "base" || p.role === "cielo"))) return;
       var b = srt(r.lung, r.larg), d0 = Math.abs(a[0] - b[0]), d1 = Math.abs(a[1] - b[1]);
       if (d0 > 2.5 || d1 > 2.5) return;
-      var d = Math.round((d0 + d1) * 10) + (n > 0 ? 0 : 1000) + (String(p.hgs || "") === String(r.hgs || "") ? 0 : 500);   /* D-306: uși egale, balamale la altă înălțime = rânduri diferite */
+      var d = Math.round((d0 + d1) * 10) + (n > 0 ? 0 : 1000) + (String(p.hgs || "") === String(r.hgs || "") ? 0 : 500);   /* D-307: uși egale, balamale la altă înălțime = rânduri diferite */
       if (d < bd) { bd = d; best = r; }
     });
     if (!best) return matchRow(p, rows);

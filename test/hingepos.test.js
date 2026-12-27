@@ -1,4 +1,4 @@
-/* Balamale alese de om, greutatea ușii și cât ține raftul (D-306).   node --test hingepos.test.js */
+/* Balamale alese de om, greutatea ușii și cât ține raftul (D-307).   node --test hingepos.test.js */
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs"), vm = require("vm"), path = require("path");

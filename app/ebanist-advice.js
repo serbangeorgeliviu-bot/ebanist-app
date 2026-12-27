@@ -41,13 +41,13 @@
     return 0.15625 * q * Math.pow(L, 4) / (E * Math.pow(t, 3));
   }
 
-  /* densitatea unui material (kg/m³): cea scrisă de om pe material (`dens`), altfel valoarea orientativă a familiei. Un singur răspuns pentru toată aplicația (D-306) */
+  /* densitatea unui material (kg/m³): cea scrisă de om pe material (`dens`), altfel valoarea orientativă a familiei. Un singur răspuns pentru toată aplicația (D-307) */
   function densOf(m) {
     if (m && typeof m === "object") { if (+m.dens > 0) return +m.dens; m = m.label; }
     return DATA.density[famOf(m)] || DATA.density.default;
   }
 
-  /* D-306 — cât duce un raft. L = deschiderea dintre laterale, D = adâncimea, t = grosimea (mm), mat = {label, dens} sau numele materialului.
+  /* D-307 — cât duce un raft. L = deschiderea dintre laterale, D = adâncimea, t = grosimea (mm), mat = {label, dens} sau numele materialului.
      Aceeași formulă ca la SHELF_SAG (reazem simplu la capete, sarcină uniformă), cu greutatea proprie a plăcii pusă la socoteală. Orientativ: E e ipoteza familiei,
      iar sub sarcină permanentă săgeata crește în timp (fluaj), ceea ce formula NU cuprinde.
      → { own, kg (sarcina utilă la L/lim), sag, ratio, ok, needT, maxL } ; sag/ratio/ok/needT/maxL numai cu `load` (kg) */
@@ -68,7 +68,7 @@
     return o;
   }
 
-  /* D-306 — numărul de balamale după greutatea ușii, din graficul Blum „Number of hinges” (catalog, p. 117; ușă de 600 mm lățime): 2 până la 6 kg, 3 până la 12,
+  /* D-307 — numărul de balamale după greutatea ușii, din graficul Blum „Number of hinges” (catalog, p. 117; ușă de 600 mm lățime): 2 până la 6 kg, 3 până la 12,
      4 până la 17, 5 până la 22. Numai o recomandare pe ecran: numărul din deviz nu se schimbă singur. Peste 22 kg graficul nu mai dă un număr → null. */
   var BLUM_KG = [[6, 2], [12, 3], [17, 4], [22, 5]];
   function hingesByKg(kg) { for (var i = 0; i < BLUM_KG.length; i++) if (kg <= BLUM_KG[i][0]) return BLUM_KG[i][1]; return null; }
@@ -79,7 +79,7 @@
       check: function (r, c) {
         var t = c.th(r), L = r.lung; if (!(t > 0)) return null;
         var E = c.data.E[famOf(c.mat(r))] || c.data.E.default;
-        /* D-306: omul a scris câte kg pune pe raft → se verifică sarcina lui, nu cele 150 kg/m² presupuse */
+        /* D-307: omul a scris câte kg pune pe raft → se verifică sarcina lui, nu cele 150 kg/m² presupuse */
         var kg = c.load ? +c.load(r) || 0 : 0;
         if (kg > 0 && r.larg > 0) { var S = shelfLoad(L, r.larg, t, c.obj ? c.obj(r) : c.mat(r), kg); return !S || S.ok ? null : { span: L, th: t, sag: S.sag, ratio: S.ratio, kg: kg }; }
         var d = deflection(L, t, E, c.data.shelf.q); if (d == null) return null;

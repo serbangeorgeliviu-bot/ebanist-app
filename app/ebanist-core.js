@@ -25,7 +25,7 @@
 
 /* La versione del motore viaggia col progetto. Un progetto calcolato col
    motore vecchio NON si ricalcola da solo: l'utente puo avere gia debitato. */
-var CORE_REV = "5.212.0";
+var CORE_REV = "5.213.0";
 var GEOM_VERSION = 7; /* GEOM_VERSION-MARKER — il verificatore di aggiornamenti
    legge questa riga dal file sul server. Se il numero e piu alto di quello
    caricato qui, il motore locale e vecchio e l'esportazione si blocca: una
@@ -216,7 +216,7 @@ function hingeCount(anta_H) {
   return anta_H < 900 ? 2 : anta_H < 1600 ? 3 : anta_H < 2000 ? 4 : 5;
 }
 
-/* D-306 — balamalele alese de om. Pe corp: `hngN` (câte), `hngTop` / `hngBot` (prima cupă de la marginea de sus / de jos a ușii), `hngYs` (înălțimile exacte,
+/* D-307 — balamalele alese de om. Pe corp: `hngN` (câte), `hngTop` / `hngBot` (prima cupă de la marginea de sus / de jos a ușii), `hngYs` (înălțimile exacte,
    de la marginea de JOS a ușii; au prioritate). Pe o ușă cu cote absolute: `fronts[].hgs`, în cotele corpului; ajunge aici ca `hgs`, de la marginea ei de jos.
    O singură funcție pentru găurire, fișa de montaj, etichetă și numărătoare. Cupa Ø35 cere 40 mm până la margini și 80 mm între cupe: ce nu are loc NU se
    mută pe ascuns, rămân pozițiile automate și se spune (`bad`). Câmpuri goale = exact pozițiile de dinainte. */
@@ -1596,7 +1596,7 @@ function validateFronts(fronts, W, H) {
     if (f.fixed === true) { o.fixed = true; o.hinge = null; o.handle = "none"; }
     /* D-298: înălțimea centrului mânerului acestei uși, în cotele corpului */
     if (f.hy != null && !o.fixed) { if (finiteNum(f.hy) && +f.hy >= o.y + 15 && +f.hy <= o.y + o.h - 15) o.hy = +f.hy; else errors.push(tag + ": mânerul la " + f.hy + " mm iese din ușă (" + fmt01(o.y) + "–" + fmt01(o.y + o.h) + ")"); }
-    /* D-306: balamalele acestei uși, în cotele corpului; `hgs` iese de la marginea de jos a ușii */
+    /* D-307: balamalele acestei uși, în cotele corpului; `hgs` iese de la marginea de jos a ușii */
     if (Array.isArray(f.hgs) && f.hgs.length && !o.fixed) {
       var hl = f.hgs.map(function (v) { return Math.round((+v - o.y) * 10) / 10; }).sort(function (x, y) { return x - y; });
       if (hl.length < 2 || hl.length > HNG.max || hl.some(function (y, q) { return !(y >= HNG.edge && y <= o.h - HNG.edge) || (q && y - hl[q - 1] < HNG.sep); }))
