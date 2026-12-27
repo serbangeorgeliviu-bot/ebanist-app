@@ -4160,6 +4160,7 @@ if(window.CORE_REV!=="5.213.0") document.write('<script src="./ebanist-core.js?r
 <script src="./ebanist-defects.js"></script>
 <script src="./ebanist-grain-i18n.js"></script>
 <script src="./ebanist-zoom.js"></script>
+<script src="./ebanist-a11y.js"></script>
 <script src="./ebanist-grain.js"></script>
 <!-- D-269: decor și ambient (p.decor, p.look): modul pur + texte + panou. Numai desen; nu intră în distinctă, deviz sau piese. -->
 <script src="./ebanist-decor.js"></script>
@@ -7901,6 +7902,7 @@ function applyLang(){
     const v=tAny(el.dataset.ph); if(v!=null) el.placeholder=v;
   });
   document.querySelectorAll(".sheet-x").forEach(b=>b.setAttribute("aria-label",t("dlgClose")));
+  setTimeout(()=>EBA11y.run(document.body),0);   // D-311: după ce toate textele sunt în limba nouă
   document.querySelectorAll(".sheet[aria-label]").forEach(sh=>sh.removeAttribute("aria-label"));   // se recalculează la deschidere, în limba nouă
   const navSv=$("navSurveyLbl"); if(navSv) navSv.textContent=ts("navSurvey");
   if($("passBtnLbl")&&window.EBPassport){ $("passBtnLbl").textContent=EBPassport.t(state.lang,"passBtn");
@@ -8288,7 +8290,7 @@ function renderList(){
   const tot=computeTotals(p);
   const gsM=EBGrain.marks(p,cutLW);
   $("listSub").textContent=`${p.name} — ${tot.panelPcs} ${t("pieces")} · ${fmt(tot.panelArea)} m²`;
-  $("listSearch").placeholder=t("searchPh");
+  $("listSearch").placeholder=t("searchPh"); $("listSearch").setAttribute("aria-label",t("searchPh")); $("listMat").setAttribute("aria-label",t("allMats"));
   const sel=$("listMat");
   const mats=[...new Set(p.pieces.map(x=>x.materiale))];
   if(listMatF&&!mats.includes(listMatF)) listMatF="";
@@ -8309,7 +8311,7 @@ function renderList(){
     const _base=mod.replace(/ [AB]$/,"");
     const cfgKey=p.configs?(p.configs[mod]?mod:(p.configs[_base]?_base:null)):null;
     const hasCfg=!!cfgKey;
-    g.innerHTML=`<div class="mod-h"><h3>${esc(elName(mod))}</h3>${hasCfg?`<button class="iconbtn" data-cfg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.3 12 12l8.7-4.7M12 22V12"/></svg></button>${EBBodies.NOT_BODY.includes(p.configs[cfgKey].type)?"":`<button class="iconbtn" data-savebody title="${esc(t("mbSaveMod"))}" aria-label="${esc(t("mbSaveMod"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>`}`:""}<button class="iconbtn" data-dup><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button class="iconbtn danger" data-delmod title="${esc(t("deleteModule"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button><span class="cnt">${done}/${n} ${esc(t("pieces"))}</span></div>`;
+    g.innerHTML=`<div class="mod-h"><h3>${esc(elName(mod))}</h3>${hasCfg?`<button class="iconbtn" data-cfg title="${esc(EBA11y.t(state.lang,"edit"))}" aria-label="${esc(EBA11y.t(state.lang,"edit"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.3 12 12l8.7-4.7M12 22V12"/></svg></button>${EBBodies.NOT_BODY.includes(p.configs[cfgKey].type)?"":`<button class="iconbtn" data-savebody title="${esc(t("mbSaveMod"))}" aria-label="${esc(t("mbSaveMod"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>`}`:""}<button class="iconbtn" data-dup title="${esc(t("dupMod"))}" aria-label="${esc(t("dupMod"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button class="iconbtn danger" data-delmod title="${esc(t("deleteModule"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button><span class="cnt">${done}/${n} ${esc(t("pieces"))}</span></div>`;
     if(hasCfg)g.querySelector("[data-cfg]").addEventListener("click",e=>{e.stopPropagation();openBuilder(cfgKey);});
     { const sb=g.querySelector("[data-savebody]"); if(sb) sb.addEventListener("click",e=>{ e.stopPropagation(); bodySave({...p.configs[cfgKey],name:cfgKey}); }); }
     /* sul PC la distinta si legge come una tabella: le intestazioni delle
@@ -15961,9 +15963,9 @@ function renderSecDrawers(){
   $("secDrawHint").textContent=t("secDrawHint")+" "+t("secDrawHHint")+" "+t("secDrawNLHint");
   box.innerHTML=secs.map(i=>`<div style="display:flex;align-items:center;gap:6px;margin:0 0 6px;width:100%">
     <span class="mini" style="min-width:44px">${esc(t("secShort"))} ${i+1}</span>
-    ${n>1?`<input type="number" inputmode="numeric" min="0" max="8" data-sdr="${i}" placeholder="${def}" value="${cur[i]!=null?cur[i]:""}" style="width:56px">`:""}
-    <input type="text" inputmode="text" data-sdh="${i}" placeholder="${esc(t("secDrawHPh"))}" value="${curH[i]?curH[i].join(" / "):""}" style="flex:1;min-width:0">
-    <input type="number" inputmode="numeric" min="150" max="1200" step="50" data-sdl="${i}" placeholder="${esc(t("secDrawNLPh"))}" value="${curL[i]||""}" style="width:76px"></div>`).join("");
+    ${n>1?`<input type="number" inputmode="numeric" min="0" max="8" data-sdr="${i}" aria-label="${esc(t("secShort")+" "+(i+1)+" — "+EBA11y.t(state.lang,"drw"))}" placeholder="${def}" value="${cur[i]!=null?cur[i]:""}" style="width:56px">`:""}
+    <input type="text" inputmode="text" data-sdh="${i}" aria-label="${esc(t("secShort")+" "+(i+1)+" — "+t("secDrawHPh"))}" placeholder="${esc(t("secDrawHPh"))}" value="${curH[i]?curH[i].join(" / "):""}" style="flex:1;min-width:0">
+    <input type="number" inputmode="numeric" min="150" max="1200" step="50" data-sdl="${i}" aria-label="${esc(t("secShort")+" "+(i+1)+" — "+t("secDrawNLPh"))}" placeholder="${esc(t("secDrawNLPh"))}" value="${curL[i]||""}" style="width:76px"></div>`).join("");
   const done=()=>{ box.dataset.sig=sigOf(buildSecDrawers||[],buildSecDrawerH||[],buildSecDrawerNL||[]); drawPreview(); };
   box.querySelectorAll("[data-sdl]").forEach(inp=>inp.addEventListener("input",()=>{
     const i=+inp.dataset.sdl, arr=(buildSecDrawerNL||[]).slice();
@@ -20694,7 +20696,7 @@ function renderCatalog(){
   const catSups=[...new Set(matAll().map(m=>m.sup).filter(Boolean))];
   const supSel=$("catMatSup");
   supSel.innerHTML=`<option value="">${esc(t("allThick"))}</option>`+catSups.map(x=>`<option value="${esc(x)}"${CATM.sup===x?" selected":""}>${esc(x)}</option>`).join("");
-  supSel.hidden=catSups.length<2;
+  supSel.hidden=catSups.length<2; supSel.setAttribute("aria-label",EBA11y.t(state.lang,"sup"));
   const catAll=matAll().filter(m=>(!CATM.sup||m.sup===CATM.sup)&&(!catQ||matQueryHit(matById(m.id),catQ)));
   const catShown=(CATM.all||catQ||CATM.sup)?catAll:catAll.slice(0,CAT_MAT_CAP);
   $("catMatWrap").innerHTML=catShown.map(m=>{
@@ -20713,8 +20715,8 @@ function renderCatalog(){
             :'<path d="M3 3l18 18M10.6 10.6A3 3 0 0 0 12 15a3 3 0 0 0 2.4-1.2M9.9 4.24A9.1 9.1 0 0 1 12 4c6 0 10 7 10 7a17 17 0 0 1-3.1 3.9M6.6 6.6A17 17 0 0 0 2 11s4 7 10 7a9.7 9.7 0 0 0 3.4-.6"/>'}</svg></button>
       </div>
       <div class="cat-mat-r">
-        <input class="catMatCode" data-mid="${esc(m.id)}" placeholder="${esc(t("catArt"))}" value="${esc(eff.codice||"")}">
-        <input class="catMatDecor" data-mid="${esc(m.id)}" placeholder="${esc(t("decorPh"))}" value="${esc(eff.decor||"")}">
+        <input class="catMatCode" data-mid="${esc(m.id)}" aria-label="${esc(t("catArt")+" — "+eff.label)}" placeholder="${esc(t("catArt"))}" value="${esc(eff.codice||"")}">
+        <input class="catMatDecor" data-mid="${esc(m.id)}" aria-label="${esc(t("decorPh")+" — "+eff.label)}" placeholder="${esc(t("decorPh"))}" value="${esc(eff.decor||"")}">
         <input class="catMatPrice" data-mid="${esc(m.id)}" type="number" step="0.01" inputmode="decimal" value="${esc(eff.price)}" title="€/m²">
       </div>
       ${catPhotoRow("mat",m.id,itemPhoto("mat",m.id))}
@@ -22122,8 +22124,8 @@ function renderWorktops(RL){
       const first=(wt.through||[])[k]!=="second", a=j.corner.split("/");
       return `<button class="chip sm on" data-wi="${wi}" data-jt="${k}">${esc(ts("wtJoint").replace("{a}",a[0]).replace("{b}",a[1]))}: ${esc(ts("wtPasses").replace("{n}",first?a[0]:a[1]))}</button>`; }).join(""):"";
     const cuts=(wt.cutouts||[]).map((c,ci)=>`<div class="wt-cut" data-wi="${wi}" data-ci="${ci}" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0">
-      <select data-f="kind">${WT_KINDS.map(k=>`<option value="${k}"${c.kind===k?" selected":""}>${esc(ts("wtK_"+k))}</option>`).join("")}</select>
-      <select data-f="seg">${r.segments.map(sg=>`<option value="${sg.n}"${(+c.seg||0)===sg.n?" selected":""}>${esc(wtSegName(wt,r,sg))}</option>`).join("")||`<option value="0">—</option>`}</select>
+      <select data-f="kind" aria-label="${esc(EBA11y.t(state.lang,"kind"))}">${WT_KINDS.map(k=>`<option value="${k}"${c.kind===k?" selected":""}>${esc(ts("wtK_"+k))}</option>`).join("")}</select>
+      <select data-f="seg" aria-label="${esc(EBA11y.t(state.lang,"seg"))}">${r.segments.map(sg=>`<option value="${sg.n}"${(+c.seg||0)===sg.n?" selected":""}>${esc(wtSegName(wt,r,sg))}</option>`).join("")||`<option value="0">—</option>`}</select>
       ${[["x","wtX"],["y","wtY"],["w","wtW"],["d","wtD"],["r","wtR"]].map(([f,l])=>`<label class="mini">${esc(ts(l))}<input data-f="${f}" type="number" inputmode="numeric" value="${c[f]==null?"":c[f]}"></label>`).join("")}
       <button class="iconbtn" data-del="1" aria-label="${esc(t('delItem'))}">✕</button></div>`).join("");
     const segs=r.segments.map(sg=>`<div class="mini">${esc(wtSegName(wt,r,sg))} · ${esc(ts("svWall"))} ${sg.wallIndex+1} · <b>${sg.L}×${sg.P}</b> · ${esc(ts("wtEdge"))} ${esc(sg.bordo)} · ${sg.pockets.length} ${esc(ts("wtPockets"))}${sg.cutouts.length?" · "+sg.cutouts.length+" "+esc(ts("wtCutsN")):""}</div>`).join("");
@@ -22281,7 +22283,7 @@ function renderFrames(RL){
       const first=(fr.through||[])[k]!=="second", a=j.corner.split("/");
       return `<button class="chip sm on" data-fi="${fi}" data-jt="${k}">${esc(ts("wtJoint").replace("{a}",a[0]).replace("{b}",a[1]))}: ${esc(ts("wtPasses").replace("{n}",first?a[0]:a[1]))}</button>`; }).join(""):"";
     const floor=(fr.floor||[]).map((q,qi)=>`<div class="bf-fl" data-fi="${fi}" data-qi="${qi}" style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;margin:4px 0">
-      <select data-f="wall">${walls.map((w,i)=>`<option value="${esc(w.id)}"${q.wall===w.id?" selected":""}>${esc(ts("svWall"))} ${i+1}</option>`).join("")}</select>
+      <select data-f="wall" aria-label="${esc(ts("svWall"))}">${walls.map((w,i)=>`<option value="${esc(w.id)}"${q.wall===w.id?" selected":""}>${esc(ts("svWall"))} ${i+1}</option>`).join("")}</select>
       <input data-f="x" type="number" inputmode="numeric" placeholder="x" value="${q.x==null?"":q.x}">
       <input data-f="z" type="number" inputmode="decimal" step="0.5" placeholder="z" value="${q.z==null?"":q.z}">
       <button class="iconbtn" data-del="1" aria-label="${esc(t('delItem'))}">✕</button></div>`).join("");
@@ -22355,9 +22357,9 @@ function renderRoomList(RL){
     const pl=lay[n]||{wall:"",from:0};
     h+=`<div class="rm-row" data-n="${esc(n)}">
       <div class="rm-name">${esc(n)}</div>
-      <select class="rm-wall"><option value="">—</option>${
+      <select class="rm-wall" aria-label="${esc(n+" — "+ts("svWall"))}"><option value="">—</option>${
         sv.walls.map((w,i)=>`<option value="${esc(w.id)}"${pl.wall===w.id?" selected":""}>${esc(ts("svWall"))} ${i+1}</option>`).join("")}</select>
-      <input class="rm-from" type="number" inputmode="numeric" value="${pl.wall?Math.round(+pl.from||0):""}" placeholder="mm">
+      <input class="rm-from" aria-label="${esc(n+" — "+ts("svFromCorner"))}" type="number" inputmode="numeric" value="${pl.wall?Math.round(+pl.from||0):""}" placeholder="mm">
     </div>`;
   });
   const RL2=RL||roomLayout();
@@ -26226,6 +26228,7 @@ window.addEventListener("hashchange",()=>{ if(/^#p=/.test(location.hash)) pieceF
 applyLang();
 aiMount();
 mountSheetClosers();
+EBA11y.watch(document);   // D-311: câmpurile au nume pentru cititorul de ecran
 if(typeof EBHwUI==="object"&&EBHwUI) EBHwUI.init();   // H.3
 setView("projects");
 navInit();
@@ -26236,12 +26239,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.216.0"; /* APP_VER-MARKER */
+const APP_VER="5.217.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v427";
+const SW_CACHE="ebanist-v428";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

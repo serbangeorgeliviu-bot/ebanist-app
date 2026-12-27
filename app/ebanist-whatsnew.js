@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.217.0", date: "2026-12-27", t: {
+      en: { title: "Easier with a screen reader", items: ["Fields and icon buttons in Kitchen, Catalog, List, Survey and Builder now have a name that a screen reader can read out.", "The 3D room has a warm, neutral background instead of green, so colours are easier to judge."] },
+      ro: { title: "Mai ușor cu un cititor de ecran", items: ["Câmpurile și butoanele cu pictogramă din Bucătărie, Catalog, Listă, Releveu și Generator au acum un nume pe care cititorul de ecran îl poate citi.", "Camera în 3D are un fundal cald, neutru, în loc de verde, ca să judeci mai ușor culorile."] },
+      it: { title: "Più facile con uno screen reader", items: ["I campi e i pulsanti con icona in Cucina, Catalogo, Lista, Rilievo e Genera hanno ora un nome che lo screen reader può leggere.", "La stanza in 3D ha uno sfondo caldo e neutro al posto del verde, così i colori si valutano meglio."] },
+      fr: { title: "Plus facile avec un lecteur d’écran", items: ["Les champs et les boutons à icône de Cuisine, Catalogue, Liste, Relevé et Créer ont maintenant un nom que le lecteur d’écran peut lire.", "La pièce en 3D a un fond chaud et neutre au lieu du vert, pour mieux juger les couleurs."] },
+      de: { title: "Leichter mit einem Screenreader", items: ["Felder und Symbolschaltflächen in Küche, Katalog, Liste, Aufmaß und Konfigurator haben jetzt einen Namen, den ein Screenreader vorlesen kann.", "Der Raum in 3D hat einen warmen, neutralen Hintergrund statt Grün, so lassen sich Farben besser beurteilen."] },
+      pl: { title: "Łatwiej z czytnikiem ekranu", items: ["Pola i przyciski z ikoną w Kuchni, Katalogu, Liście, Pomiarze i Konfiguratorze mają teraz nazwę, którą czytnik ekranu może odczytać.", "Pokój w 3D ma ciepłe, neutralne tło zamiast zielonego, więc łatwiej ocenić kolory."] },
+      es: { title: "Más fácil con un lector de pantalla", items: ["Los campos y los botones con icono de Cocina, Catálogo, Lista, Medición y Configurador tienen ahora un nombre que el lector de pantalla puede leer.", "La habitación en 3D tiene un fondo cálido y neutro en lugar de verde, para apreciar mejor los colores."] }
+    } },
     { v: "5.216.0", date: "2026-12-27", t: {
       en: { title: "The Calma Materica demo in your language", items: ["Unit names in the Calma Materica demo now follow the app language, in the lists, documents and Client mode.", "A copy you already have keeps its names. To get the new ones, delete the collection and open the demo again."] },
       ro: { title: "Demo-ul Calma Materica, în limba ta", items: ["Numele corpurilor din demo-ul Calma Materica apar acum în limba aplicației, în liste, documente și modul Client.", "O copie pe care o ai deja își păstrează numele. Ca să le primești pe cele noi, șterge colecția și deschide din nou demo-ul."] },
