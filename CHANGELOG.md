@@ -3,6 +3,12 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.221.0 — 27 decembrie 2026
+
+**«How to» (D-315).** Pe site, `/howto/` explică fiecare funcție din «Toate funcțiile», pe categorii, în 7 limbi, cu imagini și clipuri scoase din aplicație. În aplicație: «?» lângă fiecare funcție și linkul din Ajutor. Butonul «Încearcă în aplicație» de pe site deschide funcția prin `#fn=<buton>`.
+
+**Reparat:** «Toate funcțiile», deschisă înainte de prima intrare în Proiectează, nu arăta Corpurile mele, Bază sub lavoar, Dulap cu oglindă, Coloană de baie și Decor.
+
 ## 5.220.0 — 27 decembrie 2026
 
 **Simplu / Complet în Proiectează (D-314).** Simplu arată 14 câmpuri la un dulap, plus cele trei materiale, în loc de 99. Un câmp cu altă valoare decât cea de pornire se vede și în Simplu, iar valorile ascunse rămân în corp: distinta e aceeași. Pornesc pe Simplu numai instalările noi; cine folosește deja aplicația rămâne pe Complet. Alegerea e a dispozitivului.

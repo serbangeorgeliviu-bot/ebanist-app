@@ -9055,6 +9055,18 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cx.close();
   }
 
+  /* D-315: legăturile către ghiduri și înapoi */
+  {
+    const hp = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage(), errs = []; hp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await hp.goto(URL + "?lang=ro"); await hp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const a = await hp.evaluate(() => { closeSheets(); tlOpen(""); const L = document.querySelectorAll("#tlList .tl-it").length, q = [...document.querySelectorAll("#tlList .tl-q")], miss = EBTools.ITEMS.filter(i => !document.querySelector(`#tlList [data-el="${i.el}"]`)).map(i => i.el); closeSheets(); helpOpen(); return { L, q: q.length, h: q.every(x => /^\/ro\/howto\/[a-z]+\/#btn/.test(x.getAttribute("href"))), miss, help: document.getElementById("btnHowto").getAttribute("href") }; });
+    ok("D-315: «Toate funcțiile» arată tot de la prima deschidere, fiecare cu ghidul ei", a.miss.length <= 1 && a.L === a.q && a.h && a.help === "/ro/howto/", JSON.stringify(a));
+    const go = async id => { await hp.evaluate(i => { closeSheets(); location.hash = "#fn=" + i; }, id); await hp.waitForTimeout(700); return hp.evaluate(() => [currentView, [...document.querySelectorAll(".sheet.on")].map(x => x.id).join(), location.hash]); };
+    const b = await go("btnBodies"), c0 = await go("nuExista");
+    ok("D-315: #fn deschide funcția cerută, iar un nume necunoscut nu face nimic", b[0] === "build" && b[1] === "shBodies" && !b[2] && !c0[1] && !errs.length, JSON.stringify([b, c0]) + errs.join("|"));
+    await hp.context().close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();
