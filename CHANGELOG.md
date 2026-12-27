@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.211.0 — 27 decembrie 2026
+
+**Modul Client gratuit pe proiectele demo (D-305).** Pe copiile demo și pe exemplul de pornire neatins, modul Client se deschide fără Pro: 3D, finisaje, feronerie, extra și preț. În locul butonului «Acceptă și semnează» se spune ce aduce Pro, cu «Vezi Pro». Semnătura, trimiterea propunerii și PDF-ul ofertei cer în continuare Pro, pe orice drum. Pe un proiect al omului nimic nu se schimbă, dar ecranul Pro are acum «Încearcă gratuit pe un proiect demo», care deschide direct o bucătărie. Pe demo scena pornește cu toată compoziția.
+
 ## 5.210.0 — 27 decembrie 2026
 
 **Ore lucrate pe etapă (D-304).** Buton nou în Piese și în Sumar. Șapte etape: birou, debitare, cant, găurire, asamblare, montaj la client, refăcut. Cronometru (unul singur pe dispozitiv; pornit la altă etapă sau alt proiect, îl oprește și îl notează pe cel dinainte) sau ore adăugate de mână. Foaia compară manopera lucrată cu cea din deviz. Opțional, o estimare pe etape, care ajunge în deviz numai la buton. Sub un minut nu se notează; peste 10 ore se întreabă, nu se scrie. Nu intră pe documente, în distinctă sau în deviz; fără nume de oameni. «Duplică» copiază estimarea, nu orele.

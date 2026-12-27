@@ -1346,6 +1346,7 @@ body.client-on{overflow:hidden}
 @media (max-height:899px){.cm-prows{display:none}}
 .cm-prows>div{display:flex;justify-content:space-between;padding:5px 0;font-size:13.5px;border-bottom:1px solid var(--line-soft)}
 .cm-accept{margin-top:10px;padding:15px;font-size:16px}
+.cm-demo{font-size:13px;line-height:1.4;color:var(--muted);margin-top:8px}
 .cm-valid{font-size:11.5px;color:var(--faint);text-align:center;margin-top:4px}
 .cm-empty{color:var(--muted);font-size:14px;padding:12px 0}
 .cm-modal{position:absolute;inset:0;z-index:5;background:var(--scrim);display:grid;place-items:center;padding:16px}
@@ -7599,6 +7600,7 @@ function renderPro(why){
   }
   $("proBody").innerHTML=
     `<p class="pro-sub" style="margin-bottom:12px;line-height:1.45">${esc(sub)}</p>`+
+    (why==="client"&&!(proj()||{}).showcase?`<button class="btn" id="proTryClient" style="margin-bottom:12px">${esc(ts("prDemoTry"))}</button>`:"")+
     proPreviewHtml(why)+
     feats+
     `<div class="pro-buy" style="margin-top:16px">${buy}</div>`+
@@ -14385,11 +14387,19 @@ function cmPriceOf(withVariants,over){
   for(const [k,a] of byMod) per[k]=A>0?C.prezzo*a/A:C.prezzo/n;
   return {net:C.prezzo,vat:C.ivaAmt,total:C.prezzo+C.ivaAmt,iva:S.iva||0,per};
 }
+/* dulapul din exemplul de pornire, în oricare limbă a fost generat (D-305) */
+const cmSampleUnit=()=>({names:Object.keys(I18N).map(l=>I18N[l].pjSampleUnit),L:PRESETS.armadio.L,H:PRESETS.armadio.H,P:PRESETS.armadio.P});
+/* din ecranul Pro: aceeași copie demo ca în «Proiecte demo», deschisă direct în modul Client; proiectele omului rămân neatinse */
+async function clientDemo(){ await demoLoad("kitchen"); const p=proj(); if(p&&p.showcase==="kitchen"&&currentView==="build") clientOpen(); }
+/* ce iese din modul Client cere Pro, oricare ar fi drumul: întâi se închide scena, apoi se arată ecranul Pro */
+function cmPro(why){ if(isPro()) return true; clientClose(); openPro(why); return false; }
 function clientOpen(){
   const p=proj(); if(!p){ toast(t("selectProject")); setView("projects"); return; }
-  if(!proGate("client")) return;
-  CM.p=p; CM.v={}; CM.fam={}; CM.hwOpt={}; CM.exOpt={}; CM.scene="body"; CM.open=false; CM.spin=true; CM.sig=null;
-  CM.mods=Object.keys(p.configs||{}).filter(n=>p.pieces.some(x=>x.gen===n||x.modulo===n||x.modulo===n+" A"));
+  const mods=Object.keys(p.configs||{}).filter(n=>p.pieces.some(x=>x.gen===n||x.modulo===n||x.modulo===n+" A"));
+  CM.demo=!isPro()&&EBDemo.clientTry(p,mods,cmSampleUnit());   // D-305: pe un demo se încearcă gratuit; semnătura, trimiterea și PDF-ul rămân Pro
+  if(!CM.demo&&!proGate("client")) return;
+  CM.p=p; CM.v={}; CM.fam={}; CM.hwOpt={}; CM.exOpt={}; CM.scene=CM.demo&&mods.length>1&&gl3dOn()?"room":"body"; CM.open=false; CM.spin=true; CM.sig=null;
+  CM.mods=mods;
   /* un mobile solo disegnato nel generatore, non ancora in distinta: si puo
      mostrare lo stesso — e una proposta */
   CM.draft=null;
@@ -14459,7 +14469,7 @@ function cmSceneUi(){
   { const rb=$("cmRender"); if(rb){ rb.hidden=!gl3dOn(); const on=!!(gl3dOn()&&window.GL3D.state.render); rb.classList.toggle("on",on); rb.setAttribute("aria-pressed",on?"true":"false"); } }
   const b=$("cmRoom"); if(!b) return;
   b.hidden=!gl3dOn()||!CM.mods.length;
-  const sh=$("cmShare"); if(sh){ sh.hidden=!gl3dOn()||!CM.mods.length||!CM.price; const l=ts("prSend"); sh.title=l; sh.setAttribute("aria-label",l); }
+  const sh=$("cmShare"); if(sh){ sh.hidden=CM.demo||!gl3dOn()||!CM.mods.length||!CM.price; const l=ts("prSend"); sh.title=l; sh.setAttribute("aria-label",l); }
   $("cmRoomLbl").textContent=ts(cmRoomIsReal()?"prRoomReal":CM.mods.length>1?"prRoomAll":"prRoomOne");
   b.classList.toggle("on",CM.scene==="room");
   $("cmAsm").hidden=CM.scene==="room";
@@ -14621,7 +14631,7 @@ function cmCount(el,to){
 function cmPaint(){
   const p=CM.p, S=state.settings;
   $("cmCo").innerHTML=`${prLogo().replace('margin-left:auto;','')}<b>${esc(prCoName()||"Ebanist")}</b>`;
-  $("cmProj").textContent=new Date().toLocaleDateString(state.lang==="ro"?"ro-RO":state.lang,{day:"numeric",month:"long",year:"numeric"});
+  $("cmProj").textContent=(CM.demo?ts("prDemoTag")+" · ":"")+new Date().toLocaleDateString(state.lang==="ro"?"ro-RO":state.lang,{day:"numeric",month:"long",year:"numeric"});
   const box=$("cmPanel"); let h="";
   if(!CM.mods.length){ $("cmHero").innerHTML=""; $("cmDims").innerHTML=""; box.innerHTML=`<p class="cm-empty">${esc(t("cmNoMods"))}</p>`+cmPriceHtml(); return; }
   cmHeroPaint();
@@ -14659,6 +14669,7 @@ function cmPaint(){
     const v=CM.v[CM.cur]=CM.v[CM.cur]||{}; v.ex=Object.assign({},v.ex||{}); v.ex[b.dataset.ex]=!v.ex[b.dataset.ex];
     CM.price=cmPriceOf(true); cmPaint(); cmDraw(); haptic(8); }));
   const acc=box.querySelector("[data-accept]"); if(acc) acc.addEventListener("click",cmSignOpen);
+  const pb=box.querySelector("[data-cmpro]"); if(pb) pb.addEventListener("click",()=>cmPro("client"));
 }
 /* ---- trimiterea propunerii (D-178) ----
    Fără server: se compune o imagine (JPG) cu mobilierul în 3D, finisajele, prețurile și totalul, și se dă foii de partajare a telefonului
@@ -14701,6 +14712,7 @@ async function cmSendCard(){
   return cv;
 }
 async function cmSend(){
+  if(!cmPro("client")) return;
   try{
     const cv=await cmSendCard(); if(!cv){ toast(ts("prSendErr")); return; }
     const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",0.9)); if(!blob){ toast(ts("prSendErr")); return; }
@@ -14727,11 +14739,13 @@ function cmPriceHtml(){
     `<span class="cm-pvat">${esc(t("cmVatIncl").replace("{v}",P.iva).replace("{n}","€ "+fmt(P.vat)))}</span>`+
     (Math.abs(d)>=0.5?`<span class="cm-pdelta ${d>0?"up":"down"}">${d>0?"+":"−"} € ${fmt(Math.abs(d))} ${esc(t("cmVsBase"))}</span>`:"")+
     (cmRows(P).length>1?`<div class="cm-prows">`+cmRows(P).map(r=>`<div><span>${esc(r.name)}</span><b>€ ${fmt(r.price)}</b></div>`).join("")+`</div>`:"")+
-    `<button class="btn red cm-accept" data-accept>${esc(t("cmAccept"))}</button>`+
-    `<p class="cm-valid">${esc(t("qValidity"))}</p></div>`;
+    (CM.demo?`<p class="cm-demo">${esc(ts("prDemoNote"))}</p><button class="btn red cm-accept" data-cmpro>${esc(ts("prDemoPro"))}</button></div>`
+    :`<button class="btn red cm-accept" data-accept>${esc(t("cmAccept"))}</button>`+
+    `<p class="cm-valid">${esc(t("qValidity"))}</p></div>`);
 }
 /* ---- la firma ---- */
 function cmSignOpen(){
+  if(!cmPro("client")) return;
   $("cmSignName").value=CM.p.client||""; $("cmSignOk").checked=false; CM.sig=null;
   $("cmSignTotal").textContent="€ "+fmt(CM.price.total);
   $("cmRecap").innerHTML=(CM.mods.length?`<b class="cm-h" style="display:block;margin:0 0 2px">${esc(ts("prRecap"))}</b>`:"")+CM.mods.map(n=>{ const c=cmCfg(n); if(!c) return "";
@@ -14761,7 +14775,7 @@ function cmSigData(){
   return o.toDataURL("image/png");
 }
 function cmSignGo(){
-  if($("cmSignGo").disabled) return;
+  if($("cmSignGo").disabled||!cmPro("client")) return;
   const p=CM.p, now=new Date();
   const mods=CM.mods.map(n=>{ const c=cmCfg(n), mb=matById(c.matBody), mf=matById(c.matFront);
     return {name:n,dims:cfgDimsTxt(c),type:c.type||"standard",body:mb?mb.label:"",front:mf?mf.label:"",
@@ -14826,6 +14840,7 @@ function renderOffers(){
 }
 function clientInit(){
   $("btnClient").addEventListener("click",clientOpen);
+  $("shPro").addEventListener("click",e=>{ if(e.target.closest("#proTryClient")) clientDemo(); });
   /* uscita: tenere premuto. Il cerchio si riempie; si lascia prima, non succede niente. */
   const x=$("cmExit"); let tm=0;
   const start=e=>{ e.preventDefault(); x.classList.add("hold"); tm=setTimeout(()=>{ x.classList.remove("hold"); clientClose(); },900); };
@@ -26100,12 +26115,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.210.0"; /* APP_VER-MARKER */
+const APP_VER="5.211.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v421";
+const SW_CACHE="ebanist-v422";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

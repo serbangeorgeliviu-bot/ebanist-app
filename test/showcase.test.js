@@ -136,6 +136,13 @@ describe("EBDemo (pur)", () => {
     const c = EBDemo.prepare(src, { lang: "xx", uid, names: [] }); assert.equal(c.name, src.names.en);
     a.configs[Object.keys(a.configs)[0]].L = 1; assert.equal(JSON.stringify(src), before, "copie adâncă");
   });
+  test("clientTry (D-305): copia demo da; exemplul numai neatins; proiectul omului nu", () => {
+    const D = typeof EBDemo !== "undefined" ? EBDemo : require("../app/ebanist-demo.js"), u = { names: ["Dulap", "Armadio"], L: 1000, H: 2200, P: 600 }, c = { L: 1000, H: 2200, P: 600 };
+    assert.equal(D.clientTry({ showcase: "kitchen" }, ["K"], u), true); assert.equal(D.clientTry({ showcase: "kitchen" }, [], u), false);
+    assert.equal(D.clientTry({ demo: 1, configs: { Armadio: c } }, ["Armadio"], u), true);
+    assert.equal(D.clientTry({ demo: 1, configs: { Armadio: { ...c, L: 900 } } }, ["Armadio"], u), false); assert.equal(D.clientTry({ demo: 1, configs: { Armadio: c, X: c } }, ["Armadio", "X"], u), false);
+    assert.equal(D.clientTry({ demo: 1, orSeeded: 1, configs: { Armadio: c } }, ["Armadio"], u), false); assert.equal(D.clientTry({ configs: { Armadio: c } }, ["Armadio"], u), false); assert.equal(D.clientTry(null, [], u), false);
+  });
   test("counts/existing: copia neatinsă nu se numără și se redeschide", () => {
     assert.equal(EBDemo.counts({ showcase: "living" }), false); assert.equal(EBDemo.counts({ demo: 1 }), false); assert.equal(EBDemo.counts({}), true);
     const ps = [{ id: "a" }, { id: "b", showcase: "living" }];
