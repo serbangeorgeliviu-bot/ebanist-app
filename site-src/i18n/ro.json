@@ -528,5 +528,21 @@
  "blog.idx.list": "Articole și noutăți",
  "blog.f.all": "Toate",
  "blog.f.guide": "Ghiduri",
- "blog.f.news": "Noutăți"
+ "blog.f.news": "Noutăți",
+ "prj.title": "Proiecte de mobilier desenate în Ebanist",
+ "prj.desc": "Bucătării, dressinguri, pereți TV și o credență clasică, desenate în Ebanist. Vezi randările, numărul de piese și deschide camerele în 3D, fără cont.",
+ "prj.h": "Proiecte, <em>până la ultima piesă.</em>",
+ "prj.lead": "Randările de aici ies din aplicație, din același proiect care dă lista de debitare. Pe cele mai multe le poți deschide chiar tu.",
+ "prj.rk": "Calma Materica · cameră cu cameră",
+ "prj.rh": "O casă, <em>șase camere.</em>",
+ "prj.rs": "Se deschid toate odată, ca o colecție: le rotești, deschizi sertarele și te uiți pe lista de piese.",
+ "prj.dk": "Proiecte demo",
+ "prj.dh": "Trei camere complete, <em>de desfăcut în bucăți.</em>",
+ "prj.ds": "Se încarcă o copie în aplicație. Schimbă cote, materiale și uși: proiectele tale nu se ating.",
+ "prj.n": "{b} corpuri · {p} piese de placă",
+ "prj.open": "Deschide în 3D",
+ "prj.bk": "Construit pe șantier",
+ "prj.all": "Toate proiectele",
+ "prj.ctaH": "Următorul e al tău",
+ "prj.ctaP": "Primul proiect e gratuit și nu cere cont."
 }

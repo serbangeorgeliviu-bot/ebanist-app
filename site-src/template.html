@@ -49,7 +49,7 @@
       <span>EBANIST</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#projects">{{nav.projects}}</a>
+      <a href="{{@prjIdx}}">{{nav.projects}}</a>
       <a href="{{@blogIdx}}" data-goatcounter-click="nav-blog">{{nav.blog}}</a>
       <a href="#story">{{nav.how}}</a>
       <a href="{{@featIdx}}">{{nav.features}}</a>
@@ -107,6 +107,7 @@
     <h2 class="h2 split">{{pj.h}}</h2>
     <p class="sub rv">{{pj.sub}}</p>
     {{@projects}}
+    <p class="btease-all rv"><a class="btn btn-line" href="{{@prjIdx}}" data-goatcounter-click="home-projects-all">{{prj.all}} <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 

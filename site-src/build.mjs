@@ -27,7 +27,7 @@ const tplCase = read("case-bagno.html");
 const tplPost = read("blog-post.html");
 const tplPost5 = read("blog-post-5.html");
 const tplPost6 = read("blog-post-6.html");
-const tplBlogIdx = read("blog-index.html"), tplHow = read("howto.html"), tplFeat = read("features.html");
+const tplBlogIdx = read("blog-index.html"), tplHow = read("howto.html"), tplFeat = read("features.html"), tplPrj = read("projects.html");
 const tplGuide = read("guide.html");
 /* ghiduri (SEO): site-src/guides/<slug>.json, câte o pagină per limbă din "langs"; limbile fără ghid nu primesc pagină, link sau hreflang */
 const GUIDES = fs.readdirSync(path.join(SRC, "guides")).filter(f => f.endsWith(".json")).sort()
@@ -385,8 +385,8 @@ function compare(L, g, c, lazy = true, sizes = "(max-width:900px) 100vw, 1100px"
 const demoUrl = (L, id, slug) => `${cfg.APP_URL}?lang=${L}&demo=${id}&utm_source=site&utm_medium=web&utm_campaign=${slug}`;
 /* ultimele proiecte: articolele cu "project": true, cele mai noi primele */
 const PROJECTS = GUIDES.filter(g => g.project);
-function projectRows(L, lazy = true) {
-  return PROJECTS.slice(0, 3).map(g => { const c = g[L];
+function projectRows(L, lazy = true, max = 3) {
+  return PROJECTS.slice(0, max).map(g => { const c = g[L];
     return `<article class="pj">
       ${compare(L, g, c, lazy, "(max-width:900px) 100vw, 800px")}
       <div class="pj-c"><p class="mono pj-k">${esc(c.kicker)}</p><h3 class="pj-h"><a href="${guideHome(L, g.slug)}" data-goatcounter-click="project-${g.slug}">${c.h}</a></h3><p class="pj-p">${esc(c.lead)}</p>
@@ -409,6 +409,17 @@ const catCards = L => EBTools.CATS.map(c => `<article class="cat rv" data-cat="$
 /* prima pagină (D-316): categoriile ca plăci mici, fiecare spre ghidurile ei; pagina «Funcții» ține textele lungi */
 const catTiles = L => EBTools.CATS.map(c => `<a class="cat-t rv" data-cat="${c}" href="${howHome(L, c)}" data-goatcounter-click="home-cat-${c}">${EBTools.icon(c)}<b>${esc(EBTools.t(L, "c_" + c))}</b><span>${esc(EBTools.t(L, "d_" + c))}</span></a>`).join("");
 const FEAT = "features/", featHome = l => home(l) + FEAT, featUrl = l => cfg.SITE_URL + featHome(l);
+/* pagina «Proiecte» (D-318): proiectele cu articol, camerele Calma și demo-urile; numele vin din aplicație, cifrele din instantaneele verificate în teste */
+const PRJ = "projects/", prjHome = l => home(l) + PRJ, prjUrl = l => cfg.SITE_URL + prjHome(l);
+const PRJ_CALMA = [["bucatarie", "calma-kitchen-day-1600", 1600, 900], ["living", "calma-living-evening-1600", 1600, 900], ["sufragerie", "calma-dining-1200"], ["birou", "calma-office-1200"], ["hol", "calma-hall-1200"], ["spalatorie", "calma-laundry-1200"]];
+const jsn = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8")), PRJ_G = { calma: jsn("test/golden/calma.json"), demo: jsn("test/golden/showcase.json") };
+const PRJ_N = Object.fromEntries(jsn("app/demo/calma-materica.json").projects.map(p => [p.room.id, p.room.names]));
+const DEMO_T = new Function(fs.readFileSync(path.join(ROOT, "app/ebanist-demo-i18n.js"), "utf8") + "\nreturn DEMO_I18N;")();
+const prjCard = (L, id, demo, img, w, h, name, desc, g) => `
+      <a class="prj-c rv" href="${demoUrl(L, demo, "projects-" + id)}" data-goatcounter-click="projects-${id}"><picture><source type="image/avif" srcset="/site/img/projects/${img}.avif"><img src="/site/img/projects/${img}.webp" width="${w}" height="${h}" alt="" loading="lazy"></picture>
+        <h3>${esc(name)}</h3>${desc ? `<p>${esc(desc)}</p>` : ""}<p class="mono prj-n">${t(L, "prj.n").replace("{b}", g.bodies).replace("{p}", g.panelPieces)}</p><span class="mono blog-read">${t(L, "prj.open")} →</span></a>`;
+const prjRooms = L => PRJ_CALMA.map(([id, img, w = 1200, h = 675]) => prjCard(L, "calma-" + id, "calma", img, w, h, PRJ_N[id][L], "", PRJ_G.calma[id])).join("");
+const prjDemos = L => ["kitchen", "living", "bedroom"].map(id => prjCard(L, id, id, `demo-${id}-1200`, 1200, 750, DEMO_T[L]["demoN_" + id], DEMO_T[L]["demoD_" + id], PRJ_G.demo[id])).join("");
 /* articol fără fotografie: desen simplu pe tema lui, nu o poză care ar promite altceva */
 const ART = {
   "avoid-melamine-chipping": ["cut", '<rect x="20" y="96" width="280" height="22" rx="2"/><path d="M20 104h280" opacity=".5"/><circle cx="160" cy="92" r="52"/><circle cx="160" cy="92" r="9"/><path d="M160 40l7-9 5 11M212 92l9 7-11 5M108 92l-9-7 11-5M197 55l11-1-4 11M123 55l-1-11 11 4"/>'],
@@ -466,7 +477,7 @@ function render(L, tplSrc = tpl, mode = null) {
     css: CSS, icoIg: ICO_IG, icoFb: ICO_FB, logo: LOGO, splash: SPLASH, lang: L, caseAssetLang: caseAsset(L), url: pageUrl(L), play: `${cfg.PLAY_URL}&hl=${L}&referrer=utm_source%3Debanist-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-${L}`, home: home(L), app: `${cfg.APP_URL}?lang=${L}&utm_source=site&utm_medium=web&utm_campaign=site-${L}`, ver: SITE_VER,
     hreflang: hreflang(), langlinks: langLinks(L), langpick: langPick(L), jsonld: jsonld(L), runtime: runtime(L),
     cutrows: cutRows(L), labels: labels(L), assembly: assembly(L), types: types(L), swatches: swatches(),
-    sheets: sheets(L), cats: catCards(L), catTiles: catTiles(L), featIdx: featHome(L), artNews: artPic("news"), caseUrl: caseHome(L), caserows: caseRows(L), priceMonthly: esc(PRICE_M), blogIdx: blogHome(L), helpIdx: helpHome(L), howIdx: howHome(L), cutIdx: cutHome(L), postUrl: postHome(L), post5Url: post5Home(L), post6Url: post6Home(L), video: `/site/video/ebanist-whats-new-${vidLang(L)}.mp4`, poster: `/site/video/poster-${vidLang(L)}.webp`, og: "blog-whats-new.jpg", guidecards: guideCards(L), blogteaser: blogTeaser(L), projects: projectRows(L), projectsTop: projectRows(L, false), priceFounders: esc(PRICE_F), cmp: cmpRows(L), yearly: esc(t(L, "price.yearly").replace("{y}", PRICE_Y))
+    sheets: sheets(L), cats: catCards(L), catTiles: catTiles(L), featIdx: featHome(L), prjIdx: prjHome(L), projectsAll: projectRows(L, false, 99), prjRooms: prjRooms(L), prjDemos: prjDemos(L), artNews: artPic("news"), caseUrl: caseHome(L), caserows: caseRows(L), priceMonthly: esc(PRICE_M), blogIdx: blogHome(L), helpIdx: helpHome(L), howIdx: howHome(L), cutIdx: cutHome(L), postUrl: postHome(L), post5Url: post5Home(L), post6Url: post6Home(L), video: `/site/video/ebanist-whats-new-${vidLang(L)}.mp4`, poster: `/site/video/poster-${vidLang(L)}.webp`, og: "blog-whats-new.jpg", guidecards: guideCards(L), blogteaser: blogTeaser(L), projects: projectRows(L), projectsTop: projectRows(L, false), priceFounders: esc(PRICE_F), cmp: cmpRows(L), yearly: esc(t(L, "price.yearly").replace("{y}", PRICE_Y))
   };
   if (isCase) Object.assign(blocks, { url: caseUrl(L), hreflang: hreflang(caseUrl), langlinks: langLinks(L, caseHome), langpick: langPick(L, caseHome), jsonld: caseJsonld(L) });
   if (mode === "post") Object.assign(blocks, { url: postUrl(L), hreflang: hreflang(postUrl), langlinks: langLinks(L, postHome), langpick: langPick(L, postHome), jsonld: postJsonld(L) });
@@ -481,6 +492,8 @@ function render(L, tplSrc = tpl, mode = null) {
   if (guide) Object.assign(blocks, guideBlocks(L, guide), { og: guide.og || "blog-whats-new.jpg" });
   const serie = typeof mode === "string" && mode.startsWith("serie:") ? SERIES.find(g => g.slug === mode.slice(6)) : null;
   if (serie) Object.assign(blocks, serieBlocks(L, serie), { og: "og-" + L + ".jpg" });
+  if (mode === "prj") Object.assign(blocks, { url: prjUrl(L), hreflang: hreflang(prjUrl), langlinks: langLinks(L, prjHome), langpick: langPick(L, prjHome), og: "og-" + L + ".jpg",
+    jsonld: JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: strip(t(L, "prj.title")), description: strip(t(L, "prj.desc")), inLanguage: L, url: prjUrl(L), isPartOf: { "@type": "WebSite", name: "Ebanist", url: cfg.SITE_URL } }).replace(/</g, "\\u003c") });
   if (mode === "blogIdx") Object.assign(blocks, { url: blogUrl(L), hreflang: hreflang(blogUrl), langlinks: langLinks(L, blogHome), langpick: langPick(L, blogHome), jsonld: blogJsonld(L) });
   return stripHtmlComments(tplSrc.replace(/\{\{([@a-zA-Z0-9_.:-]+)\}\}/g, (m, key, off, src) => {
     let v;
@@ -525,7 +538,7 @@ for (const L of cfg.LANGS) {
     console.log("✓", path.relative(OUT, o));
   }
   for (const [dir, src, md] of [[blogHome(L), tplBlogIdx, "blogIdx"], [postHome(L), tplPost, "post"], [post5Home(L), tplPost5, "post5"], [post6Home(L), tplPost6, "post6"], [helpHome(L), tplHelp, "help"], [cutHome(L), tplCut, "cut"],
-    [featHome(L), tplFeat, "feat"], [howHome(L), tplHow, "how:"], ...HOWCATS.filter(c => HOWTO[c].length).map(c => [howHome(L, c), tplHow, "how:" + c])]) {
+    [featHome(L), tplFeat, "feat"], [prjHome(L), tplPrj, "prj"], [howHome(L), tplHow, "how:"], ...HOWCATS.filter(c => HOWTO[c].length).map(c => [howHome(L, c), tplHow, "how:" + c])]) {
     const o = path.join(OUT, dir.slice(1), "index.html");
     fs.mkdirSync(path.dirname(o), { recursive: true });
     fs.writeFileSync(o, render(L, src, md));
@@ -565,6 +578,7 @@ const cutAlts = cfg.LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${
 for (const l of cfg.LANGS) urls.push(`  <url><loc>${cutUrl(l)}</loc><lastmod>${LM.cut}</lastmod><priority>0.7</priority>\n${cutAlts}\n  </url>`);
 for (const l of cfg.LANGS) urls.push(`  <url><loc>${helpUrl(l)}</loc><lastmod>${LM.help}</lastmod><priority>0.7</priority>\n${helpAlts}\n  </url>`);
 for (const l of cfg.LANGS) urls.push(`  <url><loc>${featUrl(l)}</loc><lastmod>${lmod(["features.html", ...LMI])}</lastmod><priority>0.8</priority>\n${cfg.LANGS.map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${featUrl(x)}"/>`).join("\n") + xdef(featUrl(cfg.DEFAULT_LANG))}\n  </url>`);
+for (const l of cfg.LANGS) urls.push(`  <url><loc>${prjUrl(l)}</loc><lastmod>${lmod(["projects.html", ...LMI])}</lastmod><priority>0.8</priority>\n${cfg.LANGS.map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${prjUrl(x)}"/>`).join("\n") + xdef(prjUrl(cfg.DEFAULT_LANG))}\n  </url>`);
 for (const c of ["", ...HOWCATS.filter(c => HOWTO[c].length)]) {
   const m = lmod(["howto.html", ...(c ? [`howto/${c}.json`] : HOWCATS.filter(k => HOWTO[k].length).map(k => `howto/${k}.json`))]), a = cfg.LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${howUrl(l, c)}"/>`).join("\n") + xdef(howUrl(cfg.DEFAULT_LANG, c));
   for (const l of cfg.LANGS) urls.push(`  <url><loc>${howUrl(l, c)}</loc><lastmod>${m}</lastmod><priority>0.8</priority>\n${a}\n  </url>`);

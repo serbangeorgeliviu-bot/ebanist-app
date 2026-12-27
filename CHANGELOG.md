@@ -22,6 +22,10 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 ## Site — imaginile ghidurilor «Proiectează», 28 decembrie 2026
 
 - Cele 20 de ghiduri de la «Proiectează» au ieșit fără imagini și clipuri; acum le au, iar construcția se oprește dacă un ghid rămâne fără.
+## Site — pagina «Proiecte» (D-318), 28 decembrie 2026
+
+- **/projects/**, în 7 limbi: Nancy și Calma Materica pe larg, cele șase camere Calma și cele trei demo-uri, fiecare cu numărul de corpuri și de piese și cu «Deschide în 3D», apoi dulapul de baie construit pe șantier.
+- «Proiecte» din meniu duce acolo; pe prima pagină, sub ultimele proiecte, e butonul «Toate proiectele».
 
 ## Site — 27 decembrie 2026
 

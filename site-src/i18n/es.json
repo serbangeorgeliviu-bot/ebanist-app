@@ -528,5 +528,21 @@
  "blog.idx.list": "Artículos y novedades",
  "blog.f.all": "Todos",
  "blog.f.guide": "Guías",
- "blog.f.news": "Novedades"
+ "blog.f.news": "Novedades",
+ "prj.title": "Proyectos de muebles dibujados en Ebanist",
+ "prj.desc": "Cocinas, vestidores, paredes de TV y un aparador clásico, dibujados en Ebanist. Mira los renders y el número de piezas y abre las habitaciones en 3D sin cuenta.",
+ "prj.h": "Proyectos, <em>hasta la última pieza.</em>",
+ "prj.lead": "Los renders de esta página salen de la app, del mismo proyecto que da la lista de despiece. La mayoría los puedes abrir tú.",
+ "prj.rk": "Calma Materica · habitación por habitación",
+ "prj.rh": "Una casa, <em>seis habitaciones.</em>",
+ "prj.rs": "Se abren juntas, como una colección: gira la habitación, abre los cajones y repasa la lista de piezas.",
+ "prj.dk": "Proyectos demo",
+ "prj.dh": "Tres habitaciones completas <em>para desmontar.</em>",
+ "prj.ds": "En la app se carga una copia. Cambia medidas, materiales y puertas: tus proyectos no se tocan.",
+ "prj.n": "{b} muebles · {p} piezas de tablero",
+ "prj.open": "Abrir en 3D",
+ "prj.bk": "Construido en obra",
+ "prj.all": "Todos los proyectos",
+ "prj.ctaH": "El siguiente es el tuyo",
+ "prj.ctaP": "El primer proyecto es gratis y no necesita cuenta."
 }

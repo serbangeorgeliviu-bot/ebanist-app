@@ -528,5 +528,21 @@
  "blog.idx.list": "Artikel und Neuigkeiten",
  "blog.f.all": "Alle",
  "blog.f.guide": "Ratgeber",
- "blog.f.news": "Neuigkeiten"
+ "blog.f.news": "Neuigkeiten",
+ "prj.title": "Möbelprojekte, gezeichnet in Ebanist",
+ "prj.desc": "Küchen, Ankleiden, TV-Wände und ein klassisches Sideboard, gezeichnet in Ebanist. Sehen Sie Renderings und Teilezahlen und öffnen Sie die Räume in 3D, ohne Konto.",
+ "prj.h": "Projekte <em>bis zum letzten Teil.</em>",
+ "prj.lead": "Die Renderings auf dieser Seite kommen aus der App, aus demselben Projekt wie die Zuschnittliste. Die meisten können Sie selbst öffnen.",
+ "prj.rk": "Calma Materica · Raum für Raum",
+ "prj.rh": "Ein Haus, <em>sechs Räume.</em>",
+ "prj.rs": "Sie öffnen sich gemeinsam als Sammlung: Drehen Sie den Raum, öffnen Sie die Schubladen und sehen Sie die Teileliste durch.",
+ "prj.dk": "Demo-Projekte",
+ "prj.dh": "Drei komplette Räume <em>zum Zerlegen.</em>",
+ "prj.ds": "In der App öffnet sich eine Kopie. Ändern Sie Maße, Materialien und Türen: Ihre eigenen Projekte bleiben unberührt.",
+ "prj.n": "{b} Möbel · {p} Plattenteile",
+ "prj.open": "In 3D öffnen",
+ "prj.bk": "Auf der Baustelle gebaut",
+ "prj.all": "Alle Projekte",
+ "prj.ctaH": "Das nächste ist Ihres",
+ "prj.ctaP": "Das erste Projekt ist kostenlos und braucht kein Konto."
 }

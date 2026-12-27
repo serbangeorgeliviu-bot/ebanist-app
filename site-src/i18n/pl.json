@@ -528,5 +528,21 @@
  "blog.idx.list": "Artykuły i nowości",
  "blog.f.all": "Wszystkie",
  "blog.f.guide": "Poradniki",
- "blog.f.news": "Nowości"
+ "blog.f.news": "Nowości",
+ "prj.title": "Projekty mebli narysowane w Ebanist",
+ "prj.desc": "Kuchnie, garderoby, ściany TV i klasyczny kredens, narysowane w Ebanist. Zobacz rendery i liczbę części, a potem otwórz pomieszczenia w 3D bez konta.",
+ "prj.h": "Projekty <em>co do ostatniej części.</em>",
+ "prj.lead": "Rendery na tej stronie pochodzą z aplikacji, z tego samego projektu, z którego powstaje lista formatek. Większość możesz otworzyć samodzielnie.",
+ "prj.rk": "Calma Materica · pokój po pokoju",
+ "prj.rh": "Jeden dom, <em>sześć pomieszczeń.</em>",
+ "prj.rs": "Otwierają się razem, jako kolekcja: obracaj pomieszczenie, otwieraj szuflady i przeglądaj listę części.",
+ "prj.dk": "Projekty demo",
+ "prj.dh": "Trzy kompletne wnętrza <em>do rozebrania.</em>",
+ "prj.ds": "W aplikacji otwiera się kopia. Zmieniaj wymiary, materiały i drzwi: Twoje projekty pozostają nietknięte.",
+ "prj.n": "Meble: {b} · części z płyty: {p}",
+ "prj.open": "Otwórz w 3D",
+ "prj.bk": "Zbudowane na miejscu",
+ "prj.all": "Wszystkie projekty",
+ "prj.ctaH": "Następny jest Twój",
+ "prj.ctaP": "Pierwszy projekt jest bezpłatny i nie wymaga konta."
 }

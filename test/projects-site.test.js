@@ -69,3 +69,18 @@ test("D-294: proiectul clientei nu e în repo; articolul spune că mobila nu e c
   assert.equal(G[0].demo, undefined);
   assert.match(G[0].en.note.p, /not been built yet/);
 });
+test("D-318: pagina «Proiecte», 7 limbi: proiectele cu articol, 6 camere Calma, 3 demo-uri, lucrarea construită", () => {
+  const calma = JSON.parse(rd("test/golden/calma.json")), demo = JSON.parse(rd("test/golden/showcase.json")), sm = rd("sitemap.xml");
+  const pub = JSON.parse(rd("app/demo/calma-materica.json")).projects;
+  for (const l of cfg.LANGS) {
+    const h = rd(dir(l) + "projects/index.html"); assert.ok(!/\{\{|undefined|\{[bp]\}/.test(h.replace(/<script[\s\S]*?<\/script>|<style>[\s\S]*?<\/style>/g, "")), l);
+    for (const s of SLUGS) assert.ok(h.includes(`/blog/${s}/"`), `${l} ${s}`);
+    assert.equal((h.match(/class="prj-c /g) || []).length, 9, l);
+    for (const id of ["living", "kitchen", "bedroom"]) assert.ok(h.includes(`demo=${id}&`), `${l} ${id}`) || assert.ok(h.includes(String(demo[id].panelPieces)), `${l} ${id} piese`);
+    for (const id of ["bucatarie", "living", "sufragerie", "birou", "hol", "spalatorie"]) { const n = pub.find(p => p.room.id === id).room.names[l]; assert.ok(h.includes(`<h3>${n}</h3>`), `${l} ${n}`); assert.ok(h.includes(String(calma[id].panelPieces)), `${l} ${id} piese`); }
+    assert.ok(/\/cazuri|\/case|bagno/.test(h), l); assert.ok(sm.includes(`<loc>https://ebanist.com/${dir(l)}projects/</loc>`), l);
+    for (const p of ["index.html", "blog/index.html", "projects/index.html"]) assert.ok(rd(dir(l) + p).includes(`href="${l === cfg.DEFAULT_LANG ? "" : "/" + l}/projects/"`), `${l} ${p}`);
+    for (const m of h.matchAll(/\/site\/img\/[\w./-]+?\.(?:avif|webp)/g)) assert.ok(fs.existsSync(path.join(ROOT, m[0])), m[0]);
+  }
+  for (const l of cfg.LANGS) for (const k of Object.keys(TR.en).filter(k => k.startsWith("prj."))) { assert.ok(TR[l][k], `${l} ${k}`); if (l !== "en") assert.notEqual(TR[l][k], TR.en[k], `${l} ${k}`); }
+});
