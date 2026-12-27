@@ -3,6 +3,18 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.222.0 — 27 decembrie 2026
+
+**Greșelile găsite la scrierea ghidurilor (D-317).**
+
+- **Deviz, comandă, pașaport:** mecanismul de ridicare ales pe corp (`cfg.lift`), unitatea și alimentatorul lui apăreau cu articolul și prețul implicit. Acum e articolul ales. Devizele vechi cu uși care se ridică își schimbă prețul la redeschidere.
+- **Fișa de montaj (tipărită, A3, dosar tehnic):** un sistem glisant sau pliant are toate codurile lui, cu cantitatea fiecăruia; la fel lateralele de sertar, senzorul LED și alimentatoarele.
+- **Constructor:** «Bară umerașe» și «Rafturi» bat conținutul pe secțiuni rămas de la modelul dinainte; balamalele se aleg și la uși puse la cotă; corpul de pornire are numele în limba aplicației; sub camera 3D stau totalurile proiectului; sarcina raftului nu se mai scrie sub 200 mm.
+- **Import CSV:** antete cu diacritice și «Cantitate»; numărul arătat e de bucăți.
+- **Pe telefon:** bifele au mărimea lor; «Arată pe plan» arată planul; la «Izolează» se vede piesa; etichetele câmpurilor nu se mai suprapun.
+- **Planșa A3:** cotele mici stau pe un rând al lor, fără suprapuneri. **Catalog:** materialele proprii sunt primele.
+- **Texte:** Gratuit/Pro corectate («În camera ta» și AR se văd gratuit), RoomScan e în probe, nume de ecrane, germana cu «Sie», franceza cu «vous».
+
 ## Site — 27 decembrie 2026
 
 **Prima pagină scurtată la jumătate (D-316).** Rămân: proiectele, blogul, „Un corp. Cinci foi.”, ecranele, categoriile ca plăci mici spre ghiduri, cazul real, clipurile cu rețelele sociale, prețul (tabelul Gratuit/Pro pliat), întrebările. Funcțiile pe larg, documentele, „pentru cine” și lucrările sunt pe pagina nouă `/features/`, în 7 limbi. Linkurile vechi (`/#features`, `/#work`, `/#sheets`…) duc la locul nou.

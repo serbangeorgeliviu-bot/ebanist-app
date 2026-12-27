@@ -9067,6 +9067,37 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await hp.context().close();
   }
 
+  /* D-317: greșelile găsite la scrierea ghidurilor */
+  {
+    const fp = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage(), errs = []; fp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await fp.goto(URL + "?lang=ro"); await fp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const nm = await fp.evaluate(() => { closeSheets(); setView("build"); return $("bName").value; });
+    ok("D-317: corpul de pornire are numele în limba aplicației", nm === "Dulap", nm);
+    const dif = [], sl = {}; let n = 0;
+    for (const d of ["bedroom", "kitchen", "living"]) {
+      await fp.evaluate(x => demoLoad(x), d); await fp.waitForTimeout(500);
+      const r = await fp.evaluate(() => { const q = proj(), { mods, items } = computeHardware(q, state.settings, true), sum = {}, dev = {}, sl = [], C = q.configs || {};
+        for (const m in mods) { const cf = C[m] || C[m.replace(/ [AB]$/, "")]; for (const k in mods[m]) if (mods[m][k] > 0) hwItemsOf(cf, mods[m], k).forEach(x => { const i = k + ":" + (x.it && x.it.id); sum[i] = +((sum[i] || 0) + x.n).toFixed(2); if (k === "hwSlide") sl.push(x.it && x.it.art); }); }
+        items.filter(i => i.qty > 0).forEach(i => { const id = i.k + ":" + (i.prod && i.prod.id); dev[id] = +((dev[id] || 0) + i.qty).toFixed(2); });
+        return { sl, n: Object.keys(dev).length, dif: [...new Set([...Object.keys(sum), ...Object.keys(dev)])].filter(i => Math.abs((sum[i] || 0) - (dev[i] || 0)) > .02).map(i => [i, sum[i], dev[i]]) }; });
+      n += r.n; dif.push(...r.dif); if (r.sl.length) sl[d] = r.sl;
+    }
+    ok("D-317: fișa de montaj și devizul au aceleași articole, cu aceleași cantități", n > 40 && !dif.length, JSON.stringify({ n, dif }));
+    ok("D-317: ușile glisante ies pe foaie cu toate codurile sistemului", ["9 242 713", "9 277 167", "9 252 651"].every(x => (sl.bedroom || []).includes(x)), JSON.stringify(sl));
+    const um = await fp.evaluate(() => { setView("build"); buildCfg = { ...PRESETS.armadio, name: "T" }; syncBuildForm(); const ev = (id, v) => { $(id).value = v; ["input", "change"].forEach(e => $(id).dispatchEvent(new Event(e))); }, L = () => buildModule(cfgFromForm()).pieces.map(x => x.elemento).join();
+      const p0 = L(); ev("bH", "720"); ev("bTram", "0"); ev("bDrawers", "0"); ev("bHang", "0"); ev("bShelves", "2"); const a = L(); ev("bHang", "1"); return { p0, a, b: L() }; });
+    ok("D-317: bara de umerașe și rafturile urmează câmpurile schimbate de om", /Asta/.test(um.p0) && !/Asta/.test(um.a) && /Ripiano mobile/.test(um.a) && /Asta/.test(um.b) && /Ripiano mobile/.test(um.b), JSON.stringify(um));
+    const ab = await fp.evaluate(() => { const q = state.projects.find(x => Object.values(x.configs || {}).some(c => !(+c.doors > 0) && (c.fronts || []).some(f => !f.fixed))); if (!q) return null; state.activeId = q.id; const c = Object.values(q.configs).find(c => !(+c.doors > 0) && (c.fronts || []).some(f => !f.fixed)); setView("build"); buildCfg = JSON.parse(JSON.stringify(c)); syncBuildForm(); return EBHwUI.flags ? EBHwUI.flags(buildCfg).doors : document.body.innerHTML.includes('data-slot="balamale"'); });
+    ok("D-317: corpul cu uși la cotă are rândul de balamale", !!ab, String(ab));
+    const cb = await fp.evaluate(() => { const bad = []; openSheet("shSettings"); document.querySelectorAll("input[type=checkbox],input[type=radio]").forEach(i => { const w = i.getBoundingClientRect().width; if (w > 30) bad.push([i.id || i.name, Math.round(w)]); }); return bad; });
+    ok("D-317: bifele nu se mai întind pe telefon", !cb.length && !errs.length, JSON.stringify(cb) + errs.join("|"));
+    const ov = []; for (const l of ["de", "ro", "pl"]) { const lp = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage(); await lp.goto(URL + "?lang=" + l); await lp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+      ov.push(...await lp.evaluate(l => { closeSheets(); sxSet("full"); setView("build"); document.querySelectorAll("details").forEach(x => x.open = true); const R = [...document.querySelectorAll(".f2>.f>label,.f3>.f>label")].filter(e => e.offsetHeight && e.offsetWidth > 2).map(e => { const g = document.createRange(); g.selectNodeContents(e); return [e, g.getBoundingClientRect()]; }), out = [];
+        for (let i = 1; i < R.length; i++) { const a = R[i - 1][1], b = R[i][1]; if (a.right > b.left + 1 && b.right > a.left + 1 && a.bottom > b.top + 1 && b.bottom > a.top + 1) out.push(l + ": " + R[i - 1][0].textContent + " / " + R[i][0].textContent); } return out; }, l)); await lp.context().close(); }
+    ok("D-317: etichetele câmpurilor nu se suprapun pe telefon", !ov.length, ov.slice(0, 6).join(" | "));
+    await fp.context().close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

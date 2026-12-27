@@ -90,14 +90,15 @@
 
   var SYN={
     modulo:["modulo","modul","module","corp","corpo","cabinet","korpus","modulo/corp","grup","group"],
-    elemento:["elemento","element","piesa","piece","part","pezzo","pieza","nume","name","nom","designation","désignation","descrizione","description","bezeichnung","teil","nazwa","denumire","denominazione"],
+    elemento:["elemento","element","piesa","piece","part","pezzo","pieza","nume","name","nom","designation","désignation","descrizione","description","bezeichnung","teil","nazwa","denumire","denominazione","czesc","formatka","bauteil"],
     lung:["lung","lungime","lungimea","length","len","long","longueur","lunghezza","lunghez","länge","lange","długość","dlugosc","dlugość","largo","longitud"],
     larg:["larg","latime","lățime","latimea","lățimea","width","wid","largeur","larghezza","breite","szerokość","szerokosc","ancho","anchura"],
-    pz:["pz","pezzi","buc","bucati","bucăți","qty","quantity","qta","quantità","quantita","quantité","quantite","anzahl","menge","stück","stuck","ilość","ilosc","sztuk","cantidad","cant","nr","n","q","x"],
+    pz:["pz","pezzi","buc","bucati","bucăți","qty","quantity","qta","quantità","quantita","quantité","quantite","anzahl","menge","stück","stuck","ilość","ilosc","sztuk","cantitate","cantitatea","numar","liczba","cantidad","cant","nr","n","q","x"],
     bordo:["bordo","bordi","cant","cantuire","edge","edges","edgeband","chant","chants","kante","kanten","okleina","canto","cantos","bordatura"],
     materiale:["materiale","material","materiał","matériau","materiau","werkstoff","materia","mat","panel","placa","placă","board"]
   };
-  function key(s){ return String(s||"").toLowerCase().replace(/[\s_\-.()\[\]\/:*]+/g,"").replace(/mm$/,""); }
+  /* fără diacritice: «Piesă», «Pièce» și «Część» se recunosc ca «piesa», «piece», «czesc» (D-317) */
+  function key(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/[\s_\-.()\[\]\/:*]+/g,"").replace(/mm$/,""); }
   var SYNK={}; FIELDS.forEach(function(f){ SYNK[f]=SYN[f].map(key); });
 
   /* prima linie e antet dacă nicio celulă nu e număr și măcar una seamănă a nume de coloană */

@@ -91,7 +91,18 @@
 
   /* lanțul de cote, desenat în coordonate locale (x = mm × scară, dimensiunea
      de sus la y = -off); vertical se obține rotind grupul. */
-  function chainSvg(coords, total, s, off, fs, ext, flip, open) {
+  /* așază etichetele cotelor înguste pe un rând al lor, fără suprapuneri: fiecare cât mai aproape de cota ei (D-317) */
+  function spreadLabels(items, lo, hi) {
+    var n = items.length, i; if (!n) return items;
+    items.forEach(function (q) { q.x = q.cx; });
+    for (i = 1; i < n; i++) items[i].x = Math.max(items[i].x, items[i - 1].x + (items[i - 1].w + items[i].w) / 2);
+    var over = items[n - 1].x + items[n - 1].w / 2 - hi;
+    if (over > 0) { items[n - 1].x -= over; for (i = n - 2; i >= 0; i--) items[i].x = Math.min(items[i].x, items[i + 1].x - (items[i + 1].w + items[i].w) / 2); }
+    if (items[0].x - items[0].w / 2 < lo) { items[0].x = lo + items[0].w / 2; for (i = 1; i < n; i++) items[i].x = Math.max(items[i].x, items[i - 1].x + (items[i - 1].w + items[i].w) / 2); }
+    return items;
+  }
+
+  function chainSvg(coords, total, s, off, fs, ext, flip, open, spread) {
     var T = flip ? txFlip : tx;
     var ch = chainSegs(coords, total), o = "", y = -off;
     /* capăt deschis (detaliu tăiat): fără cota până la linia de ruptură */
@@ -103,6 +114,16 @@
     });
     o += ln(X(ch.pts[0]), y, X(ch.pts[ch.pts.length - 1]), y, 0.25);
     ch.pts.forEach(function (p) { o += ln(X(p) - 1, y + 1, X(p) + 1, y - 1, 0.35); });
+    if (spread) {   /* elaboratul A3: cotele mici (placă, rost) pe rândul de sus, cu linie subțire până la locul lor */
+      var small = [];
+      ch.segs.forEach(function (sg) {
+        var w = (sg.b - sg.a) * s, need = sg.label.length * fs * 0.56 + 1.2, cx = X((sg.a + sg.b) / 2);
+        if (w >= need) o += T(cx, y - 1, sg.label, fs, { anchor: "middle" }); else small.push({ cx: cx, w: need, label: sg.label });
+      });
+      var y2 = y - 1 - (fs + 0.8);
+      spreadLabels(small, -12, total * s + 12).forEach(function (q) { o += ln(q.cx, y, q.x, y2 + 0.7, 0.12, THIN) + T(q.x, y2, q.label, fs, { anchor: "middle" }); });
+      return o;
+    }
     var lvl = 0;
     ch.segs.forEach(function (sg) {
       var w = (sg.b - sg.a) * s, need = sg.label.length * fs * 0.56 + 1.2, cx = X((sg.a + sg.b) / 2);
@@ -475,7 +496,7 @@
   }
 
   var API = { partSheetSVG: partSheetSVG, chainSegs: chainSegs, pickScale: pickScale, groupOps: groupOps,
-    sheetOpen: sheetOpen, titleBlock: titleBlock, chainSvg: chainSvg, tx: tx, ln: ln, f: f, r1: r1, esc: esc, uniq: uniq,
+    sheetOpen: sheetOpen, titleBlock: titleBlock, chainSvg: chainSvg, spreadLabels: spreadLabels, tx: tx, ln: ln, f: f, r1: r1, esc: esc, uniq: uniq,
     PW: PW, PH: PH, M: M, TB_Y: TB_Y, COL_X: COL_X, INK: INK };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   root.EBSheet = API;

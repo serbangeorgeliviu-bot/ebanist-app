@@ -180,7 +180,7 @@ function columnForm(v) {
     sel("cLayout", tx("vcLayout"), L.map(function (l) { return [l, tx("vcLay_" + l)]; }), v.layout) +
     grid(3, fld("cW", tx("vnW"), v.W) + fld("cH", tx("vnH"), v.H) + fld("cP", tx("vnP"), v.P)) +
     grid(2, sel("cSupport", tx("vnSupport"), [["zoccolo", tx("vnSupFloor")], ["sospeso", tx("vnSupHung")]], v.support) +
-            sel("cSide", tx("vnSide"), [["left", tx("vnSideL")], ["right", tx("vnSideR")]], v.side)) +
+            sel("cSide", tx("vcHinge"), [["left", tx("vnSideL")], ["right", tx("vnSideR")]], v.side)) +
     grid(3, fld("cLow", tx("vcLowH"), v.lowH) + fld("cShelves", tx("vmShelves"), v.shelves) + fld("cN", tx("vcN"), v.drawersN)) +
     '<label class="mini" style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input id="vn_cSeal" type="checkbox"' + (v.seal === false ? "" : " checked") + "> " + esc(tx("vnSeal")) + "</label>" + suspHtml(v);
 }

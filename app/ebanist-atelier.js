@@ -656,7 +656,7 @@
       docDim: "Cote", docQty: "Qté", docSides: "Côtés", docEdgeMl: "Chant (ml)", docPaintColor: "Couleur / finition", docArea: "m² (deux faces)",
       docPaintNote: "Les chants du MDF se bouchent et se peignent aussi : la surface indiquée ne compte que les faces.",
       docCodeNote: "Le code correspond à celui de l'étiquette (QR)." },
-    de: { docsTitle: "Dokumente je Station", docsNeedProject: "Öffne ein Projekt mit Teilen, um die Dokumente zu drucken.",
+    de: { docsTitle: "Dokumente je Station", docsNeedProject: "Öffnen Sie ein Projekt mit Teilen, um die Dokumente zu drucken.",
       docEdgeBtn: "Blatt Kantenanleimer", docPaintBtn: "Liste Lackiererei",
       docEdgeTitle: "Kantenanleimmaschine: Kanten je Teil", docPaintTitle: "Lackiererei: MDF-Platten",
       docEdgeNone: "Kein Teil mit Kante in diesem Projekt.", docPaintNone: "Keine MDF-Platte in diesem Projekt.",

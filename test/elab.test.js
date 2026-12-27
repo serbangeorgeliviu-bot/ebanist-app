@@ -41,3 +41,10 @@ test("foaia: A3, texte prin tr(), text utilizator scăpat, cote de ansamblu", ()
   assert.ok(!svg.includes("<img>"));
   assert.ok(svg.includes(">600<") && svg.includes(">720<") && svg.includes("eh-body"));
 });
+
+test("D-317: cotele mici se așază pe rândul lor, în ordine și fără suprapuneri", () => {
+  const E = require("../app/ebanist-sheet.js").spreadLabels ? require("../app/ebanist-sheet.js") : globalThis.EBSheet;
+  const r = E.spreadLabels([0, 1, 1.5, 2, 60, 61].map(c => ({ cx: c, w: 6 })), -12, 72);
+  for (let i = 1; i < r.length; i++) assert.ok(r[i].x - r[i - 1].x >= 6 - 1e-9, i + "");
+  assert.ok(r[0].x - 3 >= -12 && r[5].x + 3 <= 72 + 1e-9);
+});

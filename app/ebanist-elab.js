@@ -134,13 +134,13 @@
     var W = spec.W, Hh = spec.H, all = spec.items.vis.concat(spec.items.cut), fs = 3;
     var cx = faceCoords(all, "u", 0, W, 40), cy = faceCoords(all, "v", 0, Hh, 40);
     /* lanț sus (u) și stânga (v, de jos în sus pentru y; pentru plan, de sus în jos) */
-    o += '<g transform="translate(' + r1(ox) + " " + r1(oy) + ')">' + E.chainSvg(cx, W, s, 9, fs, null) + E.chainSvg([], W, s, 17, fs, null) + "</g>";
+    o += '<g transform="translate(' + r1(ox) + " " + r1(oy) + ')">' + E.chainSvg(cx, W, s, 9, fs, null, false, null, true) + E.chainSvg([], W, s, 17, fs, null) + "</g>";
     var vflip = spec.vFromBottom;
     if (vflip) {
       var cyb = cy.map(function (v) { return Hh - v; }).sort(function (a, b) { return a - b; });
-      o += '<g transform="translate(' + r1(ox) + " " + r1(oy + Hh * s) + ') rotate(-90)">' + E.chainSvg(cyb, Hh, s, 9, fs, null) + E.chainSvg([], Hh, s, 17, fs, null) + "</g>";
+      o += '<g transform="translate(' + r1(ox) + " " + r1(oy + Hh * s) + ') rotate(-90)">' + E.chainSvg(cyb, Hh, s, 9, fs, null, false, null, true) + E.chainSvg([], Hh, s, 17, fs, null) + "</g>";
     } else {
-      o += '<g transform="translate(' + r1(ox) + " " + r1(oy + Hh * s) + ') rotate(-90)">' + E.chainSvg(cy.map(function (v) { return Hh - v; }).sort(function (a, b) { return a - b; }), Hh, s, 9, fs, null) +
+      o += '<g transform="translate(' + r1(ox) + " " + r1(oy + Hh * s) + ') rotate(-90)">' + E.chainSvg(cy.map(function (v) { return Hh - v; }).sort(function (a, b) { return a - b; }), Hh, s, 9, fs, null, false, null, true) +
         E.chainSvg([], Hh, s, 17, fs, null) + "</g>";
     }
     o += tx(ox - 24, oy - 24, title, 4.4, { bold: true }) + tx(ox - 24 + doc.titleW, oy - 24, "1:" + den, 3.4, { fill: "#444" });
