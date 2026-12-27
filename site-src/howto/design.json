@@ -871,7 +871,7 @@
       "Apasă **Sub scară** sau **Mansardă** ca să pornești de la un exemplu.",
       "La **Direcția pantei**, alege pe unde coboară panta: pe lățime sau pe adâncime.",
       "Scrie lățimea, adâncimea și cele două înălțimi, în milimetri.",
-      "Verifică unghiul și înălțimile din listă, apoi apasă **Aplică în Constructor**.",
+      "Verifică unghiul și înălțimile din listă, apoi apasă **Aplică pe corp**.",
       "Uită-te la 3D și apasă **Generează lista**."
      ],
      "tip": "Panta are cel mult 60°. Găurile de pe muchia oblică nu se generează: verifică pe prima piesă tăiată."
@@ -884,7 +884,7 @@
       "Tap **Under stairs** or **Attic** to start from an example.",
       "Under **Slope direction**, choose which way the slope falls: along the width or along the depth.",
       "Enter the width, the depth and the two heights, in millimetres.",
-      "Check the angle and the heights in the list, then tap **Apply in Builder**.",
+      "Check the angle and the heights in the list, then tap **Apply to the cabinet**.",
       "Look at the 3D view and tap **Generate cut list**."
      ],
      "tip": "The slope can be 60° at most. Holes on the sloping edge are not generated: check them on the first piece you cut."
@@ -897,7 +897,7 @@
       "Tocca **Sottoscala** o **Mansarda** per partire da un esempio.",
       "In **Direzione della pendenza**, scegli dove scende la pendenza: sulla larghezza o sulla profondità.",
       "Scrivi larghezza, profondità e le due altezze, in millimetri.",
-      "Controlla l’angolo e le altezze nell’elenco, poi tocca **Applica nel Costruttore**.",
+      "Controlla l’angolo e le altezze nell’elenco, poi tocca **Applica al mobile**.",
       "Guarda il 3D e tocca **Genera distinta**."
      ],
      "tip": "La pendenza arriva al massimo a 60°. I fori sul bordo inclinato non vengono generati: verificali sul primo pezzo tagliato."
@@ -910,7 +910,7 @@
       "Touchez **Sous escalier** ou **Combles** pour partir d’un exemple.",
       "Dans **Sens de la pente**, choisissez où descend la pente : sur la largeur ou sur la profondeur.",
       "Saisissez la largeur, la profondeur et les deux hauteurs, en millimètres.",
-      "Vérifiez l’angle et les hauteurs dans la liste, puis touchez **Appliquer dans le Constructeur**.",
+      "Vérifiez l’angle et les hauteurs dans la liste, puis touchez **Appliquer au meuble**.",
       "Regardez la vue 3D et touchez **Générer la liste**."
      ],
      "tip": "La pente est de 60° au maximum. Les perçages sur le chant incliné ne sont pas générés : vérifiez-les sur la première pièce coupée."
@@ -923,7 +923,7 @@
       "Tippen Sie auf **Unter der Treppe** oder **Dachschräge**, um mit einem Beispiel zu beginnen.",
       "Wählen Sie bei **Richtung der Schräge**, wohin die Schräge abfällt: über die Breite oder über die Tiefe.",
       "Geben Sie Breite, Tiefe und die beiden Höhen in Millimetern ein.",
-      "Prüfen Sie den Winkel und die Höhen in der Liste und tippen Sie auf **Im Konstruktor übernehmen**.",
+      "Prüfen Sie den Winkel und die Höhen in der Liste und tippen Sie auf **Auf den Schrank übernehmen**.",
       "Sehen Sie sich die 3D-Ansicht an und tippen Sie auf **Zuschnittliste erzeugen**."
      ],
      "tip": "Die Schräge darf höchstens 60° haben. Bohrungen an der schrägen Kante werden nicht erzeugt: Prüfen Sie sie am ersten zugeschnittenen Teil."
@@ -936,7 +936,7 @@
       "Dotknij **Pod schodami** albo **Poddasze**, żeby zacząć od przykładu.",
       "W polu **Kierunek skosu** wybierz, w którą stronę opada skos: po szerokości czy po głębokości.",
       "Wpisz szerokość, głębokość i obie wysokości w milimetrach.",
-      "Sprawdź kąt i wysokości na liście, a potem dotknij **Zastosuj w Konstruktorze**.",
+      "Sprawdź kąt i wysokości na liście, a potem dotknij **Zastosuj do szafki**.",
       "Obejrzyj widok 3D i dotknij **Generuj listę formatek**."
      ],
      "tip": "Skos może mieć najwyżej 60°. Otwory na skośnej krawędzi nie są generowane: sprawdź je na pierwszej wyciętej części."
@@ -949,7 +949,7 @@
       "Toca **Bajo escalera** o **Buhardilla** para empezar con un ejemplo.",
       "En **Dirección de la pendiente**, elige hacia dónde baja la pendiente: a lo ancho o a lo hondo.",
       "Escribe el ancho, el fondo y las dos alturas, en milímetros.",
-      "Comprueba el ángulo y las alturas de la lista y toca **Aplicar en el Constructor**.",
+      "Comprueba el ángulo y las alturas de la lista y toca **Aplicar al mueble**.",
       "Mira el 3D y toca **Generar lista de despiece**."
      ],
      "tip": "La pendiente puede tener 60° como máximo. Los taladros del canto inclinado no se generan: compruébalos en la primera pieza cortada."
@@ -1065,7 +1065,7 @@
       "Atinge o piesă ca să-i vezi numele și cotele.",
       "Apasă din nou **Vedere explodată** ca să aduni piesele la loc."
      ],
-     "tip": "Merge pe un singur corp, nu când e aleasă toată camera. Cu **Numere piese** vezi numerele din lista de debitare."
+     "tip": "Merge pe un singur corp: din camera întreagă, aplicația trece singură pe un corp. Cu **Numere piese** vezi numerele din lista de debitare."
     },
     "en": {
      "title": "Exploded view",
@@ -1078,7 +1078,7 @@
       "Tap a piece to see its name and sizes.",
       "Tap **Exploded view** again to put the pieces back together."
      ],
-     "tip": "It works on one unit, not when the whole room is selected. With **Part numbers** you see the numbers from the cut list."
+     "tip": "It works on one unit: from the whole room, the app switches to a single unit. With **Part numbers** you see the numbers from the cut list."
     },
     "it": {
      "title": "Vista esplosa",
@@ -1091,7 +1091,7 @@
       "Tocca un pezzo per vedere il nome e le misure.",
       "Tocca di nuovo **Vista esplosa** per ricomporre il mobile."
      ],
-     "tip": "Funziona su un solo mobile, non quando è scelta tutta la stanza. Con **Numeri pezzi** vedi i numeri della distinta."
+     "tip": "Funziona su un solo mobile: dalla stanza intera l’app passa da sola a un mobile. Con **Numeri pezzi** vedi i numeri della distinta."
     },
     "fr": {
      "title": "Vue éclatée",
@@ -1104,7 +1104,7 @@
       "Touchez une pièce pour voir son nom et ses cotes.",
       "Touchez de nouveau **Vue éclatée** pour remettre les pièces en place."
      ],
-     "tip": "Cela fonctionne sur un seul meuble, pas quand toute la pièce est choisie. Avec **Numéros des pièces**, vous voyez les numéros de la liste de débit."
+     "tip": "Cela fonctionne sur un seul meuble : depuis la pièce entière, l’application passe d’elle-même à un meuble. Avec **Numéros des pièces**, vous voyez les numéros de la liste de débit."
     },
     "de": {
      "title": "Explosionsansicht",
@@ -1117,7 +1117,7 @@
       "Tippen Sie auf ein Teil, um Namen und Maße zu sehen.",
       "Tippen Sie noch einmal auf **Explosionsansicht**, um die Teile wieder zusammenzufügen."
      ],
-     "tip": "Das geht mit einem einzelnen Korpus, nicht wenn der ganze Raum gewählt ist. Mit **Teilenummern** sehen Sie die Nummern aus der Zuschnittliste."
+     "tip": "Das geht mit einem einzelnen Korpus: Ist der ganze Raum gewählt, wechselt die App von selbst zu einem Korpus. Mit **Teilenummern** sehen Sie die Nummern aus der Zuschnittliste."
     },
     "pl": {
      "title": "Widok rozstrzelony",
@@ -1130,7 +1130,7 @@
       "Dotknij części, żeby zobaczyć jej nazwę i wymiary.",
       "Dotknij ponownie **Widok rozstrzelony**, żeby złożyć części z powrotem."
      ],
-     "tip": "Działa na jednym korpusie, nie wtedy, gdy wybrane jest całe pomieszczenie. Z **Numery części** widzisz numery z listy formatek."
+     "tip": "Działa na jednym korpusie: z widoku całego pomieszczenia aplikacja sama przechodzi na jeden korpus. Z **Numery części** widzisz numery z listy formatek."
     },
     "es": {
      "title": "Vista despiezada",
@@ -1143,7 +1143,7 @@
       "Toca una pieza para ver su nombre y sus medidas.",
       "Toca otra vez **Vista despiezada** para volver a juntar las piezas."
      ],
-     "tip": "Funciona con un solo mueble, no cuando está elegida toda la habitación. Con **Números de piezas** ves los números de la lista de despiece."
+     "tip": "Funciona con un solo mueble: desde la habitación entera, la app pasa sola a un mueble. Con **Números de piezas** ves los números de la lista de despiece."
     }
    }
   },

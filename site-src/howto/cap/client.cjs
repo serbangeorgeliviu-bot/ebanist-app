@@ -5,7 +5,7 @@ const client = async (p, h, n) => { await h.tap("#btnClient"); await h.wait(2500
 /* un singur corp în vederea 3D, după locul lui în proiect (numele diferă de la o limbă la alta) */
 const one = async (p, h, i) => { await p.evaluate(i => document.querySelectorAll("#buildAsm [data-as]:not([data-as=''])")[i].click(), i); await h.wait(1800); };
 module.exports = {
-  btnClient: { demo: "kitchen", go: (p, h) => client(p, h, 5), clip: async (p, h) => { await h.tap("#cmOpen"); await h.wait(900); await h.tap(".cm-sws[data-key=matFront] .cm-sw:not(.on):nth-child(5)"); await h.wait(900); await h.show("#cmStage"); await h.wait(1500); } },
+  btnClient: { demo: "kitchen", go: (p, h) => client(p, h, 5), clip: async (p, h) => { await h.tap("#cmOpen"); await h.wait(900); await h.tap(".cm-sws[data-key=matFront] .cm-sw:not(.on):nth-child(n+4)"); await h.wait(900); await h.show("#cmStage"); await h.wait(1500); } },
   htSign: { demo: "living", go: async (p, h) => { await client(p, h, 1); await h.tap("[data-accept]"); await h.fill("#cmSignName", "Anna"); await sign(p, "#cmPad"); await h.tap("#cmSignOk"); }, clip: async (p, h) => { await h.tap("#cmSignGo"); await h.wait(2500); } },
   btnQuote: { demo: "kitchen", go: async (p, h) => { await h.view("summary"); await p.evaluate(() => { document.querySelector("#btnQuote").click(); }); await h.wait(900); await p.evaluate(() => { const o = document.querySelector("#dlgOverlay.on, #dlgOverlay.show, #dlgOverlay"); if (o) document.querySelector("#dlgYes").click(); }); await doc(p, h); } },
   btnPassport: { demo: "bedroom", go: async (p, h) => { await h.view("summary"); await p.evaluate(() => document.querySelector("#btnPassport").click()); await doc(p, h); } },

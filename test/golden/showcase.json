@@ -5,9 +5,9 @@
   "panelPieces": 212,
   "operations": 1068,
   "sheets": 130,
-  "hwLines": 50,
+  "hwLines": 53,
   "hwQty": 307,
-  "hwFree": 4,
+  "hwFree": 7,
   "netto": 5299.85,
   "buildWarn": {
    "liftWarn:unv": 4,

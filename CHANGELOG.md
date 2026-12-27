@@ -13,6 +13,9 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 - **Import CSV:** antete cu diacritice și «Cantitate»; numărul arătat e de bucăți.
 - **Pe telefon:** bifele au mărimea lor; «Arată pe plan» arată planul; la «Izolează» se vede piesa; etichetele câmpurilor nu se mai suprapun.
 - **Planșa A3:** cotele mici stau pe un rând al lor, fără suprapuneri. **Catalog:** materialele proprii sunt primele.
+- **Foaia de închidere** dinaintea PDF-ului și CSV-ului avea titlul funcției «Se deschide tot?»; are iar titlul ei. **«Trimite CSV»** trece și el prin ea.
+- **Stoc:** resturile puse în stoc din planul unui proiect nu se mai scad din același plan (cereau mai puține plăci noi) și nu se dublează la a doua apăsare.
+- **«Vedere explodată»** în camera întreagă trece singură pe un corp.
 - **Texte:** Gratuit/Pro corectate («În camera ta» și AR se văd gratuit), RoomScan e în probe, nume de ecrane, germana cu «Sie», franceza cu «vous».
 
 ## Site — 27 decembrie 2026

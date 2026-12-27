@@ -15,7 +15,7 @@
       "Ai resturi de la alte lucrări? Apasă **Resturi în stoc**, scrie lungimea, lățimea și materialul, apoi **Adaugă restul**. Planul folosește întâi resturile.",
       "Îndreptarea marginilor se schimbă din **Setări**, **Panou și debitare**, câmpul **Îndreptarea plăcii, pe latură (mm)**. Implicit sunt 10 mm; 0 înseamnă fără îndreptare."
      ],
-     "tip": "Butonul care pune în stoc resturile din planul de acum se apasă după ce ai tăiat plăcile. Altfel planul le socotește ca plăci pe care le ai deja. Cifrele se văd gratuit; desenele și stocul sunt în Pro."
+     "tip": "Butonul care pune în stoc resturile din planul de acum se apasă după ce ai tăiat plăcile. Le folosesc celelalte proiecte, nu planul din care vin. Cifrele se văd gratuit; desenele și stocul sunt în Pro."
     },
     "en": {
      "title": "Cutting plan and offcuts",
@@ -27,7 +27,7 @@
       "Got offcuts from other jobs? Tap **Offcut stock**, enter the length, width and material, then tap **Add offcut**. The plan uses them first.",
       "To change the edge trim, go to **Settings**, **Panel & cutting**, field **Board edge trim, per side (mm)**. The default is 10 mm; 0 means no trim."
      ],
-     "tip": "Only tap the button that adds this plan's offcuts to stock after you have cut the boards. Otherwise the plan counts them as boards you already have. The figures are free; the drawings and the stock are in Pro."
+     "tip": "Only tap the button that adds this plan's offcuts to stock after you have cut the boards. Your other projects use them, not the plan they come from. The figures are free; the drawings and the stock are in Pro."
     },
     "it": {
      "title": "Piano di taglio e ritagli",
@@ -39,7 +39,7 @@
       "Hai ritagli di altri lavori? Tocca **Ritagli in magazzino**, scrivi lunghezza, larghezza e materiale, poi **Aggiungi ritaglio**. Il piano li usa per primi.",
       "La rifilatura si cambia in **Impostazioni**, **Pannello e taglio**, campo **Rifilatura lastra, per lato (mm)**. Di base sono 10 mm; 0 significa nessuna rifilatura."
      ],
-     "tip": "Il pulsante che mette in magazzino i ritagli di questo piano si tocca dopo aver tagliato i pannelli. Altrimenti il piano li conta come pannelli che hai già. I numeri si vedono gratis; i disegni e il magazzino sono in Pro."
+     "tip": "Il pulsante che mette in magazzino i ritagli di questo piano si tocca dopo aver tagliato i pannelli. Li usano gli altri progetti, non il piano da cui vengono. I numeri si vedono gratis; i disegni e il magazzino sono in Pro."
     },
     "fr": {
      "title": "Plan de coupe et chutes",
@@ -51,7 +51,7 @@
       "Vous avez des chutes d’autres chantiers ? Touchez **Chutes en stock**, saisissez la longueur, la largeur et le matériau, puis **Ajouter la chute**. Le plan les utilise en premier.",
       "Le délignage se règle dans **Réglages**, **Panneau et débit**, champ **Délignage du panneau, par côté (mm)**. Par défaut : 10 mm ; 0 = pas de délignage."
      ],
-     "tip": "Touchez le bouton qui met en stock les chutes de ce plan seulement après avoir coupé les panneaux. Sinon, le plan les compte comme des panneaux que vous avez déjà. Les chiffres sont gratuits ; les dessins et le stock sont dans Pro."
+     "tip": "Touchez le bouton qui met en stock les chutes de ce plan seulement après avoir coupé les panneaux. Vos autres projets les utilisent, pas le plan dont elles viennent. Les chiffres sont gratuits ; les dessins et le stock sont dans Pro."
     },
     "de": {
      "title": "Schnittplan und Reste",
@@ -63,7 +63,7 @@
       "Sie haben Reste aus anderen Aufträgen? Tippen Sie auf **Restplatten-Lager**, geben Sie Länge, Breite und Material ein, dann **Restplatte hinzufügen**. Der Plan nimmt diese zuerst.",
       "Die Besäumung ändern Sie unter **Einstellungen**, **Platte und Zuschnitt**, Feld **Besäumung der Platte, je Seite (mm)**. Voreingestellt sind 10 mm; 0 heißt keine Besäumung."
      ],
-     "tip": "Nehmen Sie die Reste dieses Plans erst ins Lager auf, wenn die Platten gesägt sind. Sonst zählt der Plan sie als Platten, die Sie schon haben. Die Zahlen sind kostenlos; Zeichnungen und Lager gehören zu Pro."
+     "tip": "Nehmen Sie die Reste dieses Plans erst ins Lager auf, wenn die Platten gesägt sind. Ihre anderen Projekte nutzen sie, nicht der Plan, aus dem sie stammen. Die Zahlen sind kostenlos; Zeichnungen und Lager gehören zu Pro."
     },
     "pl": {
      "title": "Plan cięcia i resztki",
@@ -75,7 +75,7 @@
       "Masz resztki z innych zleceń? Dotknij **Magazyn resztek**, wpisz długość, szerokość i materiał, potem **Dodaj resztkę**. Plan używa ich najpierw.",
       "Obrównanie zmienisz w **Ustawienia**, **Płyta i cięcie**, pole **Obrównanie płyty, na stronę (mm)**. Domyślnie to 10 mm; 0 oznacza brak obrównania."
      ],
-     "tip": "Przycisku, który dodaje do magazynu resztki z tego planu, użyj dopiero po pocięciu płyt. Inaczej plan policzy je jako płyty, które już masz. Liczby widać za darmo; rysunki i magazyn są w Pro."
+     "tip": "Przycisku, który dodaje do magazynu resztki z tego planu, użyj dopiero po pocięciu płyt. Korzystają z nich inne projekty, a nie plan, z którego pochodzą. Liczby widać za darmo; rysunki i magazyn są w Pro."
     },
     "es": {
      "title": "Plan de corte y retales",
@@ -87,7 +87,7 @@
       "¿Tienes retales de otros trabajos? Toca **Almacén de retales**, escribe el largo, el ancho y el material, y luego **Añadir retal**. El plan los usa primero.",
       "El saneado se cambia en **Ajustes**, **Tablero y corte**, campo **Saneado del tablero, por lado (mm)**. Por defecto son 10 mm; 0 significa sin saneado."
      ],
-     "tip": "Toca el botón que guarda en el almacén los retales de este plan solo cuando ya hayas cortado los tableros. Si no, el plan los cuenta como tableros que ya tienes. Las cifras son gratis; los dibujos y el almacén son de Pro."
+     "tip": "Toca el botón que guarda en el almacén los retales de este plan solo cuando ya hayas cortado los tableros. Los usan tus otros proyectos, no el plan del que salen. Las cifras son gratis; los dibujos y el almacén son de Pro."
     }
    }
   },
@@ -945,7 +945,7 @@
       "Verifică fiecare corp, bifează **Am verificat cotele și grosimile** și apasă **Generează distinta**.",
       "Vrei să-l trimiți pe loc? Apasă **Trimite CSV** și alege aplicația, de exemplu e-mailul."
      ],
-     "tip": "Coloanele sunt despărțite prin punct și virgulă, cu titlurile în limba aplicației. Lista are cotele finite și nu are prețuri. **Trimite CSV** trimite fără foaia de verificare, deci citește lista înainte. Dacă telefonul nu poate partaja fișiere, CSV-ul se descarcă."
+     "tip": "Coloanele sunt despărțite prin punct și virgulă, cu titlurile în limba aplicației. Lista are cotele finite și nu are prețuri. Și **Trimite CSV** trece prin foaia de verificare. Dacă telefonul nu poate partaja fișiere, CSV-ul se descarcă."
     },
     "en": {
      "title": "CSV: the list for a computer",
@@ -956,7 +956,7 @@
       "Check each unit, tick **I have checked sizes and thicknesses** and tap **Generate the cut list**.",
       "Want to send it right away? Tap **Share CSV** and pick an app, for example e-mail."
      ],
-     "tip": "The columns are separated by semicolons, with headings in the app's language. The list has finished sizes and no prices. **Share CSV** sends without the check sheet, so read the list first. If your phone cannot share files, the CSV is downloaded."
+     "tip": "The columns are separated by semicolons, with headings in the app's language. The list has finished sizes and no prices. **Share CSV** goes through the check sheet too. If your phone cannot share files, the CSV is downloaded."
     },
     "it": {
      "title": "CSV: la lista per il computer",
@@ -967,7 +967,7 @@
       "Controlla ogni mobile, spunta **Ho verificato quote e grossezze** e tocca **Genera la distinta**.",
       "Vuoi mandarlo subito? Tocca **Condividi CSV** e scegli l’app, per esempio l’e-mail."
      ],
-     "tip": "Le colonne sono separate da punto e virgola, con i titoli nella lingua dell’app. La lista ha le misure finite e non ha prezzi. **Condividi CSV** manda il file senza il foglio di controllo, quindi rileggi prima la lista. Se il telefono non può condividere file, il CSV viene scaricato."
+     "tip": "Le colonne sono separate da punto e virgola, con i titoli nella lingua dell’app. La lista ha le misure finite e non ha prezzi. Anche **Condividi CSV** passa dal foglio di controllo. Se il telefono non può condividere file, il CSV viene scaricato."
     },
     "fr": {
      "title": "CSV : la liste pour l’ordinateur",
@@ -978,7 +978,7 @@
       "Vérifiez chaque meuble, cochez **J'ai vérifié les cotes et les épaisseurs** et touchez **Générer la liste de débit**.",
       "Vous voulez l’envoyer tout de suite ? Touchez **Partager le CSV** et choisissez l’application, par exemple l’e-mail."
      ],
-     "tip": "Les colonnes sont séparées par des points-virgules, avec les titres dans la langue de l’application. La liste donne les cotes finies, sans prix. **Partager le CSV** envoie sans la feuille de contrôle : relisez donc la liste avant. Si votre téléphone ne peut pas partager de fichiers, le CSV est téléchargé."
+     "tip": "Les colonnes sont séparées par des points-virgules, avec les titres dans la langue de l’application. La liste donne les cotes finies, sans prix. **Partager le CSV** passe aussi par la feuille de contrôle. Si votre téléphone ne peut pas partager de fichiers, le CSV est téléchargé."
     },
     "de": {
      "title": "CSV: die Liste für den Computer",
@@ -989,7 +989,7 @@
       "Prüfen Sie jedes Möbel, haken Sie **Ich habe Maße und Stärken geprüft** an und tippen Sie auf **Zuschnittliste erzeugen**.",
       "Möchten Sie sie gleich senden? Tippen Sie auf **CSV teilen** und wählen Sie die App, zum Beispiel E-Mail."
      ],
-     "tip": "Die Spalten sind durch Semikolon getrennt, die Überschriften stehen in der Sprache der App. Die Liste enthält Fertigmaße und keine Preise. **CSV teilen** sendet ohne das Prüfblatt, lesen Sie die Liste also vorher. Kann Ihr Telefon keine Dateien teilen, wird die CSV-Datei heruntergeladen."
+     "tip": "Die Spalten sind durch Semikolon getrennt, die Überschriften stehen in der Sprache der App. Die Liste enthält Fertigmaße und keine Preise. Auch **CSV teilen** geht über das Prüfblatt. Kann Ihr Telefon keine Dateien teilen, wird die CSV-Datei heruntergeladen."
     },
     "pl": {
      "title": "CSV: lista na komputer",
@@ -1000,7 +1000,7 @@
       "Sprawdź każdy mebel, zaznacz **Sprawdziłem wymiary i grubości** i dotknij **Generuj listę formatek**.",
       "Chcesz wysłać go od razu? Dotknij **Udostępnij CSV** i wybierz aplikację, na przykład e-mail."
      ],
-     "tip": "Kolumny są rozdzielone średnikami, a nagłówki są w języku aplikacji. Lista ma wymiary gotowe i nie ma cen. **Udostępnij CSV** wysyła bez karty kontrolnej, więc najpierw przeczytaj listę. Jeśli telefon nie może udostępniać plików, CSV się pobiera."
+     "tip": "Kolumny są rozdzielone średnikami, a nagłówki są w języku aplikacji. Lista ma wymiary gotowe i nie ma cen. **Udostępnij CSV** też przechodzi przez kartę kontrolną. Jeśli telefon nie może udostępniać plików, CSV się pobiera."
     },
     "es": {
      "title": "CSV: la lista para el ordenador",
@@ -1011,7 +1011,7 @@
       "Revisa cada mueble, marca **He comprobado medidas y grosores** y toca **Generar la lista de despiece**.",
       "¿Quieres enviarlo ya? Toca **Compartir CSV** y elige la app, por ejemplo el correo."
      ],
-     "tip": "Las columnas van separadas por punto y coma, con los títulos en el idioma de la app. La lista lleva las medidas acabadas y no lleva precios. **Compartir CSV** envía sin la hoja de control, así que lee antes la lista. Si tu teléfono no puede compartir archivos, el CSV se descarga."
+     "tip": "Las columnas van separadas por punto y coma, con los títulos en el idioma de la app. La lista lleva las medidas acabadas y no lleva precios. **Compartir CSV** también pasa por la hoja de control. Si tu teléfono no puede compartir archivos, el CSV se descarga."
     }
    }
   }

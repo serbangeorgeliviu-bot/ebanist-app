@@ -17,7 +17,7 @@
       "Mai jos, la **Materiale (€/m²)**, cauți un decor și îi pui prețul tău. Cu **Adaugă material** pui o placă proprie.",
       "Apasă **Salvează**."
      ],
-     "tip": "Placa adăugată se numește la început «Material nou» și stă la sfârșitul listei: scrie numele acesta în căutare ca s-o găsești. Verifică codurile cu furnizorul înainte de comandă."
+     "tip": "Placa adăugată se numește la început «Material nou» și stă prima în listă: scrie-i numele, grosimea și prețul. Verifică codurile cu furnizorul înainte de comandă."
     },
     "en": {
      "title": "The hardware and materials catalog",
@@ -30,7 +30,7 @@
       "Further down, under **Materials (€/m²)**, search for a décor and enter your own price. **Add material** creates a board of your own.",
       "Tap **Save**."
      ],
-     "tip": "A board you add is first called “New material” and sits at the end of the list: type that name in the search to find it. Check article numbers with your supplier before ordering."
+     "tip": "A board you add is first called “New material” and sits first in the list: enter its name, thickness and price. Check article numbers with your supplier before ordering."
     },
     "it": {
      "title": "Il catalogo di ferramenta e materiali",
@@ -43,7 +43,7 @@
       "Più in basso, in **Materiali (€/m²)**, cerca un decoro e inserisci il tuo prezzo. Con **Aggiungi materiale** crei un pannello tuo.",
       "Tocca **Salva**."
      ],
-     "tip": "Il pannello aggiunto all’inizio si chiama «Nuovo materiale» e sta in fondo alla lista: scrivi quel nome nella ricerca per trovarlo. Controlla i codici con il fornitore prima di ordinare."
+     "tip": "Il pannello aggiunto all’inizio si chiama «Nuovo materiale» e è il primo della lista: scrivi nome, spessore e prezzo. Controlla i codici con il fornitore prima di ordinare."
     },
     "fr": {
      "title": "Le catalogue de quincaillerie et de matériaux",
@@ -56,7 +56,7 @@
       "Plus bas, dans **Matériaux (€/m²)**, cherchez un décor et saisissez votre prix. **Ajouter un matériau** crée votre propre panneau.",
       "Touchez **Enregistrer**."
      ],
-     "tip": "Le panneau ajouté s’appelle d’abord « Nouveau matériau » et se trouve en fin de liste : tapez ce nom dans la recherche pour le retrouver. Vérifiez les références avec votre fournisseur avant de commander."
+     "tip": "Le panneau ajouté s’appelle d’abord « Nouveau matériau » et se trouve en tête de liste : saisissez son nom, son épaisseur et son prix. Vérifiez les références avec votre fournisseur avant de commander."
     },
     "de": {
      "title": "Der Beschlag- und Materialkatalog",
@@ -69,7 +69,7 @@
       "Weiter unten, bei **Materialien (€/m²)**, suchen Sie ein Dekor und tragen Ihren Preis ein. Mit **Material hinzufügen** legen Sie eine eigene Platte an.",
       "Tippen Sie auf **Speichern**."
      ],
-     "tip": "Eine neue Platte heißt zuerst „Neues Material“ und steht am Ende der Liste: Geben Sie diesen Namen in die Suche ein, um sie zu finden. Prüfen Sie die Artikelnummern vor der Bestellung bei Ihrem Lieferanten."
+     "tip": "Eine neue Platte heißt zuerst „Neues Material“ und steht als Erstes in der Liste: Tragen Sie Name, Stärke und Preis ein. Prüfen Sie die Artikelnummern vor der Bestellung bei Ihrem Lieferanten."
     },
     "pl": {
      "title": "Katalog okuć i materiałów",
@@ -82,7 +82,7 @@
       "Niżej, w części **Materiały (€/m²)**, wyszukaj dekor i wpisz swoją cenę. **Dodaj materiał** tworzy Twoją własną płytę.",
       "Dotknij **Zapisz**."
      ],
-     "tip": "Dodana płyta nazywa się na początku „Nowy materiał” i jest na końcu listy: wpisz tę nazwę w wyszukiwarkę, aby ją znaleźć. Przed zamówieniem sprawdź numery artykułów u dostawcy."
+     "tip": "Dodana płyta nazywa się na początku „Nowy materiał” i jest pierwsza na liście: wpisz jej nazwę, grubość i cenę. Przed zamówieniem sprawdź numery artykułów u dostawcy."
     },
     "es": {
      "title": "El catálogo de herrajes y materiales",
@@ -95,7 +95,7 @@
       "Más abajo, en **Materiales (€/m²)**, busca un decorado y pon tu precio. Con **Añadir material** creas un tablero propio.",
       "Toca **Guardar**."
      ],
-     "tip": "El tablero añadido se llama al principio «Material nuevo» y está al final de la lista: escribe ese nombre en el buscador para encontrarlo. Comprueba los códigos con tu proveedor antes de pedir."
+     "tip": "El tablero añadido se llama al principio «Material nuevo» y está el primero de la lista: escribe su nombre, grosor y precio. Comprueba los códigos con tu proveedor antes de pedir."
     }
    }
   },
