@@ -1,0 +1,854 @@
+{
+ "items": [
+  {
+   "id": "htSurvey",
+   "els": [],
+   "t": {
+    "ro": {
+     "title": "Fă releveul camerei, de la prima cotă la plan",
+     "use": "Când ești în șantier cu ruleta sau cu telemetrul. Scrii cotele perete cu perete și planul se desenează singur, ca să știi exact cât loc are mobila.",
+     "steps": [
+      "Jos, deschide **Releveu** și apasă **Începe releveul**. Apar patru pereți goi. Dacă vrei întâi să te uiți, apasă **Încarcă o cameră exemplu**.",
+      "La fiecare perete scrie **Lungime (mm)** și **Unghi interior (°)** în colțul cu peretele următor. Mergi mereu în același sens, de jur împrejur.",
+      "Verifică rândul de sub pereți: trebuie să scrie **contur închis**. Dacă rămâne un decalaj, vezi acolo cât este și de unde ar putea veni.",
+      "La **Înălțimi**, scrie înălțimea măsurată în trei locuri. Aplicația arată punctul cel mai jos și denivelarea.",
+      "La **Obstacole**, pune prizele, țevile, caloriferele, ușile și ferestrele.",
+      "La sfârșit apasă **Completează generatorul**. Lățimea vine de la peretele cel mai lung, iar înălțimea din punctul cel mai jos, minus 20 mm."
+     ],
+     "tip": "Un decalaj de cel mult 50 mm e socotit contur închis. Lățimea propusă e cea a peretelui: lasă-ți singur jocul de montaj înainte să generezi corpul."
+    },
+    "en": {
+     "title": "Survey a room, from the first dimension to the plan",
+     "use": "For when you are on site with a tape or a laser meter. You type the dimensions wall by wall and the plan draws itself, so you know exactly how much room the furniture has.",
+     "steps": [
+      "At the bottom, open **Survey** and tap **Start the survey**. Four empty walls appear. To look around first, tap **Load an example room**.",
+      "For each wall, enter **Length (mm)** and **Inside angle (°)** at the corner with the next wall. Always go round in the same direction.",
+      "Check the line below the walls: it should say **outline closed**. If a gap remains, you see its size and where it may come from.",
+      "Under **Heights**, enter the height measured in three places. The app shows the lowest point and the level difference.",
+      "Under **Obstacles**, add sockets, pipes, radiators, doors and windows.",
+      "At the end tap **Fill the builder**. The width comes from the longest wall, the height from the lowest point, minus 20 mm."
+     ],
+     "tip": "A gap of up to 50 mm counts as a closed outline. The suggested width is the full wall: take off your own fitting clearance before you generate the unit."
+    },
+    "it": {
+     "title": "Rileva la stanza, dalla prima quota alla pianta",
+     "use": "Quando sei in cantiere con il metro o con il laser. Scrivi le quote parete per parete e la pianta si disegna da sola, così sai quanto spazio ha il mobile.",
+     "steps": [
+      "In basso apri **Rilievo** e tocca **Inizia il rilievo**. Compaiono quattro pareti vuote. Se prima vuoi dare un'occhiata, tocca **Carica una stanza di esempio**.",
+      "Per ogni parete scrivi **Lunghezza (mm)** e **Angolo interno (°)** nello spigolo con la parete successiva. Gira sempre nello stesso verso.",
+      "Controlla la riga sotto le pareti: deve dire **contorno chiuso**. Se resta uno scostamento, vedi lì quanto è e da dove può venire.",
+      "In **Altezze** scrivi l'altezza misurata in tre punti. L'app mostra il punto più basso e il dislivello.",
+      "In **Ostacoli** metti prese, tubi, caloriferi, porte e finestre.",
+      "Alla fine tocca **Compila il generatore**. La larghezza viene dalla parete più lunga, l'altezza dal punto più basso, meno 20 mm."
+     ],
+     "tip": "Uno scostamento fino a 50 mm vale come contorno chiuso. La larghezza proposta è quella della parete: togli tu il gioco di montaggio prima di generare il corpo."
+    },
+    "fr": {
+     "title": "Relever une pièce, de la première cote au plan",
+     "use": "Quand vous êtes sur le chantier avec un mètre ou un télémètre. Vous saisissez les cotes mur par mur et le plan se dessine tout seul : vous savez de quelle place dispose le meuble.",
+     "steps": [
+      "En bas, ouvrez **Relevé** et touchez **Commencer le relevé**. Quatre murs vides apparaissent. Pour regarder d'abord, touchez **Charger une pièce d'exemple**.",
+      "Pour chaque mur, saisissez **Longueur (mm)** et **Angle intérieur (°)** à l'angle avec le mur suivant. Tournez toujours dans le même sens.",
+      "Vérifiez la ligne sous les murs : elle doit indiquer **contour fermé**. S'il reste un écart, vous y voyez sa valeur et d'où il peut venir.",
+      "Dans **Hauteurs**, saisissez la hauteur mesurée à trois endroits. L'application montre le point le plus bas et le dénivelé.",
+      "Dans **Obstacles**, placez les prises, les tuyaux, les radiateurs, les portes et les fenêtres.",
+      "À la fin, touchez **Remplir le générateur**. La largeur vient du mur le plus long, la hauteur du point le plus bas, moins 20 mm."
+     ],
+     "tip": "Un écart de 50 mm au plus compte comme un contour fermé. La largeur proposée est celle du mur : retirez vous-même le jeu de pose avant de générer le caisson."
+    },
+    "de": {
+     "title": "Einen Raum aufmessen, vom ersten Maß bis zum Plan",
+     "use": "Wenn Sie mit Maßband oder Laser auf der Baustelle sind. Sie tragen die Maße Wand für Wand ein, und der Plan zeichnet sich selbst. So wissen Sie, wie viel Platz das Möbel hat.",
+     "steps": [
+      "Öffnen Sie unten **Aufmaß** und tippen Sie auf **Aufmaß beginnen**. Vier leere Wände erscheinen. Möchten Sie sich erst umsehen, tippen Sie auf **Beispielraum laden**.",
+      "Tragen Sie für jede Wand **Länge (mm)** und **Innenwinkel (°)** an der Ecke zur nächsten Wand ein. Gehen Sie immer in derselben Richtung herum.",
+      "Prüfen Sie die Zeile unter den Wänden: Dort muss **Umriss geschlossen** stehen. Bleibt eine Abweichung, sehen Sie dort, wie groß sie ist und woher sie kommen kann.",
+      "Tragen Sie unter **Höhen** die an drei Stellen gemessene Höhe ein. Die App zeigt den niedrigsten Punkt und den Höhenunterschied.",
+      "Setzen Sie unter **Hindernisse** Steckdosen, Rohre, Heizkörper, Türen und Fenster.",
+      "Tippen Sie zum Schluss auf **Konfigurator ausfüllen**. Die Breite kommt von der längsten Wand, die Höhe vom niedrigsten Punkt, minus 20 mm."
+     ],
+     "tip": "Eine Abweichung bis 50 mm gilt als geschlossener Umriss. Vorgeschlagen wird die volle Wandbreite: Ziehen Sie Ihre Montageluft selbst ab, bevor Sie das Möbel erzeugen."
+    },
+    "pl": {
+     "title": "Zmierz pomieszczenie, od pierwszego wymiaru do planu",
+     "use": "Gdy jesteś na budowie z miarką lub dalmierzem. Wpisujesz wymiary ściana po ścianie, a plan rysuje się sam. Wiesz wtedy, ile miejsca ma mebel.",
+     "steps": [
+      "Na dole otwórz **Pomiar** i dotknij **Zacznij pomiar**. Pojawią się cztery puste ściany. Jeśli najpierw chcesz się rozejrzeć, dotknij **Wczytaj przykładowe pomieszczenie**.",
+      "Przy każdej ścianie wpisz **Długość (mm)** i **Kąt wewnętrzny (°)** w narożniku z następną ścianą. Idź zawsze w tę samą stronę.",
+      "Sprawdź wiersz pod ścianami: powinno tam być **obrys zamknięty**. Jeśli zostaje odchyłka, widzisz tam, ile wynosi i skąd może się brać.",
+      "W części **Wysokości** wpisz wysokość zmierzoną w trzech miejscach. Aplikacja pokaże najniższy punkt i różnicę poziomów.",
+      "W części **Przeszkody** dodaj gniazdka, rury, grzejniki, drzwi i okna.",
+      "Na koniec dotknij **Wypełnij konfigurator**. Szerokość pochodzi z najdłuższej ściany, a wysokość z najniższego punktu, minus 20 mm."
+     ],
+     "tip": "Odchyłka do 50 mm liczy się jako zamknięty obrys. Proponowana szerokość to cała ściana: luz montażowy odejmij samodzielnie, zanim wygenerujesz szafkę."
+    },
+    "es": {
+     "title": "Mide una habitación, de la primera cota al plano",
+     "use": "Cuando estás en la obra con la cinta o el láser. Escribes las cotas pared por pared y el plano se dibuja solo, así sabes cuánto sitio tiene el mueble.",
+     "steps": [
+      "Abajo, abre **Medición** y toca **Empezar la medición**. Aparecen cuatro paredes vacías. Si antes quieres echar un vistazo, toca **Cargar una habitación de ejemplo**.",
+      "En cada pared escribe **Longitud (mm)** y **Ángulo interior (°)** en la esquina con la pared siguiente. Ve siempre en el mismo sentido.",
+      "Mira la línea de debajo de las paredes: debe decir **contorno cerrado**. Si queda una desviación, ahí ves cuánto es y de dónde puede venir.",
+      "En **Alturas**, escribe la altura medida en tres puntos. La aplicación muestra el punto más bajo y la diferencia de nivel.",
+      "En **Obstáculos**, coloca enchufes, tuberías, radiadores, puertas y ventanas.",
+      "Al final toca **Rellenar el configurador**. El ancho sale de la pared más larga y la altura del punto más bajo, menos 20 mm."
+     ],
+     "tip": "Una desviación de hasta 50 mm cuenta como contorno cerrado. El ancho propuesto es el de la pared: resta tú la holgura de montaje antes de generar el mueble."
+    }
+   }
+  },
+  {
+   "id": "btnSvAddWall",
+   "els": [
+    "btnSvAddWall"
+   ],
+   "t": {
+    "ro": {
+     "title": "Adaugă un perete la releveu",
+     "use": "Când camera are mai mult de patru pereți: un stâlp, o nișă, o cameră în L.",
+     "steps": [
+      "Deschide **Releveu** și mergi la **Pereți**.",
+      "Apasă **Adaugă perete**. Peretele nou se pune ultimul în listă.",
+      "Scrie **Lungime (mm)** și **Unghi interior (°)** în colțul cu peretele următor.",
+      "Dacă acolo colțul iese spre cameră, apasă săgeata rotundă de lângă unghi: 90° devine 270°.",
+      "Uită-te la planul de sus: se redesenează la fiecare cotă."
+     ],
+     "tip": "Dacă un perete nu se poate măsura, apasă **Închide cu un perete calculat**: aplicația îl calculează din ceilalți. Greșelile celorlalte cote ajung și ele în peretele acela."
+    },
+    "en": {
+     "title": "Add a wall to the survey",
+     "use": "For rooms with more than four walls: a pillar, a niche, an L-shaped room.",
+     "steps": [
+      "Open **Survey** and go to **Walls**.",
+      "Tap **Add wall**. The new wall goes to the end of the list.",
+      "Enter **Length (mm)** and **Inside angle (°)** at the corner with the next wall.",
+      "If the corner points into the room, tap the round arrow next to the angle: 90° becomes 270°.",
+      "Look at the plan above: it is redrawn with every dimension."
+     ],
+     "tip": "If one wall cannot be measured, tap **Close with a calculated wall**: the app works it out from the others. Any errors in the other dimensions end up in that wall too."
+    },
+    "it": {
+     "title": "Aggiungi una parete al rilievo",
+     "use": "Quando la stanza ha più di quattro pareti: un pilastro, una nicchia, una stanza a L.",
+     "steps": [
+      "Apri **Rilievo** e vai a **Pareti**.",
+      "Tocca **Aggiungi parete**. La parete nuova va in fondo all'elenco.",
+      "Scrivi **Lunghezza (mm)** e **Angolo interno (°)** nello spigolo con la parete successiva.",
+      "Se lo spigolo sporge verso la stanza, tocca la freccia rotonda accanto all'angolo: 90° diventa 270°.",
+      "Guarda la pianta in alto: si ridisegna a ogni quota."
+     ],
+     "tip": "Se una parete non si può misurare, tocca **Chiudi con una parete calcolata**: l'app la calcola dalle altre. Anche gli errori delle altre quote finiscono in quella parete."
+    },
+    "fr": {
+     "title": "Ajouter un mur au relevé",
+     "use": "Quand la pièce a plus de quatre murs : un poteau, une niche, une pièce en L.",
+     "steps": [
+      "Ouvrez **Relevé** et allez à **Murs**.",
+      "Touchez **Ajouter un mur**. Le nouveau mur se place à la fin de la liste.",
+      "Saisissez **Longueur (mm)** et **Angle intérieur (°)** à l'angle avec le mur suivant.",
+      "Si l'angle avance dans la pièce, touchez la flèche ronde à côté de l'angle : 90° devient 270°.",
+      "Regardez le plan en haut : il se redessine à chaque cote."
+     ],
+     "tip": "Si un mur ne peut pas être mesuré, touchez **Fermer avec un mur calculé** : l'application le calcule à partir des autres. Les erreurs des autres cotes se retrouvent aussi dans ce mur."
+    },
+    "de": {
+     "title": "Eine Wand zum Aufmaß hinzufügen",
+     "use": "Wenn der Raum mehr als vier Wände hat: ein Pfeiler, eine Nische, ein L-förmiger Raum.",
+     "steps": [
+      "Öffnen Sie **Aufmaß** und gehen Sie zu **Wände**.",
+      "Tippen Sie auf **Wand hinzufügen**. Die neue Wand steht am Ende der Liste.",
+      "Tragen Sie **Länge (mm)** und **Innenwinkel (°)** an der Ecke zur nächsten Wand ein.",
+      "Ragt die Ecke in den Raum, tippen Sie auf den runden Pfeil neben dem Winkel: Aus 90° wird 270°.",
+      "Schauen Sie oben auf den Plan: Er wird bei jedem Maß neu gezeichnet."
+     ],
+     "tip": "Lässt sich eine Wand nicht messen, tippen Sie auf **Mit berechneter Wand schließen**: Die App berechnet sie aus den anderen. Fehler der übrigen Maße landen dann auch in dieser Wand."
+    },
+    "pl": {
+     "title": "Dodaj ścianę do pomiaru",
+     "use": "Gdy pomieszczenie ma więcej niż cztery ściany: słup, wnęka, pokój w kształcie litery L.",
+     "steps": [
+      "Otwórz **Pomiar** i przejdź do części **Ściany**.",
+      "Dotknij **Dodaj ścianę**. Nowa ściana trafia na koniec listy.",
+      "Wpisz **Długość (mm)** i **Kąt wewnętrzny (°)** w narożniku z następną ścianą.",
+      "Jeśli narożnik wystaje do środka pokoju, dotknij okrągłej strzałki obok kąta: 90° zmieni się w 270°.",
+      "Spójrz na plan u góry: rysuje się od nowa po każdym wymiarze."
+     ],
+     "tip": "Jeśli jednej ściany nie da się zmierzyć, dotknij **Zamknij obliczoną ścianą**: aplikacja obliczy ją z pozostałych. Błędy innych wymiarów też trafią do tej ściany."
+    },
+    "es": {
+     "title": "Añade una pared a la medición",
+     "use": "Cuando la habitación tiene más de cuatro paredes: un pilar, un nicho, una habitación en L.",
+     "steps": [
+      "Abre **Medición** y ve a **Paredes**.",
+      "Toca **Añadir pared**. La pared nueva queda al final de la lista.",
+      "Escribe **Longitud (mm)** y **Ángulo interior (°)** en la esquina con la pared siguiente.",
+      "Si la esquina sale hacia la habitación, toca la flecha redonda junto al ángulo: 90° pasa a 270°.",
+      "Mira el plano de arriba: se vuelve a dibujar con cada cota."
+     ],
+     "tip": "Si una pared no se puede medir, toca **Cerrar con una pared calculada**: la aplicación la calcula a partir de las demás. Los errores de las otras cotas también acaban en esa pared."
+    }
+   }
+  },
+  {
+   "id": "btnSvAddObst",
+   "els": [
+    "btnSvAddObst"
+   ],
+   "t": {
+    "ro": {
+     "title": "Marchează prize, țevi, uși și ferestre",
+     "use": "Ca să vezi din timp ce cade în spatele mobilei. Fiecare obstacol apare pe plan, la locul lui.",
+     "steps": [
+      "Deschide **Releveu** și mergi la **Obstacole**.",
+      "Apasă **Adaugă obstacol**.",
+      "Alege la **Tip** ce este. Pentru o ușă sau o fereastră alege **Gol**.",
+      "Alege peretele la **Pe perete** și scrie distanța de la colț și de la podea.",
+      "Scrie lățimea și înălțimea, apoi verifică semnul de pe plan."
+     ],
+     "tip": "După **Completează generatorul**, prizele, întrerupătoarele și țevile de pe peretele cel mai lung, cu toate cotele scrise, devin decupaje în spate. Caloriferele, grinzile, ușile și ferestrele le rezolvi tu."
+    },
+    "en": {
+     "title": "Mark sockets, pipes, doors and windows",
+     "use": "So you see in good time what ends up behind the furniture. Every obstacle appears on the plan, in its place.",
+     "steps": [
+      "Open **Survey** and go to **Obstacles**.",
+      "Tap **Add obstacle**.",
+      "Under **Type**, choose what it is. For a door or a window choose **Opening**.",
+      "Choose the wall under **On wall** and enter the distance from the corner and from the floor.",
+      "Enter the width and height, then check the mark on the plan."
+     ],
+     "tip": "After **Fill the builder**, sockets, switches and pipes on the longest wall with all dimensions filled in become cut-outs in the back panel. Radiators, beams, doors and windows are for you to solve."
+    },
+    "it": {
+     "title": "Segna prese, tubi, porte e finestre",
+     "use": "Per vedere in tempo che cosa finisce dietro il mobile. Ogni ostacolo compare in pianta, al suo posto.",
+     "steps": [
+      "Apri **Rilievo** e vai a **Ostacoli**.",
+      "Tocca **Aggiungi ostacolo**.",
+      "In **Tipo** scegli che cos'è. Per una porta o una finestra scegli **Vano**.",
+      "Scegli la parete in **Su parete** e scrivi la distanza dall'angolo e da terra.",
+      "Scrivi larghezza e altezza, poi controlla il segno in pianta."
+     ],
+     "tip": "Dopo **Compila il generatore**, prese, interruttori e tubi sulla parete più lunga, con tutte le quote scritte, diventano ritagli nello schienale. Caloriferi, travi, porte e finestre li risolvi tu."
+    },
+    "fr": {
+     "title": "Marquer les prises, tuyaux, portes et fenêtres",
+     "use": "Pour voir à temps ce qui se trouve derrière le meuble. Chaque obstacle apparaît sur le plan, à sa place.",
+     "steps": [
+      "Ouvrez **Relevé** et allez à **Obstacles**.",
+      "Touchez **Ajouter un obstacle**.",
+      "Dans **Type**, choisissez ce que c'est. Pour une porte ou une fenêtre, choisissez **Ouverture**.",
+      "Choisissez le mur dans **Sur le mur** et saisissez la distance depuis l'angle et depuis le sol.",
+      "Saisissez la largeur et la hauteur, puis vérifiez le repère sur le plan."
+     ],
+     "tip": "Après **Remplir le générateur**, les prises, interrupteurs et tuyaux du mur le plus long, avec toutes leurs cotes, deviennent des découpes dans le dos. Les radiateurs, poutres, portes et fenêtres restent à traiter par vous."
+    },
+    "de": {
+     "title": "Steckdosen, Rohre, Türen und Fenster eintragen",
+     "use": "Damit Sie rechtzeitig sehen, was hinter dem Möbel liegt. Jedes Hindernis erscheint im Plan an seinem Platz.",
+     "steps": [
+      "Öffnen Sie **Aufmaß** und gehen Sie zu **Hindernisse**.",
+      "Tippen Sie auf **Hindernis hinzufügen**.",
+      "Wählen Sie unter **Typ**, was es ist. Für eine Tür oder ein Fenster wählen Sie **Öffnung**.",
+      "Wählen Sie die Wand unter **An Wand** und tragen Sie den Abstand von der Ecke und vom Boden ein.",
+      "Tragen Sie Breite und Höhe ein und prüfen Sie das Zeichen im Plan."
+     ],
+     "tip": "Nach **Konfigurator ausfüllen** werden Steckdosen, Schalter und Rohre an der längsten Wand, wenn alle Maße eingetragen sind, zu Ausschnitten in der Rückwand. Heizkörper, Unterzüge, Türen und Fenster lösen Sie selbst."
+    },
+    "pl": {
+     "title": "Zaznacz gniazdka, rury, drzwi i okna",
+     "use": "Żeby w porę zobaczyć, co wypadnie za meblem. Każda przeszkoda pojawia się na planie, na swoim miejscu.",
+     "steps": [
+      "Otwórz **Pomiar** i przejdź do części **Przeszkody**.",
+      "Dotknij **Dodaj przeszkodę**.",
+      "W polu **Typ** wybierz, co to jest. Dla drzwi lub okna wybierz **Otwór**.",
+      "Wybierz ścianę w polu **Na ścianie** i wpisz odległość od narożnika i od podłogi.",
+      "Wpisz szerokość i wysokość, a potem sprawdź znak na planie."
+     ],
+     "tip": "Po użyciu **Wypełnij konfigurator** gniazdka, włączniki i rury na najdłuższej ścianie, z kompletem wymiarów, stają się wycięciami w plecach. Grzejniki, belki, drzwi i okna rozwiązujesz samodzielnie."
+    },
+    "es": {
+     "title": "Marca enchufes, tuberías, puertas y ventanas",
+     "use": "Para ver a tiempo qué queda detrás del mueble. Cada obstáculo aparece en el plano, en su sitio.",
+     "steps": [
+      "Abre **Medición** y ve a **Obstáculos**.",
+      "Toca **Añadir obstáculo**.",
+      "En **Tipo**, elige qué es. Para una puerta o una ventana elige **Hueco**.",
+      "Elige la pared en **En la pared** y escribe la distancia desde la esquina y desde el suelo.",
+      "Escribe el ancho y el alto, y comprueba la marca en el plano."
+     ],
+     "tip": "Después de **Rellenar el configurador**, los enchufes, interruptores y tuberías de la pared más larga, con todas sus cotas, pasan a ser recortes en la trasera. Los radiadores, vigas, puertas y ventanas los resuelves tú."
+    }
+   }
+  },
+  {
+   "id": "btnSvDxf",
+   "els": [
+    "btnSvDxf"
+   ],
+   "t": {
+    "ro": {
+     "title": "Importă planul camerei din DXF",
+     "use": "Când arhitectul ți-a dat planul ca fișier DXF. Pereții și unghiurile intră fără să le mai scrii.",
+     "steps": [
+      "Pune fișierul DXF pe telefon sau pe calculator.",
+      "Deschide **Releveu** și apasă **Importă DXF**. Dacă releveul e gol, butonul se numește **Ai un plan DXF? Importă-l**.",
+      "Alege fișierul. Dacă ai deja pereți, aplicația te întreabă înainte să-i înlocuiască.",
+      "Verifică pe plan lungimile și unghiurile.",
+      "Completează **Înălțimi** și **Obstacole**: din DXF vin numai pereții."
+     ],
+     "tip": "Desenul trebuie să aibă un contur închis. Arcele devin linii drepte, iar DWG și DXF binar nu se citesc. Măsoară totuși peretele pe care stă mobila: planul poate diferi de șantier."
+    },
+    "en": {
+     "title": "Import the room plan from DXF",
+     "use": "For when the architect gave you the plan as a DXF file. Walls and angles come in without typing.",
+     "steps": [
+      "Put the DXF file on your phone or computer.",
+      "Open **Survey** and tap **Import DXF**. If the survey is empty, the button is called **Have a DXF plan? Import it**.",
+      "Choose the file. If you already have walls, the app asks before replacing them.",
+      "Check the lengths and angles on the plan.",
+      "Fill in **Heights** and **Obstacles**: only the walls come from the DXF."
+     ],
+     "tip": "The drawing needs a closed outline. Arcs become straight lines, and DWG and binary DXF cannot be read. Still measure the wall the furniture stands on: the plan may differ from the site."
+    },
+    "it": {
+     "title": "Importa la pianta della stanza da DXF",
+     "use": "Quando l'architetto ti ha dato la pianta come file DXF. Pareti e angoli entrano senza riscriverli.",
+     "steps": [
+      "Metti il file DXF sul telefono o sul computer.",
+      "Apri **Rilievo** e tocca **Importa DXF**. Se il rilievo è vuoto, il pulsante si chiama **Hai una pianta DXF? Importala**.",
+      "Scegli il file. Se hai già delle pareti, l'app chiede prima di sostituirle.",
+      "Controlla in pianta lunghezze e angoli.",
+      "Completa **Altezze** e **Ostacoli**: dal DXF arrivano solo le pareti."
+     ],
+     "tip": "Il disegno deve avere un contorno chiuso. Gli archi diventano tratti dritti; DWG e DXF binario non si leggono. Misura comunque la parete del mobile: la pianta può essere diversa dal cantiere."
+    },
+    "fr": {
+     "title": "Importer le plan de la pièce depuis un DXF",
+     "use": "Quand l'architecte vous a remis le plan en fichier DXF. Les murs et les angles arrivent sans saisie.",
+     "steps": [
+      "Placez le fichier DXF sur votre téléphone ou votre ordinateur.",
+      "Ouvrez **Relevé** et touchez **Importer DXF**. Si le relevé est vide, le bouton s'appelle **Un plan DXF ? Importez-le**.",
+      "Choisissez le fichier. Si vous avez déjà des murs, l'application demande avant de les remplacer.",
+      "Vérifiez les longueurs et les angles sur le plan.",
+      "Complétez **Hauteurs** et **Obstacles** : seuls les murs viennent du DXF."
+     ],
+     "tip": "Le dessin doit avoir un contour fermé. Les arcs deviennent des droites ; le DWG et le DXF binaire ne sont pas lus. Mesurez quand même le mur du meuble : le plan peut différer du chantier."
+    },
+    "de": {
+     "title": "Raumplan aus einer DXF-Datei importieren",
+     "use": "Wenn Ihnen der Architekt den Plan als DXF-Datei gegeben hat. Wände und Winkel kommen ohne Abtippen herein.",
+     "steps": [
+      "Legen Sie die DXF-Datei auf das Telefon oder den Computer.",
+      "Öffnen Sie **Aufmaß** und tippen Sie auf **DXF importieren**. Ist das Aufmaß leer, heißt die Schaltfläche **DXF-Plan vorhanden? Importieren**.",
+      "Wählen Sie die Datei. Sind schon Wände vorhanden, fragt die App, bevor sie ersetzt werden.",
+      "Prüfen Sie Längen und Winkel im Plan.",
+      "Ergänzen Sie **Höhen** und **Hindernisse**: Aus der DXF kommen nur die Wände."
+     ],
+     "tip": "Die Zeichnung braucht einen geschlossenen Umriss. Bögen werden zu Geraden; DWG und binäres DXF werden nicht gelesen. Messen Sie die Wand für das Möbel trotzdem nach: Der Plan kann von der Baustelle abweichen."
+    },
+    "pl": {
+     "title": "Zaimportuj plan pomieszczenia z DXF",
+     "use": "Gdy architekt dał Ci plan w pliku DXF. Ściany i kąty wczytują się bez przepisywania.",
+     "steps": [
+      "Zapisz plik DXF na telefonie lub komputerze.",
+      "Otwórz **Pomiar** i dotknij **Importuj DXF**. Jeśli pomiar jest pusty, przycisk nazywa się **Masz plan DXF? Zaimportuj go**.",
+      "Wybierz plik. Jeśli masz już ściany, aplikacja zapyta, zanim je zastąpi.",
+      "Sprawdź na planie długości i kąty.",
+      "Uzupełnij części **Wysokości** i **Przeszkody**: z DXF pochodzą tylko ściany."
+     ],
+     "tip": "Rysunek musi mieć zamknięty obrys. Łuki stają się liniami prostymi, a plików DWG i binarnych DXF nie da się odczytać. Ścianę pod mebel i tak zmierz: plan może się różnić od budowy."
+    },
+    "es": {
+     "title": "Importa el plano de la habitación desde DXF",
+     "use": "Cuando el arquitecto te ha dado el plano en un archivo DXF. Las paredes y los ángulos entran sin escribirlos.",
+     "steps": [
+      "Guarda el archivo DXF en el teléfono o en el ordenador.",
+      "Abre **Medición** y toca **Importar DXF**. Si la medición está vacía, el botón se llama **¿Tienes un plano DXF? Impórtalo**.",
+      "Elige el archivo. Si ya tienes paredes, la aplicación pregunta antes de sustituirlas.",
+      "Comprueba en el plano las longitudes y los ángulos.",
+      "Completa **Alturas** y **Obstáculos**: del DXF solo vienen las paredes."
+     ],
+     "tip": "El dibujo necesita un contorno cerrado. Los arcos pasan a ser rectas; DWG y DXF binario no se leen. Mide igualmente la pared del mueble: el plano puede no coincidir con la obra."
+    }
+   }
+  },
+  {
+   "id": "btnSvScan",
+   "els": [
+    "btnSvScan"
+   ],
+   "t": {
+    "ro": {
+     "title": "Importă o cameră scanată",
+     "use": "Când ai un fișier făcut cu RoomScan, aplicația noastră separată pentru iPad și iPhone cu LiDAR. Pereții, înălțimea, ușile și ferestrele intră din fișier.",
+     "steps": [
+      "Din RoomScan, salvează fișierul scanării pe dispozitivul pe care lucrezi.",
+      "Deschide **Releveu** și apasă **Importă scan**.",
+      "Alege fișierul. Dacă ai deja un releveu, aplicația te întreabă înainte să înlocuiască pereții și golurile.",
+      "Verifică planul: ușile și ferestrele apar la **Obstacole**, ca **Gol**.",
+      "Măsoară din nou cotele importante și corectează-le în listă."
+     ],
+     "tip": "RoomScan e încă în probe și nu se găsește în magazinul de aplicații. Dacă nu îl ai, scrie cotele de mână sau folosește **Importă DXF**. Un scan poate greși cu 1–2 cm: cotele mobilei se iau cu telemetrul."
+    },
+    "en": {
+     "title": "Import a scanned room",
+     "use": "For when you have a file made with RoomScan, our separate app for iPad and iPhone with LiDAR. Walls, height, doors and windows come from the file.",
+     "steps": [
+      "From RoomScan, save the scan file on the device you work on.",
+      "Open **Survey** and tap **Import scan**.",
+      "Choose the file. If you already have a survey, the app asks before replacing walls and openings.",
+      "Check the plan: doors and windows appear under **Obstacles**, as **Opening**.",
+      "Measure the important dimensions again and correct them in the list."
+     ],
+     "tip": "RoomScan is still being tested and is not in the app store. Without it, type the dimensions by hand or use **Import DXF**. A scan can be off by 1–2 cm: take the furniture dimensions with a laser meter."
+    },
+    "it": {
+     "title": "Importa una stanza scansionata",
+     "use": "Quando hai un file fatto con RoomScan, la nostra app separata per iPad e iPhone con LiDAR. Pareti, altezza, porte e finestre entrano dal file.",
+     "steps": [
+      "Da RoomScan salva il file della scansione sul dispositivo su cui lavori.",
+      "Apri **Rilievo** e tocca **Importa scansione**.",
+      "Scegli il file. Se hai già un rilievo, l'app chiede prima di sostituire pareti e vani.",
+      "Controlla la pianta: porte e finestre compaiono in **Ostacoli**, come **Vano**.",
+      "Misura di nuovo le quote importanti e correggile nell'elenco."
+     ],
+     "tip": "RoomScan è ancora in prova e non si trova nello store. Se non ce l'hai, scrivi le quote a mano o usa **Importa DXF**. Una scansione può sbagliare di 1–2 cm: le quote del mobile si prendono con il laser."
+    },
+    "fr": {
+     "title": "Importer une pièce scannée",
+     "use": "Quand vous avez un fichier fait avec RoomScan, notre application séparée pour iPad et iPhone avec LiDAR. Les murs, la hauteur, les portes et les fenêtres viennent du fichier.",
+     "steps": [
+      "Depuis RoomScan, enregistrez le fichier du scan sur l'appareil où vous travaillez.",
+      "Ouvrez **Relevé** et touchez **Importer un scan**.",
+      "Choisissez le fichier. Si vous avez déjà un relevé, l'application demande avant de remplacer les murs et les ouvertures.",
+      "Vérifiez le plan : les portes et les fenêtres apparaissent dans **Obstacles**, comme **Ouverture**.",
+      "Mesurez à nouveau les cotes importantes et corrigez-les dans la liste."
+     ],
+     "tip": "RoomScan est encore en test et n'est pas dans l'App Store. Sans lui, saisissez les cotes à la main ou utilisez **Importer DXF**. Un scan peut se tromper de 1 à 2 cm : prenez les cotes du meuble au télémètre."
+    },
+    "de": {
+     "title": "Einen gescannten Raum importieren",
+     "use": "Wenn Sie eine Datei aus RoomScan haben, unserer separaten App für iPad und iPhone mit LiDAR. Wände, Höhe, Türen und Fenster kommen aus der Datei.",
+     "steps": [
+      "Speichern Sie die Scan-Datei aus RoomScan auf dem Gerät, an dem Sie arbeiten.",
+      "Öffnen Sie **Aufmaß** und tippen Sie auf **Scan importieren**.",
+      "Wählen Sie die Datei. Ist schon ein Aufmaß vorhanden, fragt die App, bevor sie Wände und Öffnungen ersetzt.",
+      "Prüfen Sie den Plan: Türen und Fenster stehen unter **Hindernisse** als **Öffnung**.",
+      "Messen Sie die wichtigen Maße nach und korrigieren Sie sie in der Liste."
+     ],
+     "tip": "RoomScan ist noch in der Erprobung und nicht im App Store. Ohne RoomScan tragen Sie die Maße von Hand ein oder nutzen **DXF importieren**. Ein Scan kann um 1–2 cm danebenliegen: Nehmen Sie die Möbelmaße mit dem Laser."
+    },
+    "pl": {
+     "title": "Zaimportuj zeskanowane pomieszczenie",
+     "use": "Gdy masz plik z RoomScan, naszej osobnej aplikacji na iPada i iPhone'a z LiDAR. Ściany, wysokość, drzwi i okna wczytują się z pliku.",
+     "steps": [
+      "W RoomScan zapisz plik skanu na urządzeniu, na którym pracujesz.",
+      "Otwórz **Pomiar** i dotknij **Importuj skan**.",
+      "Wybierz plik. Jeśli masz już pomiar, aplikacja zapyta, zanim zastąpi ściany i otwory.",
+      "Sprawdź plan: drzwi i okna są w części **Przeszkody** jako **Otwór**.",
+      "Zmierz ponownie ważne wymiary i popraw je na liście."
+     ],
+     "tip": "RoomScan jest jeszcze testowany i nie ma go w sklepie z aplikacjami. Bez niego wpisz wymiary ręcznie albo użyj **Importuj DXF**. Skan może mylić się o 1–2 cm: wymiary pod mebel zdejmij dalmierzem."
+    },
+    "es": {
+     "title": "Importa una habitación escaneada",
+     "use": "Cuando tienes un archivo hecho con RoomScan, nuestra aplicación aparte para iPad y iPhone con LiDAR. Paredes, altura, puertas y ventanas entran desde el archivo.",
+     "steps": [
+      "Desde RoomScan, guarda el archivo del escaneo en el dispositivo con el que trabajas.",
+      "Abre **Medición** y toca **Importar escaneo**.",
+      "Elige el archivo. Si ya tienes una medición, la aplicación pregunta antes de sustituir paredes y huecos.",
+      "Comprueba el plano: las puertas y ventanas aparecen en **Obstáculos**, como **Hueco**.",
+      "Vuelve a medir las cotas importantes y corrígelas en la lista."
+     ],
+     "tip": "RoomScan todavía está en pruebas y no está en la tienda de aplicaciones. Sin ella, escribe las cotas a mano o usa **Importar DXF**. Un escaneo puede fallar 1–2 cm: toma las medidas del mueble con el láser."
+    }
+   }
+  },
+  {
+   "id": "btnRoom3D",
+   "els": [
+    "btnRoom3D"
+   ],
+   "t": {
+    "ro": {
+     "title": "Vezi camera întreagă în 3D",
+     "use": "Ca să vezi toate corpurile la locul lor, între pereții măsurați, înainte să tai ceva.",
+     "steps": [
+      "Deschide **Releveu**. Corpurile se așază la **Mobilierul în cameră**: alegi peretele și distanța de la colț.",
+      "Sub plan, apasă **Camera în 3D**.",
+      "Trage cu degetul ca să rotești camera.",
+      "Apasă **Deschide ușile și sertarele** ca să vezi interiorul și cât loc ocupă deschise.",
+      "Apasă numele unui corp ca să-l vezi separat. **Tot** le arată iar pe toate."
+     ],
+     "tip": "Fără niciun corp așezat pe un perete, nu ai ce vedea în 3D. **Decor** și **Render** schimbă numai imaginea, nu și piesele."
+    },
+    "en": {
+     "title": "See the whole room in 3D",
+     "use": "To see all the units in place, between the measured walls, before you cut anything.",
+     "steps": [
+      "Open **Survey**. Units are placed under **Furniture in the room**: you choose the wall and the distance from the corner.",
+      "Below the plan, tap **Room in 3D**.",
+      "Drag with a finger to turn the room.",
+      "Tap **Open doors and drawers** to see the inside and how much space they take when open.",
+      "Tap the name of a unit to see it on its own. **All** shows them all again."
+     ],
+     "tip": "With no unit placed on a wall there is nothing to see in 3D. **Decor** and **Render** change only the picture, not the parts."
+    },
+    "it": {
+     "title": "Guarda tutta la stanza in 3D",
+     "use": "Per vedere tutti i corpi al loro posto, tra le pareti misurate, prima di tagliare qualcosa.",
+     "steps": [
+      "Apri **Rilievo**. I corpi si posizionano in **Mobili nella stanza**: scegli la parete e la distanza dall'angolo.",
+      "Sotto la pianta tocca **Camera in 3D**.",
+      "Trascina con un dito per girare la stanza.",
+      "Tocca **Apri ante e cassetti** per vedere l'interno e quanto spazio occupano da aperti.",
+      "Tocca il nome di un corpo per vederlo da solo. **Tutto** li mostra di nuovo tutti."
+     ],
+     "tip": "Se nessun corpo è posizionato su una parete, in 3D non c'è niente da vedere. **Decor** e **Render** cambiano solo l'immagine, non i pezzi."
+    },
+    "fr": {
+     "title": "Voir toute la pièce en 3D",
+     "use": "Pour voir tous les caissons à leur place, entre les murs mesurés, avant de couper quoi que ce soit.",
+     "steps": [
+      "Ouvrez **Relevé**. Les caissons se placent dans **Meubles dans la pièce** : vous choisissez le mur et la distance depuis l'angle.",
+      "Sous le plan, touchez **Pièce en 3D**.",
+      "Glissez avec un doigt pour tourner la pièce.",
+      "Touchez **Ouvrir portes et tiroirs** pour voir l'intérieur et la place prise une fois ouverts.",
+      "Touchez le nom d'un caisson pour le voir seul. **Tout** les montre de nouveau tous."
+     ],
+     "tip": "Si aucun caisson n'est placé contre un mur, il n'y a rien à voir en 3D. **Décor** et **Render** ne changent que l'image, pas les pièces."
+    },
+    "de": {
+     "title": "Den ganzen Raum in 3D ansehen",
+     "use": "Um alle Möbel an ihrem Platz zwischen den gemessenen Wänden zu sehen, bevor Sie etwas zuschneiden.",
+     "steps": [
+      "Öffnen Sie **Aufmaß**. Die Möbel stellen Sie unter **Möbel im Raum** auf: Sie wählen die Wand und den Abstand von der Ecke.",
+      "Tippen Sie unter dem Plan auf **Raum in 3D**.",
+      "Ziehen Sie mit dem Finger, um den Raum zu drehen.",
+      "Tippen Sie auf **Türen und Schubladen öffnen**, um das Innere zu sehen und wie viel Platz sie geöffnet brauchen.",
+      "Tippen Sie auf den Namen eines Möbels, um es einzeln zu sehen. **Alles** zeigt wieder alle."
+     ],
+     "tip": "Steht kein Möbel an einer Wand, gibt es in 3D nichts zu sehen. **Deko** und **Render** ändern nur das Bild, nicht die Teile."
+    },
+    "pl": {
+     "title": "Zobacz całe pomieszczenie w 3D",
+     "use": "Żeby zobaczyć wszystkie meble na miejscu, między zmierzonymi ścianami, zanim cokolwiek potniesz.",
+     "steps": [
+      "Otwórz **Pomiar**. Meble ustawiasz w części **Meble w pomieszczeniu**: wybierasz ścianę i odległość od narożnika.",
+      "Pod planem dotknij **Pomieszczenie w 3D**.",
+      "Przeciągnij palcem, żeby obrócić pomieszczenie.",
+      "Dotknij **Otwórz drzwi i szuflady**, żeby zobaczyć wnętrze i ile miejsca zajmują po otwarciu.",
+      "Dotknij nazwy mebla, żeby zobaczyć go osobno. **Całość** pokazuje znowu wszystkie."
+     ],
+     "tip": "Jeśli żaden mebel nie stoi przy ścianie, w 3D nie ma czego oglądać. **Dekoracje** i **Render** zmieniają tylko obraz, nie formatki."
+    },
+    "es": {
+     "title": "Mira toda la habitación en 3D",
+     "use": "Para ver todos los muebles en su sitio, entre las paredes medidas, antes de cortar nada.",
+     "steps": [
+      "Abre **Medición**. Los muebles se colocan en **Muebles en la habitación**: eliges la pared y la distancia desde la esquina.",
+      "Debajo del plano, toca **Habitación en 3D**.",
+      "Arrastra con el dedo para girar la habitación.",
+      "Toca **Abrir puertas y cajones** para ver el interior y cuánto sitio ocupan abiertos.",
+      "Toca el nombre de un mueble para verlo solo. **Todo** los muestra todos otra vez."
+     ],
+     "tip": "Si no hay ningún mueble colocado en una pared, no hay nada que ver en 3D. **Decoración** y **Render** solo cambian la imagen, no las piezas."
+    }
+   }
+  },
+  {
+   "id": "btnClear",
+   "els": [
+    "btnClear"
+   ],
+   "t": {
+    "ro": {
+     "title": "Verifică dacă se deschide tot",
+     "use": "Înainte să comanzi placa: afli dacă o ușă sau un sertar lovește ceva și dacă rămâne loc de trecere.",
+     "steps": [
+      "Așază corpurile pe pereți, în **Releveu**, la **Mobilierul în cameră**.",
+      "Sub plan, apasă **Se deschide tot?**. Butonul apare numai când ai corpuri așezate.",
+      "Citește lista: ce se lovește, ce treceri sunt înguste și ce nu se deschide în același timp.",
+      "Apasă **Arată pe plan** lângă un rând ca să vezi pe plan despre ce corp e vorba.",
+      "Schimbă **Trecere minimă (mm)** dacă vrei altă limită decât 900 mm.",
+      "Apasă **Vezi deschis în 3D** ca să vezi camera cu tot ce se deschide."
+     ],
+     "tip": "Verificarea e orientativă și nu te oprește din lucru. Mânerele, ușa camerei și tavanul nu sunt verificate: pe acelea le controlezi tu."
+    },
+    "en": {
+     "title": "Check that everything opens",
+     "use": "Before you order the board: find out whether a door or a drawer hits something and whether there is room to pass.",
+     "steps": [
+      "Place the units on the walls, in **Survey**, under **Furniture in the room**.",
+      "Below the plan, tap **Does it all open?**. The button appears only when units are placed.",
+      "Read the list: what collides, which passages are narrow and what cannot be open at the same time.",
+      "Tap **Show on plan** next to a line to see on the plan which unit it is.",
+      "Change **Minimum passage (mm)** if you want a limit other than 900 mm.",
+      "Tap **See it open in 3D** to see the room with everything open."
+     ],
+     "tip": "The check is a guide and does not block your work. Handles, the room door and the ceiling are not checked: look at those yourself."
+    },
+    "it": {
+     "title": "Controlla se si apre tutto",
+     "use": "Prima di ordinare i pannelli: scopri se un'anta o un cassetto urta qualcosa e se resta spazio per passare.",
+     "steps": [
+      "Posiziona i corpi sulle pareti, in **Rilievo**, sotto **Mobili nella stanza**.",
+      "Sotto la pianta tocca **Si apre tutto?**. Il pulsante compare solo quando ci sono corpi posizionati.",
+      "Leggi l'elenco: che cosa si urta, quali passaggi sono stretti e che cosa non si apre insieme.",
+      "Tocca **Mostra in pianta** accanto a una riga per vedere in pianta di quale corpo si tratta.",
+      "Cambia **Passaggio minimo (mm)** se vuoi un limite diverso da 900 mm.",
+      "Tocca **Vedi aperto in 3D** per vedere la stanza con tutto aperto."
+     ],
+     "tip": "Il controllo è indicativo e non blocca il lavoro. Maniglie, porta della stanza e soffitto non sono controllati: quelli li verifichi tu."
+    },
+    "fr": {
+     "title": "Vérifier que tout s'ouvre",
+     "use": "Avant de commander les panneaux : vous savez si une porte ou un tiroir heurte quelque chose et s'il reste de la place pour passer.",
+     "steps": [
+      "Placez les caissons contre les murs, dans **Relevé**, sous **Meubles dans la pièce**.",
+      "Sous le plan, touchez **Tout s’ouvre ?**. Le bouton n'apparaît que si des caissons sont placés.",
+      "Lisez la liste : ce qui se heurte, les passages étroits et ce qui ne s'ouvre pas en même temps.",
+      "Touchez **Montrer sur le plan** à côté d'une ligne pour voir sur le plan de quel caisson il s'agit.",
+      "Modifiez **Passage minimal (mm)** si vous voulez une autre limite que 900 mm.",
+      "Touchez **Voir ouvert en 3D** pour voir la pièce avec tout ouvert."
+     ],
+     "tip": "Le contrôle est indicatif et ne bloque pas votre travail. Les poignées, la porte de la pièce et le plafond ne sont pas vérifiés : contrôlez-les vous-même."
+    },
+    "de": {
+     "title": "Prüfen, ob alles aufgeht",
+     "use": "Bevor Sie die Platten bestellen: Sie erfahren, ob eine Tür oder ein Auszug anstößt und ob genug Platz zum Durchgehen bleibt.",
+     "steps": [
+      "Stellen Sie die Möbel an die Wände, in **Aufmaß** unter **Möbel im Raum**.",
+      "Tippen Sie unter dem Plan auf **Geht alles auf?**. Die Schaltfläche erscheint nur, wenn Möbel aufgestellt sind.",
+      "Lesen Sie die Liste: was zusammenstößt, welche Durchgänge eng sind und was sich nicht gleichzeitig öffnen lässt.",
+      "Tippen Sie neben einer Zeile auf **Im Plan zeigen**, um im Plan zu sehen, um welches Möbel es geht.",
+      "Ändern Sie **Mindestdurchgang (mm)**, wenn Sie eine andere Grenze als 900 mm möchten.",
+      "Tippen Sie auf **Geöffnet in 3D ansehen**, um den Raum mit allem geöffnet zu sehen."
+     ],
+     "tip": "Die Prüfung ist ein Anhaltspunkt und hält Ihre Arbeit nicht auf. Griffe, Zimmertür und Decke werden nicht geprüft: Kontrollieren Sie diese selbst."
+    },
+    "pl": {
+     "title": "Sprawdź, czy wszystko się otwiera",
+     "use": "Zanim zamówisz płytę: dowiesz się, czy drzwi lub szuflada w coś uderzają i czy zostaje miejsce na przejście.",
+     "steps": [
+      "Ustaw meble przy ścianach, w zakładce **Pomiar**, w części **Meble w pomieszczeniu**.",
+      "Pod planem dotknij **Czy wszystko się otwiera?**. Przycisk pojawia się tylko wtedy, gdy są ustawione meble.",
+      "Przeczytaj listę: co się zderza, które przejścia są wąskie i czego nie da się otworzyć jednocześnie.",
+      "Dotknij **Pokaż na planie** przy wierszu, żeby zobaczyć na planie, o który mebel chodzi.",
+      "Zmień **Minimalne przejście (mm)**, jeśli chcesz inną granicę niż 900 mm.",
+      "Dotknij **Zobacz otwarte w 3D**, żeby zobaczyć pomieszczenie z otwartymi meblami."
+     ],
+     "tip": "Kontrola jest orientacyjna i nie blokuje pracy. Uchwyty, drzwi pokoju i sufit nie są sprawdzane: skontroluj je samodzielnie."
+    },
+    "es": {
+     "title": "Comprueba si se abre todo",
+     "use": "Antes de pedir el tablero: sabes si una puerta o un cajón choca con algo y si queda sitio para pasar.",
+     "steps": [
+      "Coloca los muebles en las paredes, en **Medición**, bajo **Muebles en la habitación**.",
+      "Debajo del plano, toca **¿Se abre todo?**. El botón solo aparece cuando hay muebles colocados.",
+      "Lee la lista: qué choca, qué pasos son estrechos y qué no se abre a la vez.",
+      "Toca **Mostrar en el plano** junto a una línea para ver en el plano de qué mueble se trata.",
+      "Cambia **Paso mínimo (mm)** si quieres un límite distinto de 900 mm.",
+      "Toca **Ver abierto en 3D** para ver la habitación con todo abierto."
+     ],
+     "tip": "La comprobación es orientativa y no bloquea tu trabajo. Los tiradores, la puerta de la habitación y el techo no se comprueban: míralos tú."
+    }
+   }
+  },
+  {
+   "id": "htWorktop",
+   "els": [],
+   "t": {
+    "ro": {
+     "title": "Pune blatul peste corpuri",
+     "use": "Când ai corpurile de bază așezate pe perete. Aplicația face blatul la lungimea lor și îl trece în lista de piese.",
+     "steps": [
+      "În **Releveu**, așază corpurile joase la **Mobilierul în cameră**.",
+      "Mergi la **Blat** și apasă **Adaugă blat**.",
+      "La **Corpuri sub blat**, lasă aprinse numai corpurile care intră sub acest blat.",
+      "Apasă **Alege materialul**. Grosimea blatului vine din materialul ales.",
+      "Scrie cât iese în față și la capete. Pentru chiuvetă sau plită, adaugă decupajul la **Decupaje (chiuvetă, plită)**.",
+      "Apasă **Calculează blatul**. Blatul apare în plan, în 3D și la **Piese**."
+     ],
+     "tip": "Dacă muți sau schimbi un corp, blatul nu se reface singur: apasă **Recalculează blatul**. Decupajul se face după șablonul chiuvetei sau al plitei cumpărate."
+    },
+    "en": {
+     "title": "Put a worktop over the units",
+     "use": "For when the base units are placed on the wall. The app makes the worktop to their length and adds it to the parts list.",
+     "steps": [
+      "In **Survey**, place the low units under **Furniture in the room**.",
+      "Go to **Worktop** and tap **Add worktop**.",
+      "Under **Units under the worktop**, keep on only the units that go under this worktop.",
+      "Tap **Choose the material**. The worktop thickness comes from the chosen material.",
+      "Enter how far it sticks out at the front and at the ends. For a sink or a hob, add the cut-out under **Cut-outs (sink, hob)**.",
+      "Tap **Calculate worktop**. The worktop appears on the plan, in 3D and under **Parts**."
+     ],
+     "tip": "If you move or change a unit, the worktop does not update itself: tap **Recalculate worktop**. Make the cut-out from the template of the sink or hob you bought."
+    },
+    "it": {
+     "title": "Metti il top sopra i corpi",
+     "use": "Quando hai le basi posizionate sulla parete. L'app fa il top alla loro lunghezza e lo aggiunge all'elenco dei pezzi.",
+     "steps": [
+      "In **Rilievo** posiziona i corpi bassi sotto **Mobili nella stanza**.",
+      "Vai a **Top** e tocca **Aggiungi top**.",
+      "In **Corpi sotto il top** lascia accesi solo i corpi che vanno sotto questo top.",
+      "Tocca **Scegli il materiale**. Lo spessore del top viene dal materiale scelto.",
+      "Scrivi quanto sporge davanti e ai capi. Per lavello o piano cottura aggiungi il taglio in **Tagli (lavello, piano cottura)**.",
+      "Tocca **Calcola top**. Il top compare in pianta, in 3D e in **Pezzi**."
+     ],
+     "tip": "Se sposti o cambi un corpo, il top non si aggiorna da solo: tocca **Ricalcola top**. Il taglio si fa con la dima del lavello o del piano cottura acquistato."
+    },
+    "fr": {
+     "title": "Poser un plan de travail sur les caissons",
+     "use": "Quand les meubles bas sont placés contre le mur. L'application fait le plan à leur longueur et l'ajoute à la liste des pièces.",
+     "steps": [
+      "Dans **Relevé**, placez les caissons bas sous **Meubles dans la pièce**.",
+      "Allez à **Plan de travail** et touchez **Ajouter un plan**.",
+      "Dans **Caissons sous le plan**, ne laissez actifs que les caissons qui vont sous ce plan.",
+      "Touchez **Choisir le matériau**. L'épaisseur du plan vient du matériau choisi.",
+      "Saisissez le débord devant et aux bouts. Pour un évier ou une plaque, ajoutez la découpe dans **Découpes (évier, plaque)**.",
+      "Touchez **Calculer le plan**. Le plan de travail apparaît sur le plan de la pièce, en 3D et dans **Pièces**."
+     ],
+     "tip": "Si vous déplacez ou modifiez un caisson, le plan ne se met pas à jour tout seul : touchez **Recalculer le plan**. Faites la découpe d'après le gabarit de l'évier ou de la plaque achetés."
+    },
+    "de": {
+     "title": "Eine Arbeitsplatte auf die Möbel legen",
+     "use": "Wenn die Unterschränke an der Wand stehen. Die App macht die Arbeitsplatte in deren Länge und nimmt sie in die Teileliste auf.",
+     "steps": [
+      "Stellen Sie in **Aufmaß** die niedrigen Möbel unter **Möbel im Raum** auf.",
+      "Gehen Sie zu **Arbeitsplatte** und tippen Sie auf **Arbeitsplatte hinzufügen**.",
+      "Lassen Sie unter **Möbel unter der Arbeitsplatte** nur die Möbel aktiv, die unter diese Platte kommen.",
+      "Tippen Sie auf **Material wählen**. Die Plattenstärke kommt vom gewählten Material.",
+      "Tragen Sie den Überstand vorn und an den Enden ein. Für Spüle oder Kochfeld fügen Sie den Ausschnitt unter **Ausschnitte (Spüle, Kochfeld)** hinzu.",
+      "Tippen Sie auf **Arbeitsplatte berechnen**. Die Arbeitsplatte erscheint im Plan, in 3D und unter **Teile**."
+     ],
+     "tip": "Wenn Sie ein Möbel verschieben oder ändern, passt sich die Platte nicht von selbst an: Tippen Sie auf **Arbeitsplatte neu berechnen**. Den Ausschnitt fertigen Sie nach der Schablone der gekauften Spüle oder des Kochfelds."
+    },
+    "pl": {
+     "title": "Połóż blat na szafkach",
+     "use": "Gdy szafki dolne stoją już przy ścianie. Aplikacja robi blat na ich długość i dopisuje go do listy formatek.",
+     "steps": [
+      "W zakładce **Pomiar** ustaw niskie szafki w części **Meble w pomieszczeniu**.",
+      "Przejdź do części **Blat** i dotknij **Dodaj blat**.",
+      "W polu **Meble pod blatem** zostaw włączone tylko szafki, które idą pod ten blat.",
+      "Dotknij **Wybierz materiał**. Grubość blatu pochodzi z wybranego materiału.",
+      "Wpisz, ile blat wystaje z przodu i na końcach. Dla zlewu lub płyty dodaj wycięcie w polu **Wycięcia (zlew, płyta)**.",
+      "Dotknij **Oblicz blat**. Blat pojawi się na planie, w 3D i w zakładce **Części**."
+     ],
+     "tip": "Jeśli przesuniesz lub zmienisz szafkę, blat nie przeliczy się sam: dotknij **Przelicz blat ponownie**. Wycięcie zrób według szablonu kupionego zlewu lub płyty."
+    },
+    "es": {
+     "title": "Pon la encimera sobre los muebles",
+     "use": "Cuando ya tienes los muebles bajos colocados en la pared. La aplicación hace la encimera a su longitud y la añade a la lista de piezas.",
+     "steps": [
+      "En **Medición**, coloca los muebles bajos en **Muebles en la habitación**.",
+      "Ve a **Encimera** y toca **Añadir encimera**.",
+      "En **Muebles bajo la encimera**, deja activos solo los muebles que van bajo esta encimera.",
+      "Toca **Elige el material**. El grosor de la encimera sale del material elegido.",
+      "Escribe cuánto sobresale por delante y en los extremos. Para fregadero o placa, añade el recorte en **Recortes (fregadero, placa)**.",
+      "Toca **Calcular encimera**. La encimera aparece en el plano, en 3D y en **Piezas**."
+     ],
+     "tip": "Si mueves o cambias un mueble, la encimera no se actualiza sola: toca **Recalcular encimera**. El recorte se hace con la plantilla del fregadero o la placa que hayas comprado."
+    }
+   }
+  },
+  {
+   "id": "htKitchen",
+   "els": [],
+   "t": {
+    "ro": {
+     "title": "Proiectează o bucătărie întreagă",
+     "use": "Când faci mai multe corpuri pe rând, cu aparate și blat. Alegi modulele unul lângă altul, iar aplicația le face pe toate odată.",
+     "steps": [
+      "Deschide **Proiectează** și alege **Bucătărie** sus.",
+      "Pereții măsurați la releveu sunt deja acolo. Dacă nu ai pereți, alege **Dreaptă**, **În L** sau **În U**, scrie lungimile și apasă **Creează pereții**.",
+      "La fiecare perete apasă **+ Adaugă modul** și alege din catalog.",
+      "Atinge un modul în desen ca să-i schimbi lățimea, aparatul sau ce vine deasupra lui.",
+      "Apasă **Completează peretele**: modulele cu lățime liberă se întind cât a rămas.",
+      "Alege materialul la **Material blat**, uită-te la **Verificări**, apoi apasă **Calculează bucătăria**."
+     ],
+     "tip": "Nișele aparatelor au cote generice, nu ale unui producător. Verifică-le pe fișa aparatului cumpărat înainte să tai."
+    },
+    "en": {
+     "title": "Design a whole kitchen",
+     "use": "For several units in a row, with appliances and a worktop. You pick the units side by side and the app makes them all at once.",
+     "steps": [
+      "Open **Design** and choose **Kitchen** at the top.",
+      "The walls from your survey are already there. With no walls, choose **Straight**, **L-shaped** or **U-shaped**, enter the lengths and tap **Create the walls**.",
+      "On each wall tap **+ Add unit** and choose from the catalog.",
+      "Tap a unit in the drawing to change its width, its appliance or what goes above it.",
+      "Tap **Fill the wall**: the units with a free width stretch to take up what is left.",
+      "Choose the material under **Worktop material**, look at **Checks**, then tap **Calculate the kitchen**."
+     ],
+     "tip": "The appliance niches have generic sizes, not those of a manufacturer. Check them against the data sheet of the appliance you bought before cutting."
+    },
+    "it": {
+     "title": "Progetta una cucina intera",
+     "use": "Quando fai più corpi in fila, con elettrodomestici e top. Scegli i moduli uno accanto all'altro e l'app li fa tutti insieme.",
+     "steps": [
+      "Apri **Progetta** e scegli **Cucina** in alto.",
+      "Le pareti del rilievo ci sono già. Se non hai pareti, scegli **Lineare**, **Ad L** o **Ad U**, scrivi le lunghezze e tocca **Crea le pareti**.",
+      "Su ogni parete tocca **+ Aggiungi modulo** e scegli dal catalogo.",
+      "Tocca un modulo nel disegno per cambiare la larghezza, l'elettrodomestico o quello che va sopra.",
+      "Tocca **Completa la parete**: i moduli a larghezza libera si allargano fino a riempire lo spazio rimasto.",
+      "Scegli il materiale in **Materiale top**, guarda **Controlli**, poi tocca **Calcola la cucina**."
+     ],
+     "tip": "Le nicchie degli elettrodomestici hanno quote generiche, non di un produttore. Controllale sulla scheda dell'apparecchio acquistato prima di tagliare."
+    },
+    "fr": {
+     "title": "Concevoir une cuisine entière",
+     "use": "Quand vous faites plusieurs meubles en ligne, avec appareils et plan de travail. Vous choisissez les meubles côte à côte et l'application les fait tous en une fois.",
+     "steps": [
+      "Ouvrez **Concevoir** et choisissez **Cuisine** en haut.",
+      "Les murs du relevé y sont déjà. Sans murs, choisissez **Linéaire**, **En L** ou **En U**, saisissez les longueurs et touchez **Créer les murs**.",
+      "Sur chaque mur, touchez **+ Ajouter un meuble** et choisissez dans le catalogue.",
+      "Touchez un meuble dans le dessin pour changer sa largeur, son appareil ou ce qui va au-dessus.",
+      "Touchez **Remplir le mur** : les meubles à largeur libre s'étirent pour occuper la place restante.",
+      "Choisissez le matériau dans **Matériau du plan**, regardez **Contrôles**, puis touchez **Calculer la cuisine**."
+     ],
+     "tip": "Les niches des appareils ont des cotes génériques, pas celles d'un fabricant. Vérifiez-les sur la fiche de l'appareil acheté avant de couper."
+    },
+    "de": {
+     "title": "Eine ganze Küche planen",
+     "use": "Wenn Sie mehrere Schränke in einer Zeile bauen, mit Geräten und Arbeitsplatte. Sie wählen die Schränke nebeneinander, und die App macht alle auf einmal.",
+     "steps": [
+      "Öffnen Sie **Entwerfen** und wählen Sie oben **Küche**.",
+      "Die Wände aus dem Aufmaß sind schon da. Ohne Wände wählen Sie **Einzeilig**, **L-Form** oder **U-Form**, tragen die Längen ein und tippen auf **Wände anlegen**.",
+      "Tippen Sie an jeder Wand auf **+ Schrank hinzufügen** und wählen Sie aus dem Katalog.",
+      "Tippen Sie in der Zeichnung auf einen Schrank, um Breite, Gerät oder das Element darüber zu ändern.",
+      "Tippen Sie auf **Wand auffüllen**: Schränke mit freier Breite füllen den restlichen Platz.",
+      "Wählen Sie das Material unter **Material Arbeitsplatte**, sehen Sie sich **Prüfungen** an und tippen Sie dann auf **Küche berechnen**."
+     ],
+     "tip": "Die Gerätenischen haben allgemeine Maße, nicht die eines Herstellers. Prüfen Sie sie vor dem Zuschnitt am Datenblatt des gekauften Geräts."
+    },
+    "pl": {
+     "title": "Zaprojektuj całą kuchnię",
+     "use": "Gdy robisz kilka szafek w rzędzie, z urządzeniami i blatem. Wybierasz szafki jedna obok drugiej, a aplikacja robi je wszystkie naraz.",
+     "steps": [
+      "Otwórz **Projektuj** i u góry wybierz **Kuchnia**.",
+      "Ściany z pomiaru już tam są. Jeśli nie masz ścian, wybierz **Prosta**, **Litera L** lub **Litera U**, wpisz długości i dotknij **Utwórz ściany**.",
+      "Przy każdej ścianie dotknij **+ Dodaj szafkę** i wybierz z katalogu.",
+      "Dotknij szafki na rysunku, żeby zmienić jej szerokość, urządzenie albo to, co jest nad nią.",
+      "Dotknij **Wypełnij ścianę**: szafki o dowolnej szerokości rozciągną się na pozostałe miejsce.",
+      "Wybierz materiał w polu **Materiał blatu**, sprawdź część **Kontrole**, a potem dotknij **Przelicz kuchnię**."
+     ],
+     "tip": "Wnęki na urządzenia mają ogólne wymiary, a nie wymiary producenta. Przed cięciem sprawdź je w karcie kupionego urządzenia."
+    },
+    "es": {
+     "title": "Diseña una cocina entera",
+     "use": "Cuando haces varios muebles en fila, con electrodomésticos y encimera. Eliges los muebles uno al lado del otro y la aplicación los hace todos de una vez.",
+     "steps": [
+      "Abre **Diseñar** y elige **Cocina** arriba.",
+      "Las paredes de la medición ya están ahí. Si no tienes paredes, elige **Lineal**, **En L** o **En U**, escribe las longitudes y toca **Crear las paredes**.",
+      "En cada pared toca **+ Añadir mueble** y elige del catálogo.",
+      "Toca un mueble en el dibujo para cambiar su ancho, su electrodoméstico o lo que va encima.",
+      "Toca **Rellenar la pared**: los muebles de ancho libre se estiran para ocupar lo que queda.",
+      "Elige el material en **Material de encimera**, mira **Comprobaciones** y toca **Calcular la cocina**."
+     ],
+     "tip": "Los nichos de los electrodomésticos tienen medidas genéricas, no las de un fabricante. Compruébalas en la ficha del aparato comprado antes de cortar."
+    }
+   }
+  }
+ ]
+}

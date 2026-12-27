@@ -1,0 +1,913 @@
+{
+ "items": [
+  {
+   "id": "btnDraw",
+   "els": [
+    "btnDraw"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Desenul tehnic 2D al unui corp",
+     "use": "Când vrei corpul pe o foaie A4: vederea din față, vederea laterală cu cote și vederea explodată.",
+     "steps": [
+      "Deschide **Proiectează** și alege corpul.",
+      "Derulează sub **Generează lista** și apasă **Desen tehnic 2D**.",
+      "În fereastra de tipărire, alege imprimanta sau salvarea ca PDF."
+     ],
+     "tip": "Desenul arată numai corpul deschis acum în **Proiectează**. Verifică toate cotele înainte de producție. În versiunea gratuită, un singur document tipărit pe dispozitiv iese ca probă, cu filigran; apoi e nevoie de Pro."
+    },
+    "en": {
+     "title": "2D technical drawing of a unit",
+     "use": "For having the unit on an A4 sheet: front view, side view with dimensions, and the exploded view.",
+     "steps": [
+      "Open **Design** and choose the unit.",
+      "Scroll below **Generate cut list** and tap **2D technical drawing**.",
+      "In the print window, choose your printer or save as PDF."
+     ],
+     "tip": "The drawing shows only the unit currently open in **Design**. Check all dimensions before production. In the free version you can print one sample document per device, with a watermark; after that you need Pro."
+    },
+    "it": {
+     "title": "Disegno tecnico 2D di un mobile",
+     "use": "Quando vuoi il mobile su un foglio A4: vista frontale, vista laterale con le quote e vista esplosa.",
+     "steps": [
+      "Apri **Progetta** e scegli il mobile.",
+      "Scorri sotto **Genera distinta** e tocca **Disegno tecnico 2D**.",
+      "Nella finestra di stampa scegli la stampante o il salvataggio in PDF."
+     ],
+     "tip": "Il disegno mostra solo il mobile aperto ora in **Progetta**. Controlla tutte le quote prima della produzione. Nella versione gratuita puoi stampare un solo documento di prova per dispositivo, con filigrana; poi serve Pro."
+    },
+    "fr": {
+     "title": "Dessin technique 2D d’un meuble",
+     "use": "Pour avoir le meuble sur une feuille A4 : vue de face, vue de côté avec les cotes et vue éclatée.",
+     "steps": [
+      "Ouvrez **Concevoir** et choisissez le meuble.",
+      "Faites défiler sous **Générer la liste** et touchez **Dessin technique 2D**.",
+      "Dans la fenêtre d’impression, choisissez l’imprimante ou l’enregistrement en PDF."
+     ],
+     "tip": "Le dessin ne montre que le meuble ouvert dans **Concevoir**. Vérifiez toutes les cotes avant la production. Dans la version gratuite, vous pouvez imprimer un seul document d’essai par appareil, avec filigrane ; ensuite il faut Pro."
+    },
+    "de": {
+     "title": "Technische 2D-Zeichnung eines Möbels",
+     "use": "Wenn Sie das Möbel auf einem A4-Blatt brauchen: Vorderansicht, Seitenansicht mit Maßen und Explosionsansicht.",
+     "steps": [
+      "Öffnen Sie **Entwerfen** und wählen Sie das Möbel.",
+      "Scrollen Sie bis unter **Zuschnittliste erzeugen** und tippen Sie auf **Technische 2D-Zeichnung**.",
+      "Wählen Sie im Druckfenster den Drucker oder das Speichern als PDF."
+     ],
+     "tip": "Die Zeichnung zeigt nur das Möbel, das gerade in **Entwerfen** geöffnet ist. Prüfen Sie vor der Fertigung alle Maße. In der kostenlosen Version können Sie pro Gerät ein Probedokument mit Wasserzeichen drucken; danach brauchen Sie Pro."
+    },
+    "pl": {
+     "title": "Rysunek techniczny 2D mebla",
+     "use": "Gdy chcesz mieć mebel na kartce A4: widok z przodu, widok z boku z wymiarami i widok rozstrzelony.",
+     "steps": [
+      "Otwórz **Projektuj** i wybierz mebel.",
+      "Przewiń poniżej **Generuj listę formatek** i dotknij **Rysunek techniczny 2D**.",
+      "W oknie drukowania wybierz drukarkę albo zapis do PDF."
+     ],
+     "tip": "Rysunek pokazuje tylko mebel otwarty teraz w **Projektuj**. Przed produkcją sprawdź wszystkie wymiary. W wersji bezpłatnej wydrukujesz na urządzeniu jeden dokument próbny, ze znakiem wodnym; potem potrzebujesz Pro."
+    },
+    "es": {
+     "title": "Plano técnico 2D de un mueble",
+     "use": "Cuando quieres el mueble en una hoja A4: vista frontal, vista lateral con medidas y vista explosionada.",
+     "steps": [
+      "Abre **Diseñar** y elige el mueble.",
+      "Baja por debajo de **Generar lista de despiece** y toca **Plano técnico 2D**.",
+      "En la ventana de impresión, elige la impresora o guarda como PDF."
+     ],
+     "tip": "El plano muestra solo el mueble abierto ahora en **Diseñar**. Comprueba todas las medidas antes de fabricar. En la versión gratuita puedes imprimir un solo documento de prueba por dispositivo, con marca de agua; después necesitas Pro."
+    }
+   }
+  },
+  {
+   "id": "btnElab",
+   "els": [
+    "btnElab"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Planșa A3: vedere, secțiune și plan",
+     "use": "Când ai nevoie de un desen de atelier al corpului, la scară, cu cote și cartuș, pe o singură foaie A3.",
+     "steps": [
+      "Deschide **Proiectează** și alege corpul.",
+      "Derulează sub **Generează lista** și apasă **Elaborat A3: prospecte și secțiuni**.",
+      "Tipărește la 100 %, pe hârtie A3 (420 × 297 mm), sau salvează ca PDF.",
+      "Citește planșa: vederea din față, secțiunea verticală și planul, cu lanțurile de cote și materialele în cartuș."
+     ],
+     "tip": "Iese o planșă pentru corpul deschis acum. Pentru tot proiectul deodată, folosește **Dosar tehnic A3**. În versiunea gratuită, un singur document tipărit pe dispozitiv iese ca probă, cu filigran; apoi e nevoie de Pro."
+    },
+    "en": {
+     "title": "A3 sheet: elevation, section and plan",
+     "use": "For a scaled workshop drawing of the unit, with dimensions and a title block, on a single A3 sheet.",
+     "steps": [
+      "Open **Design** and choose the unit.",
+      "Scroll below **Generate cut list** and tap **A3 drawings: elevations and sections**.",
+      "Print at 100% on A3 paper (420 × 297 mm), or save as PDF.",
+      "Read the sheet: front elevation, vertical section and plan, with dimension chains and the materials in the title block."
+     ],
+     "tip": "You get one sheet for the unit currently open. For the whole project at once, use the **A3 technical dossier**. In the free version you can print one sample document per device, with a watermark; after that you need Pro."
+    },
+    "it": {
+     "title": "Tavola A3: prospetto, sezione e pianta",
+     "use": "Quando ti serve un disegno di laboratorio in scala, con quote e cartiglio, su un solo foglio A3.",
+     "steps": [
+      "Apri **Progetta** e scegli il mobile.",
+      "Scorri sotto **Genera distinta** e tocca **Elaborato A3: prospetti e sezioni**.",
+      "Stampa al 100 % su carta A3 (420 × 297 mm) oppure salva in PDF.",
+      "Leggi la tavola: prospetto, sezione verticale e pianta, con le catene di quote e i materiali nel cartiglio."
+     ],
+     "tip": "Esce una tavola per il mobile aperto ora. Per tutto il progetto insieme usa **Dossier tecnico A3**. Nella versione gratuita puoi stampare un solo documento di prova per dispositivo, con filigrana; poi serve Pro."
+    },
+    "fr": {
+     "title": "Planche A3 : élévation, coupe et plan",
+     "use": "Pour un dessin d’atelier à l’échelle, avec cotes et cartouche, sur une seule feuille A3.",
+     "steps": [
+      "Ouvrez **Concevoir** et choisissez le meuble.",
+      "Faites défiler sous **Générer la liste** et touchez **Dossier A3 : élévations et coupes**.",
+      "Imprimez à 100 % sur papier A3 (420 × 297 mm), ou enregistrez en PDF.",
+      "Lisez la planche : élévation, coupe verticale et plan, avec les chaînes de cotes et les matériaux dans le cartouche."
+     ],
+     "tip": "Vous obtenez une planche pour le meuble ouvert. Pour tout le projet d’un coup, utilisez **Dossier technique A3**. Dans la version gratuite, vous pouvez imprimer un seul document d’essai par appareil, avec filigrane ; ensuite il faut Pro."
+    },
+    "de": {
+     "title": "A3-Blatt: Ansicht, Schnitt und Grundriss",
+     "use": "Für eine maßstäbliche Werkstattzeichnung mit Maßen und Schriftfeld auf einem einzigen A3-Blatt.",
+     "steps": [
+      "Öffnen Sie **Entwerfen** und wählen Sie das Möbel.",
+      "Scrollen Sie bis unter **Zuschnittliste erzeugen** und tippen Sie auf **A3-Zeichnung: Ansichten und Schnitte**.",
+      "Drucken Sie mit 100 % auf A3-Papier (420 × 297 mm) oder speichern Sie als PDF.",
+      "Lesen Sie das Blatt: Vorderansicht, senkrechter Schnitt und Grundriss mit Maßketten, die Materialien stehen im Schriftfeld."
+     ],
+     "tip": "Sie erhalten ein Blatt für das gerade geöffnete Möbel. Für das ganze Projekt auf einmal nutzen Sie **Technische Unterlagen A3**. In der kostenlosen Version können Sie pro Gerät ein Probedokument mit Wasserzeichen drucken; danach brauchen Sie Pro."
+    },
+    "pl": {
+     "title": "Arkusz A3: widok, przekrój i rzut",
+     "use": "Gdy potrzebujesz rysunku warsztatowego w skali, z wymiarami i tabelką, na jednym arkuszu A3.",
+     "steps": [
+      "Otwórz **Projektuj** i wybierz mebel.",
+      "Przewiń poniżej **Generuj listę formatek** i dotknij **Rysunek A3: widoki i przekroje**.",
+      "Drukuj w skali 100 % na papierze A3 (420 × 297 mm) albo zapisz jako PDF.",
+      "Czytaj arkusz: widok z przodu, przekrój pionowy i rzut, z łańcuchami wymiarów i materiałami w tabelce."
+     ],
+     "tip": "Powstaje jeden arkusz dla otwartego teraz mebla. Dla całego projektu naraz użyj **Dokumentacja techniczna A3**. W wersji bezpłatnej wydrukujesz na urządzeniu jeden dokument próbny, ze znakiem wodnym; potem potrzebujesz Pro."
+    },
+    "es": {
+     "title": "Lámina A3: alzado, sección y planta",
+     "use": "Cuando necesitas un plano de taller a escala, con medidas y cajetín, en una sola hoja A3.",
+     "steps": [
+      "Abre **Diseñar** y elige el mueble.",
+      "Baja por debajo de **Generar lista de despiece** y toca **Plano A3: alzados y secciones**.",
+      "Imprime al 100 % en papel A3 (420 × 297 mm) o guarda como PDF.",
+      "Lee la lámina: alzado, sección vertical y planta, con las cadenas de cotas y los materiales en el cajetín."
+     ],
+     "tip": "Sale una lámina del mueble abierto ahora. Para todo el proyecto a la vez, usa **Dossier técnico A3**. En la versión gratuita puedes imprimir un solo documento de prueba por dispositivo, con marca de agua; después necesitas Pro."
+    }
+   }
+  },
+  {
+   "id": "btnAsmA3",
+   "els": [
+    "btnAsmA3"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Fișa de montaj pe A3",
+     "use": "Pentru perete sau bancul de lucru: vederea explodată cu piese numerotate, lista de piese, feroneria și pașii, câte o foaie A3 de corp.",
+     "steps": [
+      "Apasă întâi **Generează lista** la fiecare corp, ca să intre în listă.",
+      "În **Proiectează**, sub **Generează lista**, apasă **Fișă de montaj A3**.",
+      "Tipărește la 100 %, pe hârtie A3 (420 × 297 mm), sau salvează ca PDF.",
+      "Caută numărul piesei pe desen, apoi în tabel, și urmează pașii în ordine."
+     ],
+     "tip": "Ies toate corpurile proiectului, nu numai cel deschis. Unele tipuri, de exemplu paturile, mesele și birourile, nu au încă planșe A3; aplicația le numește. Pentru ele folosește **Fișă de montaj**. În versiunea gratuită, un singur document tipărit pe dispozitiv iese ca probă, cu filigran; apoi e nevoie de Pro."
+    },
+    "en": {
+     "title": "Assembly sheet on A3",
+     "use": "For the wall or the bench: exploded view with numbered parts, parts list, hardware and steps, one A3 sheet per unit.",
+     "steps": [
+      "First tap **Generate cut list** for each unit, so it is in the list.",
+      "In **Design**, below **Generate cut list**, tap **A3 assembly sheet**.",
+      "Print at 100% on A3 paper (420 × 297 mm), or save as PDF.",
+      "Find the part number on the drawing, then in the table, and follow the steps in order."
+     ],
+     "tip": "All units in the project are printed, not just the open one. Some types, such as beds, tables and desks, have no A3 sheets yet; the app names them. Use the **Assembly sheet** for those. In the free version you can print one sample document per device, with a watermark; after that you need Pro."
+    },
+    "it": {
+     "title": "Foglio di montaggio in A3",
+     "use": "Per la parete o il banco: vista esplosa con pezzi numerati, elenco pezzi, ferramenta e passi, un foglio A3 per mobile.",
+     "steps": [
+      "Prima tocca **Genera distinta** per ogni mobile, così entra nella distinta.",
+      "In **Progetta**, sotto **Genera distinta**, tocca **Foglio di montaggio A3**.",
+      "Stampa al 100 % su carta A3 (420 × 297 mm) oppure salva in PDF.",
+      "Cerca il numero del pezzo sul disegno, poi nella tabella, e segui i passi in ordine."
+     ],
+     "tip": "Escono tutti i mobili del progetto, non solo quello aperto. Alcuni tipi, per esempio letti, tavoli e scrivanie, non hanno ancora tavole A3; l’app li nomina. Per quelli usa **Scheda montaggio**. Nella versione gratuita puoi stampare un solo documento di prova per dispositivo, con filigrana; poi serve Pro."
+    },
+    "fr": {
+     "title": "Fiche de montage en A3",
+     "use": "Pour le mur ou l’établi : vue éclatée avec pièces numérotées, liste des pièces, quincaillerie et étapes, une feuille A3 par meuble.",
+     "steps": [
+      "Touchez d’abord **Générer la liste** pour chaque meuble, afin qu’il soit dans la liste.",
+      "Dans **Concevoir**, sous **Générer la liste**, touchez **Fiche de montage A3**.",
+      "Imprimez à 100 % sur papier A3 (420 × 297 mm), ou enregistrez en PDF.",
+      "Repérez le numéro de la pièce sur le dessin, puis dans le tableau, et suivez les étapes dans l’ordre."
+     ],
+     "tip": "Tous les meubles du projet sortent, pas seulement celui qui est ouvert. Certains types, par exemple les lits, tables et bureaux, n’ont pas encore de planches A3 ; l’application les nomme. Pour eux, utilisez **Fiche de montage**. Dans la version gratuite, vous pouvez imprimer un seul document d’essai par appareil, avec filigrane ; ensuite il faut Pro."
+    },
+    "de": {
+     "title": "Montageblatt in A3",
+     "use": "Für die Wand oder die Werkbank: Explosionsansicht mit nummerierten Teilen, Teileliste, Beschläge und Schritte, ein A3-Blatt je Möbel.",
+     "steps": [
+      "Tippen Sie zuerst bei jedem Möbel auf **Zuschnittliste erzeugen**, damit es in der Liste steht.",
+      "Tippen Sie in **Entwerfen** unter **Zuschnittliste erzeugen** auf **Montageblatt A3**.",
+      "Drucken Sie mit 100 % auf A3-Papier (420 × 297 mm) oder speichern Sie als PDF.",
+      "Suchen Sie die Teilenummer in der Zeichnung, dann in der Tabelle, und folgen Sie den Schritten der Reihe nach."
+     ],
+     "tip": "Es werden alle Möbel des Projekts gedruckt, nicht nur das geöffnete. Einige Typen, zum Beispiel Betten, Tische und Schreibtische, haben noch keine A3-Blätter; die App nennt sie. Nutzen Sie dafür **Montageanleitung**. In der kostenlosen Version können Sie pro Gerät ein Probedokument mit Wasserzeichen drucken; danach brauchen Sie Pro."
+    },
+    "pl": {
+     "title": "Karta montażu w A3",
+     "use": "Na ścianę albo na stół warsztatowy: widok rozstrzelony z numerami elementów, lista elementów, okucia i kroki, jeden arkusz A3 na mebel.",
+     "steps": [
+      "Najpierw dotknij **Generuj listę formatek** przy każdym meblu, żeby trafił na listę.",
+      "W **Projektuj**, poniżej **Generuj listę formatek**, dotknij **Karta montażu A3**.",
+      "Drukuj w skali 100 % na papierze A3 (420 × 297 mm) albo zapisz jako PDF.",
+      "Znajdź numer elementu na rysunku, potem w tabeli, i wykonuj kroki po kolei."
+     ],
+     "tip": "Drukują się wszystkie meble projektu, nie tylko otwarty. Niektóre typy, na przykład łóżka, stoły i biurka, nie mają jeszcze arkuszy A3; aplikacja je wymienia. Dla nich użyj **Instrukcja montażu**. W wersji bezpłatnej wydrukujesz na urządzeniu jeden dokument próbny, ze znakiem wodnym; potem potrzebujesz Pro."
+    },
+    "es": {
+     "title": "Hoja de montaje en A3",
+     "use": "Para la pared o el banco de trabajo: vista explosionada con piezas numeradas, lista de piezas, herrajes y pasos, una hoja A3 por mueble.",
+     "steps": [
+      "Primero toca **Generar lista de despiece** en cada mueble, para que entre en la lista.",
+      "En **Diseñar**, debajo de **Generar lista de despiece**, toca **Hoja de montaje A3**.",
+      "Imprime al 100 % en papel A3 (420 × 297 mm) o guarda como PDF.",
+      "Busca el número de la pieza en el dibujo, luego en la tabla, y sigue los pasos en orden."
+     ],
+     "tip": "Salen todos los muebles del proyecto, no solo el abierto. Algunos tipos, por ejemplo camas, mesas y escritorios, aún no tienen láminas A3; la aplicación los nombra. Para ellos usa **Hoja de montaje**. En la versión gratuita puedes imprimir un solo documento de prueba por dispositivo, con marca de agua; después necesitas Pro."
+    }
+   }
+  },
+  {
+   "id": "btnPack",
+   "els": [
+    "btnPack"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Dosarul tehnic complet, pe A3",
+     "use": "Când predai proiectul altcuiva: toate foile într-o singură tipărire, cu copertă și cuprins.",
+     "steps": [
+      "Apasă întâi **Generează lista** la fiecare corp, ca să intre în listă.",
+      "În **Proiectează**, sub **Generează lista**, apasă **Dosar tehnic A3**.",
+      "Bifează foile dorite: **Coperta și cuprinsul**, **Prezentare pentru client**, **Raport tehnic**, desenele și montajul.",
+      "Bifează **Foaie de fabricație pentru fiecare piesă** numai dacă îți trebuie. Lângă ea scrie câte pagini adaugă.",
+      "Apasă **Tipărește** și alege hârtie A3 sau salvarea ca PDF."
+     ],
+     "tip": "Dosarul e în Pro. La proiecte mari, pregătirea foilor durează puțin. Corpurile fără planșe A3 sunt numite în foaie, nu lipsesc pe tăcute."
+    },
+    "en": {
+     "title": "The full technical dossier on A3",
+     "use": "For handing the project to someone else: all sheets in one print run, with a cover and contents.",
+     "steps": [
+      "First tap **Generate cut list** for each unit, so it is in the list.",
+      "In **Design**, below **Generate cut list**, tap **A3 technical dossier**.",
+      "Tick the sheets you want: **Cover and contents**, **Client presentation**, **Technical report**, drawings and assembly.",
+      "Tick **Fabrication sheet for every part** only if you need it. The number of pages it adds is shown next to it.",
+      "Tap **Print** and choose A3 paper or save as PDF."
+     ],
+     "tip": "The dossier is part of Pro. On large projects, preparing the sheets takes a moment. Units without A3 sheets are named on the screen, not silently left out."
+    },
+    "it": {
+     "title": "Il dossier tecnico completo in A3",
+     "use": "Quando passi il progetto a qualcun altro: tutti i fogli in una sola stampa, con copertina e indice.",
+     "steps": [
+      "Prima tocca **Genera distinta** per ogni mobile, così entra nella distinta.",
+      "In **Progetta**, sotto **Genera distinta**, tocca **Dossier tecnico A3**.",
+      "Spunta i fogli che vuoi: **Copertina e indice**, **Presentazione per il cliente**, **Relazione tecnica**, disegni e montaggio.",
+      "Spunta **Foglio di fabbricazione di ogni pezzo** solo se ti serve. Accanto c’è scritto quante pagine aggiunge.",
+      "Tocca **Stampa** e scegli carta A3 o il salvataggio in PDF."
+     ],
+     "tip": "Il dossier è in Pro. Con progetti grandi la preparazione dei fogli richiede un momento. I mobili senza tavole A3 vengono indicati per nome: l’app non li tralascia senza avvisarti."
+    },
+    "fr": {
+     "title": "Le dossier technique complet en A3",
+     "use": "Quand vous transmettez le projet à quelqu’un : toutes les feuilles en une seule impression, avec couverture et sommaire.",
+     "steps": [
+      "Touchez d’abord **Générer la liste** pour chaque meuble, afin qu’il soit dans la liste.",
+      "Dans **Concevoir**, sous **Générer la liste**, touchez **Dossier technique A3**.",
+      "Cochez les feuilles voulues : **Couverture et sommaire**, **Présentation client**, **Rapport technique**, dessins et montage.",
+      "Cochez **Fiche de fabrication de chaque pièce** seulement si nécessaire. Le nombre de pages ajoutées est indiqué à côté.",
+      "Touchez **Imprimer** et choisissez le papier A3 ou l’enregistrement en PDF."
+     ],
+     "tip": "Le dossier fait partie de Pro. Sur un grand projet, la préparation des feuilles prend un moment. Les meubles sans planche A3 sont indiqués par leur nom : l’application ne les omet pas sans vous prévenir."
+    },
+    "de": {
+     "title": "Die kompletten technischen Unterlagen in A3",
+     "use": "Wenn Sie das Projekt weitergeben: alle Blätter in einem Druck, mit Deckblatt und Inhalt.",
+     "steps": [
+      "Tippen Sie zuerst bei jedem Möbel auf **Zuschnittliste erzeugen**, damit es in der Liste steht.",
+      "Tippen Sie in **Entwerfen** unter **Zuschnittliste erzeugen** auf **Technische Unterlagen A3**.",
+      "Haken Sie die gewünschten Blätter an: **Deckblatt und Inhalt**, **Kundenpräsentation**, **Technischer Bericht**, Zeichnungen und Montage.",
+      "Haken Sie **Fertigungsblatt für jedes Teil** nur bei Bedarf an. Daneben steht, wie viele Seiten dazukommen.",
+      "Tippen Sie auf **Drucken** und wählen Sie A3-Papier oder das Speichern als PDF."
+     ],
+     "tip": "Die Unterlagen gehören zu Pro. Bei großen Projekten dauert die Vorbereitung einen Moment. Möbel ohne A3-Blätter werden genannt und fehlen nicht stillschweigend."
+    },
+    "pl": {
+     "title": "Pełna dokumentacja techniczna w A3",
+     "use": "Gdy przekazujesz projekt komuś innemu: wszystkie arkusze w jednym wydruku, z okładką i spisem.",
+     "steps": [
+      "Najpierw dotknij **Generuj listę formatek** przy każdym meblu, żeby trafił na listę.",
+      "W **Projektuj**, poniżej **Generuj listę formatek**, dotknij **Dokumentacja techniczna A3**.",
+      "Zaznacz potrzebne arkusze: **Okładka i spis**, **Prezentacja dla klienta**, **Raport techniczny**, rysunki i montaż.",
+      "Zaznacz **Karta wykonania każdego elementu** tylko wtedy, gdy tego potrzebujesz. Obok widać, ile stron przybędzie.",
+      "Dotknij **Drukuj** i wybierz papier A3 albo zapis do PDF."
+     ],
+     "tip": "Dokumentacja jest w Pro. Przy dużych projektach przygotowanie arkuszy chwilę trwa. Meble bez arkuszy A3 są wymienione z nazwy, a nie pomijane po cichu."
+    },
+    "es": {
+     "title": "El dossier técnico completo en A3",
+     "use": "Cuando pasas el proyecto a otra persona: todas las hojas en una sola impresión, con portada e índice.",
+     "steps": [
+      "Primero toca **Generar lista de despiece** en cada mueble, para que entre en la lista.",
+      "En **Diseñar**, debajo de **Generar lista de despiece**, toca **Dossier técnico A3**.",
+      "Marca las hojas que quieres: **Portada e índice**, **Presentación al cliente**, **Informe técnico**, planos y montaje.",
+      "Marca **Hoja de fabricación de cada pieza** solo si la necesitas. Al lado pone cuántas páginas añade.",
+      "Toca **Imprimir** y elige papel A3 o guardar como PDF."
+     ],
+     "tip": "El dossier es de Pro. En proyectos grandes, preparar las hojas tarda un momento. Los muebles sin láminas A3 aparecen con su nombre, no faltan sin avisar."
+    }
+   }
+  },
+  {
+   "id": "btnJig",
+   "els": [
+    "btnJig"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Șabloane de găurire pentru imprimanta 3D",
+     "use": "Ai o imprimantă 3D și vrei găuri la același pas de fiecare dată. Ebanist face fișierul STL al șablonului, cu loc pentru bucșe metalice.",
+     "steps": [
+      "În **Proiectează**, sub **Generează lista**, apasă **Șabloane STL**.",
+      "Alege **Tip de șablon**: rafturi, balama, mâner, rând liber sau colț de picior.",
+      "Verifică numărul de găuri, **Pas între găuri (mm)** și **Distanța de la muchie (mm)**.",
+      "Alege bucșa după burghiul tău. Dedesubt vezi gabaritul și ce bucșe comanzi.",
+      "Apasă **Descarcă STL** și deschide fișierul în programul imprimantei."
+     ],
+     "tip": "Funcția e în Pro. Printează în PETG, pune bucșe metalice și încearcă întâi pe un rest de placă, măsurând găurile."
+    },
+    "en": {
+     "title": "Drilling jigs for a 3D printer",
+     "use": "If you have a 3D printer and want holes at the same pitch every time. Ebanist makes the STL file of the jig, with seats for metal bushings.",
+     "steps": [
+      "In **Design**, below **Generate cut list**, tap **3D-print jigs**.",
+      "Choose the **Jig type**: shelf pins, hinge, handle, custom row or leg corner.",
+      "Check the number of holes, the **Hole pitch (mm)** and the **Distance from the edge (mm)**.",
+      "Pick the bushing to match your drill bit. Below you see the overall size and which bushings to order.",
+      "Tap **Download STL** and open the file in your printer software."
+     ],
+     "tip": "This function is part of Pro. Print in PETG, fit metal bushings and test on an offcut first, measuring the holes."
+    },
+    "it": {
+     "title": "Sagome di foratura per la stampante 3D",
+     "use": "Se hai una stampante 3D e vuoi i fori sempre allo stesso passo. Ebanist crea il file STL della sagoma, con le sedi per le boccole metalliche.",
+     "steps": [
+      "In **Progetta**, sotto **Genera distinta**, tocca **Sagome STL**.",
+      "Scegli **Tipo di sagoma**: ripiani, cerniera, maniglia, fila libera o angolo gamba.",
+      "Controlla il numero di fori, **Passo fra i fori (mm)** e **Distanza dal bordo (mm)**.",
+      "Scegli la boccola in base alla punta. Sotto vedi l’ingombro e quali boccole ordinare.",
+      "Tocca **Scarica STL** e apri il file nel programma della stampante."
+     ],
+     "tip": "La funzione è in Pro. Stampa in PETG, monta boccole metalliche e prova prima su uno scarto, misurando i fori."
+    },
+    "fr": {
+     "title": "Gabarits de perçage pour l’imprimante 3D",
+     "use": "Si vous avez une imprimante 3D et voulez des trous toujours au même pas. Ebanist crée le fichier STL du gabarit, avec les logements des bagues métalliques.",
+     "steps": [
+      "Dans **Concevoir**, sous **Générer la liste**, touchez **Gabarits STL**.",
+      "Choisissez **Type de gabarit** : taquets, charnière, poignée, rangée libre ou angle de pied.",
+      "Vérifiez le nombre de trous, **Pas entre les trous (mm)** et **Distance au bord (mm)**.",
+      "Choisissez la bague selon votre foret. Dessous, vous voyez l’encombrement et les bagues à commander.",
+      "Touchez **Télécharger le STL** et ouvrez le fichier dans le logiciel de l’imprimante."
+     ],
+     "tip": "Cette fonction fait partie de Pro. Imprimez en PETG, posez des bagues métalliques et essayez d’abord sur une chute en mesurant les trous."
+    },
+    "de": {
+     "title": "Bohrschablonen für den 3D-Drucker",
+     "use": "Wenn Sie einen 3D-Drucker haben und Bohrungen immer im gleichen Abstand brauchen. Ebanist erstellt die STL-Datei der Schablone mit Sitzen für Metallbuchsen.",
+     "steps": [
+      "Tippen Sie in **Entwerfen** unter **Zuschnittliste erzeugen** auf **3D-Druck-Schablonen**.",
+      "Wählen Sie den **Schablonentyp**: Bodenträger, Scharnier, Griff, freie Reihe oder Beinecke.",
+      "Prüfen Sie die Zahl der Bohrungen, **Lochabstand (mm)** und **Abstand vom Rand (mm)**.",
+      "Wählen Sie die Buchse passend zum Bohrer. Darunter stehen die Außenmaße und die zu bestellenden Buchsen.",
+      "Tippen Sie auf **STL herunterladen** und öffnen Sie die Datei in der Druckersoftware."
+     ],
+     "tip": "Diese Funktion gehört zu Pro. Drucken Sie in PETG, setzen Sie Metallbuchsen ein und testen Sie zuerst an einem Reststück; messen Sie die Bohrungen nach."
+    },
+    "pl": {
+     "title": "Szablony do wiercenia na drukarkę 3D",
+     "use": "Gdy masz drukarkę 3D i chcesz wiercić otwory zawsze w tym samym rozstawie. Ebanist tworzy plik STL szablonu z gniazdami na metalowe tuleje.",
+     "steps": [
+      "W **Projektuj**, poniżej **Generuj listę formatek**, dotknij **Szablony 3D**.",
+      "Wybierz **Rodzaj szablonu**: podpórki półek, zawias, uchwyt, dowolny rząd albo narożnik nogi.",
+      "Sprawdź liczbę otworów, **Rozstaw otworów (mm)** i **Odległość od krawędzi (mm)**.",
+      "Dobierz tuleję do wiertła. Poniżej widać gabaryt i jakie tuleje zamówić.",
+      "Dotknij **Pobierz STL** i otwórz plik w programie drukarki."
+     ],
+     "tip": "Ta funkcja jest w Pro. Drukuj z PETG, osadź metalowe tuleje i najpierw wypróbuj szablon na ścinku, mierząc otwory."
+    },
+    "es": {
+     "title": "Plantillas de taladrado para la impresora 3D",
+     "use": "Si tienes impresora 3D y quieres los agujeros siempre al mismo paso. Ebanist crea el archivo STL de la plantilla, con alojamientos para casquillos metálicos.",
+     "steps": [
+      "En **Diseñar**, debajo de **Generar lista de despiece**, toca **Plantillas 3D**.",
+      "Elige **Tipo de plantilla**: soportes de balda, bisagra, tirador, fila libre o esquina de pata.",
+      "Comprueba el número de agujeros, **Paso entre agujeros (mm)** y **Distancia al borde (mm)**.",
+      "Elige el casquillo según tu broca. Debajo ves el tamaño total y qué casquillos pedir.",
+      "Toca **Descargar STL** y abre el archivo en el programa de la impresora."
+     ],
+     "tip": "Esta función es de Pro. Imprime en PETG, pon casquillos metálicos y prueba antes en un retal, midiendo los agujeros."
+    }
+   }
+  },
+  {
+   "id": "btnSiteMode",
+   "els": [
+    "btnSiteMode"
+   ],
+   "pro": false,
+   "t": {
+    "ro": {
+     "title": "Modul Șantier: totul pe un ecran",
+     "use": "La client, cu mâinile ocupate. Ai pe un singur ecran, cu butoane mari, releveul, pozele, montajul și recepția.",
+     "steps": [
+      "Deschide **Proiecte**, alege proiectul și apasă **Șantier**.",
+      "**Releveu** deschide măsurătorile, iar **Poză** adaugă o poză la proiect.",
+      "În **Montaj**, atinge fiecare corp montat. Bara arată cât mai ai.",
+      "În **Recepție**, bifează verificările și scrie defectele găsite.",
+      "Clientul semnează cu degetul, apoi apasă **Semnează recepția**.",
+      "Apasă **Tipărește procesul-verbal** dacă vrei recepția pe hârtie sau ca PDF."
+     ],
+     "tip": "Merge și fără semnal. Dacă nu ai montat tot, poți semna oricum: recepția va spune că e parțială. Tipărirea procesului-verbal cere Pro, cu un document de probă gratuit."
+    },
+    "en": {
+     "title": "Site mode: everything on one screen",
+     "use": "At the client’s place, with your hands full. Survey, photos, fitting and handover are on one screen with large buttons.",
+     "steps": [
+      "Open **Projects**, choose the project and tap **Site**.",
+      "**Survey** opens the measurements, and **Photo** adds a photo to the project.",
+      "In **Fitting**, tap each unit you have fitted. The bar shows how much is left.",
+      "In **Handover**, tick the checks and write down any defects.",
+      "The client signs with a finger, then tap **Sign the handover**.",
+      "Tap **Print the handover record** if you want the handover on paper or as a PDF."
+     ],
+     "tip": "It works without a signal. If not everything is fitted, you can still sign: the handover will say it is partial. Printing the record needs Pro, with one free sample document."
+    },
+    "it": {
+     "title": "Modo cantiere: tutto in una schermata",
+     "use": "Dal cliente, con le mani occupate. Rilievo, foto, montaggio e consegna in una sola schermata con pulsanti grandi.",
+     "steps": [
+      "Apri **Progetti**, scegli il progetto e tocca **Cantiere**.",
+      "**Rilievo** apre le misure e **Foto** aggiunge una foto al progetto.",
+      "In **Montaggio** tocca ogni mobile montato. La barra mostra quanto manca.",
+      "In **Consegna** spunta i controlli e scrivi i difetti trovati.",
+      "Il cliente firma con il dito, poi tocca **Firma la consegna**.",
+      "Tocca **Stampa il verbale** se vuoi la consegna su carta o in PDF."
+     ],
+     "tip": "Funziona anche senza segnale. Se non hai montato tutto puoi firmare lo stesso: la consegna dirà che è parziale. Per stampare il verbale serve Pro, con un documento di prova gratuito."
+    },
+    "fr": {
+     "title": "Mode chantier : tout sur un écran",
+     "use": "Chez le client, les mains occupées. Relevé, photos, montage et réception tiennent sur un seul écran avec de grands boutons.",
+     "steps": [
+      "Ouvrez **Projets**, choisissez le projet et touchez **Chantier**.",
+      "**Relevé** ouvre les mesures et **Photo** ajoute une photo au projet.",
+      "Dans **Montage**, touchez chaque meuble monté. La barre montre ce qui reste.",
+      "Dans **Réception**, cochez les contrôles et notez les défauts.",
+      "Le client signe avec le doigt, puis touchez **Signer la réception**.",
+      "Touchez **Imprimer le procès-verbal** si vous voulez la réception sur papier ou en PDF."
+     ],
+     "tip": "Fonctionne sans réseau. Si tout n’est pas monté, vous pouvez signer quand même : la réception sera indiquée comme partielle. L’impression du procès-verbal demande Pro, avec un document d’essai gratuit."
+    },
+    "de": {
+     "title": "Baustellen-Modus: alles auf einem Bildschirm",
+     "use": "Beim Kunden, mit vollen Händen. Aufmaß, Fotos, Montage und Abnahme liegen auf einem Bildschirm mit großen Schaltflächen.",
+     "steps": [
+      "Öffnen Sie **Projekte**, wählen Sie das Projekt und tippen Sie auf **Baustelle**.",
+      "**Aufmaß** öffnet die Maße, **Foto** fügt dem Projekt ein Foto hinzu.",
+      "Tippen Sie unter **Montage** jedes montierte Möbel an. Der Balken zeigt, was noch fehlt.",
+      "Haken Sie unter **Abnahme** die Prüfungen ab und notieren Sie Mängel.",
+      "Der Kunde unterschreibt mit dem Finger, dann tippen Sie auf **Abnahme unterschreiben**.",
+      "Tippen Sie auf **Abnahmeprotokoll drucken**, wenn Sie die Abnahme auf Papier oder als PDF brauchen."
+     ],
+     "tip": "Funktioniert auch ohne Empfang. Ist noch nicht alles montiert, können Sie trotzdem unterschreiben lassen: Die Abnahme gilt dann als Teilabnahme. Zum Drucken des Protokolls brauchen Sie Pro, ein Probedokument ist kostenlos."
+    },
+    "pl": {
+     "title": "Tryb budowy: wszystko na jednym ekranie",
+     "use": "U klienta, z zajętymi rękami. Pomiar, zdjęcia, montaż i odbiór są na jednym ekranie z dużymi przyciskami.",
+     "steps": [
+      "Otwórz **Projekty**, wybierz projekt i dotknij **Budowa**.",
+      "**Pomiar** otwiera pomiary, a **Zdjęcie** dodaje zdjęcie do projektu.",
+      "W **Montaż** dotknij każdego zamontowanego mebla. Pasek pokazuje, ile zostało.",
+      "W **Odbiór** zaznacz kontrole i zapisz znalezione wady.",
+      "Klient podpisuje się palcem, a potem dotknij **Podpisz odbiór**.",
+      "Dotknij **Drukuj protokół**, jeśli chcesz mieć odbiór na papierze lub w PDF."
+     ],
+     "tip": "Działa też bez zasięgu. Jeśli nie wszystko jest zamontowane, i tak możesz zebrać podpis: odbiór będzie oznaczony jako częściowy. Druk protokołu wymaga Pro, z jednym bezpłatnym dokumentem próbnym."
+    },
+    "es": {
+     "title": "Modo obra: todo en una pantalla",
+     "use": "En casa del cliente, con las manos ocupadas. Medición, fotos, montaje y entrega en una sola pantalla con botones grandes.",
+     "steps": [
+      "Abre **Proyectos**, elige el proyecto y toca **Obra**.",
+      "**Medición** abre las medidas y **Foto** añade una foto al proyecto.",
+      "En **Montaje**, toca cada mueble montado. La barra muestra lo que falta.",
+      "En **Entrega**, marca los controles y escribe los defectos que encuentres.",
+      "El cliente firma con el dedo y luego tocas **Firmar la entrega**.",
+      "Toca **Imprimir el acta** si quieres la entrega en papel o en PDF."
+     ],
+     "tip": "Funciona sin cobertura. Si no está todo montado, puedes firmar igualmente: la entrega dirá que es parcial. Imprimir el acta requiere Pro, con un documento de prueba gratis."
+    }
+   }
+  },
+  {
+   "id": "btnMont",
+   "els": [
+    "btnMont"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Fișa de montaj, pas cu pas",
+     "use": "Pentru cine montează: imagini, piese numerotate, feronerie, scule și pașii fiecărui corp din proiect.",
+     "steps": [
+      "Deschide **Documente** și apoi grupul **Atelier și șantier**.",
+      "Apasă **Fișă de montaj**.",
+      "În fereastra de tipărire, alege imprimanta sau salvarea ca PDF.",
+      "La montaj, bifează piesele din tabel și urmează pașii în ordine.",
+      "La sfârșit, scrie cotele măsurate lângă cele din proiect."
+     ],
+     "tip": "Piesele poartă aceleași numere ca în vederea explodată a fișei. Verifică toate cotele și codurile înainte de producție. În versiunea gratuită, un singur document tipărit pe dispozitiv iese ca probă, cu filigran; apoi e nevoie de Pro."
+    },
+    "en": {
+     "title": "Assembly sheet, step by step",
+     "use": "For whoever does the fitting: pictures, numbered parts, hardware, tools and the steps for every unit in the project.",
+     "steps": [
+      "Open **Documents**, then the **Workshop and site** group.",
+      "Tap **Assembly sheet**.",
+      "In the print window, choose your printer or save as PDF.",
+      "While assembling, tick the parts in the table and follow the steps in order.",
+      "At the end, write the measured sizes next to the project ones."
+     ],
+     "tip": "The parts carry the same numbers as in the sheet’s exploded view. Check all dimensions and codes before production. In the free version you can print one sample document per device, with a watermark; after that you need Pro."
+    },
+    "it": {
+     "title": "Scheda di montaggio, passo per passo",
+     "use": "Per chi monta: immagini, pezzi numerati, ferramenta, attrezzi e i passi di ogni mobile del progetto.",
+     "steps": [
+      "Apri **Documenti** e poi il gruppo **Officina e cantiere**.",
+      "Tocca **Scheda montaggio**.",
+      "Nella finestra di stampa scegli la stampante o il salvataggio in PDF.",
+      "Durante il montaggio spunta i pezzi nella tabella e segui i passi in ordine.",
+      "Alla fine scrivi le misure rilevate accanto a quelle di progetto."
+     ],
+     "tip": "I pezzi hanno gli stessi numeri della vista esplosa della scheda. Controlla tutte le quote e i codici prima della produzione. Nella versione gratuita puoi stampare un solo documento di prova per dispositivo, con filigrana; poi serve Pro."
+    },
+    "fr": {
+     "title": "Fiche de montage, étape par étape",
+     "use": "Pour la personne qui monte : images, pièces numérotées, quincaillerie, outils et étapes de chaque meuble du projet.",
+     "steps": [
+      "Ouvrez **Documents**, puis le groupe **Atelier et chantier**.",
+      "Touchez **Fiche de montage**.",
+      "Dans la fenêtre d’impression, choisissez l’imprimante ou l’enregistrement en PDF.",
+      "Pendant le montage, cochez les pièces dans le tableau et suivez les étapes dans l’ordre.",
+      "À la fin, notez les cotes mesurées à côté de celles du projet."
+     ],
+     "tip": "Les pièces portent les mêmes numéros que sur la vue éclatée de la fiche. Vérifiez toutes les cotes et les références avant la production. Dans la version gratuite, vous pouvez imprimer un seul document d’essai par appareil, avec filigrane ; ensuite il faut Pro."
+    },
+    "de": {
+     "title": "Montageanleitung, Schritt für Schritt",
+     "use": "Für alle, die montieren: Bilder, nummerierte Teile, Beschläge, Werkzeug und die Schritte für jedes Möbel im Projekt.",
+     "steps": [
+      "Öffnen Sie **Dokumente** und dann die Gruppe **Werkstatt und Baustelle**.",
+      "Tippen Sie auf **Montageanleitung**.",
+      "Wählen Sie im Druckfenster den Drucker oder das Speichern als PDF.",
+      "Haken Sie beim Montieren die Teile in der Tabelle ab und folgen Sie den Schritten der Reihe nach.",
+      "Tragen Sie am Ende die gemessenen Maße neben den Projektmaßen ein."
+     ],
+     "tip": "Die Teile tragen dieselben Nummern wie in der Explosionsansicht der Anleitung. Prüfen Sie vor der Fertigung alle Maße und Artikelnummern. In der kostenlosen Version können Sie pro Gerät ein Probedokument mit Wasserzeichen drucken; danach brauchen Sie Pro."
+    },
+    "pl": {
+     "title": "Instrukcja montażu krok po kroku",
+     "use": "Dla osoby, która montuje: obrazy, numerowane elementy, okucia, narzędzia i kroki dla każdego mebla w projekcie.",
+     "steps": [
+      "Otwórz **Dokumenty**, a potem grupę **Warsztat i budowa**.",
+      "Dotknij **Instrukcja montażu**.",
+      "W oknie drukowania wybierz drukarkę albo zapis do PDF.",
+      "Podczas montażu zaznaczaj elementy w tabeli i wykonuj kroki po kolei.",
+      "Na końcu wpisz zmierzone wymiary obok projektowych."
+     ],
+     "tip": "Elementy mają te same numery co na widoku rozstrzelonym w instrukcji. Przed produkcją sprawdź wszystkie wymiary i kody. W wersji bezpłatnej wydrukujesz na urządzeniu jeden dokument próbny, ze znakiem wodnym; potem potrzebujesz Pro."
+    },
+    "es": {
+     "title": "Hoja de montaje, paso a paso",
+     "use": "Para quien monta: imágenes, piezas numeradas, herrajes, herramientas y los pasos de cada mueble del proyecto.",
+     "steps": [
+      "Abre **Documentos** y luego el grupo **Taller y obra**.",
+      "Toca **Hoja de montaje**.",
+      "En la ventana de impresión, elige la impresora o guarda como PDF.",
+      "Durante el montaje, marca las piezas en la tabla y sigue los pasos en orden.",
+      "Al final, escribe las medidas tomadas al lado de las del proyecto."
+     ],
+     "tip": "Las piezas llevan los mismos números que en la vista explosionada de la hoja. Comprueba todas las medidas y códigos antes de fabricar. En la versión gratuita puedes imprimir un solo documento de prueba por dispositivo, con marca de agua; después necesitas Pro."
+    }
+   }
+  },
+  {
+   "id": "btnHandover",
+   "els": [
+    "btnHandover"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Proces-verbal de recepție pe hârtie",
+     "use": "La sfârșitul lucrării, când vrei semnătura pe hârtie. Primești o foaie cu șapte verificări, loc pentru rezerve și cele două semnături.",
+     "steps": [
+      "Deschide **Documente** și apoi grupul **Atelier și șantier**.",
+      "Apasă **Proces-verbal de recepție**.",
+      "În fereastra de tipărire, alege imprimanta sau salvarea ca PDF.",
+      "La fața locului, bifați verificările împreună cu clientul și scrieți ce rămâne de remediat, cu termen.",
+      "Semnați amândoi și păstrați fiecare câte un exemplar."
+     ],
+     "tip": "Preferi semnătura pe telefon? Folosește **Recepție** din modul **Șantier**. Foaia nu înlocuiește contractul sau garanția. În versiunea gratuită, un singur document tipărit pe dispozitiv iese ca probă, cu filigran; apoi e nevoie de Pro."
+    },
+    "en": {
+     "title": "Handover report on paper",
+     "use": "For the end of the job, when you want a signature on paper. You get a sheet with seven checks, space for reservations and both signatures.",
+     "steps": [
+      "Open **Documents**, then the **Workshop and site** group.",
+      "Tap **Handover report**.",
+      "In the print window, choose your printer or save as PDF.",
+      "On site, tick the checks with the client and write down what still has to be fixed, with a deadline.",
+      "Both of you sign, and each keeps a copy."
+     ],
+     "tip": "Prefer a signature on the phone? Use **Handover** in **Site** mode. The sheet does not replace the contract or the warranty. In the free version you can print one sample document per device, with a watermark; after that you need Pro."
+    },
+    "it": {
+     "title": "Verbale di consegna su carta",
+     "use": "A fine lavoro, quando vuoi la firma su carta. Ottieni un foglio con sette controlli, spazio per le riserve e le due firme.",
+     "steps": [
+      "Apri **Documenti** e poi il gruppo **Officina e cantiere**.",
+      "Tocca **Verbale di consegna**.",
+      "Nella finestra di stampa scegli la stampante o il salvataggio in PDF.",
+      "Sul posto spuntate i controlli insieme al cliente e scrivete cosa resta da sistemare, con la scadenza.",
+      "Firmate entrambi e tenete una copia ciascuno."
+     ],
+     "tip": "Preferisci la firma sul telefono? Usa **Consegna** nel modo **Cantiere**. Il foglio non sostituisce il contratto né la garanzia. Nella versione gratuita puoi stampare un solo documento di prova per dispositivo, con filigrana; poi serve Pro."
+    },
+    "fr": {
+     "title": "Procès-verbal de réception sur papier",
+     "use": "En fin de chantier, quand vous voulez une signature sur papier. Vous obtenez une feuille avec sept contrôles, la place pour les réserves et les deux signatures.",
+     "steps": [
+      "Ouvrez **Documents**, puis le groupe **Atelier et chantier**.",
+      "Touchez **Procès-verbal de réception**.",
+      "Dans la fenêtre d’impression, choisissez l’imprimante ou l’enregistrement en PDF.",
+      "Sur place, cochez les contrôles avec le client et notez ce qui reste à reprendre, avec un délai.",
+      "Signez tous les deux et gardez chacun un exemplaire."
+     ],
+     "tip": "Vous préférez la signature sur le téléphone ? Utilisez **Réception** dans le mode **Chantier**. La feuille ne remplace ni le contrat ni la garantie. Dans la version gratuite, vous pouvez imprimer un seul document d’essai par appareil, avec filigrane ; ensuite il faut Pro."
+    },
+    "de": {
+     "title": "Abnahmeprotokoll auf Papier",
+     "use": "Am Ende des Auftrags, wenn Sie die Unterschrift auf Papier möchten. Sie erhalten ein Blatt mit sieben Prüfungen, Platz für Vorbehalte und beiden Unterschriften.",
+     "steps": [
+      "Öffnen Sie **Dokumente** und dann die Gruppe **Werkstatt und Baustelle**.",
+      "Tippen Sie auf **Abnahmeprotokoll**.",
+      "Wählen Sie im Druckfenster den Drucker oder das Speichern als PDF.",
+      "Haken Sie vor Ort die Prüfungen mit dem Kunden ab und notieren Sie offene Nacharbeiten mit Termin.",
+      "Beide unterschreiben, und jeder behält ein Exemplar."
+     ],
+     "tip": "Lieber auf dem Telefon unterschreiben? Nutzen Sie **Abnahme** im Modus **Baustelle**. Das Blatt ersetzt weder den Vertrag noch die Garantie. In der kostenlosen Version können Sie pro Gerät ein Probedokument mit Wasserzeichen drucken; danach brauchen Sie Pro."
+    },
+    "pl": {
+     "title": "Protokół odbioru na papierze",
+     "use": "Na koniec zlecenia, gdy chcesz mieć podpis na papierze. Dostajesz kartę z siedmioma kontrolami, miejscem na zastrzeżenia i oba podpisy.",
+     "steps": [
+      "Otwórz **Dokumenty**, a potem grupę **Warsztat i budowa**.",
+      "Dotknij **Protokół odbioru**.",
+      "W oknie drukowania wybierz drukarkę albo zapis do PDF.",
+      "Na miejscu zaznaczcie kontrole razem z klientem i zapiszcie, co trzeba poprawić, z terminem.",
+      "Podpisują się obie strony i każda zachowuje swój egzemplarz."
+     ],
+     "tip": "Wolisz podpis na telefonie? Użyj **Odbiór** w trybie **Budowa**. Karta nie zastępuje umowy ani gwarancji. W wersji bezpłatnej wydrukujesz na urządzeniu jeden dokument próbny, ze znakiem wodnym; potem potrzebujesz Pro."
+    },
+    "es": {
+     "title": "Acta de entrega en papel",
+     "use": "Al final del trabajo, cuando quieres la firma en papel. Obtienes una hoja con siete controles, sitio para las reservas y las dos firmas.",
+     "steps": [
+      "Abre **Documentos** y luego el grupo **Taller y obra**.",
+      "Toca **Acta de entrega**.",
+      "En la ventana de impresión, elige la impresora o guarda como PDF.",
+      "En la obra, marcad los controles con el cliente y escribid lo que queda por arreglar, con fecha límite.",
+      "Firmad los dos y quedaos cada uno con una copia."
+     ],
+     "tip": "¿Prefieres la firma en el teléfono? Usa **Entrega** en el modo **Obra**. La hoja no sustituye al contrato ni a la garantía. En la versión gratuita puedes imprimir un solo documento de prueba por dispositivo, con marca de agua; después necesitas Pro."
+    }
+   }
+  },
+  {
+   "id": "btnTransp",
+   "els": [
+    "btnTransp"
+   ],
+   "pro": false,
+   "t": {
+    "ro": {
+     "title": "Trece corpul pe ușă?",
+     "use": "Înainte să montezi corpul în atelier. Afli ce corpuri încap montate prin cel mai strâmt gol de pe drum.",
+     "steps": [
+      "Deschide **Documente** și apoi grupul **Atelier și șantier**.",
+      "Apasă **Trece pe ușă?**.",
+      "Scrie **Lățime gol (mm)** și **Înălțime gol (mm)**, măsurate la client.",
+      "Citește lista: ✓ înseamnă că trece montat, ✕ că se montează la fața locului.",
+      "Ai coridor cu cotitură sau lift? Deschide **Traseu: cotitură de coridor și lift** și completează cotele."
+     ],
+     "tip": "Verificarea ușii compară numai dimensiunile, fără joc de manevră. La traseu, jocul e o estimare pe care o poți schimba. Corpul nu se modifică. Funcția e gratuită."
+    },
+    "en": {
+     "title": "Does the unit fit through the door?",
+     "use": "Before you assemble the unit in the workshop. Find out which units fit, assembled, through the narrowest opening on the way.",
+     "steps": [
+      "Open **Documents**, then the **Workshop and site** group.",
+      "Tap **Fits through the door?**.",
+      "Enter the **Opening width (mm)** and **Opening height (mm)** measured at the client’s.",
+      "Read the list: ✓ means it passes assembled, ✕ means it is assembled on site.",
+      "Is there a corridor turn or a lift? Open **Route: corridor turn and lift** and fill in the sizes."
+     ],
+     "tip": "The door check compares sizes only, with no room for handling. For the route, the clearance is an estimate you can change. The unit itself is not modified. This function is free."
+    },
+    "it": {
+     "title": "Il mobile passa dalla porta?",
+     "use": "Prima di montare il mobile in laboratorio. Scopri quali mobili passano già montati dal vano più stretto del percorso.",
+     "steps": [
+      "Apri **Documenti** e poi il gruppo **Officina e cantiere**.",
+      "Tocca **Passa dalla porta?**.",
+      "Scrivi **Larghezza vano (mm)** e **Altezza vano (mm)**, misurate dal cliente.",
+      "Leggi l’elenco: ✓ vuol dire che passa montato, ✕ che si monta sul posto.",
+      "C’è una curva nel corridoio o un ascensore? Apri **Percorso: curva del corridoio e ascensore** e compila le misure."
+     ],
+     "tip": "Il controllo della porta confronta solo le misure, senza gioco di manovra. Per il percorso il gioco è una stima che puoi cambiare. Il mobile non viene modificato. La funzione è gratuita."
+    },
+    "fr": {
+     "title": "Le meuble passe-t-il la porte ?",
+     "use": "Avant de monter le meuble à l’atelier. Vous savez quels meubles passent montés par l’ouverture la plus étroite du trajet.",
+     "steps": [
+      "Ouvrez **Documents**, puis le groupe **Atelier et chantier**.",
+      "Touchez **Passe la porte ?**.",
+      "Saisissez **Largeur ouverture (mm)** et **Hauteur ouverture (mm)**, mesurées chez le client.",
+      "Lisez la liste : ✓ signifie qu’il passe monté, ✕ qu’il se monte sur place.",
+      "Il y a un virage de couloir ou un ascenseur ? Ouvrez **Trajet : virage du couloir et ascenseur** et remplissez les cotes."
+     ],
+     "tip": "Le contrôle de la porte compare seulement les dimensions, sans jeu de manœuvre. Pour le trajet, le jeu est une estimation que vous pouvez modifier. Le meuble n’est pas modifié. Fonction gratuite."
+    },
+    "de": {
+     "title": "Passt das Möbel durch die Tür?",
+     "use": "Bevor Sie das Möbel in der Werkstatt zusammenbauen. Sie erfahren, welche Möbel montiert durch die engste Öffnung auf dem Weg passen.",
+     "steps": [
+      "Öffnen Sie **Dokumente** und dann die Gruppe **Werkstatt und Baustelle**.",
+      "Tippen Sie auf **Passt durch die Tür?**.",
+      "Geben Sie **Öffnungsbreite (mm)** und **Öffnungshöhe (mm)** ein, beim Kunden gemessen.",
+      "Lesen Sie die Liste: ✓ heißt, es passt montiert, ✕ heißt, es wird vor Ort montiert.",
+      "Gibt es eine Gangbiegung oder einen Aufzug? Öffnen Sie **Weg: Gangbiegung und Aufzug** und tragen Sie die Maße ein."
+     ],
+     "tip": "Die Türprüfung vergleicht nur die Maße, ohne Platz zum Rangieren. Beim Weg ist das Spiel eine Schätzung, die Sie ändern können. Das Möbel selbst bleibt unverändert. Die Funktion ist kostenlos."
+    },
+    "pl": {
+     "title": "Czy mebel przejdzie przez drzwi?",
+     "use": "Zanim złożysz mebel w warsztacie. Dowiesz się, które meble przejdą zmontowane przez najwęższy otwór po drodze.",
+     "steps": [
+      "Otwórz **Dokumenty**, a potem grupę **Warsztat i budowa**.",
+      "Dotknij **Zmieści się przez drzwi?**.",
+      "Wpisz **Szerokość otworu (mm)** i **Wysokość otworu (mm)**, zmierzone u klienta.",
+      "Przeczytaj listę: ✓ oznacza, że przejdzie zmontowany, ✕ że składasz go na miejscu.",
+      "Jest zakręt korytarza albo winda? Otwórz **Trasa: zakręt korytarza i winda** i wpisz wymiary."
+     ],
+     "tip": "Sprawdzenie drzwi porównuje tylko wymiary, bez miejsca na manewry. Przy trasie luz jest szacunkiem, który możesz zmienić. Sam mebel się nie zmienia. Funkcja jest bezpłatna."
+    },
+    "es": {
+     "title": "¿Pasa el mueble por la puerta?",
+     "use": "Antes de montar el mueble en el taller. Sabrás qué muebles pasan montados por el hueco más estrecho del camino.",
+     "steps": [
+      "Abre **Documentos** y luego el grupo **Taller y obra**.",
+      "Toca **¿Pasa por la puerta?**.",
+      "Escribe **Ancho de la abertura (mm)** y **Alto de la abertura (mm)**, medidos en casa del cliente.",
+      "Lee la lista: ✓ quiere decir que pasa montado, ✕ que se monta en el sitio.",
+      "¿Hay una curva en el pasillo o un ascensor? Abre **Recorrido: curva del pasillo y ascensor** y rellena las medidas."
+     ],
+     "tip": "La comprobación de la puerta compara solo las medidas, sin espacio para maniobrar. En el recorrido, la holgura es una estimación que puedes cambiar. El mueble no se modifica. La función es gratuita."
+    }
+   }
+  },
+  {
+   "id": "btnWork",
+   "els": [
+    "btnWork"
+   ],
+   "pro": false,
+   "t": {
+    "ro": {
+     "title": "Orele lucrate pe fiecare etapă",
+     "use": "Vrei să știi dacă manopera din deviz a ajuns. Pornești un cronometru pe etape sau scrii orele seara, iar Ebanist compară cu devizul.",
+     "steps": [
+      "Deschide **Piese** și apasă **Ore lucrate**, sus.",
+      "Apasă **Pornește** la etapa pe care o începi, de exemplu **Debitare**.",
+      "Când termini, apasă **Oprește**. Timpul se notează singur la etapa aceea.",
+      "Ai uitat cronometrul? Deschide **Adaugă ore** și scrie orele de mână.",
+      "În **Estimare pe etape**, scrie câte ore crezi că ia fiecare etapă și pune totalul în deviz cu un buton."
+     ],
+     "tip": "Orele nu apar pe niciun document. Sub un minut nu se notează nimic, iar peste 10 ore aplicația te întreabă cât ai lucrat de fapt. Funcția e gratuită."
+    },
+    "en": {
+     "title": "Hours worked per stage",
+     "use": "For finding out whether the labour in your quote was enough. Start a timer per stage or write the hours in the evening, and Ebanist compares them with the quote.",
+     "steps": [
+      "Open **Parts** and tap **Hours worked** at the top.",
+      "Tap **Start** on the stage you are beginning, for example **Cutting**.",
+      "When you finish, tap **Stop**. The time is logged under that stage.",
+      "Forgot the timer? Open **Add hours** and type the hours by hand.",
+      "In **Estimate per stage**, write how long you expect each stage to take and put the total in the quote with one button."
+     ],
+     "tip": "The hours never appear on any document. Less than a minute is not logged, and above 10 hours the app asks how long you really worked. This function is free."
+    },
+    "it": {
+     "title": "Ore lavorate per ogni fase",
+     "use": "Per sapere se la manodopera del preventivo è bastata. Avvii un cronometro per fase o scrivi le ore la sera, ed Ebanist le confronta con il preventivo.",
+     "steps": [
+      "Apri **Pezzi** e tocca **Ore lavorate** in alto.",
+      "Tocca **Avvia** sulla fase che inizi, per esempio **Sezionatura**.",
+      "Quando finisci tocca **Ferma**. Il tempo viene annotato in quella fase.",
+      "Hai dimenticato il cronometro? Apri **Aggiungi ore** e scrivi le ore a mano.",
+      "In **Stima per fase** scrivi quante ore pensi per ogni fase e metti il totale nel preventivo con un pulsante."
+     ],
+     "tip": "Le ore non compaiono su nessun documento. Sotto un minuto non si annota nulla, e oltre le 10 ore l’app ti chiede quanto hai lavorato davvero. La funzione è gratuita."
+    },
+    "fr": {
+     "title": "Les heures travaillées par étape",
+     "use": "Pour savoir si la main-d’œuvre du devis a suffi. Vous lancez un chronomètre par étape ou notez les heures le soir, et Ebanist compare avec le devis.",
+     "steps": [
+      "Ouvrez **Pièces** et touchez **Heures travaillées** en haut.",
+      "Touchez **Démarrer** sur l’étape que vous commencez, par exemple **Débit**.",
+      "Quand vous avez fini, touchez **Arrêter**. Le temps est noté dans cette étape.",
+      "Vous avez oublié le chronomètre ? Ouvrez **Ajouter des heures** et saisissez les heures à la main.",
+      "Dans **Estimation par étape**, indiquez la durée prévue de chaque étape et mettez le total dans le devis avec un bouton."
+     ],
+     "tip": "Les heures n’apparaissent sur aucun document. Moins d’une minute n’est pas notée, et au-delà de 10 heures l’application vous demande votre temps réel. Fonction gratuite."
+    },
+    "de": {
+     "title": "Arbeitsstunden je Arbeitsschritt",
+     "use": "Um zu sehen, ob die Arbeit im Angebot gereicht hat. Starten Sie eine Stoppuhr je Schritt oder tragen Sie die Stunden abends ein; Ebanist vergleicht sie mit dem Angebot.",
+     "steps": [
+      "Öffnen Sie **Teile** und tippen Sie oben auf **Geleistete Stunden**.",
+      "Tippen Sie beim Schritt, den Sie beginnen, auf **Starten**, zum Beispiel bei **Zuschnitt**.",
+      "Tippen Sie am Ende auf **Stoppen**. Die Zeit wird bei diesem Schritt eingetragen.",
+      "Stoppuhr vergessen? Öffnen Sie **Stunden eintragen** und tragen Sie die Stunden von Hand ein.",
+      "Schreiben Sie unter **Schätzung je Arbeitsschritt**, wie lange jeder Schritt dauern soll, und übernehmen Sie die Summe mit einer Schaltfläche ins Angebot."
+     ],
+     "tip": "Die Stunden erscheinen auf keinem Dokument. Unter einer Minute wird nichts eingetragen, über 10 Stunden fragt die App nach der tatsächlichen Zeit. Die Funktion ist kostenlos."
+    },
+    "pl": {
+     "title": "Przepracowane godziny na każdy etap",
+     "use": "Żeby wiedzieć, czy robocizna z wyceny wystarczyła. Włączasz stoper dla etapu albo wpisujesz godziny wieczorem, a Ebanist porównuje je z wyceną.",
+     "steps": [
+      "Otwórz **Części** i dotknij **Przepracowane godziny** u góry.",
+      "Dotknij **Start** przy etapie, który zaczynasz, na przykład **Cięcie**.",
+      "Gdy skończysz, dotknij **Stop**. Czas zapisze się przy tym etapie.",
+      "Stoper nie był włączony? Otwórz **Dodaj godziny** i wpisz godziny ręcznie.",
+      "W **Szacunek na etap** wpisz, ile godzin zajmie każdy etap, i jednym przyciskiem wstaw sumę do wyceny."
+     ],
+     "tip": "Godziny nie pojawiają się na żadnym dokumencie. Poniżej minuty nic się nie zapisuje, a powyżej 10 godzin aplikacja pyta o rzeczywisty czas pracy. Funkcja jest bezpłatna."
+    },
+    "es": {
+     "title": "Horas trabajadas en cada etapa",
+     "use": "Para saber si la mano de obra del presupuesto ha bastado. Pones un cronómetro por etapa o escribes las horas por la noche, y Ebanist las compara con el presupuesto.",
+     "steps": [
+      "Abre **Piezas** y toca **Horas trabajadas**, arriba.",
+      "Toca **Iniciar** en la etapa que empiezas, por ejemplo **Corte**.",
+      "Cuando termines, toca **Parar**. El tiempo se anota en esa etapa.",
+      "¿Olvidaste el cronómetro? Abre **Añadir horas** y escribe las horas a mano.",
+      "En **Estimación por etapa**, escribe cuánto crees que dura cada etapa y pasa el total al presupuesto con un botón."
+     ],
+     "tip": "Las horas no salen en ningún documento. Menos de un minuto no se anota, y con más de 10 horas la aplicación te pregunta cuánto trabajaste de verdad. La función es gratuita."
+    }
+   }
+  }
+ ]
+}

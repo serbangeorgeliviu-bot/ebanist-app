@@ -1,0 +1,632 @@
+{
+ "items": [
+  {
+   "id": "btnClient",
+   "els": [
+    "btnClient"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Arată proiectul clientului",
+     "use": "Când stai cu clientul la masă. Vede mobila în 3D, alege finisajele și vede imediat prețul, fără meniurile tale de lucru.",
+     "steps": [
+      "Deschide proiectul și apasă **Client** în bara de sus.",
+      "Rotește mobila cu degetul. **Deschide** arată interiorul, **Montaj** arată cum se montează.",
+      "Mai jos, alege culoarea la **Finisaj fronturi** și **Finisaj corp**. Totalul se recalculează pe loc.",
+      "Dacă ai mai multe corpuri, **Toată compoziția** le arată împreună.",
+      "Pictograma de partajare de sus (**Trimite propunerea**) face o imagine cu mobila și prețurile, pe care o trimiți clientului.",
+      "Ca să ieși, ține apăsat butonul ✕ aproape o secundă. Așa clientul nu ajunge din greșeală în meniurile tale."
+     ],
+     "tip": "Clientul vede numai finisaje de aceeași grosime, deci cotele nu se schimbă. Modul Client e în Pro; pe un proiect demo îl încerci gratuit, fără semnătură și fără trimitere."
+    },
+    "en": {
+     "title": "Show the project to your client",
+     "use": "For when you sit down with the client. They see the furniture in 3D, pick the finishes and see the price straight away, without your working menus.",
+     "steps": [
+      "Open the project and tap **Client** in the top bar.",
+      "Turn the furniture with a finger. **Open** shows the inside, **Assembly** shows how it goes together.",
+      "Further down, pick a colour under **Front finish** and **Carcass finish**. The total updates at once.",
+      "With more than one unit, **The whole composition** shows them together.",
+      "The share icon at the top (**Send the proposal**) makes a picture with the furniture and the prices to send to the client.",
+      "To leave, press and hold the ✕ button for about a second. That way the client does not end up in your menus by accident."
+     ],
+     "tip": "The client only sees finishes of the same thickness, so the sizes do not change. Client mode is part of Pro; on a demo project you can try it for free, without signing or sending."
+    },
+    "it": {
+     "title": "Mostra il progetto al cliente",
+     "use": "Per quando sei al tavolo con il cliente. Vede il mobile in 3D, sceglie le finiture e vede subito il prezzo, senza i tuoi menu di lavoro.",
+     "steps": [
+      "Apri il progetto e tocca **Cliente** nella barra in alto.",
+      "Gira il mobile con un dito. **Apri** mostra l’interno, **Montaggio** mostra come si monta.",
+      "Più in basso scegli il colore in **Finitura frontali** e **Finitura corpo**. Il totale si aggiorna subito.",
+      "Se hai più mobili, **Tutta la composizione** li mostra insieme.",
+      "L’icona di condivisione in alto (**Invia la proposta**) crea un’immagine con i mobili e i prezzi da mandare al cliente.",
+      "Per uscire tieni premuto il pulsante ✕ per circa un secondo. Così il cliente non finisce per sbaglio nei tuoi menu."
+     ],
+     "tip": "Il cliente vede solo finiture dello stesso spessore, quindi le misure non cambiano. La modalità Cliente è in Pro; su un progetto demo lo provi gratis, senza firma e senza invio."
+    },
+    "fr": {
+     "title": "Montrer le projet au client",
+     "use": "Pour vos rendez-vous avec le client. Il voit le meuble en 3D, choisit les finitions et voit tout de suite le prix, sans vos menus de travail.",
+     "steps": [
+      "Ouvrez le projet et touchez **Client** dans la barre du haut.",
+      "Faites tourner le meuble avec le doigt. **Ouvrir** montre l’intérieur, **Montage** montre comment il se monte.",
+      "Plus bas, choisissez la couleur dans **Finition façades** et **Finition caisson**. Le total se met à jour aussitôt.",
+      "S’il y a plusieurs meubles, **Toute la composition** les montre ensemble.",
+      "L’icône de partage en haut (**Envoyer la proposition**) crée une image avec les meubles et les prix, à envoyer au client.",
+      "Pour sortir, maintenez le bouton ✕ appuyé environ une seconde. Le client n’arrive ainsi pas par erreur dans vos menus."
+     ],
+     "tip": "Le client ne voit que des finitions de même épaisseur : les cotes ne changent donc pas. Le mode Client fait partie de Pro ; sur un projet démo, vous l’essayez gratuitement, sans signature ni envoi."
+    },
+    "de": {
+     "title": "Das Projekt dem Kunden zeigen",
+     "use": "Für das Gespräch mit dem Kunden. Er sieht das Möbel in 3D, wählt die Oberflächen und sieht sofort den Preis, ohne Ihre Arbeitsmenüs.",
+     "steps": [
+      "Öffnen Sie das Projekt und tippen Sie oben auf **Kunde**.",
+      "Drehen Sie das Möbel mit dem Finger. **Öffnen** zeigt das Innere, **Montage** zeigt den Zusammenbau.",
+      "Wählen Sie weiter unten die Farbe bei **Frontoberfläche** und **Korpusoberfläche**. Der Gesamtpreis ändert sich sofort.",
+      "Bei mehreren Möbeln zeigt **Die ganze Zusammenstellung** alle zusammen.",
+      "Das Teilen-Symbol oben (**Vorschlag senden**) erstellt ein Bild mit Möbeln und Preisen für den Kunden.",
+      "Zum Verlassen halten Sie die Taste ✕ etwa eine Sekunde gedrückt. So landet der Kunde nicht aus Versehen in Ihren Menüs."
+     ],
+     "tip": "Der Kunde sieht nur Oberflächen gleicher Dicke, die Maße ändern sich also nicht. Der Kundenmodus gehört zu Pro; mit einem Demoprojekt testen Sie ihn kostenlos, ohne Unterschrift und ohne Versand."
+    },
+    "pl": {
+     "title": "Pokaż projekt klientowi",
+     "use": "Na spotkanie z klientem. Widzi mebel w 3D, wybiera wykończenie i od razu widzi cenę, bez twoich roboczych menu.",
+     "steps": [
+      "Otwórz projekt i dotknij **Klient** na górnym pasku.",
+      "Obracaj mebel palcem. **Otwórz** pokazuje wnętrze, **Montaż** pokazuje, jak się go składa.",
+      "Niżej wybierz kolor w **Wykończenie frontu** i **Wykończenie korpusu**. Suma zmienia się od razu.",
+      "Gdy mebli jest kilka, **Cała zabudowa** pokazuje je razem.",
+      "Ikona udostępniania na górze (**Wyślij propozycję**) tworzy obraz z meblami i cenami, który wyślesz klientowi.",
+      "Aby wyjść, przytrzymaj przycisk ✕ przez około sekundę. Dzięki temu klient nie trafi przypadkiem do twoich menu."
+     ],
+     "tip": "Klient widzi tylko wykończenia tej samej grubości, więc wymiary się nie zmieniają. Tryb Klienta jest w Pro; na projekcie demo wypróbujesz go za darmo, bez podpisu i bez wysyłania."
+    },
+    "es": {
+     "title": "Enseña el proyecto al cliente",
+     "use": "Para cuando estás con el cliente. Ve el mueble en 3D, elige los acabados y ve el precio al momento, sin tus menús de trabajo.",
+     "steps": [
+      "Abre el proyecto y toca **Cliente** en la barra de arriba.",
+      "Gira el mueble con el dedo. **Abrir** enseña el interior y **Montaje** enseña cómo se monta.",
+      "Más abajo, elige el color en **Acabado del frente** y **Acabado del cuerpo**. El total cambia al momento.",
+      "Si hay varios muebles, **Toda la composición** los enseña juntos.",
+      "El icono de compartir de arriba (**Enviar la propuesta**) crea una imagen con los muebles y los precios para enviar al cliente.",
+      "Para salir, mantén pulsado el botón ✕ cerca de un segundo. Así el cliente no entra por error en tus menús."
+     ],
+     "tip": "El cliente solo ve acabados del mismo grosor, así que las medidas no cambian. El modo Cliente es de Pro; con un proyecto demo lo pruebas gratis, sin firma y sin envío."
+    }
+   }
+  },
+  {
+   "id": "htSign",
+   "els": [],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Semnarea ofertei pe ecran",
+     "use": "Clientul s-a hotărât. Semnează cu degetul pe telefonul sau tableta ta, iar oferta rămâne salvată în proiect.",
+     "steps": [
+      "În modul Client, derulează până la total și apasă **Acceptă și semnează**.",
+      "Verifică împreună lista de corpuri, finisajele și prețul, apoi completează **Nume și prenume**.",
+      "Clientul semnează cu degetul în căsuța **Semnează aici**.",
+      "Bifează acordul și apasă **Semnează**.",
+      "Apasă **PDF ofertă** pentru documentul semnat. Îl găsești și mai târziu în **Documente**, la **Oferte semnate**."
+     ],
+     "tip": "Finisajele alese intră în proiect. Un corp cu piese deja tăiate nu se schimbă, iar Ebanist îți spune care. Semnătura se face numai pe dispozitivul tău, nu la distanță."
+    },
+    "en": {
+     "title": "Signing the offer on screen",
+     "use": "The client has decided. They sign with a finger on your phone or tablet, and the offer is saved in the project.",
+     "steps": [
+      "In Client mode, scroll to the total and tap **Accept and sign**.",
+      "Go through the units, finishes and price together, then fill in **Full name**.",
+      "The client signs with a finger in the **Sign here** box.",
+      "Tick the agreement box and tap **Sign**.",
+      "Tap **Offer PDF** for the signed document. You also find it later in **Documents**, under **Signed offers**."
+     ],
+     "tip": "The chosen finishes go into the project. A unit with parts already cut is not changed, and Ebanist tells you which one. Signing works only on your own device, not remotely."
+    },
+    "it": {
+     "title": "Firmare l’offerta sullo schermo",
+     "use": "Il cliente ha deciso. Firma con il dito sul tuo telefono o tablet e l’offerta resta salvata nel progetto.",
+     "steps": [
+      "Nella modalità Cliente scorri fino al totale e tocca **Accetta e firma**.",
+      "Controllate insieme mobili, finiture e prezzo, poi compila **Nome e cognome**.",
+      "Il cliente firma con il dito nel riquadro **Firma qui**.",
+      "Spunta la casella di accettazione e tocca **Firma**.",
+      "Tocca **PDF dell'offerta** per il documento firmato. Lo ritrovi anche dopo in **Documenti**, sotto **Offerte firmate**."
+     ],
+     "tip": "Le finiture scelte entrano nel progetto. Un mobile con pezzi già tagliati non cambia, ed Ebanist ti dice quale. La firma si fa solo sul tuo dispositivo, non a distanza."
+    },
+    "fr": {
+     "title": "Faire signer l’offre à l’écran",
+     "use": "Le client est décidé. Il signe avec le doigt sur votre téléphone ou tablette et l’offre reste enregistrée dans le projet.",
+     "steps": [
+      "En mode Client, faites défiler jusqu’au total et touchez **Accepter et signer**.",
+      "Vérifiez ensemble les meubles, les finitions et le prix, puis remplissez **Nom et prénom**.",
+      "Le client signe avec le doigt dans le cadre **Signez ici**.",
+      "Cochez la case d’accord et touchez **Signer**.",
+      "Touchez **PDF de l'offre** pour obtenir le document signé. Vous le retrouvez aussi dans **Documents**, sous **Offres signées**."
+     ],
+     "tip": "Les finitions choisies passent dans le projet. Un meuble dont des pièces sont déjà débitées n’est pas modifié, et Ebanist vous dit lequel. La signature se fait uniquement sur votre appareil, pas à distance."
+    },
+    "de": {
+     "title": "Angebot am Bildschirm unterschreiben",
+     "use": "Der Kunde hat sich entschieden. Er unterschreibt mit dem Finger auf Ihrem Telefon oder Tablet, und das Angebot bleibt im Projekt gespeichert.",
+     "steps": [
+      "Scrollen Sie im Kundenmodus bis zum Gesamtpreis und tippen Sie auf **Annehmen und unterschreiben**.",
+      "Prüfen Sie gemeinsam Möbel, Oberflächen und Preis und füllen Sie **Vor- und Nachname** aus.",
+      "Der Kunde unterschreibt mit dem Finger im Feld **Hier unterschreiben**.",
+      "Setzen Sie das Häkchen bei der Zustimmung und tippen Sie auf **Unterschreiben**.",
+      "Tippen Sie auf **Angebots-PDF** für das unterschriebene Dokument. Später finden Sie es unter **Dokumente** bei **Unterschriebene Angebote**."
+     ],
+     "tip": "Die gewählten Oberflächen gehen ins Projekt über. Ein Möbel mit bereits zugeschnittenen Teilen wird nicht geändert, und Ebanist nennt es Ihnen. Unterschrieben wird nur auf Ihrem Gerät, nicht aus der Ferne."
+    },
+    "pl": {
+     "title": "Podpis oferty na ekranie",
+     "use": "Klient się zdecydował. Podpisuje palcem na twoim telefonie lub tablecie, a oferta zostaje zapisana w projekcie.",
+     "steps": [
+      "W trybie Klienta przewiń do sumy i dotknij **Zaakceptuj i podpisz**.",
+      "Sprawdźcie razem meble, wykończenia i cenę, potem wypełnij **Imię i nazwisko**.",
+      "Klient podpisuje się palcem w polu **Podpisz tutaj**.",
+      "Zaznacz pole zgody i dotknij **Podpisz**.",
+      "Dotknij **Oferta PDF**, aby otrzymać podpisany dokument. Później znajdziesz go w **Dokumenty**, w części **Podpisane oferty**."
+     ],
+     "tip": "Wybrane wykończenia trafiają do projektu. Mebel, w którym część elementów jest już pocięta, nie zmienia się, a Ebanist mówi który. Podpis składa się tylko na twoim urządzeniu, nie zdalnie."
+    },
+    "es": {
+     "title": "Firmar el presupuesto en pantalla",
+     "use": "El cliente se ha decidido. Firma con el dedo en tu teléfono o tableta y el presupuesto queda guardado en el proyecto.",
+     "steps": [
+      "En el modo Cliente, baja hasta el total y toca **Aceptar y firmar**.",
+      "Repasad juntos los muebles, los acabados y el precio, y rellena **Nombre completo**.",
+      "El cliente firma con el dedo en el recuadro **Firma aquí**.",
+      "Marca la casilla de conformidad y toca **Firmar**.",
+      "Toca **Presupuesto PDF** para el documento firmado. Más tarde lo encuentras en **Documentos**, en **Presupuestos firmados**."
+     ],
+     "tip": "Los acabados elegidos pasan al proyecto. Un mueble con piezas ya cortadas no cambia, y Ebanist te dice cuál. La firma se hace solo en tu dispositivo, no a distancia."
+    }
+   }
+  },
+  {
+   "id": "btnQuote",
+   "els": [
+    "btnQuote"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "PDF ofertă pentru client",
+     "use": "Când clientul vrea prețul pe hârtie. Primești o ofertă cu un rând pentru fiecare corp, prețul net, TVA și total.",
+     "steps": [
+      "Verifică prețurile materialelor în Catalog. Orele de manoperă se pun la **Proiecte** → **Modifică proiectul** → **Ore manoperă**.",
+      "Deschide **Documente** și apoi grupul **Pentru client**.",
+      "Apasă **PDF ofertă**. Dacă un material nu are preț, Ebanist îl numește și te întreabă dacă folosești prețul general.",
+      "În fereastra de tipărire, alege imprimanta sau salvarea ca PDF."
+     ],
+     "tip": "Vrei și avansul în ofertă? Completează **Plan de plată (%)** în **Setări**. Pe document scrie că oferta e valabilă 30 de zile. Oferta e în Pro, fără document de probă gratuit."
+    },
+    "en": {
+     "title": "Quote PDF for the client",
+     "use": "For when the client wants the price on paper. You get a quote with one line per unit, the net price, VAT and total.",
+     "steps": [
+      "Check your material prices in the catalog. Labour goes under **Projects** → **Edit project** → **Labor hours**.",
+      "Open **Documents**, then the **For the client** group.",
+      "Tap **Quote PDF**. If a material has no price, Ebanist names it and asks whether to use the general price.",
+      "In the print window, choose your printer or save as PDF."
+     ],
+     "tip": "Want the deposit in the quote too? Fill in **Payment schedule (%)** in **Settings**. The document states that the quote is valid for 30 days. The quote is in Pro, with no free sample document."
+    },
+    "it": {
+     "title": "PDF preventivo per il cliente",
+     "use": "Quando il cliente vuole il prezzo su carta. Ottieni un preventivo con una riga per ogni mobile, prezzo netto, IVA e totale.",
+     "steps": [
+      "Controlla i prezzi dei materiali nel Catalogo. Le ore si inseriscono in **Progetti** → **Modifica progetto** → **Ore manodopera**.",
+      "Apri **Documenti** e poi il gruppo **Per il cliente**.",
+      "Tocca **PDF preventivo**. Se un materiale non ha prezzo, Ebanist lo nomina e ti chiede se usare il prezzo generale.",
+      "Nella finestra di stampa scegli la stampante o il salvataggio in PDF."
+     ],
+     "tip": "Vuoi anche l’acconto nel preventivo? Compila **Piano di pagamento (%)** in **Impostazioni**. Sul documento è scritto che il preventivo vale 30 giorni. Il preventivo è in Pro, senza documento di prova gratuito."
+    },
+    "fr": {
+     "title": "PDF devis pour le client",
+     "use": "Quand le client veut le prix sur papier. Vous obtenez un devis avec une ligne par meuble, le prix net, la TVA et le total.",
+     "steps": [
+      "Vérifiez les prix des matériaux dans le Catalogue. Les heures se saisissent dans **Projets** → **Modifier le projet** → **Heures de main d'œuvre**.",
+      "Ouvrez **Documents**, puis le groupe **Pour le client**.",
+      "Touchez **PDF devis**. Si un matériau n’a pas de prix, Ebanist le nomme et vous demande s’il faut utiliser le prix général.",
+      "Dans la fenêtre d’impression, choisissez l’imprimante ou l’enregistrement en PDF."
+     ],
+     "tip": "Vous voulez aussi l’acompte dans le devis ? Remplissez **Échéancier de paiement (%)** dans **Réglages**. Le document indique que le devis est valable 30 jours. Le devis est dans Pro, sans document d’essai gratuit."
+    },
+    "de": {
+     "title": "Angebots-PDF für den Kunden",
+     "use": "Wenn der Kunde den Preis auf Papier möchte. Sie erhalten ein Angebot mit einer Zeile je Möbel, Nettopreis, MwSt. und Gesamtbetrag.",
+     "steps": [
+      "Prüfen Sie die Materialpreise im Katalog. Die Stunden tragen Sie unter **Projekte** → **Projekt bearbeiten** → **Arbeitsstunden** ein.",
+      "Öffnen Sie **Dokumente** und dann die Gruppe **Für den Kunden**.",
+      "Tippen Sie auf **Angebots-PDF**. Fehlt ein Materialpreis, nennt Ebanist das Material und fragt, ob der allgemeine Preis gelten soll.",
+      "Wählen Sie im Druckfenster den Drucker oder das Speichern als PDF."
+     ],
+     "tip": "Soll auch die Anzahlung ins Angebot? Füllen Sie **Zahlungsplan (%)** in den **Einstellungen** aus. Auf dem Dokument steht, dass das Angebot 30 Tage gültig ist. Das Angebot ist in Pro, ohne kostenloses Probedokument."
+    },
+    "pl": {
+     "title": "Oferta PDF dla klienta",
+     "use": "Gdy klient chce cenę na papierze. Dostajesz ofertę z jednym wierszem na każdy mebel, ceną netto, VAT i sumą.",
+     "steps": [
+      "Sprawdź ceny materiałów w Katalogu. Godziny wpisujesz w **Projekty** → **Edytuj projekt** → **Godziny pracy**.",
+      "Otwórz **Dokumenty**, a potem grupę **Dla klienta**.",
+      "Dotknij **Oferta PDF**. Jeśli materiał nie ma ceny, Ebanist poda jego nazwę i zapyta, czy użyć ceny ogólnej.",
+      "W oknie drukowania wybierz drukarkę albo zapis do PDF."
+     ],
+     "tip": "Chcesz też zaliczkę w ofercie? Wypełnij **Harmonogram płatności (%)** w **Ustawienia**. Na dokumencie jest napisane, że oferta jest ważna 30 dni. Oferta jest w Pro, bez darmowego dokumentu na próbę."
+    },
+    "es": {
+     "title": "Presupuesto PDF para el cliente",
+     "use": "Cuando el cliente quiere el precio en papel. Obtienes un presupuesto con una línea por mueble, precio neto, IVA y total.",
+     "steps": [
+      "Revisa los precios de los materiales en el Catálogo. Las horas se ponen en **Proyectos** → **Editar proyecto** → **Horas de trabajo**.",
+      "Abre **Documentos** y luego el grupo **Para el cliente**.",
+      "Toca **Presupuesto PDF**. Si un material no tiene precio, Ebanist lo nombra y te pregunta si usas el precio general.",
+      "En la ventana de impresión, elige la impresora o guarda como PDF."
+     ],
+     "tip": "¿Quieres también el anticipo en el presupuesto? Rellena **Plan de pagos (%)** en **Ajustes**. En el documento pone que el presupuesto vale 30 días. El presupuesto está en Pro, sin documento de prueba gratis."
+    }
+   }
+  },
+  {
+   "id": "btnPassport",
+   "els": [
+    "btnPassport"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Pașaportul proiectului",
+     "use": "La predare, îi lași clientului o foaie cu ce s-a folosit: materiale, decoruri, grosimi și feronerie. Fără prețuri.",
+     "steps": [
+      "Opțional: în **Setări**, scrie condițiile tale la **Text pentru pașaport (garanție, întreținere)**.",
+      "Deschide **Documente** și apoi grupul **Pentru client**.",
+      "Apasă **Pașaport proiect**.",
+      "În fereastra de tipărire, alege imprimanta sau salvarea ca PDF.",
+      "Completează de mână data, controlul și semnătura, la sfârșitul foii."
+     ],
+     "tip": "Dacă un articol apare fără cod, află-l de la furnizor înainte de predare. Documentul e informativ și nu înlocuiește declarațiile producătorilor. În versiunea gratuită, un singur document tipărit pe dispozitiv iese ca probă, cu filigran; apoi e nevoie de Pro."
+    },
+    "en": {
+     "title": "Project passport",
+     "use": "At handover, leave the client a sheet with what was used: materials, decors, thicknesses and hardware. No prices.",
+     "steps": [
+      "Optional: in **Settings**, write your terms under **Passport text (warranty, care)**.",
+      "Open **Documents**, then the **For the client** group.",
+      "Tap **Project passport**.",
+      "In the print window, choose your printer or save as PDF.",
+      "Fill in the date, the check and the signature by hand at the end of the sheet."
+     ],
+     "tip": "If an item appears without a code, get it from your supplier before handover. The document is informative and does not replace the manufacturers’ declarations. In the free version you can print one sample document per device, with a watermark; after that you need Pro."
+    },
+    "it": {
+     "title": "Passaporto del progetto",
+     "use": "Alla consegna lasci al cliente un foglio con quello che hai usato: materiali, decori, spessori e ferramenta. Senza prezzi.",
+     "steps": [
+      "Facoltativo: in **Impostazioni** scrivi le tue condizioni in **Testo per il passaporto (garanzia, manutenzione)**.",
+      "Apri **Documenti** e poi il gruppo **Per il cliente**.",
+      "Tocca **Passaporto progetto**.",
+      "Nella finestra di stampa scegli la stampante o il salvataggio in PDF.",
+      "In fondo al foglio compila a mano data, controllo e firma."
+     ],
+     "tip": "Se un articolo compare senza codice, chiedilo al fornitore prima della consegna. Il documento è informativo e non sostituisce le dichiarazioni dei produttori. Nella versione gratuita puoi stampare un solo documento di prova per dispositivo, con filigrana; poi serve Pro."
+    },
+    "fr": {
+     "title": "Passeport du projet",
+     "use": "À la livraison, vous laissez au client une fiche de ce qui a été utilisé : matériaux, décors, épaisseurs et quincaillerie. Sans prix.",
+     "steps": [
+      "Facultatif : dans **Réglages**, écrivez vos conditions dans **Texte du passeport (garantie, entretien)**.",
+      "Ouvrez **Documents**, puis le groupe **Pour le client**.",
+      "Touchez **Passeport du projet**.",
+      "Dans la fenêtre d’impression, choisissez l’imprimante ou l’enregistrement en PDF.",
+      "En bas de la fiche, remplissez à la main la date, le contrôle et la signature."
+     ],
+     "tip": "Si un article apparaît sans référence, demandez-la au fournisseur avant la livraison. Le document est informatif et ne remplace pas les déclarations des fabricants. Dans la version gratuite, vous pouvez imprimer un seul document d’essai par appareil, avec filigrane ; ensuite il faut Pro."
+    },
+    "de": {
+     "title": "Projektpass",
+     "use": "Bei der Übergabe bekommt der Kunde ein Blatt mit allem Verwendeten: Materialien, Dekore, Dicken und Beschläge. Ohne Preise.",
+     "steps": [
+      "Optional: Schreiben Sie in den **Einstellungen** Ihre Bedingungen unter **Text für den Pass (Garantie, Pflege)**.",
+      "Öffnen Sie **Dokumente** und dann die Gruppe **Für den Kunden**.",
+      "Tippen Sie auf **Projektpass**.",
+      "Wählen Sie im Druckfenster den Drucker oder das Speichern als PDF.",
+      "Tragen Sie am Ende des Blatts Datum, Prüfung und Unterschrift von Hand ein."
+     ],
+     "tip": "Steht ein Artikel ohne Nummer da, fragen Sie sie vor der Übergabe beim Lieferanten an. Das Dokument dient der Information und ersetzt nicht die Erklärungen der Hersteller. In der kostenlosen Version können Sie pro Gerät ein Probedokument mit Wasserzeichen drucken; danach brauchen Sie Pro."
+    },
+    "pl": {
+     "title": "Paszport projektu",
+     "use": "Przy odbiorze zostawiasz klientowi kartę z tym, czego użyto: materiały, dekory, grubości i okucia. Bez cen.",
+     "steps": [
+      "Opcjonalnie: w **Ustawienia** wpisz swoje warunki w polu **Tekst do paszportu (gwarancja, konserwacja)**.",
+      "Otwórz **Dokumenty**, a potem grupę **Dla klienta**.",
+      "Dotknij **Paszport projektu**.",
+      "W oknie drukowania wybierz drukarkę albo zapis do PDF.",
+      "Na końcu karty wpisz ręcznie datę, kontrolę i podpis."
+     ],
+     "tip": "Jeśli artykuł jest bez kodu, ustal go z dostawcą przed odbiorem. Dokument ma charakter informacyjny i nie zastępuje deklaracji producentów. W wersji bezpłatnej wydrukujesz na urządzeniu jeden dokument próbny, ze znakiem wodnym; potem potrzebujesz Pro."
+    },
+    "es": {
+     "title": "Pasaporte del proyecto",
+     "use": "En la entrega dejas al cliente una hoja con lo que se ha usado: materiales, decorados, grosores y herrajes. Sin precios.",
+     "steps": [
+      "Opcional: en **Ajustes**, escribe tus condiciones en **Texto del pasaporte (garantía, mantenimiento)**.",
+      "Abre **Documentos** y luego el grupo **Para el cliente**.",
+      "Toca **Pasaporte del proyecto**.",
+      "En la ventana de impresión, elige la impresora o guarda como PDF.",
+      "Al final de la hoja, rellena a mano la fecha, el control y la firma."
+     ],
+     "tip": "Si un artículo aparece sin código, pídelo al proveedor antes de la entrega. El documento es informativo y no sustituye las declaraciones de los fabricantes. En la versión gratuita puedes imprimir un solo documento de prueba por dispositivo, con marca de agua; después necesitas Pro."
+    }
+   }
+  },
+  {
+   "id": "btnSummary",
+   "els": [
+    "btnSummary"
+   ],
+   "pro": false,
+   "t": {
+    "ro": {
+     "title": "Rezumatul proiectului",
+     "use": "Când vrei tot proiectul dintr-o privire: fiecare corp cu dimensiunile, numărul de piese, suprafața și materialele, plus totalul.",
+     "steps": [
+      "Deschide **Documente**.",
+      "Sub grupurile de documente, apasă **Rezumat proiect**.",
+      "Citește fiecare corp: dimensiuni, piese, metri pătrați și materiale.",
+      "Derulează până jos pentru totalul de piese, suprafața și prețul cu TVA."
+     ],
+     "tip": "E numai de citit, nu schimbă nimic. Accesoriile nu se numără la piese. Merge și în versiunea gratuită."
+    },
+    "en": {
+     "title": "Project summary",
+     "use": "For the whole project at a glance: every unit with its size, number of parts, area and materials, plus the total.",
+     "steps": [
+      "Open **Documents**.",
+      "Below the document groups, tap **Project summary**.",
+      "Read each unit: size, parts, square metres and materials.",
+      "Scroll to the bottom for the total number of parts, the area and the price including VAT."
+     ],
+     "tip": "It is read-only and changes nothing. Accessories are not counted as parts. It also works in the free version."
+    },
+    "it": {
+     "title": "Riepilogo del progetto",
+     "use": "Per vedere tutto il progetto in un colpo d’occhio: ogni mobile con misure, numero di pezzi, superficie e materiali, più il totale.",
+     "steps": [
+      "Apri **Documenti**.",
+      "Sotto i gruppi di documenti tocca **Riepilogo progetto**.",
+      "Leggi ogni mobile: misure, pezzi, metri quadri e materiali.",
+      "Scorri fino in fondo per il totale dei pezzi, la superficie e il prezzo con IVA."
+     ],
+     "tip": "È solo da leggere, non cambia nulla. Gli accessori non si contano fra i pezzi. Funziona anche nella versione gratuita."
+    },
+    "fr": {
+     "title": "Résumé du projet",
+     "use": "Pour voir tout le projet d’un coup d’œil : chaque meuble avec ses dimensions, le nombre de pièces, la surface et les matériaux, plus le total.",
+     "steps": [
+      "Ouvrez **Documents**.",
+      "Sous les groupes de documents, touchez **Résumé du projet**.",
+      "Lisez chaque meuble : dimensions, pièces, mètres carrés et matériaux.",
+      "Faites défiler jusqu’en bas pour le total des pièces, la surface et le prix TTC."
+     ],
+     "tip": "C’est une simple lecture, rien n’est modifié. Les accessoires ne comptent pas dans les pièces. Fonctionne aussi dans la version gratuite."
+    },
+    "de": {
+     "title": "Projektübersicht",
+     "use": "Das ganze Projekt auf einen Blick: jedes Möbel mit Maßen, Teilezahl, Fläche und Materialien, dazu die Summe.",
+     "steps": [
+      "Öffnen Sie **Dokumente**.",
+      "Tippen Sie unter den Dokumentgruppen auf **Projektübersicht**.",
+      "Lesen Sie jedes Möbel: Maße, Teile, Quadratmeter und Materialien.",
+      "Scrollen Sie nach unten zur Gesamtzahl der Teile, zur Fläche und zum Preis inkl. MwSt."
+     ],
+     "tip": "Die Übersicht ist nur zum Lesen und ändert nichts. Zubehör zählt nicht zu den Teilen. Sie funktioniert auch in der kostenlosen Version."
+    },
+    "pl": {
+     "title": "Podsumowanie projektu",
+     "use": "Cały projekt jednym rzutem oka: każdy mebel z wymiarami, liczbą elementów, powierzchnią i materiałami oraz suma.",
+     "steps": [
+      "Otwórz **Dokumenty**.",
+      "Pod grupami dokumentów dotknij **Podsumowanie projektu**.",
+      "Przeczytaj każdy mebel: wymiary, elementy, metry kwadratowe i materiały.",
+      "Przewiń na dół, aby zobaczyć łączną liczbę elementów, powierzchnię i cenę z VAT."
+     ],
+     "tip": "Służy tylko do czytania, niczego nie zmienia. Akcesoria nie liczą się do elementów. Działa też w wersji bezpłatnej."
+    },
+    "es": {
+     "title": "Resumen del proyecto",
+     "use": "Para ver todo el proyecto de un vistazo: cada mueble con sus medidas, número de piezas, superficie y materiales, más el total.",
+     "steps": [
+      "Abre **Documentos**.",
+      "Debajo de los grupos de documentos, toca **Resumen del proyecto**.",
+      "Lee cada mueble: medidas, piezas, metros cuadrados y materiales.",
+      "Baja hasta el final para ver el total de piezas, la superficie y el precio con IVA."
+     ],
+     "tip": "Es solo para leer, no cambia nada. Los accesorios no cuentan como piezas. También funciona en la versión gratuita."
+    }
+   }
+  },
+  {
+   "id": "btnAsm3d",
+   "els": [
+    "btnAsm3d"
+   ],
+   "pro": false,
+   "t": {
+    "ro": {
+     "title": "Montajul animat în 3D",
+     "use": "Vezi corpul cum se montează singur, piesă cu piesă. Bun ca să-i explici clientului sau unui coleg cum se strânge.",
+     "steps": [
+      "Deschide **Proiectează** și alege corpul.",
+      "În bara de deasupra vederii 3D, apasă triunghiul (**Montaj animat**). Dacă nu-l vezi, trage bara spre stânga.",
+      "Privește cum vin piesele la locul lor. Animația ține vreo 9 secunde.",
+      "Apasă din nou triunghiul dacă vrei s-o oprești."
+     ],
+     "tip": "E o prezentare pe ecran, gratuită. Pentru pașii scriși, cu scule și feronerie, folosește **Fișă de montaj** din **Documente**."
+    },
+    "en": {
+     "title": "Animated assembly in 3D",
+     "use": "Watch the unit put itself together, part by part. Handy for explaining the build to a client or a colleague.",
+     "steps": [
+      "Open **Design** and choose the unit.",
+      "In the bar above the 3D view, tap the triangle (**Animated assembly**). If you cannot see it, swipe the bar to the left.",
+      "Watch the parts move into place. The animation takes about 9 seconds.",
+      "Tap the triangle again if you want to stop it."
+     ],
+     "tip": "It is a free on-screen presentation. For written steps with tools and hardware, use the **Assembly sheet** in **Documents**."
+    },
+    "it": {
+     "title": "Montaggio animato in 3D",
+     "use": "Guarda il mobile che si monta da solo, pezzo dopo pezzo. Utile per spiegare il montaggio al cliente o a un collega.",
+     "steps": [
+      "Apri **Progetta** e scegli il mobile.",
+      "Nella barra sopra la vista 3D tocca il triangolo (**Montaggio animato**). Se non lo vedi, scorri la barra verso sinistra.",
+      "Guarda i pezzi che vanno al loro posto. L’animazione dura circa 9 secondi.",
+      "Tocca di nuovo il triangolo se vuoi fermarla."
+     ],
+     "tip": "È una presentazione sullo schermo, gratuita. Per i passi scritti, con attrezzi e ferramenta, usa **Scheda montaggio** in **Documenti**."
+    },
+    "fr": {
+     "title": "Montage animé en 3D",
+     "use": "Regardez le meuble se monter tout seul, pièce par pièce. Pratique pour expliquer le montage au client ou à un collègue.",
+     "steps": [
+      "Ouvrez **Concevoir** et choisissez le meuble.",
+      "Dans la barre au-dessus de la vue 3D, touchez le triangle (**Montage animé**). Si vous ne le voyez pas, faites glisser la barre vers la gauche.",
+      "Regardez les pièces se mettre en place. L’animation dure environ 9 secondes.",
+      "Touchez à nouveau le triangle pour l’arrêter."
+     ],
+     "tip": "C’est une présentation à l’écran, gratuite. Pour les étapes écrites, avec outils et quincaillerie, utilisez **Fiche de montage** dans **Documents**."
+    },
+    "de": {
+     "title": "Animierte Montage in 3D",
+     "use": "Sehen Sie zu, wie sich das Möbel Teil für Teil zusammensetzt. Praktisch, um den Zusammenbau einem Kunden oder Kollegen zu erklären.",
+     "steps": [
+      "Öffnen Sie **Entwerfen** und wählen Sie das Möbel.",
+      "Tippen Sie in der Leiste über der 3D-Ansicht auf das Dreieck (**Animierte Montage**). Wenn Sie es nicht sehen, schieben Sie die Leiste nach links.",
+      "Sehen Sie, wie die Teile an ihren Platz kommen. Die Animation dauert etwa 9 Sekunden.",
+      "Tippen Sie erneut auf das Dreieck, um sie zu stoppen."
+     ],
+     "tip": "Das ist eine kostenlose Vorführung am Bildschirm. Für schriftliche Schritte mit Werkzeug und Beschlägen nutzen Sie **Montageanleitung** unter **Dokumente**."
+    },
+    "pl": {
+     "title": "Animowany montaż w 3D",
+     "use": "Zobacz, jak mebel składa się sam, element po elemencie. Przydaje się, gdy tłumaczysz montaż klientowi lub koledze.",
+     "steps": [
+      "Otwórz **Projektuj** i wybierz mebel.",
+      "Na pasku nad widokiem 3D dotknij trójkąta (**Animowany montaż**). Jeśli go nie widać, przesuń pasek w lewo.",
+      "Patrz, jak elementy trafiają na swoje miejsce. Animacja trwa około 9 sekund.",
+      "Dotknij trójkąta jeszcze raz, jeśli chcesz ją zatrzymać."
+     ],
+     "tip": "To bezpłatna prezentacja na ekranie. Kroki na piśmie, z narzędziami i okuciami, znajdziesz w **Instrukcja montażu** w **Dokumenty**."
+    },
+    "es": {
+     "title": "Montaje animado en 3D",
+     "use": "Mira cómo el mueble se monta solo, pieza a pieza. Útil para explicar el montaje al cliente o a un compañero.",
+     "steps": [
+      "Abre **Diseñar** y elige el mueble.",
+      "En la barra de encima de la vista 3D, toca el triángulo (**Montaje animado**). Si no lo ves, desliza la barra hacia la izquierda.",
+      "Mira cómo las piezas van a su sitio. La animación dura unos 9 segundos.",
+      "Toca otra vez el triángulo si quieres pararla."
+     ],
+     "tip": "Es una presentación en pantalla, gratuita. Para los pasos escritos, con herramientas y herrajes, usa **Hoja de montaje** en **Documentos**."
+    }
+   }
+  },
+  {
+   "id": "btnRec3d",
+   "els": [
+    "btnRec3d"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Video cu montajul, de trimis",
+     "use": "Vrei să trimiți animația clientului sau s-o pui pe o rețea socială. Ebanist face un video vertical scurt, cu numele corpului, dimensiunile și firma ta.",
+     "steps": [
+      "Deschide **Proiectează** și alege corpul.",
+      "În bara de deasupra vederii 3D, apasă camera video (**Salvează video cu montajul (Pro)**). E lângă triunghiul de montaj.",
+      "Așteaptă până se termină înregistrarea și ține aplicația deschisă. La final se deschid ușile și sertarele.",
+      "Alege unde trimiți fișierul. Dacă dispozitivul nu are partajare, video-ul se descarcă."
+     ],
+     "tip": "Funcția e în Pro. Unele dispozitive nu pot înregistra; atunci aplicația îți spune. Video-ul nu are sunet."
+    },
+    "en": {
+     "title": "An assembly video to send",
+     "use": "For sending the animation to a client or posting it online. Ebanist makes a short vertical video with the unit’s name, its size and your company.",
+     "steps": [
+      "Open **Design** and choose the unit.",
+      "In the bar above the 3D view, tap the video camera (**Save assembly video (Pro)**). It is next to the assembly triangle.",
+      "Wait for the recording to finish and keep the app open. At the end the doors and drawers open.",
+      "Choose where to send the file. If the device has no share menu, the video is downloaded."
+     ],
+     "tip": "This function is part of Pro. Some devices cannot record; the app tells you if that is the case. The video has no sound."
+    },
+    "it": {
+     "title": "Un video del montaggio da inviare",
+     "use": "Per mandare l’animazione al cliente o pubblicarla sui social. Ebanist crea un breve video verticale con il nome del mobile, le misure e la tua ditta.",
+     "steps": [
+      "Apri **Progetta** e scegli il mobile.",
+      "Nella barra sopra la vista 3D tocca la videocamera (**Salva video del montaggio (Pro)**). È accanto al triangolo del montaggio.",
+      "Aspetta la fine della registrazione e tieni aperta l’app. Alla fine si aprono ante e cassetti.",
+      "Scegli dove inviare il file. Se il dispositivo non ha la condivisione, il video viene scaricato."
+     ],
+     "tip": "La funzione è in Pro. Alcuni dispositivi non possono registrare; in quel caso l’app te lo dice. Il video è senza audio."
+    },
+    "fr": {
+     "title": "Une vidéo du montage à envoyer",
+     "use": "Pour envoyer l’animation au client ou la publier. Ebanist crée une courte vidéo verticale avec le nom du meuble, ses dimensions et votre entreprise.",
+     "steps": [
+      "Ouvrez **Concevoir** et choisissez le meuble.",
+      "Dans la barre au-dessus de la vue 3D, touchez la caméra (**Enregistrer la vidéo du montage (Pro)**). Elle est à côté du triangle de montage.",
+      "Attendez la fin de l’enregistrement et gardez l’application ouverte. À la fin, les portes et les tiroirs s’ouvrent.",
+      "Choisissez où envoyer le fichier. Si l’appareil n’a pas de menu de partage, la vidéo est téléchargée."
+     ],
+     "tip": "Cette fonction fait partie de Pro. Certains appareils ne peuvent pas enregistrer ; l’application vous le dit alors. La vidéo n’a pas de son."
+    },
+    "de": {
+     "title": "Ein Montagevideo zum Verschicken",
+     "use": "Um die Animation dem Kunden zu schicken oder zu veröffentlichen. Ebanist erstellt ein kurzes Hochformat-Video mit Name und Maßen des Möbels und Ihrer Firma.",
+     "steps": [
+      "Öffnen Sie **Entwerfen** und wählen Sie das Möbel.",
+      "Tippen Sie in der Leiste über der 3D-Ansicht auf die Videokamera (**Montagevideo speichern (Pro)**). Sie steht neben dem Montage-Dreieck.",
+      "Warten Sie das Ende der Aufnahme ab und lassen Sie die App geöffnet. Am Schluss öffnen sich Türen und Schubladen.",
+      "Wählen Sie, wohin die Datei gehen soll. Hat das Gerät kein Teilen-Menü, wird das Video heruntergeladen."
+     ],
+     "tip": "Diese Funktion gehört zu Pro. Manche Geräte können nicht aufnehmen; die App sagt es Ihnen dann. Das Video hat keinen Ton."
+    },
+    "pl": {
+     "title": "Film z montażu do wysłania",
+     "use": "Gdy chcesz wysłać animację klientowi albo ją opublikować. Ebanist robi krótki pionowy film z nazwą mebla, wymiarami i twoją firmą.",
+     "steps": [
+      "Otwórz **Projektuj** i wybierz mebel.",
+      "Na pasku nad widokiem 3D dotknij kamery (**Zapisz film z montażu (Pro)**). Jest obok trójkąta montażu.",
+      "Poczekaj na koniec nagrywania i nie zamykaj aplikacji. Na końcu otwierają się drzwi i szuflady.",
+      "Wybierz, dokąd wysłać plik. Jeśli urządzenie nie ma udostępniania, film zostanie pobrany."
+     ],
+     "tip": "Ta funkcja jest w Pro. Niektóre urządzenia nie mogą nagrywać; wtedy aplikacja o tym informuje. Film nie ma dźwięku."
+    },
+    "es": {
+     "title": "Un vídeo del montaje para enviar",
+     "use": "Para mandar la animación al cliente o publicarla. Ebanist hace un vídeo vertical corto con el nombre del mueble, sus medidas y tu empresa.",
+     "steps": [
+      "Abre **Diseñar** y elige el mueble.",
+      "En la barra de encima de la vista 3D, toca la cámara de vídeo (**Guardar vídeo del montaje (Pro)**). Está al lado del triángulo de montaje.",
+      "Espera a que termine la grabación y no cierres la aplicación. Al final se abren las puertas y los cajones.",
+      "Elige adónde enviar el archivo. Si el dispositivo no permite compartir, el vídeo se descarga."
+     ],
+     "tip": "Esta función es de Pro. Algunos dispositivos no pueden grabar; en ese caso la aplicación te avisa. El vídeo no tiene sonido."
+    }
+   }
+  }
+ ]
+}

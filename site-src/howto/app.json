@@ -1,0 +1,476 @@
+{
+ "items": [
+  {
+   "id": "btnHelp",
+   "els": [
+    "btnHelp"
+   ],
+   "t": {
+    "ro": {
+     "title": "Ajutor în aplicație",
+     "use": "Când te blochezi, cauți răspunsul fără să ieși din aplicație. Textele de ajutor merg și fără internet.",
+     "steps": [
+      "Pe telefon, apasă sus butonul cu patru pătrate, apoi **Aplicația** și **Ajutor**. Pe tabletă și PC, apasă semnul întrebării de sus.",
+      "Scrie un cuvânt în căsuța de căutare, de exemplu PDF.",
+      "Apasă un subiect sau o întrebare ca să o deschizi.",
+      "Apasă **Cum se face, cu imagini** pentru ghidurile de pe site.",
+      "Apasă **Noutăți** ca să vezi ce s-a schimbat în ultimele versiuni."
+     ],
+     "tip": "Nu ai găsit răspunsul? Adresa noastră de e-mail este la sfârșitul foii."
+    },
+    "en": {
+     "title": "Help in the app",
+     "use": "When you are stuck, look for the answer without leaving the app. The help texts work offline too.",
+     "steps": [
+      "On a phone, tap the button with four squares at the top, then **The app** and **Help**. On a tablet or PC, tap the question mark at the top.",
+      "Type a word in the search box, for example PDF.",
+      "Tap a topic or a question to open it.",
+      "Tap **How to, with pictures** for the guides on the website.",
+      "Tap **What's new** to see what changed in the latest versions."
+     ],
+     "tip": "Did not find the answer? Our e-mail address is at the end of the sheet."
+    },
+    "it": {
+     "title": "Guida nell’app",
+     "use": "Quando ti blocchi, cerchi la risposta senza uscire dall’app. I testi della guida funzionano anche senza internet.",
+     "steps": [
+      "Sul telefono tocca in alto il pulsante con quattro quadrati, poi **L’app** e **Guida**. Su tablet e PC tocca il punto interrogativo in alto.",
+      "Scrivi una parola nella casella di ricerca, per esempio PDF.",
+      "Tocca un argomento o una domanda per aprirla.",
+      "Tocca **Come si fa, con immagini** per le guide sul sito.",
+      "Tocca **Novità** per vedere cosa è cambiato nelle ultime versioni."
+     ],
+     "tip": "Non hai trovato la risposta? Il nostro indirizzo e-mail è in fondo al pannello."
+    },
+    "fr": {
+     "title": "Aide dans l’application",
+     "use": "Quand vous êtes bloqué, cherchez la réponse sans quitter l’application. Les textes d’aide fonctionnent aussi hors ligne.",
+     "steps": [
+      "Sur téléphone, touchez en haut le bouton aux quatre carrés, puis **L’application** et **Aide**. Sur tablette et PC, touchez le point d’interrogation en haut.",
+      "Saisissez un mot dans la case de recherche, par exemple PDF.",
+      "Touchez un sujet ou une question pour l’ouvrir.",
+      "Touchez **Mode d’emploi en images** pour les guides du site.",
+      "Touchez **Nouveautés** pour voir ce qui a changé dans les dernières versions."
+     ],
+     "tip": "Vous n’avez pas trouvé ? Notre adresse e-mail se trouve en bas du panneau."
+    },
+    "de": {
+     "title": "Hilfe in der App",
+     "use": "Wenn Sie nicht weiterkommen, finden Sie die Antwort, ohne die App zu verlassen. Die Hilfetexte funktionieren auch offline.",
+     "steps": [
+      "Tippen Sie auf dem Telefon oben auf die Schaltfläche mit den vier Quadraten, dann auf **Die App** und **Hilfe**. Auf Tablet und PC tippen Sie oben auf das Fragezeichen.",
+      "Geben Sie ein Wort in das Suchfeld ein, zum Beispiel PDF.",
+      "Tippen Sie auf ein Thema oder eine Frage, um sie zu öffnen.",
+      "Tippen Sie auf **So geht’s, mit Bildern**, um die Anleitungen auf der Website zu sehen.",
+      "Tippen Sie auf **Neuigkeiten**, um zu sehen, was sich in den letzten Versionen geändert hat."
+     ],
+     "tip": "Keine Antwort gefunden? Unsere E-Mail-Adresse steht ganz unten in der Hilfe."
+    },
+    "pl": {
+     "title": "Pomoc w aplikacji",
+     "use": "Gdy utkniesz, szukasz odpowiedzi bez wychodzenia z aplikacji. Teksty pomocy działają też bez internetu.",
+     "steps": [
+      "Na telefonie dotknij u góry przycisku z czterema kwadratami, potem **Aplikacja** i **Pomoc**. Na tablecie i komputerze dotknij znaku zapytania u góry.",
+      "Wpisz słowo w polu wyszukiwania, na przykład PDF.",
+      "Dotknij tematu lub pytania, aby je otworzyć.",
+      "Dotknij **Jak to zrobić, z obrazami**, aby przejść do przewodników na stronie.",
+      "Dotknij **Nowości**, aby zobaczyć, co się zmieniło w ostatnich wersjach."
+     ],
+     "tip": "Nie ma odpowiedzi? Nasz adres e-mail jest na samym dole okna pomocy."
+    },
+    "es": {
+     "title": "Ayuda en la aplicación",
+     "use": "Cuando te atascas, buscas la respuesta sin salir de la aplicación. Los textos de ayuda funcionan también sin internet.",
+     "steps": [
+      "En el móvil, toca arriba el botón de los cuatro cuadrados, luego **La aplicación** y **Ayuda**. En tableta y PC, toca el signo de interrogación de arriba.",
+      "Escribe una palabra en el buscador, por ejemplo PDF.",
+      "Toca un tema o una pregunta para abrirla.",
+      "Toca **Cómo se hace, con imágenes** para ver las guías de la web.",
+      "Toca **Novedades** para ver qué ha cambiado en las últimas versiones."
+     ],
+     "tip": "¿No encuentras la respuesta? Nuestra dirección de correo está al final del panel."
+    }
+   }
+  },
+  {
+   "id": "btnAccount",
+   "els": [
+    "btnAccount"
+   ],
+   "t": {
+    "ro": {
+     "title": "Cont: aceleași proiecte pe telefon și pe calculator",
+     "use": "Lucrezi pe telefon la client și continui pe calculator în atelier. Contul este gratuit și nu e obligatoriu.",
+     "steps": [
+      "Apasă sus pictograma **Cont**, silueta de lângă **Setări**.",
+      "Scrie adresa de e-mail și o parolă, apoi apasă **Creează cont**.",
+      "Deschide mesajul primit pe e-mail și confirmă adresa.",
+      "Apasă **Conectare** pe fiecare dispozitiv, cu aceeași adresă și aceeași parolă.",
+      "Lucrează normal: proiectele, setările și stocul se sincronizează când ai internet."
+     ],
+     "tip": "Dacă ai schimbat același proiect pe două dispozitive înainte de sincronizare, nu se pierde nimic: varianta de pe dispozitiv rămâne ca o copie separată."
+    },
+    "en": {
+     "title": "Account: the same projects on phone and computer",
+     "use": "Work on the phone at the client’s and carry on at the computer in the workshop. The account is free and optional.",
+     "steps": [
+      "At the top, tap the **Account** icon, the figure next to **Settings**.",
+      "Type your e-mail address and a password, then tap **Create account**.",
+      "Open the message you receive by e-mail and confirm the address.",
+      "Tap **Sign in** on each device, with the same address and password.",
+      "Work as usual: projects, settings and stock sync when you are online."
+     ],
+     "tip": "If you changed the same project on two devices before syncing, nothing is lost: the version on the device stays as a separate copy."
+    },
+    "it": {
+     "title": "Account: gli stessi progetti su telefono e computer",
+     "use": "Lavori sul telefono dal cliente e continui al computer in laboratorio. L’account è gratuito e non obbligatorio.",
+     "steps": [
+      "Tocca in alto l’icona **Account**, la sagoma accanto a **Impostazioni**.",
+      "Scrivi l’indirizzo e-mail e una password, poi tocca **Crea account**.",
+      "Apri il messaggio ricevuto via e-mail e conferma l’indirizzo.",
+      "Tocca **Accedi** su ogni dispositivo, con lo stesso indirizzo e la stessa password.",
+      "Lavora normalmente: progetti, impostazioni e magazzino si sincronizzano quando sei online."
+     ],
+     "tip": "Se hai modificato lo stesso progetto su due dispositivi prima della sincronizzazione, non perdi nulla: la versione del dispositivo resta come copia separata."
+    },
+    "fr": {
+     "title": "Compte : les mêmes projets sur téléphone et ordinateur",
+     "use": "Vous travaillez sur téléphone chez le client et continuez sur ordinateur à l’atelier. Le compte est gratuit et facultatif.",
+     "steps": [
+      "Touchez en haut l’icône **Compte**, la silhouette à côté de **Réglages**.",
+      "Saisissez votre adresse e-mail et un mot de passe, puis touchez **Créer un compte**.",
+      "Ouvrez le message reçu par e-mail et confirmez l’adresse.",
+      "Touchez **Se connecter** sur chaque appareil, avec la même adresse et le même mot de passe.",
+      "Travaillez normalement : projets, réglages et stock se synchronisent quand vous êtes en ligne."
+     ],
+     "tip": "Si vous avez modifié le même projet sur deux appareils avant la synchronisation, rien n’est perdu : la version de l’appareil reste comme copie séparée."
+    },
+    "de": {
+     "title": "Konto: dieselben Projekte auf Telefon und Computer",
+     "use": "Sie arbeiten beim Kunden mit dem Telefon und machen in der Werkstatt am Computer weiter. Das Konto ist kostenlos und freiwillig.",
+     "steps": [
+      "Tippen Sie oben auf das Symbol **Konto**, die Figur neben **Einstellungen**.",
+      "Geben Sie Ihre E-Mail-Adresse und ein Passwort ein und tippen Sie auf **Konto erstellen**.",
+      "Öffnen Sie die Nachricht in Ihrem Postfach und bestätigen Sie die Adresse.",
+      "Tippen Sie auf jedem Gerät auf **Anmelden**, mit derselben Adresse und demselben Passwort.",
+      "Arbeiten Sie wie gewohnt: Projekte, Einstellungen und Bestand werden synchronisiert, sobald Sie online sind."
+     ],
+     "tip": "Haben Sie dasselbe Projekt vor dem Abgleich auf zwei Geräten geändert, geht nichts verloren: Die Version auf dem Gerät bleibt als eigene Kopie erhalten."
+    },
+    "pl": {
+     "title": "Konto: te same projekty na telefonie i komputerze",
+     "use": "U klienta pracujesz na telefonie, a w warsztacie kończysz na komputerze. Konto jest darmowe i nieobowiązkowe.",
+     "steps": [
+      "Dotknij u góry ikony **Konto**, sylwetki obok **Ustawienia**.",
+      "Wpisz adres e-mail i hasło, potem dotknij **Utwórz konto**.",
+      "Otwórz wiadomość, którą dostaniesz e-mailem, i potwierdź adres.",
+      "Dotknij **Zaloguj się** na każdym urządzeniu, z tym samym adresem i hasłem.",
+      "Pracuj jak zwykle: projekty, ustawienia i stan magazynu synchronizują się, gdy masz internet."
+     ],
+     "tip": "Jeśli ten sam projekt został zmieniony na dwóch urządzeniach przed synchronizacją, nic nie ginie: wersja z urządzenia zostaje jako osobna kopia."
+    },
+    "es": {
+     "title": "Cuenta: los mismos proyectos en el móvil y en el ordenador",
+     "use": "Trabajas con el móvil en casa del cliente y sigues en el ordenador del taller. La cuenta es gratuita y opcional.",
+     "steps": [
+      "Toca arriba el icono **Cuenta**, la silueta junto a **Ajustes**.",
+      "Escribe tu correo y una contraseña, y toca **Crear cuenta**.",
+      "Abre el mensaje que recibes por correo y confirma la dirección.",
+      "Toca **Iniciar sesión** en cada dispositivo, con el mismo correo y la misma contraseña.",
+      "Trabaja con normalidad: proyectos, ajustes y stock se sincronizan cuando tienes internet."
+     ],
+     "tip": "Si cambiaste el mismo proyecto en dos dispositivos antes de sincronizar, no se pierde nada: la versión del dispositivo queda como copia aparte."
+    }
+   }
+  },
+  {
+   "id": "btnSettings",
+   "els": [
+    "btnSettings"
+   ],
+   "t": {
+    "ro": {
+     "title": "Setări: placa ta, prețurile tale, firma ta",
+     "use": "Le completezi o dată, la început. De ele depind planul de tăiere, costul și datele firmei de pe documente.",
+     "steps": [
+      "Apasă sus rotița **Setări**.",
+      "La **Firmă și ofertă** scrie numele firmei și datele de contact.",
+      "La **Panou și debitare** pune mărimea plăcii, grosimea pânzei și cât îndrepți pe fiecare latură.",
+      "La **Prețuri** pune prețurile tale, manopera, marja și TVA-ul.",
+      "La **Aplicație și aspect** alegi limba și aspectul deschis sau închis.",
+      "Apasă **Salvează**."
+     ],
+     "tip": "Setările sunt comune tuturor proiectelor. Prețurile de la început sunt numai un punct de plecare: pune-le pe ale tale înainte de prima ofertă."
+    },
+    "en": {
+     "title": "Settings: your board, your prices, your company",
+     "use": "Fill them in once, at the start. The cutting plan, the cost and the company details on documents depend on them.",
+     "steps": [
+      "At the top, tap the **Settings** gear.",
+      "Under **Company & quotes**, type your company name and contact details.",
+      "Under **Panel & cutting**, enter the board size, the blade thickness and how much you trim off each side.",
+      "Under **Prices**, enter your own prices, labour, margin and VAT.",
+      "Under **App & appearance**, choose the language and the light or dark look.",
+      "Tap **Save**."
+     ],
+     "tip": "Settings are shared by all projects. The prices you find at first are only a starting point: enter your own before the first quote."
+    },
+    "it": {
+     "title": "Impostazioni: la tua lastra, i tuoi prezzi, la tua azienda",
+     "use": "Le compili una volta, all’inizio. Da qui dipendono il piano di taglio, il costo e i dati dell’azienda sui documenti.",
+     "steps": [
+      "Tocca in alto l’ingranaggio **Impostazioni**.",
+      "In **Azienda e offerta** scrivi il nome dell’azienda e i contatti.",
+      "In **Pannello e taglio** metti il formato della lastra, lo spessore della lama e quanto rifili per lato.",
+      "In **Prezzi** metti i tuoi prezzi, la manodopera, il margine e l’IVA.",
+      "In **App e aspetto** scegli la lingua e l’aspetto chiaro o scuro.",
+      "Tocca **Salva**."
+     ],
+     "tip": "Le impostazioni valgono per tutti i progetti. I prezzi iniziali sono solo un punto di partenza: metti i tuoi prima del primo preventivo."
+    },
+    "fr": {
+     "title": "Réglages : votre panneau, vos prix, votre société",
+     "use": "À remplir une fois, au début. Le plan de coupe, le coût et les coordonnées sur les documents en dépendent.",
+     "steps": [
+      "Touchez en haut la roue dentée **Réglages**.",
+      "Dans **Société et devis**, saisissez le nom de votre société et vos coordonnées.",
+      "Dans **Panneau et débit**, indiquez le format du panneau, l’épaisseur de la lame et le délignage par côté.",
+      "Dans **Prix**, saisissez vos prix, la main-d’œuvre, la marge et la TVA.",
+      "Dans **App et affichage**, choisissez la langue et l’affichage clair ou sombre.",
+      "Touchez **Enregistrer**."
+     ],
+     "tip": "Les réglages valent pour tous les projets. Les prix affichés au début ne sont qu’un point de départ : mettez les vôtres avant le premier devis."
+    },
+    "de": {
+     "title": "Einstellungen: Ihre Platte, Ihre Preise, Ihre Firma",
+     "use": "Einmal am Anfang ausfüllen. Schnittplan, Kosten und Firmendaten auf den Dokumenten hängen davon ab.",
+     "steps": [
+      "Tippen Sie oben auf das Zahnrad **Einstellungen**.",
+      "Unter **Firma und Angebot** geben Sie Firmenname und Kontaktdaten ein.",
+      "Unter **Platte und Zuschnitt** geben Sie das Plattenformat, die Sägeblattdicke und die Besäumung je Seite ein.",
+      "Unter **Preise** geben Sie Ihre Preise, den Arbeitslohn, die Marge und die Mehrwertsteuer ein.",
+      "Unter **App und Darstellung** wählen Sie die Sprache und die helle oder dunkle Darstellung.",
+      "Tippen Sie auf **Speichern**."
+     ],
+     "tip": "Die Einstellungen gelten für alle Projekte. Die Preise am Anfang sind nur Ausgangswerte: Tragen Sie Ihre eigenen vor dem ersten Angebot ein."
+    },
+    "pl": {
+     "title": "Ustawienia: Twoja płyta, Twoje ceny, Twoja firma",
+     "use": "Wypełniasz je raz, na początku. Od nich zależą plan cięcia, koszt i dane firmy na dokumentach.",
+     "steps": [
+      "Dotknij u góry koła zębatego **Ustawienia**.",
+      "W **Firma i oferta** wpisz nazwę firmy i dane kontaktowe.",
+      "W **Płyta i cięcie** podaj format płyty, grubość piły i obrównanie na stronę.",
+      "W **Ceny** wpisz swoje ceny, robociznę, marżę i VAT.",
+      "W **Aplikacja i wygląd** wybierz język oraz jasny lub ciemny wygląd.",
+      "Dotknij **Zapisz**."
+     ],
+     "tip": "Ustawienia są wspólne dla wszystkich projektów. Ceny początkowe to tylko punkt wyjścia: wpisz własne przed pierwszą ofertą."
+    },
+    "es": {
+     "title": "Ajustes: tu tablero, tus precios, tu empresa",
+     "use": "Los rellenas una vez, al principio. De ellos dependen el plan de corte, el coste y los datos de la empresa en los documentos.",
+     "steps": [
+      "Toca arriba la rueda **Ajustes**.",
+      "En **Empresa y oferta** escribe el nombre de la empresa y los datos de contacto.",
+      "En **Tablero y corte** pon el formato del tablero, el grosor de la sierra y el saneado por lado.",
+      "En **Precios** pon tus precios, la mano de obra, el margen y el IVA.",
+      "En **App y aspecto** eliges el idioma y el aspecto claro u oscuro.",
+      "Toca **Guardar**."
+     ],
+     "tip": "Los ajustes valen para todos los proyectos. Los precios iniciales son solo un punto de partida: pon los tuyos antes del primer presupuesto."
+    }
+   }
+  },
+  {
+   "id": "btnJson",
+   "els": [
+    "btnJson"
+   ],
+   "t": {
+    "ro": {
+     "title": "Backup proiect (JSON): un singur proiect, într-un fișier",
+     "use": "Vrei să dai un proiect unui coleg sau să păstrezi o variantă înainte de modificări. Primești un fișier care se poate deschide în orice Ebanist.",
+     "steps": [
+      "Deschide proiectul și mergi la **Documente**.",
+      "Coboară sub grupele de documente și apasă **Backup proiect (JSON)**.",
+      "Fișierul .json se salvează pe dispozitiv. Trimite-l sau păstrează-l.",
+      "Pe celălalt dispozitiv, în **Proiecte**, apasă **Importă** și alege fișierul.",
+      "Proiectul apare ca proiect nou, lângă cele existente."
+     ],
+     "tip": "Fișierul conține și materialele adăugate de tine care sunt folosite în proiect. Exportul este gratuit, dar proiectul importat se numără la limita versiunii gratuite."
+    },
+    "en": {
+     "title": "Project backup (JSON): a single project in a file",
+     "use": "For passing a project to a colleague or keeping a version before you change it. You get a file that any Ebanist can open.",
+     "steps": [
+      "Open the project and go to **Documents**.",
+      "Scroll below the document groups and tap **Project backup (JSON)**.",
+      "The .json file is saved on your device. Send it or keep it.",
+      "On the other device, in **Projects**, tap **Import** and choose the file.",
+      "The project appears as a new project, next to the existing ones."
+     ],
+     "tip": "The file also carries the materials you added yourself and used in the project. Exporting is free, but an imported project counts towards the limit of the free version."
+    },
+    "it": {
+     "title": "Backup progetto (JSON): un solo progetto in un file",
+     "use": "Per passare un progetto a un collega o tenere una versione prima di modificarla. Ottieni un file che si apre in qualsiasi Ebanist.",
+     "steps": [
+      "Apri il progetto e vai su **Documenti**.",
+      "Scendi sotto i gruppi di documenti e tocca **Backup progetto (JSON)**.",
+      "Il file .json si salva sul dispositivo. Invialo o conservalo.",
+      "Sull’altro dispositivo, in **Progetti**, tocca **Importa** e scegli il file.",
+      "Il progetto compare come nuovo, accanto a quelli esistenti."
+     ],
+     "tip": "Il file contiene anche i materiali aggiunti da te e usati nel progetto. L’esportazione è gratis, ma il progetto importato conta nel limite della versione gratuita."
+    },
+    "fr": {
+     "title": "Sauvegarde projet (JSON) : un seul projet dans un fichier",
+     "use": "Pour transmettre un projet à un collègue ou garder une version avant de la modifier. Vous obtenez un fichier que tout Ebanist peut ouvrir.",
+     "steps": [
+      "Ouvrez le projet et allez dans **Documents**.",
+      "Descendez sous les groupes de documents et touchez **Sauvegarde projet (JSON)**.",
+      "Le fichier .json est enregistré sur l’appareil. Envoyez-le ou gardez-le.",
+      "Sur l’autre appareil, dans **Projets**, touchez **Importer** et choisissez le fichier.",
+      "Le projet apparaît comme nouveau projet, à côté des autres."
+     ],
+     "tip": "Le fichier contient aussi les matériaux que vous avez ajoutés et utilisés dans le projet. L’export est gratuit, mais le projet importé compte dans la limite de la version gratuite."
+    },
+    "de": {
+     "title": "Projektsicherung (JSON): ein einzelnes Projekt als Datei",
+     "use": "Um ein Projekt an Kollegen weiterzugeben oder einen Stand vor Änderungen aufzuheben. Sie erhalten eine Datei, die sich in jedem Ebanist öffnen lässt.",
+     "steps": [
+      "Öffnen Sie das Projekt und gehen Sie zu **Dokumente**.",
+      "Scrollen Sie bis unter die Dokumentgruppen und tippen Sie auf **Projektsicherung (JSON)**.",
+      "Die .json-Datei wird auf dem Gerät gespeichert. Senden Sie sie oder heben Sie sie auf.",
+      "Tippen Sie auf dem anderen Gerät unter **Projekte** auf **Importieren** und wählen Sie die Datei.",
+      "Das Projekt erscheint als neues Projekt neben den vorhandenen."
+     ],
+     "tip": "Die Datei enthält auch die von Ihnen hinzugefügten Materialien, die im Projekt verwendet werden. Der Export ist kostenlos, das importierte Projekt zählt aber zur Grenze der kostenlosen Version."
+    },
+    "pl": {
+     "title": "Kopia projektu (JSON): jeden projekt w pliku",
+     "use": "Gdy chcesz przekazać projekt koledze albo zachować wersję przed zmianami. Dostajesz plik, który otworzy każdy Ebanist.",
+     "steps": [
+      "Otwórz projekt i przejdź do **Dokumenty**.",
+      "Przewiń poniżej grup dokumentów i dotknij **Kopia projektu (JSON)**.",
+      "Plik .json zapisuje się na urządzeniu. Wyślij go lub zachowaj.",
+      "Na drugim urządzeniu, w **Projekty**, dotknij **Importuj** i wybierz plik.",
+      "Projekt pojawi się jako nowy, obok istniejących."
+     ],
+     "tip": "Plik zawiera też dodane przez Ciebie materiały użyte w projekcie. Eksport jest darmowy, ale zaimportowany projekt liczy się do limitu wersji darmowej."
+    },
+    "es": {
+     "title": "Copia del proyecto (JSON): un solo proyecto en un archivo",
+     "use": "Para pasar un proyecto a un compañero o guardar una versión antes de cambiarla. Obtienes un archivo que se abre en cualquier Ebanist.",
+     "steps": [
+      "Abre el proyecto y ve a **Documentos**.",
+      "Baja por debajo de los grupos de documentos y toca **Copia del proyecto (JSON)**.",
+      "El archivo .json se guarda en el dispositivo. Envíalo o consérvalo.",
+      "En el otro dispositivo, en **Proyectos**, toca **Importar** y elige el archivo.",
+      "El proyecto aparece como nuevo, junto a los que ya tenías."
+     ],
+     "tip": "El archivo incluye también los materiales que añadiste y usaste en el proyecto. Exportar es gratis, pero el proyecto importado cuenta para el límite de la versión gratuita."
+    }
+   }
+  },
+  {
+   "id": "htBackup",
+   "els": [],
+   "t": {
+    "ro": {
+     "title": "Copia de siguranță completă și restaurarea",
+     "use": "Dacă pierzi sau schimbi telefonul, un singur fișier îți aduce înapoi proiectele, setările, stocul și pozele de releveu.",
+     "steps": [
+      "Deschide **Setări** și apoi **Datele tale**.",
+      "Apasă **Backup complet (tot)**. Pe telefon se poate deschide fereastra de trimitere.",
+      "Dacă aplicația întreabă de chei, alege **Nu, fără chei** sau **Da, cu parolă**. Parola nu se poate recupera.",
+      "Păstrează fișierul în altă parte decât pe acest dispozitiv.",
+      "Pe dispozitivul nou, în același loc, apasă **Restaurează din fișier (backup .json)** și alege fișierul.",
+      "Confirmă. Datele din fișier le înlocuiesc pe cele de acum."
+     ],
+     "tip": "Ai restaurat din greșeală? Apasă imediat **ANULEAZĂ**, în bara de jos. Copia automată din **Datele tale** stă pe același dispozitiv, deci nu ține loc de fișier."
+    },
+    "en": {
+     "title": "Full backup and restore",
+     "use": "If you lose or change your phone, a single file brings back your projects, settings, stock and survey photos.",
+     "steps": [
+      "Open **Settings**, then **Your data**.",
+      "Tap **Full backup (everything)**. On a phone, the sharing window may open.",
+      "If the app asks about keys, choose **No, without keys** or **Yes, with a password**. The password cannot be recovered.",
+      "Keep the file somewhere other than this device.",
+      "On the new device, in the same place, tap **Restore from file (.json backup)** and choose the file.",
+      "Confirm. The data in the file replaces the current data."
+     ],
+     "tip": "Restored by mistake? Tap **UNDO** straight away, in the bar at the bottom. The automatic copy under **Your data** stays on the same device, so it does not replace a file."
+    },
+    "it": {
+     "title": "Backup completo e ripristino",
+     "use": "Se perdi o cambi telefono, un solo file ti riporta progetti, impostazioni, magazzino e foto del rilievo.",
+     "steps": [
+      "Apri **Impostazioni**, poi **I tuoi dati**.",
+      "Tocca **Backup completo (tutto)**. Sul telefono può aprirsi la finestra di condivisione.",
+      "Se l’app chiede delle chiavi, scegli **No, senza chiavi** o **Sì, con password**. La password non si può recuperare.",
+      "Conserva il file in un posto diverso da questo dispositivo.",
+      "Sul nuovo dispositivo, nello stesso punto, tocca **Ripristina da file (backup .json)** e scegli il file.",
+      "Conferma. I dati del file sostituiscono quelli attuali."
+     ],
+     "tip": "Hai ripristinato per sbaglio? Tocca subito **ANNULLA**, nella barra in basso. La copia automatica in **I tuoi dati** resta sullo stesso dispositivo, quindi non sostituisce il file."
+    },
+    "fr": {
+     "title": "Sauvegarde complète et restauration",
+     "use": "Si vous perdez ou changez de téléphone, un seul fichier vous rend projets, réglages, stock et photos du relevé.",
+     "steps": [
+      "Ouvrez **Réglages**, puis **Vos données**.",
+      "Touchez **Sauvegarde complète**. Sur téléphone, la fenêtre de partage peut s’ouvrir.",
+      "Si l’application parle des clés, choisissez **Non, sans clés** ou **Oui, avec mot de passe**. Le mot de passe ne peut pas être récupéré.",
+      "Gardez le fichier ailleurs que sur cet appareil.",
+      "Sur le nouvel appareil, au même endroit, touchez **Restaurer depuis un fichier (sauvegarde .json)** et choisissez le fichier.",
+      "Confirmez. Les données du fichier remplacent celles en place."
+     ],
+     "tip": "Restauration faite par erreur ? Touchez tout de suite **ANNULER**, dans la barre du bas. La copie automatique de **Vos données** reste sur le même appareil : elle ne remplace pas un fichier."
+    },
+    "de": {
+     "title": "Vollständige Sicherung und Wiederherstellung",
+     "use": "Wenn Sie das Telefon verlieren oder wechseln, bringt eine einzige Datei Projekte, Einstellungen, Bestand und Aufmaßfotos zurück.",
+     "steps": [
+      "Öffnen Sie **Einstellungen** und dann **Ihre Daten**.",
+      "Tippen Sie auf **Vollständige Sicherung (alles)**. Auf dem Telefon kann sich das Teilen-Fenster öffnen.",
+      "Fragt die App nach Schlüsseln, wählen Sie **Nein, ohne Schlüssel** oder **Ja, mit Passwort**. Das Passwort lässt sich nicht wiederherstellen.",
+      "Bewahren Sie die Datei nicht nur auf diesem Gerät auf.",
+      "Tippen Sie auf dem neuen Gerät an derselben Stelle auf **Aus Datei wiederherstellen (.json-Sicherung)** und wählen Sie die Datei.",
+      "Bestätigen Sie. Die Daten aus der Datei ersetzen die aktuellen."
+     ],
+     "tip": "Versehentlich wiederhergestellt? Tippen Sie sofort unten in der Leiste auf **RÜCKGÄNGIG**. Die automatische Kopie unter **Ihre Daten** liegt auf demselben Gerät und ersetzt deshalb keine Datei."
+    },
+    "pl": {
+     "title": "Pełna kopia zapasowa i przywracanie",
+     "use": "Gdy zgubisz lub zmienisz telefon, jeden plik przywróci projekty, ustawienia, stan magazynu i zdjęcia z pomiaru.",
+     "steps": [
+      "Otwórz **Ustawienia**, potem **Twoje dane**.",
+      "Dotknij **Pełna kopia (wszystko)**. Na telefonie może się otworzyć okno udostępniania.",
+      "Jeśli aplikacja zapyta o klucze, wybierz **Nie, bez kluczy** lub **Tak, z hasłem**. Hasła nie da się odzyskać.",
+      "Przechowuj plik w innym miejscu niż to urządzenie.",
+      "Na nowym urządzeniu, w tym samym miejscu, dotknij **Przywróć z pliku (kopia .json)** i wybierz plik.",
+      "Potwierdź. Dane z pliku zastąpią bieżące."
+     ],
+     "tip": "Przywrócono przez pomyłkę? Od razu dotknij **COFNIJ** na dolnym pasku. Kopia automatyczna w **Twoje dane** jest na tym samym urządzeniu, więc nie zastępuje pliku."
+    },
+    "es": {
+     "title": "Copia de seguridad completa y restauración",
+     "use": "Si pierdes o cambias el móvil, un solo archivo te devuelve proyectos, ajustes, stock y fotos de la medición.",
+     "steps": [
+      "Abre **Ajustes** y luego **Tus datos**.",
+      "Toca **Copia completa (todo)**. En el móvil puede abrirse la ventana para compartir.",
+      "Si la aplicación pregunta por las claves, elige **No, sin claves** o **Sí, con contraseña**. La contraseña no se puede recuperar.",
+      "Guarda el archivo en un sitio distinto de este dispositivo.",
+      "En el dispositivo nuevo, en el mismo lugar, toca **Restaurar desde archivo (copia .json)** y elige el archivo.",
+      "Confirma. Los datos del archivo sustituyen a los actuales."
+     ],
+     "tip": "¿Has restaurado por error? Toca enseguida **DESHACER**, en la barra de abajo. La copia automática de **Tus datos** está en el mismo dispositivo, así que no sustituye al archivo."
+    }
+   }
+  }
+ ]
+}
