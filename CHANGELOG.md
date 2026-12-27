@@ -3,6 +3,12 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.217.0 — 27 decembrie 2026
+
+**Nume pentru cititorul de ecran (D-311, N-10).** Un câmp cu eticheta deasupra e legat singur de ea (`ebanist-a11y.js`), și în foile desenate mai târziu; butoanele-pictogramă din Listă, filtrul de furnizor și câmpurile din rânduri au nume, în 7 limbi. Nimic nu se schimbă pe ecran, în afară de indicația de pe butoanele din Listă.
+
+**Fundalul camerei schematice (N-08)** e cald și neutru, nu verde. Un corp singur și modul Render rămân ca înainte.
+
 ## 5.216.0 — 27 decembrie 2026
 
 **Demo-ul Calma Materica în limba aplicației (D-310, N-09).** Numele corpurilor și ale blaturilor (122 de nume, 7 limbi) se traduc la încărcare; codul din față («K01») rămâne. Piesele, cotele, așezarea și prețul sunt identice în toate limbile. Reparat pe drum: la traducere, un corp cu nume la fel în două limbi sărea la începutul listei (și în demo-ul «Living»). Copiile deja încărcate își păstrează numele.

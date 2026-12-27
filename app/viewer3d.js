@@ -751,7 +751,8 @@ function tileTexture() {
 }
 /* podeaua camerei: poligonul pereților, plăci de 600 mm (se vede scara) */
 function setRoom(room) {
-  R.room = room || null;
+  const was = !!R.room; R.room = room || null;
+  if (was !== !!R.room) R.scene.background = gradientBg(R.dark, !!R.st.lux, !!R.st.render);
   const poly = room && room.floor && room.floor.length >= 3 ? room.floor : null;
   /* room.tone = culoarea (hex) a podelei, opțional (proiectele demo o pun mai închisă); fără el, ca înainte */
   if (R.floor && room && !RSTYLE) R.floor.material.color.setHex(room.tone != null ? room.tone : 0xb5ac9a);
@@ -1096,11 +1097,14 @@ const SNAP = 0.00025;
 
 let R = null;
 
+/* D-311: camera schematică are un fundal cald, neutru (verdele viu al aplicației se vedea deasupra pereților și schimba ochiul la culori); un corp singur rămâne ca înainte */
+const ROOM_BG = { light: ["#f6f3ed", "#eae5db", "#dad3c6"], dark: ["#3b3631", "#25221f", "#141210"] };
 function gradientBg(dark, lux, render) {
   const cv = document.createElement("canvas"); cv.width = 4; cv.height = 256;
   const g = cv.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, 256);
   if (render && window.EBRender) { const bg = window.EBRender.PALETTE.bg.map(h => "#" + h.toString(16).padStart(6, "0")); gr.addColorStop(0, bg[0]); gr.addColorStop(.6, bg[1]); gr.addColorStop(1, bg[2]); }
   else if (lux) { gr.addColorStop(0, "#2b2622"); gr.addColorStop(.55, "#15120f"); gr.addColorStop(1, "#060505"); }
+  else if (R && R.room) ROOM_BG[dark ? "dark" : "light"].forEach((c, i) => gr.addColorStop([0, .62, 1][i], c));
   else if (dark) { gr.addColorStop(0, "#1f4535"); gr.addColorStop(.62, "#10281d"); gr.addColorStop(1, "#08150f"); }
   else { gr.addColorStop(0, "#f4f5f1"); gr.addColorStop(.62, "#e6e8e1"); gr.addColorStop(1, "#d6d9cf"); }
   g.fillStyle = gr; g.fillRect(0, 0, 4, 256);

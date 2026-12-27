@@ -8954,6 +8954,39 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cx.close();
   }
 
+  /* D-311: fiecare câmp și buton vizibil are nume pentru cititorul de ecran, în română și după schimbarea limbii; camera schematică nu mai are fundal verde */
+  {
+    const cx = await browser.newContext({ viewport: { width: 1000, height: 900 } }), cp = await cx.newPage(), errs = []; cp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await cp.goto(URL + "?lang=ro"); await cp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro && window.GL3D, null, { timeout: 20000 });
+    const r = await cp.evaluate(async () => {
+      const w = ms => new Promise(z => setTimeout(z, ms)), bad = new Set(); let seen = 0;
+      const named = e => {
+        if ((e.getAttribute("aria-label") || "").trim() || (e.title || "").trim()) return true;
+        if ((e.getAttribute("aria-labelledby") || "").split(" ").some(i => i && document.getElementById(i) && document.getElementById(i).textContent.trim())) return true;
+        if (e.labels && [...e.labels].some(l => { const c = l.cloneNode(true); c.querySelectorAll("select,input,textarea,button").forEach(x => x.remove()); return c.textContent.trim(); })) return true;
+        return /^(BUTTON|SUMMARY|A)$/.test(e.tagName) && (/[\p{L}\p{N}]/u.test(e.textContent) || !!e.querySelector("img[alt]:not([alt=''])"));
+      };
+      const scan = at => document.querySelectorAll("button,select,input:not([type=hidden]),textarea,summary,a[href]").forEach(e => {
+        const sh = e.closest(".sheet"); if (!e.getClientRects().length || e.closest("[aria-hidden=true]") || (sh && !sh.classList.contains("on"))) return;
+        seen++; if (!named(e)) bad.add(at + ":" + (e.id || e.className || e.tagName) + "[" + Object.keys(e.dataset).join() + "]");
+      });
+      closeSheets(); await demoLoad("kitchen");
+      for (const lang of ["ro", "de"]) {
+        state.lang = lang; applyLang(); await w(50);
+        for (const v of ["projects", "list", "kitchen", "build", "survey", "nest", "summary"]) { setView(v); await w(120); document.querySelectorAll("#v-" + v + " details").forEach(d => d.open = true); await w(40); scan(lang + "/" + v); }
+        for (const id of ["btnSettings", "btnCatalog"]) { document.getElementById(id).click(); await w(200); document.querySelectorAll(".sheet.on details").forEach(d => d.open = true); await w(40); scan(lang + "/" + id); closeSheets(); }
+      }
+      const f = document.querySelector('#v-kitchen [data-ks="workH"]'), l = f && document.getElementById(f.getAttribute("aria-labelledby"));
+      return { seen, bad: [...bad].slice(0, 12), work: !!l && l === f.parentElement.querySelector("label"), sc: document.getElementById("scX").getAttribute("aria-label") };
+    });
+    ok("D-311: niciun câmp sau buton vizibil fără nume, în ro și de", r.seen > 300 && !r.bad.length && r.work && / — X mm$/.test(r.sc) && !errs.length, JSON.stringify(r) + errs.join("|"));
+    await cp.evaluate(async () => { document.documentElement.setAttribute("data-theme", "dark"); closeSheets(); await demoLoad("living"); GL3D.theme(); document.getElementById("btnRoom3D").click(); });
+    await cp.waitForFunction(() => { const s = document.querySelector("#room3dGL canvas"); if (!s || !s.width) return false; const v = document.createElement("canvas"); v.width = v.height = 1; const g = v.getContext("2d"); g.drawImage(s, 12, 12, 1, 1, 0, 0, 1, 1); return g.getImageData(0, 0, 1, 1).data[3] === 255; }, null, { timeout: 30000, polling: 250 }).catch(() => {});   // prima imagine 3D vine târziu fără placă video
+    const c = await cp.evaluate(() => { const at = (x, y) => { const s = [...document.querySelectorAll("#room3dGL canvas")].sort((a, b) => b.width - a.width)[0]; if (!s) return null; const v = document.createElement("canvas"); v.width = v.height = 1; const g = v.getContext("2d"); g.drawImage(s, x, y, 1, 1, 0, 0, 1, 1); return [...g.getImageData(0, 0, 1, 1).data]; }; return at(12, 12); });
+    ok("D-311: în tema închisă, fundalul camerei schematice e neutru, nu verde", !!c && c[3] === 255 && c[0] >= c[1] && c[1] >= c[2] && !errs.length, JSON.stringify(c) + errs.join("|"));
+    await cx.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();
