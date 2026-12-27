@@ -390,8 +390,8 @@
  "help.meta.desc": "Guías paso a paso de Ebanist con capturas reales: primer despiece, 3D, documentos, medición, modo Cliente, copias de seguridad y Pro. También sin conexión.",
  "help.h": "Aprende Ebanist en diez minutos.",
  "help.lead": "Guías cortas, paso a paso, con capturas de la aplicación real. La misma guía está dentro de la aplicación y funciona sin conexión.",
- "news.kicker": "Novedades",
- "news.h": "Ebanist <em>sigue creciendo.</em>",
+ "news.kicker": "Por categorías",
+ "news.h": "Sabes qué quieres hacer. <em>Encuentras enseguida dónde.</em>",
  "news.1.t": "Modo Cliente: acabados y herrajes",
  "news.1.d": "En la tableta el cliente elige acabados y, donde no cambia ninguna cota, bisagras, guías y tiradores. El precio sigue el cálculo del presupuesto.",
  "news.2.t": "Un solo selector de herrajes",
@@ -527,5 +527,8 @@
  "pj.open3d": "Abrir en 3D",
  "pj.drag": "Arrastra para comparar",
  "nav.blog": "Blog",
- "blog.idx.list": "Artículos y novedades"
+ "blog.idx.list": "Artículos y novedades",
+ "blog.f.all": "Todos",
+ "blog.f.guide": "Guías",
+ "blog.f.news": "Novedades"
 }

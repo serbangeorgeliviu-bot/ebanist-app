@@ -390,8 +390,8 @@
  "help.meta.desc": "Schritt-für-Schritt-Anleitungen für Ebanist mit echten Screenshots: erste Zuschnittliste, 3D, Dokumente, Aufmaß, Kundenmodus, Sicherung, Pro. Auch offline.",
  "help.h": "Ebanist in zehn Minuten lernen.",
  "help.lead": "Kurze Schritt-für-Schritt-Anleitungen mit Screenshots aus der echten App. Dieselbe Anleitung steckt in der App und funktioniert offline.",
- "news.kicker": "Neu",
- "news.h": "Ebanist <em>wächst weiter.</em>",
+ "news.kicker": "Nach Kategorien",
+ "news.h": "Sie wissen, was zu tun ist. <em>Sie finden sofort, wo.</em>",
  "news.1.t": "Kundenmodus: Dekore und Beschläge",
  "news.1.d": "Auf dem Tablet wählt der Kunde Dekore und, wo sich kein Maß ändert, Scharniere, Auszüge und Griffe. Der Preis folgt der Rechnung des Angebots.",
  "news.2.t": "Ein Beschlag-Auswahlfenster",
@@ -527,5 +527,8 @@
  "pj.open3d": "In 3D öffnen",
  "pj.drag": "Ziehen zum Vergleichen",
  "nav.blog": "Blog",
- "blog.idx.list": "Artikel und Neuigkeiten"
+ "blog.idx.list": "Artikel und Neuigkeiten",
+ "blog.f.all": "Alle",
+ "blog.f.guide": "Ratgeber",
+ "blog.f.news": "Neuigkeiten"
 }

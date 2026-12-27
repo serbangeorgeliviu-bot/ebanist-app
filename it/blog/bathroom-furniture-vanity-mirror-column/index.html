@@ -838,6 +838,24 @@ html.xh input,html.xh textarea{cursor:text}
 @media (max-width:359px){.top .bar>.tt-btn{display:none}}
 @media (max-width:760px){.panel3d{right:0}}
 .devs{overflow-x:clip}
+[data-cat=measure]{--cc:#1f6391}[data-cat=design]{--cc:#17694a}[data-cat=hw]{--cc:#6b4fa0}[data-cat=cut]{--cc:#a8480f}[data-cat=client]{--cc:#7d5c00}[data-cat=site]{--cc:#a3324f}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(28px,4vw,56px);align-items:start}
+.cat{padding:clamp(18px,2vw,26px);border-radius:var(--r);background:color-mix(in srgb,var(--cc) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--cc) 26%,transparent);border-top:4px solid var(--cc)}
+.cat h3{display:flex;align-items:center;gap:12px;font:400 clamp(1.35rem,1.9vw,1.7rem)/1.15 var(--serif);color:var(--cc)}
+.cat .tl-ic{width:28px;height:28px;flex:none}
+.cat-d{margin:8px 0 10px;color:var(--txt2);font-size:15px}
+.cat details{border-top:1px solid color-mix(in srgb,var(--cc) 20%,transparent)}
+.cat summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:8px 0;cursor:pointer;font-weight:600;font-size:15px;list-style:none}
+.cat summary::-webkit-details-marker{display:none}.cat summary::after{content:"+";color:var(--cc);font-size:20px;font-weight:400}.cat details[open] summary::after{content:"–"}
+.cat details p{margin:0 0 14px;color:var(--txt2);font-size:15px}
+.blog-f{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.blog-f[hidden],.blog-card[hidden]{display:none}
+.blog-f button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line2);background:var(--paper);color:var(--txt);font:600 15px/1 var(--sans);cursor:pointer}
+.blog-f button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.blog-card-img .blog-art{display:grid;place-items:center;color:var(--cc);background:color-mix(in srgb,var(--cc) 12%,var(--paper))}
+.blog-art svg{width:72%;height:auto;transition:transform 1.2s var(--ease)}.blog-card-img:hover .blog-art svg{transform:scale(1.05)}
+@media (max-width:960px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.cats{grid-template-columns:1fr;gap:10px}}
+@media (max-width:620px){.types{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Progettare mobili da bagno: sotto lavabo, pensile con specchio e colonna","description":"Come pianificare mobili da bagno che reggono l'umidità e gli impianti: il sifone decide il cassetto, bordo sigillato, pensile con specchio e LED, colonna alta, aggancio a parete.","inLanguage":"it","url":"https://ebanist.com/it/blog/bathroom-furniture-vanity-mirror-column/","image":"https://ebanist.com/site/og/blog-whats-new.jpg","datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Organization","name":"Domus Renov SRL"},"publisher":{"@type":"Organization","name":"Domus Renov SRL","email":"info@ebanist.com"},"mainEntityOfPage":"https://ebanist.com/it/blog/bathroom-furniture-vanity-mirror-column/"}</script>
 <script data-goatcounter="https://ebanist.goatcounter.com/count" data-goatcounter-settings='{"allow_local":false}' async src="/site/js/count.js"></script>
@@ -989,6 +1007,6 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
     <nav class="langs langs-foot" aria-label="Lingua"><a href="/blog/bathroom-furniture-vanity-mirror-column/" hreflang="en" lang="en">EN</a><a href="/ro/blog/bathroom-furniture-vanity-mirror-column/" hreflang="ro" lang="ro">RO</a><a href="/it/blog/bathroom-furniture-vanity-mirror-column/" hreflang="it" lang="it" aria-current="page">IT</a><a href="/fr/blog/bathroom-furniture-vanity-mirror-column/" hreflang="fr" lang="fr">FR</a><a href="/de/blog/bathroom-furniture-vanity-mirror-column/" hreflang="de" lang="de">DE</a><a href="/es/blog/bathroom-furniture-vanity-mirror-column/" hreflang="es" lang="es">ES</a><a href="/pl/blog/bathroom-furniture-vanity-mirror-column/" hreflang="pl" lang="pl">PL</a></nav>
   </div>
 </footer>
-<script src="/site/js/compare.js?v=5.218.0.s7" defer></script>
+<script src="/site/js/compare.js?v=5.220.0.s7" defer></script>
 </body>
 </html>

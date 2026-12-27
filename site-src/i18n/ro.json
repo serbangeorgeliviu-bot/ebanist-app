@@ -390,8 +390,8 @@
  "help.meta.desc": "Ghiduri pas cu pas pentru Ebanist, cu imagini reale: prima listă de debitare, 3D, documente, releveu, modul Client, backup și Pro. Și în aplicație, offline.",
  "help.h": "Învață Ebanist în zece minute.",
  "help.lead": "Ghiduri scurte, pas cu pas, cu imagini luate din aplicația reală. Același ghid e în aplicație și funcționează offline.",
- "news.kicker": "Noutăți",
- "news.h": "Ebanist <em>continuă să crească.</em>",
+ "news.kicker": "Pe categorii",
+ "news.h": "Știi ce vrei să faci. <em>Găsești imediat unde.</em>",
  "news.1.t": "Modul Client: finisaje și feronerie",
  "news.1.d": "Pe tabletă clientul alege finisajele și, unde nu se schimbă nicio cotă, balamalele, glisierele și mânerele. Prețul urmează calculul devizului.",
  "news.2.t": "Un singur selector de feronerie",
@@ -527,5 +527,8 @@
  "pj.open3d": "Deschide în 3D",
  "pj.drag": "Trage ca să compari",
  "nav.blog": "Blog",
- "blog.idx.list": "Articole și noutăți"
+ "blog.idx.list": "Articole și noutăți",
+ "blog.f.all": "Toate",
+ "blog.f.guide": "Ghiduri",
+ "blog.f.news": "Noutăți"
 }
