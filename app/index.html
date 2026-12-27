@@ -20268,7 +20268,9 @@ function roomCamStop(){
 $("roomCamBtn").addEventListener("click",()=>{ ROOM.live?roomCamStop():roomCamStart(); });
 $("roomFile").addEventListener("change",e=>{
   const f=e.target.files[0]; if(!f)return;
-  const url=URL.createObjectURL(f);
+  /* tipul vine dintr-o listă fixă, nu din fișier (CodeQL js/xss-through-dom); browserul recunoaște formatul din conținut */
+  const ty=["image/jpeg","image/png","image/webp","image/heic","image/heif","image/avif","image/gif","image/svg+xml"].find(x=>x===f.type)||"image/jpeg";
+  const url=URL.createObjectURL(new Blob([f],{type:ty}));
   $("roomImg").src=url; ROOM.hasImg=true; $("roomEmpty").style.display="none";
 });
 $("roomYaw").addEventListener("input",e=>{ ROOM.view.yaw=parseInt(e.target.value,10)/100; roomRender(); });
