@@ -8555,7 +8555,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       const kg0 = parseFloat(num(o.info).replace(",", ".")), mid = buildCfg.matFront; S.matOvr = S.matOvr || {}; S.matOvr[mid] = { ...(S.matOvr[mid] || {}), dens: 2 * EBAdvice.densOf(matById(mid)) }; drawPreview();
       o.dbl = Math.abs(parseFloat(num($("hngInfo").textContent).replace(",", ".")) - 2 * kg0) < 0.15; o.over = $("hngInfo").textContent; S.matOvr = JSON.parse(ovr); drawPreview();
       set("bHngYs", "100 / 700 / 1300 / 1880"); const c = cfgFromForm(); o.ys = c.hngYs; o.n1 = cups(); o.info1 = $("hngInfo").textContent;
-      const p2 = { pieces: [], configs: {} }; generateInto(p2, { ...c, name: "Hng" }); const row = p2.pieces.find(x => /^Anta/.test(x.elemento)); o.count = flatHwCounts(p2.pieces, p2.configs) && 1;
+      const p2 = { pieces: [], configs: {} }; generateInto(p2, { ...c, name: "Hng" }); const row = p2.pieces.find(x => /^Anta/.test(x.elemento)); o.count = (computeHardware(p2).find(x => x.k === "hwCern") || {}).qty; o.hgs = String(row.hgs || "");
       o.lista = [numList("100,480,900"), numList("100, 480.5 ; 900"), numList("37,5 / 100")];
       set("bShelfKg", "200"); o.bad = $("shelfInfo").textContent; set("bShelfKg", "5"); o.okk = $("shelfInfo").textContent;
       buildCfg = cfgFromForm(); syncBuildForm(); o.back = [$("bHngYs").value, $("bShelfKg").value];
@@ -8566,7 +8566,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     });
     ok("D-306: fără câmpuri nimic în corp; greutatea ușii și sarcina raftului se văd din prima, și în titlul grupului", d.gol === 0 && String(d.vis) === "true,true" && /\d kg/.test(d.info) && /\d kg/.test(d.sum) && /≤ \d+ kg/.test(d.sumIn) && /\d kg/.test(d.sh), JSON.stringify([d.vis, d.info, d.sum, d.sumIn, d.sh]));
     ok("D-306: densitatea dublată pe material dublează greutatea ușii", d.dbl, d.over);
-    ok("D-306: înălțimile scrise ajung la găuri și în text", String(d.ys) === "100,700,1300,1880" && d.n1 === 4 && /100 \/ 700 \/ 1300 \/ 1880/.test(d.info1), JSON.stringify([d.ys, d.n0, d.n1, d.info1]));
+    ok("D-306: înălțimile scrise ajung la găuri, în deviz și în text", String(d.ys) === "100,700,1300,1880" && d.n1 === 4 && d.count === 4 && /100 \/ 700 \/ 1300 \/ 1880/.test(d.info1), JSON.stringify([d.ys, d.n0, d.n1, d.count, d.hgs, d.info1]));
     ok("D-306: listele cu virgulă, punct și virgulă sau bară se citesc corect", JSON.stringify(d.lista) === "[[100,480,900],[100,480.5,900],[37.5,100]]", JSON.stringify(d.lista));
     ok("D-306: raftul spune dacă ține greutatea scrisă și ce ar trebui", /⚠/.test(d.bad) && !/⚠/.test(d.okk) && String(d.back) === "100 / 700 / 1300 / 1880,5", JSON.stringify([d.bad, d.okk, d.back]));
     ok("D-306: asistentul primește și scrie câmpurile", String(d.ctx) === "100,700,1300,1880,5" && d.ai.hngN === 4 && d.ai.hngTop === 120 && String(d.ai.hngYs) === "100,800" && d.ai.shelfKg === 30 && String(d.ai.fronts[0].hgs) === "100,700", JSON.stringify([d.ctx, d.ai]));
