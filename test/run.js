@@ -8828,6 +8828,38 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cx.close();
   }
 
+  /* D-305: modul Client gratuit pe demo — se vede, se alege, nu se semnează și nu se trimite; pe proiectul omului rămâne Pro */
+  {
+    const cx = await browser.newContext({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" }), cp = await cx.newPage(), errs = []; cp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await cp.goto(URL + "?lang=ro"); await cp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const r = await cp.evaluate(async () => {
+      const w = ms => new Promise(z => setTimeout(z, ms)), $ = i => document.getElementById(i), o = {}, cm = () => !$("clientMode").hidden, pro = () => $("shPro").classList.contains("on"); closeSheets(); o.free = !isPro();
+      const seed = proj(); o.seedMods = Object.keys(seed.configs).length; clientOpen(); await w(200); o.seed = [!!seed.demo, cm(), pro()]; clientClose(); closeSheets();
+      const c = Object.values(seed.configs)[0]; generateInto(seed, { ...JSON.parse(JSON.stringify(PRESETS.base)), name: "Al meu" }); clientOpen(); await w(60); o.seedOwn = [cm(), pro()]; closeSheets();
+      const mine = { id: uid(), name: "Al meu", pieces: [], configs: {}, layout: {}, geomVersion: GEOM_VERSION }; state.projects.unshift(mine); state.activeId = mine.id; generateInto(mine, { ...JSON.parse(JSON.stringify(PRESETS.base)), name: "Corp" });
+      const snap = JSON.stringify(mine); clientOpen(); await w(60); o.own = [cm(), pro(), !!$("proTryClient")]; o.tap = $("proTryClient").offsetHeight;
+      $("proTryClient").click(); for (let i = 0; i < 80 && !cm(); i++) await w(100); await w(400);
+      const d = proj(); o.demo = [d.showcase, cm(), pro(), JSON.stringify(state.projects.find(q => q.id === mine.id)) === snap];
+      const q = s => $("cmPanel").querySelector(s); o.ui = [!!q("[data-accept]"), !!q("[data-cmpro]"), $("cmShare").hidden, /^Exemplu/.test($("cmProj").textContent), !!q(".cm-ptot"), $("cmPanel").scrollWidth <= $("cmPanel").clientWidth + 1];
+      const before = JSON.stringify(d.pieces), sw = q('.cm-sws[data-key="matFront"] .cm-sw:not(.on)'); o.pick = sw.dataset.id; sw.click(); await w(100); o.sel = q('.cm-sws[data-key="matFront"] .cm-sw.on').dataset.id === o.pick; o.same = JSON.stringify(d.pieces) === before;
+      return o;
+    });
+    if (process.env.SHOT) { await cp.waitForTimeout(500); await cp.screenshot({ path: process.env.SHOT + "/d1.png" }); await cp.evaluate(() => { const e = document.querySelector("[data-cmpro]"); e.scrollIntoView({ block: "end" }); }); await cp.waitForTimeout(400); await cp.screenshot({ path: process.env.SHOT + "/d2.png" }); }
+    const s = await cp.evaluate(async () => {
+      const w = ms => new Promise(z => setTimeout(z, ms)), $ = i => document.getElementById(i), o = {}, cm = () => !$("clientMode").hidden, pro = () => $("shPro").classList.contains("on");
+      document.querySelector("[data-cmpro]").click(); await w(80); o.see = [cm(), pro(), !!$("proTryClient")]; closeSheets();
+      const out = async f => { clientOpen(); await w(80); const was = cm(); await f(); await w(60); const v = [was, cm(), pro(), $("cmSign").hidden].join(); closeSheets(); return v; };
+      o.sign = await out(cmSignOpen); o.send = await out(cmSend); o.go = await out(() => { $("cmSignGo").disabled = false; cmSignGo(); }); o.offers = (proj().offers || []).length;
+      const p = proj(); licWrite({ kind: "stripe", key: "comp_TESTTESTTESTTESTTESTTEST", status: "active", activated: true, checkedAt: Date.now() }); await w(60); closeSheets(); clientOpen(); await w(200);
+      o.pro = [cm(), !!$("cmPanel").querySelector("[data-accept]"), !$("cmPanel").querySelector("[data-cmpro]"), /^Exemplu/.test($("cmProj").textContent)]; clientClose(); licWrite(null);
+      return o;
+    });
+    if (process.env.SHOT) { await cp.evaluate(() => { state.activeId = state.projects.find(q => q.name === "Al meu").id; closeSheets(); render(); clientOpen(); }); await cp.waitForTimeout(500); await cp.screenshot({ path: process.env.SHOT + "/d3.png" }); }
+    ok("D-305: modul Client se deschide gratuit pe demo și pe exemplul neatins; pe proiectul omului apare Pro, cu încercarea pe un demo la o atingere", r.free && r.seedMods === 1 && r.seed.join() === "true,true,false" && r.seedOwn.join() === "false,true" && r.own.join() === "false,true,true" && r.tap >= 44 && r.demo.join() === "kitchen,true,false,true" && !errs.length, JSON.stringify(r) + errs.join("|"));
+    ok("D-305: pe demo se aleg finisajele fără să se schimbe proiectul; semnătura și trimiterea cer Pro pe orice drum; cu Pro totul e ca înainte", r.ui.join() === "false,true,true,true,true,true" && r.sel && r.same && s.see.join() === "false,true,false" && s.sign === "true,false,true,true" && s.send === "true,false,true,true" && s.go === "true,false,true,true" && s.offers === 0 && s.pro.join() === "true,true,true,false", JSON.stringify([r, s]));
+    await cx.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();
