@@ -42,7 +42,7 @@ Interzis ca subiect: un dulap simplu, o cameră fără mecanism, liste de piese,
 | final | Ultimul cadru = primul cadru (buclă ascunsă în poveste) | se uită încă o dată |
 
 - Nicio pauză mai lungă de o secundă, în afară de tăcerea de dinaintea dezvăluirii.
-- Un singur clip pe zi, o singură limbă (engleza). Nu același clip în patru limbi.
+- Un singur clip pe zi. Două versiuni, engleză și italiană (cererea lui Liviu, 27.12.2026), în zile diferite.
 
 ## 4. Claude la lucru
 Unghiul „I asked Claude to…” e voie numai dacă e adevărat: Claude chiar a scris proiectul și aplicația l-a verificat. Numerele de pe ecran vin din export (`info.panelPieces`, `info.roomIssues`), nu din cap. Nu se scriu timpi sau costuri nemăsurate. Nu se folosește sigla Claude și nu se sugerează un parteneriat.
@@ -56,11 +56,12 @@ Unghiul „I asked Claude to…” e voie numai dacă e adevărat: Claude chiar 
 - Decorul nu iese prin pereți; verifică la 0,5 s distanță, pe toată durata.
 
 ## 6. Sunetul
-Regula: **auzi exact ce vezi.**
-- Panou care se așază = lovitură scurtă de lemn; mare = gravă, mic = ascuțită; stânga/dreapta după poziție. Ușă = trântită surd, cu bas. Cărți = „poc” moale.
-- Loviturile cad pe șaisprezecimi: montajul **este** percuția. Dedesubt, clape calde, bas, tobă moale.
-- **Interzis:** apă, picături, bule, sticlă, clopoței, tonuri care alunecă în sus sau în jos. Verifică spectrograma: nicio linie curbă.
-- Tăcere înainte de dezvăluire. −14 LUFS, vârf sub −1,5 dBTP. Sfârșitul se leagă de început.
+Regula: **auzi exact ce vezi.** Verdictul lui Liviu la prima versiune (27.12.2026): „sunetul ASMR nu are nicio treabă”.
+- **Numai înregistrări/efecte de lemn, uși, cărți, pași.** Laterală = bufnitură gravă; fund și tavan = lovitură seacă; raft = alunecare + ciocănit; ușă = trântit cu zăvor; cameră care înaintează = pași pe parchet. Stânga/dreapta după poziție, prize diferite la fiecare lovitură.
+- **Interzis:** sinusuri sau „corp” sintetic sub lovituri (un ton scurt care coboară **este** o picătură de apă), clape filtrate, apă, bule, sticlă, clopoței, tonuri care alunecă. Fără muzică în fișier.
+- Efectele: `generate_sound_effect` (Creative Claw, 0,4 credite/s), un fișier cu mai multe prize separate de liniște. Verifică spectrograma: numai linii verticale.
+- **Vocea:** 6 replici scurte, câte una pe scenă; engleză „George”, italiană vorbitor nativ (vidIQ, 14 credite pe limbă). Vocea spune povestea, nu repetă cifre tehnice. Lemnul coboară sub voce. Verifică prin transcriere că se înțelege.
+- Tăcere înainte de deschiderea ușilor. −14 LUFS, vârf sub −1 dBTP. Sfârșitul se leagă de început.
 
 ## 7. Textul
 Cel mult 5 texte în tot clipul, 2–8 cuvinte, gros, alb, în mijloc, departe de marginea de jos și de dreapta. Fără preț, fără „free on Google Play”, fără termeni tehnici. La final, mic: „designed by Claude in Ebanist”.

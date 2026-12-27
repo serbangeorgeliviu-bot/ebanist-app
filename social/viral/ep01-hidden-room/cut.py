@@ -1,7 +1,9 @@
-# Montajul: cadrele Cycles → 1080×1920, text mare și puțin, sunet, H.264.   python cut.py <cadre/> <audio.wav> <dosarul fonturilor Inter> <out.mp4> [pas]
+# Montajul: cadrele Cycles → 1080×1920, text mare și puțin, sunet, H.264.   python cut.py <cadre/> <audio.wav> <dosarul fonturilor Inter> <out.mp4> [cadre de probă]   (limba: LANG_CLIP=en|it)
 import sys, os, json, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 FR, AU, FONT, OUT = sys.argv[1:5]; W, H, FPS, N = 1080, 1920, 30, 480; SS = 1
+TX = {"en": ("I asked Claude\nto hide my office.", 92, "Where's the door?", "0 collisions", "designed by Claude in Ebanist"),
+      "it": ("Ho chiesto a Claude\ndi nascondere\nil mio ufficio.", 78, "Dov'è la porta?", "0 collisioni", "progettato da Claude in Ebanist")}[os.environ.get("LANG_CLIP", "en")]
 EV = [e for e in json.load(open(f"{FR}/events.json")) if e[1] != "decor"]; TOT = len(EV)   # 82 = câte panouri are distincta aplicației
 F = {}
 def font(s, w=800):
@@ -22,11 +24,11 @@ def text(im, s, y, size, a, w=800, col=(255, 255, 255), dy=0):
     return Image.alpha_composite(im, la)
 def frame(i):
     t = i/FPS; im = Image.open(f"{FR}/f{i:04d}.png").convert("RGB").resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 55, 2)).convert("RGBA")
-    im = text(im, "I asked Claude\nto hide my office.", 235, 92, vis(t, 0, 5.9, 0, .25))
+    im = text(im, TX[0], 235 if TX[1] > 80 else 165, TX[1], vis(t, 0, 5.9, 0, .25))
     n = sum(1 for e in EV if e[0] <= t+1e-6); im = text(im, f"{n} / {TOT}", 1420, 84, vis(t, .45, 8.05, .1, .12), 800)
-    im = text(im, "Where's the door?", 300, 104, vis(t, 8.1, 9.0, .08, .1))
-    im = text(im, "0 collisions", 1440, 76, vis(t, 9.35, 11.1, .15, .2), 800)
-    im = text(im, "designed by Claude in Ebanist", 1500, 46, vis(t, 13.2, 15.1, .3, .3), 600)
+    im = text(im, TX[2], 300, 104, vis(t, 8.1, 9.0, .08, .1))
+    im = text(im, TX[3], 1440, 76, vis(t, 9.35, 11.1, .15, .2), 800)
+    im = text(im, TX[4], 1500, 46, vis(t, 13.2, 15.1, .3, .3), 600)
     return im.convert("RGB")
 if __name__ == "__main__":
     if len(sys.argv) > 5:

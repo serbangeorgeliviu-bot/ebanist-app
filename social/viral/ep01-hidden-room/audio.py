@@ -1,59 +1,46 @@
-# Sunetul clipului: fiecare panou care se așază lovește ca lemnul, pe ritm (120 BPM). Interzis: apă, picături, clopoței, sticlă.
-#   python audio.py <events.json> <sfx/> <out.wav>
-import sys, json, subprocess, numpy as np
-from scipy.signal import butter, sosfilt, resample_poly
-EVF, SFX, OUT = sys.argv[1:4]; SR = 48000; DUR = 16.0; N = int(SR*DUR); L = np.zeros((N+SR*4, 2)); M = np.zeros((N+SR*4, 2)); rng = np.random.default_rng(3)
-def lp(x, f, o=2): return sosfilt(butter(o, f, "low", fs=SR, output="sos"), x)
-def hp(x, f, o=2): return sosfilt(butter(o, f, "high", fs=SR, output="sos"), x)
-def load(n, a=0, b=None):
-    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{SFX}/{n}.wav", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout, np.float32).astype(float)
-    x = x[int(a*SR):int(b*SR) if b else None].copy(); f = min(len(x)//4, 400); x[-f:] *= np.linspace(1, 0, f); return x/np.abs(x).max()
-def pitch(x, r): return np.interp(np.arange(0, len(x)-1, r), np.arange(len(x)), x)
-def put(bus, x, t, g=1, pan=0):
-    i = max(0, int(t*SR)); p = (pan+1)*np.pi/4; bus[i:i+len(x), 0] += x[:len(bus)-i]*g*np.cos(p)*1.2; bus[i:i+len(x), 1] += x[:len(bus)-i]*g*np.sin(p)*1.2
-hit1, hit2, hol, blk, kn = load("hit1"), load("hit2"), load("hollow"), load("block1"), load("knock3", .27, .5); slam = load("drawer", 1.5, 2.3); book = load("book", 0, .5); boom = load("boom"); wh = load("whoosh"); sw = load("switch", 0, .2)
-def body(f, d, n=.5): t = np.arange(int(n*SR))/SR; return np.sin(2*np.pi*(f*t+f*.5*.02*(1-np.exp(-t/.02))))*np.exp(-t/d)   # corpul grav al plăcii
-E = json.load(open(EVF)); last = {}
+# Sunetul clipului: numai înregistrări de lemn, uși, cărți, pași + voce. Fără muzică, fără sinusuri, fără tonuri sintetice
+# (un sinus care coboară sub fiecare lovitură se aude ca o picătură de apă: greșeala primei versiuni).
+#   python audio.py <events.json> <foley/> <voce/> <en|it> <out.wav>
+import sys, json, subprocess, wave, numpy as np
+from scipy.signal import butter, sosfilt, fftconvolve
+EVF, FOL, VO, LANG, OUT = sys.argv[1:6]; SR = 48000; N = SR*16; L = np.zeros((N+SR*3, 2)); V = np.zeros((N+SR*3, 2)); rng = np.random.default_rng(5)
+def filt(x, f, k, o=2): return sosfilt(butter(o, f, k, fs=SR, output="sos"), x)
+def read(p): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).astype(float)
+W = {n: read(f"{FOL}/{n}.wav") for n in ("clack", "shelf", "thud", "door", "book", "open", "steps")}
+def take(n, a, hit, b):   # (sunet, cât e de la început până la lovitură); fiecare priză la același nivel
+    x = W[n][max(0, int(a*SR)):int(b*SR)].copy(); f = int(.03*SR); x[-f:] *= np.linspace(1, 0, f); g = min(96, len(x)); x[:g] *= np.linspace(0, 1, g)
+    k = int((hit-a)*SR); return x/np.abs(x[max(0, k-480):k+4800]).max(), hit-a
+T = {"clack": [take("clack", h-.012, h, h+.42) for h in (.012, 1.59, 3.12, 4.58, 6.35)], "slide": [take("shelf", .12, .45, .8), take("shelf", 1.85, 2.19, 2.6)],
+     "knock": [take("shelf", h-.012, h, h+.23) for h in (3.77, 4.01, 5.89, 6.13)], "thud": [take("thud", h-.012, h, h+.5) for h in (.03, 1.15, 2.65, 4.25, 5.68)],
+     "door": [take("door", .05, .34, 1.3), take("door", 3.1, 3.56, 4.6)], "book": [take("book", h-.012, h, h+.22) for h in (.07, 1.29, 2.77, 4.03, 5.45)],
+     "steps": [take("steps", h-.02, h, h+.4) for h in (.41, .93, 1.47, 1.99, 2.57)]}
+used = {}
+def put(kind, t, g, pan=0, rate=1.0, i=None):
+    k = used[kind] = (used.get(kind, -1)+1); x, pre = T[kind][(k if i is None else i) % len(T[kind])]
+    if rate != 1: x = np.interp(np.arange(0, len(x)-1, rate), np.arange(len(x)), x); pre /= rate
+    s = int((t-pre)*SR); 
+    if s < 0: x = x[-s:]; s = 0
+    p = (pan+1)*np.pi/4; L[s:s+len(x), 0] += x*g*np.cos(p)*1.3; L[s:s+len(x), 1] += x*g*np.sin(p)*1.3
+E = sorted(json.load(open(EVF))); prev = -1
 for t, mod, role, vol, x in E:
-    pan = float(np.clip((x-1.7)/2.2, -.75, .75)); k = round(t, 2); last[k] = last.get(k, 0)+1; g = 1/last[k]**.6
-    if role == "ripiano": put(L, lp(pitch([hol, blk, kn][len(last) % 3], rng.uniform(.72, .95)), 4200), t, .34*g, pan); put(L, body(190, .035), t, .18*g, pan)
-    elif role in ("fianco", "schienale"): put(L, lp(pitch(hit2, rng.uniform(.72, .85) if vol > 9 else rng.uniform(.95, 1.1)), 3200), t, .8*g, pan); put(L, body(88 if vol > 9 else 120, .07), t, .5*g, pan)
-    elif role in ("base", "cielo"): put(L, lp(pitch(hit1, rng.uniform(.62, .75)), 3400), t, .55*g, pan); put(L, body(120, .05), t, .3*g, pan)
-    elif role == "frontale" and mod == "A3 Passage": put(L, lp(slam, 5000), t-.08, .95, pan*2); put(L, body(58, .16, .8), t, 1.0, pan)
-    elif role == "frontale": put(L, lp(pitch(slam, 1.25), 4500), t-.065, .5*g, pan); put(L, body(80, .08), t, .5*g, pan)
-    elif mod == "decor": put(L, lp(pitch(book if role == "carti" else hol, rng.uniform(1.0, 1.3) if role == "carti" else .8), 3800), t, .2, pan)
-for t in (4.9, 6.3): put(L, lp(wh, 5000), t-.3, .16)
-put(L, boom, 7.75, .75)
-def air(d, f, up=True):   # aer: zgomot filtrat, fără ton (nimic care alunecă în frecvență)
-    n = int(d*SR); e = np.linspace(0, 1, n)**2.2 if up else np.sin(np.linspace(0, np.pi, n))**1.5; x = lp(hp(rng.normal(size=n), 120), f, 3); return x/np.abs(x).max()*e
-def rub(d):               # frecare joasă de lemn, ca o ușă grea pe balamale bune
-    n = int(d*SR); x = hp(lp(rng.normal(size=n), 520, 3), 70); m = .55+.45*np.abs(lp(rng.normal(size=n), 14)); x *= m*np.sin(np.linspace(0, np.pi, n))**.8; return x/np.abs(x).max()
-put(L, air(.75, 1800), 8.2, .30); put(L, body(46, .5, 1.6), 8.95, .8)      # radiografia: aer, apoi bas
-put(L, air(.7, 1600), 10.65, .26); put(L, body(60, .12), 11.33, .5)
-put(L, sw, 12.0, .5, -.05); put(L, body(95, .05), 12.0, .45); put(L, rub(1.3), 12.05, .34, -.25); put(L, rub(1.25), 12.1, .30, .3); put(L, body(50, .2, .8), 13.32, .6)
-# muzica: clape calde, filtrate, bas și tobă moale; Am9 – Fmaj7 – Cmaj7 – G (o măsură = 2 s)
-def note(f, d, a=.008, dec=.9, c=1100):
-    t = np.arange(int(d*SR))/SR; x = np.sin(2*np.pi*f*t)+.35*np.sin(4*np.pi*f*t)*np.exp(-t/.25)+.12*np.sin(6*np.pi*f*t)*np.exp(-t/.1); return lp(x*np.minimum(1, t/a)*np.exp(-t/dec)*np.minimum(1, (d-t)/.05), c)
-hz = lambda m: 440*2**((m-69)/12); CH = [(33, [57, 60, 64, 67, 71]), (29, [57, 60, 64, 65]), (36, [55, 59, 60, 64]), (31, [55, 59, 62, 67])]
-kick = np.sin(2*np.pi*np.cumsum(np.concatenate([np.linspace(120, 46, 2400), np.full(9600, 46)]))/SR)*np.exp(-np.arange(12000)/SR/.09)
-for bar in range(8):
-    T = bar*2; b, ch = CH[bar % 4]; quiet = bar in (4, 5); full = not quiet
-    for h, g in (((0, 1),) if quiet else ((0, 1), (.75, .6), (1.5, .7))):
-        for i, m in enumerate(ch): put(M, note(hz(m), 1.9 if quiet else .9, a=.25 if bar in (4, 5) else .008, dec=1.4 if quiet else .5, c=700 if quiet else 1300), T+h+i*.004, .085*g, (i-2)*.18)
-    if full:
-        for h in (0, .5, 1, 1.5):
-            if not (bar == 3 and h > 1) and not (bar == 0 and h < .5): put(M, kick, T+h, .42)
-        for h in (0, .75, 1, 1.75):
-            if not (bar == 3 and h > 1) and not (bar == 0 and h < .5): put(M, note(hz(b), .3, dec=.25, c=400), T+h, .5)
-        if bar >= 6:
-            for h in (.5, 1.5): put(M, lp(pitch(kn, 1.1), 5000), T+h, .26)
-            for h in np.arange(0, 2, .25): put(M, hp(rng.normal(size=1400)*np.exp(-np.arange(1400)/260), 7000), T+h, .035 if h % .5 else .02)
-    else: put(M, note(hz(b), 1.9, a=.1, dec=1.5, c=300), T, .4)
-duck = np.ones(len(M)); 
-for t, mod, role, *_ in E:
-    if mod != "decor": i = int(t*SR); w = 5000; duck[i:i+w] = np.minimum(duck[i:i+w], .62+.38*np.linspace(0, 1, w))
-ir = np.exp(-np.arange(int(.45*SR))/SR/.11)[:, None]*rng.normal(size=(int(.45*SR), 2)); ir = np.stack([lp(ir[:, c], 3000) for c in (0, 1)], 1); ir /= np.sqrt((ir**2).sum(0))
-from scipy.signal import fftconvolve
-wet = np.stack([fftconvolve(L[:, c], ir[:, c])[:len(L)] for c in (0, 1)], 1); boost = np.interp(np.arange(len(M))/SR, [0, 2, 7.5, 9, 11.8, 12.4, 16], [1.2, .95, .95, 1.5, 1.5, 1.7, 1.7])[:, None]; X = .74*(L+.16*wet)+M*duck[:, None]*boost
-X[:SR*2] += X[N:N+SR*2]; X = X[:N]; X = np.tanh(X*1.15)/1.15   # coada revine la început: bucla e continuă
-X *= .9/np.abs(X).max(); import wave; w = wave.open(OUT, "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((X*32767).astype("<i2").tobytes()); w.close()
+    pan = float(np.clip((x-1.7)/2.2, -.7, .7)); gap = t-prev; g = 1 if gap > .1 else .72 if gap > .04 else .5; prev = t; r = rng.uniform(.93, 1.06)
+    if role in ("fianco", "schienale"): put("thud", t, .8*g, pan, r*(.92 if vol > 9 else 1.1))
+    elif role in ("base", "cielo"): put("clack", t, .55*g, pan, r*.92)
+    elif role == "ripiano": put("slide" if gap > .11 else "knock", t, .5*g, pan, r)
+    elif role == "frontale" and mod == "A3 Passage": put("door", t, 1.0, pan, .96)
+    elif role == "frontale": put("clack", t, .62*g, pan, r*.82)
+    elif role == "carti": put("book", t, .4*g, pan, r)
+    elif mod == "decor": put("knock", t, .22*g, pan, r*1.1)
+o = W["open"][:int(2.3*SR)].copy(); o /= np.abs(o).max(); o[-9600:] *= np.linspace(1, 0, 9600); s = int(11.88*SR); L[s:s+len(o)] += .62*o[:, None]   # clic de zăvor, apoi lemnul ușilor
+for k, t in enumerate((13.05, 13.6, 14.15, 14.7)): put("steps", t, .34-.05*k, -.12 if k % 2 else .12, i=k)
+def room(x, ms, g): n = int(ms*SR); ir = np.exp(-np.arange(n)/SR/(ms/5))[:, None]*rng.normal(size=(n, 2)); ir /= np.sqrt((ir**2).sum(0)); return x+g*np.stack([fftconvolve(x[:, c], filt(ir[:, c], 4500, "low"))[:len(x)] for c in (0, 1)], 1)
+# vocea: tăiată de liniști, așezată pe imagine
+AT = {"en": (.12, 3.55, 8.08, 9.45, 12.85, 14.15), "it": (.12, 3.75, 8.08, 9.45, 12.85, 13.95)}[LANG]; duck = np.zeros(len(L)); end = 0
+for i, t in enumerate(AT):
+    x = read(f"{VO}/{LANG}{i}.mp3"); e = np.sqrt(np.convolve(x**2, np.ones(480)/480, "same")); on = np.flatnonzero(e > .03*e.max()); j = int(np.argmax(np.diff(on))); on = on[j+1:] if i == 2 and on[j+1]-on[j] > 7000 else on; x = x[max(0, on[0]-960):on[-1]+2400]   # întrebarea: numai după pauză, ca textul
+    x = filt(x, 75, "high"); x /= np.sqrt(np.mean(x[np.abs(x) > .05*np.abs(x).max()]**2)); s = int(t*SR); assert t >= end, (i, t, end); end = t+len(x)/SR; print(LANG, i, t, "->", round(end, 2)); V[s:s+len(x)] += .15*x[:, None]; duck[s:s+len(x)] = 1
+duck = 1-.42*np.clip(filt(np.concatenate([duck[int(.05*SR):], np.zeros(int(.05*SR))]), 6, "low", 1), 0, 1)
+tone = np.stack([filt(filt(rng.normal(size=len(L)), 90, "high"), 500, "low") for _ in (0, 1)], 1)*.0022   # liniștea camerei
+X = .72*room(L, .28, .10)*duck[:, None]+room(V, .22, .035)*1.15+tone
+X[:SR*2] += X[N:N+SR*2]; X = X[:N]; X = np.tanh(X*1.1)/1.1; X *= .9/np.abs(X).max()
+w = wave.open(OUT, "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((X*32767).astype("<i2").tobytes()); w.close()

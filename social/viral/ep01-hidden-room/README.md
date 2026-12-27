@@ -7,7 +7,7 @@ Două proiecte reale (`spec.cjs`): peretele — 10 corpuri, 82 de panouri; birou
 node export.cjs <geo>                                   # aplicația: construiește, verifică, exportă
 python scene.py <geo> <assets> <out> screen             # imaginea monitorului; apoi screen2 pentru recursie
 python scene.py <geo> <assets> <out> range 0 480 1 720 1280 8
-python audio.py <out>/events.json <sfx> a.wav
-python cut.py <out> a.wav <dosarul Inter .otf> clip.mp4
+python audio.py <out>/events.json <foley> <voce> en|it a.wav
+LANG_CLIP=en|it python cut.py <out> a.wav <dosarul Inter .otf> clip.mp4
 ```
-Cere `bpy` 5.3, numpy, scipy, Pillow, ffmpeg. `assets/` (Poly Haven, CC0): `m/<model>/<model>.gltf`, `t/<textură>_Diffuse.jpg`. `sfx/`: efecte din biblioteca vidIQ (hit1, hit2, hollow, block1, knock3, drawer, book, boom, whoosh, switch); nu se pun în repo.
+Cere `bpy` 5.3, numpy, scipy, Pillow, ffmpeg. `assets/` (Poly Haven, CC0): `m/<model>/<model>.gltf`, `t/<textură>_Diffuse.jpg`. `foley/`: clack, shelf, thud, door, book, open, steps (Creative Claw); `voce/`: `en0…5.mp3`, `it0…5.mp3` (vidIQ). Momentele prizelor din `audio.py` sunt ale acestor fișiere; nu se pun în repo.
