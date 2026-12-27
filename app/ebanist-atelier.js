@@ -761,7 +761,7 @@
     it: { docSawBtn: "Piano sezionatrice (QR)", docSawTitle: "Sezionatrice: piano di taglio", docSawPanel: "Pannello", docSawCuts: "Ordine dei tagli",
       docSawNoLink: "Nessuna commessa collegata a questo progetto (o il progetto è cambiato): i codici ci sono, ma senza QR. Crea la commessa da questo progetto.",
       docSawPcs: "Pezzi su questo pannello", docSawOver: "Attenzione: pezzi più grandi del pannello, NON inclusi in questo piano (da tagliare altrimenti)", docSawNone: "Nessun pannello da tagliare in questo progetto." },
-    ro: { docSawBtn: "Plan sezionatrice (QR)", docSawTitle: "Sezionatrice: plan de tăiere", docSawPanel: "Panou", docSawCuts: "Ordinea tăierilor",
+    ro: { docSawBtn: "Plan circular (QR)", docSawTitle: "Circular: plan de tăiere", docSawPanel: "Panou", docSawCuts: "Ordinea tăierilor",
       docSawNoLink: "Nicio comandă legată de acest proiect (sau proiectul s-a schimbat): codurile apar, dar fără QR. Creează comanda din acest proiect.",
       docSawPcs: "Piese pe acest panou", docSawOver: "Atenție: piese mai mari decât placa, NEINCLUSE în acest plan (de tăiat altfel)", docSawNone: "Niciun panou de tăiat în acest proiect." },
     en: { docSawBtn: "Panel saw plan (QR)", docSawTitle: "Panel saw: cutting plan", docSawPanel: "Panel", docSawCuts: "Cut order",

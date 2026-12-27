@@ -8,7 +8,7 @@
   var P = { proj: 1 };
   var ITEMS = [].concat(
     g("measure", "survey", ["btnSvAddWall"], { proj: 1, show: 1, lb: "svAddWall" }), g("measure", "survey", ["btnSvAddObst"], { proj: 1, show: 1, lb: "svAddObst" }), g("measure", "survey", ["btnSvDxf"], { proj: 1, lb: "svImportDxf" }), g("measure", "survey", ["btnSvScan"], { proj: 1, lb: "svImportScan" }),
-    g("measure", "survey", ["btnRoom3D"], P), g("measure", "survey", ["btnClear"], { proj: 1, lb: "clTitle" }),
+    g("measure", "survey", ["btnRoom3D"], P), g("measure", "survey", ["btnClear"], { proj: 1, lb: "clearTitle" }),
     g("design", "projects", ["btnNewProject", "btnDemo", "btnPhotoAI", "btnImport", "btnNewColl"]),
     g("design", "build", ["btnBodies"], { proj: 1, lb: "mbTitle" }), g("design", "build", ["btnVanity"], { proj: 1, lb: "vnChip" }), g("design", "build", ["btnMirror"], { proj: 1, lb: "vmChip" }), g("design", "build", ["btnColumn"], { proj: 1, lb: "vcChip" }), g("design", "build", ["btnSlopeCalc", "btnRender3d", "btnExplode"], P), g("design", "build", ["btnDecor3d"], { proj: 1, lb: "dcBtn" }), g("design", "build", ["btnRoom", "btnAR"], P),
     g("hw", null, ["btnCatalog"]), g("hw", "projects", ["btnDrawCalc"]), g("hw", "build", ["btnHw3d", "btnHoles3d"], P), g("hw", "list", ["btnMatSwap"], P), g("hw", "summary", ["btnOrderSend"], P),

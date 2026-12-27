@@ -9091,6 +9091,18 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-317: corpul cu uși la cotă are rândul de balamale", !!ab, String(ab));
     const cb = await fp.evaluate(() => { const bad = []; openSheet("shSettings"); document.querySelectorAll("input[type=checkbox],input[type=radio]").forEach(i => { const w = i.getBoundingClientRect().width; if (w > 30) bad.push([i.id || i.name, Math.round(w)]); }); return bad; });
     ok("D-317: bifele nu se mai întind pe telefon", !cb.length && !errs.length, JSON.stringify(cb) + errs.join("|"));
+    const nw = await fp.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), o = {}; closeSheets();
+      o.t1 = document.querySelector("#shClosure h3").textContent; o.t2 = document.querySelector("#shClear h3").textContent;
+      demoLoad("kitchen"); await w(300); const p = proj(); setView("list"); await w(100);
+      let down = 0; const dl = window.download; window.download = () => { down++; };
+      CL_PASSED = null; $("btnShare").click(); await w(150); o.sheet = $("shClosure").classList.contains("on"); o.down = down; window.download = dl; closeSheets();
+      const lab = Object.values(computeTotals(p).mats)[0].label, was = JSON.stringify(state.stock || []); state.stock = [];
+      stockAdd(lab, 900, 500, 1, p.id); stockAdd(lab, 800, 400, 1); o.own = stkFor(lab).length; const all = state.stock.length; o.all = all; state.stock = JSON.parse(was);
+      setView("build"); await w(200); asmSel = ""; explodeOn = 0; drawPreview(); await w(100); $("btnExplode").click(); await w(200); o.ex = explodeOn === 1 && asmSel !== ""; $("btnExplode").click(); return o; });
+    ok("D-317: foaia de închidere are titlul ei, «Se deschide tot?» pe al lui", nw.t1 !== nw.t2, JSON.stringify(nw));
+    ok("D-317: «Trimite CSV» trece prin foaia de închidere", nw.sheet && nw.down === 0, JSON.stringify(nw));
+    ok("D-317: resturile planului nu se dau înapoi aceluiași plan", nw.all === 2 && nw.own === 1, JSON.stringify(nw));
+    ok("D-317: «Vedere explodată» în cameră trece pe un corp", nw.ex, JSON.stringify(nw));
     const ov = []; for (const l of ["de", "ro", "pl"]) { const lp = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage(); await lp.goto(URL + "?lang=" + l); await lp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
       ov.push(...await lp.evaluate(l => { closeSheets(); sxSet("full"); setView("build"); document.querySelectorAll("details").forEach(x => x.open = true); const R = [...document.querySelectorAll(".f2>.f>label,.f3>.f>label")].filter(e => e.offsetHeight && e.offsetWidth > 2).map(e => { const g = document.createRange(); g.selectNodeContents(e); return [e, g.getBoundingClientRect()]; }), out = [];
         for (let i = 1; i < R.length; i++) { const a = R[i - 1][1], b = R[i][1]; if (a.right > b.left + 1 && b.right > a.left + 1 && a.bottom > b.top + 1 && b.bottom > a.top + 1) out.push(l + ": " + R[i - 1][0].textContent + " / " + R[i][0].textContent); } return out; }, l)); await lp.context().close(); }
