@@ -81,6 +81,115 @@
     "Sink base unit": ["Bază chiuvetă", "Base lavello", "Sink base unit", "Meuble bas évier", "Spülenunterschrank", "Szafka pod zlewem", "Bajo fregadero"],
     "Wall unit with doors": ["Pensilă cu uși", "Pensile con ante", "Wall unit with doors", "Haut à portes", "Hängeschrank mit Türen", "Szafka wisząca z drzwiami", "Alto con puertas"]
   };
+  /* D-310: numele din colecția Calma Materica, fără codul din față («K01 », «H03a »), care rămâne același în toate limbile. */
+  var CN = {
+    "Appliance niche": ["Nișă aparate", "Nicchia elettrodomestici", "Appliance niche", "Niche électroménager", "Gerätenische", "Wnęka na sprzęt", "Hueco electrodomésticos"],
+    "Bar counter": ["Blat bar", "Piano bar", "Bar counter", "Plan de bar", "Bar-Arbeitsplatte", "Blat baru", "Encimera del bar"],
+    "Base": ["Bază", "Base", "Base", "Meuble bas", "Unterschrank", "Szafka dolna", "Bajo"],
+    "Basket drawers": ["Sertare cu coșuri", "Cassetti con cesti", "Basket drawers", "Tiroirs à paniers", "Schubladen mit Körben", "Szuflady z koszami", "Cajones con cestos"],
+    "Bed": ["Pat", "Letto", "Bed", "Lit", "Bett", "Łóżko", "Cama"],
+    "Bench + cabinet": ["Bancă + dulap", "Panca + armadio", "Bench + cabinet", "Banc + armoire", "Bank + Schrank", "Ławka + szafa", "Banco + armario"],
+    "Bench": ["Bancă", "Panca", "Bench", "Banc", "Bank", "Ławka", "Banco"],
+    "Bookcase": ["Bibliotecă", "Libreria", "Bookcase", "Bibliothèque", "Bücherregal", "Regał na książki", "Librería"],
+    "Bookcase left": ["Bibliotecă stânga", "Libreria sinistra", "Bookcase left", "Bibliothèque gauche", "Bücherregal links", "Regał na książki lewy", "Librería izquierda"],
+    "Bookcase right": ["Bibliotecă dreapta", "Libreria destra", "Bookcase right", "Bibliothèque droite", "Bücherregal rechts", "Regał na książki prawy", "Librería derecha"],
+    "Cabinet": ["Dulap", "Armadio", "Cabinet", "Armoire", "Schrank", "Szafa", "Armario"],
+    "Cabinet left": ["Dulap stânga", "Armadio sinistro", "Cabinet left", "Armoire gauche", "Schrank links", "Szafa lewa", "Armario izquierdo"],
+    "Cabinet right": ["Dulap dreapta", "Armadio destro", "Cabinet right", "Armoire droite", "Schrank rechts", "Szafa prawa", "Armario derecho"],
+    "Centre island": ["Insulă centru", "Isola centrale", "Centre island", "Îlot central", "Insel Mitte", "Wyspa środek", "Isla central"],
+    "Centre vanity": ["Bază lavoar centru", "Mobile lavabo centrale", "Centre vanity", "Meuble vasque central", "Waschtischunterschrank Mitte", "Szafka umywalkowa środkowa", "Mueble de lavabo central"],
+    "Coat cabinet": ["Dulap haine", "Armadio cappotti", "Coat cabinet", "Armoire à manteaux", "Garderobenschrank", "Szafa na płaszcze", "Armario para abrigos"],
+    "Column": ["Coloană", "Colonna", "Column", "Colonne", "Hochschrank", "Słupek", "Columna"],
+    "Console": ["Consolă", "Consolle", "Console", "Console", "Konsole", "Konsola", "Consola"],
+    "Console top": ["Blat consolă", "Piano consolle", "Console top", "Plateau de console", "Konsolenplatte", "Blat konsoli", "Tablero de consola"],
+    "Daybed back": ["Spătar daybed", "Schienale daybed", "Daybed back", "Dossier de banquette", "Daybed-Rückenlehne", "Oparcie leżanki", "Respaldo del diván"],
+    "Daybed drawers": ["Sertare daybed", "Cassetti daybed", "Daybed drawers", "Tiroirs de banquette", "Daybed-Schubladen", "Szuflady leżanki", "Cajones del diván"],
+    "Daybed head": ["Capăt daybed", "Testata daybed", "Daybed head", "Tête de banquette", "Daybed-Kopfteil", "Zagłówek leżanki", "Cabecero del diván"],
+    "Desk": ["Birou", "Scrivania", "Desk", "Bureau", "Schreibtisch", "Biurko", "Escritorio"],
+    "Desk pedestal": ["Corp cu sertare birou", "Cassettiera scrivania", "Desk pedestal", "Caisson de bureau", "Schreibtisch-Container", "Kontener biurka", "Cajonera del escritorio"],
+    "Desk travertine": ["Birou travertin", "Scrivania travertino", "Desk travertine", "Bureau travertin", "Schreibtisch Travertin", "Biurko trawertyn", "Escritorio travertino"],
+    "Desk walnut": ["Birou nuc", "Scrivania noce", "Desk walnut", "Bureau noyer", "Schreibtisch Nussbaum", "Biurko orzech", "Escritorio nogal"],
+    "Dining table": ["Masă dining", "Tavolo da pranzo", "Dining table", "Table à manger", "Esstisch", "Stół jadalniany", "Mesa de comedor"],
+    "Drawer island": ["Insulă cu sertare", "Isola con cassetti", "Drawer island", "Îlot à tiroirs", "Insel mit Schubladen", "Wyspa z szufladami", "Isla con cajones"],
+    "Dressing bench": ["Bancă dressing", "Panca cabina armadio", "Dressing bench", "Banc de dressing", "Ankleidebank", "Ławka do garderoby", "Banco de vestidor"],
+    "End panel left": ["Panou capăt stânga", "Fianco terminale sinistro", "End panel left", "Joue gauche", "Abschlusswange links", "Panel boczny lewy", "Costado final izquierdo"],
+    "End panel right": ["Panou capăt dreapta", "Fianco terminale destro", "End panel right", "Joue droite", "Abschlusswange rechts", "Panel boczny prawy", "Costado final derecho"],
+    "Flat cabinet": ["Dulap uși netede", "Armadio liscio", "Flat cabinet", "Armoire lisse", "Schrank glatt", "Szafa gładka", "Armario liso"],
+    "Floating shelf": ["Raft suspendat", "Mensola sospesa", "Floating shelf", "Étagère suspendue", "Schwebendes Regal", "Półka wisząca", "Estante flotante"],
+    "Fluted cabinet": ["Dulap uși canelate", "Armadio cannettato", "Fluted cabinet", "Armoire cannelée", "Schrank geriffelt", "Szafa ryflowana", "Armario acanalado"],
+    "Fluted panel": ["Panou canelat", "Pannello cannettato", "Fluted panel", "Panneau cannelé", "Geriffeltes Paneel", "Panel ryflowany", "Panel acanalado"],
+    "Folding worktop": ["Blat împăturit rufe", "Piano piega biancheria", "Folding worktop", "Plan de pliage", "Wäschefalttisch", "Blat do składania prania", "Encimera para doblar ropa"],
+    "Frame left": ["Ramă stânga", "Cornice sinistra", "Frame left", "Cadre gauche", "Rahmen links", "Rama lewa", "Marco izquierdo"],
+    "Frame right": ["Ramă dreapta", "Cornice destra", "Frame right", "Cadre droit", "Rahmen rechts", "Rama prawa", "Marco derecho"],
+    "Hangers": ["Umerașe", "Appendiabiti", "Hangers", "Penderie", "Kleiderstange", "Wieszaki", "Perchero"],
+    "Hob niche": ["Nișă plită", "Nicchia piano cottura", "Hob niche", "Niche plaque", "Kochfeldnische", "Wnęka na płytę", "Hueco placa"],
+    "Hood niche": ["Nișă hotă", "Nicchia cappa", "Hood niche", "Niche hotte", "Nische Dunstabzug", "Wnęka na okap", "Hueco campana"],
+    "Integrated fridge": ["Frigider încorporat", "Frigo integrato", "Integrated fridge", "Frigo intégré", "Einbaukühlschrank", "Lodówka do zabudowy", "Frigorífico integrado"],
+    "Island end": ["Capăt insulă", "Terminale isola", "Island end", "Bout d'îlot", "Inselabschluss", "Koniec wyspy", "Extremo de isla"],
+    "Island top": ["Placă insulă", "Top isola", "Island top", "Plateau d'îlot", "Inselplatte", "Płyta wyspy", "Tablero de isla"],
+    "Jewelry": ["Bijuterii", "Gioielli", "Jewelry", "Bijoux", "Schmuck", "Biżuteria", "Joyero"],
+    "Jewelry island": ["Insulă bijuterii", "Isola gioielli", "Jewelry island", "Îlot à bijoux", "Schmuckinsel", "Wyspa na biżuterię", "Isla joyero"],
+    "King bed": ["Pat king size", "Letto king size", "King bed", "Lit king size", "Kingsize-Bett", "Łóżko king size", "Cama king size"],
+    "Left upper cabinet": ["Corp superior stânga", "Pensile sinistro", "Left upper cabinet", "Meuble haut gauche", "Oberschrank links", "Szafka górna lewa", "Mueble alto izquierdo"],
+    "Right upper cabinet": ["Corp superior dreapta", "Pensile destro", "Right upper cabinet", "Meuble haut droit", "Oberschrank rechts", "Szafka górna prawa", "Mueble alto derecho"],
+    "Library base": ["Bază bibliotecă", "Base libreria", "Library base", "Bas de bibliothèque", "Bibliothek-Unterschrank", "Szafka dolna biblioteki", "Bajo de librería"],
+    "Library ledge": ["Blat bibliotecă", "Piano libreria", "Library ledge", "Tablette de bibliothèque", "Bibliothek-Ablage", "Blat biblioteki", "Repisa de librería"],
+    "Linen column": ["Coloană lenjerie", "Colonna biancheria", "Linen column", "Colonne à linge", "Wäsche-Hochschrank", "Słupek na pościel", "Columna para ropa blanca"],
+    "Linen drawers": ["Sertare lenjerie", "Cassetti biancheria", "Linen drawers", "Tiroirs à linge", "Wäscheschubladen", "Szuflady na pościel", "Cajones para ropa blanca"],
+    "Mirror": ["Oglindă", "Specchio", "Mirror", "Miroir", "Spiegel", "Lustro", "Espejo"],
+    "Mirror panel": ["Panou oglindă", "Pannello specchio", "Mirror panel", "Panneau miroir", "Spiegelpaneel", "Panel lustrzany", "Panel de espejo"],
+    "Niche back": ["Spate nișă", "Fondo nicchia", "Niche back", "Fond de niche", "Nischenrückwand", "Tył wnęki", "Fondo del nicho"],
+    "Niche backsplash": ["Placare nișă", "Paraschizzi nicchia", "Niche backsplash", "Crédence de niche", "Nischenrückwand Stein", "Okładzina wnęki", "Salpicadero del nicho"],
+    "Niche head": ["Partea de sus a nișei", "Cielino nicchia", "Niche head", "Dessus de niche", "Nischensturz", "Góra wnęki", "Dintel del nicho"],
+    "Niche worktop": ["Blat nișă", "Piano nicchia", "Niche worktop", "Plan de niche", "Nischen-Arbeitsplatte", "Blat wnęki", "Encimera del nicho"],
+    "Nightstand left": ["Noptieră stânga", "Comodino sinistro", "Nightstand left", "Chevet gauche", "Nachttisch links", "Szafka nocna lewa", "Mesita izquierda"],
+    "Nightstand right": ["Noptieră dreapta", "Comodino destro", "Nightstand right", "Chevet droit", "Nachttisch rechts", "Szafka nocna prawa", "Mesita derecha"],
+    "Oven and espresso": ["Cuptor și espressor", "Forno e macchina caffè", "Oven and espresso", "Four et machine à café", "Backofen und Kaffeemaschine", "Piekarnik i ekspres", "Horno y cafetera"],
+    "Pantry": ["Cămară", "Dispensa", "Pantry", "Garde-manger", "Vorratsschrank", "Spiżarnia", "Despensa"],
+    "Planter": ["Jardinieră", "Fioriera", "Planter", "Jardinière", "Pflanzkübel", "Donica", "Jardinera"],
+    "Return doors": ["Retur cu uși", "Penisola con ante", "Return doors", "Retour à portes", "Seitenteil mit Türen", "Przystawka z drzwiami", "Ala con puertas"],
+    "Return drawers": ["Retur cu sertare", "Penisola con cassetti", "Return drawers", "Retour à tiroirs", "Seitenteil mit Schubladen", "Przystawka z szufladami", "Ala con cajones"],
+    "Return top": ["Blat retur", "Piano penisola", "Return top", "Plateau du retour", "Platte Seitenteil", "Blat przystawki", "Tablero del ala"],
+    "Reveal left": ["Glaf stânga", "Spalletta sinistra", "Reveal left", "Ébrasement gauche", "Laibung links", "Glif lewy", "Jamba izquierda"],
+    "Reveal right": ["Glaf dreapta", "Spalletta destra", "Reveal right", "Ébrasement droit", "Laibung rechts", "Glif prawy", "Jamba derecha"],
+    "Shelf top": ["Raft sus", "Mensola alta", "Shelf top", "Étagère haute", "Regalboden oben", "Półka górna", "Estante superior"],
+    "Shelf middle": ["Raft mijloc", "Mensola centrale", "Shelf middle", "Étagère du milieu", "Regalboden Mitte", "Półka środkowa", "Estante central"],
+    "Shelf bottom": ["Raft jos", "Mensola bassa", "Shelf bottom", "Étagère basse", "Regalboden unten", "Półka dolna", "Estante inferior"],
+    "Shelf divider": ["Despărțitor rafturi", "Divisorio mensole", "Shelf divider", "Séparateur d'étagère", "Regaltrenner", "Przegroda półek", "Separador de estantes"],
+    "Shoe cabinet": ["Pantofar", "Scarpiera", "Shoe cabinet", "Meuble à chaussures", "Schuhschrank", "Szafka na buty", "Zapatero"],
+    "Shoes": ["Pantofi", "Scarpe", "Shoes", "Chaussures", "Schuhe", "Buty", "Zapatos"],
+    "Sideboard": ["Bufet", "Credenza", "Sideboard", "Buffet", "Sideboard", "Komoda", "Aparador"],
+    "Sideboard door narrow": ["Bufet ușă îngustă", "Credenza anta stretta", "Sideboard door narrow", "Buffet porte étroite", "Sideboard Tür schmal", "Komoda wąskie drzwi", "Aparador puerta estrecha"],
+    "Sideboard door wide": ["Bufet ușă lată", "Credenza anta larga", "Sideboard door wide", "Buffet porte large", "Sideboard Tür breit", "Komoda szerokie drzwi", "Aparador puerta ancha"],
+    "Sideboard worktop": ["Blat bufet", "Piano credenza", "Sideboard worktop", "Plan de buffet", "Sideboard-Platte", "Blat komody", "Encimera del aparador"],
+    "Sink base": ["Bază chiuvetă", "Base lavello", "Sink base", "Meuble bas évier", "Spülenunterschrank", "Szafka pod zlewem", "Bajo fregadero"],
+    "Sink island": ["Insulă chiuvetă", "Isola lavello", "Sink island", "Îlot évier", "Spüleninsel", "Wyspa ze zlewem", "Isla fregadero"],
+    "Splashback": ["Placare perete", "Paraschizzi", "Splashback", "Crédence", "Spritzschutz", "Okładzina ściany", "Salpicadero"],
+    "Travertine backsplash": ["Placare travertin", "Paraschizzi travertino", "Travertine backsplash", "Crédence travertin", "Rückwand Travertin", "Okładzina trawertyn", "Salpicadero travertino"],
+    "Travertine panel": ["Panou travertin", "Pannello travertino", "Travertine panel", "Panneau travertin", "Travertinpaneel", "Panel trawertynowy", "Panel de travertino"],
+    "Travertine top": ["Blat travertin", "Piano travertino", "Travertine top", "Plateau travertin", "Travertinplatte", "Blat trawertynowy", "Tablero de travertino"],
+    "Trousers": ["Pantaloni", "Pantaloni", "Trousers", "Pantalons", "Hosen", "Spodnie", "Pantalones"],
+    "Under desk": ["Sub birou", "Sotto scrivania", "Under desk", "Sous le bureau", "Unter dem Schreibtisch", "Pod biurkiem", "Bajo el escritorio"],
+    "Under sink": ["Sub chiuvetă", "Sottolavello", "Under sink", "Sous évier", "Unter der Spüle", "Pod zlewem", "Bajo el fregadero"],
+    "Upper": ["Corp superior", "Pensile", "Upper", "Meuble haut", "Oberschrank", "Szafka górna", "Mueble alto"],
+    "Vanity left": ["Bază lavoar stânga", "Mobile lavabo sinistro", "Vanity left", "Meuble vasque gauche", "Waschtischunterschrank links", "Szafka umywalkowa lewa", "Mueble de lavabo izquierdo"],
+    "Vanity right": ["Bază lavoar dreapta", "Mobile lavabo destro", "Vanity right", "Meuble vasque droit", "Waschtischunterschrank rechts", "Szafka umywalkowa prawa", "Mueble de lavabo derecho"],
+    "Vitrine": ["Vitrină", "Vetrina", "Vitrine", "Vitrine", "Vitrine", "Witryna", "Vitrina"],
+    "Vitrine left": ["Vitrină stânga", "Vetrina sinistra", "Vitrine left", "Vitrine gauche", "Vitrine links", "Witryna lewa", "Vitrina izquierda"],
+    "Vitrine right": ["Vitrină dreapta", "Vetrina destra", "Vitrine right", "Vitrine droite", "Vitrine rechts", "Witryna prawa", "Vitrina derecha"],
+    "Walnut shelf": ["Raft nuc", "Mensola noce", "Walnut shelf", "Étagère noyer", "Regalboden Nussbaum", "Półka orzechowa", "Estante de nogal"],
+    "Waterfall left": ["Cascadă stânga", "Cascata sinistra", "Waterfall left", "Chute gauche", "Wange links", "Bok lewy", "Cascada izquierda"],
+    "Waterfall right": ["Cascadă dreapta", "Cascata destra", "Waterfall right", "Chute droite", "Wange rechts", "Bok prawy", "Cascada derecha"],
+    "Wine cabinet": ["Dulap vinuri", "Cantinetta", "Wine cabinet", "Cave à vin", "Weinschrank", "Szafka na wino", "Vinoteca"],
+    "Worktop": ["Blat", "Piano", "Worktop", "Plan de travail", "Arbeitsplatte", "Blat", "Encimera"],
+    "waterfall L": ["cascadă sx", "cascata sx", "waterfall L", "chute G", "Wange li", "bok L", "cascada izq"],
+    "waterfall R": ["cascadă dx", "cascata dx", "waterfall R", "chute D", "Wange re", "bok P", "cascada der"]
+  };
+  function calmaName(canon, lang) {
+    var i = LANGS.indexOf(lang), m = /^((?:[A-Z]\d+[a-z]? )?)(.+?)((?: \d+)?(?: B)?)$/.exec(canon); if (i < 0) i = 2;
+    if (!m) return canon;
+    var row = CN[m[2]] || BN[m[2]]; return row ? m[1] + row[i] + m[3] : canon;
+  }
   /* numele tradus al unui corp; sufixul de cotă («1.4 ↑», «1 A») și literele A/B ale corpurilor în două părți rămân neschimbate */
   function bodyName(canon, lang) {
     var i = LANGS.indexOf(lang); if (i < 0) i = 2;
@@ -91,22 +200,26 @@
   }
   /* numele apar întregi și în chei (`configs`, `layout`), în `gen`/`modulo`, în blat (`name`, `names`, `mods`) și în semnătura blatului (`sig`, text JSON):
    * o singură trecere peste toate cheile și textele, cele mai lungi nume întâi, deci „X A” se înlocuiește înaintea lui „X” */
-  function renameBodies(p, lang) {
+  function renameBodies(p, lang, nameOf) {
+    nameOf = nameOf || bodyName;
     var names = {};
     Object.keys(p.configs || {}).forEach(function (k) { names[k] = 1; });
     (p.pieces || []).forEach(function (x) { if (x.gen) names[x.gen] = 1; if (x.modulo) names[x.modulo] = 1; });
-    (p.worktops || []).forEach(function (w) { if (w.name) names[w.name] = 1; (w.names || []).forEach(function (n) { names[n] = 1; }); });
+    (p.worktops || []).forEach(function (w) { if (w.name) names[w.name] = 1; (w.names || []).forEach(function (n) { names[n] = 1; });
+      if (w.wfLbl) Object.keys(w.wfLbl).forEach(function (k) { if (w.wfLbl[k]) names[w.wfLbl[k]] = 1; }); });
     var map = {}, used = {}, list = Object.keys(names).sort(function (a, b) { return b.length - a.length; });
-    list.forEach(function (k) { var n = bodyName(k, lang); if (n !== k) { if (used[n]) return; used[n] = 1; map[k] = n; } });
+    list.forEach(function (k) { var n = nameOf(k, lang); if (n !== k) { if (used[n]) return; used[n] = 1; map[k] = n; } });
     var keys = Object.keys(map); if (!keys.length) return map;
     var re = new RegExp(keys.map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|"), "g");
     function sub(str) { return str.indexOf(" ") < 0 && str.length < 3 ? str : str.replace(re, function (m) { return map[m]; }); }
     function walk(o) {
       if (Array.isArray(o)) { for (var i = 0; i < o.length; i++) { if (typeof o[i] === "string") o[i] = sub(o[i]); else walk(o[i]); } return; }
       if (!o || typeof o !== "object") return;
-      Object.keys(o).forEach(function (k) {
+      /* dacă o cheie se schimbă, toate se scriu din nou, în ordine: un nume la fel în ambele limbi nu trece înaintea celorlalte */
+      var ks = Object.keys(o), chg = ks.some(function (k) { return sub(k) !== k; });
+      ks.forEach(function (k) {
         var v = o[k], nk = sub(k);
-        if (nk !== k) { delete o[k]; o[nk] = v; }
+        if (chg) { delete o[k]; o[nk] = v; }
         if (typeof v === "string") o[nk] = sub(v); else walk(v);
       });
     }
@@ -115,7 +228,7 @@
   function list() { return LIST.map(function (d) { var o = { id: d.id, file: d.file, feat: d.feat.slice() }; if (d.collection) { o.collection = true; o.rooms = d.rooms.slice(); } return o; }); }
   function get(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) return list()[i]; return null; }
   function nameFor(json, lang) { var n = json && json.names; return (n && (n[lang] || n.en || n.ro)) || (json && json.name) || "Demo"; }
-  function prepare(json, o, noRename) {
+  function prepare(json, o, nameOf) {
     o = o || {};
     var uid = typeof o.uid === "function" ? o.uid : function () { return "d" + Math.random().toString(36).slice(2, 11); };
     var p = JSON.parse(JSON.stringify(json));
@@ -124,17 +237,17 @@
     p.id = uid(); p.name = name; p.client = ""; p.date = o.today || p.date;
     (p.pieces || []).forEach(function (x) { x.id = uid(); x.done = 0; });
     p.showcase = json.showcase || null; delete p.names; delete p.demo;
-    if (!noRename) renameBodies(p, o.lang || "en");
+    renameBodies(p, o.lang || "en", nameOf);
     return p;
   }
   /* COLECȚIA demo (D-266): json = { id, showcase, coll:{id,names}, projects:[{names, room:{id,ord,names}, …proiect}] } → lista proiectelor de adăugat, în ordinea turului,
-   * fiecare cu `coll` și `folder` în limba cerută și cu steagul `showcase` (nu intră în limita gratuită). Numele modulelor rămân în engleză (nu trec prin renameBodies). */
+   * fiecare cu `coll` și `folder` în limba cerută și cu steagul `showcase` (nu intră în limita gratuită). Numele corpurilor se traduc cu `calmaName` (D-310). */
   function prepareCollection(json, o) {
     o = o || {}; var lang = o.lang || "en", taken = (o.names || []).slice(), out = [];
     var cn = nameFor(json.coll, lang);
     (json.projects || []).forEach(function (src) {
       if (o.rooms && src.room && o.rooms.indexOf(src.room.id) < 0) return;
-      var p = prepare(Object.assign({}, src, { showcase: json.showcase }), { lang: lang, uid: o.uid, names: taken, today: o.today }, true);
+      var p = prepare(Object.assign({}, src, { showcase: json.showcase }), { lang: lang, uid: o.uid, names: taken, today: o.today }, calmaName);
       taken.push(p.name);
       p.coll = { id: json.coll.id, name: cn };
       delete p.room;

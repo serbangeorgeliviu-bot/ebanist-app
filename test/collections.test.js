@@ -231,9 +231,20 @@ describe("EBDemo: colecția demo", () => {
     assert.equal(en[7].folder.name, "Master bedroom"); assert.equal(en[7].name, "Master bedroom — Calma Materica");
     const xx = J(EBDemo.prepareCollection(FILE, { lang: "xx", uid: u, names: [] })); assert.equal(xx[0].folder.name, "Entrance hall", "limbă necunoscută → en");
   });
-  test("nume de modul netraduse (fără renameBodies) și nume ocupate primesc sufix", () => {
-    const out = J(EBDemo.prepareCollection(FILE, { lang: "de", uid, names: [] }));
-    for (let i = 0; i < 12; i++) assert.deepEqual(Object.keys(out[i].configs), Object.keys(FILE.projects[i].configs));
+  test("D-310: numele corpurilor sunt în limba aleasă; codul, ordinea, piesele și cotele rămân; engleza e fișierul", () => {
+    const code = k => (/^[A-Z]\d+[a-z]? /.exec(k) || [""])[0], run = lang => J(EBDemo.prepareCollection(FILE, { lang, uid, names: [] })), en = run("en");
+    const SAME = { it: ["Base"], fr: ["Console", "Vitrine"], de: ["Sideboard", "Vitrine"] };   /* cuvinte la fel în engleză */
+    en.forEach((p, i) => assert.deepEqual(Object.keys(p.configs), Object.keys(FILE.projects[i].configs)));
+    for (const lang of ["ro", "it", "fr", "de", "pl", "es"]) run(lang).forEach((p, i) => {
+      const a = Object.keys(en[i].configs), b = Object.keys(p.configs), at = lang + " " + p.name;
+      assert.equal(new Set(b).size, a.length, at + ": niciun corp pierdut");
+      a.forEach((k, n) => { assert.equal(code(b[n]), code(k), at); assert.equal(p.configs[b[n]].name, b[n], at); if (b[n] === k) assert.ok((SAME[lang] || []).some(w => k.includes(w)), at + ": netradus: " + k); });
+      const cut = q => q.pieces.map(x => [x.elemento, x.materiale, x.lung, x.larg, x.pz]); assert.deepEqual(cut(p), cut(en[i]), at);
+      const known = new Set(b); (p.worktops || []).forEach(w => { known.add(w.name); (w.names || []).forEach(n => known.add(n)); (w.mods || []).forEach(m => assert.ok(p.configs[m], at + ": blat pe " + m)); });
+      p.pieces.forEach(x => { if (x.gen) assert.ok(known.has(x.gen) || known.has(x.gen.replace(/ B$/, "")), at + ": piesă fără corp " + x.gen); });
+      Object.keys(p.layout || {}).forEach(k => assert.ok(known.has(k), at + ": poziție fără corp " + k));
+      assert.ok(!/waterfall [LR]/.test(JSON.stringify(p)), at);
+    });
     const again = J(EBDemo.prepareCollection(FILE, { lang: "en", uid, names: [FILE.projects[0].names.en] }));
     assert.equal(again[0].name, FILE.projects[0].names.en + " (2)");
   });
