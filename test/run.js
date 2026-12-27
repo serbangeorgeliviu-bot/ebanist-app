@@ -8764,6 +8764,40 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cx.close();
   }
 
+  /* D-303: schimbarea unui material în tot proiectul — încercare pe copie, foaie, scriere, «Anulează», altă grosime cu copie de siguranță */
+  {
+    const cx = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, reducedMotion: "reduce", acceptDownloads: true }), cp = await cx.newPage(), errs = [], dls = []; cp.on("pageerror", e => errs.push(String(e).slice(0, 160))); cp.on("download", d => dls.push(d.suggestedFilename()));
+    await cp.goto(URL + "?lang=ro"); await cp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const r = await cp.evaluate(async () => {
+      const w = ms => new Promise(z => setTimeout(z, ms)), $ = i => document.getElementById(i), o = {}; closeSheets();
+      const V = matVisible(), A = V.find(m => +m.th === 18), B = V.find(m => +m.th === 18 && m.id !== A.id), C = V.find(m => +m.th === 19), X = V.find(m => +m.th === 18 && m.id !== A.id && m.id !== B.id), lab = m => matById(m.id).label;
+      const p = { id: uid(), name: "Mat", pieces: [], configs: {}, layout: {}, geomVersion: GEOM_VERSION }; state.projects.unshift(p); state.activeId = p.id;
+      const mk = (n, q) => generateInto(p, { ...JSON.parse(JSON.stringify(PRESETS.base)), name: n, L: 800, matBody: A.id, matFront: A.id, matZoccolo: "", ...q });
+      mk("Unu", {}); mk("Doi", { matFront: X.id }); mk("Taiat", {}); p.pieces.filter(x => x.gen === "Taiat")[0].done = 1;
+      p.pieces.push({ id: uid(), man: 1, modulo: "Extra", elemento: "Raft", lung: 500, larg: 300, pz: 2, bordo: "", materiale: lab(A) });
+      const hand = p.pieces.find(x => x.gen === "Unu" && x.role === "ripiano"); if (hand) hand.materiale = lab(X);
+      persist(); setView("list"); $("btnMatSwap").click(); await w(80);
+      $("msFrom").value = "#" + A.id; $("msFrom").dispatchEvent(new Event("change")); o.dis = $("msApply").disabled; o.scopes = $("msScope").children.length;
+      const pick = async id => { $("msTo").click(); await w(80); document.querySelector('#matPickList [data-pick="' + id + '"]').click(); await w(150); };
+      const bef = JSON.stringify(p); await pick(B.id); o.on = $("shMatSwap").classList.contains("on"); o.dry = JSON.stringify(p) === bef;
+      o.units = [...document.querySelectorAll("#msBody [data-mu]")].map(x => x.dataset.mu + (x.checked ? "+" : "-")); o.fits = $("shMatSwap").scrollWidth <= 361; o.tap = Math.min(...[...document.querySelectorAll("#shMatSwap .btn,#msBody label")].map(b => b.offsetHeight));
+      const dims = JSON.stringify(p.pieces.map(x => [x.modulo, x.elemento, x.lung, x.larg, x.pz])); $("msApply").click(); await w(200);
+      const has = (g, m) => p.pieces.filter(x => x.gen === g && matKey(x.materiale) === "#" + m.id).length;
+      o.after = [has("Unu", A), has("Unu", B) > 3, has("Unu", X), has("Doi", X) > 0, has("Doi", A), has("Taiat", B), has("Taiat", A) > 3, p.pieces.find(x => x.man).materiale === lab(B)]; o.hand = !!hand;
+      o.sameDims = JSON.stringify(p.pieces.map(x => [x.modulo, x.elemento, x.lung, x.larg, x.pz]).sort()) === JSON.stringify(JSON.parse(dims).sort()); o.drift = matDrift(p).block.length; o.done = p.pieces.filter(x => x.done).length;
+      document.querySelector("#undoBar button").click(); await w(80); const q = proj(); o.undo = JSON.stringify(q.pieces) === JSON.stringify(JSON.parse(bef).pieces);
+      /* numai restul, altă grosime: cote noi, copie de siguranță */
+      setView("summary"); const row = [...document.querySelectorAll("#matTable tr[data-mat]")].find(x => matKey(x.cells[0].textContent) === "#" + A.id); row.click(); await w(80); o.sum = $("shMatSwap").classList.contains("on") && $("msFrom").value === "#" + A.id;
+      document.querySelector('#msScope [data-sc="rest"]').click(); await pick(C.id); o.txt = $("msBody").textContent; o.lbl = $("msApply").textContent; $("msApply").click(); await w(900);
+      const z = proj().configs.Unu; o.rest = [z.matBody === C.id, z.matFront === A.id, blocking(auditProject(proj())).length, matDrift(proj()).block.length];
+      return o;
+    });
+    await cp.waitForTimeout(300);
+    ok("D-303: materialul se schimbă în tot proiectul; piesa pusă de mână își ține materialul, corpul tăiat rămâne, cotele la fel; «Anulează» pune totul la loc", r.dis && r.scopes === 3 && r.on && r.dry && r.units.join() === "body|Unu+,body|Doi+,body|Taiat-,hand|+" && r.after[0] === 0 && r.after[1] && (!r.hand || r.after[2] === 1) && r.after[3] && r.after[4] === 0 && r.after[5] === 0 && r.after[6] && r.after[7] && r.sameDims && r.drift === 0 && r.done === 1 && r.undo && !errs.length, JSON.stringify(r) + errs.join("|"));
+    ok("D-303: din Sumar, numai restul corpului, 18 → 19 mm: cote noi arătate, copie de siguranță, fronturile rămân; încape pe 360 px", r.sum && /18 mm → 19 mm/.test(r.txt) && /cote noi/.test(r.txt) && /Piese adăugate de mână2 buc/.test(r.txt) && /copie/.test(r.lbl) && r.rest[0] && r.rest[1] && r.rest[2] === 0 && r.rest[3] === 0 && dls.length === 1 && r.fits && r.tap >= 44, JSON.stringify(r) + dls.join());
+    await cx.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

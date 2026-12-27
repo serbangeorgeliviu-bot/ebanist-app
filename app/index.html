@@ -1069,8 +1069,12 @@ nav button{font-family:var(--font-body);text-transform:none;letter-spacing:0;fon
 .mb-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .mb-row .ti{flex:none;width:38px;height:42px;color:var(--text);opacity:.85}
 #shBodies .btn{min-height:44px}
-.cl-h{margin:16px 0 0;font-size:14px;font-weight:700}.cl-h.w{color:var(--warn-t)}
-.cl-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.cl-row span{flex:1;min-width:0;overflow-wrap:anywhere}.cl-row .btn{flex:none;width:auto}
+.ck-h{margin:16px 0 0;font-size:14px;font-weight:700}.ck-h.w{color:var(--warn-t)}
+.ck-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.ck-row span{flex:1;min-width:0;overflow-wrap:anywhere}.ck-row .btn{flex:none;width:auto}
+.ms-to{display:flex;align-items:center;gap:10px;width:100%;text-align:left}.ms-to span:last-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.ms-cost{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ms-u{padding:4px 0;border-bottom:1px solid var(--line)}.ms-u label{display:flex;align-items:center;gap:10px;min-height:44px}.ms-u label b{flex:1;min-width:0;overflow-wrap:anywhere}.ms-u input{width:22px;height:22px;flex:none}
+.ms-u summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--warn-t);font-size:13px}
 .mb-tx{flex:1;min-width:0}.mb-tx b{display:block;overflow-wrap:anywhere}
 .mb-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.mb-act .btn{flex:0 1 auto;width:auto}
 
@@ -2248,6 +2252,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
       <button class="btn sm red" id="btnAddMod">＋ <span data-i="addFurniture">Mobile</span></button>
       <button class="btn sm ghost" id="btnAddPiece">＋ <span data-i="addPlainPiece">Pezzo singolo</span></button>
     </div>
+    <div class="chips" style="margin:0 0 10px"><button class="chip" id="btnMatSwap" data-i="msBtn">Schimbă materialul</button></div>
     <div class="filterbar"><input id="listSearch" autocomplete="off"><select id="listMat"></select></div>
     <div id="pieceList"></div>
   </section>
@@ -3324,6 +3329,19 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   <div class="btnrow" style="margin-top:12px"><button class="btn" id="demoClose" data-i="cancel">Annulla</button></div>
 </div>
 
+<!-- D-303: schimbarea unui material în tot proiectul (ebanist-matswap.js, pur). Conținutul se construiește în msRender(). -->
+<div class="sheet" id="shMatSwap" role="dialog" aria-modal="true" aria-labelledby="msTitleH" style="max-height:90vh;overflow-y:auto">
+  <div class="sheet-grip"></div>
+  <h3 id="msTitleH" data-i="msTitle">Schimbă materialul în tot proiectul</h3>
+  <p class="mini" data-i="msHint"></p>
+  <div class="f" style="margin-top:12px"><label for="msFrom" data-i="msFrom"></label><select id="msFrom"></select></div>
+  <div class="f" style="margin-top:10px"><label for="msTo" data-i="msTo"></label><button class="btn ms-to" id="msTo"></button></div>
+  <select id="msToSel" hidden></select>
+  <div class="chips" id="msScope" style="margin-top:10px"></div>
+  <div id="msBody" aria-live="polite"></div>
+  <button class="btn red" id="msApply" style="margin-top:14px" disabled></button>
+</div>
+
 <!-- D-302: «Se deschide tot?» (ebanist-clear.js, pur). Lista se construiește în clearRender(). -->
 <div class="sheet" id="shClear" role="dialog" aria-modal="true" aria-labelledby="clTitleH" style="max-height:90vh;overflow-y:auto">
   <div class="sheet-grip"></div>
@@ -4110,6 +4128,7 @@ if(window.CORE_REV!=="5.204.0") document.write('<script src="./ebanist-core.js?r
 <script src="./ebanist-defects-i18n.js"></script>
 <script src="./ebanist-bodies.js"></script>
 <script src="./ebanist-clear.js"></script>
+<script src="./ebanist-matswap.js"></script>
 <script src="./ebanist-defects.js"></script>
 <script src="./ebanist-grain-i18n.js"></script>
 <script src="./ebanist-zoom.js"></script>
@@ -5775,7 +5794,7 @@ if(typeof PHOTOAI_I18N!=="undefined") for(const L of Object.keys(PHOTOAI_I18N)) 
 if(typeof SLOPE_I18N!=="undefined") for(const L of Object.keys(SLOPE_I18N)) Object.assign(I18N[L],SLOPE_I18N[L]);   // D-224: calculator de pante
 if(typeof TRANSPORT_I18N!=="undefined") for(const L of Object.keys(TRANSPORT_I18N)) Object.assign(I18N[L],TRANSPORT_I18N[L]);   // D-237: transport și acces
 if(typeof SAW_I18N!=="undefined") for(const L of Object.keys(SAW_I18N)) Object.assign(I18N[L],SAW_I18N[L]);   // D-232: «La circular»
-for(const L of Object.keys(EBBodies.I18N)) Object.assign(I18N[L],EBBodies.I18N[L],EBClear.I18N[L]);   // D-300, D-302
+for(const L of Object.keys(EBBodies.I18N)) Object.assign(I18N[L],EBBodies.I18N[L],EBClear.I18N[L],EBMatSwap.I18N[L]);   // D-300, D-302, D-303
 if(typeof DEFECTS_I18N!=="undefined") for(const L of Object.keys(DEFECTS_I18N)) Object.assign(I18N[L],DEFECTS_I18N[L]);
 if(typeof GRAIN_I18N!=="undefined") for(const L of Object.keys(GRAIN_I18N)) Object.assign(I18N[L],GRAIN_I18N[L]);
 if(typeof PARTREV_I18N!=="undefined") for(const L of Object.keys(PARTREV_I18N)) Object.assign(I18N[L],PARTREV_I18N[L]);
@@ -6613,7 +6632,9 @@ let idbTimer=null, bkTimer=null;
 let idbReady=false, idbPending=false;
 
 var shareOn=false, shareMap={};
+let DRAFTING=false;   // D-303: o încercare pe copie nu scrie nimic și nu atinge «Anulează»
 function persist(){
+  if(DRAFTING) return;
   /* proiect partajat fără drept de scriere (viewer/commenter): modificările locale se readuc la starea sincronizată (5.82.0) */
   try{ if(shareOn&&window.EBShare){ const ro=EBShare.readOnlyChanged(state.projects,shareMap,syncMeta);
     if(ro.length){ ro.forEach(id=>{ const i=state.projects.findIndex(x=>x.id===id); try{ state.projects[i]=JSON.parse(syncMeta[id].lastSyncedSnapshot); }catch(e){} });
@@ -8480,6 +8501,7 @@ function renderSummary(){
   mt.innerHTML=rows;
   mt.querySelectorAll("tr[data-mat]").forEach(row=>row.addEventListener("click",async()=>{
     const key=row.dataset.mat, cur=matLabelUI(tot.mats[key].label);
+    if(matRawByLabel(tot.mats[key].label)&&!isAccessoryMat(tot.mats[key].label)){ msOpen(matKey(tot.mats[key].label)); return; }   // D-303: material din catalog = schimbare adevărată; un nume scris de mână se redenumește
     const nv=await promptDlg(t("renameMat"),cur);
     if(!nv||!nv.trim()||nv.trim()===cur)return;
     for(const x of p.pieces) if(matKey(x.materiale)===matKey(tot.mats[key].label)) x.materiale=nv.trim();
@@ -16638,6 +16660,117 @@ function afterGenerate(cfg,gen,say){
   rvGood();
 }
 
+/* ---- D-303: schimbarea unui material în tot proiectul. Totul se încearcă pe o copie a proiectului; ce se vede în foaie e exact ce se scrie. ---- */
+const MSW={from:"",to:"",scope:"all",flip:{},res:null};
+function msMats(p){ const m=computeTotals(p).mats; return Object.keys(m).map(k=>m[k]).filter(x=>!isAccessoryMat(x.label)).sort((a,b)=>b.area-a.area); }
+/* unitățile proiectului: corp, blat sau cadru din Releveu (cu piesele lui), piesele fără corp */
+function msUnits(p){
+  const C=p.configs||{}, U=[], kid={};
+  (p.worktops||[]).forEach(w=>{ if((w.names||[]).length||w.mat){ U.push({k:"wt",ref:w.id,n:w.name,mods:w.names||[]}); (w.names||[]).forEach(n=>{kid[n]=1;}); } });
+  (p.baseFrames||[]).forEach(w=>{ if((w.names||[]).length||w.mat){ U.push({k:"bf",ref:w.id,n:w.name,mods:w.names||[]}); (w.names||[]).forEach(n=>{kid[n]=1;}); } });
+  const bodies=Object.keys(C).filter(n=>!kid[n]).map(n=>({k:"body",ref:n,n:n,mods:[n]}));
+  return bodies.concat(U,[{k:"hand",ref:"",n:t("msHand"),mods:[]}]);
+}
+const msOwn=(p,u)=>u.k==="hand"?p.pieces.filter(x=>x.man||!(x.gen&&(p.configs||{})[x.gen])&&!(p.configs||{})[x.modulo]&&!(p.configs||{})[String(x.modulo||"").replace(/ [AB]$/,"")])
+  :p.pieces.filter(x=>!x.man&&u.mods.some(n=>x.gen===n||x.modulo===n||x.modulo===n+" A"||x.modulo===n+" B"));
+/* schimbă o unitate în copia `d`; întoarce false dacă nu are ce schimba, un text dacă nu se poate */
+function msUnit(d,u,o){
+  const hit=x=>!isAccPiece(x)&&matKey(x.materiale)===o.from&&EBMatSwap.inScope(x.role,x.elemento,o.scope), relabel=()=>{ let n=0; msOwn(d,u).forEach(x=>{ if(hit(x)){ x.materiale=o.label; n++; } }); return n>0; };
+  const P={from:o.fromId,to:o.to.id,scope:o.scope,keys:ROLE_MAT_KEY,S:state.settings||{},th:+o.to.th};
+  if(u.k==="hand") return relabel();
+  if(u.k==="body"){
+    const cfg=d.configs[u.ref], c=EBMatSwap.patch(cfg,P); if(!c) return relabel();
+    const old=msOwn(d,u), base={pieces:[],configs:{}};
+    try{ generateInto(base,Object.assign({},cfg,{name:u.ref})); }catch(e){}
+    let gen; try{ gen=generateInto(d,Object.assign({},c,{name:u.ref})); }catch(e){ return auT(String(e&&e.message||e)); }
+    EBMatSwap.carry(old,base.pieces,gen.rows,{key:matKey,fromKey:o.from,toLabel:o.label,scope:o.scope});
+    return true;
+  }
+  /* blatul și cadrul din Releveu: materialul stă pe ele; la aceeași grosime piesele rămân pe loc, la altă grosime se recalculează întregi */
+  const wt=u.k==="wt", w=(wt?d.worktops:d.baseFrames).find(x=>x.id===u.ref); if(!w||o.scope==="front") return false;
+  const F=wt?["mat"]:["mat","matCross"]; if(!o.fromId||!F.some(f=>w[f]===o.fromId)) return relabel();
+  const sig=()=>{ try{ return wt?wtSig(w,wtCompute(d,w)):bfSig(w,bfCompute(d,w)); }catch(e){ return null; } }, fresh=w.sig&&sig()===w.sig;
+  F.forEach(f=>{ if(w[f]===o.fromId) w[f]=o.to.id; });
+  if(!u.mods.length) return true;
+  if(Math.abs(+o.to.th-o.fromTh)<0.05){
+    for(const n of u.mods){ const cfg=d.configs[n]; if(!cfg) continue; const c=JSON.parse(JSON.stringify(cfg)); ["matBody","matFront","matBack","matCross"].forEach(f=>{ if(c[f]===o.fromId) c[f]=o.to.id; });
+      try{ generateInto(d,Object.assign(c,{name:n})); }catch(e){ return auT(String(e&&e.message||e)); } }
+    if(fresh) w.sig=sig();
+    return true;
+  }
+  if(!(wt?wtApply(d,w):bfApply(d,w))) return (w.err||[]).join(" ")||t("auErr");
+  return true;
+}
+const MS_F=["pieces","configs","layout","worktops","baseFrames","grainSets"];
+/* încercarea: aplică pe o copie, unitate cu unitate; una care ar deschide un control roșu nou se dă înapoi și se spune de ce */
+function msTry(p){
+  const to=MSW.to&&matById(MSW.to), src=msMats(p).find(x=>matKey(x.label)===MSW.from); if(!to||!src||"#"+to.id===MSW.from) return null;
+  const fm=matByLabel(src.label), o={from:MSW.from,fromId:fm?fm.id:null,fromTh:fm?+fm.th:0,to,label:to.label,scope:MSW.scope};
+  const d=JSON.parse(JSON.stringify(p)), idx=state.projects.indexOf(p), units=[], keep=()=>JSON.stringify(MS_F.map(f=>d[f])), back=j=>JSON.parse(j).forEach((v,i)=>{ if(v===null||v===undefined) delete d[MS_F[i]]; else d[MS_F[i]]=v; });
+  const red=u=>{ const m=new Map(), w=new Map(); (u.k==="hand"?[]:u.names||u.mods).forEach(n=>{ const c=d.configs[n]; if(!c) return; auditModule(c,msOwn(d,{k:"body",mods:[n]})).forEach(a=>(a.severity==="blocking"?m:w).set(a.id+(a.severity==="blocking"?"":a.why),a.why)); }); return {m,w}; };
+  DRAFTING=true; state.projects[idx]=d;
+  try{
+    for(const u of msUnits(p)){
+      const own=JSON.parse(JSON.stringify(msOwn(d,u))), cut=own.some(x=>x.done&&matKey(x.materiale)===o.from&&EBMatSwap.inScope(x.role,x.elemento,o.scope)), snap=keep(), a0=red(u);
+      const res=msUnit(d,u,o); if(!res){ back(snap); continue; }
+      if(u.k==="wt"||u.k==="bf"){ const w=(u.k==="wt"?d.worktops:d.baseFrames).find(x=>x.id===u.ref); u.names=w&&w.names||u.mods; }
+      const neu=msOwn(d,{...u,mods:u.names||u.mods}), r={n:u.n,k:u.k,cut,why:"",dims:EBMatSwap.diff(own,neu),pcs:panelTotals(neu.filter(x=>matKey(x.materiale)==="#"+to.id)).pcs-panelTotals(own.filter(x=>matKey(x.materiale)==="#"+to.id)).pcs,warn:[]};
+      if(typeof res==="string") r.why=res; else { const a1=red(u); for(const [id,w] of a1.m) if(!a0.m.has(id)){ r.why=w; break; } r.warn=[...a1.w].filter(x=>!a0.w.has(x[0])).map(x=>x[1]); }
+      r.id=u.k+"|"+u.ref; r.on=!r.why&&(MSW.flip[r.id]!=null?MSW.flip[r.id]:!cut);
+      if(!r.on) back(snap); else r.mods=(u.names||u.mods).concat(u.mods);
+      units.push(r);
+    }
+    /* seturile de fibră continuă urmează piesele corpurilor schimbate */
+    const M=new Set(units.filter(u=>u.on).flatMap(u=>u.mods||[]));
+    (d.grainSets||[]).forEach(s=>((s&&s.parts)||[]).forEach(x=>{ if(x&&matKey(x.mat)===o.from&&EBMatSwap.inScope("",x.el,o.scope)&&(M.has(x.mod)||M.has(String(x.mod||"").replace(/ [AB]$/,"")))) x.mat=to.label; }));
+    const c0=projectCosts(p), c1=projectCosts(d), big=c=>{ const P=panelUsage(c); return Object.keys(P).reduce((n,k)=>n+(P[k].skipped||0),0); };
+    return {d,o,units,on:units.filter(u=>u.on),c0:c0.netto,c1:c1.netto,noPrice:[src.label,to.label].some(l=>matPriceInfo(l).missing),big:Math.max(0,big(d)-big(p)),
+      left:panelTotals(d.pieces.filter(x=>matKey(x.materiale)===o.from&&EBMatSwap.inScope(x.role,x.elemento,o.scope))).pcs};
+  }finally{ state.projects[idx]=p; DRAFTING=false; }
+}
+function msOpen(key){
+  const p=proj(); if(!p){ toast(t("selectProject")); return; }
+  const L=msMats(p); if(!L.length){ toast(t("msNone")); return; }
+  const k=typeof key==="string"&&L.some(x=>matKey(x.label)===key)?key:matKey(L[0].label);
+  Object.assign(MSW,{from:k,to:"",scope:"all",flip:{},res:null}); closeSheets(); msRender(); openSheet("shMatSwap");
+}
+function msRender(){
+  const p=proj(); if(!p) return; const fill=(k,o)=>t(k).replace(/\{(\w+)\}/g,(m,x)=>x in o?o[x]:m), L=msMats(p), to=MSW.to&&matById(MSW.to);
+  $("msFrom").innerHTML=L.map(x=>`<option value="${esc(matKey(x.label))}"${matKey(x.label)===MSW.from?" selected":""}>${esc(matLabelUI(x.label))} · ${fmt(x.area)} m²</option>`).join("");
+  $("msTo").innerHTML=to?matSwatch(to)+`<span>${esc(matLabelTh(to))}</span>`:`<span>${esc(t("msPick"))}</span>`;
+  const src=L.find(x=>matKey(x.label)===MSW.from), fr=src?src.pieces.filter(x=>EBMatSwap.inScope(x.role,x.elemento,"front")).length:0;
+  if(!src||!fr||fr===src.pieces.length) MSW.scope="all";
+  $("msScope").innerHTML=src&&fr&&fr<src.pieces.length?[["all","msAll"],["front","msFront"],["rest","msRest"]].map(q=>`<button class="chip sm${MSW.scope===q[0]?" on":""}" data-sc="${q[0]}" aria-pressed="${MSW.scope===q[0]}">${esc(t(q[1]))}</button>`).join(""):"";
+  const r=MSW.res=to?msTry(p):null, B=$("msApply"), dims=!!r&&r.on.some(u=>u.dims.length); B.disabled=!r||!r.on.length; B.textContent=t(dims?"msApplyBk":"msApply");
+  if(!r){ $("msBody").innerHTML=""; return; }
+  if(!r.units.length){ $("msBody").innerHTML=`<div class="empty"><p>${esc(t("msNone"))}</p></div>`; return; }
+  const note=s=>`<p class="mini" style="margin-top:8px;color:var(--warn-t)">⚠ ${esc(s)}</p>`, v=x=>x?`${mm1(x[0])}×${mm1(x[1])} ×${x[2]}`:"—", df=r.c1-r.c0;
+  $("msBody").innerHTML=`<div class="ms-cost"><div class="kpi"><b>€ ${fmt(r.c0)}</b><span>${esc(t("msBefore"))}</span></div><div class="kpi hl"><b>€ ${fmt(r.c1)}</b><span>${esc(t("msAfter"))} (${df<0?"−":"+"}€ ${fmt(Math.abs(df))})</span></div></div>`
+    +(r.noPrice?note(t("msNoPrice")):"")+(dims&&r.o.fromTh&&Math.abs(r.o.fromTh-r.o.to.th)>0.05?note(fill("msThick",{a:fmtMm(r.o.fromTh),b:fmtMm(+r.o.to.th)})):"")+(r.big?note(fill("msBig",{n:r.big})):"")+((p.offers||[]).length?note(t("msOffer")):"")
+    +`<p class="ck-h">${esc(t("msUnits"))} (${r.on.length})</p>`
+    +r.units.map(u=>`<div class="ms-u"><label><input type="checkbox" data-mu="${esc(u.id)}"${u.on?" checked":""}${u.why?" disabled":""}><b>${esc(u.n)}</b><span class="mini">${u.why?"":esc(fill("msPcs",{n:u.pcs}))}${u.why||u.k==="hand"||u.dims.length?"":" · "+esc(t("msSame"))}</span></label>`
+      +(u.why?note(fill("msBlocked",{e:u.why.split(" · ")[0]})):"")+(u.cut?note(t("msCut")):"")+(u.k==="hand"&&r.o.fromTh&&Math.abs(r.o.fromTh-r.o.to.th)>0.05?note(t("msHandTh")):"")
+      +(!u.why&&u.dims.length?`<details><summary>${esc(fill("msDims",{n:u.dims.length}))}</summary><table class="gv">${u.dims.map(x=>`<tr><td>${esc(elName(x.el))}</td><td class="n">${v(x.a)}</td><td class="n gv-new">${v(x.b)}</td></tr>`).join("")}</table></details>`:"")
+      +(!u.why&&u.warn.length?`<details><summary>${esc(t("msNotes"))} (${u.warn.length})</summary>${u.warn.map(x=>`<p class="mini">${esc(x)}</p>`).join("")}</details>`:"")+`</div>`).join("")
+    +(r.left?`<p class="mini" style="margin-top:8px">${esc(fill("msLeft",{n:r.left}))}</p>`:"");
+}
+$("btnMatSwap").addEventListener("click",()=>msOpen());
+$("msFrom").addEventListener("change",e=>{ MSW.from=e.target.value; MSW.scope="all"; MSW.flip={}; msRender(); });
+$("msScope").addEventListener("click",e=>{ const b=e.target.closest("[data-sc]"); if(b){ MSW.scope=b.dataset.sc; MSW.flip={}; msRender(); } });
+$("msBody").addEventListener("change",e=>{ const id=e.target.dataset&&e.target.dataset.mu; if(id){ MSW.flip[id]=e.target.checked; msRender(); } });
+$("msTo").addEventListener("click",()=>{
+  const p=proj(), src=msMats(p).find(x=>matKey(x.label)===MSW.from), th=src?+(matByLabel(src.label)||{}).th:0, sel=$("msToSel");
+  sel.innerHTML=matVisible().map(m=>`<option value="${esc(m.id)}">${esc(matById(m.id).label)}</option>`).join(""); if(MSW.to) sel.value=MSW.to; else sel.selectedIndex=-1;
+  matPickOpen("msToSel",{minTh:th>=12?12:0,title:t("msTo"),onPick:id=>{ MSW.to=id; MSW.flip={}; setTimeout(()=>{ msRender(); openSheet("shMatSwap"); },0); }});
+});
+$("msApply").addEventListener("click",async()=>{
+  const p=proj(), B=$("msApply"); if(!p||!MSW.res||B.disabled) return; B.disabled=true;
+  if(MSW.res.on.some(u=>u.dims.length)){ try{ await fullBackup({silent:true}); }catch(e){ toast(t("gvBkFail")); B.disabled=false; return; } }
+  const r=msTry(p); if(!r||!r.on.length){ msRender(); return; }
+  snapUndo(); MS_F.forEach(f=>{ if(r.d[f]===undefined) delete p[f]; else p[f]=r.d[f]; });
+  MSW.res=null; persist(); closeSheets(); render(); haptic(); undoToast(t("msDone").replace("{b}",()=>matLabelUI(r.o.label)));
+});
+
 /* La riga di tracciabilita, stampata su ogni documento che porta delle cote.
    Da qui si risale a COME e stata calcolata quella distinta: con quale
    versione dell'app, con quale motore geometrico, e con quale set di regole.
@@ -20132,7 +20265,7 @@ $("roomExport").addEventListener("click",async()=>{
 
 /* ================= UNDO ================= */
 let UNDO=null, undoTimer=null;
-function snapUndo(){ UNDO=JSON.stringify(state); }
+function snapUndo(){ if(!DRAFTING) UNDO=JSON.stringify(state); }
 function undoToast(msg){
   let bar=$("undoBar");
   if(!bar){
@@ -21186,7 +21319,7 @@ function clearRender(){
   $("clMinIn").value=EBClear.passMin(state.settings.passMin); $("clOpen3d").disabled=!r;
   if(!r){ box.innerHTML=`<div class="empty"><p>${esc(ts("svNoPlaced"))}</p></div>`; return; }
   const dn=d=>state.lang==="de"?t("dcT_"+d):t("dcT_"+d).toLowerCase();
-  const sec=(k,w,rows)=>rows.length?`<p class="cl-h${w?" w":""}">${esc((w?"⚠ ":"")+t(k))} (${rows.length})</p>`+rows.map(q=>`<div class="cl-row"><span>${esc(q[1])}</span><button class="btn sm" data-n="${esc(q[0])}">${esc(t("clShow"))}</button></div>`).join(""):"";
+  const sec=(k,w,rows)=>rows.length?`<p class="ck-h${w?" w":""}">${esc((w?"⚠ ":"")+t(k))} (${rows.length})</p>`+rows.map(q=>`<div class="ck-row"><span>${esc(q[1])}</span><button class="btn sm" data-n="${esc(q[0])}">${esc(t("clShow"))}</button></div>`).join(""):"";
   const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
   box.innerHTML=(r.n?"":`<p class="mini" style="margin-top:10px;color:var(--ok);font-weight:600">✓ ${esc(t("clOk"))}</p>`)
     +sec("clHits",1,r.issues.map(x=>[x.a,cap(roomIssueTxt(x))]).concat(r.hits.map(h=>[h.a,cap(roomIssueTxt({t:h.t,a:h.a,b:dn(h.d)}))])))
@@ -25902,12 +26035,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.208.0"; /* APP_VER-MARKER */
+const APP_VER="5.209.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v419";
+const SW_CACHE="ebanist-v420";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

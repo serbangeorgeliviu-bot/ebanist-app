@@ -3,6 +3,12 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.209.0 — 27 decembrie 2026
+
+**Schimbă materialul în tot proiectul (D-303).** Buton nou în Piese; la fel se deschide atingând un material din catalog în Sumar (înainte, atingerea schimba numai numele de pe rânduri, nu și corpul). Alegi materialul de acum, cel nou și unde: peste tot, fronturi și soclu, sau restul corpului. Foaia arată costul înainte și după și, la altă grosime, fiecare cotă nouă. Totul se încearcă pe o copie; ce se vede e ce se scrie. Un corp care ar deschide un control roșu nou nu se schimbă și se spune de ce; cele cu piese bifate ca tăiate sunt lăsate deoparte până le bifezi. Materialul pus de mână pe o piesă rămâne. La cote noi se salvează întâi o copie de siguranță; «Anulează» pune totul la loc. Blatul și cadrul din Releveu sunt cuprinse. Setările și ofertele semnate nu se schimbă.
+
+**Reparat:** două stiluri din 5.208.0 se suprapuneau cu lista din foaia de închidere și îi stricau așezarea.
+
 ## 5.208.0 — 26 decembrie 2026
 
 **Se deschide tot? (D-302).** Buton nou în Releveu, sub plan, și în «Camera în 3D»: cu ușile și sertarele deschise complet, aplicația spune ce lovește alt corp, un perete sau un obiect de decor (scaun, masă, plantă), unde rămâne o trecere sub minimul ales (implicit 900 mm) și cât mai rămâne cu sertarul scos, și ce corpuri nu se pot deschide în același timp. Fiecare rând are «Arată pe plan»; «Vezi deschis în 3D» deschide camera cu totul deschis. E orientativ și nu blochează nimic: sertarele sunt socotite cu ieșire completă, decorul la mărimea lui aproximativă; mânerele, ușa camerei și tavanul nu sunt verificate. Reparat în plan: ușile care se ridică erau socotite ca uși cu balamale laterale, iar cursa sertarului era o estimare din adâncimea corpului; acum e lungimea casei. Distinta, găurile și devizul nu se schimbă.
