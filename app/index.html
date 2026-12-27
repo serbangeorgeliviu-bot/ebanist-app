@@ -7845,6 +7845,8 @@ function navInit(){
   try{ history.replaceState({eb:-1},""); history.pushState({eb:0},""); }catch(e){ return; }
   NAV.on=true; NAV.hist=0;
   window.addEventListener("popstate",function(e){
+    /* D-317: o adresă #… deschisă cu aplicația pornită (ghid, piesă) dă tot «popstate», dar fără stare: nu e «Înapoi», deci nu închide nimic */
+    if(e.state===null&&location.hash){ history.replaceState({eb:NAV.hist},""); if(NAV.silent) setTimeout(()=>{ NAV.silent=0; },400); return; }
     /* la voce corrente dice a che profondita e tornato il browser: e piu affidabile
        che contare i popstate, perche go(-k) puo emetterne uno solo */
     const eb=(e.state&&typeof e.state.eb==="number")?e.state.eb:-1;
@@ -7910,11 +7912,11 @@ function tlRender(){
 }
 function tlOpen(cat){ tlCat=cat||""; $("tlQ").value=""; tlRender(); openSheet("shTools"); $("shTools").scrollTop=0; }
 function tlGo(id){
-  const it=EBTools.ITEMS.find(x=>x.el===id); let e=$(id); if(!it||!e&&!it.v) return;
+  const it=EBTools.ITEMS.find(x=>x.el===id); if(!it) return; let e=$(it.el); if(!e&&!it.v) return;
   closeSheets();
   if(it.proj&&!proj()){ setView("projects"); toast(t("noProjects")); return; }
   if(it.v) setView(it.v);
-  e=$(id); if(!e) return;   // unele butoane se nasc abia când se deschide ecranul lor
+  e=$(it.el); if(!e) return;   // unele butoane se nasc abia când se deschide ecranul lor
   for(let d=e.closest("details");d;d=d.parentElement&&d.parentElement.closest("details")) d.open=true;
   if(it.v) e.scrollIntoView({block:"center"});
   e.classList.add("tl-hit"); setTimeout(()=>e.classList.remove("tl-hit"),1800);
@@ -26399,8 +26401,8 @@ document.addEventListener("click",e=>{ if(e.target&&e.target.closest&&e.target.c
 document.addEventListener("input",e=>{ if(e.target&&e.target.id==="helpQ") helpFilter(); });
 if(location.hash==="#help") setTimeout(helpOpen,600);
 /* D-315: butonul «Încearcă în aplicație» din ghiduri: #fn=<buton> deschide funcția; numai cele din EBTools.ITEMS */
-function fnHash(){ const m=/^#fn=([A-Za-z0-9]+)$/.exec(location.hash); if(!m||!EBTools.ITEMS.some(x=>x.el===m[1])) return; history.replaceState(null,"",location.pathname+location.search); tlGo(m[1]); }
-if(/^#fn=/.test(location.hash)) setTimeout(fnHash,1500);
+function fnHash(e){ const m=/#fn=([A-Za-z0-9]+)$/.exec(e&&e.newURL||location.hash), it=m&&EBTools.ITEMS.find(x=>x.el===m[1]); if(!it) return; if(/^#fn=/.test(location.hash)) history.replaceState(history.state,"",location.pathname+location.search); tlGo(it.el); }
+if(/^#fn=/.test(location.hash)) setTimeout(()=>fnHash(),1500);
 window.addEventListener("hashchange",fnHash);
 if(location.hash==="#news") setTimeout(newsOpen,600);
 /* 5.85.0: codul QR al piesei (#p=…) deschide fișa piesei, fără autentificare și fără comandă */

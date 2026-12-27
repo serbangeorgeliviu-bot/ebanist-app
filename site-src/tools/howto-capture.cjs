@@ -48,7 +48,7 @@ async function one(b, base, L, id, r) {
   } catch (e) { console.log("✗", L, id, String(e.message).split("\n")[0]); return false; } finally { await c.close(); }
 }
 (async () => {
-  const s = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split("?")[0])); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { "content-type": MIME[path.extname(f)] || "application/octet-stream" }); r.end(d); }); }).listen(0); await new Promise(z => s.on("listening", z));
+  const s = http.createServer((q, r) => { const f = path.resolve(ROOT, "." + path.posix.normalize("/" + decodeURIComponent(q.url.split("?")[0]))); if (!f.startsWith(ROOT + path.sep)) { r.writeHead(404); return r.end(); } fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { "content-type": MIME[path.extname(f)] || "application/octet-stream" }); r.end(d); }); }).listen(0); await new Promise(z => s.on("listening", z));
   const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] }), base = `http://127.0.0.1:${s.address().port}`, q = [];
   for (const f of fs.readdirSync(DIR).filter(f => f.endsWith(".cjs") && (!CAT || f === CAT + ".cjs"))) { const R = require(path.join(DIR, f)); for (const id in R) if (!ID || ID.split(",").includes(id)) for (const L of LANGS) q.push([L, id, R[id]]); }
   let bad = 0; await Promise.all(Array.from({ length: JOBS }, async () => { while (q.length) { const x = q.shift(); if (!await one(b, base, ...x)) bad++; } }));

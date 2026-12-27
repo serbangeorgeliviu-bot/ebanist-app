@@ -77,7 +77,9 @@ for (const l of cfg.LANGS) I18N[l] = JSON.parse(read(`i18n/${l}.json`));
 const EN = I18N.en;
 
 const esc = s => String(s).replace(/&(?!amp;|lt;|gt;|quot;|nbsp;|#)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const strip = s => String(s).replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ");
+/* se repetă până nu mai e nimic de scos: o trecere poate lăsa în urmă un marcaj nou */
+const scrub = (s, re) => { let a = String(s), b; do { b = a; a = a.replace(re, ""); } while (a !== b); return a; };
+const strip = s => scrub(s, /<[^>]+>/g).replace(/&nbsp;/g, " ");
 const pageUrl = l => cfg.SITE_URL + (l === cfg.DEFAULT_LANG ? "/" : `/${l}/`);
 const home = l => (l === cfg.DEFAULT_LANG ? "/" : `/${l}/`);
 /* pagina de caz (lucrare reală): aceeași adresă sub fiecare limbă */
@@ -495,7 +497,7 @@ function render(L, tplSrc = tpl, mode = null) {
   }));
 }
 /* comentariile din șabloane (în română, pentru noi) nu se publică */
-function stripHtmlComments(h) { return h.replace(/<!--(?!\s*GENERAT)[\s\S]*?-->\s*?\n?/g, ""); }
+function stripHtmlComments(h) { return scrub(h, /<!--(?!\s*GENERAT)[\s\S]*?-->\s*?\n?/g); }
 
 /* OUT_DIR: testul generează într-un dosar temporar și compară cu ce e comis */
 const OUT = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : ROOT;

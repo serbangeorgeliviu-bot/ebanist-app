@@ -7,6 +7,7 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 **Greșelile găsite la scrierea ghidurilor (D-317).**
 
+- Un link din ghiduri sau de pe o etichetă, deschis cu aplicația pornită, nu mai e luat drept «Înapoi»: două la rând scoteau omul din aplicație.
 - **Deviz, comandă, pașaport:** mecanismul de ridicare ales pe corp (`cfg.lift`), unitatea și alimentatorul lui apăreau cu articolul și prețul implicit. Acum e articolul ales. Devizele vechi cu uși care se ridică își schimbă prețul la redeschidere.
 - **Fișa de montaj (tipărită, A3, dosar tehnic):** un sistem glisant sau pliant are toate codurile lui, cu cantitatea fiecăruia; la fel lateralele de sertar, senzorul LED și alimentatoarele.
 - **Constructor:** «Bară umerașe» și «Rafturi» bat conținutul pe secțiuni rămas de la modelul dinainte; balamalele se aleg și la uși puse la cotă; corpul de pornire are numele în limba aplicației; sub camera 3D stau totalurile proiectului; sarcina raftului nu se mai scrie sub 200 mm.

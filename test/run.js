@@ -2577,7 +2577,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"]) {
         state.lang = l; applyLang();
         const svg = EBSheet.partSheetSVG(pc, { face: 5, tr: t, opName, sheetNo: 1, sheetTot: 1, meta: { project: "P", name: "N", date: "2026-01-01", ver: APP_VER } });
-        o.titles[l] = (svg.match(/<text[^>]*>([^<]*)<\/text>/g) || []).map(s => s.replace(/<[^>]+>/g, ""));
+        o.titles[l] = [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1]);
         o.titles[l].filter(s => /^(sh[A-Z]\w*|op[A-Z]\w*|part[A-Z]\w*)$/.test(s)).forEach(s => o.raw.push(l + ":" + s));
       }
       o.elabRaw = [];
@@ -2585,7 +2585,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"]) {
         state.lang = l; applyLang();
         const sv = EBElab.elevationsSheetSVG(bxE, { tr: t, meta: { name: "E1", date: "d", ver: APP_VER } });
-        const tx = (sv.match(/<text[^>]*>([^<]*)<\/text>/g) || []).map(q => q.replace(/<[^>]+>/g, ""));
+        const tx = [...sv.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1]);
         titlesE[l] = tx.join("|"); tx.filter(q => /^(ea[A-Z]\w*|sh[A-Z]\w*)$/.test(q)).forEach(q => o.elabRaw.push(l + ":" + q));
       }
       o.elabDiff = new Set(Object.values(titlesE)).size === 7;
@@ -2595,14 +2595,14 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       state.lang = "de"; applyLang();
       PRINT_CAPTURE = []; document.getElementById("btnAsmA3").click(); const capA = PRINT_CAPTURE; PRINT_CAPTURE = null;
       o.asmCap = capA.length === 1 && /sh-svg/.test(capA[0]) && /Montage/.test(capA[0]) && /Explosionsansicht/.test(capA[0]);
-      const txA = (capA[0] || "").match(/<text[^>]*>([^<]*)<\/text>/g) || [];
-      o.asmRaw = txA.map(q => q.replace(/<[^>]+>/g, "")).filter(q => /^(as[A-Z]\w*|ea[A-Z]\w*|sh[A-Z]\w*|mStepsT|mParts)$/.test(q));
+      const txA = [...(capA[0] || "").matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1]);
+      o.asmRaw = txA.filter(q => /^(as[A-Z]\w*|ea[A-Z]\w*|sh[A-Z]\w*|mStepsT|mParts)$/.test(q));
       state.lang = "it"; applyLang();
       const pkP = proj(), pkMods = asmModules(pkP), pkPcs = pkMods.reduce((n, [, mm]) => n + mm.ops.pieces.length, 0);
       const pk = packBuild(pkP, { cover: 1, client: 1, report: 1, elev: 1, asm: 1, parts: 1 });
       o.packN = pk.length; o.packWant = pkMods.length * 4 + pkPcs + 1;
       o.packCover = /Dossier tecnico/.test(pk[0]) && /Indice dei fogli/.test(pk[0]);
-      o.packRaw = pk.flatMap(sv => (sv.match(/<text[^>]*>([^<]*)<\/text>/g) || []).map(q => q.replace(/<[^>]+>/g, ""))).filter(q => /^(dc[A-Z]\w*|rp[A-Z0-9]\w*|as[A-Z]\w*|ea[A-Z]\w*|sh[A-Z]\w*)$/.test(q));
+      o.packRaw = pk.flatMap(sv => [...sv.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1])).filter(q => /^(dc[A-Z]\w*|rp[A-Z0-9]\w*|as[A-Z]\w*|ea[A-Z]\w*|sh[A-Z]\w*)$/.test(q));
       o.packClient = /Presentazione cliente/.test(pk[1]) && /data:image\/jpeg/.test(pk[1]);
       state.lang = "fr"; applyLang();
       PRINT_CAPTURE = []; partSheetPrint(M, pc, 5); const cap = PRINT_CAPTURE; PRINT_CAPTURE = null;
@@ -9063,7 +9063,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-315: «Toate funcțiile» arată tot de la prima deschidere, fiecare cu ghidul ei", a.miss.length <= 1 && a.L === a.q && a.h && a.help === "/ro/howto/", JSON.stringify(a));
     const go = async id => { await hp.evaluate(i => { closeSheets(); location.hash = "#fn=" + i; }, id); await hp.waitForTimeout(700); return hp.evaluate(() => [currentView, [...document.querySelectorAll(".sheet.on")].map(x => x.id).join(), location.hash]); };
     const b = await go("btnBodies"), c0 = await go("nuExista");
-    ok("D-315: #fn deschide funcția cerută, iar un nume necunoscut nu face nimic", b[0] === "build" && b[1] === "shBodies" && !b[2] && !c0[1] && !errs.length, JSON.stringify([b, c0]) + errs.join("|"));
+    ok("D-315: #fn deschide funcția cerută, iar un nume necunoscut nu face nimic", b[0] === "build" && b[1] === "shBodies" && !b[2] && c0[0] === "build" && !c0[1] && !errs.length, JSON.stringify([b, c0]) + errs.join("|"));
     await hp.context().close();
   }
 

@@ -2,6 +2,7 @@
 const { test } = require("node:test"), assert = require("node:assert/strict"), fs = require("fs"), path = require("path");
 const rd = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 const E = new Function(rd("app/ebanist-tools.js") + "\nreturn globalThis.EBTools;")(), APP = rd("app/index.html"), UI = rd("app/ebanist-site-ui.js");
+const noCode = h => h.split(/<(?=script|style)/i).map((x, i) => i ? x.slice(x.search(/<\/(?:script|style)/i)) : x).join("<");   /* pagina fără scripturi și stiluri */
 test("fiecare funcție are un buton adevărat, o categorie cunoscută și apare o singură dată", () => {
   const ids = E.ITEMS.map(x => x.el); assert.equal(new Set(ids).size, ids.length);
   for (const x of E.ITEMS) { assert.ok(APP.includes(`id="${x.el}"`) || UI.includes(`"${x.el}"`), x.el); assert.ok(E.ALL.includes(x.cat), x.el); if (x.v) assert.ok(APP.includes(`id="v-${x.v}"`), x.v); }
@@ -28,7 +29,7 @@ test("site: șase categorii pe prima pagină, filtru și tip pe fiecare articol 
     /* D-316: prima pagină scurtă; ce s-a mutat e pe «Funcții», o singură dată */
     for (const id of ["features", "output", "problem", "who", "work"]) { assert.equal(n(h, new RegExp(`id="${id}"`, "g")), 0, l + id); assert.equal(n(f, new RegExp(`id="${id}"`, "g")), 1, l + id); }
     for (const id of ["projects", "blog", "story", "news", "pricing", "faq"]) assert.equal(n(h, new RegExp(`id="${id}"`, "g")), 1, l + id);
-    assert.ok(h.includes(`href="/${l}features/"`) && h.includes(`href="/${l}howto/cut/"`), l); assert.ok(!/undefined|\{\{/.test(f.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "")), l);
+    assert.ok(h.includes(`href="/${l}features/"`) && h.includes(`href="/${l}howto/cut/"`), l); assert.ok(!/undefined|\{\{/.test(noCode(f)), l);
     const b = rd(l + "blog/index.html"), a = (b.match(/class="blog-card[ "]/g) || []).length; assert.ok(a >= 6, l); assert.equal((b.match(/data-kind="(news|guide)"/g) || []).length, a, l); assert.ok(b.includes('data-f="guide"'));
   }
 });
