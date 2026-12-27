@@ -40,6 +40,12 @@ describe("fiecare motiv rămas în aplicație are text în ecranul Pro", () => {
   test("textul „room” spune că previzualizarea și AR sunt gratuite", () => assert.match(SRC, /proSubRoom:"The JPG export of the room photo is in Pro\. The preview and AR are free\."/));
 });
 
+describe("modul Client pe demo (D-305): se deschide gratuit, nu iese nimic fără Pro", () => {
+  test("deschiderea are poarta „client” pentru orice nu e demo", () => assert.match(after("function clientOpen(){", 900), /if\(!CM\.demo&&!proGate\("client"\)\) return;/));
+  for (const fn of ["async function cmSend(){", "function cmSignOpen(){", "function cmSignGo(){"]) test(fn + " cere Pro la început", () => assert.match(after(fn, 110), /cmPro\("client"\)/));
+  test("PDF-ul ofertei are poarta „offer”", () => assert.ok(gated(after("function offerPrint(p,o){", 80), "offer")));
+});
+
 describe("documentul de probă gratuit, cu filigran (D-180)", () => {
   const PRINT_BTNS = [["btnPdf", "pdf"], ["btnDraw", "doc"], ["btnElab", "doc"], ["btnAsmA3", "doc"], ["btnMont", "doc"], ["btnPassport", "doc"], ["btnHandover", "doc"], ["btnOrder", "doc"], ["btnLabels", "doc"]];
   for (const [id, why] of PRINT_BTNS)

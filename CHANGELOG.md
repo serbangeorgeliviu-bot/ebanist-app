@@ -3,6 +3,29 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.213.0 — 27 decembrie 2026
+
+**Balamale la înălțimea aleasă, greutatea ușii, cât ține raftul (D-307).** Trei cereri ale unui client care probează aplicația, toate direct în «Proiectează».
+
+- Balamale: câte pe ușă, prima de sus, prima de jos sau înălțimile exacte; la «Cote absolute», separat pe fiecare ușă. Găurile, placuțele, 3D-ul, fișa de montaj, eticheta, șabloanele și devizul le urmează, iar controlul «raft peste balama» se face pe pozițiile noi. Cel puțin 40 mm până la marginea ușii și 80 mm între cupe; ce nu are loc nu se mută pe ascuns: rămâne poziția automată și se spune.
+- Greutatea fiecărei uși e scrisă mereu lângă balamalele ei și în titlul grupului. La balamalele Blum se arată și numărul din graficul lor (până la 22 kg, ușă de 600 mm). E o recomandare: numărul din deviz nu se schimbă singur.
+- Densitatea (kg/m³) se poate scrie la fiecare material din catalog; gol = valoarea orientativă de până acum. O folosesc greutatea ușii, mecanismele de ridicare, ușile glisante, sfaturile tehnice și fișa de montaj.
+- Raft: scrii câte kg pui pe el și vezi dacă ține, cât se îndoaie, ce grosime ar trebui sau la ce distanță un reazem. Fără cifră se vede cât ține. Orientativ: raft rezemat la capete, săgeată de cel mult 1/300, fără curgerea în timp a plăcii. Sfatul tehnic despre rafturi folosește greutatea scrisă, în locul celor 150 kg/m² presupuse.
+
+Câmpurile goale dau exact piesele și găurile de dinainte. Asistentul AI cunoaște câmpurile noi.
+
+## 5.212.0 — 27 decembrie 2026
+
+**Schița «Cum arată» din modul Client vine din model (D-306, N-11).** Schița ghicea frontul din numărul de uși și sertare: punea mereu sertarele sub uși, iar la corpurile cu cote absolute (bucătării) nu arăta și nu număra nimic. Acum schița și lista «Ce include» se citesc din cutiile lui `buildModule`, aceleași cu 3D-ul: fronturi la cota lor, sertare interioare ascunse de uși și trecute separat, uși cu sticlă, oglindă, tavan înclinat, rafturi deschise, mânerele din Modelul de Operații. Distinta, prețul și geometria nu se ating.
+
+## 5.211.0 — 27 decembrie 2026
+
+**Modul Client gratuit pe proiectele demo (D-305).** Pe copiile demo și pe exemplul de pornire neatins, modul Client se deschide fără Pro: 3D, finisaje, feronerie, extra și preț. În locul butonului «Acceptă și semnează» se spune ce aduce Pro, cu «Vezi Pro». Semnătura, trimiterea propunerii și PDF-ul ofertei cer în continuare Pro, pe orice drum. Pe un proiect al omului nimic nu se schimbă, dar ecranul Pro are acum «Încearcă gratuit pe un proiect demo», care deschide direct o bucătărie. Pe demo scena pornește cu toată compoziția.
+
+## 5.210.0 — 27 decembrie 2026
+
+**Ore lucrate pe etapă (D-304).** Buton nou în Piese și în Sumar. Șapte etape: birou, debitare, cant, găurire, asamblare, montaj la client, refăcut. Cronometru (unul singur pe dispozitiv; pornit la altă etapă sau alt proiect, îl oprește și îl notează pe cel dinainte) sau ore adăugate de mână. Foaia compară manopera lucrată cu cea din deviz. Opțional, o estimare pe etape, care ajunge în deviz numai la buton. Sub un minut nu se notează; peste 10 ore se întreabă, nu se scrie. Nu intră pe documente, în distinctă sau în deviz; fără nume de oameni. «Duplică» copiază estimarea, nu orele.
+
 ## 5.209.0 — 27 decembrie 2026
 
 **Schimbă materialul în tot proiectul (D-303).** Buton nou în Piese; la fel se deschide atingând un material din catalog în Sumar (înainte, atingerea schimba numai numele de pe rânduri, nu și corpul). Alegi materialul de acum, cel nou și unde: peste tot, fronturi și soclu, sau restul corpului. Foaia arată costul înainte și după și, la altă grosime, fiecare cotă nouă. Totul se încearcă pe o copie; ce se vede e ce se scrie. Un corp care ar deschide un control roșu nou nu se schimbă și se spune de ce; cele cu piese bifate ca tăiate sunt lăsate deoparte până le bifezi. Materialul pus de mână pe o piesă rămâne. La cote noi se salvează întâi o copie de siguranță; «Anulează» pune totul la loc. Blatul și cadrul din Releveu sunt cuprinse. Setările și ofertele semnate nu se schimbă.

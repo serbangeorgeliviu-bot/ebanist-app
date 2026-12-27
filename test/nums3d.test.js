@@ -52,6 +52,11 @@ test("vtNums tradus în toate cele 7 limbi", () => {
   for (const l of L7) assert.match(HTML, new RegExp(`Object\\.assign\\(I18N\\.${l},\\{vtNums:"[^"]+"\\}\\)`), "lipsește " + l);
 });
 
+test("nucleul: revizia cerută de index.html e cea din ebanist-core.js (altfel se descarcă de două ori, iar unul vechi din cache trece drept bun)", () => {
+  const core = require("fs").readFileSync(require("path").join(__dirname, "../app/ebanist-core.js"), "utf8").match(/CORE_REV = "([^"]+)"/)[1];
+  assert.equal(HTML.match(/window\.CORE_REV!=="([^"]+)"/)[1], core); assert.equal(HTML.match(/ebanist-core\.js\?rev=([\d.]+)/)[1], core);
+  assert.equal(HTML.match(/const APP_VER="([^"]+)"/)[1], core);
+});
 test("versiunea: APP_VER, SW_CACHE și sw.js merg împreună", () => {
   assert.match(HTML, /const APP_VER="5\.\d+\.\d+"/);
   const c = HTML.match(/const SW_CACHE="([^"]+)"/)[1];

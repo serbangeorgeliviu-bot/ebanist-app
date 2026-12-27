@@ -8,6 +8,7 @@
  *   EBDemo.prepare(json, o)               → copia care se adaugă în state.projects:  o = { lang, uid, names:[nume existente], today }
  *   EBDemo.prepareCollection(json, o)     → (D-266) lista proiectelor unei colecții demo, cu `coll`/`folder`; existingAll(projects, id) → toate copiile ei
  *   EBDemo.existing(projects, id)         → copia neatinsă (cu steagul `showcase`) a aceluiași demo, dacă există — se redeschide, nu se dublează
+ *   EBDemo.clientTry(p, corpuri, dulapul exemplului) → modul Client se deschide fără Pro (D-305); semnătura, trimiterea și PDF-ul rămân Pro
  *   EBDemo.counts(p)                      → true dacă proiectul intră în limita celor gratuite (nu e o copie demo neatinsă)
  *
  * REGULA LIMITEI GRATUITE (D-55: gratuit = 1 proiect): copia poartă `showcase:<id>` și NU se numără în limită (ca exemplul de pornire, `demo`): materialul e al nostru și nu trebuie
@@ -154,5 +155,13 @@
   function existingAll(projects, id) { return (projects || []).filter(function (p) { return p && p.showcase === id; }); }
   function existing(projects, id) { for (var i = 0; i < (projects || []).length; i++) if (projects[i].showcase === id) return projects[i]; return null; }
   function counts(p) { return !(p && (p.demo || p.showcase)); }
-  return { list: list, get: get, prepare: prepare, prepareCollection: prepareCollection, existingAll: existingAll, newRooms: newRooms, existing: existing, counts: counts, nameFor: nameFor, bodyName: bodyName };
+  /* D-305: modul Client se încearcă gratuit pe un proiect demo: o copie `showcase` cu corpuri, sau exemplul de pornire cât timp are numai
+     dulapul lui, la cotele lui (`unit` = { names, L, H, P }). Un corp al omului pus în exemplu îl face lucrarea lui: rămâne Pro. */
+  function clientTry(p, mods, unit) {
+    if (!p || !mods || !mods.length) return false;
+    if (p.showcase) return true;
+    var c = p.demo && !p.orSeeded && mods.length === 1 && unit && unit.names.indexOf(mods[0]) >= 0 && (p.configs || {})[mods[0]];
+    return !!c && +c.L === +unit.L && +c.H === +unit.H && +c.P === +unit.P;
+  }
+  return { clientTry: clientTry, list: list, get: get, prepare: prepare, prepareCollection: prepareCollection, existingAll: existingAll, newRooms: newRooms, existing: existing, counts: counts, nameFor: nameFor, bodyName: bodyName };
 });

@@ -1074,6 +1074,8 @@ nav button{font-family:var(--font-body);text-transform:none;letter-spacing:0;fon
 .ms-to{display:flex;align-items:center;gap:10px;width:100%;text-align:left}.ms-to span:last-child{flex:1;min-width:0;overflow-wrap:anywhere}
 .ms-cost{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .ms-u{padding:4px 0;border-bottom:1px solid var(--line)}.ms-u label{display:flex;align-items:center;gap:10px;min-height:44px}.ms-u label b{flex:1;min-width:0;overflow-wrap:anywhere}.ms-u input{width:22px;height:22px;flex:none}
+.wk-r{display:flex;align-items:center;gap:10px;min-height:56px;border-bottom:1px solid var(--line)}.wk-r>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.wk-r .mini{display:block}.wk-r .btn{width:auto;min-width:104px;min-height:44px;flex:none}.wk-r input{width:96px;flex:none}.wk-over{color:var(--warn-t)}
+#wkBody details>summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}#wkBody summary::before,.ms-u summary::before{content:"▸";flex:none;width:14px}#wkBody details[open]>summary::before,.ms-u details[open]>summary::before{content:"▾"}
 .ms-u summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--warn-t);font-size:13px}
 .mb-tx{flex:1;min-width:0}.mb-tx b{display:block;overflow-wrap:anywhere}
 .mb-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.mb-act .btn{flex:0 1 auto;width:auto}
@@ -1344,6 +1346,7 @@ body.client-on{overflow:hidden}
 @media (max-height:899px){.cm-prows{display:none}}
 .cm-prows>div{display:flex;justify-content:space-between;padding:5px 0;font-size:13.5px;border-bottom:1px solid var(--line-soft)}
 .cm-accept{margin-top:10px;padding:15px;font-size:16px}
+.cm-demo{font-size:13px;line-height:1.4;color:var(--muted);margin-top:8px}
 .cm-valid{font-size:11.5px;color:var(--faint);text-align:center;margin-top:4px}
 .cm-empty{color:var(--muted);font-size:14px;padding:12px 0}
 .cm-modal{position:absolute;inset:0;z-index:5;background:var(--scrim);display:grid;place-items:center;padding:16px}
@@ -1398,10 +1401,10 @@ body.client-on{overflow:hidden}
 .pe-body{stroke:currentColor;stroke-opacity:.5;stroke-width:1.1}
 .pe-door{stroke:rgba(0,0,0,.34);stroke-width:.9}
 .pe-side{stroke:rgba(0,0,0,.28);stroke-width:.9}
-.pe-foot{fill:#6d7168}
 .pe-handle{fill:#33372f}
-.pe-gola{stroke:#2b2e29;stroke-width:2.2;stroke-opacity:.7}
-.pe-shelf{stroke:currentColor;stroke-opacity:.45;stroke-dasharray:3 3;stroke-width:1}
+.pe-part{stroke:rgba(0,0,0,.3);stroke-width:.6}
+.pe-frame{stroke:rgba(0,0,0,.34);stroke-width:.8}
+.pe-glass{stroke:rgba(0,0,0,.25);stroke-width:.6}
 .pe-dim line{stroke:currentColor;stroke-opacity:.5;stroke-width:1}
 .pe-dim text{fill:currentColor;font:600 14px var(--font-body);font-variant-numeric:tabular-nums}
 .pe-dim .pe-d{opacity:.6}
@@ -2252,7 +2255,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
       <button class="btn sm red" id="btnAddMod">＋ <span data-i="addFurniture">Mobile</span></button>
       <button class="btn sm ghost" id="btnAddPiece">＋ <span data-i="addPlainPiece">Pezzo singolo</span></button>
     </div>
-    <div class="chips" style="margin:0 0 10px"><button class="chip" id="btnMatSwap" data-i="msBtn">Schimbă materialul</button></div>
+    <div class="chips" style="margin:0 0 10px"><button class="chip" id="btnMatSwap" data-i="msBtn">Schimbă materialul</button><button class="chip" data-wk-open></button></div>
     <div class="filterbar"><input id="listSearch" autocomplete="off"><select id="listMat"></select></div>
     <div id="pieceList"></div>
   </section>
@@ -2454,6 +2457,10 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
           <div class="f"><label data-i="fShelfStep" for="bShelfStep">Passo (mm)</label><input id="bShelfStep" type="number" inputmode="numeric" min="60" placeholder="320"></div>
           <div class="f"><label data-i="fShelfT" for="bShelfT">Ripiani</label>
             <select id="bShelfT"><option value="mobile" data-i="shMobile">Regolabili</option><option value="fisso" data-i="shFisso">Fissi</option></select></div>
+        </div>
+        <div id="rowShelfKg" style="display:none">
+          <div class="f"><label data-i="fShelfKg" for="bShelfKg"></label><input id="bShelfKg" type="number" inputmode="decimal" min="0" max="500"></div>
+          <p class="mini" id="shelfInfo" aria-live="polite" style="margin:-4px 0 6px"></p>
         </div>
         <div class="f2" id="rowShelfTilt">
           <div class="f"><label data-i="fShelfTilt" for="bShelfTilt">Ripiano inclinato (°)</label><input id="bShelfTilt" type="number" inputmode="numeric" min="0" max="30" placeholder="0"></div>
@@ -2717,6 +2724,15 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
             <div class="f"><label data-i="fHdsRef" for="bHdsRef"></label><select id="bHdsRef"><option value="" data-i="hdlAuto"></option><option value="top" data-i="hdsTop"></option><option value="center" data-i="hdlCenter"></option></select></div>
             <div class="f" id="rowHdsY"><label data-i="fHdsY" for="bHdsY"></label><input id="bHdsY" type="number" inputmode="numeric" min="15" max="1000"></div></div>
           <p class="mini" id="hdlHint" data-i="hdlHint" style="margin:0 0 6px"></p>
+        </div>
+        <div id="rowHng" style="display:none">
+          <p class="mini" id="hngInfo" aria-live="polite" style="margin:2px 0 6px"></p>
+          <div class="f3" style="align-items:end">
+            <div class="f"><label data-i="fHngN" for="bHngN"></label><input id="bHngN" type="number" inputmode="numeric" min="2" max="8"></div>
+            <div class="f"><label data-i="fHngTop" for="bHngTop"></label><input id="bHngTop" type="number" inputmode="decimal" min="40" max="1500"></div>
+            <div class="f"><label data-i="fHngBot" for="bHngBot"></label><input id="bHngBot" type="number" inputmode="decimal" min="40" max="1500"></div></div>
+          <div class="f"><label data-i="fHngYs" for="bHngYs"></label><input id="bHngYs" type="text" inputmode="text" maxlength="80" placeholder="100 / 480 / 900"></div>
+          <p class="mini" data-i="hngHint" style="margin:0 0 6px"></p>
         </div>
         <div class="f2" id="rowTop">
           <div class="f"><label data-i="fTop" for="bTop">Chiusura in alto</label>
@@ -2987,6 +3003,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
       <summary><span data-i="costs">Costi stimati</span></summary>
       <div class="grp-body">
         <div class="card card-tbl"><table class="t" id="costTable"></table></div>
+        <button class="btn" data-wk-open style="margin-top:10px"></button>
       </div>
     </details>
     <div id="offerList" hidden></div>
@@ -3327,6 +3344,14 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   <div id="demoBody"></div>
   <p class="mini" style="margin-top:10px" data-i="demoNote"></p>
   <div class="btnrow" style="margin-top:12px"><button class="btn" id="demoClose" data-i="cancel">Annulla</button></div>
+</div>
+
+<!-- D-304: orele lucrate pe etapă (ebanist-hours.js, pur). Conținutul se construiește în wkRender(). -->
+<div class="sheet" id="shHours" role="dialog" aria-modal="true" aria-labelledby="wkTitleH" style="max-height:90vh;overflow-y:auto">
+  <div class="sheet-grip"></div>
+  <h3 id="wkTitleH" data-i="wkTitle">Ore lucrate pe etapă</h3>
+  <p class="mini" data-i="wkHint"></p>
+  <div id="wkBody"></div>
 </div>
 
 <!-- D-303: schimbarea unui material în tot proiectul (ebanist-matswap.js, pur). Conținutul se construiește în msRender(). -->
@@ -4033,7 +4058,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
    poi cadere al primo uso: «validateLayout is not defined». Se il nucleo
    caricato non e la revisione che questa pagina si aspetta, se ne scarica
    uno con un indirizzo che nessuna cache ha mai visto, PRIMA del resto. */
-if(window.CORE_REV!=="5.204.0") document.write('<script src="./ebanist-core.js?rev=5.204.0"><\/script>');
+if(window.CORE_REV!=="5.213.0") document.write('<script src="./ebanist-core.js?rev=5.213.0"><\/script>');
 </script>
 <script src="./ebanist-hwtext.js"></script>
 <script src="./ebanist-hwindex.js"></script>
@@ -4129,6 +4154,7 @@ if(window.CORE_REV!=="5.204.0") document.write('<script src="./ebanist-core.js?r
 <script src="./ebanist-bodies.js"></script>
 <script src="./ebanist-clear.js"></script>
 <script src="./ebanist-matswap.js"></script>
+<script src="./ebanist-hours.js"></script>
 <script src="./ebanist-defects.js"></script>
 <script src="./ebanist-grain-i18n.js"></script>
 <script src="./ebanist-zoom.js"></script>
@@ -5071,6 +5097,14 @@ Object.assign(I18N.fr,{"opsJointThin":"Le connecteur choisi entre de {v} mm dans
 Object.assign(I18N.de,{"opsJointThin":"Der gewählte Verbinder reicht {v} mm in die Fläche einer {hi}-mm-Platte und würde sie durchstoßen: Seine Bohrungen werden nicht erzeugt. Wählen Sie einen kürzeren Verbinder oder eine dickere Platte."});
 Object.assign(I18N.pl,{"opsJointThin":"Wybrany łącznik wchodzi {v} mm w powierzchnię płyty {hi} mm i przebiłby ją: jego otwory nie są generowane. Wybierz krótszy łącznik lub grubszą płytę."});
 Object.assign(I18N.es,{"opsJointThin":"El conector elegido entra {v} mm en la cara de un panel de {hi} mm y lo atravesaría: sus taladros no se generan. Elige un conector más corto o un panel más grueso."});
+/* D-307: poziția balamalelor, greutatea ușii, cât ține raftul */
+Object.assign(I18N.it,{"fHngN": "Cerniere per anta", "fHngTop": "Prima dall'alto (mm)", "fHngBot": "Prima dal basso (mm)", "fHngYs": "Altezze esatte dal bordo inferiore dell'anta (mm)", "hngHint": "Vuoto = posizione automatica. Le misure vanno al centro della tazza. Servono almeno 40 mm dal bordo dell'anta e 80 mm tra due cerniere.", "hngLine": "Anta {h}×{w} mm · {kg} · {n} cerniere a {ys} mm dal basso.", "hngKg": "circa {kg} kg", "hngKgGlass": "peso non calcolato (vetro)", "hngRec": "Per questo peso la tabella Blum indica {n} cerniere (anta larga 600 mm).", "hngOver": "Oltre i 22 kg della tabella Blum: chiedi al fornitore delle cerniere.", "opsHingePos": "Le posizioni scelte per le cerniere non stanno su un'anta: lì restano quelle automatiche.", "opsHingeFew": "Hai scelto {v} cerniere; per l'altezza dell'anta la regola ne prevede {n}.", "absHinges": "cerniere (altezze da terra)", "fShelfKg": "Peso su un ripiano (kg)", "shLoad": "Ripiano {l}×{d}×{t} mm: regge circa {kg} kg distribuiti.", "shLoadOk": "Con {kg} kg flette {sag} mm (1 : {r}): va bene.", "shLoadBad": "Con {kg} kg flette {sag} mm (1 : {r}): troppo.", "shLoadNeed": "Serve uno spessore di {t} mm.", "shLoadSpan": "Oppure un appoggio almeno ogni {l} mm, con lo stesso peso al metro.", "shLoadNote": "Valore orientativo: ripiano appoggiato ai due capi, freccia massima 1/300; con un peso fisso la flessione cresce nel tempo.", "catDens": "Peso specifico (kg/m³)"});
+Object.assign(I18N.ro,{"fHngN": "Balamale pe ușă", "fHngTop": "Prima de sus (mm)", "fHngBot": "Prima de jos (mm)", "fHngYs": "Înălțimi exacte, de la marginea de jos a ușii (mm)", "hngHint": "Gol = poziție automată. Cotele merg până la centrul cupei. E nevoie de cel puțin 40 mm până la marginea ușii și 80 mm între două balamale.", "hngLine": "Ușă {h}×{w} mm · {kg} · {n} balamale la {ys} mm de jos.", "hngKg": "circa {kg} kg", "hngKgGlass": "greutate necalculată (sticlă)", "hngRec": "Pentru greutatea asta, tabelul Blum indică {n} balamale (ușă de 600 mm lățime).", "hngOver": "Peste cele 22 kg din tabelul Blum: întreabă furnizorul de balamale.", "opsHingePos": "Pozițiile alese pentru balamale nu au loc pe o ușă: acolo rămân cele automate.", "opsHingeFew": "Ai ales {v} balamale; după înălțimea ușii, regula cere {n}.", "absHinges": "balamale (înălțimi de la pardoseală)", "fShelfKg": "Greutate pe un raft (kg)", "shLoad": "Raft {l}×{d}×{t} mm: ține circa {kg} kg distribuiți uniform.", "shLoadOk": "Cu {kg} kg se îndoaie {sag} mm (1 : {r}): e în regulă.", "shLoadBad": "Cu {kg} kg se îndoaie {sag} mm (1 : {r}): prea mult.", "shLoadNeed": "E nevoie de o grosime de {t} mm.", "shLoadSpan": "Sau un reazem la cel mult {l} mm, cu aceeași greutate pe metru.", "shLoadNote": "Orientativ: raft rezemat la capete, săgeată de cel mult 1/300; sub o greutate permanentă îndoirea crește în timp.", "catDens": "Densitate (kg/m³)"});
+Object.assign(I18N.en,{"fHngN": "Hinges per door", "fHngTop": "First from the top (mm)", "fHngBot": "First from the bottom (mm)", "fHngYs": "Exact heights from the bottom edge of the door (mm)", "hngHint": "Empty = automatic position. Sizes go to the centre of the cup. At least 40 mm from the door edge and 80 mm between two hinges are needed.", "hngLine": "Door {h}×{w} mm · {kg} · {n} hinges at {ys} mm from the bottom.", "hngKg": "about {kg} kg", "hngKgGlass": "weight not calculated (glass)", "hngRec": "For this weight the Blum chart gives {n} hinges (600 mm wide door).", "hngOver": "Above the 22 kg of the Blum chart: ask the hinge supplier.", "opsHingePos": "The chosen hinge positions do not fit on a door: the automatic ones are kept there.", "opsHingeFew": "You chose {v} hinges; for this door height the rule asks for {n}.", "absHinges": "hinges (heights from the floor)", "fShelfKg": "Weight on one shelf (kg)", "shLoad": "Shelf {l}×{d}×{t} mm: carries about {kg} kg, evenly spread.", "shLoadOk": "With {kg} kg it sags {sag} mm (1 : {r}): fine.", "shLoadBad": "With {kg} kg it sags {sag} mm (1 : {r}): too much.", "shLoadNeed": "It needs a thickness of {t} mm.", "shLoadSpan": "Or a support at most every {l} mm, with the same weight per metre.", "shLoadNote": "Orientative: shelf resting at both ends, sag of 1/300 at most; under a permanent weight the sag grows over time.", "catDens": "Density (kg/m³)"});
+Object.assign(I18N.fr,{"fHngN": "Charnières par porte", "fHngTop": "Première du haut (mm)", "fHngBot": "Première du bas (mm)", "fHngYs": "Hauteurs exactes depuis le bord inférieur de la porte (mm)", "hngHint": "Vide = position automatique. Les cotes vont au centre du boîtier. Il faut au moins 40 mm jusqu'au bord de la porte et 80 mm entre deux charnières.", "hngLine": "Porte {h}×{w} mm · {kg} · {n} charnières à {ys} mm du bas.", "hngKg": "environ {kg} kg", "hngKgGlass": "poids non calculé (verre)", "hngRec": "Pour ce poids, le tableau Blum indique {n} charnières (porte de 600 mm de large).", "hngOver": "Au-delà des 22 kg du tableau Blum : demandez au fournisseur des charnières.", "opsHingePos": "Les positions choisies pour les charnières ne tiennent pas sur une porte : les positions automatiques y sont conservées.", "opsHingeFew": "Vous avez choisi {v} charnières ; pour cette hauteur de porte, la règle en prévoit {n}.", "absHinges": "charnières (hauteurs depuis le sol)", "fShelfKg": "Poids sur une étagère (kg)", "shLoad": "Étagère {l}×{d}×{t} mm : supporte environ {kg} kg répartis.", "shLoadOk": "Avec {kg} kg, elle fléchit de {sag} mm (1 : {r}) : c'est bon.", "shLoadBad": "Avec {kg} kg, elle fléchit de {sag} mm (1 : {r}) : c'est trop.", "shLoadNeed": "Il faut une épaisseur de {t} mm.", "shLoadSpan": "Ou un appui au plus tous les {l} mm, avec le même poids au mètre.", "shLoadNote": "À titre indicatif : étagère posée aux deux extrémités, flèche de 1/300 au plus ; sous un poids permanent, la flèche augmente avec le temps.", "catDens": "Masse volumique (kg/m³)"});
+Object.assign(I18N.de,{"fHngN": "Scharniere je Tür", "fHngTop": "Erstes von oben (mm)", "fHngBot": "Erstes von unten (mm)", "fHngYs": "Genaue Höhen ab Türunterkante (mm)", "hngHint": "Leer = automatische Position. Die Maße gelten bis zur Topfmitte. Nötig sind mindestens 40 mm zur Türkante und 80 mm zwischen zwei Scharnieren.", "hngLine": "Tür {h}×{w} mm · {kg} · {n} Scharniere bei {ys} mm von unten.", "hngKg": "etwa {kg} kg", "hngKgGlass": "Gewicht nicht berechnet (Glas)", "hngRec": "Für dieses Gewicht nennt die Blum-Tabelle {n} Scharniere (600 mm breite Tür).", "hngOver": "Über den 22 kg der Blum-Tabelle: Fragen Sie den Scharnierlieferanten.", "opsHingePos": "Die gewählten Scharnierpositionen passen nicht auf eine Tür: Dort bleiben die automatischen.", "opsHingeFew": "Sie haben {v} Scharniere gewählt; für diese Türhöhe sieht die Regel {n} vor.", "absHinges": "Scharniere (Höhen vom Boden)", "fShelfKg": "Gewicht auf einem Boden (kg)", "shLoad": "Boden {l}×{d}×{t} mm: trägt etwa {kg} kg, gleichmäßig verteilt.", "shLoadOk": "Mit {kg} kg biegt er sich {sag} mm durch (1 : {r}): in Ordnung.", "shLoadBad": "Mit {kg} kg biegt er sich {sag} mm durch (1 : {r}): zu viel.", "shLoadNeed": "Nötig ist eine Dicke von {t} mm.", "shLoadSpan": "Oder eine Auflage höchstens alle {l} mm, bei gleichem Gewicht pro Meter.", "shLoadNote": "Richtwert: Boden an beiden Enden aufliegend, Durchbiegung höchstens 1/300; unter Dauerlast nimmt sie mit der Zeit zu.", "catDens": "Rohdichte (kg/m³)"});
+Object.assign(I18N.pl,{"fHngN": "Zawiasy na drzwi", "fHngTop": "Pierwszy od góry (mm)", "fHngBot": "Pierwszy od dołu (mm)", "fHngYs": "Dokładne wysokości od dolnej krawędzi drzwi (mm)", "hngHint": "Puste = pozycja automatyczna. Wymiary liczone są do środka puszki. Potrzeba co najmniej 40 mm od krawędzi drzwi i 80 mm między zawiasami.", "hngLine": "Drzwi {h}×{w} mm · {kg} · zawiasy: {n}, na {ys} mm od dołu.", "hngKg": "ok. {kg} kg", "hngKgGlass": "masa nieobliczona (szkło)", "hngRec": "Dla tej masy tabela Blum podaje zawiasy: {n} (drzwi o szerokości 600 mm).", "hngOver": "Powyżej 22 kg z tabeli Blum: zapytaj dostawcę zawiasów.", "opsHingePos": "Wybrane pozycje zawiasów nie mieszczą się na drzwiach: zostają tam automatyczne.", "opsHingeFew": "Wybrane zawiasy: {v}; dla tej wysokości drzwi reguła przewiduje {n}.", "absHinges": "zawiasy (wysokości od podłogi)", "fShelfKg": "Obciążenie jednej półki (kg)", "shLoad": "Półka {l}×{d}×{t} mm: utrzyma ok. {kg} kg rozłożone równomiernie.", "shLoadOk": "Przy {kg} kg ugina się {sag} mm (1 : {r}): w porządku.", "shLoadBad": "Przy {kg} kg ugina się {sag} mm (1 : {r}): za dużo.", "shLoadNeed": "Potrzebna grubość: {t} mm.", "shLoadSpan": "Albo podpora najwyżej co {l} mm, przy tym samym obciążeniu na metr.", "shLoadNote": "Orientacyjnie: półka podparta na obu końcach, ugięcie najwyżej 1/300; pod stałym obciążeniem ugięcie z czasem rośnie.", "catDens": "Gęstość (kg/m³)"});
+Object.assign(I18N.es,{"fHngN": "Bisagras por puerta", "fHngTop": "Primera desde arriba (mm)", "fHngBot": "Primera desde abajo (mm)", "fHngYs": "Alturas exactas desde el borde inferior de la puerta (mm)", "hngHint": "Vacío = posición automática. Las medidas van al centro de la cazoleta. Hacen falta al menos 40 mm hasta el borde de la puerta y 80 mm entre dos bisagras.", "hngLine": "Puerta {h}×{w} mm · {kg} · {n} bisagras a {ys} mm desde abajo.", "hngKg": "unos {kg} kg", "hngKgGlass": "peso no calculado (vidrio)", "hngRec": "Para este peso, la tabla de Blum indica {n} bisagras (puerta de 600 mm de ancho).", "hngOver": "Por encima de los 22 kg de la tabla de Blum: pregunta al proveedor de las bisagras.", "opsHingePos": "Las posiciones elegidas para las bisagras no caben en una puerta: ahí quedan las automáticas.", "opsHingeFew": "Has elegido {v} bisagras; para la altura de esta puerta la regla pide {n}.", "absHinges": "bisagras (alturas desde el suelo)", "fShelfKg": "Peso en un estante (kg)", "shLoad": "Estante {l}×{d}×{t} mm: aguanta unos {kg} kg repartidos.", "shLoadOk": "Con {kg} kg se flexiona {sag} mm (1 : {r}): está bien.", "shLoadBad": "Con {kg} kg se flexiona {sag} mm (1 : {r}): demasiado.", "shLoadNeed": "Hace falta un grosor de {t} mm.", "shLoadSpan": "O un apoyo como máximo cada {l} mm, con el mismo peso por metro.", "shLoadNote": "Orientativo: estante apoyado en los dos extremos, flecha de 1/300 como máximo; con un peso permanente la flexión crece con el tiempo.", "catDens": "Densidad (kg/m³)"});
 /* D-298: poziția mânerelor */
 Object.assign(I18N.it,{"fHdlRef": "Altezza maniglia ante", "hdlAuto": "Automatica", "hdlTop": "Dal bordo superiore", "hdlBottom": "Dal bordo inferiore", "hdlCenter": "Al centro dell'anta", "hdlBase": "Da terra", "fHdlY": "Distanza al centro maniglia (mm)", "fHdlX": "Foro dal bordo di apertura (mm)", "fHdlDir": "Verso maniglia ante", "hdlV": "Verticale", "hdlH": "Orizzontale", "fHdsRef": "Altezza maniglia cassetti", "hdsTop": "Dal bordo superiore del frontale", "fHdsY": "Distanza dal bordo (mm)", "hdlHint": "Vuoto = posizione automatica. I fori e il 3D seguono la posizione scelta. Per un'altezza diversa su ogni anta usa «Quote assolute».", "opsHandlePos": "La posizione scelta per la maniglia non è possibile su questo frontale (fuori dal pezzo, troppo vicina al bordo o sopra una cerniera): resta quella automatica.", "absHandleY": "Maniglia y"});
 Object.assign(I18N.ro,{"fHdlRef": "Înălțime mâner uși", "hdlAuto": "Automată", "hdlTop": "De la marginea de sus", "hdlBottom": "De la marginea de jos", "hdlCenter": "La mijlocul ușii", "hdlBase": "De la pardoseală", "fHdlY": "Distanța până la centrul mânerului (mm)", "fHdlX": "Gaura de la muchia de deschidere (mm)", "fHdlDir": "Direcție mâner uși", "hdlV": "Vertical", "hdlH": "Orizontal", "fHdsRef": "Înălțime mâner sertare", "hdsTop": "De la marginea de sus a frontului", "fHdsY": "Distanța de la margine (mm)", "hdlHint": "Gol = poziția automată. Găurile și 3D-ul urmează poziția aleasă. Pentru altă înălțime la fiecare ușă, folosește «Cote la cotă».", "opsHandlePos": "Poziția aleasă a mânerului nu e posibilă pe acest front (iese din piesă, e prea aproape de margine sau peste o balama): rămâne cea automată.", "absHandleY": "Mâner y"});
@@ -5794,7 +5828,7 @@ if(typeof PHOTOAI_I18N!=="undefined") for(const L of Object.keys(PHOTOAI_I18N)) 
 if(typeof SLOPE_I18N!=="undefined") for(const L of Object.keys(SLOPE_I18N)) Object.assign(I18N[L],SLOPE_I18N[L]);   // D-224: calculator de pante
 if(typeof TRANSPORT_I18N!=="undefined") for(const L of Object.keys(TRANSPORT_I18N)) Object.assign(I18N[L],TRANSPORT_I18N[L]);   // D-237: transport și acces
 if(typeof SAW_I18N!=="undefined") for(const L of Object.keys(SAW_I18N)) Object.assign(I18N[L],SAW_I18N[L]);   // D-232: «La circular»
-for(const L of Object.keys(EBBodies.I18N)) Object.assign(I18N[L],EBBodies.I18N[L],EBClear.I18N[L],EBMatSwap.I18N[L]);   // D-300, D-302, D-303
+for(const L of Object.keys(EBBodies.I18N)) Object.assign(I18N[L],EBBodies.I18N[L],EBClear.I18N[L],EBMatSwap.I18N[L],EBHours.I18N[L]);   // D-300, D-302, D-303, D-304
 if(typeof DEFECTS_I18N!=="undefined") for(const L of Object.keys(DEFECTS_I18N)) Object.assign(I18N[L],DEFECTS_I18N[L]);
 if(typeof GRAIN_I18N!=="undefined") for(const L of Object.keys(GRAIN_I18N)) Object.assign(I18N[L],GRAIN_I18N[L]);
 if(typeof PARTREV_I18N!=="undefined") for(const L of Object.keys(PARTREV_I18N)) Object.assign(I18N[L],PARTREV_I18N[L]);
@@ -6222,7 +6256,7 @@ function hingeCountFor(cfg,h,w){
 /* densitatea materialului frontului (kg/m³, orientativă, ca la mecanismele de ridicare) */
 function hingeDensity(cfg){
   const AD=(typeof window!=="undefined"&&window.EBAdvice)||null; if(!AD||!cfg||typeof matById!=="function") return null;
-  const mF=matById(cfg.matFront), fam=AD.famOf(mF&&mF.label); return (AD.DATA.density[fam])||700;
+  return AD.densOf(matById(cfg.matFront));   // D-307: densitatea scrisă pe material, altfel cea orientativă a familiei
 }
 /* același număr pentru un rând din distinctă (x), cu corpul lui din proiect: pentru fișa de frezare și pașii de montaj */
 /* D-280: înălțimea și lățimea REALE ale unei uși din distinctă. Înainte se lua „cota mare = înălțimea”: la o ușă mai lată decât înaltă
@@ -6232,8 +6266,11 @@ function doorHW(x){
   const ax=x.axis_mapping||{}, h=ax.lung==="H"?+x.lung:ax.larg==="H"?+x.larg:Math.max(x.lung,x.larg), w=ax.lung==="H"?+x.larg:ax.larg==="H"?+x.lung:Math.min(x.lung,x.larg);
   return {h:(x.poly&&x.poly.length===4)?Math.min(x.poly[1][0],x.poly[2][0]):h,w};
 }
+function cfgOfItem(x){ try{ const C=(typeof proj==="function"&&proj().configs)||{}, m=x.modulo||""; return C[x.gen]||C[m]||C[m.replace(/ [AB]$/,"")]||null; }catch(e){ return null; } }
+/* D-307: pozițiile și numărul balamalelor unei uși: cele alese de om, dacă au loc, altfel cele automate. `hgs` = lista unei singure uși (de la marginea ei de jos) */
+function hingeLayoutFor(cfg,h,w,hgs){ return hingeLayout(h,hingeCountFor(cfg,h,w),hingeEdgeOffset(),hingeOpt(cfg,hgs)); }
 function hingeCountItem(x,h){
-  let c=null; try{ const C=(typeof proj==="function"&&proj().configs)||{}, m=x.modulo||""; c=C[x.gen]||C[m]||C[m.replace(/ [AB]$/,"")]||null; }catch(e){}
+  const c=cfgOfItem(x);
   return c?hingeCountFor(c,h,doorHW(x).w):hingeCount(h);
 }
 window.hingeCountFor=hingeCountFor; window.hingeDensity=hingeDensity;
@@ -7587,6 +7624,7 @@ function renderPro(why){
   }
   $("proBody").innerHTML=
     `<p class="pro-sub" style="margin-bottom:12px;line-height:1.45">${esc(sub)}</p>`+
+    (why==="client"&&!(proj()||{}).showcase?`<button class="btn" id="proTryClient" style="margin-bottom:12px">${esc(ts("prDemoTry"))}</button>`:"")+
     proPreviewHtml(why)+
     feats+
     `<div class="pro-buy" style="margin-top:16px">${buy}</div>`+
@@ -7878,6 +7916,7 @@ function render(){
   const p=proj();
   $("hProject").textContent = p ? p.name + (p.client? " · "+p.client : "") : t("selectProject");
   if(currentView==="projects") renderProjects();
+  wkLabels();
   if(currentView==="survey") renderSurvey();
   if(currentView==="kitchen"&&typeof renderKitchen==="function") renderKitchen();
   if(currentView==="list") renderList();
@@ -10474,8 +10513,8 @@ function openWarnOf(cfg,G,pieces,plans){
   const sel=cfg&&cfg.hwSel;
   if(typeof EBOpen==="undefined"||!sel||!(sel.push||sel.pushd||sel.susp||(sel.conn&&EBOpen.get(sel.conn)))) return null;
   try{
-    const AD=(typeof EBAdvice!=="undefined"&&EBAdvice)||null, dens=lb=>(AD&&AD.DATA.density[AD.famOf(lb)])||700;
-    const mB=matById(cfg.matBody), mF=matById(cfg.matFront), mK=matById(cfg.matBack), dB=dens(mB&&mB.label), dF=dens(mF&&mF.label);
+    const AD=(typeof EBAdvice!=="undefined"&&EBAdvice)||null, dens=m=>AD?AD.densOf(m):700;
+    const mB=matById(cfg.matBody), mF=matById(cfg.matFront), mK=matById(cfg.matBack), dB=dens(mB), dF=dens(mF);
     let kg=0; pieces.forEach(x=>{ if(x.sp>0&&x.role!=="accessorio") kg+=x.lung*x.larg*x.pz*x.sp*dB/1e9; });
     const doors=pieces.filter(x=>x.role==="frontale"&&/^anta(?! (scorrevole|pieghevol))/i.test(x.elemento)).map(x=>({...(typeof doorHW==="function"?doorHW(x):{h:Math.max(x.lung,x.larg),w:Math.min(x.lung,x.larg)}),kg:x.lung*x.larg*(x.sp||structTh(cfg))*dF/1e9}));
     const pl=(plans||[]).filter(q=>q&&q.ok&&q.nl>0)[0]||null, ds=drawSys(cfg.drawerSys||"legno");
@@ -10488,7 +10527,7 @@ function liftSysOf(id){ return (typeof EBLiftFit==="object"&&EBLiftFit&&EBLiftFi
 /* U.17 — sistemul ales pe corp (cfg.slide = cheia din EBSlidingData). Glisantele merg pe corpul «scorrevole», cele escamotabile și cu aripă pe corpul standard;
    un id necunoscut sau pe alt tip de corp = ca fără sistem (regula generică, proiectele existente nu se schimbă). */
 function slideDoorSys(cfg){ const id=cfg&&cfg.slide; if(typeof id!=="string"||!id||typeof EBSliding!=="object"||!EBSliding) return null; const sy=EBSliding.get(id); return (sy&&EBSliding.typeOk(sy,cfg.type))?sy:null; }
-function slideDens(cfg){ const mF=matById(cfg.matFront), AD=(typeof window!=="undefined"&&window.EBAdvice)||null, fam=AD?AD.famOf(mF&&mF.label):"default"; return (AD&&AD.DATA.density[fam])||700; }
+function slideDens(cfg){ const mF=matById(cfg.matFront), AD=(typeof window!=="undefined"&&window.EBAdvice)||null, dens=AD?AD.densOf(mF):700; return dens; }
 const MAT_SLIDE="Accessorio — sistema ante scorrevoli / a scomparsa";
 function liftId(cfg){ const id=cfg&&cfg.lift; return (typeof id==="string"&&id&&liftSysOf(id))?id:null; }
 function foldN(cfg){ const n=+(cfg&&cfg.fold); return FOLD.leaves.includes(n)?n:0; }
@@ -10642,6 +10681,7 @@ function buildCore(cfg){
       if(ex.slide) o.slide=ex.slide;      // U.17: sistemul de uși (BOM pe coduri) călătorește cu rândul de accesoriu
       /* raft înclinat (D-256): unghiul și cotele de pe pantă călătoresc cu rândul; `est` = cotă estimată (accesoriu neverificat pe șantier) */
       if(ex.tilt) o.tilt=ex.tilt;
+      if(ex.hgs) o.hgs=ex.hgs.slice();   // D-307: balamalele acestei uși, de la marginea ei de jos
       if(ex.est) o.est=1;
       const sc=scs||(joint?null:ex.scassi);
       if(sc&&sc.length) o.scasso=sc.length===1?sc[0]:sc;
@@ -11435,9 +11475,9 @@ function buildCore(cfg){
        `scasso`: x pe lungime (înălțimea ușii) de jos, y pe lățime de la marginea stângă, văzută din față. */
     const ventSig=f=>(f.vents||[]).map(v=>[v.at,Math.round(v.x*10),Math.round(v.y*10),Math.round(v.w*10),Math.round(v.h*10)].join(":")).join(",");
     const ventCuts=f=>(f.vents||[]).map(v=>({l:Math.round(v.h),w:Math.round(v.w),x:Math.round(v.y),y:Math.round(v.x),forma:"R",r:0,tip:"vent",rif:"fata"}));
-    LY.fronts.forEach(f=>{ const key=Math.round(f.h)+"x"+Math.round(f.w)+"|"+ventSig(f)+(f.fixed?"|fix":"");
+    LY.fronts.forEach(f=>{ const key=Math.round(f.h)+"x"+Math.round(f.w)+"|"+ventSig(f)+(f.fixed?"|fix":"")+(f.hgs?"|"+f.hgs.join("/"):"");
       if(!fRows[key]){ fRows[key]={f,n:0}; fOrder.push(key); } fRows[key].n++; });
-    fOrder.forEach(k=>{ const g=fRows[k], vc=ventCuts(g.f); add(g.f.fixed?"Pannello fisso":"Anta"+hsfx,g.f.h,g.f.w,g.n,"2L+2C",null,vc.length?{role:"frontale",scassi:vc}:{role:"frontale"}); });
+    fOrder.forEach(k=>{ const g=fRows[k], vc=ventCuts(g.f); add(g.f.fixed?"Pannello fisso":"Anta"+hsfx,g.f.h,g.f.w,g.n,"2L+2C",null,Object.assign({role:"frontale"},vc.length?{scassi:vc}:{},g.f.hgs?{hgs:g.f.hgs}:{})); });
     /* grila în sine se cumpără (accesoriu): un rând pe mărime, cu bucățile numărate */
     const vRows={};
     LY.fronts.forEach(f=>(f.vents||[]).forEach(v=>{ const k=Math.round(v.w)+"x"+Math.round(v.h); vRows[k]=(vRows[k]||{w:v.w,h:v.h,n:0}); vRows[k].n++; }));
@@ -11465,6 +11505,7 @@ function buildCore(cfg){
         if(!f.fixed&&awOn(cfg,f.h)) boxes[boxes.length-1].aw=true;
         if(f.hinge) boxes[boxes.length-1].hinge=f.hinge;
         if(f.handle==="none") boxes[boxes.length-1].nohandle=true;
+        if(f.hgs) boxes[boxes.length-1].hgs=f.hgs;
         if(f.hy!=null) boxes[boxes.length-1].hy=f.hy; });   /* fără mâner pe această ușă (D-182): ușile de sus, cu apăsare */
       /* grila, ca placă subțire în gaură: se vede că e o deschidere, nu o ușă ruptă; aceeași piesă ca ușa, deci se mișcă cu ea */
       vs.forEach(v=>{ bxSame=true; bx(v.ax,v.ax+v.w,v.ay,v.ay+v.h,P+tA/2-1,P+tA/2+1,"m",0,0,"vent"); });
@@ -11667,7 +11708,7 @@ function buildCore(cfg){
              vine din material (aceleași densități orientative ca la sfaturile tehnice); alegerea variantei de forță și limitele
              sunt din tabelele producătorului (EBLiftData), toate verificat:false. */
           const lId=liftId(cfg), LS=liftSysOf(lId), nL=cfg.doors, mF=matById(cfg.matFront);
-          const AD=(typeof window!=="undefined"&&window.EBAdvice)||null, fam=AD?AD.famOf(mF&&mF.label):"default", dens=(AD&&AD.DATA.density[fam])||700;
+          const AD=(typeof window!=="undefined"&&window.EBAdvice)||null, dens=AD?AD.densOf(mF):700;
           const kg=EBLiftFit.doorKg(aH,aW,tA,dens), kh=G.H_int;
           const SVd=LS.servo||null, EDd=LS.edrive||null, useE=!!(cfg.liftElec==="servo"&&SVd), useED=!!(cfg.liftElec==="edrive"&&EDd);
           if(cfg.liftElec&&!useE&&!useED) liftWarn.push({k:"noservo",sys:LS.name});
@@ -12307,7 +12348,7 @@ function cuDoorKg(cfg,r){
   const u=(typeof EBCornerFit==="object"&&cfg)?EBCornerFit.get(cfg.cu):null;
   if(!u||u.kind!=="bracket"||!r||!r.pieces) return null;
   const row=r.pieces.find(p=>p.role==="frontale"&&/^Anta/.test(p.elemento)); if(!row||!(+row.sp>0)) return null;
-  const AD=(typeof window!=="undefined"&&window.EBAdvice)||null, mF=matById(cfg.matFront), fam=AD?AD.famOf(mF&&mF.label):"default", dens=(AD&&AD.DATA.density[fam])||700;
+  const AD=(typeof window!=="undefined"&&window.EBAdvice)||null, mF=matById(cfg.matFront), dens=AD?AD.densOf(mF):700;
   return row.lung*row.larg*row.sp*dens/1e9;
 }
 /* numărul de doage ale patului: 14 ca până acum, dar nu mai multe decât încap fără să se suprapună (doagă 68 mm, 40 mm de la fiecare capăt). Un pat de lungime
@@ -14372,11 +14413,19 @@ function cmPriceOf(withVariants,over){
   for(const [k,a] of byMod) per[k]=A>0?C.prezzo*a/A:C.prezzo/n;
   return {net:C.prezzo,vat:C.ivaAmt,total:C.prezzo+C.ivaAmt,iva:S.iva||0,per};
 }
+/* dulapul din exemplul de pornire, în oricare limbă a fost generat (D-305) */
+const cmSampleUnit=()=>({names:Object.keys(I18N).map(l=>I18N[l].pjSampleUnit),L:PRESETS.armadio.L,H:PRESETS.armadio.H,P:PRESETS.armadio.P});
+/* din ecranul Pro: aceeași copie demo ca în «Proiecte demo», deschisă direct în modul Client; proiectele omului rămân neatinse */
+async function clientDemo(){ await demoLoad("kitchen"); const p=proj(); if(p&&p.showcase==="kitchen"&&currentView==="build") clientOpen(); }
+/* ce iese din modul Client cere Pro, oricare ar fi drumul: întâi se închide scena, apoi se arată ecranul Pro */
+function cmPro(why){ if(isPro()) return true; clientClose(); openPro(why); return false; }
 function clientOpen(){
   const p=proj(); if(!p){ toast(t("selectProject")); setView("projects"); return; }
-  if(!proGate("client")) return;
-  CM.p=p; CM.v={}; CM.fam={}; CM.hwOpt={}; CM.exOpt={}; CM.scene="body"; CM.open=false; CM.spin=true; CM.sig=null;
-  CM.mods=Object.keys(p.configs||{}).filter(n=>p.pieces.some(x=>x.gen===n||x.modulo===n||x.modulo===n+" A"));
+  const mods=Object.keys(p.configs||{}).filter(n=>p.pieces.some(x=>x.gen===n||x.modulo===n||x.modulo===n+" A"));
+  CM.demo=!isPro()&&EBDemo.clientTry(p,mods,cmSampleUnit());   // D-305: pe un demo se încearcă gratuit; semnătura, trimiterea și PDF-ul rămân Pro
+  if(!CM.demo&&!proGate("client")) return;
+  CM.p=p; CM.v={}; CM.fam={}; CM.hwOpt={}; CM.exOpt={}; CM.scene=CM.demo&&mods.length>1&&gl3dOn()?"room":"body"; CM.open=false; CM.spin=true; CM.sig=null;
+  CM.mods=mods;
   /* un mobile solo disegnato nel generatore, non ancora in distinta: si puo
      mostrare lo stesso — e una proposta */
   CM.draft=null;
@@ -14446,7 +14495,7 @@ function cmSceneUi(){
   { const rb=$("cmRender"); if(rb){ rb.hidden=!gl3dOn(); const on=!!(gl3dOn()&&window.GL3D.state.render); rb.classList.toggle("on",on); rb.setAttribute("aria-pressed",on?"true":"false"); } }
   const b=$("cmRoom"); if(!b) return;
   b.hidden=!gl3dOn()||!CM.mods.length;
-  const sh=$("cmShare"); if(sh){ sh.hidden=!gl3dOn()||!CM.mods.length||!CM.price; const l=ts("prSend"); sh.title=l; sh.setAttribute("aria-label",l); }
+  const sh=$("cmShare"); if(sh){ sh.hidden=CM.demo||!gl3dOn()||!CM.mods.length||!CM.price; const l=ts("prSend"); sh.title=l; sh.setAttribute("aria-label",l); }
   $("cmRoomLbl").textContent=ts(cmRoomIsReal()?"prRoomReal":CM.mods.length>1?"prRoomAll":"prRoomOne");
   b.classList.toggle("on",CM.scene==="room");
   $("cmAsm").hidden=CM.scene==="room";
@@ -14462,6 +14511,7 @@ const PR_ICON={
   doors:'<path d="M5 3h14v18H5zM12 3v18M9.5 11v2.4M14.5 11v2.4"/>',
   sliding:'<path d="M3 5h18v14H3zM12 5v14M7 10.5h2M15 10.5h2"/>',
   drawers:'<path d="M4 4h16v16H4zM4 9.5h16M4 14.8h16M10 6.8h4M10 12.1h4M10 17.4h4"/>',
+  drawersIn:'<path d="M4 4h16v16H4z" opacity=".45"/><path d="M7 8h10v9H7zM7 12.5h10M11 10.2h2M11 14.8h2"/>',
   shelves:'<path d="M4 3v18M20 3v18M4 9h16M4 15h16"/>',
   hang:'<path d="M12 6.2a1.9 1.9 0 1 1 1.9 1.9L12 9.5 3.6 15.4a1 1 0 0 0 .6 1.8h15.6a1 1 0 0 0 .6-1.8L12 9.5"/>',
   led:'<path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.4 10.9c.6.5 1 1.2 1 2.1h4.8c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
@@ -14471,15 +14521,23 @@ const PR_ICON={
   gola:'<path d="M3.5 8.5h17v3.5h-17zM3.5 12v7.5h17V12"/>'
 };
 function prFinish(cfg,key){ const m=matById(cfg[key]); return m?{c:m.c||"#d9d4c7",wood:m.tx==="wood"}:null; }
-function cmLookHtml(cfg){
+/* D-306: schema și „ce include” se citesc din modelul corpului, ca 3D-ul; null = numai gabaritul */
+function cmModel(cfg){
+  try{
+    const m=buildModule(JSON.parse(JSON.stringify(cfg))); if(!m||!m.boxes||!m.boxes.length) return null;
+    let handles=[]; try{ handles=(generateOperations({boxes:m.boxes,cfg,G:deriveCarcass(carcassParams(cfg))}).hw||[]).filter(h=>h.type==="maniglia"); }catch(e){}
+    return {boxes:m.boxes,handles};
+  }catch(e){ return null; }
+}
+function cmLookHtml(cfg,M){
   if(typeof presentElevation!=="function") return "";
-  const svg=presentElevation(cfg,{front:prFinish(cfg,"matFront"),body:prFinish(cfg,"matBody"),uid:String(CM.mods.indexOf(CM.cur)+1)});
+  const svg=presentElevation(cfg,{boxes:M&&M.boxes,handles:M&&M.handles,mat:id=>{ const m=matById(id); return m?{c:m.c}:null; },front:prFinish(cfg,"matFront"),body:prFinish(cfg,"matBody"),uid:String(CM.mods.indexOf(CM.cur)+1)});
   return `<div class="cm-sec"><h4>${esc(ts("prSecLook"))}</h4><figure class="cm-look">${svg}<figcaption>${esc(ts("prSchema"))}</figcaption></figure></div>`;
 }
-function cmIncHtml(cfg){
+function cmIncHtml(cfg,M){
   if(typeof presentFacts!=="function") return "";
-  const F=presentFacts(cfg); if(!F.items.length) return "";
-  const lab={doors:"prDoors",sliding:"prSliding",drawers:"prDrawers",shelves:"prShelves",hang:"prHang",led:"prLed",plinth:"prPlinth",back:"prBack",
+  const F=presentFacts(cfg,M&&M.boxes); if(!F.items.length) return "";
+  const lab={doors:"prDoors",sliding:"prSliding",drawers:"prDrawers",drawersIn:"prDrawersIn",shelves:"prShelves",hang:"prHang",led:"prLed",plinth:"prPlinth",back:"prBack",
     h_maniglia:"hManiglia",h_push:"hPush",h_gola:"hGola",h_raza:"hRaza"};
   const cell=it=>{
     const ico=(k)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${PR_ICON[k]||PR_ICON.back}</svg>`;
@@ -14608,14 +14666,14 @@ function cmCount(el,to){
 function cmPaint(){
   const p=CM.p, S=state.settings;
   $("cmCo").innerHTML=`${prLogo().replace('margin-left:auto;','')}<b>${esc(prCoName()||"Ebanist")}</b>`;
-  $("cmProj").textContent=new Date().toLocaleDateString(state.lang==="ro"?"ro-RO":state.lang,{day:"numeric",month:"long",year:"numeric"});
+  $("cmProj").textContent=(CM.demo?ts("prDemoTag")+" · ":"")+new Date().toLocaleDateString(state.lang==="ro"?"ro-RO":state.lang,{day:"numeric",month:"long",year:"numeric"});
   const box=$("cmPanel"); let h="";
   if(!CM.mods.length){ $("cmHero").innerHTML=""; $("cmDims").innerHTML=""; box.innerHTML=`<p class="cm-empty">${esc(t("cmNoMods"))}</p>`+cmPriceHtml(); return; }
   cmHeroPaint();
   if(CM.mods.length>1) h+=`<div class="cm-sec"><h4>${esc(t("cmPieces"))}</h4><div class="cm-mods">`+CM.mods.map(n=>{ const c=cmCfg(n);
       return `<button class="cm-mod${n===CM.cur?" on":""}" data-mod="${esc(n)}">${presetIcon(c)}<span><b>${esc(n)}</b><small>${c?cfgDimsTxt(c):""}</small></span></button>`; }).join("")+`</div></div>`;
   const cfg=cmCfg(CM.cur);
-  h+=cmLookHtml(cfg)+cmIncHtml(cfg);
+  const M=cmModel(cfg); h+=cmLookHtml(cfg,M)+cmIncHtml(cfg,M);
   for(const [key,lbl] of [["matFront","cmFront"],["matBody","cmBody"]]){
     const list=cmChoices(cfg,key); if(list.length<2&&key==="matBody"&&cfg.matBody===cfg.matFront) continue;
     const fams=[...new Set(list.map(m=>m.famiglia||"tinta_unita"))];
@@ -14646,6 +14704,7 @@ function cmPaint(){
     const v=CM.v[CM.cur]=CM.v[CM.cur]||{}; v.ex=Object.assign({},v.ex||{}); v.ex[b.dataset.ex]=!v.ex[b.dataset.ex];
     CM.price=cmPriceOf(true); cmPaint(); cmDraw(); haptic(8); }));
   const acc=box.querySelector("[data-accept]"); if(acc) acc.addEventListener("click",cmSignOpen);
+  const pb=box.querySelector("[data-cmpro]"); if(pb) pb.addEventListener("click",()=>cmPro("client"));
 }
 /* ---- trimiterea propunerii (D-178) ----
    Fără server: se compune o imagine (JPG) cu mobilierul în 3D, finisajele, prețurile și totalul, și se dă foii de partajare a telefonului
@@ -14688,6 +14747,7 @@ async function cmSendCard(){
   return cv;
 }
 async function cmSend(){
+  if(!cmPro("client")) return;
   try{
     const cv=await cmSendCard(); if(!cv){ toast(ts("prSendErr")); return; }
     const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",0.9)); if(!blob){ toast(ts("prSendErr")); return; }
@@ -14714,11 +14774,13 @@ function cmPriceHtml(){
     `<span class="cm-pvat">${esc(t("cmVatIncl").replace("{v}",P.iva).replace("{n}","€ "+fmt(P.vat)))}</span>`+
     (Math.abs(d)>=0.5?`<span class="cm-pdelta ${d>0?"up":"down"}">${d>0?"+":"−"} € ${fmt(Math.abs(d))} ${esc(t("cmVsBase"))}</span>`:"")+
     (cmRows(P).length>1?`<div class="cm-prows">`+cmRows(P).map(r=>`<div><span>${esc(r.name)}</span><b>€ ${fmt(r.price)}</b></div>`).join("")+`</div>`:"")+
-    `<button class="btn red cm-accept" data-accept>${esc(t("cmAccept"))}</button>`+
-    `<p class="cm-valid">${esc(t("qValidity"))}</p></div>`;
+    (CM.demo?`<p class="cm-demo">${esc(ts("prDemoNote"))}</p><button class="btn red cm-accept" data-cmpro>${esc(ts("prDemoPro"))}</button></div>`
+    :`<button class="btn red cm-accept" data-accept>${esc(t("cmAccept"))}</button>`+
+    `<p class="cm-valid">${esc(t("qValidity"))}</p></div>`);
 }
 /* ---- la firma ---- */
 function cmSignOpen(){
+  if(!cmPro("client")) return;
   $("cmSignName").value=CM.p.client||""; $("cmSignOk").checked=false; CM.sig=null;
   $("cmSignTotal").textContent="€ "+fmt(CM.price.total);
   $("cmRecap").innerHTML=(CM.mods.length?`<b class="cm-h" style="display:block;margin:0 0 2px">${esc(ts("prRecap"))}</b>`:"")+CM.mods.map(n=>{ const c=cmCfg(n); if(!c) return "";
@@ -14748,7 +14810,7 @@ function cmSigData(){
   return o.toDataURL("image/png");
 }
 function cmSignGo(){
-  if($("cmSignGo").disabled) return;
+  if($("cmSignGo").disabled||!cmPro("client")) return;
   const p=CM.p, now=new Date();
   const mods=CM.mods.map(n=>{ const c=cmCfg(n), mb=matById(c.matBody), mf=matById(c.matFront);
     return {name:n,dims:cfgDimsTxt(c),type:c.type||"standard",body:mb?mb.label:"",front:mf?mf.label:"",
@@ -14813,6 +14875,7 @@ function renderOffers(){
 }
 function clientInit(){
   $("btnClient").addEventListener("click",clientOpen);
+  $("shPro").addEventListener("click",e=>{ if(e.target.closest("#proTryClient")) clientDemo(); });
   /* uscita: tenere premuto. Il cerchio si riempie; si lascia prima, non succede niente. */
   const x=$("cmExit"); let tm=0;
   const start=e=>{ e.preventDefault(); x.classList.add("hold"); tm=setTimeout(()=>{ x.classList.remove("hold"); clientClose(); },900); };
@@ -15092,7 +15155,7 @@ function cfgFromForm(){
     golaH:$("bHandles").value==="gola"&&v("bGolaH",0)>0?Math.max(5,Math.min(200,v("bGolaH",0))):null,
     golaC:$("bHandles").value==="gola"&&v("bGolaC",0)>0?Math.max(5,Math.min(200,v("bGolaC",0))):null,
     razaR:$("bHandles").value==="raza"&&v("bRazaR",0)>0?Math.max(10,Math.min(300,v("bRazaR",0))):null,
-    ...hdlRead(),
+    ...hdlRead(), ...hngRead(),
     razaCorner:$("bHandles").value==="raza"&&$("bRazaCorner").value!=="auto"?$("bRazaCorner").value:null,
     boxes:parseInt($("bBoxes").value,10), corner:$("bCorner").value, cornerKind:$("bCornerKind").value,
     drawerSys:$("bDrawSys").value||"legno", drawerDist:$("bDrawDist").value||"uguali",
@@ -15199,7 +15262,7 @@ function ledRows(){
 }
 function syncBuildForm(){
   $("bFront").value=buildCfg.front||"piena"; $("bSupport").value=buildCfg.support||"zoccolo";
-  hdlSync(buildCfg); $("bHandles").value=buildCfg.handles||"maniglia"; $("bRazaR").value=buildCfg.razaR||""; $("bRazaCorner").value=buildCfg.razaCorner||"auto"; $("bGolaH").value=buildCfg.golaH||""; $("bGolaType").value=golaType(buildCfg); $("bGolaC").value=buildCfg.golaC||""; $("bShelfT").value=buildCfg.shelfType||"mobile";
+  hdlSync(buildCfg); hngSync(buildCfg); $("bHandles").value=buildCfg.handles||"maniglia"; $("bRazaR").value=buildCfg.razaR||""; $("bRazaCorner").value=buildCfg.razaCorner||"auto"; $("bGolaH").value=buildCfg.golaH||""; $("bGolaType").value=golaType(buildCfg); $("bGolaC").value=buildCfg.golaC||""; $("bShelfT").value=buildCfg.shelfType||"mobile";
   $("bBoxes").value=buildCfg.boxes===0||buildCfg.boxes==="0"?"0":"1";
   $("bLed").value=ledMode(buildCfg); $("bLedLen").value=buildCfg.ledLen>0?buildCfg.ledLen:""; $("bLedSw").value=["hidden","door"].includes(buildCfg.ledSw)?buildCfg.ledSw:"visible"; if($("bLedShelves")) $("bLedShelves").value=buildCfg.ledShelves?"1":""; ledRows();
   $("bCorner").value=buildCfg.corner||"sx";
@@ -15447,6 +15510,64 @@ function hdlRead(){
   return o;
 }
 function hdlSync(c){ $("bHdlRef").value=c.hdlRef||""; $("bHdlY").value=c.hdlY||""; $("bHdlX").value=c.hdlX||""; $("bHdlDir").value=c.hdlDir||""; $("bHdsRef").value=c.hdsRef||""; $("bHdsY").value=c.hdsY||""; }
+/* D-307 — balamalele alese de om și greutatea pusă pe raft; câmpurile goale nu intră în corp */
+const HNG_TYPES=["tavolo","letto","lambriu","boiserie","riflaj","contur","scorrevole","nisa","scrivania"];
+/* „100 / 480 / 900”, „100, 480, 900” sau „100,480,900”: virgula e zecimală numai când după ea sunt una-două cifre */
+function numList(txt){ return String(txt||"").replace(/,(?=\d{1,2}(?!\d))/g,".").split(/[^0-9.]+/).map(parseFloat).filter(v=>isFinite(v)&&v>0); }
+function hngRead(){
+  const o={}, n=(id,lo,hi)=>{ const v=parseFloat(String($(id).value).replace(",",".")); return isFinite(v)&&v>0?Math.max(lo,Math.min(hi,v)):null; };
+  const kg=n("bShelfKg",0.1,500); if(kg) o.shelfKg=kg;
+  if(HNG_TYPES.includes($("bTipo").value)) return o;
+  const q=n("bHngN",2,8); if(q) o.hngN=Math.round(q);
+  const a=n("bHngTop",1,3000), b=n("bHngBot",1,3000); if(a) o.hngTop=a; if(b) o.hngBot=b;
+  const ys=numList($("bHngYs").value).slice(0,8); if(ys.length) o.hngYs=ys;
+  return o;
+}
+function hngSync(c){ $("bHngN").value=c.hngN||""; $("bHngTop").value=c.hngTop||""; $("bHngBot").value=c.hngBot||""; $("bHngYs").value=Array.isArray(c.hngYs)?c.hngYs.join(" / "):""; $("bShelfKg").value=c.shelfKg||""; }
+/* ușile batante ale corpului: mărimea, greutatea și balamalele fiecăreia. Greutatea = piesele din distinctă × densitatea materialului; o ușă cu sticlă e fără geam (kg:null) */
+function doorLoads(cfg,built){
+  const ps=(built&&built.pieces)||[], AD=window.EBAdvice, out=[]; if(!AD) return out;
+  const one=/^anta(?! (scorrevole|pieghevole|basculante|a scomparsa|curva))/i;
+  ps.filter(x=>x.role==="frontale"&&one.test(x.elemento||"")).forEach(x=>{ const d=doorHW(x), m=x.mat?matByLabel(x.mat):matById(cfg.matFront);
+    out.push({h:d.h,w:d.w,n:x.pz,th:+x.sp||0,kg:+x.sp>0?x.lung*x.larg*x.sp*AD.densOf(m)/1e9:null,hgs:x.hgs}); });
+  const mt=ps.find(x=>/^montante anta (vetro|shaker)/i.test(x.elemento||"")&&/^montante/i.test(x.elemento));
+  if(!out.length&&mt&&mt.pz>1){ const nD=mt.pz/2, sh=/shaker/i.test(mt.elemento); let kg=0;
+    ps.forEach(x=>{ if(/^(montante|traversa|pannello) anta shaker/i.test(x.elemento||"")&&+x.sp>0) kg+=x.pz*x.lung*x.larg*x.sp*AD.densOf(x.mat?matByLabel(x.mat):matById(x.role==="pannello_anta"?cfg.matBack:cfg.matFront))/1e9; });
+    const tr=ps.find(x=>/^traversa anta (vetro|shaker)/i.test(x.elemento||""));
+    out.push({h:mt.lung,w:tr?tr.lung+2*mt.larg:0,n:nD,th:+mt.sp||0,kg:sh&&kg>0?kg/nD:null}); }
+  return out.map(d=>{ const L=hingeLayoutFor(cfg,d.h,d.w,d.hgs), id=(hwItemFor(cfg,"cern")||{}), blum=/blum/i.test(id.brand||"")&&d.kg>0;
+    return Object.assign(d,{ys:L.ys,hn:L.n,bad:L.bad,few:L.custom&&L.n<hingeCountFor(cfg,d.h,d.w)?hingeCountFor(cfg,d.h,d.w):0,rec:blum?AD.hingesByKg(d.kg):undefined}); });
+}
+const kg1=v=>fmt(Math.round(v*10)/10,1);
+function doorInfoTxt(cfg,built){
+  return doorLoads(cfg,built).slice(0,4).map(d=>{
+    let s=t("hngLine").replace("{h}",mm1(d.h)).replace("{w}",mm1(d.w)).replace("{kg}",d.kg!=null?t("hngKg").replace("{kg}",kg1(d.kg)):t("hngKgGlass")).replace("{n}",d.hn).replace("{ys}",d.ys.map(mm1).join(" / "));
+    if(d.bad) s+=" ⚠︎ "+t("opsHingePos");
+    if(d.rec===null) s+=" ⚠︎ "+t("hngOver");
+    else if(d.rec>d.hn) s+=" ⚠︎ "+t("hngRec").replace("{n}",d.rec);
+    if(d.few) s+=" ⚠︎ "+t("opsHingeFew").replace("{v}",d.hn).replace("{n}",d.few);
+    return s; });
+}
+/* raftul cel mai solicitat (cea mai mare deschidere); sticla, rafturile curbe și cele înclinate nu se socotesc */
+function shelfWorst(cfg,built){
+  const AD=window.EBAdvice, r=((built&&built.pieces)||[]).filter(x=>x.role==="ripiano"&&+x.sp>0&&!x.tilt&&!x.shape&&!x.curve&&!x.poly).sort((a,b)=>(b.lung-a.lung)||(a.sp-b.sp)||(a.larg-b.larg))[0];
+  if(!r||!AD) return null;
+  const m=r.mat?matByLabel(r.mat):(matById(roleMatId(cfg,"ripiano"))||matById(cfg.matBody));
+  return {r,c:AD.shelfLoad(r.lung,r.larg,+r.sp,m,cfg.shelfKg)};
+}
+function shelfInfoTxt(cfg,built){
+  const w=shelfWorst(cfg,built); if(!w||!w.c) return "";
+  const {r,c}=w, kg=+cfg.shelfKg||0;
+  let s=t("shLoad").replace("{l}",r.lung).replace("{d}",r.larg).replace("{t}",mm1(r.sp)).replace("{kg}",c.kg);
+  if(kg>0) s+=" "+(c.ok?t("shLoadOk"):"⚠︎ "+t("shLoadBad")).replace("{kg}",mm1(kg)).replace("{sag}",fmt(c.sag,1)).replace("{r}",c.ratio);
+  if(kg>0&&!c.ok) s+=" "+(c.needT?t("shLoadNeed").replace("{t}",c.needT):"")+(c.maxL?" "+t("shLoadSpan").replace("{l}",c.maxL):"");
+  return s+" "+t("shLoadNote");
+}
+function loadsShow(cfg,built){
+  const D=doorInfoTxt(cfg,built), on=D.length>0&&!HNG_TYPES.includes(cfg.type); $("rowHng").style.display=on?"":"none"; $("hngInfo").innerHTML=D.map(esc).join("<br>");
+  if(on){ const d=doorLoads(cfg,built)[0]; $("bHngN").placeholder=hingeCountFor(cfg,d.h,d.w); $("bHngTop").placeholder=$("bHngBot").placeholder=hingeEdgeOffset(); }
+  const s=shelfInfoTxt(cfg,built); $("rowShelfKg").style.display=s?"":"none"; $("shelfInfo").textContent=s;
+}
 function renderHdl(){
   const on=$("bHandles").value==="maniglia"&&!["tavolo","letto","lambriu","boiserie","riflaj","contur"].includes($("bTipo").value), show=(id,v)=>{ $(id).style.display=v?"":"none"; };
   show("rowHdl",on); if(!on) return;
@@ -15682,7 +15803,7 @@ function absRow(k,i,o){
   }else if(k==="fronts"){
     h=f("x","x",o.x)+f("y","y",o.y)+f("w",ts2("absW"),o.w)+f("h",ts2("absH"),o.h)
       +sel("hinge",ts2("absHinge"),o.fixed===true?"fix":(o.hinge||""),[["",t("hingeAuto")],["left",t("hingeL")],["right",t("hingeR")],["fix",t("absFixed")]])
-      +(o.fixed===true?"":f("hy",ts2("absHandleY"),o.hy==null?"":o.hy))
+      +(o.fixed===true?"":f("hy",ts2("absHandleY"),o.hy==null?"":o.hy)+f("hgs",ts2("absHinges"),Array.isArray(o.hgs)?o.hgs.join(" / "):"",120))
       +f("ventB",ts2("absVentB"),ventTxt(o,"bottom"),84)+f("ventT",ts2("absVentT"),ventTxt(o,"top"),84);
   }else if(k==="drawerBlocks"){
     h=f("col",ts2("absCol"),o.col,48)+f("yStart",ts2("absYs"),o.yStart)+f("yEnd",ts2("absYe"),o.yEnd)
@@ -15742,6 +15863,7 @@ function renderAbs(){
     else if(inp.tagName==="SELECT"){ v=inp.value; if(f==="hinge"&&v==="") v=null; if(f==="span"&&/–/.test(v)) v=v.split("–").map(Number); }
     else if(f==="heights"){ const hs=inp.value.split(/[\/,; ]+/).map(Number).filter(x=>x>0); v=hs.length?hs:null; }
     else if(f==="cols"){ const cs=inp.value.split(/[\/,; ]+/).map(Number).filter(x=>x>0); v=cs.length?cs:null; }
+    else if(f==="hgs"){ const hs=numList(inp.value).slice(0,8); v=hs.length?hs:null; }
     else if(f==="ventB"||f==="ventT"){ ventSet(+inp.dataset.i,f==="ventB"?"bottom":"top",inp.value); return; }
     else if(f==="x"&&k==="partitions"){ v=(inp.value.trim()===""||/^c/i.test(inp.value.trim()))?"center":absNum(inp.value); }
     else v=absNum(inp.value);
@@ -16056,13 +16178,14 @@ function drawPreview(){
   renderLayBar();
   drawInfoLine(buildCfg,built);
   if(typeof EBHwUI==="object"&&EBHwUI) EBHwUI.refresh(buildCfg,built);   // H.3: panoul «Feronerie» citește câmpurile și avertismentele de mai sus
+  try{ loadsShow(buildCfg,built); }catch(e){ console.warn("loads",e); }
   $("angHint").innerHTML=notes.length?notes.map(esc).join(" · "):"";
   $("angHint").style.color=(skip.length||wn.doorSkip>0||wn.doorTight||wn.lamTight||wn.rfCutHit||(wn.drawWarn&&wn.drawWarn.length)||split.some(x=>x.joint==="visible"))?"var(--danger)":"var(--muted)";
-  updGrpSums();
+  updGrpSums(built);
 }
 
 /* riassunto di ogni gruppo chiuso: si legge il valore senza aprirlo */
-function updGrpSums(){
+function updGrpSums(built){
   const c=buildCfg||cfgFromForm(), sel=id=>{const e=$(id); return e&&e.selectedIndex>=0?e.options[e.selectedIndex].text:"";};
   const dim=c.type==="angolare"?`${c.L}+${c.L2}×${c.H}×${c.P}`:`${c.L}×${c.H}×${c.P}`;
   const put=(id,txt)=>{const e=$(id); if(e) e.textContent=txt;};
@@ -16072,11 +16195,13 @@ function updGrpSums(){
   const inn=[], pl=(n,k)=>`${n} ${t(n===1?k+"1":k)}`;   // 1 despartitor, 2 despartitori
   if(c.tram>0) inn.push(pl(c.tram,"sumTram"));
   if(c.shelves>0) inn.push(pl(c.shelves,"sumShelf"));
+  try{ const w=built&&shelfWorst(c,built); if(w&&w.c) inn.push("≤ "+w.c.kg+" kg"); }catch(e){}   // D-307: cât ține raftul cel mai lung
   if(c.drawers>0) inn.push(pl(c.drawers,"sumDraw"));
   if(c.hang) inn.push(t("sumHang"));
   put("sumIn",inn.length?inn.join(" · "):"—");
   const fr=[];
   if(c.doors>0) fr.push(pl(c.doors,"sumDoors"));
+  try{ const kg=built?doorLoads(c,built).map(d=>d.kg).filter(v=>v>0):[]; if(kg.length) fr.push(kg1(Math.max(...kg))+" kg"); }catch(e){}   // D-307: ușa cea mai grea
   fr.push(sel("bSupport"));
   put("sumFr",fr.filter(Boolean).join(" · "));
 }
@@ -16269,7 +16394,7 @@ function renderBuild(){
   [60,350].forEach(ms=>setTimeout(()=>{ if(currentView!=="build") return; try{ if(gl3dOn()) window.GL3D.resize(); drawPreview(); }catch(e){} },ms));
   if(!buildFormReady){
     syncBuildForm();
-    ["bName","bTipo","bL","bL2","bH","bP","bAngL","bAngR","bMatBody","bMatFront","bMatBack","bPlinth","bTram","bShelves","bDrawers","bDoors","bBack","bHang","bFront","bSupport","bHandles","bHdlRef","bHdlY","bHdlX","bHdlDir","bHdsRef","bHdsY","bShelfT","bBoxes","bCorner","bCornerKind","bHangGap","bShelfEven","bShelfStep","bShelfTilt","bShelfLip","bWineCols","bWineRows","bShelfMat","bBow","bRc","bOpen","bOpenDoor","bOpenDr","bLiftUp","bDeskKb","bDeskKbW","bDeskCab","bDeskPed","bDeskPedW","bDeskPedDr","bTblExt","bCushion","bHooks","bHookY","bFluteBack","bFluteDrw","bMirFrame","bTv","bTvY","bFire","bFireW","bFireH","bReveal","bFlute","bFluteW","bFluteP","bTblR","bLegShape","bLegD","bDeskRet","bDeskRetLeg","bDeskRetL","bDeskRetW","bDeskShelf","bDeskShelfY","bDeskDrw","bDeskMod","bDeskModH","bBedDay","bBedFootH","bBedStor","bBedFrame","bBedMat","bBedFrameKg","bBedBox","bBedBoxN",
+    ["bName","bTipo","bL","bL2","bH","bP","bAngL","bAngR","bMatBody","bMatFront","bMatBack","bPlinth","bTram","bShelves","bDrawers","bDoors","bBack","bHang","bFront","bSupport","bHandles","bHdlRef","bHdlY","bHdlX","bHdlDir","bHdsRef","bHdsY","bHngN","bHngTop","bHngBot","bHngYs","bShelfKg","bShelfT","bBoxes","bCorner","bCornerKind","bHangGap","bShelfEven","bShelfStep","bShelfTilt","bShelfLip","bWineCols","bWineRows","bShelfMat","bBow","bRc","bOpen","bOpenDoor","bOpenDr","bLiftUp","bDeskKb","bDeskKbW","bDeskCab","bDeskPed","bDeskPedW","bDeskPedDr","bTblExt","bCushion","bHooks","bHookY","bFluteBack","bFluteDrw","bMirFrame","bTv","bTvY","bFire","bFireW","bFireH","bReveal","bFlute","bFluteW","bFluteP","bTblR","bLegShape","bLegD","bDeskRet","bDeskRetLeg","bDeskRetL","bDeskRetW","bDeskShelf","bDeskShelfY","bDeskDrw","bDeskMod","bDeskModH","bBedDay","bBedFootH","bBedStor","bBedFrame","bBedMat","bBedFrameKg","bBedBox","bBedBoxN",
      "bDrawSys","bDrawDist","bDrawFH","bDrawZone","bDrawH","bDrawInset","bDrawPos","bStepH","bStepP"]
       .forEach(id=>{ $(id).addEventListener("input",drawPreview); $(id).addEventListener("change",drawPreview); });
     /* il pannello cassetti si ridisegna prima dell'anteprima: cambiando sistema
@@ -16754,6 +16879,58 @@ function msRender(){
       +(!u.why&&u.warn.length?`<details><summary>${esc(t("msNotes"))} (${u.warn.length})</summary>${u.warn.map(x=>`<p class="mini">${esc(x)}</p>`).join("")}</details>`:"")+`</div>`).join("")
     +(r.left?`<p class="mini" style="margin-top:8px">${esc(fill("msLeft",{n:r.left}))}</p>`:"");
 }
+/* ================= ORE LUCRATE PE ETAPĂ (D-304) =================
+   Datele: p.work (EBHours). Cronometrul pornit stă numai pe dispozitiv, în afara lui `state`: nici «Anulează», nici sincronizarea,
+   nici copia de siguranță nu-l pot porni sau opri. Nimic de aici nu ajunge pe documente. */
+const WK_KEY="ebanist_work_run"; let WK_FORM=null;
+function wkRun(){ try{ const r=EBHours.normRun(JSON.parse(localStorage.getItem(WK_KEY)||"null")); return r&&state.projects.some(q=>q.id===r.p)?r:null; }catch(e){ return null; } }
+function wkRunSet(r){ try{ if(r) localStorage.setItem(WK_KEY,JSON.stringify(r)); else localStorage.removeItem(WK_KEY); }catch(e){} }
+const wkFill=(k,o)=>t(k).replace(/\{(\w+)\}/g,(m,x)=>x in o?o[x]:m), wkRO=p=>!!(p&&shareMap[p.id]&&!EBShare.canEdit(shareMap[p.id].role));
+function wkLabels(){
+  const p=proj(), r=wkRun(), here=r&&p&&r.p===p.id, m=p?EBHours.sums(p.work).total:0;
+  document.querySelectorAll("[data-wk-open]").forEach(b=>{ b.hidden=!p; b.classList.toggle("on",!!here&&b.classList.contains("chip")); b.textContent=here?`● ${t("wk_"+r.s)} · ${EBHours.dur(EBHours.runMin(r,Date.now()))}`:t("wkBtn")+(m?` · ${EBHours.dur(m)}`:""); });
+}
+function wkWrite(p,w){ if(w) p.work=w; else delete p.work; persist(); }
+/* oprește ce merge, în orice proiect ar fi; un cronometru uitat (peste 10 ore) deschide formularul, nu scrie singur */
+function wkStop(){
+  const r=wkRun(); if(!r) return true; const q=state.projects.find(x=>x.id===r.p), s=EBHours.stopRun(r,Date.now());
+  if(s.long){ if(state.activeId!==q.id){ state.activeId=q.id; persist(); render(); } wkRunSet(null); WK_FORM={s:r.s,at:s.at,long:s.min}; return false; }
+  if(!s.short){ const w=EBHours.add(q.work,{id:uid(),s:r.s,min:s.min,at:s.at}); if(!w) return true; wkWrite(q,w); }
+  wkRunSet(null); toast(s.short?t("wkShort"):wkFill("wkMoved",{x:t("wk_"+r.s)+" · "+EBHours.dur(s.min)})); return true;
+}
+function wkRender(){
+  const p=proj(); if(!p) return; const C=projectCosts(p), R=EBHours.report(p.work,{hours:C.hours,hourly:C.hourly,quote:C.cLabor}), r=wkRun(), D=EBHours.dur, ro=wkRO(p), w=EBHours.norm(p.work)||{log:[],plan:{}}, F=WK_FORM||{};
+  const open=k=>{ const d=$("wkBody").querySelector(`[data-wkd="${k}"]`); return d&&d.open?" open":""; }, oF=WK_FORM?" open":open("form"), oP=open("plan"), oL=open("log");
+  const money=R.total?(R.diff===null?wkFill("wkCostOnly",{a:fmt(R.cost),h:fmt(C.hourly)}):wkFill("wkCost",{a:fmt(R.cost),b:fmt(R.quote)})+" "+(Math.abs(R.diff)<0.005?t("wkEven"):wkFill(R.diff>0?"wkOver":"wkLeft",{d:fmt(Math.abs(R.diff))}))):"";
+  const runRow=x=>r&&r.p===p.id&&r.s===x.s;
+  $("wkBody").innerHTML=`<div class="ms-cost"><div class="kpi${R.diff>0?" hl":""}"><b>${esc(D(R.total))}</b><span>${esc(t("wkWorked"))}</span></div><div class="kpi"><b>${C.hours>0?esc(D(C.hours*60)):"—"}</b><span>${esc(t("wkQuoted"))}</span></div></div>`
+    +(money?`<p id="wkMoney" class="${R.diff>0?"wk-over":""}" style="margin-top:10px">${R.diff>0?"⚠ ":""}${esc(money)}</p>`:"")+(R.quote>0?"":`<p class="mini" style="margin-top:8px">${esc(t("wkNoQuote"))}</p>`)
+    +`<div style="margin-top:8px">`+R.rows.map(x=>`<div class="wk-r"><span>${esc(t("wk_"+x.s))}<span class="mini${x.over?" wk-over":""}" data-wkt="${x.s}">${x.over?"⚠ ":""}${esc(D(x.min+(runRow(x)?EBHours.runMin(r,Date.now()):0)))}${x.plan?" / "+esc(D(x.plan*60)):""}</span></span>${ro?"":`<button class="btn${runRow(x)?" red":""}" data-wkgo="${x.s}" aria-pressed="${runRow(x)}" aria-label="${esc(t(runRow(x)?"wkStop":"wkStart")+": "+t("wk_"+x.s))}">${runRow(x)?"■":"▶"} ${esc(t(runRow(x)?"wkStop":"wkStart"))}</button>`}</div>`).join("")+`</div>`
+    +(ro?"":`<details data-wkd="form"${oF}><summary>${esc(t("wkAdd"))}</summary>${F.long?`<p class="wk-over" role="alert">⚠ ${esc(wkFill("wkLong",{x:D(F.long)}))}</p>`:""}
+      <div class="f"><label for="wkS">${esc(t("wkStage"))}</label><select id="wkS">${EBHours.STAGES.map(k=>`<option value="${k}"${k===F.s?" selected":""}>${esc(t("wk_"+k))}</option>`).join("")}</select></div>
+      <div class="ms-cost" style="margin:10px 0"><div class="f"><label for="wkH">${esc(t("wkHours"))}</label><input id="wkH" type="number" inputmode="decimal" min="0" max="24" step="0.25"></div><div class="f"><label for="wkD">${esc(t("wkDate"))}</label><input id="wkD" type="date" value="${F.at||EBHours.day(Date.now())}"></div></div>
+      <button class="btn" id="wkAddBtn">${esc(t("wkSave"))}</button></details>
+      <details data-wkd="plan"${oP}><summary>${esc(t("wkPlan"))}${R.planH?` · ${esc(D(R.planH*60))}`:""}</summary><p class="mini">${esc(t("wkPlanHint"))}</p>`
+      +EBHours.STAGES.map(k=>`<div class="wk-r"><span><label for="wkP_${k}">${esc(t("wk_"+k))}</label></span><input id="wkP_${k}" data-wkp="${k}" type="number" inputmode="decimal" min="0" step="0.5" value="${w.plan[k]||""}"></div>`).join("")
+      +(R.planH?`<p style="margin:10px 0">${esc(wkFill("wkPlanSum",{h:fmt(R.planH,1)}))}</p>`+(Math.abs(R.planH-C.hours)>0.001?`<button class="btn" id="wkUse">${esc(wkFill("wkPlanUse",{h:fmt(R.planH,1)}))}</button>`:""):"")+`</details>`)
+    +(w.log.length?`<details data-wkd="log"${oL}><summary>${esc(t("wkLog"))} (${w.log.length})</summary>`+w.log.slice().reverse().sort((a,b)=>a.at<b.at?1:a.at>b.at?-1:0).map(e=>{ const x=`${t("wk_"+e.s)} · ${D(e.min)}`; return `<div class="wk-r"><span>${esc(x)}<span class="mini">${esc(docDate(e.at))}</span></span>${ro?"":`<button class="btn" style="min-width:44px" data-wkdel="${esc(e.id)}" aria-label="${esc(wkFill("wkDel",{x:x+" · "+docDate(e.at)}))}">✕</button>`}</div>`; }).join("")+`</details>`:"");
+}
+function wkOpen(){ if(!proj()) return; WK_FORM=null; $("wkBody").innerHTML=""; wkRender(); closeSheets(); $("shHours").scrollTop=0; openSheet("shHours"); }
+const wkDraw=()=>{ render(); wkRender(); };
+document.querySelectorAll("[data-wk-open]").forEach(b=>b.addEventListener("click",wkOpen));
+$("wkBody").addEventListener("click",e=>{
+  const p=proj(), b=e.target.closest("button"); if(!p||!b||wkRO(p)) return;
+  if(b.dataset.wkgo){ const r=wkRun(), same=r&&r.p===p.id&&r.s===b.dataset.wkgo; WK_FORM=null;
+    if(wkStop()&&!same) wkRunSet({p:p.id,s:b.dataset.wkgo,at:Date.now()});
+    wkDraw(); const f=WK_FORM?$("wkH"):$("wkBody").querySelector(`[data-wkgo="${b.dataset.wkgo}"]`); if(f) f.focus(); }
+  else if(b.id==="wkAddBtn"){ const min=Math.round((parseFloat($("wkH").value)||0)*60), s=$("wkS").value, w=EBHours.add(p.work,{id:uid(),s,min,at:$("wkD").value}); if(!w){ toast(t("wkBad")); $("wkH").focus(); return; }
+    snapUndo(); wkWrite(p,w); WK_FORM=null; wkDraw(); undoToast(wkFill("wkSaved",{x:t("wk_"+s)+" · "+EBHours.dur(min)})); }
+  else if(b.dataset.wkdel){ snapUndo(); wkWrite(p,EBHours.del(p.work,b.dataset.wkdel)); wkDraw(); undoToast(t("deleted")); }
+  else if(b.id==="wkUse"){ snapUndo(); p.hours=EBHours.report(p.work,{}).planH; persist(); wkDraw(); undoToast(t("saved")); }
+});
+$("wkBody").addEventListener("change",e=>{ const k=e.target.dataset&&e.target.dataset.wkp, p=proj(); if(!k||!p) return; wkWrite(p,EBHours.setPlan(p.work,k,parseFloat(e.target.value)||0)); const n=document.activeElement&&document.activeElement.id; setTimeout(()=>{ const a=document.activeElement&&document.activeElement.id||n; wkDraw(); if(a&&$(a)) $(a).focus(); },0); });
+/* cât merge cronometrul, minutele se împrospătează fără să se redeseneze foaia (nu se pierde ce scrii în ea) */
+setInterval(()=>{ const r=wkRun(); if(!r||document.hidden) return; wkLabels(); const p=proj(), el=p&&r.p===p.id&&$("wkBody").querySelector(`[data-wkt="${r.s}"]`); if(el){ const x=EBHours.report(p.work,{}).rows.find(q=>q.s===r.s); el.textContent=EBHours.dur(x.min+EBHours.runMin(r,Date.now()))+(x.plan?" / "+EBHours.dur(x.plan*60):""); } },15000);
 $("btnMatSwap").addEventListener("click",()=>msOpen());
 $("msFrom").addEventListener("change",e=>{ MSW.from=e.target.value; MSW.scope="all"; MSW.flip={}; msRender(); });
 $("msScope").addEventListener("click",e=>{ const b=e.target.closest("[data-sc]"); if(b){ MSW.scope=b.dataset.sc; MSW.flip={}; msRender(); } });
@@ -17078,7 +17255,7 @@ function opsAllOf(cfg){
 function mm1(v){ const n=Number(v); return Number.isFinite(n)?Math.round(n*10)/10:v; }
 function shelfHingeOf(cfg){ return opsAllOf(cfg).filter(w=>w.k==="opsShelfVsHinge"&&w.blocking); }
 /* restul avertismentelor motorului de găurire (neblocante): fiecare cheie o dată, cu text în limba aplicației */
-const OPS_NOTES=["opsTableRoundNote","opsKekuNarrow","opsDrawMoreNoHoles","opsBedFit","opsBandSeg","opsHingeNoGeom","opsNoHingePanel","opsPinMoved","opsPinUneven","opsSlideHole","opsPlateOut","opsBothSides","opsSlope","opsCurved","opsAwThin","opsHingeTB","opsKekuNoPanel","opsNoRailPanel","opsHandleFit","opsHandlePos","opsJointThin","opsRazaSmall","opsRazaBig","opsRazaGrip","opsTiltNoDrill","opsWineNoDrill","opsGlassNoDrill","opsWaterfallNoDrill"];
+const OPS_NOTES=["opsTableRoundNote","opsKekuNarrow","opsDrawMoreNoHoles","opsBedFit","opsBandSeg","opsHingeNoGeom","opsNoHingePanel","opsPinMoved","opsPinUneven","opsSlideHole","opsPlateOut","opsBothSides","opsSlope","opsCurved","opsAwThin","opsHingeTB","opsKekuNoPanel","opsNoRailPanel","opsHandleFit","opsHandlePos","opsHingePos","opsHingeFew","opsJointThin","opsRazaSmall","opsRazaBig","opsRazaGrip","opsTiltNoDrill","opsWineNoDrill","opsGlassNoDrill","opsWaterfallNoDrill"];
 if(window.EBOpen) EBOpen.OPS_NOTES.forEach(k=>OPS_NOTES.push(k));
 if(typeof HINGES_MORE_OPS_KEYS!=="undefined") OPS_NOTES.push(...HINGES_MORE_OPS_KEYS);
 /* textul unui avertisment al găuririi, cu {tb} și valorile verificărilor balamalelor ({v} {lo} {hi} {n}) */
@@ -17468,7 +17645,10 @@ function adviceList(p){
   if(!p||!window.EBAdvice) return [];
   return EBAdvice.advise(p.pieces||[],{
     th:x=>{ const m=matByLabel(x.materiale||x.mat); return m?+m.th||0:0; },
-    mat:x=>x.materiale||x.mat||"" });
+    mat:x=>x.materiale||x.mat||"",
+    obj:x=>matByLabel(x.materiale||x.mat)||{label:x.materiale||x.mat||""},
+    /* D-307: greutatea scrisă de om pe raft, din corpul rândului */
+    load:x=>{ const C=p.configs||{}, m=x.modulo||"", c=C[x.gen]||C[m]||C[m.replace(/ [AB]$/,"")]; return c&&+c.shelfKg||0; } });
 }
 function adviceIsKept(p,a){ return ((p&&p.adviceKeep)||[]).indexOf(EBAdvice.keyOf(a))>=0; }
 /* cheia corpului în `p.configs` pentru un sfat (rândurile poartă `gen`; corpurile cu aripi au modulo „X A/B”) */
@@ -18346,8 +18526,8 @@ function hingeInfo(x){
   const el=(x.elemento||"").toLowerCase();
   if(!/^anta/.test(el)||el.indexOf("scorrevole")>=0||el.indexOf("basculante")>=0||el.indexOf("a scomparsa")>=0) return null;
   const h=typeof doorHW==="function"?doorHW(x).h:Math.max(x.lung,x.larg);
-  const n=typeof hingeCountItem==="function"?hingeCountItem(x,h):hingeCount(h);
-  return {n,h,pos:hingePositions(h,n)};
+  const L=hingeLayout(h,typeof hingeCountItem==="function"?hingeCountItem(x,h):hingeCount(h),hingeEdgeOffset(),hingeOpt(typeof cfgOfItem==="function"?cfgOfItem(x):null,x.hgs));
+  return {n:L.n,h,pos:L.ys};
 }
 function hingeTxt(x){
   const hi=hingeInfo(x); if(!hi) return "";
@@ -18476,8 +18656,11 @@ function assemblySteps(modName,hw,cfg,items){
     if(anta){
       const dh=doorHW(anta).h;
       const nDoors=Math.max(1,(items||[]).filter(x=>/^anta(?! scorrevole| basculante| a scomparsa)/i.test(x.elemento)).reduce((s,x)=>s+x.pz,0)||Math.round(((items||[]).find(x=>/^vetro anta/i.test(x.elemento))||{pz:1}).pz));
-      const nH=typeof hingeCountFor==="function"?hingeCountFor(cfg,dh,doorHW(anta).w):hingeCount(dh);
-      add(t("mHingeAt").replace("{h}",dh).replace("{list}",hingePositions(dh,nH).join(" · ")+" mm"));
+      add(t("mHingeAt").replace("{h}",dh).replace("{list}",hingeLayoutFor(cfg,dh,doorHW(anta).w,anta.hgs).ys.join(" · ")+" mm"));
+      /* D-307: uși cu balamale la alte înălțimi: fiecare cu rândul ei, altfel fișa ar da pozițiile primei uși pentru toate */
+      const seen={[dh+"|"+(anta.hgs||"")]:1};
+      if((items||[]).some(x=>x.hgs)) doorPieces.forEach(x=>{ const d=doorHW(x), k=d.h+"|"+(x.hgs||""); if(seen[k]) return; seen[k]=1;
+        add(t("mHingeAt").replace("{h}",d.h).replace("{list}",hingeLayoutFor(cfg,d.h,d.w,x.hgs).ys.join(" · ")+" mm")); });
     } }
   { const nFx=(items||[]).filter(x=>/^pannello fisso/i.test(x.elemento)).reduce((q,x)=>q+x.pz,0);
     if(nFx) add(t("mFixedPanel").replace("{q}",nFx),{hi:["anta"],show:[...CARC,"tram","zocc","rip","cass"]}); }   // D-297
@@ -18504,7 +18687,8 @@ function assemblySteps(modName,hw,cfg,items){
    ferramenta, attrezzi), come si monta (passi numerati), come si
    controlla (quote, giochi, lista di collaudo, firme). */
 const M_DENS={def:680,hdf:850,mdf:750};        // kg/m³ — stima, per sapere se si solleva in due
-function mDens(label){ const s=String(label||"").toLowerCase();
+function mDens(label){ const s=String(label||"").toLowerCase(), own=typeof matByLabel==="function"&&label?matByLabel(label):null;
+  if(own&&+own.dens>0) return +own.dens;   // D-307: densitatea scrisă de om pe material
   return /hdf|pfl|faesite/.test(s)?M_DENS.hdf:/mdf/.test(s)?M_DENS.mdf:M_DENS.def; }
 const mMM=v=>String(Math.round(v));
 const mList=a=>[...new Set(a.map(v=>Math.round(v)))].sort((x,y)=>x-y).join(" · ");
@@ -20535,6 +20719,7 @@ function renderCatalog(){
         <input class="catMatPw" data-mid="${esc(m.id)}" type="number" inputmode="numeric" value="${esc(eff.pw||state.settings.panelL)}" title="L">
         <input class="catMatPh" data-mid="${esc(m.id)}" type="number" inputmode="numeric" value="${esc(eff.ph||state.settings.panelW)}" title="l">
       </div>
+      <label class="mini" style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="flex:1">${esc(t("catDens"))}</span><input class="catMatDens" data-mid="${esc(m.id)}" type="number" inputmode="decimal" min="50" max="3000" style="width:92px" value="${esc(eff.dens||"")}" placeholder="${window.EBAdvice?EBAdvice.densOf(eff.label):""}"></label>
     </div>`;
   }).join("")+(catShown.length<catAll.length?`<button class="btn sm" id="btnMatAll" style="margin-top:2px">${esc(t("catMatMore").replace("{n}",catAll.length))}</button> `:"")+`<button class="btn" id="btnMatAdd" style="margin-top:6px">＋ ${esc(t("matAdd"))}</button>`;
   const btnAll=$("btnMatAll"); if(btnAll) btnAll.addEventListener("click",()=>{ CATM.all=true; renderCatalog(); });
@@ -20554,6 +20739,9 @@ function renderCatalog(){
     const v=parseInt(i2.value,10); if(isFinite(v)&&v>100){ setOvr(i2.dataset.mid,"pw",v); persist(); } }));
   $("catMatWrap").querySelectorAll(".catMatPh").forEach(i2=>i2.addEventListener("input",()=>{
     const v=parseInt(i2.value,10); if(isFinite(v)&&v>100){ setOvr(i2.dataset.mid,"ph",v); persist(); } }));
+  /* D-307: densitatea (kg/m³) a materialului; gol = valoarea orientativă a familiei */
+  $("catMatWrap").querySelectorAll(".catMatDens").forEach(i2=>i2.addEventListener("input",()=>{
+    const v=parseFloat(i2.value); if(i2.value.trim()===""){ setOvr(i2.dataset.mid,"dens",null); persist(); } else if(isFinite(v)&&v>=50&&v<=3000){ setOvr(i2.dataset.mid,"dens",v); persist(); } }));
   $("catMatWrap").querySelectorAll(".catMatName").forEach(i2=>i2.addEventListener("input",()=>{
     const S=state.settings, m2=(S.matAdd||[]).find(x=>x.id===i2.dataset.mid);
     if(m2){ m2.l={it:i2.value,ro:i2.value,en:i2.value,fr:i2.value,de:i2.value,pl:i2.value,es:i2.value}; persist(); fillMatSelects(); } }));
@@ -20830,7 +21018,7 @@ function computeHardware(p,S,byModule){
     else if(el.startsWith("anta pieghevole")){
       /* între foile unui pachet: (foi − 1) balamale pe înălțime; un mâner pe pachet, pe foaia liberă */
       const cWg=cfgByMod(mod), packs=foldSys[mod]||0, joints=(packs>0&&!(cWg&&slideDoorSys(cWg)&&slideDoorSys(cWg).kind==="wing"))?x.pz-packs:0;   // wing: balamalele dintre foi sunt ale sistemului
-      if(joints>0) bump(mod,"hwCern",joints*hingeCountFor(cfgOf(x),doorHW(x).h,doorHW(x).w));
+      if(joints>0) bump(mod,"hwCern",joints*hingeLayoutFor(cfgOf(x),doorHW(x).h,doorHW(x).w).n);
       grip(mod,packs||x.pz); }
     else if(el.startsWith("profilo anticurvatura")){ bump(mod,"hwAW",x.pz); }
     else if(el.startsWith("striscia led")){ ledLen[mod]=(ledLen[mod]||0)+x.lung*x.pz; }
@@ -20841,10 +21029,10 @@ function computeHardware(p,S,byModule){
     else if(el.startsWith("anta")){
       /* ușă trapezoidală (D-86, pasul 2): balamalele se numără pe înălțimea muchiei mai scunde, ca în fișa piesei */
       const {h:hgt,w:wd}=doorHW(x);
-      bump(mod,"hwCern",x.pz*hingeCountFor(cfgOf(x),hgt,wd));
+      bump(mod,"hwCern",x.pz*hingeLayoutFor(cfgOf(x),hgt,wd,x.hgs).n);
       grip(mod,x.pz); }
     else if(/^montante anta (vetro|shaker)/.test(el)){ const hgt=x.lung, nA=x.pz/2;
-      bump(mod,"hwCern",nA*hingeCountFor(cfgOf(x),hgt,Math.min(x.lung,x.larg)));
+      bump(mod,"hwCern",nA*hingeLayoutFor(cfgOf(x),hgt,Math.min(x.lung,x.larg)).n);
       grip(mod,nA); }
     else if(el.startsWith("piedino")){ bump(mod,"hwPied",x.pz); }
     else if(/^(fascia|fianco) di chiusura/.test(el)){ bump(mod,"hwFill",x.pz*kekuN(Math.max(x.lung,x.larg))); }   // Keku: tot ce are filler, inclusiv capacul lateral
@@ -21112,7 +21300,7 @@ $("btnProjectDup").addEventListener("click",()=>{
      aggirava aprendo un progetto e premendo «Duplica». */
   if(!gateNewProject()) return;
   const c=JSON.parse(JSON.stringify(src));
-  delete c.demo; delete c.showcase; delete c.site; delete c.saw; delete c.defects; delete c.offers;   /* oferta semnată e a lucrării de origine, cu data și prețul ei */   /* colile cu defecte sunt ale lucrării de origine (D-233) */   /* montajul și recepția semnată sunt ale șantierului de origine (D-192) */
+  delete c.demo; delete c.showcase; delete c.site; delete c.saw; delete c.defects; delete c.offers; if(c.work) c.work.log=[];   /* D-304: orele lucrate rămân la lucrarea lor; estimarea pe etape se copiază */   /* oferta semnată e a lucrării de origine, cu data și prețul ei */   /* colile cu defecte sunt ale lucrării de origine (D-233) */   /* montajul și recepția semnată sunt ale șantierului de origine (D-192) */
   c.id=uid(); c.name=src.name+" "+t("copySuffix"); c.date=new Date().toISOString().slice(0,10);
   const ids={}; c.pieces.forEach(x=>{const o=x.id;x.id=uid();ids[o]=x.id;x.done=0;});
   (Array.isArray(c.grainSets)?c.grainSets:[]).forEach(s=>((s&&s.parts)||[]).forEach(q=>{ if(q&&ids[q.id]) q.id=ids[q.id]; }));   // seturile de fibră arată spre piesele copiei
@@ -24609,6 +24797,11 @@ function aiSchema(mode){
         hdlDir:{type:"string",enum:AI_ENUM.hdlDir,description:"Door handle direction: v vertical, h horizontal."},
         hdsRef:{type:"string",enum:AI_ENUM.hdsRef,description:"Drawer handle height: top = hdsY mm from the top edge of the front, center = middle of the front."},
         hdsY:{type:"integer",minimum:15,maximum:1000,description:"With hdsRef=\"top\": distance in mm."},
+        hngN:{type:"integer",minimum:2,maximum:8,description:"Number of hinges per door, only when he states it. Omit for the automatic rule."},
+        hngTop:{type:"integer",minimum:40,maximum:3000,description:"Distance in mm from the TOP edge of the door to the centre of the first hinge cup."},
+        hngBot:{type:"integer",minimum:40,maximum:3000,description:"Distance in mm from the BOTTOM edge of the door to the centre of the last hinge cup."},
+        hngYs:{type:"array",items:num(40,3000),minItems:2,maxItems:8,description:"Exact hinge cup heights in mm from the bottom edge of the door, for every door of the unit; overrides hngN/hngTop/hngBot."},
+        shelfKg:{type:"integer",minimum:1,maximum:500,description:"Weight in kg he wants to put on one shelf (evenly spread). Used only to check the shelf sag; it changes no size."},
         razaCorner:{type:"string",enum:["auto","top","bottom","both"],description:"With handles=\"raza\": which end of the opening edge is rounded. auto = top, or bottom when the front is above 1400 mm."},
         golaType:{type:"string",enum:["L","J","fresata"],description:"With handles=\"gola\": L = L profile on top + C profiles between drawers in the carcass (default); J = J profile on the top edge of every front; fresata = grip milled into the top back edge of every front, no profile."},
         corner:{type:"string",enum:AI_ENUM.corner}, cornerKind:{type:"string",enum:AI_ENUM.cornerKind},
@@ -24701,6 +24894,7 @@ function aiSchema(mode){
             fixed:{type:"boolean",description:"true = fixed decorative front panel: no hinges, no handle, does not open. Omit for doors."},
             handle:{type:"string",enum:["none"],description:"\"none\" = no handle on this door (a push-to-open top door); omit for the unit's handle."},
             hy:{type:"integer",minimum:0,maximum:3500,description:"Height of the handle centre of this door, from the floor (same reference as y); omit for the unit's rule."},
+            hgs:{type:"array",items:num(0,3500),minItems:2,maxItems:8,description:"Heights of the hinge cups of this door, from the floor (same reference as y); omit for the unit's rule."},
             vents:{type:"array",maxItems:4,description:"Ventilation grille openings cut through this door, in door-local terms.",
               items:{type:"object",properties:{at:{type:"string",enum:AI_ENUM.ventAt,description:"Near the top or the bottom edge of the door."},
                 w:num(20,1500),h:num(20,1500),off:{type:"integer",minimum:20,maximum:1500,description:"Distance from the door's top/bottom edge to the near edge of the opening (default 40)."},
@@ -24750,7 +24944,7 @@ function aiContext(mode){
   if(mode==="genera"){
     const c=cfgFromForm(), keep={};
     ["name","type","L","L2","H","P","matBody","matFront","matBack","plinth","tram","shelves","drawers",
-     "doors","back","hang","boxes","front","support","handles","shelfType","corner","cornerKind","top","topRailW","golaH","golaC","golaType","razaR","razaCorner","hdlRef","hdlY","hdlX","hdlDir","hdsRef","hdsY",
+     "doors","back","hang","boxes","front","support","handles","shelfType","corner","cornerKind","top","topRailW","golaH","golaC","golaType","razaR","razaCorner","hdlRef","hdlY","hdlX","hdlDir","hdsRef","hdsY","hngN","hngTop","hngBot","hngYs","shelfKg",
      "angL","angR","hangGap","shelfEven","shelfStep","shelfTilt","shelfLip","wineCols","wineRows","shelfAt","wineShelfAt","wineZone","wineStyle","aluFrame","aluFin","aluPullY","slatAt","slatPitch","ledInner","tableR","legShape","legD","cushion","cushionH","postR","pullLow","woodSlide","hooks","hookY","fluteBack","fluteDrawers","mirrorFrame","panelRaise","drwFrame","tv","tvY","fireplace","fireW","fireH","reveal","cushionY","shelfMat","secMode","secDrawers","secDrawerH","secDrawerNL","secPull",
      "drawerSys","drawerDist","drawerFH","drawerZone","drawerH","drawerInset","drawerPos",
      "backMode","partitions","fronts","depthProfile","customCuts","drawerBlocks","backCols","backCutouts","backRails","fillers"].forEach(k=>{ if(c[k]!=null) keep[k]=c[k]; });
@@ -24801,7 +24995,7 @@ async function aiCall(mode,text,imgs){
 const AI_CFG_INT={L:[100,6000],L2:[300,6000],H:[100,3500],P:[100,1200],plinth:[0,400],tram:[0,MAX_TRAM],
   shelves:[0,10],drawers:[0,8],doors:[0,MAX_DOORS],back:[0,1],hang:[0,1],boxes:[0,1],shelfEven:[0,1],
   shelfStep:[60,900],hangGap:[0,3000],drawerFH:[60,900],drawerZone:[0,3000],drawerInset:[0,200],
-  bow:[0,200],frameW:[45,120],shelfTilt:[0,30],shelfLip:[0,60],wineCols:[0,12],wineRows:[0,8],tableR:[0,1000],cushion:[0,1],cushionH:[0,200],postR:[0,60],pullLow:[0,1],hooks:[0,12],hookY:[0,3000],fluteBack:[0,1],fluteDrawers:[0,1],mirrorFrame:[0,60],panelRaise:[0,1],drwFrame:[0,90],tv:[0,86],tvY:[0,3000],fireplace:[0,1],fireW:[0,2000],fireH:[0,600],reveal:[0,40],cushionY:[0,2000],legD:[40,120],mirror:[0,1],flute:[0,1],fluteW:[3,40],fluteP:[10,200],ledLen:[1,20000],rcorner:[10,400],rOpen:[0,800],rDoor:[0,1],liftUpper:[0,1500],rDrawers:[0,8],lamW:[10,300],lamGap:[0,200],rfW:[20,200],rfTarget:[100,1500],rfRows:[1,8],wall2:[0,1],rfInset:[0,1],cR:[0,2000],cRise:[0,2000],cPz:[1,20],cEdge:[0,1],topRailW:[30,400],golaH:[5,200],golaC:[5,200],razaR:[10,300],hdlY:[15,3000],hdlX:[15,1000],hdsY:[15,1000]};
+  bow:[0,200],frameW:[45,120],shelfTilt:[0,30],shelfLip:[0,60],wineCols:[0,12],wineRows:[0,8],tableR:[0,1000],cushion:[0,1],cushionH:[0,200],postR:[0,60],pullLow:[0,1],hooks:[0,12],hookY:[0,3000],fluteBack:[0,1],fluteDrawers:[0,1],mirrorFrame:[0,60],panelRaise:[0,1],drwFrame:[0,90],tv:[0,86],tvY:[0,3000],fireplace:[0,1],fireW:[0,2000],fireH:[0,600],reveal:[0,40],cushionY:[0,2000],legD:[40,120],mirror:[0,1],flute:[0,1],fluteW:[3,40],fluteP:[10,200],ledLen:[1,20000],rcorner:[10,400],rOpen:[0,800],rDoor:[0,1],liftUpper:[0,1500],rDrawers:[0,8],lamW:[10,300],lamGap:[0,200],rfW:[20,200],rfTarget:[100,1500],rfRows:[1,8],wall2:[0,1],rfInset:[0,1],cR:[0,2000],cRise:[0,2000],cPz:[1,20],cEdge:[0,1],topRailW:[30,400],golaH:[5,200],golaC:[5,200],razaR:[10,300],hdlY:[15,3000],hdlX:[15,1000],hdsY:[15,1000],hngN:[2,8],hngTop:[40,3000],hngBot:[40,3000],shelfKg:[1,500]};
 function aiInt(v,lo,hi){ const n=Math.round(parseFloat(v)); return isFinite(n)?Math.max(lo,Math.min(hi,n)):null; }
 function aiNormCfg(raw,warn){
   const out={};
@@ -24811,6 +25005,7 @@ function aiNormCfg(raw,warn){
   for(const k of ["led","type","front","support","handles","razaCorner","hdlRef","hdlDir","hdsRef","shelfType","corner","cornerKind","drawerSys","drawerDist","drawerPos","top","lamDir","cShape","cOri","shelfMat","legShape"]){
     if(raw[k]==null) continue;
     if(AI_ENUM[k].indexOf(raw[k])>=0) out[k]=raw[k]; else warn.push(`${k}: "${raw[k]}" ?`); }
+  if(Array.isArray(raw.hngYs)){ const h=raw.hngYs.map(v=>parseFloat(v)).filter(v=>isFinite(v)&&v>=40&&v<=3000).slice(0,8); if(h.length>1) out.hngYs=h; }
   if(typeof raw.cHoles==="string"){ const r=EBContour.parseHoles(raw.cHoles); if(r.ok) out.cHoles=raw.cHoles.slice(0,2000); else warn.push("cHoles: ?"); }
   if(typeof raw.cGrooves==="string"){ const r=EBContour.parseGrooves(raw.cGrooves); if(r.ok) out.cGrooves=raw.cGrooves.slice(0,2000); else warn.push("cGrooves: ?"); }
   if(Array.isArray(raw.lamCuts)){
@@ -24907,6 +25102,7 @@ function aiNormAbs(raw,out,warn){
       if(q.handle==="none") o.handle="none";
       if(q.fixed===true){ o.fixed=true; delete o.hinge; delete o.handle; }
       if(q.hy!=null&&!o.fixed){ const f=I(q.hy,0,3500); if(f!=null&&isFinite(f)) o.hy=f; }
+      if(Array.isArray(q.hgs)&&!o.fixed){ const h=q.hgs.map(v=>I(v,0,3500)).filter(v=>v!=null&&isFinite(v)).slice(0,8); if(h.length>1) o.hgs=h; }
       if(Array.isArray(q.vents)&&q.vents.length){
         const vs=[];
         for(const [vi,v0] of q.vents.slice(0,4).entries()){ const v=v0||{};
@@ -25114,7 +25310,7 @@ function aiNormLayout(raw,warn,nWalls){
 function aiLbl(k){
   const map={L:t("fWidth"),L2:t("fL2"),H:t("fHeight"),P:t("fDepth"),plinth:t("fPlinth"),tram:t("fTram"),
     shelves:t("fShelvesSec"),drawers:t("fDrawersSec"),doors:t("fDoorsN"),back:t("fBack"),hang:t("fHang"),
-    front:t("fFront"),support:t("fSupport"),handles:t("fHandles"),shelfType:t("fShelfT"),type:t("fType"),top:t("fTop"),topRailW:t("fTopRail"),golaH:t("fGolaH"),golaC:t("fGolaC"),razaR:t("fRazaR"),hdlRef:t("fHdlRef"),hdlY:t("fHdlY"),hdlX:t("fHdlX"),hdlDir:t("fHdlDir"),hdsRef:t("fHdsRef"),hdsY:t("fHdsY"),razaCorner:t("fRazaCorner"),
+    front:t("fFront"),support:t("fSupport"),handles:t("fHandles"),shelfType:t("fShelfT"),type:t("fType"),top:t("fTop"),topRailW:t("fTopRail"),golaH:t("fGolaH"),golaC:t("fGolaC"),razaR:t("fRazaR"),hdlRef:t("fHdlRef"),hdlY:t("fHdlY"),hdlX:t("fHdlX"),hdlDir:t("fHdlDir"),hdsRef:t("fHdsRef"),hdsY:t("fHdsY"),hngN:t("fHngN"),hngTop:t("fHngTop"),hngBot:t("fHngBot"),hngYs:t("fHngYs"),shelfKg:t("fShelfKg"),razaCorner:t("fRazaCorner"),
     matBody:t("matBody"),matFront:t("matFront"),matBack:t("matBack"),angL:t("fAngL"),angR:t("fAngR"),
     hangGap:t("fHangGap"),shelfEven:t("fShelfEven"),shelfStep:t("fShelfStep"),shelfTilt:t("fShelfTilt"),shelfLip:t("fShelfLip"),wineCols:t("fWineCols"),wineRows:t("fWineRows"),cushion:t("fCushion"),hooks:t("fHooks"),hookY:t("fHookY"),fluteBack:t("fFluteBack"),fluteDrawers:t("fFluteDrw"),mirrorFrame:t("fMirrorFrame"),panelRaise:t("fPanelRaise"),drwFrame:t("fDrwFrame"),tv:t("fTv"),tvY:t("fTvY"),fireplace:t("fFire"),fireW:t("fFireW"),fireH:t("fFireH"),reveal:t("fReveal"),tableR:t("fTblR"),legShape:t("fLegShape"),legD:t("fLegD"),shelfMat:t("fShelfMat"),secMode:t("fSections"),
     boxes:t("fBoxes"),corner:t("fCorner"),cornerKind:t("fCornerKind"),name:t("fModule"),
@@ -25133,6 +25329,7 @@ function aiVal(k,v){
       : `${elName("Ripiano")} ${q.y} ${Array.isArray(q.span)?q.span.join("–"):(q.span||"full")}${q.depth?" P"+q.depth:""}`).join(" · ")||"—";
   if(k==="drawerBlocks") return (v||[]).map(q=>`c${q.col} ${q.yStart}–${q.yEnd} ×${q.n!=null?q.n:(q.heights||[]).join("/")}${q.inner?" ⊂":""}`).join(" · ")||"—";
   if(k==="fronts") return (v||[]).map(f=>`${f.w}×${f.h} @${f.x},${f.y}${f.fixed===true?" "+t("absFixed"):f.hinge?" "+f.hinge:""}`).join(" · ")||"—";
+  if(k==="hngYs") return (v||[]).join(" / ")||"—";
   if(k==="depthProfile") return (v||[]).map(z=>`${z.yFrom}–${z.yTo}: ${z.depth}`).join(" · ")||"—";
   if(k==="customCuts") return (v||[]).map(c=>`${c.on} ${c.corner} ${c.h}×${c.w}`).join(" · ")||"—";
   if(k==="backCols") return (v||[]).length?(v||[]).join(" + "):"—";
@@ -26035,12 +26232,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.209.0"; /* APP_VER-MARKER */
+const APP_VER="5.213.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v420";
+const SW_CACHE="ebanist-v424";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

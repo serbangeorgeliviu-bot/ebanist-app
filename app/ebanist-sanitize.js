@@ -130,6 +130,8 @@
     c.pieces = c.pieces.map(piece).filter(Boolean);
     ["id", "name", "client", "date", "deadline", "phone", "notes", "address"].forEach(function (k) { if (k in c) c[k] = text(c[k]); });
     if (c.hours != null) { var h = finite(c.hours); if (h == null) delete c.hours; else c.hours = h; }
+    /* D-304: orele lucrate pe etapă: etape cunoscute, minute și zile valide */
+    if ("work" in c) { var wk = global.EBHours ? global.EBHours.norm(c.work) : (isObj(c.work) ? c.work : null); if (wk) c.work = wk; else delete c.work; }
     /* D-266: colecție/folder (organizare): id simplu + nume text, altfel se scot; un folder fără colecție nu există */
     var cid = function (v) { return typeof v === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(v); };
     if (!isObj(c.coll) || !cid(c.coll.id) || !text(c.coll.name).trim()) { delete c.coll; delete c.folder; }
@@ -164,7 +166,7 @@
       if (!Array.isArray(c[k])) return;
       c[k] = c[k].filter(isObj).map(function (m) {
         if ("img" in m) m.img = dataImage(m.img);
-        ["price", "th", "pw", "ph", "spessore", "prezzo_mq"].forEach(function (f) { if (f in m && m[f] != null) { var n = finite(m[f]); m[f] = n; } });
+        ["price", "th", "pw", "ph", "spessore", "prezzo_mq", "dens"].forEach(function (f) { if (f in m && m[f] != null) { var n = finite(m[f]); m[f] = n; } });
         if ("id" in m) m.id = text(m.id);
         return m;
       });

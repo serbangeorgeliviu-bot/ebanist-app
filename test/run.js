@@ -8543,6 +8543,35 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-295: desenul se deschide mare, rotița îl mărește, Esc îl închide", d.z0 === "1.00" && d.z1 > 1.5 && d.închis, JSON.stringify([d.z0, d.z1, d.închis]));
   }
 
+  /* D-307: balamale la înălțimea aleasă, greutatea ușii, cât ține raftul */
+  {
+    head("Balamale, greutatea ușii, sarcina raftului (D-307)");
+    const d = await pg.evaluate(() => {
+      const o = {}, old = JSON.parse(JSON.stringify(buildCfg)), S = state.settings, ovr = JSON.stringify(S.matOvr || {}), set = (id, v) => { const e = $(id); e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); };
+      const vis = id => $(id).style.display !== "none", num = s => (s.match(/(\d+[.,]?\d*) kg/) || [])[1];
+      buildCfg = { ...PRESETS.armadio, name: "Hng", type: "standard", L: 600, H: 2000, P: 600, plinth: 0, tram: 0, doors: 1, drawers: 0, shelves: 2, hang: 0, secMode: undefined, handles: "maniglia", doorHinge: ["left"], partitions: undefined, fronts: undefined }; syncBuildForm(); drawPreview();
+      const cups = () => { const c = cfgFromForm(); return generateOperations({ boxes: buildModule(c).boxes, cfg: c, G: deriveCarcass(carcassParams(c, {})) }).hw.filter(h => h.type === "cerniera").length; };
+      o.gol = Object.keys(hngRead()).length; o.vis = [vis("rowHng"), vis("rowShelfKg")]; o.info = $("hngInfo").textContent; o.sum = $("sumFr").textContent; o.sumIn = $("sumIn").textContent; o.sh = $("shelfInfo").textContent; o.n0 = cups();
+      const kg0 = parseFloat(num(o.info).replace(",", ".")), mid = buildCfg.matFront; S.matOvr = S.matOvr || {}; S.matOvr[mid] = { ...(S.matOvr[mid] || {}), dens: 2 * EBAdvice.densOf(matById(mid)) }; drawPreview();
+      o.dbl = Math.abs(parseFloat(num($("hngInfo").textContent).replace(",", ".")) - 2 * kg0) < 0.15; o.over = $("hngInfo").textContent; S.matOvr = JSON.parse(ovr); drawPreview();
+      set("bHngYs", "100 / 700 / 1300 / 1880"); const c = cfgFromForm(); o.ys = c.hngYs; o.n1 = cups(); o.info1 = $("hngInfo").textContent;
+      const p2 = { pieces: [], configs: {} }; generateInto(p2, { ...c, name: "Hng" }); const row = p2.pieces.find(x => /^Anta/.test(x.elemento)); o.count = (computeHardware(p2).find(x => x.k === "hwCern") || {}).qty; o.hgs = String(row.hgs || "");
+      o.lista = [numList("100,480,900"), numList("100, 480.5 ; 900"), numList("37,5 / 100")];
+      set("bShelfKg", "200"); o.bad = $("shelfInfo").textContent; set("bShelfKg", "5"); o.okk = $("shelfInfo").textContent;
+      buildCfg = cfgFromForm(); syncBuildForm(); o.back = [$("bHngYs").value, $("bShelfKg").value];
+      const ctx = JSON.parse(aiContext("genera")); o.ctx = [String(ctx.hngYs), ctx.shelfKg]; o.ai = aiNormCfg({ hngN: 4, hngTop: 120, hngYs: [100, 800], shelfKg: 30, fronts: [{ x: 0, y: 0, w: 400, h: 800, hgs: [100, 700] }] }, []);
+      set("bHngYs", "100 / 130"); o.pos = $("hngInfo").textContent.includes(t("opsHingePos"));
+      set("bDoors", "0"); o.off = vis("rowHng");
+      buildCfg = old; syncBuildForm(); drawPreview(); return o;
+    });
+    ok("D-307: fără câmpuri nimic în corp; greutatea ușii și sarcina raftului se văd din prima, și în titlul grupului", d.gol === 0 && String(d.vis) === "true,true" && /\d kg/.test(d.info) && /\d kg/.test(d.sum) && /≤ \d+ kg/.test(d.sumIn) && /\d kg/.test(d.sh), JSON.stringify([d.vis, d.info, d.sum, d.sumIn, d.sh]));
+    ok("D-307: densitatea dublată pe material dublează greutatea ușii", d.dbl, d.over);
+    ok("D-307: înălțimile scrise ajung la găuri, în deviz și în text", String(d.ys) === "100,700,1300,1880" && d.n1 === 4 && d.count === 4 && /100 \/ 700 \/ 1300 \/ 1880/.test(d.info1), JSON.stringify([d.ys, d.n0, d.n1, d.count, d.hgs, d.info1]));
+    ok("D-307: listele cu virgulă, punct și virgulă sau bară se citesc corect", JSON.stringify(d.lista) === "[[100,480,900],[100,480.5,900],[37.5,100]]", JSON.stringify(d.lista));
+    ok("D-307: raftul spune dacă ține greutatea scrisă și ce ar trebui", /⚠/.test(d.bad) && !/⚠/.test(d.okk) && String(d.back) === "100 / 700 / 1300 / 1880,5", JSON.stringify([d.bad, d.okk, d.back]));
+    ok("D-307: asistentul primește și scrie câmpurile", String(d.ctx) === "100,700,1300,1880,5" && d.ai.hngN === 4 && d.ai.hngTop === 120 && String(d.ai.hngYs) === "100,800" && d.ai.shelfKg === 30 && String(d.ai.fronts[0].hgs) === "100,700", JSON.stringify([d.ctx, d.ai]));
+    ok("D-307: pozițiile fără loc se spun; fără uși câmpurile dispar", d.pos && d.off === false, JSON.stringify([d.pos, d.off]));
+  }
   /* D-298: poziția mânerelor aleasă de om, rotirea desenului mărit */
   {
     head("Poziția mânerelor, desenul rotit (D-298)");
@@ -8795,6 +8824,94 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cp.waitForTimeout(300);
     ok("D-303: materialul se schimbă în tot proiectul; piesa pusă de mână își ține materialul, corpul tăiat rămâne, cotele la fel; «Anulează» pune totul la loc", r.dis && r.scopes === 3 && r.on && r.dry && r.units.join() === "body|Unu+,body|Doi+,body|Taiat-,hand|+" && r.after[0] === 0 && r.after[1] && (!r.hand || r.after[2] === 1) && r.after[3] && r.after[4] === 0 && r.after[5] === 0 && r.after[6] && r.after[7] && r.sameDims && r.drift === 0 && r.done === 1 && r.undo && !errs.length, JSON.stringify(r) + errs.join("|"));
     ok("D-303: din Sumar, numai restul corpului, 18 → 19 mm: cote noi arătate, copie de siguranță, fronturile rămân; încape pe 360 px", r.sum && /18 mm → 19 mm/.test(r.txt) && /cote noi/.test(r.txt) && /Piese adăugate de mână2 buc/.test(r.txt) && /copie/.test(r.lbl) && r.rest[0] && r.rest[1] && r.rest[2] === 0 && r.rest[3] === 0 && dls.length === 1 && r.fits && r.tap >= 44, JSON.stringify(r) + dls.join());
+    await cx.close();
+  }
+
+  /* D-304: orele lucrate pe etapă — cronometru, adăugare de mână, față de deviz, estimare, ștergere cu «Anulează», nimic pe documente */
+  {
+    const cx = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" }), cp = await cx.newPage(), errs = []; cp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await cp.goto(URL + "?lang=ro"); await cp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const r = await cp.evaluate(async () => {
+      const w = ms => new Promise(z => setTimeout(z, ms)), $ = i => document.getElementById(i), o = {}, B = $("wkBody"), q = s => B.querySelector(s), K = "ebanist_work_run"; closeSheets();
+      const mk = (id, n) => { const p = { id, name: n, hours: 2, pieces: [], configs: {}, layout: {}, geomVersion: GEOM_VERSION }; state.projects.unshift(p); return p; };
+      mk("wkB", "Doi"); mk("wkA", "Unu"); state.activeId = "wkA"; const P = id => state.projects.find(x => x.id === id), back = m => { const x = JSON.parse(localStorage.getItem(K)); x.at -= m * 60000; localStorage.setItem(K, JSON.stringify(x)); };
+      state.settings.labor = 0; state.settings.hourly = 40; persist(); setView("summary"); const c0 = JSON.stringify(projectCosts(proj()));
+      document.querySelector("#v-summary [data-wk-open]").click(); o.open = $("shHours").classList.contains("on"); o.rows = B.querySelectorAll("[data-wkgo]").length;
+      q('[data-wkgo="cut"]').click(); o.run = JSON.parse(localStorage.getItem(K)).s; o.noWork = !P("wkA").work; q('[data-wkgo="cut"]').click(); o.short = !P("wkA").work && !localStorage.getItem(K);
+      q('[data-wkgo="cut"]').click(); back(90); q('[data-wkgo="asm"]').click(); o.sw = [P("wkA").work.log.map(e => e.s + e.min).join(), JSON.parse(localStorage.getItem(K)).s];
+      back(30); setView("list"); const chip = document.querySelector("#v-list [data-wk-open]"); o.chip = chip.textContent; state.activeId = "wkB"; render(); chip.click(); q('[data-wkgo="edge"]').click();
+      o.other = [P("wkA").work.log.map(e => e.s + e.min).join(), !P("wkB").work, JSON.parse(localStorage.getItem(K)).p];
+      back(700); q('[data-wkgo="edge"]').click(); o.long = [!P("wkB").work, !localStorage.getItem(K), q('[data-wkd="form"]').open, $("wkS").value, !!q('[role="alert"]')];
+      $("wkAddBtn").click(); o.bad = !P("wkB").work; $("wkH").value = "2.5"; $("wkAddBtn").click(); o.man = P("wkB").work.log.map(e => e.s + e.min).join(); o.money = $("wkMoney").textContent;
+      const pl = (k, v) => { const i = q('[data-wkp="' + k + '"]'); i.value = v; i.dispatchEvent(new Event("change", { bubbles: true })); return w(30); };
+      await pl("edge", "2"); await pl("cut", "1.5"); o.over = q('[data-wkt="edge"]').textContent; q("#wkUse").click(); o.hours = P("wkB").hours;
+      o.fits = $("shHours").scrollWidth <= 361 && document.documentElement.scrollWidth <= 361; B.querySelectorAll("details").forEach(d => d.open = true); o.tap = Math.min(...[...B.querySelectorAll("button,summary,input,select")].map(b => b.offsetHeight));
+      q("[data-wkdel]").click(); o.del = !P("wkB").work.log.length; document.querySelector("#undoBar button").click(); await w(60); o.undo = P("wkB").work.log.length;
+      state.activeId = "wkA"; const c = projectCosts(proj()); o.cost = JSON.stringify(c) === c0;
+      const x = EBSanitize.project(JSON.parse(JSON.stringify({ ...P("wkA"), work: { ...P("wkA").work, x: 1, log: [...P("wkA").work.log, { id: "z", s: "<b>", min: 5, at: "2026-01-01" }] } }))).value.work; o.san = x.log.length === 2 && !("x" in x);
+      return o;
+    });
+    ok("D-304: cronometrul notează etapa, trece de la un proiect la altul, sub un minut nu scrie, uitat peste 10 ore întreabă; devizul nu se mișcă", r.open && r.rows === 7 && r.run === "cut" && r.noWork && r.short && r.sw.join("|") === "cut90|asm" && /Asamblare · 30 min/.test(r.chip) && r.other.join("|") === "cut90,asm30|true|wkB" && r.long.join() === "true,true,true,edge,true" && r.cost && r.san && !errs.length, JSON.stringify(r) + errs.join("|"));
+    ok("D-304: ore de mână, manopera față de deviz, estimarea pe etape trecută în deviz numai la buton, ștergere cu «Anulează»; încape pe 360 px", r.bad && r.man === "edge150" && /100,00 lucrat, € 80,00 în deviz\. Cu € 20,00 peste/.test(r.money) && /⚠ 2 h 30 min \/ 2 h/.test(r.over) && r.hours === 3.5 && r.del && r.undo === 1 && r.fits && r.tap >= 44, JSON.stringify(r));
+    if (process.env.SHOT) { await cp.evaluate(() => { document.querySelector("#undoBar") && document.querySelector("#undoBar").remove(); document.querySelectorAll("#wkBody details").forEach(d => d.open = false); wkOpen(); }); await cp.waitForTimeout(500); await cp.screenshot({ path: process.env.SHOT + "/h1.png" }); await cp.evaluate(() => { document.querySelectorAll("#wkBody details").forEach(d => { d.open = true; }); document.querySelector('[data-wkd="form"]').scrollIntoView(); }); await cp.waitForTimeout(300); await cp.screenshot({ path: process.env.SHOT + "/h2.png" }); await cp.evaluate(() => { closeSheets(); setView("list"); }); await cp.waitForTimeout(400); await cp.screenshot({ path: process.env.SHOT + "/h3.png" }); }
+    await cx.close();
+  }
+
+  /* D-305: modul Client gratuit pe demo — se vede, se alege, nu se semnează și nu se trimite; pe proiectul omului rămâne Pro */
+  {
+    const cx = await browser.newContext({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" }), cp = await cx.newPage(), errs = []; cp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await cp.goto(URL + "?lang=ro"); await cp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const r = await cp.evaluate(async () => {
+      const w = ms => new Promise(z => setTimeout(z, ms)), $ = i => document.getElementById(i), o = {}, cm = () => !$("clientMode").hidden, pro = () => $("shPro").classList.contains("on"); licWrite(null); closeSheets(); o.free = !isPro();   /* suita pornește ca Pro (PRO_INIT) */
+      const seed = proj(); o.seedMods = Object.keys(seed.configs).length; clientOpen(); await w(200); o.seed = [!!seed.demo, cm(), pro()]; clientClose(); closeSheets();
+      const c = Object.values(seed.configs)[0]; generateInto(seed, { ...JSON.parse(JSON.stringify(PRESETS.base)), name: "Al meu" }); clientOpen(); await w(60); o.seedOwn = [cm(), pro()]; closeSheets();
+      const mine = { id: uid(), name: "Al meu", pieces: [], configs: {}, layout: {}, geomVersion: GEOM_VERSION }; state.projects.unshift(mine); state.activeId = mine.id; generateInto(mine, { ...JSON.parse(JSON.stringify(PRESETS.base)), name: "Corp" });
+      const snap = JSON.stringify(mine); clientOpen(); await w(60); o.own = [cm(), pro(), !!$("proTryClient")]; o.tap = $("proTryClient").offsetHeight;
+      $("proTryClient").click(); for (let i = 0; i < 80 && !cm(); i++) await w(100); await w(400);
+      const d = proj(); o.demo = [d.showcase, cm(), pro(), JSON.stringify(state.projects.find(q => q.id === mine.id)) === snap];
+      const q = s => $("cmPanel").querySelector(s); o.ui = [!!q("[data-accept]"), !!q("[data-cmpro]"), $("cmShare").hidden, /^Exemplu/.test($("cmProj").textContent), !!q(".cm-ptot"), $("cmPanel").scrollWidth <= $("cmPanel").clientWidth + 1];
+      const before = JSON.stringify(d.pieces), sw = q('.cm-sws[data-key="matFront"] .cm-sw:not(.on)'); o.pick = sw.dataset.id; sw.click(); await w(100); o.sel = q('.cm-sws[data-key="matFront"] .cm-sw.on').dataset.id === o.pick; o.same = JSON.stringify(d.pieces) === before;
+      return o;
+    });
+    if (process.env.SHOT) { await cp.waitForTimeout(500); await cp.screenshot({ path: process.env.SHOT + "/d1.png" }); await cp.evaluate(() => { const e = document.querySelector("[data-cmpro]"); e.scrollIntoView({ block: "end" }); }); await cp.waitForTimeout(400); await cp.screenshot({ path: process.env.SHOT + "/d2.png" }); }
+    const s = await cp.evaluate(async () => {
+      const w = ms => new Promise(z => setTimeout(z, ms)), $ = i => document.getElementById(i), o = {}, cm = () => !$("clientMode").hidden, pro = () => $("shPro").classList.contains("on");
+      document.querySelector("[data-cmpro]").click(); await w(80); o.see = [cm(), pro(), !!$("proTryClient")]; closeSheets();
+      const out = async f => { clientOpen(); await w(80); const was = cm(); await f(); await w(60); const v = [was, cm(), pro(), $("cmSign").hidden].join(); closeSheets(); return v; };
+      o.sign = await out(cmSignOpen); o.send = await out(cmSend); o.go = await out(() => { $("cmSignGo").disabled = false; cmSignGo(); }); o.offers = (proj().offers || []).length;
+      const p = proj(); licWrite({ kind: "stripe", key: "comp_TESTTESTTESTTESTTESTTEST", status: "active", activated: true, checkedAt: Date.now() }); await w(60); closeSheets(); clientOpen(); await w(200);
+      o.pro = [cm(), !!$("cmPanel").querySelector("[data-accept]"), !$("cmPanel").querySelector("[data-cmpro]"), /^Exemplu/.test($("cmProj").textContent)]; clientClose(); licWrite(null);
+      return o;
+    });
+    if (process.env.SHOT) { await cp.evaluate(() => { state.activeId = state.projects.find(q => q.name === "Al meu").id; closeSheets(); render(); clientOpen(); }); await cp.waitForTimeout(500); await cp.screenshot({ path: process.env.SHOT + "/d3.png" }); }
+    ok("D-305: modul Client se deschide gratuit pe demo și pe exemplul neatins; pe proiectul omului apare Pro, cu încercarea pe un demo la o atingere", r.free && r.seedMods === 1 && r.seed.join() === "true,true,false" && r.seedOwn.join() === "false,true" && r.own.join() === "false,true,true" && r.tap >= 44 && r.demo.join() === "kitchen,true,false,true" && !errs.length, JSON.stringify(r) + errs.join("|"));
+    ok("D-305: pe demo se aleg finisajele fără să se schimbe proiectul; semnătura și trimiterea cer Pro pe orice drum; cu Pro totul e ca înainte", r.ui.join() === "false,true,true,true,true,true" && r.sel && r.same && s.see.join() === "false,true,false" && s.sign === "true,false,true,true" && s.send === "true,false,true,true" && s.go === "true,false,true,true" && s.offers === 0 && s.pro.join() === "true,true,true,false", JSON.stringify([r, s]));
+    await cx.close();
+  }
+
+  /* D-306: schița «Cum arată» și «Ce include» vin din model — pe tipologiile standard și pe toate corpurile demo */
+  {
+    const cx = await browser.newContext({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" }), cp = await cx.newPage(), errs = []; cp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await cp.goto(URL + "?lang=ro"); await cp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const r = await cp.evaluate(async () => {
+      const o = { n: 0, bad: [] }, all = Object.entries(PRESETS).map(([k, c]) => [k, { ...c }]);
+      for (const f of ["living", "kitchen", "bedroom", "calma-materica"]) { const j = await (await fetch("demo/" + f + ".json")).json(); for (const q of j.projects || [j.project || j]) for (const n in q.configs || {}) all.push([f + "/" + n, q.configs[n]]); }
+      for (const [k, c] of all) {
+        if (!["standard", "scorrevole", undefined].includes(c.type)) continue;
+        o.n++; const M = cmModel(c), d = document.createElement("div"); if (!M) { o.bad.push(k + " fără model"); continue; }
+        d.innerHTML = cmLookHtml(c, M); const F = presentFacts(c, M.boxes).items, g = x => (F.find(i => i.k === x) || { n: 0 }).n, drw = d.querySelectorAll(".pe-drw").length, dr = d.querySelectorAll(".pe-door").length - drw;
+        const dist = re => buildModule(c).pieces.filter(x => re.test(x.elemento)).reduce((s, x) => s + x.pz, 0), fix = M.boxes.filter(b => b.sub === "fixfront").length;
+        if (/NaN|undefined/.test(d.innerHTML)) o.bad.push(k + " NaN");
+        if (drw !== g("drawers") || g("drawers") + g("drawersIn") !== dist(/^Frontale cassetto/)) o.bad.push(k + " sertare " + [drw, g("drawers"), g("drawersIn"), dist(/^Frontale cassetto/)]);
+        if (!M.boxes.some(b => b.fold) && dr !== g("doors") + g("sliding") + fix) o.bad.push(k + " uși " + [dr, g("doors"), g("sliding"), fix]);
+      }
+      closeSheets(); clientOpen(); await new Promise(z => setTimeout(z, 300)); const P = document.getElementById("cmPanel"), v = P.querySelector(".pe-svg");
+      o.seed = [v.querySelectorAll(".pe-door").length, v.querySelectorAll(".pe-drw").length, v.querySelectorAll(".pe-handle").length].join(); o.inc = P.querySelector(".cm-inc").textContent; o.fits = P.scrollWidth <= P.clientWidth + 1;
+      return o;
+    });
+    if (process.env.SHOT) { await cp.evaluate(() => document.querySelector(".pe-svg").scrollIntoView({ block: "start" })); await cp.waitForTimeout(300); await cp.screenshot({ path: process.env.SHOT + "/s1.png" }); }
+    ok("D-306: schița arată fiecare ușă și sertar din model, iar «Ce include» numără la fel, pe toate corpurile standard și demo", r.n > 100 && !r.bad.length && !errs.length, r.n + " " + r.bad.slice(0, 6).join(" | ") + errs.join("|"));
+    ok("D-306: la dulapul din exemplu sertarele stau în spatele ușilor: 2 uși, 0 sertare la vedere, 3 în interior", r.seed === "2,0,2" && /3\s*Sertare în interior/.test(r.inc) && r.fits, JSON.stringify(r));
     await cx.close();
   }
 

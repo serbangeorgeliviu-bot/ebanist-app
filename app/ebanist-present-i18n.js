@@ -16,6 +16,7 @@ prSchema: ["Schema indicativa, quote in mm", "Schemă orientativă, cote în mm"
 prSecInc: ["Cosa comprende", "Ce include", "What is included", "Ce qui est inclus", "Das ist enthalten", "Co zawiera", "Qué incluye"],
 prDoors: ["Ante", "Uși", "Doors", "Portes", "Türen", "Drzwi", "Puertas"],
 prSliding: ["Ante scorrevoli", "Uși glisante", "Sliding doors", "Portes coulissantes", "Schiebetüren", "Drzwi przesuwne", "Puertas correderas"],
+prDrawersIn: ["Cassetti interni", "Sertare în interior", "Inner drawers", "Tiroirs intérieurs", "Innenschubladen", "Szuflady wewnętrzne", "Cajones interiores"],
 prDrawers: ["Cassetti", "Sertare", "Drawers", "Tiroirs", "Schubladen", "Szuflady", "Cajones"],
 prShelves: ["Ripiani", "Rafturi", "Shelves", "Étagères", "Einlegeböden", "Półki", "Baldas"],
 prHang: ["Barra appendiabiti", "Bară de haine", "Hanging rail", "Tringle de penderie", "Kleiderstange", "Drążek na ubrania", "Barra para colgar"],
@@ -41,6 +42,10 @@ prExShelf: ["Un ripiano in più", "Un raft în plus", "One more shelf", "Une ét
 prExDrawer: ["Un cassetto in più", "Un sertar în plus", "One more drawer", "Un tiroir de plus", "Eine zusätzliche Schublade", "Dodatkowa szuflada", "Un cajón más"],
 prSend: ["Invia la proposta", "Trimite propunerea", "Send the proposal", "Envoyer la proposition", "Vorschlag senden", "Wyślij propozycję", "Enviar la propuesta"],
 prSendErr: ["Non riesco a creare l'immagine della proposta", "Nu am putut crea imaginea propunerii", "Could not create the proposal image", "Impossible de créer l'image de la proposition", "Das Bild des Vorschlags konnte nicht erstellt werden", "Nie udało się utworzyć obrazu propozycji", "No se pudo crear la imagen de la propuesta"],
+prDemoTag: ["Esempio", "Exemplu", "Sample", "Exemple", "Beispiel", "Przykład", "Ejemplo"],
+prDemoNote: ["È un progetto di esempio. Con Pro, sui tuoi progetti, qui il cliente accetta e firma, e tu puoi inviargli la proposta.", "E un proiect demo. Cu Pro, pe proiectele tale, clientul acceptă și semnează aici, iar tu îi poți trimite propunerea.", "This is a demo project. With Pro, on your own projects, the client accepts and signs here, and you can send them the proposal.", "C’est un projet de démonstration. Avec Pro, sur vos projets, le client accepte et signe ici, et vous pouvez lui envoyer la proposition.", "Das ist ein Demoprojekt. Mit Pro nimmt der Kunde bei Ihren eigenen Projekten hier an und unterschreibt, und Sie können ihm den Vorschlag senden.", "To projekt demonstracyjny. W wersji Pro, w Twoich projektach, klient tutaj akceptuje i podpisuje, a Ty możesz wysłać mu propozycję.", "Es un proyecto de demostración. Con Pro, en tus proyectos, el cliente acepta y firma aquí, y tú puedes enviarle la propuesta."],
+prDemoPro: ["Scopri Pro", "Vezi Pro", "See Pro", "Découvrir Pro", "Pro ansehen", "Zobacz Pro", "Ver Pro"],
+prDemoTry: ["Provala gratis su un progetto demo", "Încearcă gratuit pe un proiect demo", "Try it free on a demo project", "Essayer gratuitement sur un projet de démonstration", "Kostenlos an einem Demoprojekt testen", "Wypróbuj za darmo na projekcie demo", "Pruébalo gratis en un proyecto de demostración"],
 prChosen: ["Scelta attuale", "Alegerea curentă", "Current choice", "Choix actuel", "Aktuelle Wahl", "Obecny wybór", "Elección actual"]
 };
 

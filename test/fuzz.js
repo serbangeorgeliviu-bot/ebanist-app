@@ -101,6 +101,10 @@ for (let i = 0; i < N; i++) {
     cfg.hdlRef = pick(["top", "bottom", "center", "base"]); cfg.hdlY = ri(15, 1500); if (rnd() < .5) cfg.hdlX = ri(15, 300); if (rnd() < .5) cfg.hdlDir = pick(["v", "h"]);
     cfg.hdsRef = pick(["top", "center"]); cfg.hdsY = ri(15, 200);
   }
+  /* D-307: balamalele alese de om; din cotele corpului, nu din `rnd`, ca aceleași semințe să dea aceleași corpuri ca înainte (NOHNG=1 = fără ele) */
+  { const q = (cfg.L * 7 + cfg.H * 13 + cfg.P) % 11, r = (cfg.L * 31 + cfg.H * 17) % 1000; if (q < 5 && !process.env.NOHNG) {
+    if (q === 0) cfg.hngN = 2 + r % 7; if (q === 1) cfg.hngTop = 20 + r % 300; if (q === 2) { cfg.hngBot = 30 + r % 400; cfg.hngN = 2 + r % 4; }
+    if (q === 3) cfg.hngYs = [50 + r % 200, 400 + r % 300, 800 + r]; if (q === 4) cfg.hngYs = [r, r + 60]; } }
   /* D-89: tipul de gola */
   if (cfg.handles === "gola" && rnd() < .6) cfg.golaType = pick(["L", "J", "fresata"]);
   if (rnd() < .2) cfg.top = pick(["traverse", "none"]);
