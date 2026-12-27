@@ -99,8 +99,8 @@ for q, t in list(zip(carc, land(len(carc)))) + list(zip(doors, [195, 195, 199, 1
     lo, hi = conv(q, False); c = Vector([(a+b)/2 for a, b in zip(lo, hi)]); d = [b-a for a, b in zip(lo, hi)]; door = q["rmRole"] == "frontale"; nm = f"p{q['i']}"
     o = fluted(nm, lo, hi, NUT, .025, .0085) if door else box(nm, lo, hi, NUT); pas = door and q["rmMod"] == "A3 Passage"
     sx = -1 if c.x < 1.7 else 1; r = q["rmRole"]; dur = 13 if not pas else 11
-    off = Vector((0, -2.6, .0)) if door else {"fianco": Vector((sx*.25, -1.8, .9)), "base": Vector((0, -2.0, -.05)), "cielo": Vector((0, -1.4, 1.3)), "schienale": Vector((0, -2.4, .3)), "ripiano": Vector((0, -1.7, .25))}[r]
-    rot = {"fianco": (0, 0, sx*.9), "base": (.6, 0, 0), "cielo": (-.8, 0, .2), "schienale": (.5, 0, .3), "ripiano": (.7, 0, .4*sx), "frontale": (0, 0, sx*.5)}[r]
+    off = Vector((0, -2.6, .0)) if door else {"fianco": Vector((sx*.25, -1.8, .9)), "base": Vector((0, -2.0, -.05)), "cielo": Vector((0, -1.4, 1.3)), "schienale": Vector((sx*2.2, -1.2, .15)), "ripiano": Vector((0, -1.7, .25))}[r]
+    rot = {"fianco": (0, 0, sx*.9), "base": (.6, 0, 0), "cielo": (-.8, 0, .2), "schienale": (0, 0, sx*.35), "ripiano": (.7, 0, .4*sx), "frontale": (0, 0, sx*.5)}[r]
     s = t-dur; show(o, int(s))
     if pas:   # ușa se închide pe balamale: vine deja la locul ei, deschisă, și se trântește
         left = c.x < 1.7; hx = lo[0] if left else hi[0]; e = bpy.data.objects.new("piv"+nm, None); e.location = (hx, hi[1], c.z); C.objects.link(e); o.parent = e; o.location = c-Vector(e.location); DOORO[left] = e; o.hide_render = False

@@ -23,8 +23,8 @@ def text(im, s, y, size, a, w=800, col=(255, 255, 255), dy=0):
 def frame(i):
     t = i/FPS; im = Image.open(f"{FR}/f{i:04d}.png").convert("RGB").resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 55, 2)).convert("RGBA")
     im = text(im, "I asked Claude\nto hide my office.", 235, 92, vis(t, 0, 5.9, 0, .25))
-    n = sum(1 for e in EV if e[0] <= t+1e-6); im = text(im, f"{n} / {TOT}", 1420, 84, vis(t, .45, 7.7, .1, .15), 800)
-    im = text(im, "Where's the door?", 300, 104, vis(t, 8.0, 8.95, .08, .1))
+    n = sum(1 for e in EV if e[0] <= t+1e-6); im = text(im, f"{n} / {TOT}", 1420, 84, vis(t, .45, 8.05, .1, .12), 800)
+    im = text(im, "Where's the door?", 300, 104, vis(t, 8.1, 9.0, .08, .1))
     im = text(im, "0 collisions", 1440, 76, vis(t, 9.35, 11.1, .15, .2), 800)
     im = text(im, "designed by Claude in Ebanist", 1500, 46, vis(t, 13.2, 15.1, .3, .3), 600)
     return im.convert("RGB")
