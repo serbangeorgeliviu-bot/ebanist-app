@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.210.0 — 27 decembrie 2026
+
+**Ore lucrate pe etapă (D-304).** Buton nou în Piese și în Sumar. Șapte etape: birou, debitare, cant, găurire, asamblare, montaj la client, refăcut. Cronometru (unul singur pe dispozitiv; pornit la altă etapă sau alt proiect, îl oprește și îl notează pe cel dinainte) sau ore adăugate de mână. Foaia compară manopera lucrată cu cea din deviz. Opțional, o estimare pe etape, care ajunge în deviz numai la buton. Sub un minut nu se notează; peste 10 ore se întreabă, nu se scrie. Nu intră pe documente, în distinctă sau în deviz; fără nume de oameni. «Duplică» copiază estimarea, nu orele.
+
 ## 5.209.0 — 27 decembrie 2026
 
 **Schimbă materialul în tot proiectul (D-303).** Buton nou în Piese; la fel se deschide atingând un material din catalog în Sumar (înainte, atingerea schimba numai numele de pe rânduri, nu și corpul). Alegi materialul de acum, cel nou și unde: peste tot, fronturi și soclu, sau restul corpului. Foaia arată costul înainte și după și, la altă grosime, fiecare cotă nouă. Totul se încearcă pe o copie; ce se vede e ce se scrie. Un corp care ar deschide un control roșu nou nu se schimbă și se spune de ce; cele cu piese bifate ca tăiate sunt lăsate deoparte până le bifezi. Materialul pus de mână pe o piesă rămâne. La cote noi se salvează întâi o copie de siguranță; «Anulează» pune totul la loc. Blatul și cadrul din Releveu sunt cuprinse. Setările și ofertele semnate nu se schimbă.

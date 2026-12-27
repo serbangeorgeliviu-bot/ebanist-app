@@ -8798,6 +8798,36 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cx.close();
   }
 
+  /* D-304: orele lucrate pe etapă — cronometru, adăugare de mână, față de deviz, estimare, ștergere cu «Anulează», nimic pe documente */
+  {
+    const cx = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" }), cp = await cx.newPage(), errs = []; cp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await cp.goto(URL + "?lang=ro"); await cp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const r = await cp.evaluate(async () => {
+      const w = ms => new Promise(z => setTimeout(z, ms)), $ = i => document.getElementById(i), o = {}, B = $("wkBody"), q = s => B.querySelector(s), K = "ebanist_work_run"; closeSheets();
+      const mk = (id, n) => { const p = { id, name: n, hours: 2, pieces: [], configs: {}, layout: {}, geomVersion: GEOM_VERSION }; state.projects.unshift(p); return p; };
+      mk("wkB", "Doi"); mk("wkA", "Unu"); state.activeId = "wkA"; const P = id => state.projects.find(x => x.id === id), back = m => { const x = JSON.parse(localStorage.getItem(K)); x.at -= m * 60000; localStorage.setItem(K, JSON.stringify(x)); };
+      state.settings.labor = 0; state.settings.hourly = 40; persist(); setView("summary"); const c0 = JSON.stringify(projectCosts(proj()));
+      document.querySelector("#v-summary [data-wk-open]").click(); o.open = $("shHours").classList.contains("on"); o.rows = B.querySelectorAll("[data-wkgo]").length;
+      q('[data-wkgo="cut"]').click(); o.run = JSON.parse(localStorage.getItem(K)).s; o.noWork = !P("wkA").work; q('[data-wkgo="cut"]').click(); o.short = !P("wkA").work && !localStorage.getItem(K);
+      q('[data-wkgo="cut"]').click(); back(90); q('[data-wkgo="asm"]').click(); o.sw = [P("wkA").work.log.map(e => e.s + e.min).join(), JSON.parse(localStorage.getItem(K)).s];
+      back(30); setView("list"); const chip = document.querySelector("#v-list [data-wk-open]"); o.chip = chip.textContent; state.activeId = "wkB"; render(); chip.click(); q('[data-wkgo="edge"]').click();
+      o.other = [P("wkA").work.log.map(e => e.s + e.min).join(), !P("wkB").work, JSON.parse(localStorage.getItem(K)).p];
+      back(700); q('[data-wkgo="edge"]').click(); o.long = [!P("wkB").work, !localStorage.getItem(K), q('[data-wkd="form"]').open, $("wkS").value, !!q('[role="alert"]')];
+      $("wkAddBtn").click(); o.bad = !P("wkB").work; $("wkH").value = "2.5"; $("wkAddBtn").click(); o.man = P("wkB").work.log.map(e => e.s + e.min).join(); o.money = $("wkMoney").textContent;
+      const pl = (k, v) => { const i = q('[data-wkp="' + k + '"]'); i.value = v; i.dispatchEvent(new Event("change", { bubbles: true })); return w(30); };
+      await pl("edge", "2"); await pl("cut", "1.5"); o.over = q('[data-wkt="edge"]').textContent; q("#wkUse").click(); o.hours = P("wkB").hours;
+      o.fits = $("shHours").scrollWidth <= 361 && document.documentElement.scrollWidth <= 361; B.querySelectorAll("details").forEach(d => d.open = true); o.tap = Math.min(...[...B.querySelectorAll("button,summary,input,select")].map(b => b.offsetHeight));
+      q("[data-wkdel]").click(); o.del = !P("wkB").work.log.length; document.querySelector("#undoBar button").click(); await w(60); o.undo = P("wkB").work.log.length;
+      state.activeId = "wkA"; const c = projectCosts(proj()); o.cost = JSON.stringify(c) === c0;
+      const x = EBSanitize.project(JSON.parse(JSON.stringify({ ...P("wkA"), work: { ...P("wkA").work, x: 1, log: [...P("wkA").work.log, { id: "z", s: "<b>", min: 5, at: "2026-01-01" }] } }))).value.work; o.san = x.log.length === 2 && !("x" in x);
+      return o;
+    });
+    ok("D-304: cronometrul notează etapa, trece de la un proiect la altul, sub un minut nu scrie, uitat peste 10 ore întreabă; devizul nu se mișcă", r.open && r.rows === 7 && r.run === "cut" && r.noWork && r.short && r.sw.join("|") === "cut90|asm" && /Asamblare · 30 min/.test(r.chip) && r.other.join("|") === "cut90,asm30|true|wkB" && r.long.join() === "true,true,true,edge,true" && r.cost && r.san && !errs.length, JSON.stringify(r) + errs.join("|"));
+    ok("D-304: ore de mână, manopera față de deviz, estimarea pe etape trecută în deviz numai la buton, ștergere cu «Anulează»; încape pe 360 px", r.bad && r.man === "edge150" && /100,00 lucrat, € 80,00 în deviz\. Cu € 20,00 peste/.test(r.money) && /⚠ 2 h 30 min \/ 2 h/.test(r.over) && r.hours === 3.5 && r.del && r.undo === 1 && r.fits && r.tap >= 44, JSON.stringify(r));
+    if (process.env.SHOT) { await cp.evaluate(() => { document.querySelector("#undoBar") && document.querySelector("#undoBar").remove(); document.querySelectorAll("#wkBody details").forEach(d => d.open = false); wkOpen(); }); await cp.waitForTimeout(500); await cp.screenshot({ path: process.env.SHOT + "/h1.png" }); await cp.evaluate(() => { document.querySelectorAll("#wkBody details").forEach(d => { d.open = true; }); document.querySelector('[data-wkd="form"]').scrollIntoView(); }); await cp.waitForTimeout(300); await cp.screenshot({ path: process.env.SHOT + "/h2.png" }); await cp.evaluate(() => { closeSheets(); setView("list"); }); await cp.waitForTimeout(400); await cp.screenshot({ path: process.env.SHOT + "/h3.png" }); }
+    await cx.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();
