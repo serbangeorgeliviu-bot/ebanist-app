@@ -2,7 +2,7 @@
 const { test } = require("node:test"), assert = require("node:assert/strict"), fs = require("fs"), path = require("path");
 const R = path.join(__dirname, ".."), rd = f => fs.readFileSync(path.join(R, f), "utf8"), LANGS = ["en", "ro", "it", "fr", "de", "pl", "es"];
 const E = new Function(rd("app/ebanist-tools.js") + "\nreturn globalThis.EBTools;")(), CATS = ["start", ...E.ALL];
-const HOW = Object.fromEntries(CATS.map(c => [c, JSON.parse(rd(`site-src/howto/${c}.json`)).items])), CAP = Object.fromEntries(CATS.map(c => [c, require(path.join(R, "site-src/howto/cap", c + ".cjs"))]));
+const HOW = Object.fromEntries(CATS.map(c => [c, JSON.parse(rd(`site-src/howto/${c}.json`)).items])), CAP = Object.fromEntries(CATS.map(c => [c, Object.assign({}, ...fs.readdirSync(path.join(R, "site-src/howto/cap")).filter(f => f === c + ".cjs" || new RegExp("^" + c + "-\\w+\\.cjs$").test(f)).map(f => require(path.join(R, "site-src/howto/cap", f))))]));
 test("fiecare funcție din «Toate funcțiile» are exact un ghid, în categoria ei", () => {
   const seen = {}; for (const c of CATS) for (const x of HOW[c]) for (const e of x.els) { assert.ok(!seen[e], "de două ori: " + e); seen[e] = c; }
   for (const it of E.ITEMS) assert.equal(seen[it.el], it.cat, it.el); assert.equal(Object.keys(seen).length, E.ITEMS.length);
