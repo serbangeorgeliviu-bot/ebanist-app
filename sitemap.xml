@@ -280,6 +280,76 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://ebanist.com/es/help/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ebanist.com/help/"/>
   </url>
+  <url><loc>https://ebanist.com/features/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ebanist.com/features/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ebanist.com/ro/features/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ebanist.com/it/features/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ebanist.com/fr/features/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ebanist.com/de/features/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ebanist.com/pl/features/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ebanist.com/es/features/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ebanist.com/features/"/>
+  </url>
+  <url><loc>https://ebanist.com/ro/features/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ebanist.com/features/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ebanist.com/ro/features/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ebanist.com/it/features/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ebanist.com/fr/features/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ebanist.com/de/features/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ebanist.com/pl/features/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ebanist.com/es/features/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ebanist.com/features/"/>
+  </url>
+  <url><loc>https://ebanist.com/it/features/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ebanist.com/features/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ebanist.com/ro/features/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ebanist.com/it/features/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ebanist.com/fr/features/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ebanist.com/de/features/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ebanist.com/pl/features/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ebanist.com/es/features/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ebanist.com/features/"/>
+  </url>
+  <url><loc>https://ebanist.com/fr/features/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ebanist.com/features/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ebanist.com/ro/features/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ebanist.com/it/features/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ebanist.com/fr/features/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ebanist.com/de/features/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ebanist.com/pl/features/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ebanist.com/es/features/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ebanist.com/features/"/>
+  </url>
+  <url><loc>https://ebanist.com/de/features/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ebanist.com/features/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ebanist.com/ro/features/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ebanist.com/it/features/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ebanist.com/fr/features/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ebanist.com/de/features/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ebanist.com/pl/features/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ebanist.com/es/features/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ebanist.com/features/"/>
+  </url>
+  <url><loc>https://ebanist.com/pl/features/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ebanist.com/features/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ebanist.com/ro/features/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ebanist.com/it/features/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ebanist.com/fr/features/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ebanist.com/de/features/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ebanist.com/pl/features/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ebanist.com/es/features/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ebanist.com/features/"/>
+  </url>
+  <url><loc>https://ebanist.com/es/features/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ebanist.com/features/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ebanist.com/ro/features/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ebanist.com/it/features/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ebanist.com/fr/features/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ebanist.com/de/features/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ebanist.com/pl/features/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ebanist.com/es/features/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ebanist.com/features/"/>
+  </url>
   <url><loc>https://ebanist.com/howto/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ebanist.com/howto/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://ebanist.com/ro/howto/"/>

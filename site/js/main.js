@@ -19,6 +19,9 @@
      aplicație: acolo nu e un vizitator, e cineva care a apăsat pe app. */
   if (mm("(display-mode: standalone)") && !location.search) { location.replace(EB.app || "/app/"); return; }
 
+  /* D-316: secțiunile mutate de pe prima pagină; linkurile vechi (/#features…) duc la noul loc */
+  (function () { var h = location.hash.slice(1), b = EB.moved; if (!b || !h || doc.getElementById(h)) return; if (/^(features|output|problem|who|work)$/.test(h)) location.replace(b.feat + "#" + h); else if (h === "sheets") location.replace(b.cut); })();
+
   root.classList.remove("no-js"); root.classList.add("js");
 
   function webgl() {
@@ -32,7 +35,7 @@
   var top = $("#top");
   var lastY = 0;
   /* pe telefon rândul de linkuri se strânge la coborâre și revine la urcare (D-296) */
-  function onScrollHead() { var y = window.scrollY || 0; top.classList.toggle("solid", y > 30); if (Math.abs(y - lastY) > 6) { top.classList.toggle("down", y > lastY && y > 120); lastY = y; } }
+  function onScrollHead() { if (!top) return; var y = window.scrollY || 0; top.classList.toggle("solid", y > 30); if (Math.abs(y - lastY) > 6) { top.classList.toggle("down", y > lastY && y > 120); lastY = y; } }
   addEventListener("scroll", onScrollHead, { passive: true }); onScrollHead();
 
   /* ---------- titluri: dezvăluire pe linii, cu mască ----------
@@ -153,7 +156,7 @@
   })();
 
   /* ---------- cursorul de trasare, cu coordonate în mm ---------- */
-  if (DESKTOP && !REDUCE) {
+  if (DESKTOP && !REDUCE && $("#xhair")) {
     var xh = $("#xhair"), xt = $("#xhairTxt"), mmPx = 25.4 / 96, px = 0, py = 0, pend = false;
     addEventListener("pointermove", function (e) {
       if (e.pointerType !== "mouse") return; px = e.clientX; py = e.clientY; root.classList.add("xh");
@@ -191,7 +194,7 @@
   if (story && !mm("(max-width: 900px)")) {
     /* piesa centrală: secțiunea se „fixează" și scroll-ul o derulează */
     track = doc.createElement("div"); track.className = "story-track";
-    track.style.cssText = "position:relative;height:" + (REDUCE ? "auto" : "520vh");
+    track.style.cssText = "position:relative;height:" + (REDUCE ? "auto" : "320vh");
     pin.parentNode.insertBefore(track, pin); track.appendChild(pin);
     if (!REDUCE) { pin.style.position = "sticky"; pin.style.top = "0"; }
     $$("tbody tr", story).forEach(function (tr, i) { tr.style.setProperty("--i", i); });
@@ -244,7 +247,7 @@
   /* ---------- 3D + GSAP + Lenis, după prima randare (desktop) ---------- */
   var heroStarted = false;
   function startHero() {
-    if (heroStarted || !GL) return; heroStarted = true;
+    if (heroStarted || !GL || !heroStage) return; heroStarted = true;
     import("/site/js/scene3d.js?v=" + EB.ver).then(function (m) {
       m.createHero({ canvas: $("#heroCanvas"), dimsEl: $("#heroDims"), stageEl: heroStage });
       if (track) {
@@ -274,7 +277,7 @@
           ST.create({ trigger: track, start: "top top", end: "bottom bottom", scrub: .6, onUpdate: function (s) { storyProgress(s.progress); } });
         }
         /* hero: textul se retrage ușor la ieșire */
-        gsap.to(".hero-copy", { yPercent: -12, opacity: .2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+        if (heroStage) gsap.to(".hero-copy", { yPercent: -12, opacity: .2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
       }).catch(function () {});
   }
   function afterFirstPaint() {
@@ -284,24 +287,6 @@
     });
   }
   if (doc.readyState === "complete") afterFirstPaint(); else addEventListener("load", afterFirstPaint);
-})();
-
-/* Clipul de montaj din secțiunea TikTok: se încarcă și pornește numai când secțiunea apare pe ecran, fără sunet, în buclă;
-   cu „reduce motion" sau fără IntersectionObserver rămâne poza. */
-(function () {
-  var v = document.querySelector(".tt-vid");
-  if (!v || !("IntersectionObserver" in window)) return;
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var started = false;
-  new IntersectionObserver(function (es, o) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting || started) return;
-      started = true; o.disconnect();
-      v.src = v.getAttribute("data-src");
-      v.addEventListener("playing", function () { v.classList.add("on"); }, { once: true });
-      var p = v.play(); if (p && p.catch) p.catch(function () { v.removeAttribute("src"); v.load(); });
-    });
-  }, { rootMargin: "120px" }).observe(v);
 })();
 
 /* D-262: sursa ajunge până în aplicație. Cine vine pe site dintr-un clip (utm_source=tiktok etc.)

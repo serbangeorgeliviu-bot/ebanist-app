@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!-- GENERAT de site-src/build.mjs din site-src/features.html + site-src/i18n/{{@lang}}.json.
+     Nu edita aici: modificările se pierd la următorul build. -->
+<html lang="{{@lang}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eaeee4">
+<meta name="color-scheme" content="light">
+<title>{{feat.title}}</title>
+<meta name="description" content="{{feat.desc}}">
+<link rel="canonical" href="{{@url}}">
+{{@hreflang}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ebanist">
+<meta property="og:locale" content="{{_locale}}">
+<meta property="og:url" content="{{@url}}">
+<meta property="og:title" content="{{feat.title}}">
+<meta property="og:description" content="{{feat.desc}}">
+<meta property="og:image" content="{{@cfg.SITE_URL}}/site/og/{{@og}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/app/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/app/icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/app/icons/apple-touch-icon-180.png">
+<link rel="preload" href="/fonts/site-fraunces-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>{{@css}}</style>
+<script type="application/ld+json">{{@jsonld}}</script>
+<script data-goatcounter="{{@cfg.GOATCOUNTER}}" data-goatcounter-settings='{"allow_local":false}' async src="/site/js/count.js"></script>
+</head>
+<body class="case-page feat-page">
+{{@logo}}
+<a class="skip" href="#main">{{nav.skip}}</a>
+
+<header class="top solid">
+  <div class="wrap bar">
+    <a class="brand" href="{{@home}}" aria-label="{{blog.back}}">
+      <span class="badge" aria-hidden="true"><svg><use href="#ebLogo"/></svg></span>
+      <span>EBANIST</span>
+    </a>
+    <span class="sp"></span>
+    <nav class="langs" aria-label="{{nav.langLabel}}">{{@langlinks}}</nav>
+    {{@langpick}}
+    <a class="btn btn-laser btn-sm" href="{{@app}}" data-goatcounter-click="features-header">{{nav.cta}}</a>
+  </div>
+</header>
+
+<main id="main" class="feat">
+  <header class="wrap blog-hero"><p class="kicker mono">{{nav.features}}</p><h1 class="case-h1">{{feat.h}}</h1><p class="sub">{{feat.lead}}</p>
+    <div class="cta-row"><a class="btn btn-laser" href="{{@howIdx}}" data-goatcounter-click="features-howto">{{how.nav}} <span aria-hidden="true">→</span></a><a class="btn btn-line" href="{{@app}}" data-goatcounter-click="features-app">{{nav.cta}}</a></div></header>
+<section class="sec news-sec" id="news">
+  <div class="wrap">
+    <p class="kicker mono rv">{{news.kicker}}</p>
+    <h2 class="h2 split">{{news.h}}</h2>
+    <div class="cats">{{@cats}}
+    </div>
+  </div>
+</section>
+<section class="sec bento-sec" id="features">
+  <div class="wrap">
+    <p class="kicker mono rv">{{bento.kicker}}</p>
+    <h2 class="h2 split">{{bento.h}}</h2>
+    <div class="bento">
+      <article class="card c-types rv" tabindex="0">
+        <h3>{{bento.types.t}}</h3><p>{{bento.types.d}}</p>
+        <ol class="types mono">{{@types}}</ol>
+      </article>
+      <article class="card c-hw rv" tabindex="0">
+        <h3>{{bento.hw.t}}</h3><p>{{bento.hw.d}}</p>
+        <table class="hw mono">
+          <tr><td>Blum CLIP top BLUMOTION 110°</td><td><span class="code">71B3550</span></td><td>10</td></tr>
+          <tr><td>Blum TANDEM BLUMOTION</td><td><span class="code">560H····B</span></td><td>3</td></tr>
+          <tr><td>Häfele shelf support ø5</td><td><span class="code">282.24.720</span></td><td>8</td></tr>
+          <tr><td>Häfele AXILO 78</td><td><span class="code">637.79.xxx</span></td><td>4</td></tr>
+          <tr><td>Häfele Minifix 15</td><td><span class="code">262.26.033</span></td><td>12</td></tr>
+        </table>
+      </article>
+      <article class="card c-mat rv" tabindex="0">
+        <h3>{{bento.mat.t}}</h3><p>{{bento.mat.d}}</p>
+        <div class="swatches">{{@swatches}}</div>
+        <div class="panel3d" aria-hidden="true"><i></i></div>
+      </article>
+      <article class="card c-lbl rv" tabindex="0">
+        <div class="crop crop-lbl"><picture><source type="image/avif" srcset="/site/docs/{{@lang}}/etichete-0-720.avif"><img src="/site/docs/{{@lang}}/etichete-0-720.webp" width="720" height="1019" alt="" loading="lazy"></picture></div>
+        <h3>{{bento.lbl.t}}</h3><p>{{bento.lbl.d}}</p>
+      </article>
+      <article class="card c-draw rv" tabindex="0">
+        <div class="crop crop-draw"><picture><source type="image/avif" srcset="/site/docs/{{@lang}}/desen-0-720.avif"><img src="/site/docs/{{@lang}}/desen-0-720.webp" width="720" height="1019" alt="" loading="lazy"></picture>
+          <svg class="dimline" viewBox="0 0 200 20" aria-hidden="true"><path d="M4 10H196M4 4v12M196 4v12M4 10l6-3v6zM196 10l-6-3v6z"/><text x="100" y="7">1000</text></svg></div>
+        <h3>{{bento.draw.t}}</h3><p>{{bento.draw.d}}</p>
+      </article>
+      <article class="card c-room rv" tabindex="0">
+        <div class="room"><picture><source type="image/avif" srcset="/site/img/3d-closed-1200.avif"><img src="/site/img/3d-closed-1200.webp" width="1200" height="871" alt="" loading="lazy"></picture></div>
+        <h3>{{bento.room.t}}</h3><p>{{bento.room.d}}</p>
+      </article>
+      <article class="card c-lab rv" tabindex="0">
+        <h3>{{bento.lab.t}}</h3><p>{{bento.lab.d}}</p>
+<pre class="json mono" aria-label="JSON"><code>{"ebanist_lab": 1,
+ "pieces": [
+  {"modulo":"Armadio","elemento":"Fianco",
+   "lung":2200,"larg":600,"pz":2,
+   "bordo":"2L+2C","materiale":"Bianco"},
+  {"elemento":"Anta","lung":2114,
+   "larg":495,"pz":2,"bordo":"2L+2C",
+   "materiale":"Nogal Victoria"}, …
+ ]}</code></pre>
+      </article>
+      <article class="card c-off rv" tabindex="0">
+        <h3>{{bento.off.t}}</h3><p>{{bento.off.d}}</p>
+        <dl class="off mono"><div><dt>{{bento.off.l1}}</dt><dd>0 KB</dd></div><div><dt>{{bento.off.l2}}</dt><dd>—</dd></div><div><dt>{{bento.off.l3}}</dt><dd>.json</dd></div></dl>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="sec paper" id="output">
+  <div class="grid32 grid32-paper" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker mono rv">{{out.kicker}}</p>
+    <h2 class="h2 split">{{out.h}}</h2>
+    <p class="sub rv">{{out.sub}}</p>
+  </div>
+  <div class="pile" id="pile">{{@sheets}}</div>
+</section>
+<dialog class="lightbox" id="lightbox" aria-label="{{out.kicker}}">
+  <button type="button" class="lb-close" id="lbClose" aria-label="{{out.close}}">×</button>
+  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="{{out.prev}}">←</button>
+  <figure><img id="lbImg" src="" alt=""><figcaption class="mono" id="lbCap"></figcaption></figure>
+  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="{{out.next}}">→</button>
+</dialog>
+<section class="prob sec" id="problem">
+  <div class="wrap">
+    <p class="kicker mono rv">{{prob.kicker}}</p>
+    <h2 class="h2 split">{{prob.h}}</h2>
+    <ol class="prob-list">
+      <li class="prob-row"><span class="mono n">01</span><p class="prob-old"><span>{{prob.1}}</span><i class="laser-cut" aria-hidden="true"></i></p><p class="prob-new">{{prob.1s}}</p></li>
+      <li class="prob-row"><span class="mono n">02</span><p class="prob-old"><span>{{prob.2}}</span><i class="laser-cut" aria-hidden="true"></i></p><p class="prob-new">{{prob.2s}}</p></li>
+      <li class="prob-row"><span class="mono n">03</span><p class="prob-old"><span>{{prob.3}}</span><i class="laser-cut" aria-hidden="true"></i></p><p class="prob-new">{{prob.3s}}</p></li>
+    </ol>
+  </div>
+</section>
+<section class="sec who" id="who">
+  <div class="wrap">
+    <p class="kicker mono rv">{{who.kicker}}</p>
+    <h2 class="h2 split">{{who.h}}</h2>
+    <div class="who-grid">
+      <article class="who-card rv"><div class="ph"><picture><source type="image/avif" srcset="/site/img/work/niche-raw-900.avif"><img src="/site/img/work/niche-raw-900.webp" width="900" height="1125" alt="{{who.alt1}}" loading="lazy"></picture></div><span class="mono k">01 · {{who.1.k}}</span><h3>{{who.1.t}}</h3><p>{{who.1.d}}</p></article>
+      <article class="who-card rv"><div class="ph"><picture><source type="image/avif" srcset="/site/img/work/carcass-laser-900.avif"><img src="/site/img/work/carcass-laser-900.webp" width="900" height="1125" alt="{{who.alt2}}" loading="lazy"></picture></div><span class="mono k">02 · {{who.2.k}}</span><h3>{{who.2.t}}</h3><p>{{who.2.d}}</p></article>
+      <article class="who-card rv"><div class="ph"><picture><source type="image/avif" srcset="/site/img/work/wardrobe-finished-900.avif"><img src="/site/img/work/wardrobe-finished-900.webp" width="900" height="1125" alt="{{who.alt3}}" loading="lazy"></picture></div><span class="mono k">03 · {{who.3.k}}</span><h3>{{who.3.t}}</h3><p>{{who.3.d}}</p></article>
+    </div>
+  </div>
+</section>
+<section class="sec work" id="work">
+  <div class="wrap">
+    <p class="kicker mono rv">{{work.kicker}}</p>
+    <h2 class="h2 split">{{work.h}}</h2>
+    <p class="sub rv">{{work.d}}</p>
+    <div class="work-grid">
+      <figure class="w-a rv"><picture><source type="image/avif" srcset="/site/img/work/door-reveals-800.avif"><img src="/site/img/work/door-reveals-800.webp" width="800" height="1000" alt="{{work.alt1}}" loading="lazy"></picture><figcaption class="mono">{{work.c1}}</figcaption></figure>
+      <figure class="w-b rv"><picture><source type="image/avif" srcset="/site/img/work/grille-1000.avif"><img src="/site/img/work/grille-1000.webp" width="1000" height="750" alt="{{work.alt2}}" loading="lazy"></picture><figcaption class="mono">{{work.c2}}</figcaption></figure>
+      <figure class="w-c rv"><picture><source type="image/avif" srcset="/site/img/work/niche-lacquered-800.avif"><img src="/site/img/work/niche-lacquered-800.webp" width="800" height="1000" alt="{{work.alt3}}" loading="lazy"></picture><figcaption class="mono">{{work.c3}}</figcaption></figure>
+      <figure class="w-d rv"><picture><source type="image/avif" srcset="/site/img/work/plinth-vent-1000.avif"><img src="/site/img/work/plinth-vent-1000.webp" width="1000" height="750" alt="{{work.alt4}}" loading="lazy"></picture><figcaption class="mono">{{work.c4}}</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+<script>window.EB={{@runtime}};</script>
+<script src="/site/js/main.js?v={{@ver}}" defer></script>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="badge badge-lg" aria-hidden="true"><svg><use href="#ebLogo"/></svg></span>
+      <div>
+      <p class="foot-by">{{foot.by}}</p>
+      <p class="mono foot-legal">{{foot.legal}}</p>
+      </div>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="{{@howIdx}}">{{how.nav}}</a>
+      <a href="{{@helpIdx}}">{{help.nav}}</a>
+      <a href="{{@cutIdx}}">{{cut.nav}}</a>
+      <a href="{{@blogIdx}}">{{foot.blog}}</a>
+      <a href="/termeni.html">{{foot.terms}}</a>
+      <a href="/privacy.html">{{foot.privacy}}</a>
+      <a href="/rambursare.html">{{foot.refund}}</a>
+      <a href="mailto:{{@cfg.EMAIL}}">{{@cfg.EMAIL}}</a>
+      <a href="{{@cfg.TIKTOK_URL}}" rel="noopener" target="_blank">TikTok {{@cfg.TIKTOK_HANDLE}}</a>
+      <a href="{{@cfg.INSTAGRAM_URL}}" rel="noopener" target="_blank">Instagram {{@cfg.INSTAGRAM_HANDLE}}</a>
+      <a href="{{@cfg.FACEBOOK_URL}}" rel="noopener" target="_blank">Facebook</a>
+    </nav>
+    <nav class="langs langs-foot" aria-label="{{nav.langLabel}}">{{@langlinks}}</nav>
+  </div>
+</footer>
+</body>
+</html>

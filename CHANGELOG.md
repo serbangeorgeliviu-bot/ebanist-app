@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## Site — 27 decembrie 2026
+
+**Prima pagină scurtată la jumătate (D-316).** Rămân: proiectele, blogul, „Un corp. Cinci foi.”, ecranele, categoriile ca plăci mici spre ghiduri, cazul real, clipurile cu rețelele sociale, prețul (tabelul Gratuit/Pro pliat), întrebările. Funcțiile pe larg, documentele, „pentru cine” și lucrările sunt pe pagina nouă `/features/`, în 7 limbi. Linkurile vechi (`/#features`, `/#work`, `/#sheets`…) duc la locul nou.
+
 ## 5.221.0 — 27 decembrie 2026
 
 **«How to» (D-315).** Pe site, `/howto/` explică fiecare funcție din «Toate funcțiile», pe categorii, în 7 limbi, cu imagini și clipuri scoase din aplicație. În aplicație: «?» lângă fiecare funcție și linkul din Ajutor. Butonul «Încearcă în aplicație» de pe site deschide funcția prin `#fn=<buton>`.

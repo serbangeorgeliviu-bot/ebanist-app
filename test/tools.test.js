@@ -23,7 +23,12 @@ test("texte în 7 limbi, aceleași chei; modulul e în pagină și în SHELL", (
 });
 test("site: șase categorii pe prima pagină, filtru și tip pe fiecare articol din blog", () => {
   for (const l of ["", "ro/", "it/", "fr/", "de/", "pl/", "es/"]) {
-    assert.equal((rd(l + "index.html").match(/class="cat rv"/g) || []).length, 6, l);
+    const h = rd(l + "index.html"), f = rd(l + "features/index.html"), n = (s, r) => (s.match(r) || []).length;
+    assert.equal(n(h, /class="cat-t rv"/g), 6, l); assert.equal(n(f, /class="cat rv"/g), 6, l);
+    /* D-316: prima pagină scurtă; ce s-a mutat e pe «Funcții», o singură dată */
+    for (const id of ["features", "output", "problem", "who", "work"]) { assert.equal(n(h, new RegExp(`id="${id}"`, "g")), 0, l + id); assert.equal(n(f, new RegExp(`id="${id}"`, "g")), 1, l + id); }
+    for (const id of ["projects", "blog", "story", "news", "pricing", "faq"]) assert.equal(n(h, new RegExp(`id="${id}"`, "g")), 1, l + id);
+    assert.ok(h.includes(`href="/${l}features/"`) && h.includes(`href="/${l}howto/cut/"`), l); assert.ok(!/undefined|\{\{/.test(f.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "")), l);
     const b = rd(l + "blog/index.html"), a = (b.match(/class="blog-card[ "]/g) || []).length; assert.ok(a >= 6, l); assert.equal((b.match(/data-kind="(news|guide)"/g) || []).length, a, l); assert.ok(b.includes('data-f="guide"'));
   }
 });

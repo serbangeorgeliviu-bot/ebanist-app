@@ -865,6 +865,14 @@ html.xh input,html.xh textarea{cursor:text}
 .how-try{margin-top:22px}.howto .hp-fig video{display:block;width:100%;max-width:330px;height:auto;border-radius:20px;border:1px solid var(--line2);background:#06150f;box-shadow:0 18px 44px -20px rgba(14,59,42,.35)}.howto .hp-fig-wide video{max-width:100%;border-radius:14px}
 .how-more{display:flex;flex-wrap:wrap;gap:10px;padding-top:32px;padding-bottom:24px;border-top:1px solid var(--line)}.how-more a{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--cc) 30%,transparent);background:color-mix(in srgb,var(--cc) 8%,var(--paper));color:var(--cc);text-decoration:none;font-weight:600}.how-more .tl-ic{width:22px;height:22px;flex:none}
 @media (max-width:760px){.howto .hp-fig video{margin:0 auto}}
+.cat-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:clamp(24px,3vw,44px)}
+.cat-t{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:6px;align-items:center;padding:clamp(14px,1.6vw,22px);border-radius:var(--r);text-decoration:none;color:var(--txt2);background:color-mix(in srgb,var(--cc) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--cc) 26%,transparent);border-top:4px solid var(--cc)}
+.cat-t:hover{border-color:var(--cc)}.cat-t .tl-ic{width:26px;height:26px;color:var(--cc)}.cat-t b{font:400 clamp(1.15rem,1.7vw,1.5rem)/1.15 var(--serif);color:var(--cc)}.cat-t span{grid-column:1/-1;font-size:15px;line-height:1.4}
+.news-sec .cta-row,.vs-soc{margin-top:clamp(22px,2.4vw,34px)}
+.cmp-d{margin-top:22px;border:1px solid var(--line2);border-radius:var(--r);background:var(--paper)}.cmp-d summary{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;padding:12px 20px;cursor:pointer;font-weight:600;list-style:none}.cmp-d summary::-webkit-details-marker{display:none}.cmp-d summary::after{content:"+";font-size:22px;color:var(--gold-ink)}.cmp-d[open] summary::after{content:"–"}.cmp-d .cmp-wrap{margin-top:0}
+.feat .blog-hero{max-width:1100px}
+@media (max-width:760px){.cat-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cat-t span{font-size:14px}}
+@media (max-width:359px){.cat-tiles{grid-template-columns:1fr}}
 </style>
 <link rel="preload" as="image" href="/site/img/hero-carcass-900.avif" type="image/avif" media="(max-width:900px)" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ebanist","applicationCategory":"DesignApplication","operatingSystem":"Web, Android","url":"https://ebanist.com/es/","inLanguage":"es","installUrl":"https://play.google.com/store/apps/details?id=com.domusrenov.ebanist","description":"App de diseño de muebles: despiece, etiquetas, hoja de montaje y presupuesto desde el móvil. Funciona sin conexión. Gratis para 1 proyecto.","offers":[{"@type":"Offer","name":"Gratis","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro","price":"9","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"9","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","name":"Founders","price":"149","priceCurrency":"EUR"}],"publisher":{"@type":"Organization","name":"Domus Renov SRL","email":"info@ebanist.com","sameAs":["https://www.tiktok.com/@ebanist.app","https://www.instagram.com/ebanistapp/","https://www.facebook.com/profile.php?id=1338321806034355","https://play.google.com/store/apps/details?id=com.domusrenov.ebanist"]}}</script>
@@ -1134,7 +1142,7 @@ c66 -3 133 -12 160 -22z"/>
       <a href="#projects">Proyectos</a>
       <a href="/es/blog/" data-goatcounter-click="nav-blog">Blog</a>
       <a href="#story">Cómo funciona</a>
-      <a href="#features">Funciones</a>
+      <a href="/es/features/">Funciones</a>
       <a href="#pricing">Precios</a>
       <a href="/es/howto/">Cómo se hace</a>
       <a href="/es/help/">Ayuda</a>
@@ -1227,17 +1235,6 @@ c66 -3 133 -12 160 -22z"/>
   </div>
 </section>
 
-<section class="prob sec" id="problem">
-  <div class="wrap">
-    <p class="kicker mono rv">El problema</p>
-    <h2 class="h2 split">Tres cosas que le cuestan dinero a un taller cada semana.</h2>
-    <ol class="prob-list">
-      <li class="prob-row"><span class="mono n">01</span><p class="prob-old"><span>Despieces sumados a mano, de noche.</span><i class="laser-cut" aria-hidden="true"></i></p><p class="prob-new">Cada pieza calculada desde un solo modelo — medida acabada, a 0,1 mm.</p></li>
-      <li class="prob-row"><span class="mono n">02</span><p class="prob-old"><span>Un fondo equivocado descubierto en obra.</span><i class="laser-cut" aria-hidden="true"></i></p><p class="prob-new">El grosor sale del material. Si el cuerpo no cuadra, el PDF no se imprime.</p></li>
-      <li class="prob-row"><span class="mono n">03</span><p class="prob-old"><span>Días perdidos entre el plano y la fábrica.</span><i class="laser-cut" aria-hidden="true"></i></p><p class="prob-new">Despiece, etiquetas y hoja de montaje salen del mismo modelo, el mismo día.</p></li>
-    </ol>
-  </div>
-</section>
 
 <section class="story" id="story" aria-labelledby="storyH">
   <div class="wrap story-head">
@@ -1297,111 +1294,18 @@ c66 -3 133 -12 160 -22z"/>
   </div>
 </section>
 
-<section class="sec bento-sec" id="features">
-  <div class="wrap">
-    <p class="kicker mono rv">Funciones</p>
-    <h2 class="h2 split">Todo lo que el taller <em>escribía antes a mano.</em></h2>
-    <div class="bento">
-      <article class="card c-types rv" tabindex="0">
-        <h3>22 tipos de mueble</h3><p>Todos paramétricos. Cambia una medida y cada pieza la sigue.</p>
-        <ol class="types mono"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM12 2v20"/></svg><span>01</span>Armario</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h20v20H2zM12 2v20M2 12h10"/></svg><span>02</span>Vestidor</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM3 8l2-3h14l2 3"/></svg><span>03</span>Mueble bajo</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M3 15h18"/></svg><span>04</span>Mueble bajo con cajones</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v10H3z"/></svg><span>05</span>Mueble alto de pared</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1h10v22H7zM7 12h10"/></svg><span>06</span>Columna</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM4 8h16M4 14h16"/></svg><span>07</span>Librería</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M3 14h18"/></svg><span>08</span>Cajonera</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h12v18H2zM14 11h8v10h-8"/></svg><span>09</span>Mueble esquinero</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2zM12 4v16M2 20h20"/></svg><span>10</span>Corredera</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h20v8H2zM6 18v2M18 18v2"/></svg><span>11</span>Mueble de TV</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v10H3zM6 10V6a3 3 0 0 1 6 0"/></svg><span>12</span>Baño</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM8 6h8v12H8z"/></svg><span>13</span>Vitrina</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M4 8v12M20 8v12M4 13h7"/></svg><span>14</span>Escritorio</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h20M5 9v11M19 9v11"/></svg><span>15</span>Mesa</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20v6H2zM2 8h5v4"/></svg><span>16</span>Cama</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg><span>17</span>Redondo</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c5 0 9 3 9 7s-4 7-9 7-9-3-9-7 4-7 9-7z"/></svg><span>18</span>Ovalado</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z"/></svg><span>19</span>Redondeada</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20M8 2v20M12 2v20M16 2v20M20 2v20"/></svg><span>20</span>Lamas</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM6 6h5v12H6zM13 6h5v12h-5z"/></svg><span>21</span>Marcos</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c0-8 4-14 10-14 4 0 6 3 6 6 0 5-6 3-6 8z"/></svg><span>22</span>Contorno</li></ol>
-      </article>
-      <article class="card c-hw rv" tabindex="0">
-        <h3>Herrajes de los grandes fabricantes</h3><p>Números de artículo reales, editables. Contados una sola vez — el presupuesto y la hoja de montaje siempre coinciden.</p>
-        <table class="hw mono">
-          <tr><td>Blum CLIP top BLUMOTION 110°</td><td><span class="code">71B3550</span></td><td>10</td></tr>
-          <tr><td>Blum TANDEM BLUMOTION</td><td><span class="code">560H····B</span></td><td>3</td></tr>
-          <tr><td>Häfele shelf support ø5</td><td><span class="code">282.24.720</span></td><td>8</td></tr>
-          <tr><td>Häfele AXILO 78</td><td><span class="code">637.79.xxx</span></td><td>4</td></tr>
-          <tr><td>Häfele Minifix 15</td><td><span class="code">262.26.033</span></td><td>12</td></tr>
-        </table>
-      </article>
-      <article class="card c-mat rv" tabindex="0">
-        <h3>17 materiales + decorados Egger</h3><p>El grosor sale del material, nunca de un «18» escrito al azar.</p>
-        <div class="swatches"><span class="sw" style="--c:#A8B08A"><i></i><em class="mono">Avocado Green<br>19 mm</em></span><span class="sw" style="--c:#5C7A99"><i></i><em class="mono">Blue Avio<br>19 mm</em></span><span class="sw" style="--c:#F5F5F2"><i></i><em class="mono">Bianco<br>19 mm</em></span><span class="sw" style="--c:#3C4043"><i></i><em class="mono">Antracite / Storm Grey<br>19 mm</em></span><span class="sw" style="--c:#9A9A95"><i></i><em class="mono">Textil Grigio<br>19 mm</em></span><span class="sw" style="--c:#B6B4AE"><i></i><em class="mono">Cemento / Concrete Art Pearl Grey<br>19 mm</em></span><span class="sw wood" style="--c:#6E4B33"><i></i><em class="mono">Nogal Victoria<br>19 mm</em></span><span class="sw" style="--c:#F5F5F2"><i></i><em class="mono">Bianco (2)<br>18 mm</em></span><span class="sw" style="--c:#6B2431"><i></i><em class="mono">Bordeaux<br>19 mm</em></span><span class="sw wood" style="--c:#C4A87C"><i></i><em class="mono">Rovere Wood Lime Classic<br>19 mm</em></span><span class="sw" style="--c:#F2F1EC"><i></i><em class="mono">Blanc Grace<br>18 mm</em></span><span class="sw" style="--c:#A8A49C"><i></i><em class="mono">Tessuto<br>18 mm</em></span></div>
-        <div class="panel3d" aria-hidden="true"><i></i></div>
-      </article>
-      <article class="card c-lbl rv" tabindex="0">
-        <div class="crop crop-lbl"><picture><source type="image/avif" srcset="/site/docs/es/etichete-0-720.avif"><img src="/site/docs/es/etichete-0-720.webp" width="720" height="1019" alt="" loading="lazy"></picture></div>
-        <h3>Etiquetas A4, 24 por hoja</h3><p>Esquema de cantos y recortes en cada etiqueta.</p>
-      </article>
-      <article class="card c-draw rv" tabindex="0">
-        <div class="crop crop-draw"><picture><source type="image/avif" srcset="/site/docs/es/desen-0-720.avif"><img src="/site/docs/es/desen-0-720.webp" width="720" height="1019" alt="" loading="lazy"></picture>
-          <svg class="dimline" viewBox="0 0 200 20" aria-hidden="true"><path d="M4 10H196M4 4v12M196 4v12M4 10l6-3v6zM196 10l-6-3v6z"/><text x="100" y="7">1000</text></svg></div>
-        <h3>Plano 2D acotado</h3><p>Vistas frontal y lateral con las medidas del modelo.</p>
-      </article>
-      <article class="card c-room rv" tabindex="0">
-        <div class="room"><picture><source type="image/avif" srcset="/site/img/3d-closed-1200.avif"><img src="/site/img/3d-closed-1200.webp" width="1200" height="871" alt="" loading="lazy"></picture></div>
-        <h3>«En tu habitación»</h3><p>Render 3D con veta de madera real, giro en tres ejes, exportación JPG para WhatsApp.</p>
-      </article>
-      <article class="card c-lab rv" tabindex="0">
-        <h3>Paquete de fábrica</h3><p>JSON sin precios para el centro de corte, más importación y exportación CSV.</p>
-<pre class="json mono" aria-label="JSON"><code>{"ebanist_lab": 1,
- "pieces": [
-  {"modulo":"Armadio","elemento":"Fianco",
-   "lung":2200,"larg":600,"pz":2,
-   "bordo":"2L+2C","materiale":"Bianco"},
-  {"elemento":"Anta","lung":2114,
-   "larg":495,"pz":2,"bordo":"2L+2C",
-   "materiale":"Nogal Victoria"}, …
- ]}</code></pre>
-      </article>
-      <article class="card c-off rv" tabindex="0">
-        <h3>Sin conexión, local, tuyo</h3><p>Los proyectos se quedan en tu dispositivo. Copia completa en un solo archivo, cuando quieras.</p>
-        <dl class="off mono"><div><dt>red</dt><dd>0 KB</dd></div><div><dt>cuenta</dt><dd>—</dd></div><div><dt>copia</dt><dd>.json</dd></div></dl>
-      </article>
-    </div>
-  </div>
-</section>
 
 <section class="sec news-sec" id="news">
   <div class="wrap">
     <p class="kicker mono rv">Por categorías</p>
     <h2 class="h2 split">Sabes qué quieres hacer. <em>Encuentras enseguida dónde.</em></h2>
-    <div class="cats"><article class="cat rv" data-cat="measure"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16 16 3l5 5L8 21z"/><path d="m7 12 2 2M10 9l2 2M13 6l2 2"/></svg><span>Medir</span></h3><p class="cat-d">Paredes, alturas, obstáculos, habitación en 3D</p>
-        <details><summary>Modo Obra en el móvil</summary><p>Una sola entrada a pantalla completa con botones grandes, pensada para guantes y poca luz: replanteo, fotos, montaje unidad por unidad y un acta de entrega con defectos y firma en pantalla.</p></details></article>
-      <article class="cat rv" data-cat="design"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7.3 12 12l8.7-4.7M12 22V12"/></svg><span>Diseñar</span></h3><p class="cat-d">Proyectos, muebles, aspecto 3D</p>
-        <details><summary>Cocinas, LED, escritorios, camas, cuerpos redondos</summary><p>Nichos para electrodomésticos, LED en el presupuesto, bandeja de teclado, camas con canapé abatible, cuerpos redondos, ovalados y enlazados con abertura frontal.</p></details><details><summary>Proyectos compartidos, en cualquier dispositivo</summary><p>Lo que haces en el teléfono aparece en el PC. Invita a un colega como lector, comentarista o editor, con un código válido 7 días.</p></details></article>
-      <article class="cat rv" data-cat="hw"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><path d="M11 12h10M17 8v8"/><path d="M7 8h.01M7 16h.01"/></svg><span>Materiales y herrajes</span></h3><p class="cat-d">Catálogo, cajones, taladros, materiales</p>
-        <details><summary>Un solo selector de herrajes</summary><p>Más de mil artículos bajo una sola búsqueda, con lo que encaja en el mueble primero y el motivo del resto. Nada se aplica solo.</p></details><details><summary>109 decorados Egger</summary><p>Lisos, maderas, piedra, textil, metal y hormigón, con el código y el nombre oficiales, y tres proyectos demo listos para enseñar a clientes.</p></details><details><summary>3D que muestra los herrajes</summary><p>Bisagras, guías Blum, conectores Lamello y Festool dibujados con los datos del fabricante, veta real de la madera, modos de calidad para cualquier móvil.</p></details><details><summary>Puertas abatibles hacia arriba</summary><p>16 sistemas de Blum, Hettich y Häfele, con la variante de fuerza de la tabla del fabricante, avisos y una puerta que se abre hacia arriba en 3D.</p></details></article>
-      <article class="cat rv" data-cat="cut"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><span>Cortar</span></h3><p class="cat-d">Plan de corte, listas, etiquetas, proveedor</p>
-        <details><summary>QR en cada etiqueta</summary><p>Escaneas la etiqueta en el taller y se abre la ficha de la pieza con cotas y taladros. Pedidos y estados para el equipo.</p></details></article>
-      <article class="cat rv" data-cat="client"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.5l7 3 3 7z"/><path d="m10 13.5 4-4"/></svg><span>Mostrar al cliente</span></h3><p class="cat-d">Presentación, presupuesto, animación</p>
-        <details><summary>Modo Cliente: acabados y herrajes</summary><p>En la tableta el cliente elige acabados y, donde no cambia ninguna cota, bisagras, guías y tiradores. El precio sigue el cálculo del presupuesto.</p></details></article>
-      <article class="cat rv" data-cat="site"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-7h6v7"/></svg><span>Montaje y taller</span></h3><p class="cat-d">Planos, montaje, entrega, horas</p>
-        <details><summary>Ficha de montaje, paso a paso</summary><p>Fases, piezas numeradas, qué necesitas en cada paso, iconos para dos personas y fijación a la pared. Para cada tipo de mueble: mesas, camas, escritorios, cuerpos redondos.</p></details></article>
-    </div>
+    <div class="cat-tiles"><a class="cat-t rv" data-cat="measure" href="/es/howto/measure/" data-goatcounter-click="home-cat-measure"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16 16 3l5 5L8 21z"/><path d="m7 12 2 2M10 9l2 2M13 6l2 2"/></svg><b>Medir</b><span>Paredes, alturas, obstáculos, habitación en 3D</span></a><a class="cat-t rv" data-cat="design" href="/es/howto/design/" data-goatcounter-click="home-cat-design"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7.3 12 12l8.7-4.7M12 22V12"/></svg><b>Diseñar</b><span>Proyectos, muebles, aspecto 3D</span></a><a class="cat-t rv" data-cat="hw" href="/es/howto/hw/" data-goatcounter-click="home-cat-hw"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><path d="M11 12h10M17 8v8"/><path d="M7 8h.01M7 16h.01"/></svg><b>Materiales y herrajes</b><span>Catálogo, cajones, taladros, materiales</span></a><a class="cat-t rv" data-cat="cut" href="/es/howto/cut/" data-goatcounter-click="home-cat-cut"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><b>Cortar</b><span>Plan de corte, listas, etiquetas, proveedor</span></a><a class="cat-t rv" data-cat="client" href="/es/howto/client/" data-goatcounter-click="home-cat-client"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.5l7 3 3 7z"/><path d="m10 13.5 4-4"/></svg><b>Mostrar al cliente</b><span>Presentación, presupuesto, animación</span></a><a class="cat-t rv" data-cat="site" href="/es/howto/site/" data-goatcounter-click="home-cat-site"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-7h6v7"/></svg><b>Montaje y taller</b><span>Planos, montaje, entrega, horas</span></a></div>
+    <div class="cta-row rv"><a class="btn btn-laser" href="/es/howto/" data-goatcounter-click="home-howto">Cómo se hace <span aria-hidden="true">→</span></a><a class="btn btn-line" href="/es/features/" data-goatcounter-click="home-features">Funciones</a><a class="btn btn-line" href="/es/tools/cutting-optimizer/" data-goatcounter-click="home-cut">Optimizador de corte</a></div>
   </div>
 </section>
 
-<section class="sec paper" id="output">
-  <div class="grid32 grid32-paper" aria-hidden="true"></div>
-  <div class="wrap">
-    <p class="kicker mono rv">Resultado</p>
-    <h2 class="h2 split">Esto es lo que entregas <em>a la fábrica.</em></h2>
-    <p class="sub rv">Páginas reales impresas por la app para el armario W1000 — sin maquetas. Toca una hoja para leerla.</p>
-  </div>
-  <div class="pile" id="pile"><button type="button" class="sheet-doc" data-i="0" data-full="/site/docs/es/distinta-0-1500.webp" data-cap="Despiece" aria-label="Despiece"><picture><source type="image/avif" srcset="/site/docs/es/distinta-0-720.avif"><img src="/site/docs/es/distinta-0-720.webp" width="720" height="1019" alt="Despiece" loading="lazy"></picture><span class="mono tag">01 · Despiece</span></button><button type="button" class="sheet-doc" data-i="1" data-full="/site/docs/es/etichete-0-1500.webp" data-cap="Etiquetas 70 × 37" aria-label="Etiquetas 70 × 37"><picture><source type="image/avif" srcset="/site/docs/es/etichete-0-720.avif"><img src="/site/docs/es/etichete-0-720.webp" width="720" height="1019" alt="Etiquetas 70 × 37" loading="lazy"></picture><span class="mono tag">02 · Etiquetas 70 × 37</span></button><button type="button" class="sheet-doc" data-i="2" data-full="/site/docs/es/montaj-0-1500.webp" data-cap="Hoja de montaje · 1" aria-label="Hoja de montaje · 1"><picture><source type="image/avif" srcset="/site/docs/es/montaj-0-720.avif"><img src="/site/docs/es/montaj-0-720.webp" width="720" height="1019" alt="Hoja de montaje · 1" loading="lazy"></picture><span class="mono tag">03 · Hoja de montaje · 1</span></button><button type="button" class="sheet-doc" data-i="3" data-full="/site/docs/es/montaj-1-1500.webp" data-cap="Hoja de montaje · 2" aria-label="Hoja de montaje · 2"><picture><source type="image/avif" srcset="/site/docs/es/montaj-1-720.avif"><img src="/site/docs/es/montaj-1-720.webp" width="720" height="1019" alt="Hoja de montaje · 2" loading="lazy"></picture><span class="mono tag">04 · Hoja de montaje · 2</span></button><button type="button" class="sheet-doc" data-i="4" data-full="/site/docs/es/desen-0-1500.webp" data-cap="Plano técnico" aria-label="Plano técnico"><picture><source type="image/avif" srcset="/site/docs/es/desen-0-720.avif"><img src="/site/docs/es/desen-0-720.webp" width="720" height="1019" alt="Plano técnico" loading="lazy"></picture><span class="mono tag">05 · Plano técnico</span></button><button type="button" class="sheet-doc" data-i="5" data-full="/site/docs/es/oferta-0-1500.webp" data-cap="Presupuesto" aria-label="Presupuesto"><picture><source type="image/avif" srcset="/site/docs/es/oferta-0-720.avif"><img src="/site/docs/es/oferta-0-720.webp" width="720" height="1019" alt="Presupuesto" loading="lazy"></picture><span class="mono tag">06 · Presupuesto</span></button></div>
-</section>
 
-<dialog class="lightbox" id="lightbox" aria-label="Resultado">
-  <button type="button" class="lb-close" id="lbClose" aria-label="Cerrar">×</button>
-  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Hoja anterior">←</button>
-  <figure><img id="lbImg" src="" alt=""><figcaption class="mono" id="lbCap"></figcaption></figure>
-  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Hoja siguiente">→</button>
-</dialog>
 
-<section class="sec who" id="who">
-  <div class="wrap">
-    <p class="kicker mono rv">Para quién es</p>
-    <h2 class="h2 split">Nacida en un taller, <em>para talleres.</em></h2>
-    <div class="who-grid">
-      <article class="who-card rv"><div class="ph"><picture><source type="image/avif" srcset="/site/img/work/niche-raw-900.avif"><img src="/site/img/work/niche-raw-900.webp" width="900" height="1125" alt="Hueco empotrado en MDF crudo con marco de pino, antes de pintar" loading="lazy"></picture></div><span class="mono k">01 · Carpintero autónomo</span><h3>Tus tardes de vuelta.</h3><p>Mides por la tarde y mandas el despiece al proveedor de tableros el mismo día.</p></article>
-      <article class="who-card rv"><div class="ph"><picture><source type="image/avif" srcset="/site/img/work/carcass-laser-900.avif"><img src="/site/img/work/carcass-laser-900.webp" width="900" height="1125" alt="Cuerpo de armario en instalación, alineado con nivel láser" loading="lazy"></picture></div><span class="mono k">02 · Taller pequeño</span><h3>Una hoja, sin preguntas.</h3><p>Etiquetas en cada pieza y una hoja de montaje que el montador puede seguir sin llamarte.</p></article>
-      <article class="who-card rv"><div class="ph"><picture><source type="image/avif" srcset="/site/img/work/wardrobe-finished-900.avif"><img src="/site/img/work/wardrobe-finished-900.webp" width="900" height="1125" alt="Armario empotrado terminado con dos puertas lacadas y una rejilla de latón" loading="lazy"></picture></div><span class="mono k">03 · Montador · reformista</span><h3>El cliente decide en el momento.</h3><p>Enseña el mueble en 3D en la tableta, cambia el acabado y consigue la firma antes de irte.</p></article>
-    </div>
-  </div>
-</section>
 
 <section class="sec case-teaser" id="case">
   <div class="wrap ct-in">
@@ -1416,19 +1320,6 @@ c66 -3 133 -12 160 -22z"/>
   </div>
 </section>
 
-<section class="sec work" id="work">
-  <div class="wrap">
-    <p class="kicker mono rv">De nuestro taller</p>
-    <h2 class="h2 split">Muebles que construimos — <em>del MDF a la última capa.</em></h2>
-    <p class="sub rv">Armarios empotrados y nichos de Domus Renov, el taller detrás de Ebanist. Cada regla de la app fue primero un error que evitar aquí.</p>
-    <div class="work-grid">
-      <figure class="w-a rv"><picture><source type="image/avif" srcset="/site/img/work/door-reveals-800.avif"><img src="/site/img/work/door-reveals-800.webp" width="800" height="1000" alt="Primer plano de puertas de MDF con juntas uniformes de 3 mm" loading="lazy"></picture><figcaption class="mono">Puertas · juntas de 3 mm</figcaption></figure>
-      <figure class="w-b rv"><picture><source type="image/avif" srcset="/site/img/work/grille-1000.avif"><img src="/site/img/work/grille-1000.webp" width="1000" height="750" alt="Rejilla de ventilación de latón integrada en la cornisa del armario" loading="lazy"></picture><figcaption class="mono">Rejilla de latón en la cornisa</figcaption></figure>
-      <figure class="w-c rv"><picture><source type="image/avif" srcset="/site/img/work/niche-lacquered-800.avif"><img src="/site/img/work/niche-lacquered-800.webp" width="800" height="1000" alt="Nicho empotrado lacado con cuatro baldas" loading="lazy"></picture><figcaption class="mono">Nicho · lacado</figcaption></figure>
-      <figure class="w-d rv"><picture><source type="image/avif" srcset="/site/img/work/plinth-vent-1000.avif"><img src="/site/img/work/plinth-vent-1000.webp" width="1000" height="750" alt="Zócalo pintado con una rejilla de latón perforada bajo las puertas" loading="lazy"></picture><figcaption class="mono">Zócalo con ventilación</figcaption></figure>
-    </div>
-  </div>
-</section>
 
 <section class="sec vstrip-sec" id="video">
   <div class="wrap">
@@ -1439,51 +1330,15 @@ c66 -3 133 -12 160 -22z"/>
       <figure class="rv"><video controls playsinline preload="none" poster="/site/video/poster-montaj.webp" aria-label="Hoja de montaje paso a paso"><source src="/site/video/ebanist-montaj.mp4" type="video/mp4"></video><figcaption class="mono">Hoja de montaje paso a paso</figcaption></figure>
       <figure class="rv"><video controls playsinline preload="none" poster="/site/video/poster-cucina.webp" aria-label="Una cocina, del diseño a la lista de corte (en italiano)"><source src="/site/video/ebanist-cucina-it.mp4" type="video/mp4"></video><figcaption class="mono">Una cocina, del diseño a la lista de corte (en italiano)</figcaption></figure>
     </div>
-  </div>
-</section>
-
-<section class="sec tt-sec" id="tiktok">
-  <div class="wrap tt-in">
-    <div>
-      <p class="kicker mono rv">Síguenos en TikTok, Instagram y Facebook</p>
-      <h2 class="h2 split">Mira Ebanist <em>en acción</em> en 30 segundos.</h2>
-      <p class="sub rv">Vídeos cortos de la obra y del taller: un mueble diseñado en el móvil, el despiece, las etiquetas, el 3D. Clips nuevos cada semana.</p>
-      <div class="cta-row rv">
+    <div class="cta-row rv vs-soc">
         <a class="btn btn-tt" href="https://www.tiktok.com/@ebanist.app" rel="noopener" target="_blank" data-goatcounter-click="tiktok-section"><svg class="tt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>Ver en TikTok · @ebanist.app</a>
         <a class="btn btn-ig" href="https://www.instagram.com/ebanistapp/" rel="noopener" target="_blank" data-goatcounter-click="instagram-section"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Instagram · @ebanistapp</a>
         <a class="btn btn-fb" href="https://www.facebook.com/profile.php?id=1338321806034355" rel="noopener" target="_blank" data-goatcounter-click="facebook-section"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.6 21v-7.6h2.6l.4-3.1h-3V8.4c0-.9.3-1.5 1.6-1.5h1.6V4.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3.1h2.7V21z"/></svg>Facebook</a>
       </div>
-    </div>
-    <a class="tt-phone rv" href="https://www.tiktok.com/@ebanist.app" rel="noopener" target="_blank" aria-label="Ver en TikTok" data-goatcounter-click="tiktok-phone">
-      <span class="scr"><picture><source type="image/avif" srcset="/site/screens/es/phone-build-780.avif"><img src="/site/screens/es/phone-build-780.webp" width="780" height="1688" alt="Ebanist en un móvil: el armario 3D en el generador" loading="lazy"></picture>
-        <video class="tt-vid" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="/site/video/ebanist-montaj.mp4"></video>
-        <span class="tt-ov"><span class="tt-play" aria-hidden="true">▶</span><span class="tt-meta"><b>@ebanist.app</b><span>De la medición al despiece — en un móvil, en obra.</span></span></span></span>
-    </a>
   </div>
 </section>
 
-<section class="sec sheets-sec" id="sheets" data-res="{n} tableros de {b}" data-res1="1 tablero de {b}" data-use="{u} % aprovechado · {w} % de sobrante" data-pcs="{p} piezas en {n} {bw}" data-err="Una pieza es más grande que el tablero, revisa las medidas." data-empty="Añade al menos una pieza." data-board1="tablero" data-boards="tableros" data-lbl="Tablero {i}" data-rm="Quitar">
-  <div class="wrap sheets-in">
-    <div class="sh-intro">
-      <p class="kicker mono rv">Herramienta gratuita</p>
-      <h2 class="h2 split">¿Cuántos tableros <em>necesitas?</em></h2>
-      <p class="sub rv">Escribe las medidas finales de tus piezas. Ebanist usa el mismo optimizador de corte que la app y te dice cuántos tableros comprar y cuánto sobra.</p>
-      <form class="sh-form rv" id="shForm" autocomplete="off" onsubmit="return false">
-        <div class="sh-row sh-head mono" aria-hidden="true"><span>Largo mm</span><span>Ancho mm</span><span>Cant.</span><span></span></div>
-        <div id="shRows"></div>
-        <button class="btn btn-line sh-add" type="button" id="shAdd">+ Añadir una pieza</button>
-        <label class="sh-board mono"><span>Tamaño del tablero</span>
-          <select id="shBoard"><option value="2800x2070">2800 × 2070</option><option value="2750x1830">2750 × 1830</option><option value="2440x1220">2440 × 1220</option></select></label>
-      </form>
-    </div>
-    <div class="sh-out rv" id="shOut" aria-live="polite">
-      <div class="sh-res" id="shRes"></div>
-      <div class="sh-svgs" id="shSvgs"></div>
-      <p class="sh-note">Medidas finales, sierra de 4 mm, veta ignorada. En la app también tienes cantos, compensación de la medida de corte, etiquetas y el plan de corte completo.</p>
-      <a class="btn btn-laser" href="/app/?lang=es&utm_source=site&utm_medium=web&utm_campaign=site-es" data-goatcounter-click="sheets-cta">Hazlo para tu proyecto real en Ebanist</a>
-    </div>
-  </div>
-</section>
+
 
 <section class="sec pricing" id="pricing">
   <div class="wrap">
@@ -1514,12 +1369,14 @@ c66 -3 133 -12 160 -22z"/>
       </article>
     </div>
     <p class="plans-note">Los tres planes desbloquean exactamente las mismas funciones.</p>
+    <details class="cmp-d"><summary>Compara Gratis y Pro, línea por línea</summary>
     <div class="cmp-wrap rv">
       <table class="cmp">
         <thead><tr><th>Qué obtienes</th><th>Gratis</th><th>Pro</th></tr></thead>
         <tbody><tr><th scope="row">Proyectos</th><td class="v">1</td><td class="v">Ilimitados</td></tr><tr><th scope="row">Todos los tipos de mueble, 3D con piezas y taladros</th><td class="y" aria-label="✓">✓</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Medición en obra, plano de la habitación con comprobación de colisiones</th><td class="y" aria-label="✓">✓</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Despiece, plan de corte y presupuesto, en pantalla</th><td class="y" aria-label="✓">✓</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Vista previa «En tu habitación» y ficha de la pieza, en pantalla</th><td class="y" aria-label="✓">✓</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">PDF y CSV del despiece para el centro de corte</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Etiquetas de piezas (A4, 24 por hoja, con esquema de cantos)</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Hoja de montaje ilustrada y plano técnico 2D</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Lista de pedido: tableros, canto, herrajes</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Paquete para el centro de corte</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Presupuesto PDF para el cliente y modo Cliente</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Exportación JPG y AR desde «En tu habitación»</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Animación de montaje, grabada como vídeo</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Plantillas de taladrado STL para impresora 3D</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">El logo de tu empresa en los documentos</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr></tbody>
       </table>
     </div>
+    </details>
     <p class="vat">El pago lo gestiona Stripe, el vendedor registrado; IVA incluido. Las suscripciones se cancelan cuando quieras, Founders se paga una vez; tus proyectos siguen siendo tuyos.</p>
   </div>
 </section>
@@ -1581,9 +1438,8 @@ c66 -3 133 -12 160 -22z"/>
 <div class="xhair" id="xhair" aria-hidden="true"><i class="xh-h"></i><i class="xh-v"></i><span class="mono" id="xhairTxt"></span></div>
 
 <script src="/app/config/billing.js"></script>
-<script>window.EB={"lang":"es","langs":["en","ro","it","fr","de","pl","es"],"home":{"en":"/","ro":"/ro/","it":"/it/","fr":"/fr/","de":"/de/","pl":"/pl/","es":"/es/"},"langNames":{"en":"English","ro":"română","it":"italiano","fr":"français","de":"Deutsch","pl":"Polski","es":"Español"},"suggest":{"en":{"text":"This page is also in {lang}.","go":"Switch"},"ro":{"text":"Pagina e disponibilă și în {lang}.","go":"Schimbă"},"it":{"text":"Questa pagina è disponibile anche in {lang}.","go":"Cambia"},"fr":{"text":"Cette page existe aussi en {lang}.","go":"Changer"},"de":{"text":"Diese Seite gibt es auch in dieser Sprache: {lang}.","go":"Wechseln"},"pl":{"text":"Ta strona jest dostępna także w języku: {lang}.","go":"Przełącz"},"es":{"text":"Esta página también está disponible en: {lang}.","go":"Cambiar"}},"yearly":"Anual — {y} · más de tres meses gratis","pieces":["LATERAL I","LATERAL D","DIVISOR","BALDA","BALDA","ZÓCALO","COSTADO CAJÓN","COSTADO CAJÓN","COSTADO CAJÓN"],"app":"/app/?lang=es&utm_source=site&utm_medium=web&utm_campaign=site-es","ver":"5.221.0.s7"};</script>
+<script>window.EB={"lang":"es","moved":{"feat":"/es/features/","cut":"/es/tools/cutting-optimizer/"},"langs":["en","ro","it","fr","de","pl","es"],"home":{"en":"/","ro":"/ro/","it":"/it/","fr":"/fr/","de":"/de/","pl":"/pl/","es":"/es/"},"langNames":{"en":"English","ro":"română","it":"italiano","fr":"français","de":"Deutsch","pl":"Polski","es":"Español"},"suggest":{"en":{"text":"This page is also in {lang}.","go":"Switch"},"ro":{"text":"Pagina e disponibilă și în {lang}.","go":"Schimbă"},"it":{"text":"Questa pagina è disponibile anche in {lang}.","go":"Cambia"},"fr":{"text":"Cette page existe aussi en {lang}.","go":"Changer"},"de":{"text":"Diese Seite gibt es auch in dieser Sprache: {lang}.","go":"Wechseln"},"pl":{"text":"Ta strona jest dostępna także w języku: {lang}.","go":"Przełącz"},"es":{"text":"Esta página también está disponible en: {lang}.","go":"Cambiar"}},"yearly":"Anual — {y} · más de tres meses gratis","pieces":["LATERAL I","LATERAL D","DIVISOR","BALDA","BALDA","ZÓCALO","COSTADO CAJÓN","COSTADO CAJÓN","COSTADO CAJÓN"],"app":"/app/?lang=es&utm_source=site&utm_medium=web&utm_campaign=site-es","ver":"5.221.0.s7"};</script>
 <script src="/site/js/main.js?v=5.221.0.s7" defer></script>
 <script src="/site/js/compare.js?v=5.221.0.s7" defer></script>
-<script src="/site/js/sheets.js?v=5.221.0.s7" defer></script>
 </body>
 </html>

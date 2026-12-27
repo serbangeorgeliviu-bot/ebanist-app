@@ -865,6 +865,14 @@ html.xh input,html.xh textarea{cursor:text}
 .how-try{margin-top:22px}.howto .hp-fig video{display:block;width:100%;max-width:330px;height:auto;border-radius:20px;border:1px solid var(--line2);background:#06150f;box-shadow:0 18px 44px -20px rgba(14,59,42,.35)}.howto .hp-fig-wide video{max-width:100%;border-radius:14px}
 .how-more{display:flex;flex-wrap:wrap;gap:10px;padding-top:32px;padding-bottom:24px;border-top:1px solid var(--line)}.how-more a{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--cc) 30%,transparent);background:color-mix(in srgb,var(--cc) 8%,var(--paper));color:var(--cc);text-decoration:none;font-weight:600}.how-more .tl-ic{width:22px;height:22px;flex:none}
 @media (max-width:760px){.howto .hp-fig video{margin:0 auto}}
+.cat-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:clamp(24px,3vw,44px)}
+.cat-t{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:6px;align-items:center;padding:clamp(14px,1.6vw,22px);border-radius:var(--r);text-decoration:none;color:var(--txt2);background:color-mix(in srgb,var(--cc) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--cc) 26%,transparent);border-top:4px solid var(--cc)}
+.cat-t:hover{border-color:var(--cc)}.cat-t .tl-ic{width:26px;height:26px;color:var(--cc)}.cat-t b{font:400 clamp(1.15rem,1.7vw,1.5rem)/1.15 var(--serif);color:var(--cc)}.cat-t span{grid-column:1/-1;font-size:15px;line-height:1.4}
+.news-sec .cta-row,.vs-soc{margin-top:clamp(22px,2.4vw,34px)}
+.cmp-d{margin-top:22px;border:1px solid var(--line2);border-radius:var(--r);background:var(--paper)}.cmp-d summary{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;padding:12px 20px;cursor:pointer;font-weight:600;list-style:none}.cmp-d summary::-webkit-details-marker{display:none}.cmp-d summary::after{content:"+";font-size:22px;color:var(--gold-ink)}.cmp-d[open] summary::after{content:"–"}.cmp-d .cmp-wrap{margin-top:0}
+.feat .blog-hero{max-width:1100px}
+@media (max-width:760px){.cat-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cat-t span{font-size:14px}}
+@media (max-width:359px){.cat-tiles{grid-template-columns:1fr}}
 </style>
 <link rel="preload" as="image" href="/site/img/hero-carcass-900.avif" type="image/avif" media="(max-width:900px)" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ebanist","applicationCategory":"DesignApplication","operatingSystem":"Web, Android","url":"https://ebanist.com/ro/","inLanguage":"ro","installUrl":"https://play.google.com/store/apps/details?id=com.domusrenov.ebanist","description":"Aplicație de proiectare mobilier: listă de debitare, etichete, fișă de montaj și ofertă de pe telefon. Merge offline. Gratuit pentru 1 proiect.","offers":[{"@type":"Offer","name":"Gratuit","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro","price":"9","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"9","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","name":"Founders","price":"149","priceCurrency":"EUR"}],"publisher":{"@type":"Organization","name":"Domus Renov SRL","email":"info@ebanist.com","sameAs":["https://www.tiktok.com/@ebanist.app","https://www.instagram.com/ebanistapp/","https://www.facebook.com/profile.php?id=1338321806034355","https://play.google.com/store/apps/details?id=com.domusrenov.ebanist"]}}</script>
@@ -1134,7 +1142,7 @@ c66 -3 133 -12 160 -22z"/>
       <a href="#projects">Proiecte</a>
       <a href="/ro/blog/" data-goatcounter-click="nav-blog">Blog</a>
       <a href="#story">Cum lucrează</a>
-      <a href="#features">Funcții</a>
+      <a href="/ro/features/">Funcții</a>
       <a href="#pricing">Preț</a>
       <a href="/ro/howto/">Cum se face</a>
       <a href="/ro/help/">Ajutor</a>
@@ -1227,17 +1235,6 @@ c66 -3 133 -12 160 -22z"/>
   </div>
 </section>
 
-<section class="prob sec" id="problem">
-  <div class="wrap">
-    <p class="kicker mono rv">Problema</p>
-    <h2 class="h2 split">Trei lucruri care costă un atelier în fiecare săptămână.</h2>
-    <ol class="prob-list">
-      <li class="prob-row"><span class="mono n">01</span><p class="prob-old"><span>Liste de debitare adunate de mână, seara.</span><i class="laser-cut" aria-hidden="true"></i></p><p class="prob-new">Fiecare piesă calculată dintr-un singur model — cota finită, la 0,1 mm.</p></li>
-      <li class="prob-row"><span class="mono n">02</span><p class="prob-old"><span>O adâncime greșită, descoperită în șantier.</span><i class="laser-cut" aria-hidden="true"></i></p><p class="prob-new">Grosimea vine din material. Dacă corpul nu se închide, PDF-ul nu iese.</p></li>
-      <li class="prob-row"><span class="mono n">03</span><p class="prob-old"><span>Zile pierdute între desen și fabrică.</span><i class="laser-cut" aria-hidden="true"></i></p><p class="prob-new">Lista de debitare, etichetele și fișa de montaj ies din același model, în aceeași zi.</p></li>
-    </ol>
-  </div>
-</section>
 
 <section class="story" id="story" aria-labelledby="storyH">
   <div class="wrap story-head">
@@ -1297,111 +1294,18 @@ c66 -3 133 -12 160 -22z"/>
   </div>
 </section>
 
-<section class="sec bento-sec" id="features">
-  <div class="wrap">
-    <p class="kicker mono rv">Funcții</p>
-    <h2 class="h2 split">Tot ce atelierul <em>scria de mână.</em></h2>
-    <div class="bento">
-      <article class="card c-types rv" tabindex="0">
-        <h3>22 tipologii de mobilier</h3><p>Toate parametrice. Schimbi o cotă, toate piesele urmează.</p>
-        <ol class="types mono"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM12 2v20"/></svg><span>01</span>Dulap</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h20v20H2zM12 2v20M2 12h10"/></svg><span>02</span>Dressing</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM3 8l2-3h14l2 3"/></svg><span>03</span>Corp bază</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M3 15h18"/></svg><span>04</span>Corp bază cu sertare</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v10H3z"/></svg><span>05</span>Suspendat</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1h10v22H7zM7 12h10"/></svg><span>06</span>Coloană</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM4 8h16M4 14h16"/></svg><span>07</span>Bibliotecă</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M3 14h18"/></svg><span>08</span>Comodă sertare</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h12v18H2zM14 11h8v10h-8"/></svg><span>09</span>Colțar</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2zM12 4v16M2 20h20"/></svg><span>10</span>Uși glisante</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h20v8H2zM6 18v2M18 18v2"/></svg><span>11</span>Comodă TV</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v10H3zM6 10V6a3 3 0 0 1 6 0"/></svg><span>12</span>Baie</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM8 6h8v12H8z"/></svg><span>13</span>Vitrină</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M4 8v12M20 8v12M4 13h7"/></svg><span>14</span>Birou</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h20M5 9v11M19 9v11"/></svg><span>15</span>Masă</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20v6H2zM2 8h5v4"/></svg><span>16</span>Pat</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg><span>17</span>Rotund</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c5 0 9 3 9 7s-4 7-9 7-9-3-9-7 4-7 9-7z"/></svg><span>18</span>Oval</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z"/></svg><span>19</span>Colțuri rotunjite</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20M8 2v20M12 2v20M16 2v20M20 2v20"/></svg><span>20</span>Lambriu</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM6 6h5v12H6zM13 6h5v12h-5z"/></svg><span>21</span>Boiserie rame</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c0-8 4-14 10-14 4 0 6 3 6 6 0 5-6 3-6 8z"/></svg><span>22</span>Contur</li></ol>
-      </article>
-      <article class="card c-hw rv" tabindex="0">
-        <h3>Feronerie de la marii producători</h3><p>Coduri reale, editabile. Numărate o singură dată — devizul și fișa de montaj sunt mereu identice.</p>
-        <table class="hw mono">
-          <tr><td>Blum CLIP top BLUMOTION 110°</td><td><span class="code">71B3550</span></td><td>10</td></tr>
-          <tr><td>Blum TANDEM BLUMOTION</td><td><span class="code">560H····B</span></td><td>3</td></tr>
-          <tr><td>Häfele shelf support ø5</td><td><span class="code">282.24.720</span></td><td>8</td></tr>
-          <tr><td>Häfele AXILO 78</td><td><span class="code">637.79.xxx</span></td><td>4</td></tr>
-          <tr><td>Häfele Minifix 15</td><td><span class="code">262.26.033</span></td><td>12</td></tr>
-        </table>
-      </article>
-      <article class="card c-mat rv" tabindex="0">
-        <h3>17 materiale + decoruri Egger</h3><p>Grosimea vine din material, niciodată dintr-un „18” scris la întâmplare.</p>
-        <div class="swatches"><span class="sw" style="--c:#A8B08A"><i></i><em class="mono">Avocado Green<br>19 mm</em></span><span class="sw" style="--c:#5C7A99"><i></i><em class="mono">Blue Avio<br>19 mm</em></span><span class="sw" style="--c:#F5F5F2"><i></i><em class="mono">Bianco<br>19 mm</em></span><span class="sw" style="--c:#3C4043"><i></i><em class="mono">Antracite / Storm Grey<br>19 mm</em></span><span class="sw" style="--c:#9A9A95"><i></i><em class="mono">Textil Grigio<br>19 mm</em></span><span class="sw" style="--c:#B6B4AE"><i></i><em class="mono">Cemento / Concrete Art Pearl Grey<br>19 mm</em></span><span class="sw wood" style="--c:#6E4B33"><i></i><em class="mono">Nogal Victoria<br>19 mm</em></span><span class="sw" style="--c:#F5F5F2"><i></i><em class="mono">Bianco (2)<br>18 mm</em></span><span class="sw" style="--c:#6B2431"><i></i><em class="mono">Bordeaux<br>19 mm</em></span><span class="sw wood" style="--c:#C4A87C"><i></i><em class="mono">Rovere Wood Lime Classic<br>19 mm</em></span><span class="sw" style="--c:#F2F1EC"><i></i><em class="mono">Blanc Grace<br>18 mm</em></span><span class="sw" style="--c:#A8A49C"><i></i><em class="mono">Tessuto<br>18 mm</em></span></div>
-        <div class="panel3d" aria-hidden="true"><i></i></div>
-      </article>
-      <article class="card c-lbl rv" tabindex="0">
-        <div class="crop crop-lbl"><picture><source type="image/avif" srcset="/site/docs/ro/etichete-0-720.avif"><img src="/site/docs/ro/etichete-0-720.webp" width="720" height="1019" alt="" loading="lazy"></picture></div>
-        <h3>Etichete A4, 24 pe foaie</h3><p>Schema de cant și decupajele pe fiecare etichetă.</p>
-      </article>
-      <article class="card c-draw rv" tabindex="0">
-        <div class="crop crop-draw"><picture><source type="image/avif" srcset="/site/docs/ro/desen-0-720.avif"><img src="/site/docs/ro/desen-0-720.webp" width="720" height="1019" alt="" loading="lazy"></picture>
-          <svg class="dimline" viewBox="0 0 200 20" aria-hidden="true"><path d="M4 10H196M4 4v12M196 4v12M4 10l6-3v6zM196 10l-6-3v6z"/><text x="100" y="7">1000</text></svg></div>
-        <h3>Desen tehnic 2D cotat</h3><p>Vedere din față și din lateral, cu cotele din model.</p>
-      </article>
-      <article class="card c-room rv" tabindex="0">
-        <div class="room"><picture><source type="image/avif" srcset="/site/img/3d-closed-1200.avif"><img src="/site/img/3d-closed-1200.webp" width="1200" height="871" alt="" loading="lazy"></picture></div>
-        <h3>„În camera ta”</h3><p>Randare 3D cu fibra lemnului, rotire pe trei axe, export JPG pentru WhatsApp.</p>
-      </article>
-      <article class="card c-lab rv" tabindex="0">
-        <h3>Pachet pentru fabrică</h3><p>JSON fără prețuri pentru centrul de debitare, plus import și export CSV.</p>
-<pre class="json mono" aria-label="JSON"><code>{"ebanist_lab": 1,
- "pieces": [
-  {"modulo":"Armadio","elemento":"Fianco",
-   "lung":2200,"larg":600,"pz":2,
-   "bordo":"2L+2C","materiale":"Bianco"},
-  {"elemento":"Anta","lung":2114,
-   "larg":495,"pz":2,"bordo":"2L+2C",
-   "materiale":"Nogal Victoria"}, …
- ]}</code></pre>
-      </article>
-      <article class="card c-off rv" tabindex="0">
-        <h3>Offline, local, al tău</h3><p>Proiectele rămân pe dispozitivul tău. Backup complet într-un singur fișier, oricând.</p>
-        <dl class="off mono"><div><dt>rețea</dt><dd>0 KB</dd></div><div><dt>cont</dt><dd>—</dd></div><div><dt>backup</dt><dd>.json</dd></div></dl>
-      </article>
-    </div>
-  </div>
-</section>
 
 <section class="sec news-sec" id="news">
   <div class="wrap">
     <p class="kicker mono rv">Pe categorii</p>
     <h2 class="h2 split">Știi ce vrei să faci. <em>Găsești imediat unde.</em></h2>
-    <div class="cats"><article class="cat rv" data-cat="measure"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16 16 3l5 5L8 21z"/><path d="m7 12 2 2M10 9l2 2M13 6l2 2"/></svg><span>Măsoară</span></h3><p class="cat-d">Pereți, înălțimi, obstacole, camera în 3D</p>
-        <details><summary>Modul Șantier pe telefon</summary><p>O singură intrare pe tot ecranul, cu butoane mari, făcută pentru mănuși și lumină slabă: releveu, poze, montaj pe unitate și un proces-verbal de predare cu defecte și semnătură pe ecran.</p></details></article>
-      <article class="cat rv" data-cat="design"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7.3 12 12l8.7-4.7M12 22V12"/></svg><span>Proiectează</span></h3><p class="cat-d">Proiecte, corpuri, aspect 3D</p>
-        <details><summary>Bucătării, LED, birouri, paturi, corpuri rotunde</summary><p>Nișe pentru aparate, LED în deviz, raft pentru tastatură, paturi cu ladă ridicabilă, corpuri rotunde, ovale și racordate cu deschidere în față.</p></details><details><summary>Proiecte partajate, pe orice dispozitiv</summary><p>Ce faci pe telefon apare pe PC. Inviți un coleg ca spectator, comentator sau editor, cu un cod valabil 7 zile.</p></details></article>
-      <article class="cat rv" data-cat="hw"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><path d="M11 12h10M17 8v8"/><path d="M7 8h.01M7 16h.01"/></svg><span>Materiale și feronerie</span></h3><p class="cat-d">Catalog, sertare, găuri, materiale</p>
-        <details><summary>Un singur selector de feronerie</summary><p>Peste o mie de articole sub o singură căutare, cu ce se potrivește corpului în față și motivul pentru ce nu. Nimic nu se aplică singur.</p></details><details><summary>109 decoruri Egger</summary><p>Uni, lemn, piatră, textil, metal și beton, cu codul și numele oficiale, plus trei proiecte demo gata de arătat clienților.</p></details><details><summary>3D care arată feroneria</summary><p>Balamale, glisiere Blum, conectori Lamello și Festool desenați după datele producătorului, fibră reală a lemnului, moduri de calitate pentru orice telefon.</p></details><details><summary>Uși care se deschid în sus</summary><p>16 sisteme Blum, Hettich și Häfele, cu varianta de forță din tabelul producătorului, avertismente și o ușă care se deschide în sus în 3D.</p></details></article>
-      <article class="cat rv" data-cat="cut"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><span>Taie</span></h3><p class="cat-d">Plan de tăiere, liste, etichete, furnizor</p>
-        <details><summary>QR pe fiecare etichetă</summary><p>Scanezi eticheta în atelier și se deschide fișa piesei, cu cote și găuri. Comenzi și stări pentru echipă.</p></details></article>
-      <article class="cat rv" data-cat="client"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.5l7 3 3 7z"/><path d="m10 13.5 4-4"/></svg><span>Arată clientului</span></h3><p class="cat-d">Prezentare, ofertă, animație</p>
-        <details><summary>Modul Client: finisaje și feronerie</summary><p>Pe tabletă clientul alege finisajele și, unde nu se schimbă nicio cotă, balamalele, glisierele și mânerele. Prețul urmează calculul devizului.</p></details></article>
-      <article class="cat rv" data-cat="site"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-7h6v7"/></svg><span>Montaj și atelier</span></h3><p class="cat-d">Desene, montaj, recepție, ore lucrate</p>
-        <details><summary>Fișa de montaj, pas cu pas</summary><p>Faze, piese numerotate, ce-ți trebuie la fiecare pas, pictograme pentru doi oameni și fixare în perete. Pentru orice tip de corp: mese, paturi, birouri, corpuri rotunde.</p></details></article>
-    </div>
+    <div class="cat-tiles"><a class="cat-t rv" data-cat="measure" href="/ro/howto/measure/" data-goatcounter-click="home-cat-measure"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16 16 3l5 5L8 21z"/><path d="m7 12 2 2M10 9l2 2M13 6l2 2"/></svg><b>Măsoară</b><span>Pereți, înălțimi, obstacole, camera în 3D</span></a><a class="cat-t rv" data-cat="design" href="/ro/howto/design/" data-goatcounter-click="home-cat-design"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7.3 12 12l8.7-4.7M12 22V12"/></svg><b>Proiectează</b><span>Proiecte, corpuri, aspect 3D</span></a><a class="cat-t rv" data-cat="hw" href="/ro/howto/hw/" data-goatcounter-click="home-cat-hw"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><path d="M11 12h10M17 8v8"/><path d="M7 8h.01M7 16h.01"/></svg><b>Materiale și feronerie</b><span>Catalog, sertare, găuri, materiale</span></a><a class="cat-t rv" data-cat="cut" href="/ro/howto/cut/" data-goatcounter-click="home-cat-cut"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><b>Taie</b><span>Plan de tăiere, liste, etichete, furnizor</span></a><a class="cat-t rv" data-cat="client" href="/ro/howto/client/" data-goatcounter-click="home-cat-client"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.5l7 3 3 7z"/><path d="m10 13.5 4-4"/></svg><b>Arată clientului</b><span>Prezentare, ofertă, animație</span></a><a class="cat-t rv" data-cat="site" href="/ro/howto/site/" data-goatcounter-click="home-cat-site"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-7h6v7"/></svg><b>Montaj și atelier</b><span>Desene, montaj, recepție, ore lucrate</span></a></div>
+    <div class="cta-row rv"><a class="btn btn-laser" href="/ro/howto/" data-goatcounter-click="home-howto">Cum se face <span aria-hidden="true">→</span></a><a class="btn btn-line" href="/ro/features/" data-goatcounter-click="home-features">Funcții</a><a class="btn btn-line" href="/ro/tools/cutting-optimizer/" data-goatcounter-click="home-cut">Optimizare debitare</a></div>
   </div>
 </section>
 
-<section class="sec paper" id="output">
-  <div class="grid32 grid32-paper" aria-hidden="true"></div>
-  <div class="wrap">
-    <p class="kicker mono rv">Documente</p>
-    <h2 class="h2 split">Asta dai <em>fabricii.</em></h2>
-    <p class="sub rv">Pagini reale tipărite de aplicație pentru Dulapul W1000 — nu machete. Atinge o foaie ca s-o citești.</p>
-  </div>
-  <div class="pile" id="pile"><button type="button" class="sheet-doc" data-i="0" data-full="/site/docs/ro/distinta-0-1500.webp" data-cap="Lista de debitare" aria-label="Lista de debitare"><picture><source type="image/avif" srcset="/site/docs/ro/distinta-0-720.avif"><img src="/site/docs/ro/distinta-0-720.webp" width="720" height="1019" alt="Lista de debitare" loading="lazy"></picture><span class="mono tag">01 · Lista de debitare</span></button><button type="button" class="sheet-doc" data-i="1" data-full="/site/docs/ro/etichete-0-1500.webp" data-cap="Etichete 70 × 37" aria-label="Etichete 70 × 37"><picture><source type="image/avif" srcset="/site/docs/ro/etichete-0-720.avif"><img src="/site/docs/ro/etichete-0-720.webp" width="720" height="1019" alt="Etichete 70 × 37" loading="lazy"></picture><span class="mono tag">02 · Etichete 70 × 37</span></button><button type="button" class="sheet-doc" data-i="2" data-full="/site/docs/ro/montaj-0-1500.webp" data-cap="Fișa de montaj · 1" aria-label="Fișa de montaj · 1"><picture><source type="image/avif" srcset="/site/docs/ro/montaj-0-720.avif"><img src="/site/docs/ro/montaj-0-720.webp" width="720" height="1019" alt="Fișa de montaj · 1" loading="lazy"></picture><span class="mono tag">03 · Fișa de montaj · 1</span></button><button type="button" class="sheet-doc" data-i="3" data-full="/site/docs/ro/montaj-1-1500.webp" data-cap="Fișa de montaj · 2" aria-label="Fișa de montaj · 2"><picture><source type="image/avif" srcset="/site/docs/ro/montaj-1-720.avif"><img src="/site/docs/ro/montaj-1-720.webp" width="720" height="1019" alt="Fișa de montaj · 2" loading="lazy"></picture><span class="mono tag">04 · Fișa de montaj · 2</span></button><button type="button" class="sheet-doc" data-i="4" data-full="/site/docs/ro/desen-0-1500.webp" data-cap="Desen tehnic" aria-label="Desen tehnic"><picture><source type="image/avif" srcset="/site/docs/ro/desen-0-720.avif"><img src="/site/docs/ro/desen-0-720.webp" width="720" height="1019" alt="Desen tehnic" loading="lazy"></picture><span class="mono tag">05 · Desen tehnic</span></button><button type="button" class="sheet-doc" data-i="5" data-full="/site/docs/ro/oferta-0-1500.webp" data-cap="Ofertă" aria-label="Ofertă"><picture><source type="image/avif" srcset="/site/docs/ro/oferta-0-720.avif"><img src="/site/docs/ro/oferta-0-720.webp" width="720" height="1019" alt="Ofertă" loading="lazy"></picture><span class="mono tag">06 · Ofertă</span></button></div>
-</section>
 
-<dialog class="lightbox" id="lightbox" aria-label="Documente">
-  <button type="button" class="lb-close" id="lbClose" aria-label="Închide">×</button>
-  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Foaia anterioară">←</button>
-  <figure><img id="lbImg" src="" alt=""><figcaption class="mono" id="lbCap"></figcaption></figure>
-  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Foaia următoare">→</button>
-</dialog>
 
-<section class="sec who" id="who">
-  <div class="wrap">
-    <p class="kicker mono rv">Pentru cine</p>
-    <h2 class="h2 split">Făcută într-un atelier, <em>pentru ateliere.</em></h2>
-    <div class="who-grid">
-      <article class="who-card rv"><div class="ph"><picture><source type="image/avif" srcset="/site/img/work/niche-raw-900.avif"><img src="/site/img/work/niche-raw-900.webp" width="900" height="1125" alt="Nișă încastrată din MDF brut cu ramă de pin, înainte de vopsire" loading="lazy"></picture></div><span class="mono k">01 · Tâmplar independent</span><h3>Serile tale înapoi.</h3><p>Măsori după-amiază și trimiți lista de debitare la furnizorul de plăci în aceeași zi.</p></article>
-      <article class="who-card rv"><div class="ph"><picture><source type="image/avif" srcset="/site/img/work/carcass-laser-900.avif"><img src="/site/img/work/carcass-laser-900.webp" width="900" height="1125" alt="Corpul dulapului la montaj, aliniat cu nivela laser" loading="lazy"></picture></div><span class="mono k">02 · Atelier mic</span><h3>O foaie, fără întrebări.</h3><p>Etichete pe fiecare piesă și o fișă de montaj pe care montatorul o urmează fără să te sune.</p></article>
-      <article class="who-card rv"><div class="ph"><picture><source type="image/avif" srcset="/site/img/work/wardrobe-finished-900.avif"><img src="/site/img/work/wardrobe-finished-900.webp" width="900" height="1125" alt="Dulap încastrat finisat, cu două uși vopsite și grilă de aerisire aurie" loading="lazy"></picture></div><span class="mono k">03 · Montator · renovări</span><h3>Clientul decide pe loc.</h3><p>Arăți corpul în 3D pe tabletă, schimbi finisajul și pleci cu semnătura.</p></article>
-    </div>
-  </div>
-</section>
 
 <section class="sec case-teaser" id="case">
   <div class="wrap ct-in">
@@ -1416,19 +1320,6 @@ c66 -3 133 -12 160 -22z"/>
   </div>
 </section>
 
-<section class="sec work" id="work">
-  <div class="wrap">
-    <p class="kicker mono rv">Din atelierul nostru</p>
-    <h2 class="h2 split">Mobilier făcut de noi — <em>de la MDF la ultimul strat.</em></h2>
-    <p class="sub rv">Dulapuri și nișe încastrate de Domus Renov, atelierul din spatele Ebanist. Fiecare regulă din aplicație a fost întâi o greșeală de evitat aici.</p>
-    <div class="work-grid">
-      <figure class="w-a rv"><picture><source type="image/avif" srcset="/site/img/work/door-reveals-800.avif"><img src="/site/img/work/door-reveals-800.webp" width="800" height="1000" alt="Detaliu cu uși din MDF și rosturi egale de 3 mm" loading="lazy"></picture><figcaption class="mono">Uși · rosturi de 3 mm</figcaption></figure>
-      <figure class="w-b rv"><picture><source type="image/avif" srcset="/site/img/work/grille-1000.avif"><img src="/site/img/work/grille-1000.webp" width="1000" height="750" alt="Grilă de aerisire aurie montată în cornișa dulapului" loading="lazy"></picture><figcaption class="mono">Grilă aurie în cornișă</figcaption></figure>
-      <figure class="w-c rv"><picture><source type="image/avif" srcset="/site/img/work/niche-lacquered-800.avif"><img src="/site/img/work/niche-lacquered-800.webp" width="800" height="1000" alt="Nișă încastrată lăcuită, cu patru polițe" loading="lazy"></picture><figcaption class="mono">Nișă · lăcuită</figcaption></figure>
-      <figure class="w-d rv"><picture><source type="image/avif" srcset="/site/img/work/plinth-vent-1000.avif"><img src="/site/img/work/plinth-vent-1000.webp" width="1000" height="750" alt="Soclu vopsit cu grilă perforată aurie sub uși" loading="lazy"></picture><figcaption class="mono">Soclu cu aerisire</figcaption></figure>
-    </div>
-  </div>
-</section>
 
 <section class="sec vstrip-sec" id="video">
   <div class="wrap">
@@ -1439,51 +1330,15 @@ c66 -3 133 -12 160 -22z"/>
       <figure class="rv"><video controls playsinline preload="none" poster="/site/video/poster-montaj.webp" aria-label="Fișa de montaj, pas cu pas"><source src="/site/video/ebanist-montaj.mp4" type="video/mp4"></video><figcaption class="mono">Fișa de montaj, pas cu pas</figcaption></figure>
       <figure class="rv"><video controls playsinline preload="none" poster="/site/video/poster-cucina.webp" aria-label="O bucătărie, de la desen la lista de debitare (în italiană)"><source src="/site/video/ebanist-cucina-it.mp4" type="video/mp4"></video><figcaption class="mono">O bucătărie, de la desen la lista de debitare (în italiană)</figcaption></figure>
     </div>
-  </div>
-</section>
-
-<section class="sec tt-sec" id="tiktok">
-  <div class="wrap tt-in">
-    <div>
-      <p class="kicker mono rv">Urmărește-ne pe TikTok, Instagram și Facebook</p>
-      <h2 class="h2 split">Vezi Ebanist <em>la lucru,</em> în 30 de secunde.</h2>
-      <p class="sub rv">Clipuri scurte din șantier și din atelier: un corp proiectat pe telefon, lista de debitare, etichetele, 3D-ul. Clipuri noi în fiecare săptămână.</p>
-      <div class="cta-row rv">
+    <div class="cta-row rv vs-soc">
         <a class="btn btn-tt" href="https://www.tiktok.com/@ebanist.app" rel="noopener" target="_blank" data-goatcounter-click="tiktok-section"><svg class="tt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>Vezi pe TikTok · @ebanist.app</a>
         <a class="btn btn-ig" href="https://www.instagram.com/ebanistapp/" rel="noopener" target="_blank" data-goatcounter-click="instagram-section"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Instagram · @ebanistapp</a>
         <a class="btn btn-fb" href="https://www.facebook.com/profile.php?id=1338321806034355" rel="noopener" target="_blank" data-goatcounter-click="facebook-section"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.6 21v-7.6h2.6l.4-3.1h-3V8.4c0-.9.3-1.5 1.6-1.5h1.6V4.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3.1h2.7V21z"/></svg>Facebook</a>
       </div>
-    </div>
-    <a class="tt-phone rv" href="https://www.tiktok.com/@ebanist.app" rel="noopener" target="_blank" aria-label="Vezi pe TikTok" data-goatcounter-click="tiktok-phone">
-      <span class="scr"><picture><source type="image/avif" srcset="/site/screens/ro/phone-build-780.avif"><img src="/site/screens/ro/phone-build-780.webp" width="780" height="1688" alt="Ebanist pe telefon: dulapul 3D în generator" loading="lazy"></picture>
-        <video class="tt-vid" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="/site/video/ebanist-montaj.mp4"></video>
-        <span class="tt-ov"><span class="tt-play" aria-hidden="true">▶</span><span class="tt-meta"><b>@ebanist.app</b><span>De la măsurători la lista de debitare — pe telefon, în șantier.</span></span></span></span>
-    </a>
   </div>
 </section>
 
-<section class="sec sheets-sec" id="sheets" data-res="{n} plăci de {b}" data-res1="1 placă de {b}" data-use="{u}% folosit · {w}% rest" data-pcs="{p} piese pe {n} {bw}" data-err="O piesă e mai mare decât placa, verifică cotele." data-empty="Adaugă cel puțin o piesă." data-board1="placă" data-boards="plăci" data-lbl="Placa {i}" data-rm="Șterge">
-  <div class="wrap sheets-in">
-    <div class="sh-intro">
-      <p class="kicker mono rv">Unealtă gratuită</p>
-      <h2 class="h2 split">Câte plăci <em>îți trebuie?</em></h2>
-      <p class="sub rv">Scrie cotele finite ale pieselor. Ebanist rulează același optimizator de tăiere ca aplicația și îți spune câte plăci cumperi și cât rămâne.</p>
-      <form class="sh-form rv" id="shForm" autocomplete="off" onsubmit="return false">
-        <div class="sh-row sh-head mono" aria-hidden="true"><span>Lungime mm</span><span>Lățime mm</span><span>Buc.</span><span></span></div>
-        <div id="shRows"></div>
-        <button class="btn btn-line sh-add" type="button" id="shAdd">+ Adaugă o piesă</button>
-        <label class="sh-board mono"><span>Mărimea plăcii</span>
-          <select id="shBoard"><option value="2800x2070">2800 × 2070</option><option value="2750x1830">2750 × 1830</option><option value="2440x1220">2440 × 1220</option></select></label>
-      </form>
-    </div>
-    <div class="sh-out rv" id="shOut" aria-live="polite">
-      <div class="sh-res" id="shRes"></div>
-      <div class="sh-svgs" id="shSvgs"></div>
-      <p class="sh-note">Cote finite, lamă de 4 mm, fibra ignorată. În aplicație primești și cant, compensarea cotei de tăiere, etichete și planul complet de tăiere.</p>
-      <a class="btn btn-laser" href="/app/?lang=ro&utm_source=site&utm_medium=web&utm_campaign=site-ro" data-goatcounter-click="sheets-cta">Fă-o pentru proiectul tău real în Ebanist</a>
-    </div>
-  </div>
-</section>
+
 
 <section class="sec pricing" id="pricing">
   <div class="wrap">
@@ -1514,12 +1369,14 @@ c66 -3 133 -12 160 -22z"/>
       </article>
     </div>
     <p class="plans-note">Toate cele trei planuri deblochează exact aceleași funcții.</p>
+    <details class="cmp-d"><summary>Compară Gratuit și Pro, rând cu rând</summary>
     <div class="cmp-wrap rv">
       <table class="cmp">
         <thead><tr><th>Ce primești</th><th>Gratuit</th><th>Pro</th></tr></thead>
         <tbody><tr><th scope="row">Proiecte</th><td class="v">1</td><td class="v">Nelimitate</td></tr><tr><th scope="row">Toate tipologiile de mobilier, 3D cu piese și găuri</th><td class="y" aria-label="✓">✓</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Releveu de șantier, plan cu coliziuni</th><td class="y" aria-label="✓">✓</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Distinta, planul de tăiere și devizul, pe ecran</th><td class="y" aria-label="✓">✓</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Previzualizarea „În camera ta” și fișa piesei, pe ecran</th><td class="y" aria-label="✓">✓</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Distinta PDF și CSV pentru debitare</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Etichete pe piese (A4, 24 pe foaie, cu schema cantului)</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Fișa de montaj ilustrată și desenul tehnic 2D</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Lista de comandă: plăci, cant, feronerie</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Pachetul pentru centrul de debitare</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Devizul PDF pentru client și modul Client</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Export JPG și AR din „În camera ta”</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Animația de montaj, înregistrată ca video</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Șabloane de găurire STL pentru imprimantă 3D</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Logo-ul firmei tale pe documente</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr></tbody>
       </table>
     </div>
+    </details>
     <p class="vat">Plata e procesată de Stripe, care e vânzătorul înregistrat; TVA inclus. Abonamentul se anulează oricând, Founders se plătește o singură dată; proiectele rămân ale tale.</p>
   </div>
 </section>
@@ -1581,9 +1438,8 @@ c66 -3 133 -12 160 -22z"/>
 <div class="xhair" id="xhair" aria-hidden="true"><i class="xh-h"></i><i class="xh-v"></i><span class="mono" id="xhairTxt"></span></div>
 
 <script src="/app/config/billing.js"></script>
-<script>window.EB={"lang":"ro","langs":["en","ro","it","fr","de","pl","es"],"home":{"en":"/","ro":"/ro/","it":"/it/","fr":"/fr/","de":"/de/","pl":"/pl/","es":"/es/"},"langNames":{"en":"English","ro":"română","it":"italiano","fr":"français","de":"Deutsch","pl":"Polski","es":"Español"},"suggest":{"en":{"text":"This page is also in {lang}.","go":"Switch"},"ro":{"text":"Pagina e disponibilă și în {lang}.","go":"Schimbă"},"it":{"text":"Questa pagina è disponibile anche in {lang}.","go":"Cambia"},"fr":{"text":"Cette page existe aussi en {lang}.","go":"Changer"},"de":{"text":"Diese Seite gibt es auch in dieser Sprache: {lang}.","go":"Wechseln"},"pl":{"text":"Ta strona jest dostępna także w języku: {lang}.","go":"Przełącz"},"es":{"text":"Esta página también está disponible en: {lang}.","go":"Cambiar"}},"yearly":"Anual — {y} · peste trei luni cadou","pieces":["LATERALĂ ST","LATERALĂ DR","DESPĂRȚITOR","POLIȚĂ","POLIȚĂ","SOCLU","LAT. SERTAR","LAT. SERTAR","LAT. SERTAR"],"app":"/app/?lang=ro&utm_source=site&utm_medium=web&utm_campaign=site-ro","ver":"5.221.0.s7"};</script>
+<script>window.EB={"lang":"ro","moved":{"feat":"/ro/features/","cut":"/ro/tools/cutting-optimizer/"},"langs":["en","ro","it","fr","de","pl","es"],"home":{"en":"/","ro":"/ro/","it":"/it/","fr":"/fr/","de":"/de/","pl":"/pl/","es":"/es/"},"langNames":{"en":"English","ro":"română","it":"italiano","fr":"français","de":"Deutsch","pl":"Polski","es":"Español"},"suggest":{"en":{"text":"This page is also in {lang}.","go":"Switch"},"ro":{"text":"Pagina e disponibilă și în {lang}.","go":"Schimbă"},"it":{"text":"Questa pagina è disponibile anche in {lang}.","go":"Cambia"},"fr":{"text":"Cette page existe aussi en {lang}.","go":"Changer"},"de":{"text":"Diese Seite gibt es auch in dieser Sprache: {lang}.","go":"Wechseln"},"pl":{"text":"Ta strona jest dostępna także w języku: {lang}.","go":"Przełącz"},"es":{"text":"Esta página también está disponible en: {lang}.","go":"Cambiar"}},"yearly":"Anual — {y} · peste trei luni cadou","pieces":["LATERALĂ ST","LATERALĂ DR","DESPĂRȚITOR","POLIȚĂ","POLIȚĂ","SOCLU","LAT. SERTAR","LAT. SERTAR","LAT. SERTAR"],"app":"/app/?lang=ro&utm_source=site&utm_medium=web&utm_campaign=site-ro","ver":"5.221.0.s7"};</script>
 <script src="/site/js/main.js?v=5.221.0.s7" defer></script>
 <script src="/site/js/compare.js?v=5.221.0.s7" defer></script>
-<script src="/site/js/sheets.js?v=5.221.0.s7" defer></script>
 </body>
 </html>
