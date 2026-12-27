@@ -28,7 +28,7 @@ def frame(i):
     n = BED+sum(1 for e in EV if e[0] <= t+1e-6); im = text(im, f"{n} / {TOT}", 1440, 84, vis(t, 1.1, 7.6, .1, .15), 800)
     im = text(im, TX[3], 1440, 76, vis(t, 8.8, 10.35, .15, .2), 800)
     im = text(im, TX[2], 300, 112, vis(t, 10.55, 13.3, .08, .25))
-    im = text(im, TX[4], 1500, 46, vis(t, 14.2, 15.5, .25, .15), 600)
+    im = text(im, TX[4], 1590, 46, vis(t, 14.2, 15.5, .25, .15), 600)
     return im.convert("RGB")
 if __name__ == "__main__":
     if len(sys.argv) > 5:

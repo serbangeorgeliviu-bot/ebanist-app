@@ -159,7 +159,7 @@ for lo, hi in BEDW:   # conturul cutiei patului, în radiografie
 # blatul: vine pe brațe
 dq = next(q for q in foldG["boxes"] if q["rmMod"] == "C2 Desk top"); dw = (dq["x1"]-dq["x0"])/2000; dd = (dq["z1"]-dq["z0"])/1000; assert abs(dd-.55) < 1e-6
 DT = empty("blatul", (0, 0, 0), DE); hang(box("blat", (-dw, K.DESK_Y[1]-dd, K.DESK_Z[0]), (dw, K.DESK_Y[1], K.DESK_Z[1]), TOPM, .003, 0), DT); show(bpy.data.objects["blat"], DESKT-13)
-for f in range(DESKT-13, DESKT+1): k = 1-out((f-DESKT+13)/13)**1.3; key(DT, f, location=(0, -1.5*k, .35*k), rotation_euler=(.35*k, 0, 0))
+for f in range(DESKT-13, DESKT+1): k = 1-out((f-DESKT+13)/13)**1.3; key(DT, f, location=(0, -4.3*k, -.1*k), rotation_euler=(.2*k, 0, 0))
 key(DT, DESKT+1, location=(0, 0, 0), rotation_euler=(0, 0, 0)); EV.append((round(DESKT/FPS, 3), "C2 Desk top", "blat", 28.6, CX))
 for o in ARMS: show(o, DESKT-13)
 for v in XRAY:
@@ -253,7 +253,7 @@ ondesk([mug, cof, th, sau], MUGT, (0, -.35, .16), 10)
 ondesk([box("caiet", (-.50, -.10, zt), (-.35, .08, zt+.014), flat("caietM", lin("8a3b22"), .7), .002), box("pix", (-.33, -.08, zt), (-.322, .06, zt+.008), BLACK, .002)], 230)
 for n, t, a in (("laptop", 226, .02), ("caiet", 230, -.42), ("cana", MUGT, MX)): EV.append((round(t/FPS, 3), "decor", n, 0, round(CX+a, 2)))
 CH = put("dining_chair_02", (CX-.15, -1.12, 0), 180, s=.92); show(CH, 206)
-for f in range(206, 221): k = 1-out((f-206)/14); key(CH, f, location=(CX-.15, -1.12-1.6*k, 0))
+for f in range(206, 221): k = 1-out((f-206)/14); key(CH, f, location=(CX-.15, -1.12-3.9*k, 0))
 for f in range(320, 337): k = ease((f-320)/16); key(CH, f, location=(CX-.15-1.22*k, -1.12-.25*k, 0), rotation_euler=(0, 0, math.radians(180-70*k)))
 EV += [(7.333, "decor", "scaun", 0, 1.55), (10.7, "misc", "scaun_out", 0, 1.0), (round(UP[1]/FPS, 3), "misc", "pat_sus", 0, CX), (round(DOWN[0]/FPS, 3), "misc", "pat_pleaca", 0, CX), (round(DOWN[1]/FPS, 3), "misc", "pat_jos", 0, CX), (round(OFF/FPS, 3), "misc", "lumina", 0, .3)]
 # cadrul 0: laptopul de azi, pe pat
