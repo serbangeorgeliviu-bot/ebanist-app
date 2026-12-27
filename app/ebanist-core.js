@@ -25,7 +25,7 @@
 
 /* La versione del motore viaggia col progetto. Un progetto calcolato col
    motore vecchio NON si ricalcola da solo: l'utente puo avere gia debitato. */
-var CORE_REV = "5.211.0";
+var CORE_REV = "5.212.0";
 var GEOM_VERSION = 7; /* GEOM_VERSION-MARKER — il verificatore di aggiornamenti
    legge questa riga dal file sul server. Se il numero e piu alto di quello
    caricato qui, il motore locale e vecchio e l'esportazione si blocca: una
@@ -214,6 +214,32 @@ function kekuPos(L) { var n = kekuN(L), a = Math.min(KEKU.edge, L / 2), st = n >
 function hingeCount(anta_H) {
   if (!(anta_H > 0)) return 0;
   return anta_H < 900 ? 2 : anta_H < 1600 ? 3 : anta_H < 2000 ? 4 : 5;
+}
+
+/* D-306 — balamalele alese de om. Pe corp: `hngN` (câte), `hngTop` / `hngBot` (prima cupă de la marginea de sus / de jos a ușii), `hngYs` (înălțimile exacte,
+   de la marginea de JOS a ușii; au prioritate). Pe o ușă cu cote absolute: `fronts[].hgs`, în cotele corpului; ajunge aici ca `hgs`, de la marginea ei de jos.
+   O singură funcție pentru găurire, fișa de montaj, etichetă și numărătoare. Cupa Ø35 cere 40 mm până la margini și 80 mm între cupe: ce nu are loc NU se
+   mută pe ascuns, rămân pozițiile automate și se spune (`bad`). Câmpuri goale = exact pozițiile de dinainte. */
+var HNG = { sep: 80, edge: 40, max: 8 };
+function hingeOpt(cfg, hgs) {
+  var c = cfg || {}, L = Array.isArray(hgs) && hgs.length ? hgs : Array.isArray(c.hngYs) && c.hngYs.length ? c.hngYs : null;
+  if (!L && !(+c.hngN > 0) && !(+c.hngTop > 0) && !(+c.hngBot > 0)) return null;
+  return { ys: L, n: +c.hngN || 0, top: +c.hngTop || 0, bot: +c.hngBot || 0 };
+}
+function hingeLayout(h, nAuto, edge, opt) {
+  var auto = positionsHinges(h, nAuto, edge), out = { ys: auto, n: nAuto, custom: false, bad: false }, ys, i;
+  if (!opt || !(h > 0) || !(nAuto > 0)) return out;
+  if (opt.ys) ys = opt.ys.map(function (v) { return Math.round(+v * 10) / 10; }).sort(function (x, y) { return x - y; });
+  else {
+    var n = opt.n > 0 ? Math.round(opt.n) : nAuto;
+    if (!(opt.top > 0) && !(opt.bot > 0)) ys = positionsHinges(h, n, edge);
+    else { var b = opt.bot > 0 ? opt.bot : edge, t = h - (opt.top > 0 ? opt.top : edge); ys = [];
+      for (i = 0; i < n; i++) ys.push(Math.round((n > 1 ? b + (t - b) * i / (n - 1) : b) * 10) / 10); }
+    if (ys.length < n) ys = [];
+  }
+  var ok = ys.length > 1 && ys.length <= HNG.max && ys.every(function (y, k) { return y >= HNG.edge && y <= h - HNG.edge && (!k || y - ys[k - 1] >= HNG.sep); });
+  if (!ok) { out.bad = true; return out; }
+  return { ys: ys, n: ys.length, custom: true, bad: false };
 }
 
 /* Posizioni delle tazze delle cerniere, dal bordo INFERIORE dell'anta.
@@ -1570,6 +1596,13 @@ function validateFronts(fronts, W, H) {
     if (f.fixed === true) { o.fixed = true; o.hinge = null; o.handle = "none"; }
     /* D-298: înălțimea centrului mânerului acestei uși, în cotele corpului */
     if (f.hy != null && !o.fixed) { if (finiteNum(f.hy) && +f.hy >= o.y + 15 && +f.hy <= o.y + o.h - 15) o.hy = +f.hy; else errors.push(tag + ": mânerul la " + f.hy + " mm iese din ușă (" + fmt01(o.y) + "–" + fmt01(o.y + o.h) + ")"); }
+    /* D-306: balamalele acestei uși, în cotele corpului; `hgs` iese de la marginea de jos a ușii */
+    if (Array.isArray(f.hgs) && f.hgs.length && !o.fixed) {
+      var hl = f.hgs.map(function (v) { return Math.round((+v - o.y) * 10) / 10; }).sort(function (x, y) { return x - y; });
+      if (hl.length < 2 || hl.length > HNG.max || hl.some(function (y, q) { return !(y >= HNG.edge && y <= o.h - HNG.edge) || (q && y - hl[q - 1] < HNG.sep); }))
+        errors.push(tag + ": balamalele la " + f.hgs.join(" / ") + " mm nu au loc pe ușă (" + fmt01(o.y) + "–" + fmt01(o.y + o.h) + "; minimum " + HNG.edge + " mm până la margine și " + HNG.sep + " mm între ele)");
+      else o.hgs = hl;
+    }
     if (!(o.w >= 60 && o.h >= 60)) errors.push(tag + ": " + fmt01(o.w) + "×" + fmt01(o.h) + " e sub 60 mm");
     if (o.x < -LAYOUT_EPS || o.y < -LAYOUT_EPS || o.x + o.w > W + LAYOUT_EPS || o.y + o.h > H + LAYOUT_EPS)
       errors.push(tag + ": " + fmt01(o.w) + "×" + fmt01(o.h) + " la (" + fmt01(o.x) + ", " + fmt01(o.y) + ") iese din gabaritul " + W + "×" + H);
@@ -2480,6 +2513,7 @@ var API = {
   reconstructedBBox: reconstructedBBox,
   positionsHinges: positionsHinges,
   hingeCount: hingeCount,
+  HNG: HNG, hingeOpt: hingeOpt, hingeLayout: hingeLayout,
   KEKU: KEKU, kekuN: kekuN, kekuPos: kekuPos,
   ASSERTIONS: ASSERTIONS,
   evalExpr: evalExpr,

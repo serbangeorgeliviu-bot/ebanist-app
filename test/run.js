@@ -8543,6 +8543,35 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-295: desenul se deschide mare, rotița îl mărește, Esc îl închide", d.z0 === "1.00" && d.z1 > 1.5 && d.închis, JSON.stringify([d.z0, d.z1, d.închis]));
   }
 
+  /* D-306: balamale la înălțimea aleasă, greutatea ușii, cât ține raftul */
+  {
+    head("Balamale, greutatea ușii, sarcina raftului (D-306)");
+    const d = await pg.evaluate(() => {
+      const o = {}, old = JSON.parse(JSON.stringify(buildCfg)), S = state.settings, ovr = JSON.stringify(S.matOvr || {}), set = (id, v) => { const e = $(id); e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); };
+      const vis = id => $(id).style.display !== "none", num = s => (s.match(/(\d+[.,]?\d*) kg/) || [])[1];
+      buildCfg = { ...PRESETS.armadio, name: "Hng", type: "standard", L: 600, H: 2000, P: 600, plinth: 0, tram: 0, doors: 1, drawers: 0, shelves: 2, hang: 0, secMode: undefined, handles: "maniglia", doorHinge: ["left"], partitions: undefined, fronts: undefined }; syncBuildForm(); drawPreview();
+      const cups = () => { const c = cfgFromForm(); return generateOperations({ boxes: buildModule(c).boxes, cfg: c, G: deriveCarcass(carcassParams(c, {})) }).hw.filter(h => h.type === "cerniera").length; };
+      o.gol = Object.keys(hngRead()).length; o.vis = [vis("rowHng"), vis("rowShelfKg")]; o.info = $("hngInfo").textContent; o.sum = $("sumFr").textContent; o.sumIn = $("sumIn").textContent; o.sh = $("shelfInfo").textContent; o.n0 = cups();
+      const kg0 = parseFloat(num(o.info).replace(",", ".")), mid = buildCfg.matFront; S.matOvr = S.matOvr || {}; S.matOvr[mid] = { ...(S.matOvr[mid] || {}), dens: 2 * EBAdvice.densOf(matById(mid)) }; drawPreview();
+      o.dbl = Math.abs(parseFloat(num($("hngInfo").textContent).replace(",", ".")) - 2 * kg0) < 0.15; o.over = $("hngInfo").textContent; S.matOvr = JSON.parse(ovr); drawPreview();
+      set("bHngYs", "100 / 700 / 1300 / 1880"); const c = cfgFromForm(); o.ys = c.hngYs; o.n1 = cups(); o.info1 = $("hngInfo").textContent;
+      const p2 = { pieces: [], configs: {} }; generateInto(p2, { ...c, name: "Hng" }); const row = p2.pieces.find(x => /^Anta/.test(x.elemento)); o.count = flatHwCounts(p2.pieces, p2.configs) && 1;
+      o.lista = [numList("100,480,900"), numList("100, 480.5 ; 900"), numList("37,5 / 100")];
+      set("bShelfKg", "200"); o.bad = $("shelfInfo").textContent; set("bShelfKg", "5"); o.okk = $("shelfInfo").textContent;
+      buildCfg = cfgFromForm(); syncBuildForm(); o.back = [$("bHngYs").value, $("bShelfKg").value];
+      const ctx = JSON.parse(aiContext("genera")); o.ctx = [String(ctx.hngYs), ctx.shelfKg]; o.ai = aiNormCfg({ hngN: 4, hngTop: 120, hngYs: [100, 800], shelfKg: 30, fronts: [{ x: 0, y: 0, w: 400, h: 800, hgs: [100, 700] }] }, []);
+      set("bHngYs", "100 / 130"); o.pos = $("hngInfo").textContent.includes(t("opsHingePos"));
+      set("bDoors", "0"); o.off = vis("rowHng");
+      buildCfg = old; syncBuildForm(); drawPreview(); return o;
+    });
+    ok("D-306: fără câmpuri nimic în corp; greutatea ușii și sarcina raftului se văd din prima, și în titlul grupului", d.gol === 0 && String(d.vis) === "true,true" && /\d kg/.test(d.info) && /\d kg/.test(d.sum) && /≤ \d+ kg/.test(d.sumIn) && /\d kg/.test(d.sh), JSON.stringify([d.vis, d.info, d.sum, d.sumIn, d.sh]));
+    ok("D-306: densitatea dublată pe material dublează greutatea ușii", d.dbl, d.over);
+    ok("D-306: înălțimile scrise ajung la găuri și în text", String(d.ys) === "100,700,1300,1880" && d.n1 === 4 && /100 \/ 700 \/ 1300 \/ 1880/.test(d.info1), JSON.stringify([d.ys, d.n0, d.n1, d.info1]));
+    ok("D-306: listele cu virgulă, punct și virgulă sau bară se citesc corect", JSON.stringify(d.lista) === "[[100,480,900],[100,480.5,900],[37.5,100]]", JSON.stringify(d.lista));
+    ok("D-306: raftul spune dacă ține greutatea scrisă și ce ar trebui", /⚠/.test(d.bad) && !/⚠/.test(d.okk) && String(d.back) === "100 / 700 / 1300 / 1880,5", JSON.stringify([d.bad, d.okk, d.back]));
+    ok("D-306: asistentul primește și scrie câmpurile", String(d.ctx) === "100,700,1300,1880,5" && d.ai.hngN === 4 && d.ai.hngTop === 120 && String(d.ai.hngYs) === "100,800" && d.ai.shelfKg === 30 && String(d.ai.fronts[0].hgs) === "100,700", JSON.stringify([d.ctx, d.ai]));
+    ok("D-306: pozițiile fără loc se spun; fără uși câmpurile dispar", d.pos && d.off === false, JSON.stringify([d.pos, d.off]));
+  }
   /* D-298: poziția mânerelor aleasă de om, rotirea desenului mărit */
   {
     head("Poziția mânerelor, desenul rotit (D-298)");
