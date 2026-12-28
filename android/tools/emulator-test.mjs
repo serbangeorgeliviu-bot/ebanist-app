@@ -14,6 +14,8 @@ let bad = 0;
 const ok = (n, c, d) => { console.log((c ? "✓ " : "✗ ") + n + (d === undefined ? "" : "  → " + JSON.stringify(d))); if (!c) bad++; };
 const shot = (n) => writeFileSync(`${OUT}/${n}.png`, adb("exec-out", "screencap", "-p"));
 
+/* emulatorul nu are placă video: 3D-ul desenat pe procesor îl oprește. Aici se probează așezarea paginii, deci WebGL e stins */
+const NO3D = `(()=>{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t){return /webgl/.test(t)?null:g.apply(this,arguments)}})()`;
 let ws, seq = 0; const pend = new Map();
 async function connect() {
   for (let i = 0; i < 90; i++) {
@@ -25,7 +27,7 @@ async function connect() {
         ws = new WebSocket(p.webSocketDebuggerUrl.replace(/^ws:\/\/[^/]*/, "ws://127.0.0.1:9333"));
         await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
         ws.onmessage = (e) => { const m = JSON.parse(e.data), f = pend.get(m.id); if (typeof f === "function") { pend.delete(m.id); f(m); } };
-        for (let k = 0; k < 60; k++) { if (await ev("window.MAT_LOADED===true&&!!proj()").catch(() => false)) { await wait(4000); await ev("closeSheets()"); await wait(500); return; } await wait(1000); }
+        for (let k = 0; k < 60; k++) { if (await ev("window.MAT_LOADED===true&&!!proj()").catch(() => false)) { await ev(NO3D); await wait(4000); await ev("closeSheets()"); await wait(500); return; } await wait(1000); }
       }
     } catch (e) { /* încă pornește */ }
     await wait(1000);
@@ -74,7 +76,7 @@ await start();
 console.log("WebView:", await ev("navigator.userAgent"));
 const w0 = await size(); shot("normala"); ok("fără alegere: pagina are lățimea ecranului", w0[1] === 1 && (await ev("EbanistAndroid.textScale()")) === 100, w0);
 for (const s of [115, 130]) {
-  await ev(`EbanistAndroid.setTextScale(${s})`); await wait(2000); const w = await size(); shot("text-" + s);
+  await ev(`EbanistAndroid.setTextScale(${s})`); await wait(4000); const w = await size(); shot("text-" + s);
   ok(`text ${s} %: pagina se reașază pe lățimea ecranului`, near(w[0], w0[0] * 100 / s) && near(w[2], w[0]), w);
   const o = await over("t" + s); ok(`text ${s} %: nimic nu iese din ecran`, !o.length, o);
 }
