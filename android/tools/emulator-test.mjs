@@ -11,11 +11,12 @@ const adb = (...a) => execFileSync("adb", a, { maxBuffer: 1 << 28 });
 const sh = (c) => adb("shell", c).toString().trim();
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let bad = 0;
+/* la cădere rămâne jurnalul telefonului, altfel nu se vede de ce */
+const dump = () => { try { writeFileSync(`${OUT}/logcat.txt`, execFileSync("adb", ["logcat", "-d"], { maxBuffer: 1 << 28, timeout: 20000 })); } catch (e) { console.log("  fără logcat: " + e.message.slice(0, 80)); } };
+process.on("uncaughtException", (e) => { console.log("✗ " + e.message.slice(0, 400)); dump(); process.exit(1); });
 const ok = (n, c, d) => { console.log((c ? "✓ " : "✗ ") + n + (d === undefined ? "" : "  → " + JSON.stringify(d))); if (!c) bad++; };
 const shot = (n) => writeFileSync(`${OUT}/${n}.png`, adb("exec-out", "screencap", "-p"));
 
-/* emulatorul nu are placă video: 3D-ul desenat pe procesor îl oprește. Aici se probează așezarea paginii, deci WebGL e stins */
-const NO3D = `(()=>{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t){return /webgl/.test(t)?null:g.apply(this,arguments)}})()`;
 let ws, seq = 0; const pend = new Map();
 async function connect() {
   for (let i = 0; i < 90; i++) {
@@ -26,8 +27,8 @@ async function connect() {
       if (p) {
         ws = new WebSocket(p.webSocketDebuggerUrl.replace(/^ws:\/\/[^/]*/, "ws://127.0.0.1:9333"));
         await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
-        ws.onmessage = (e) => { const m = JSON.parse(e.data), f = pend.get(m.id); if (typeof f === "function") { pend.delete(m.id); f(m); } };
-        for (let k = 0; k < 60; k++) { if (await ev("window.MAT_LOADED===true&&!!proj()").catch(() => false)) { await ev(NO3D); await wait(4000); await ev("closeSheets()"); await wait(500); return; } await wait(1000); }
+        ws.onclose = () => console.log("  (legătura cu WebView s-a închis)"); ws.onmessage = (e) => { const m = JSON.parse(e.data), f = pend.get(m.id); if (typeof f === "function") { pend.delete(m.id); f(m); } };
+        for (let k = 0; k < 60; k++) { if (await ev("window.MAT_LOADED===true&&!!proj()").catch(() => false)) { await wait(4000); await ev("closeSheets()"); await wait(500); return; } await wait(1000); }
       }
     } catch (e) { /* încă pornește */ }
     await wait(1000);
@@ -71,9 +72,11 @@ async function pdf(n) {
 const shape = (b) => { if (!b) return null; const s = b.toString("latin1"); return { pages: (s.match(/\/Type\s*\/Page\b/g) || []).length, bytes: b.length }; };
 
 adb("install", "-r", "-g", APK); try { adb("root"); await wait(3000); adb("wait-for-device"); } catch (e) { /* fără root */ }
+/* emulatorul nu are placă video: 3D-ul desenat pe procesor îl oprește. Aici se probează așezarea paginii, deci WebGL e stins de la pornire */
+sh("echo '_ --disable-3d-apis' > /data/local/tmp/webview-command-line; chmod 644 /data/local/tmp/webview-command-line");
 sh("settings put system accelerometer_rotation 0; settings put system user_rotation 0");
 await start();
-console.log("WebView:", await ev("navigator.userAgent"));
+console.log("WebView:", await ev("navigator.userAgent"), "· WebGL:", await ev(`!!document.createElement("canvas").getContext("webgl")`));
 const w0 = await size(); shot("normala"); ok("fără alegere: pagina are lățimea ecranului", w0[1] === 1 && (await ev("EbanistAndroid.textScale()")) === 100, w0);
 for (const s of [115, 130]) {
   await ev(`EbanistAndroid.setTextScale(${s})`); await wait(4000); const w = await size(); shot("text-" + s);
@@ -96,4 +99,5 @@ ok("«normală» dă pagina de la început", z[0] === w0[0] && z[1] === 1, z);
 const p0 = await pdf("pdf-100"); await ev("EbanistAndroid.setTextScale(130)"); await wait(2500); const p1 = await pdf("pdf-130");
 ok("documentul tipărit e același la text mare", p0 && p1 && shape(p0).pages === shape(p1).pages && Math.abs(p0.length - p1.length) < p0.length * .02, [shape(p0), shape(p1)]);
 ok("aplicația nu a căzut", !/FATAL EXCEPTION/.test(adb("logcat", "-d", "-b", "crash").toString()));
+if (bad) dump();
 process.exit(bad ? 1 : 0);
