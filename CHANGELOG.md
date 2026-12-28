@@ -3,6 +3,19 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.224.0 — 28 decembrie 2026
+
+**Ce se strică la folosire obișnuită (D-320).** Verificat după o listă de 19 situații (două file, semnal slab, telefon pliat, parolă goală…).
+
+- **Două file sau ferestre:** cine salva ultimul ștergea munca celeilalte. Acum modificările se unesc, pe proiect; același proiect schimbat în amândouă = o copie, nimic pierdut. Pro plătit într-o filă se vede imediat și în cealaltă.
+- **Cont:** câmp gol, parolă din spații, cont existent, parolă greșită, fără rețea: mesaj clar în cele 7 limbi (înainte tăcere, engleză sau un «verifică emailul» fals). A doua apăsare nu mai trimite a doua cerere. După ștergerea contului, un cont nou primește din nou proiectele de pe dispozitiv.
+- **Semnal slab:** cererile au termen; o sincronizare agățată nu mai blochează următoarele; o comandă retrimisă, dar deja ajunsă, apare trimisă.
+- **Plata pe web:** adresa contului se completează singură la Stripe.
+- **Date:** ziua e cea din calendarul omului, nu cea UTC (după miezul nopții ieșea cea de ieri).
+- **Ecran:** numele fără spații nu mai lățesc pagina; pe telefonul desfăcut butonul «+» nu mai iese din ecran; atingerea dublă pe «Salvează» face un singur proiect.
+- **Mărimea textului** (Setări, pe telefon, în browser): normală, mare, foarte mare.
+- **Limbă:** un telefon în arabă, olandeză sau portugheză pornește în engleză, nu în italiană.
+
 ## 5.223.0 — 28 decembrie 2026
 
 **Program de tăiere pe zile (D-319).** În «Debitare», butonul «Program pe zile».

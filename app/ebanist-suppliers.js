@@ -23,6 +23,8 @@
   /* chei din `settings` care nu ies niciodată din dispozitiv */
   var PRIVATE_KEYS = ["suppliers"];
 
+  /* ziua din calendarul omului, nu cea UTC (D-320) */
+  function localDay() { var d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; }; return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
   function stripPrivate(settings) {
     var out = {}, k;
     for (k in settings) if (Object.prototype.hasOwnProperty.call(settings, k) && PRIVATE_KEYS.indexOf(k) < 0) out[k] = settings[k];
@@ -148,7 +150,7 @@
      Coduri de eroare: key, price, vat, cur, date. Fișier fără coloanele obligatorii: ok:false, reason:"cols". */
   function importCSV(text, opts) {
     opts = opts || {};
-    var today = opts.today || new Date().toISOString().slice(0, 10);
+    var today = opts.today || localDay();
     var p = parseCSV(text);
     var res = { ok: false, delimiter: p.delimiter, items: [], unknown: 0, errors: [], duplicates: 0, missing: [] };
     if (p.rows.length < 2) { res.reason = "empty"; return res; }
@@ -204,7 +206,7 @@
   /* adaugă/actualizează un furnizor; un rând cu aceeași cheie se înlocuiește, nu se dublează */
   function mergeSupplier(list, meta, items, now) {
     list = (list || []).map(function (s) { return s; });
-    var id = meta.id || slug(meta.name), at = (now || new Date().toISOString().slice(0, 10));
+    var id = meta.id || slug(meta.name), at = (now || localDay());
     var k = -1, i;
     for (i = 0; i < list.length; i++) if (list[i].id === id) { k = i; break; }
     var cur = k >= 0 ? list[k] : { id: id, name: meta.name, country: meta.country || "", items: [] };
@@ -227,7 +229,7 @@
     return null;
   }
   function ageDays(readAt, today) {
-    var a = Date.parse(readAt), b = Date.parse(today || new Date().toISOString().slice(0, 10));
+    var a = Date.parse(readAt), b = Date.parse(today || localDay());
     return isFinite(a) && isFinite(b) ? Math.round((b - a) / 86400000) : null;
   }
 
