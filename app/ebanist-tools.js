@@ -12,7 +12,7 @@
     g("design", "projects", ["btnNewProject", "btnDemo", "btnPhotoAI", "btnImport", "btnNewColl"]),
     g("design", "build", ["btnBodies"], { proj: 1, lb: "mbTitle" }), g("design", "build", ["btnVanity"], { proj: 1, lb: "vnChip" }), g("design", "build", ["btnMirror"], { proj: 1, lb: "vmChip" }), g("design", "build", ["btnColumn"], { proj: 1, lb: "vcChip" }), g("design", "build", ["btnSlopeCalc", "btnRender3d", "btnExplode"], P), g("design", "build", ["btnDecor3d"], { proj: 1, lb: "dcBtn" }), g("design", "build", ["btnRoom", "btnAR"], P),
     g("hw", null, ["btnCatalog"]), g("hw", "projects", ["btnDrawCalc"]), g("hw", "build", ["btnHw3d", "btnHoles3d"], P), g("hw", "list", ["btnMatSwap"], P), g("hw", "summary", ["btnOrderSend"], P),
-    g("cut", "nest", ["btnSaw", "btnDef", "btnGs"], P), g("cut", "summary", ["btnStations", "btnPdf", "btnLabels", "btnLabelsRoll", "btnLab", "btnOrder", "btnCsv", "btnShare"], P),
+    g("cut", "nest", ["btnSaw", "btnCutDays", "btnDef", "btnGs"], P), g("cut", "summary", ["btnStations", "btnPdf", "btnLabels", "btnLabelsRoll", "btnLab", "btnOrder", "btnCsv", "btnShare"], P),
     g("client", null, ["btnClient"], P), g("client", "summary", ["btnQuote", "btnPassport", "btnSummary"], P), g("client", "build", ["btnAsm3d", "btnRec3d"], P),
     g("site", "build", ["btnDraw", "btnElab", "btnAsmA3", "btnPack", "btnJig"], P), g("site", "projects", ["btnSiteMode"]), g("site", "summary", ["btnMont", "btnHandover", "btnTransp"], P), g("site", "list", ["btnWork"], { proj: 1, lb: "wkTitle" }),
     g("app", null, ["btnHelp", "btnAccount", "btnSettings"]), g("app", "summary", ["btnJson"], P));
