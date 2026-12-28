@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.225.0 — 28 decembrie 2026
+
+**Mărimea textului și în aplicația din Play (D-321).** De la versiunea Android 1.5.0 (versionCode 13), Setări → «Mărimea textului»: normală, mare, foarte mare, ca în browser. Se mărește pagina întreagă și se reașază; documentele tipărite rămân la fel. Pe o versiune Android mai veche alegerea nu apare.
+
 ## 5.224.0 — 28 decembrie 2026
 
 **Ce se strică la folosire obișnuită (D-320).** Verificat după o listă de 19 situații (două file, semnal slab, telefon pliat, parolă goală…).

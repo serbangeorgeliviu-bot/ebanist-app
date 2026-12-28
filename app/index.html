@@ -17,7 +17,7 @@
   if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);
   /* D-320: mărimea textului pe telefon; fără `width`, lățimea paginii se micșorează cu scara, deci totul se reașază */
   var z=localStorage.getItem("ebanist_text");
-  if(z==="1.15"||z==="1.3")document.querySelector("meta[name=viewport]").setAttribute("content","initial-scale="+z+", viewport-fit=cover");
+  if((z==="1.15"||z==="1.3")&&!window.EbanistAndroid)document.querySelector("meta[name=viewport]").setAttribute("content","initial-scale="+z+", viewport-fit=cover");
 }catch(e){}})();
 </script>
 <meta name="mobile-web-app-capable" content="yes">
@@ -7585,14 +7585,17 @@ function themeSet(v){
   themeMeta();
 }
 const TEXT_KEY="ebanist_text", VP0="width=device-width, initial-scale=1, viewport-fit=cover";
-function textGet(){ try{ const v=localStorage.getItem(TEXT_KEY); return v==="1.15"||v==="1.3"?v:"1"; }catch(e){ return "1"; } }
+/* aplicația din Play de la 1.5.0 are scara ei nativă (D-321): WebView-ul nu ascultă de viewport, iar cele două nu se adună */
+function textNat(){ return !!window.EbanistAndroid&&typeof EbanistAndroid.setTextScale==="function"; }
+function textGet(){ if(textNat()) return {115:"1.15",130:"1.3"}[EbanistAndroid.textScale()]||"1"; try{ const v=localStorage.getItem(TEXT_KEY); return v==="1.15"||v==="1.3"?v:"1"; }catch(e){ return "1"; } }
 function textSet(v){
   if(v!=="1.15"&&v!=="1.3") v="1";
+  if(textNat()){ EbanistAndroid.setTextScale(Math.round(v*100)); return; }
   try{ localStorage.setItem(TEXT_KEY,v); }catch(e){}
   document.querySelector("meta[name=viewport]").setAttribute("content",v==="1"?VP0:"initial-scale="+v+", viewport-fit=cover");
 }
-/* numai pe telefon și tabletă în browser: calculatorul are Ctrl +, iar WebView-ul din Play nu ține cont de scară (cere o versiune nativă nouă) */
-function textCan(){ return matchMedia("(pointer:coarse)").matches&&!window.EbanistAndroid; }
+/* numai pe telefon și tabletă: calculatorul are Ctrl +, iar o aplicație din Play mai veche de 1.5.0 nu știe scara */
+function textCan(){ return matchMedia("(pointer:coarse)").matches&&(!window.EbanistAndroid||textNat()); }
 function themeMeta(){
   const m=document.querySelector('meta[name="theme-color"]');
   if(!m)return;
@@ -26610,12 +26613,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.224.0"; /* APP_VER-MARKER */
+const APP_VER="5.225.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v435";
+const SW_CACHE="ebanist-v436";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

@@ -25,9 +25,10 @@ android {
            9 = 1.4.0: probă gratuită 7 zile pe planul cu reînnoire (D-132), pe canalul intern.
           10 = același conținut ca 9 (un .aab reconstruit nu poate refolosi codul 9), pentru producție, lansare treptată.
           11 = 1.4.1.
-          12 = 1.4.2: același cod nativ; poartă notele de lansare cu noutățile din 5.143–5.145 (aplicația web se actualizează singură). */
-        versionCode 12
-        versionName "1.4.2"
+          12 = 1.4.2: același cod nativ; poartă notele de lansare cu noutățile din 5.143–5.145 (aplicația web se actualizează singură).
+          13 = 1.5.0: „Mărimea textului" din Setări, și în aplicație (D-321). */
+        versionCode 13
+        versionName "1.5.0"
     }
 
     signingConfigs {
