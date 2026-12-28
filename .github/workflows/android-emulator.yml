@@ -39,15 +39,25 @@ jobs:
       - name: Emulatorul
         env:
           API: ${{ matrix.api }}
+          # avdmanager și emulatorul au dosare implicite diferite pe runner
+          ANDROID_AVD_HOME: ${{ runner.temp }}/avd
         run: |
+          mkdir -p "$ANDROID_AVD_HOME" "$RUNNER_TEMP/out"
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           B="$ANDROID_HOME/cmdline-tools/latest/bin"; I="system-images;android-$API;google_apis;x86_64"
           yes | "$B/sdkmanager" --install emulator platform-tools "$I" > /dev/null
           echo no | "$B/avdmanager" create avd -n t -k "$I" -d pixel_6 --force
-          nohup "$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > "$RUNNER_TEMP/emu.log" 2>&1 &
+          nohup "$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > "$RUNNER_TEMP/out/emulator.log" 2>&1 &
+          E=$!
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-          timeout 420 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          A="$ANDROID_HOME/platform-tools/adb"
+          for i in $(seq 180); do
+            kill -0 $E 2>/dev/null || { echo "emulatorul s-a oprit"; tail -40 "$RUNNER_TEMP/out/emulator.log"; exit 1; }
+            [ "$(timeout 10 "$A" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { echo "pornit în $((i * 2)) s"; exit 0; }
+            sleep 2
+          done
+          tail -40 "$RUNNER_TEMP/out/emulator.log"; exit 1
       - name: Proba
         run: |
           mkdir -p "$RUNNER_TEMP/out"
