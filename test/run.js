@@ -9153,6 +9153,8 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     const cf = await a.evaluate(() => { const o = JSON.parse(localStorage.tagliapro); o.projects.find(p => p.name === "F1").client = "dincolo"; localStorage.setItem("tagliapro", JSON.stringify(o)); localStorage.setItem("tagliapro_at", String(Date.now() + 5));
       const mine = state.projects.find(p => p.name === "F1"); mine.client = "aici"; persist(); const L = JSON.parse(localStorage.tagliapro).projects.filter(p => /^F1/.test(p.name)); return [L.map(p => p.client), new Set(L.map(p => p.id)).size, state.projects.includes(mine)]; });
     ok("D-320: același proiect schimbat în două file = o copie, nimic pierdut", JSON.stringify(cf) === '[["aici","dincolo"],2,true]', JSON.stringify(cf));
+    /* suita pornește ca Pro: aici se pleacă din Gratuit, în amândouă filele */
+    await b.evaluate(() => licWrite(null)); await a.waitForFunction(() => !PRO, null, { timeout: 5000 });
     await a.evaluate(() => openSheet("shPro")); await b.evaluate(() => licWrite({ kind: "stripe", key: "comp_TESTTESTTESTTESTTESTTEST", status: "active", activated: true, checkedAt: Date.now() }));
     const pr = await a.waitForFunction(() => PRO && !$("shPro").classList.contains("on"), null, { timeout: 5000 }).then(() => 1, () => 0);
     ok("D-320: Pro activat în altă filă închide aici ecranul de cumpărare", pr);
