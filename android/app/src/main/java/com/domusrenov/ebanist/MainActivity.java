@@ -296,7 +296,14 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    protected void onDestroy() { billing.end(); super.onDestroy(); }
+    protected void onDestroy() {
+        billing.end();
+        /* pagina veche se oprește de tot: altfel ar scrie mai departe în
+           aceleași proiecte, alături de cea nouă */
+        ((ViewGroup) web.getParent()).removeView(web);
+        web.destroy();
+        super.onDestroy();
+    }
 
     @Override
     protected void onPause() { web.onPause(); super.onPause(); }
@@ -632,7 +639,11 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void setTextScale(int pct) {
             prefs.edit().putInt("textScale", pct == 115 || pct == 130 ? pct : 100).apply();
-            runOnUiThread(() -> applyText());
+            /* un WebView deja folosit rămâne uneori la scara veche, și după
+               reîncărcarea paginii (văzut pe Android 11 și 15). Unul nou o ia
+               sigur, deci fereastra se reface, ca la o repornire. Linkul cu
+               care s-a deschis aplicația nu se mai urmează încă o dată. */
+            runOnUiThread(() -> { setIntent(new Intent(MainActivity.this, MainActivity.class)); recreate(); });
         }
 
         @JavascriptInterface

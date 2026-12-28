@@ -4,7 +4,7 @@
    din ecran, rotirea și repornirea o păstrează, „normală" dă pagina de la
    început, iar PDF-ul tipărit e același la orice mărime. */
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 const APK = process.argv[2], OUT = process.env.OUT || ".", PKG = "com.domusrenov.ebanist";
@@ -44,8 +44,9 @@ async function connect() {
       if (p) {
         ws = new WebSocket(p.webSocketDebuggerUrl.replace(/^ws:\/\/[^/]*/, "ws://127.0.0.1:9333"));
         await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
-        ws.onclose = () => console.log("  (legătura cu WebView s-a închis)"); ws.onmessage = (e) => { const m = JSON.parse(e.data), f = pend.get(m.id); if (typeof f === "function") { pend.delete(m.id); f(m); } };
-        for (let k = 0; k < 60; k++) { if (await ev("window.MAT_LOADED===true&&!!proj()").catch(() => false)) { await wait(4000); await ev("closeSheets()"); await wait(500); return; } await wait(1000); }
+        ws.onclose = () => { for (const f of pend.values()) f({ closed: true }); pend.clear(); }; ws.onmessage = (e) => { const m = JSON.parse(e.data), f = pend.get(m.id); if (typeof f === "function") { pend.delete(m.id); f(m); } };
+        if (!await ev("!!window.__old") && await ready()) { await wait(3000); return; }
+        ws.close();
       }
     } catch (e) { /* încă pornește */ }
     await wait(1000);
@@ -59,6 +60,19 @@ const ev = (x) => new Promise((r, j) => {
 });
 const start = async () => { sh(`am start -n ${PKG}/.MainActivity`); await connect(); };
 const size = () => ev("[innerWidth,Math.round(visualViewport.scale*100)/100,Math.round(visualViewport.width)]");
+/* aplicația încărcată, cu funcțiile text* din ramura de probat (emulatorul încarcă pagina publicată) */
+const TEXT = readFileSync(new URL("../../app/index.html", import.meta.url), "utf8").match(/\nfunction textNat[\s\S]*?\nfunction textCan\(\)[^\n]*/)[0];
+async function ready() {
+  for (let k = 0; k < 90; k++) {
+    if (await ev("window.MAT_LOADED===true&&!!proj()&&!window.__old").catch(() => false)) {
+      await ev(TEXT + ";0"); await ev("closeSheets()"); await wait(700); return true;
+    }
+    await wait(500);
+  }
+  return false;
+}
+/* setTextScale reface fereastra: legătura se ia de la capăt, cu WebView-ul nou */
+const scale = async (pct) => { await ev(`(window.__old=1,setTimeout(()=>EbanistAndroid.setTextScale(${pct}),50),0)`); await wait(1500); await connect(); };
 const near = (a, b) => Math.abs(a - b) <= 2;
 /* fiecare ecran pe rând: ce iese din lățime și cât a durat; captura după ce pagina s-a desenat */
 async function over(n) {
@@ -93,12 +107,14 @@ await wait(3000); console.log("  legătura:", sh("id -un"));
 /* emulatorul nu are placă video: 3D-ul desenat pe procesor îl oprește. Aici se probează așezarea paginii, deci WebGL e stins de la pornire */
 sh("echo '_ --disable-3d-apis' > /data/local/tmp/webview-command-line; chmod 644 /data/local/tmp/webview-command-line");
 sh("settings put system accelerometer_rotation 0; settings put system user_rotation 0");
+/* fără rețea aplicația arată „No connection" și proba n-are ce proba: se așteaptă ca telefonul să găsească adresa */
+for (let i = 0; !/^PING /m.test(sh("ping -c1 -W1 ebanist.com 2>&1; true")); i++) { if (i > 40) throw new Error("emulatorul nu are rețea (DNS)"); await wait(2000); }
 await start();
 console.log("WebView:", await ev("navigator.userAgent"), "· WebGL:", await ev(`!!document.createElement("canvas").getContext("webgl")`));
 const w0 = await size(); shot("normala"); ok("fără alegere: pagina are lățimea ecranului", w0[1] === 1 && (await ev("EbanistAndroid.textScale()")) === 100, w0);
 { const o = await over("t100"); ok("fără alegere: nimic nu iese din ecran (martor)", !o.length, o); }
 for (const s of [115, 130]) {
-  await ev(`EbanistAndroid.setTextScale(${s})`); const t = Date.now(); let w;
+  await scale(s); const t = Date.now(); let w;
   do { await wait(300); w = await size(); } while (!(near(w[0], w0[0] * 100 / s) && near(w[2], w[0])) && Date.now() - t < 20000);
   console.log(`  reașezată în ${Date.now() - t} ms (emulator fără placă video)`); await calm("text-" + s);
   ok(`text ${s} %: pagina se reașază pe lățimea ecranului`, near(w[0], w0[0] * 100 / s) && near(w[2], w[0]), w);
@@ -109,15 +125,18 @@ ok("culcat: scara rămâne", r[0] > w0[0] && near(r[2], r[0]), r);
 rotate(0); await wait(6000); const r2 = await size(); ok("înapoi în picioare: la fel", near(r2[0], w0[0] / 1.3), r2);
 sh(`am force-stop ${PKG}`); await wait(1000); await start(); const r3 = await size(); shot("repornita-130");
 ok("după repornire: scara rămâne", near(r3[0], w0[0] / 1.3) && near(r3[2], r3[0]), r3);
-/* prin Setări, ca omul; numai dacă pagina publicată știe deja scara nativă */
-if (await ev("typeof textNat==='function'")) {
-  const u = await ev(`(async()=>{$("btnSettings").click();const a=[$("sTextBox").hidden,$("sText").value];$("sText").value="1.15";$("sText").dispatchEvent(new Event("change"));await new Promise(r=>setTimeout(r,1500));a.push(innerWidth);closeSheets();return a})()`);
-  ok("Setări → Mărimea textului", !u[0] && u[1] === "1.3" && near(u[2], w0[0] / 1.15), u);
-} else console.log("· pagina publicată nu are încă alegerea nativă: Setările nu se probează");
-await ev("EbanistAndroid.setTextScale(100)"); await wait(2000); const z = await size(); shot("inapoi-normala");
-ok("«normală» dă pagina de la început", z[0] === w0[0] && z[1] === 1, z);
+/* prin Setări, ca omul: se alege, se închide foaia, pagina revine la mărimea nouă; de opt ori la rând */
+for (const [i, v] of ["1.15", "1", "1.3", "1", "1.15", "1.3", "1.15", "1"].entries()) {
+  const was = ["1.3", "1.15", "1", "1.3", "1", "1.15", "1.3", "1.15"][i];
+  const open = await ev(`(window.__old=1,$("btnSettings").click(),[$("sTextBox").hidden,$("sText").value])`);
+  if (i < 2) await calm("setari-" + was);
+  await ev(`($("sText").focus(),$("sText").value="${v}",$("sText").dispatchEvent(new Event("change")),closeSheets(),textApply(),0)`);
+  await wait(2000); await connect(); const w = await size(); await wait(3000); const w2 = await size();
+  ok(`Setări → ${v}: aplicată și rămâne`, !open[0] && open[1] === was && near(w[0], w0[0] / v) && near(w[2], w[0]) && String(w) === String(w2), [open, w, w2]);
+}
+const z = await size(); await calm("inapoi-normala"); ok("«normală» dă pagina de la început", z[0] === w0[0] && z[1] === 1, z);
 /* tiparul la urmă: dialogul Android stă peste aplicație și îi oprește pagina */
-const p0 = await pdf("pdf-100"); await ev("EbanistAndroid.setTextScale(130)"); await wait(2500); const p1 = await pdf("pdf-130");
+const p0 = await pdf("pdf-100"); await scale(130); await wait(1500); const p1 = await pdf("pdf-130");
 ok("documentul tipărit e același la text mare", p0 && p1 && shape(p0).pages === shape(p1).pages && Math.abs(p0.length - p1.length) < p0.length * .02, [shape(p0), shape(p1)]);
 ok("aplicația nu a căzut", !/FATAL EXCEPTION/.test(adb("logcat", "-d", "-b", "crash").toString()));
 if (bad) dump();
