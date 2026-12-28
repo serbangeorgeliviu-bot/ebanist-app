@@ -33,24 +33,37 @@ async function connect() {
   shot("nu-porneste"); throw new Error("WebView-ul nu a încărcat aplicația");
 }
 const ev = (x) => new Promise((r, j) => {
-  const id = ++seq, t = setTimeout(() => j(new Error("fără răspuns: " + x.slice(0, 60))), 30000);
+  const id = ++seq, t = setTimeout(() => j(new Error("fără răspuns: " + x.slice(0, 60))), 90000);
   pend.set(id, (m) => { clearTimeout(t); const q = m.result; if (!q || q.exceptionDetails) j(new Error(JSON.stringify(q || m).slice(0, 400))); else r(q.result.value); });
   ws.send(JSON.stringify({ id, method: "Runtime.evaluate", params: { expression: x, awaitPromise: true, returnByValue: true } }));
 });
 const start = async () => { sh(`am start -n ${PKG}/.MainActivity`); await connect(); };
 const size = () => ev("[innerWidth,Math.round(visualViewport.scale*100)/100,Math.round(visualViewport.width)]");
 const near = (a, b) => Math.abs(a - b) <= 2;
-const over = () => ev(`(async()=>{const o=[];for(const v of ["projects","build","list","nest","summary"]){setView(v);await new Promise(r=>setTimeout(r,500));const W=innerWidth,s=document.documentElement.scrollWidth;if(s>W+1)o.push([v,s,W])}setView("projects");return o})()`);
+/* fiecare ecran pe rând: ce iese din lățime și cât a durat; captura după ce pagina s-a desenat */
+async function over(n) {
+  const o = [];
+  for (const v of ["projects", "build", "list", "nest", "summary"]) {
+    const t = Date.now(), [s, w] = await ev(`(setView("${v}"),scrollTo(0,0),[document.documentElement.scrollWidth,innerWidth])`);
+    if (s > w + 1) o.push([v, s, w]);
+    await wait(3000); shot(n + "-" + v); console.log(`  ${n} ${v}: ${Date.now() - t} ms`);
+  }
+  await ev('setView("projects")'); return o;
+}
 
 /* PDF-ul pe care îl vede dialogul de tipărire: ia fișierul din printspooler (emulator cu root) */
 async function pdf(n) {
   sh("find /data/data/com.android.printspooler /data/user_de/0/com.android.printspooler -type f -name '*.pdf' -exec rm -f {} + 2>/dev/null; true");
-  await ev(`setView("list");EbanistAndroid.print("proba")`);
+  await ev(`(()=>{setView("list");PRINT_CAPTURE=[];$("btnPdf").click();const h=PRINT_CAPTURE[0]||"";PRINT_CAPTURE=null;if(h.length<2000)throw new Error("distinta nu s-a făcut");$("printArea").innerHTML=h;EbanistAndroid.print("proba")})()`);
   let f = "";
   for (let i = 0; i < 30 && !f; i++) { await wait(1000); f = sh("find /data/data/com.android.printspooler /data/user_de/0/com.android.printspooler -type f -name '*.pdf' -size +2k 2>/dev/null | head -1; true"); }
   await wait(2500); shot("tiparire-" + n);
   let b = null; if (f) { b = adb("exec-out", "cat", f); writeFileSync(`${OUT}/${n}.pdf`, b); }
-  sh("input keyevent 4"); await wait(1500);
+  sh("input keyevent 4"); await wait(4000); shot("dupa-" + n);
+  /* pagina trebuie să trăiască după dialog: ceasurile și desenarea merg */
+  const live = await Promise.race([ev("new Promise(r=>setTimeout(()=>requestAnimationFrame(()=>r(document.visibilityState)),50))").catch((e) => e.message), wait(15000).then(() => "oprită")]);
+  ok("după dialogul de tipărire pagina merge mai departe (" + n + ")", live === "visible", live);
+  console.log("  în față:", sh("dumpsys activity activities | grep -m2 -i 'ResumedActivity'; true"));
   return b;
 }
 const shape = (b) => { if (!b) return null; const s = b.toString("latin1"); return { pages: (s.match(/\/Type\s*\/Page\b/g) || []).length, bytes: b.length }; };
@@ -60,14 +73,11 @@ sh("settings put system accelerometer_rotation 0; settings put system user_rotat
 await start();
 console.log("WebView:", await ev("navigator.userAgent"));
 const w0 = await size(); shot("normala"); ok("fără alegere: pagina are lățimea ecranului", w0[1] === 1 && (await ev("EbanistAndroid.textScale()")) === 100, w0);
-const p0 = await pdf("pdf-normala");
 for (const s of [115, 130]) {
   await ev(`EbanistAndroid.setTextScale(${s})`); await wait(2000); const w = await size(); shot("text-" + s);
   ok(`text ${s} %: pagina se reașază pe lățimea ecranului`, near(w[0], w0[0] * 100 / s) && near(w[2], w[0]), w);
-  const o = await over(); ok(`text ${s} %: nimic nu iese din ecran`, !o.length, o);
+  const o = await over("t" + s); ok(`text ${s} %: nimic nu iese din ecran`, !o.length, o);
 }
-const p1 = await pdf("pdf-130");
-ok("documentul tipărit e același la text mare", p0 && p1 && shape(p0).pages === shape(p1).pages && Math.abs(p0.length - p1.length) < p0.length * .02, [shape(p0), shape(p1)]);
 sh("settings put system user_rotation 1"); await wait(4000); const r = await size(); shot("culcat-130");
 ok("culcat: scara rămâne", r[0] > w0[0] && near(r[2], r[0]), r);
 sh("settings put system user_rotation 0"); await wait(4000); const r2 = await size(); ok("înapoi în picioare: la fel", near(r2[0], w0[0] / 1.3), r2);
@@ -80,5 +90,8 @@ if (await ev("typeof textNat==='function'")) {
 } else console.log("· pagina publicată nu are încă alegerea nativă: Setările nu se probează");
 await ev("EbanistAndroid.setTextScale(100)"); await wait(2000); const z = await size(); shot("inapoi-normala");
 ok("«normală» dă pagina de la început", z[0] === w0[0] && z[1] === 1, z);
+/* tiparul la urmă: dialogul Android stă peste aplicație și îi oprește pagina */
+const p0 = await pdf("pdf-100"); await ev("EbanistAndroid.setTextScale(130)"); await wait(2500); const p1 = await pdf("pdf-130");
+ok("documentul tipărit e același la text mare", p0 && p1 && shape(p0).pages === shape(p1).pages && Math.abs(p0.length - p1.length) < p0.length * .02, [shape(p0), shape(p1)]);
 ok("aplicația nu a căzut", !/FATAL EXCEPTION/.test(adb("logcat", "-d", "-b", "crash").toString()));
 process.exit(bad ? 1 : 0);
