@@ -5,6 +5,7 @@
    început, iar PDF-ul tipărit e același la orice mărime. */
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 
 const APK = process.argv[2], OUT = process.env.OUT || ".", PKG = "com.domusrenov.ebanist";
 const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
@@ -23,6 +24,15 @@ const dump = () => { try { writeFileSync(`${OUT}/logcat.txt`, execFileSync("adb"
 process.on("uncaughtException", (e) => { console.log("✗ " + e.message.slice(0, 400)); dump(); process.exit(1); });
 const ok = (n, c, d) => { console.log((c ? "✓ " : "✗ ") + n + (d === undefined ? "" : "  → " + JSON.stringify(d))); if (!c) bad++; };
 const shot = (n) => writeFileSync(`${OUT}/${n}.png`, adb("exec-out", "screencap", "-p"));
+/* captura după ce ecranul s-a liniștit: trei imagini la rând identice (fără bara de stare, cu ceasul) */
+async function calm(n) {
+  const cap = () => createHash("md5").update(adb("exec-out", "screencap").subarray(16 + 1080 * 4 * 130)).digest("hex");
+  let a = "", same = 0; const t = Date.now();
+  while (same < 2 && Date.now() - t < 30000) { await wait(1200); const b = cap(); same = b === a ? same + 1 : 0; a = b; }
+  shot(n); if (same < 2) console.log("  " + n + ": ecranul încă se schimba după 30 s"); return same >= 2;
+}
+/* numele comenzii diferă între versiuni: cea necunoscută se ignoră */
+const rotate = (r) => sh(`settings put system user_rotation ${r}; wm user-rotation lock ${r} >/dev/null 2>&1; wm set-user-rotation lock ${r} >/dev/null 2>&1; true`);
 
 let ws, seq = 0; const pend = new Map();
 async function connect() {
@@ -56,7 +66,7 @@ async function over(n) {
   for (const v of ["projects", "build", "list", "nest", "summary"]) {
     const t = Date.now(), [s, w] = await ev(`(setView("${v}"),scrollTo(0,0),[document.documentElement.scrollWidth,innerWidth])`);
     if (s > w + 1) o.push([v, s, w]);
-    await wait(3000); shot(n + "-" + v); console.log(`  ${n} ${v}: ${Date.now() - t} ms`);
+    await calm(n + "-" + v); console.log(`  ${n} ${v}: ${Date.now() - t} ms`);
   }
   await ev('setView("projects")'); return o;
 }
@@ -86,14 +96,15 @@ sh("settings put system accelerometer_rotation 0; settings put system user_rotat
 await start();
 console.log("WebView:", await ev("navigator.userAgent"), "· WebGL:", await ev(`!!document.createElement("canvas").getContext("webgl")`));
 const w0 = await size(); shot("normala"); ok("fără alegere: pagina are lățimea ecranului", w0[1] === 1 && (await ev("EbanistAndroid.textScale()")) === 100, w0);
+{ const o = await over("t100"); ok("fără alegere: nimic nu iese din ecran (martor)", !o.length, o); }
 for (const s of [115, 130]) {
   await ev(`EbanistAndroid.setTextScale(${s})`); await wait(4000); const w = await size(); shot("text-" + s);
   ok(`text ${s} %: pagina se reașază pe lățimea ecranului`, near(w[0], w0[0] * 100 / s) && near(w[2], w[0]), w);
   const o = await over("t" + s); ok(`text ${s} %: nimic nu iese din ecran`, !o.length, o);
 }
-sh("settings put system user_rotation 1"); await wait(4000); const r = await size(); shot("culcat-130");
+rotate(1); await wait(6000); const r = await size(); await calm("culcat-130");
 ok("culcat: scara rămâne", r[0] > w0[0] && near(r[2], r[0]), r);
-sh("settings put system user_rotation 0"); await wait(4000); const r2 = await size(); ok("înapoi în picioare: la fel", near(r2[0], w0[0] / 1.3), r2);
+rotate(0); await wait(6000); const r2 = await size(); ok("înapoi în picioare: la fel", near(r2[0], w0[0] / 1.3), r2);
 sh(`am force-stop ${PKG}`); await wait(1000); await start(); const r3 = await size(); shot("repornita-130");
 ok("după repornire: scara rămâne", near(r3[0], w0[0] / 1.3) && near(r3[2], r3[0]), r3);
 /* prin Setări, ca omul; numai dacă pagina publicată știe deja scara nativă */
