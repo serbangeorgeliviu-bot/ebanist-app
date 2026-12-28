@@ -4,7 +4,7 @@
    din ecran, rotirea și repornirea o păstrează, „normală" dă pagina de la
    început, iar PDF-ul tipărit e același la orice mărime. */
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 const APK = process.argv[2], OUT = process.env.OUT || ".", PKG = "com.domusrenov.ebanist";
@@ -109,13 +109,24 @@ ok("culcat: scara rămâne", r[0] > w0[0] && near(r[2], r[0]), r);
 rotate(0); await wait(6000); const r2 = await size(); ok("înapoi în picioare: la fel", near(r2[0], w0[0] / 1.3), r2);
 sh(`am force-stop ${PKG}`); await wait(1000); await start(); const r3 = await size(); shot("repornita-130");
 ok("după repornire: scara rămâne", near(r3[0], w0[0] / 1.3) && near(r3[2], r3[0]), r3);
-/* prin Setări, ca omul; numai dacă pagina publicată știe deja scara nativă */
-if (await ev("typeof textNat==='function'")) {
-  const u = await ev(`(async()=>{$("btnSettings").click();const a=[$("sTextBox").hidden,$("sText").value];$("sText").value="1.15";$("sText").dispatchEvent(new Event("change"));await new Promise(r=>setTimeout(r,1500));a.push(innerWidth);closeSheets();return a})()`);
-  ok("Setări → Mărimea textului", !u[0] && u[1] === "1.3" && near(u[2], w0[0] / 1.15), u);
-} else console.log("· pagina publicată nu are încă alegerea nativă: Setările nu se probează");
-await ev("EbanistAndroid.setTextScale(100)"); await wait(2000); const z = await size(); shot("inapoi-normala");
-ok("«normală» dă pagina de la început", z[0] === w0[0] && z[1] === 1, z);
+/* prin Setări, ca omul, cu foaia deschisă și de mai multe ori la rând. Emulatorul încarcă pagina publicată,
+   deci funcțiile text* se iau din ramura de probat */
+{
+  const src = readFileSync(new URL("../../app/index.html", import.meta.url), "utf8").match(/\nfunction textNat[\s\S]*?\nfunction textCan\(\)[^\n]*/)[0];
+  await ev(src + ";0");
+  const open = await ev(`($("btnSettings").click(),[$("sTextBox").hidden,$("sText").value])`);
+  ok("Setări: alegerea se vede și arată mărimea de acum", !open[0] && open[1] === "1.3", open);
+  await calm("setari-130");
+  for (const v of ["1.15", "1", "1.3", "1", "1.15", "1.3", "1.15", "1"]) {
+    await ev(`($("sText").focus(),$("sText").value="${v}",$("sText").dispatchEvent(new Event("change")))`);
+    const t = Date.now(), seen = []; let w;
+    do { await wait(250); w = await size(); if (String(w) !== String(seen.at(-1))) seen.push(w); }
+    while (!(near(w[0], w0[0] / v) && near(w[2], w[0])) && Date.now() - t < 20000);
+    ok(`Setări → ${v}: reașezată`, near(w[0], w0[0] / v) && near(w[2], w[0]), [Date.now() - t + " ms", ...seen]);
+  }
+  await calm("setari-normala"); await ev("closeSheets()"); await wait(1000);
+}
+const z = await size(); await calm("inapoi-normala"); ok("«normală» dă pagina de la început", z[0] === w0[0] && z[1] === 1, z);
 /* tiparul la urmă: dialogul Android stă peste aplicație și îi oprește pagina */
 const p0 = await pdf("pdf-100"); await ev("EbanistAndroid.setTextScale(130)"); await wait(2500); const p1 = await pdf("pdf-130");
 ok("documentul tipărit e același la text mare", p0 && p1 && shape(p0).pages === shape(p1).pages && Math.abs(p0.length - p1.length) < p0.length * .02, [shape(p0), shape(p1)]);

@@ -7595,7 +7595,7 @@ function textSet(v){
   document.querySelector("meta[name=viewport]").setAttribute("content",v==="1"?VP0:"initial-scale="+v+", viewport-fit=cover");
 }
 /* numai pe telefon și tabletă: calculatorul are Ctrl +, iar o aplicație din Play mai veche de 1.5.0 nu știe scara */
-function textCan(){ return matchMedia("(pointer:coarse)").matches&&(!window.EbanistAndroid||textNat()); }
+function textCan(){ return textNat()||matchMedia("(pointer:coarse)").matches&&!window.EbanistAndroid; }
 function themeMeta(){
   const m=document.querySelector('meta[name="theme-color"]');
   if(!m)return;
