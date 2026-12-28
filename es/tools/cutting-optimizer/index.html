@@ -838,7 +838,7 @@ html.xh input,html.xh textarea{cursor:text}
 @media (max-width:359px){.top .bar>.tt-btn{display:none}}
 @media (max-width:760px){.panel3d{right:0}}
 .devs{overflow-x:clip}
-[data-cat=measure]{--cc:#1f6391}[data-cat=design]{--cc:#17694a}[data-cat=hw]{--cc:#6b4fa0}[data-cat=cut]{--cc:#a8480f}[data-cat=client]{--cc:#7d5c00}[data-cat=site]{--cc:#a3324f}
+[data-cat=start]{--cc:#5d6420}[data-cat=app]{--cc:#4a5a63}[data-cat=measure]{--cc:#1f6391}[data-cat=design]{--cc:#17694a}[data-cat=hw]{--cc:#6b4fa0}[data-cat=cut]{--cc:#a8480f}[data-cat=client]{--cc:#7d5c00}[data-cat=site]{--cc:#a3324f}
 .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(28px,4vw,56px);align-items:start}
 .cat{padding:clamp(18px,2vw,26px);border-radius:var(--r);background:color-mix(in srgb,var(--cc) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--cc) 26%,transparent);border-top:4px solid var(--cc)}
 .cat h3{display:flex;align-items:center;gap:12px;font:400 clamp(1.35rem,1.9vw,1.7rem)/1.15 var(--serif);color:var(--cc)}
@@ -856,6 +856,22 @@ html.xh input,html.xh textarea{cursor:text}
 @media (max-width:960px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.cats{grid-template-columns:1fr;gap:10px}}
 @media (max-width:620px){.types{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}}
+.howto .blog-hero{max-width:1100px}.how-h{display:flex;align-items:center;gap:16px}.how-h .tl-ic{width:44px;height:44px;flex:none;color:var(--cc)}
+.how-q{display:block;width:100%;max-width:520px;min-height:52px;margin-top:28px;padding:12px 18px;border:1px solid var(--line2);border-radius:14px;background:var(--paper);color:var(--txt);font:inherit;font-size:17px}.how-q[hidden]{display:none}
+.how-cats{padding-bottom:clamp(40px,6vw,80px)}.how-cats .cat h2{display:flex;align-items:center;gap:12px;font:400 clamp(1.35rem,1.9vw,1.7rem)/1.15 var(--serif)}.how-cats .cat h2 .tl-ic{color:var(--cc)}.how-cats .cat h2 a{color:var(--cc);text-decoration:none}
+.how-cats ul{list-style:none;margin:0;padding:0}.how-cats li{border-top:1px solid color-mix(in srgb,var(--cc) 20%,transparent)}.how-cats li a{display:flex;align-items:center;min-height:44px;padding:6px 0;color:var(--txt);text-decoration:none;font-size:15px;font-weight:550}.how-cats li a:hover{color:var(--cc);text-decoration:underline}
+.how-a{position:absolute;margin-top:-76px}.how-pro{display:inline-block;vertical-align:middle;padding:3px 9px;border-radius:999px;background:var(--gold-ink);color:#fff;font:600 12px/1.4 var(--sans,inherit);letter-spacing:.04em}
+.how-try{margin-top:22px}.howto .hp-fig video{display:block;width:100%;max-width:330px;height:auto;border-radius:20px;border:1px solid var(--line2);background:#06150f;box-shadow:0 18px 44px -20px rgba(14,59,42,.35)}.howto .hp-fig-wide video{max-width:100%;border-radius:14px}
+.how-more{display:flex;flex-wrap:wrap;gap:10px;padding-top:32px;padding-bottom:24px;border-top:1px solid var(--line)}.how-more a{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--cc) 30%,transparent);background:color-mix(in srgb,var(--cc) 8%,var(--paper));color:var(--cc);text-decoration:none;font-weight:600}.how-more .tl-ic{width:22px;height:22px;flex:none}
+@media (max-width:760px){.howto .hp-fig video{margin:0 auto}}
+.cat-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:clamp(24px,3vw,44px)}
+.cat-t{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:6px;align-items:center;padding:clamp(14px,1.6vw,22px);border-radius:var(--r);text-decoration:none;color:var(--txt2);background:color-mix(in srgb,var(--cc) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--cc) 26%,transparent);border-top:4px solid var(--cc)}
+.cat-t:hover{border-color:var(--cc)}.cat-t .tl-ic{width:26px;height:26px;color:var(--cc)}.cat-t b{font:400 clamp(1.15rem,1.7vw,1.5rem)/1.15 var(--serif);color:var(--cc)}.cat-t span{grid-column:1/-1;font-size:15px;line-height:1.4}
+.news-sec .cta-row,.vs-soc{margin-top:clamp(22px,2.4vw,34px)}
+.cmp-d{margin-top:22px;border:1px solid var(--line2);border-radius:var(--r);background:var(--paper)}.cmp-d summary{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;padding:12px 20px;cursor:pointer;font-weight:600;list-style:none}.cmp-d summary::-webkit-details-marker{display:none}.cmp-d summary::after{content:"+";font-size:22px;color:var(--gold-ink)}.cmp-d[open] summary::after{content:"–"}.cmp-d .cmp-wrap{margin-top:0}
+.feat .blog-hero{max-width:1100px}
+@media (max-width:760px){.cat-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cat-t span{font-size:14px}}
+@media (max-width:359px){.cat-tiles{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Optimizador de corte","description":"Optimizador de corte online gratuito: introduce el tamaño del tablero y las piezas, obtén el plan de corte de guillotina con cortes numerados, número de tableros y aprovechamiento. Sin registro.","inLanguage":"es","url":"https://ebanist.com/es/tools/cutting-optimizer/","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"isPartOf":{"@type":"WebSite","name":"Ebanist","url":"https://ebanist.com"}}</script>
 <script data-goatcounter="https://ebanist.goatcounter.com/count" data-goatcounter-settings='{"allow_local":false}' async src="/site/js/count.js"></script>
@@ -999,6 +1015,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
       </div>
     </div>
     <nav class="foot-nav" aria-label="Footer">
+      <a href="/es/howto/">Cómo se hace</a>
       <a href="/es/help/">Ayuda</a>
       <a href="/es/tools/cutting-optimizer/">Optimizador de corte</a>
       <a href="/es/blog/">Blog</a>

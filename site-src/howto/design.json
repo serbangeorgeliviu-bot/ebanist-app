@@ -1,0 +1,1912 @@
+{
+ "items": [
+  {
+   "id": "btnNewProject",
+   "els": [
+    "btnNewProject"
+   ],
+   "t": {
+    "ro": {
+     "title": "Creează un proiect nou",
+     "use": "Fiecare lucrare stă în proiectul ei: corpurile, lista de piese și documentele. De aici începi.",
+     "steps": [
+      "Deschide **Proiecte** și apasă **Proiect nou**.",
+      "Scrie **Nume proiect**. E singurul câmp obligatoriu.",
+      "Dacă vrei, adaugă **Client**, **Termen** și **Notițe**. Le poți completa și mai târziu.",
+      "Apasă **Salvează**. Proiectul apare primul în listă și devine proiectul activ.",
+      "Apasă **Mobilier** pe cardul proiectului ca să pui primul corp."
+     ],
+     "tip": "În planul gratuit ai un proiect al tău. Exemplul de la pornire și proiectele demo nu se numără. Creionul de pe card deschide **Modifică proiectul**."
+    },
+    "en": {
+     "title": "Create a new project",
+     "use": "Each job has its own project: the cabinets, the parts list and the documents. This is where you start.",
+     "steps": [
+      "Open **Projects** and tap **New project**.",
+      "Type the **Project name**. It is the only required field.",
+      "If you like, add **Client**, **Deadline** and **Notes**. You can also fill them in later.",
+      "Tap **Save**. The project goes to the top of the list and becomes the active one.",
+      "Tap **Furniture** on the project card to add the first cabinet."
+     ],
+     "tip": "The free plan includes one project of your own. The starter example and the demo projects do not count. The pencil on the card opens **Edit project**."
+    },
+    "it": {
+     "title": "Crea un nuovo progetto",
+     "use": "Ogni lavoro ha il suo progetto: i mobili, la distinta e i documenti. Si comincia da qui.",
+     "steps": [
+      "Apri **Progetti** e tocca **Nuovo progetto**.",
+      "Scrivi **Nome progetto**. È l'unico campo obbligatorio.",
+      "Se vuoi, aggiungi **Cliente**, **Scadenza** e **Note**. Puoi compilarli anche più tardi.",
+      "Tocca **Salva**. Il progetto va in cima all'elenco e diventa quello attivo.",
+      "Tocca **Mobile** sulla scheda del progetto per inserire il primo mobile."
+     ],
+     "tip": "Il piano gratuito comprende un progetto tuo. L'esempio iniziale e i progetti demo non contano. La matita sulla scheda apre **Modifica progetto**."
+    },
+    "fr": {
+     "title": "Créer un nouveau projet",
+     "use": "Chaque chantier a son projet : les meubles, la liste des pièces et les documents. C'est le point de départ.",
+     "steps": [
+      "Ouvrez **Projets** et touchez **Nouveau projet**.",
+      "Saisissez **Nom du projet**. C'est le seul champ obligatoire.",
+      "Si vous le souhaitez, ajoutez **Client**, **Échéance** et **Notes**. Vous pourrez aussi les remplir plus tard.",
+      "Touchez **Enregistrer**. Le projet passe en tête de liste et devient le projet actif.",
+      "Touchez **Meuble** sur la carte du projet pour ajouter le premier meuble."
+     ],
+     "tip": "La formule gratuite comprend un projet à vous. L'exemple de départ et les projets démo ne comptent pas. Le crayon de la carte ouvre **Modifier le projet**."
+    },
+    "de": {
+     "title": "Ein neues Projekt anlegen",
+     "use": "Jeder Auftrag bekommt sein eigenes Projekt mit Möbeln, Teileliste und Dokumenten. Hier fangen Sie an.",
+     "steps": [
+      "Öffnen Sie **Projekte** und tippen Sie auf **Neues Projekt**.",
+      "Geben Sie unter **Projektname** einen Namen ein. Nur dieses Feld ist Pflicht.",
+      "Ergänzen Sie bei Bedarf **Kunde**, **Liefertermin** und **Notizen**. Das geht auch später.",
+      "Tippen Sie auf **Speichern**. Das Projekt steht nun oben in der Liste und ist das aktive Projekt.",
+      "Tippen Sie auf der Projektkarte auf **Möbel**, um das erste Möbel hinzuzufügen."
+     ],
+     "tip": "Kostenlos ist ein eigenes Projekt. Das Startbeispiel und die Demo-Projekte zählen nicht mit. Der Stift auf der Karte öffnet **Projekt bearbeiten**."
+    },
+    "pl": {
+     "title": "Utwórz nowy projekt",
+     "use": "Każde zlecenie ma swój projekt: meble, listę części i dokumenty. Od tego zaczynasz.",
+     "steps": [
+      "Otwórz **Projekty** i dotknij **Nowy projekt**.",
+      "Wypełnij pole **Nazwa projektu**. Tylko ono jest wymagane.",
+      "Jeśli chcesz, dodaj **Klient**, **Termin** i **Notatki**. Możesz je uzupełnić później.",
+      "Dotknij **Zapisz**. Projekt trafia na początek listy i staje się aktywny.",
+      "Dotknij **Mebel** na karcie projektu, aby dodać pierwszy mebel."
+     ],
+     "tip": "W darmowym planie masz jeden własny projekt. Przykład startowy i projekty demo się nie liczą. Ołówek na karcie otwiera **Edytuj projekt**."
+    },
+    "es": {
+     "title": "Crea un proyecto nuevo",
+     "use": "Cada trabajo tiene su proyecto: los muebles, la lista de piezas y los documentos. Se empieza por aquí.",
+     "steps": [
+      "Abre **Proyectos** y toca **Nuevo proyecto**.",
+      "Escribe el **Nombre del proyecto**. Es el único campo obligatorio.",
+      "Si quieres, añade **Cliente**, **Plazo** y **Notas**. También puedes rellenarlos después.",
+      "Toca **Guardar**. El proyecto pasa al principio de la lista y queda como activo.",
+      "Toca **Mueble** en la tarjeta del proyecto para añadir el primer mueble."
+     ],
+     "tip": "El plan gratuito incluye un proyecto tuyo. El ejemplo inicial y los proyectos demo no cuentan. El lápiz de la tarjeta abre **Editar proyecto**."
+    }
+   }
+  },
+  {
+   "id": "btnDemo",
+   "els": [
+    "btnDemo"
+   ],
+   "t": {
+    "ro": {
+     "title": "Încearcă un proiect demo",
+     "use": "Vrei să vezi aplicația cu mobilier gata făcut, înainte să lucrezi la al tău? Se încarcă o copie; proiectele tale nu se ating.",
+     "steps": [
+      "Deschide **Proiecte** și apasă **Proiecte demo**.",
+      "Alege o amenajare: bucătărie, living, dormitor sau colecția „Calma Materica”.",
+      "Apasă **Deschide**. Un proiect se deschide direct în vederea 3D; colecția apare în **Proiecte**, cu câte un folder pe cameră.",
+      "Trage cu degetul pe 3D ca să rotești corpul.",
+      "Deschide **Piese** ca să vezi lista de piese."
+     ],
+     "tip": "Copia nu intră în limita planului gratuit. Dacă salvezi ceva în **Modifică proiectul** sau o duplici, se numără ca un proiect al tău."
+    },
+    "en": {
+     "title": "Try a demo project",
+     "use": "Want to see the app with finished furniture before you start your own? A copy is loaded; your projects are not touched.",
+     "steps": [
+      "Open **Projects** and tap **Demo projects**.",
+      "Pick an interior: kitchen, living room, bedroom or the “Calma Materica” collection.",
+      "Tap **Open**. A project opens straight in the 3D view; the collection appears in **Projects**, with one folder per room.",
+      "Drag on the 3D view to turn the cabinet.",
+      "Open **Parts** to see the parts list."
+     ],
+     "tip": "The copy does not count towards the free plan limit. If you save anything in **Edit project** or duplicate it, it counts as your own project."
+    },
+    "it": {
+     "title": "Prova un progetto demo",
+     "use": "Vuoi vedere l'app con mobili già pronti prima di iniziare il tuo? Si carica una copia; i tuoi progetti non si toccano.",
+     "steps": [
+      "Apri **Progetti** e tocca **Progetti demo**.",
+      "Scegli un ambiente: cucina, soggiorno, camera da letto o la collezione «Calma Materica».",
+      "Tocca **Apri**. Un progetto si apre subito nella vista 3D; la collezione compare in **Progetti**, con una cartella per stanza.",
+      "Trascina sul 3D per ruotare il mobile.",
+      "Apri **Pezzi** per vedere l'elenco dei pezzi."
+     ],
+     "tip": "La copia non conta nel limite del piano gratuito. Se salvi qualcosa in **Modifica progetto** o la duplichi, conta come un tuo progetto."
+    },
+    "fr": {
+     "title": "Essayer un projet démo",
+     "use": "Vous voulez voir l'application avec des meubles déjà faits avant de commencer le vôtre ? Une copie est chargée ; vos projets ne sont pas touchés.",
+     "steps": [
+      "Ouvrez **Projets** et touchez **Projets démo**.",
+      "Choisissez un aménagement : cuisine, salon, chambre ou la collection « Calma Materica ».",
+      "Touchez **Ouvrir**. Un projet s'ouvre directement dans la vue 3D ; la collection apparaît dans **Projets**, avec un dossier par pièce.",
+      "Faites glisser le doigt sur la 3D pour tourner le meuble.",
+      "Ouvrez **Pièces** pour voir la liste des pièces."
+     ],
+     "tip": "La copie ne compte pas dans la limite de la formule gratuite. Si vous enregistrez quelque chose dans **Modifier le projet** ou la dupliquez, elle compte comme un projet à vous."
+    },
+    "de": {
+     "title": "Ein Demo-Projekt ausprobieren",
+     "use": "Möchten Sie die App mit fertigen Möbeln sehen, bevor Sie selbst beginnen? Es wird eine Kopie geladen; Ihre Projekte bleiben unberührt.",
+     "steps": [
+      "Öffnen Sie **Projekte** und tippen Sie auf **Demo-Projekte**.",
+      "Wählen Sie eine Einrichtung: Küche, Wohnzimmer, Schlafzimmer oder die Sammlung „Calma Materica“.",
+      "Tippen Sie auf **Öffnen**. Ein Projekt öffnet sich direkt in der 3D-Ansicht; die Sammlung erscheint unter **Projekte** mit einem Ordner pro Raum.",
+      "Ziehen Sie mit dem Finger über die 3D-Ansicht, um das Möbel zu drehen.",
+      "Öffnen Sie **Teile**, um die Teileliste zu sehen."
+     ],
+     "tip": "Die Kopie zählt nicht zum Limit der kostenlosen Version. Speichern Sie etwas unter **Projekt bearbeiten** oder duplizieren Sie sie, zählt sie als eigenes Projekt."
+    },
+    "pl": {
+     "title": "Wypróbuj projekt demo",
+     "use": "Chcesz zobaczyć aplikację z gotowymi meblami, zanim zaczniesz własne? Wczytuje się kopia; Twoje projekty pozostają nietknięte.",
+     "steps": [
+      "Otwórz **Projekty** i dotknij **Projekty demo**.",
+      "Wybierz wnętrze: kuchnię, salon, sypialnię albo kolekcję „Calma Materica”.",
+      "Dotknij **Otwórz**. Projekt otwiera się od razu w widoku 3D; kolekcja pojawia się w **Projekty**, z folderem na każde pomieszczenie.",
+      "Przeciągnij palcem po widoku 3D, aby obrócić mebel.",
+      "Otwórz **Części**, aby zobaczyć listę części."
+     ],
+     "tip": "Kopia nie wlicza się do limitu darmowego planu. Jeśli zapiszesz coś w **Edytuj projekt** albo ją powielisz, liczy się jako Twój projekt."
+    },
+    "es": {
+     "title": "Prueba un proyecto demo",
+     "use": "¿Quieres ver la aplicación con muebles ya hechos antes de empezar el tuyo? Se carga una copia; tus proyectos no se tocan.",
+     "steps": [
+      "Abre **Proyectos** y toca **Proyectos demo**.",
+      "Elige un ambiente: cocina, salón, dormitorio o la colección «Calma Materica».",
+      "Toca **Abrir**. Un proyecto se abre directamente en la vista 3D; la colección aparece en **Proyectos**, con una carpeta por estancia.",
+      "Arrastra el dedo sobre el 3D para girar el mueble.",
+      "Abre **Piezas** para ver la lista de piezas."
+     ],
+     "tip": "La copia no cuenta en el límite del plan gratuito. Si guardas algo en **Editar proyecto** o la duplicas, cuenta como un proyecto tuyo."
+    }
+   }
+  },
+  {
+   "id": "btnPhotoAI",
+   "els": [
+    "btnPhotoAI"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Corpuri dintr-o poză, cu AI-ul tău",
+     "use": "Ai o poză cu un mobilier care îi place clientului? Ebanist scrie cererea cu măsurile tale, AI-ul tău citește poza, iar răspunsul devine corpuri cu listă de piese.",
+     "steps": [
+      "În **Proiecte**, apasă **Dintr-o poză**.",
+      "Alege **Ce e în poză** și scrie lățimea peretelui, înălțimea și adâncimea.",
+      "Apasă **Copiază cererea**.",
+      "În chatul tău (Claude, ChatGPT sau Gemini), atașează poza, lipește cererea și trimite.",
+      "Copiază răspunsul, lipește-l în Ebanist și apasă **Verifică**.",
+      "Verifică lista de corpuri, apoi apasă **Construiește în proiect**."
+     ],
+     "tip": "Cererea și verificarea sunt gratuite; **Construiește în proiect** cere Pro. AI-ul poate greși: controlează cotele înainte de tăiere. Poza rămâne în chatul tău, nu ajunge la Ebanist."
+    },
+    "en": {
+     "title": "Cabinets from a photo, with your own AI",
+     "use": "Have a photo of furniture your client likes? Ebanist writes the request with your measurements, your AI reads the photo, and the answer becomes cabinets with a parts list.",
+     "steps": [
+      "In **Projects**, tap **From a photo**.",
+      "Choose **What is in the photo** and type the wall width, the height and the depth.",
+      "Tap **Copy the request**.",
+      "In your chat (Claude, ChatGPT or Gemini), attach the photo, paste the request and send.",
+      "Copy the answer, paste it into Ebanist and tap **Check**.",
+      "Go through the list of cabinets, then tap **Build in a project**."
+     ],
+     "tip": "The request and the check are free; **Build in a project** needs Pro. The AI can be wrong: check the sizes before cutting. The photo stays in your chat and never reaches Ebanist."
+    },
+    "it": {
+     "title": "Mobili da una foto, con la tua AI",
+     "use": "Hai la foto di un mobile che piace al cliente? Ebanist scrive la richiesta con le tue misure, la tua AI legge la foto e la risposta diventa mobili con la distinta.",
+     "steps": [
+      "In **Progetti**, tocca **Da una foto**.",
+      "Scegli **Cosa c'è nella foto** e scrivi larghezza della parete, altezza e profondità.",
+      "Tocca **Copia la richiesta**.",
+      "Nella tua chat (Claude, ChatGPT o Gemini), allega la foto, incolla la richiesta e invia.",
+      "Copia la risposta, incollala in Ebanist e tocca **Controlla**.",
+      "Controlla l'elenco dei corpi, poi tocca **Costruisci nel progetto**."
+     ],
+     "tip": "La richiesta e il controllo sono gratuiti; **Costruisci nel progetto** richiede Pro. L'AI può sbagliare: controlla le misure prima di tagliare. La foto resta nella tua chat, non arriva a Ebanist."
+    },
+    "fr": {
+     "title": "Des meubles à partir d'une photo, avec votre IA",
+     "use": "Vous avez la photo d'un meuble qui plaît au client ? Ebanist rédige la demande avec vos mesures, votre IA lit la photo et la réponse devient des meubles avec leur liste de débit.",
+     "steps": [
+      "Dans **Projets**, touchez **À partir d'une photo**.",
+      "Choisissez **Ce que montre la photo** et saisissez la largeur du mur, la hauteur et la profondeur.",
+      "Touchez **Copier la demande**.",
+      "Dans votre chat (Claude, ChatGPT ou Gemini), joignez la photo, collez la demande et envoyez.",
+      "Copiez la réponse, collez-la dans Ebanist et touchez **Vérifier**.",
+      "Vérifiez la liste des caissons, puis touchez **Construire dans un projet**."
+     ],
+     "tip": "La demande et la vérification sont gratuites ; **Construire dans un projet** nécessite Pro. L'IA peut se tromper : contrôlez les cotes avant la découpe. La photo reste dans votre chat et n'arrive jamais chez Ebanist."
+    },
+    "de": {
+     "title": "Möbel aus einem Foto, mit Ihrer eigenen KI",
+     "use": "Sie haben ein Foto von einem Möbel, das dem Kunden gefällt? Ebanist schreibt die Anfrage mit Ihren Maßen, Ihre KI liest das Foto, und aus der Antwort werden Möbel mit Teileliste.",
+     "steps": [
+      "Tippen Sie unter **Projekte** auf **Aus einem Foto**.",
+      "Wählen Sie **Was das Foto zeigt** und geben Sie Wandbreite, Höhe und Tiefe ein.",
+      "Tippen Sie auf **Anfrage kopieren**.",
+      "Hängen Sie in Ihrem Chat (Claude, ChatGPT oder Gemini) das Foto an, fügen Sie die Anfrage ein und senden Sie sie ab.",
+      "Kopieren Sie die Antwort, fügen Sie sie in Ebanist ein und tippen Sie auf **Prüfen**.",
+      "Prüfen Sie die Liste der Korpusse und tippen Sie dann auf **Im Projekt bauen**."
+     ],
+     "tip": "Anfrage und Prüfung sind kostenlos; **Im Projekt bauen** erfordert Pro. Die KI kann sich irren: Prüfen Sie die Maße vor dem Zuschnitt. Das Foto bleibt in Ihrem Chat und gelangt nie zu Ebanist."
+    },
+    "pl": {
+     "title": "Meble ze zdjęcia, z Twoją AI",
+     "use": "Masz zdjęcie mebla, który podoba się klientowi? Ebanist pisze prośbę z Twoimi wymiarami, Twoja AI czyta zdjęcie, a z odpowiedzi powstają meble z listą części.",
+     "steps": [
+      "W **Projekty** dotknij **Ze zdjęcia**.",
+      "Wybierz **Co jest na zdjęciu** i wpisz szerokość ściany, wysokość i głębokość.",
+      "Dotknij **Skopiuj prośbę**.",
+      "W swoim czacie (Claude, ChatGPT lub Gemini) dołącz zdjęcie, wklej prośbę i wyślij.",
+      "Skopiuj odpowiedź, wklej ją w Ebanist i dotknij **Sprawdź**.",
+      "Przejrzyj listę korpusów, a potem dotknij **Zbuduj w projekcie**."
+     ],
+     "tip": "Prośba i sprawdzenie są za darmo; **Zbuduj w projekcie** wymaga Pro. AI może się pomylić: sprawdź wymiary przed cięciem. Zdjęcie zostaje w Twoim czacie i nie trafia do Ebanist."
+    },
+    "es": {
+     "title": "Muebles desde una foto, con tu propia IA",
+     "use": "¿Tienes una foto de un mueble que le gusta al cliente? Ebanist escribe la petición con tus medidas, tu IA lee la foto y la respuesta se convierte en muebles con su despiece.",
+     "steps": [
+      "En **Proyectos**, toca **Desde una foto**.",
+      "Elige **Qué muestra la foto** y escribe el ancho de la pared, la altura y el fondo.",
+      "Toca **Copiar la petición**.",
+      "En tu chat (Claude, ChatGPT o Gemini), adjunta la foto, pega la petición y envíala.",
+      "Copia la respuesta, pégala en Ebanist y toca **Comprobar**.",
+      "Revisa la lista de cuerpos y luego toca **Construir en un proyecto**."
+     ],
+     "tip": "La petición y la comprobación son gratis; **Construir en un proyecto** requiere Pro. La IA puede equivocarse: comprueba las medidas antes de cortar. La foto se queda en tu chat y no llega a Ebanist."
+    }
+   }
+  },
+  {
+   "id": "btnImport",
+   "els": [
+    "btnImport"
+   ],
+   "t": {
+    "ro": {
+     "title": "Importă o listă de piese sau un proiect",
+     "use": "Ai deja piesele într-un tabel sau ai primit un proiect Ebanist ca fișier? Le aduci în aplicație fără să le scrii din nou.",
+     "steps": [
+      "În **Proiecte**, apasă **Importă** și alege fișierul: CSV, TSV sau JSON salvat din Ebanist.",
+      "La un tabel se deschide **Import din CSV / TSV**. Verifică la **Coloane** ce coloană e lungimea, lățimea, cantitatea și materialul.",
+      "Uită-te la **Previzualizare**: rândurile greșite sunt arătate cu motivul lor.",
+      "La **Importă în**, alege proiectul curent sau **Proiect nou**.",
+      "Apasă butonul de import din josul foii."
+     ],
+     "tip": "Cotele sunt în milimetri, cu virgulă sau punct. Un fișier are cel mult 5000 de rânduri. Un backup complet înlocuiește datele de acum: aplicația te întreabă înainte."
+    },
+    "en": {
+     "title": "Import a parts list or a project",
+     "use": "Already have the parts in a spreadsheet, or received an Ebanist project as a file? Bring them in without typing them again.",
+     "steps": [
+      "In **Projects**, tap **Import** and choose the file: CSV, TSV, or a JSON saved from Ebanist.",
+      "For a table, **Import from CSV / TSV** opens. Under **Columns**, check which column holds the length, width, quantity and material.",
+      "Look at the **Preview**: rejected rows are shown with the reason.",
+      "Under **Import into**, choose the current project or **New project**.",
+      "Tap the import button at the bottom of the sheet."
+     ],
+     "tip": "Sizes are in millimetres, with a comma or a point. A file can have up to 5000 rows. A full backup replaces your current data: the app asks you first."
+    },
+    "it": {
+     "title": "Importa una distinta o un progetto",
+     "use": "Hai già i pezzi in una tabella o hai ricevuto un progetto Ebanist come file? Portali nell'app senza riscriverli.",
+     "steps": [
+      "In **Progetti**, tocca **Importa** e scegli il file: CSV, TSV o un JSON salvato da Ebanist.",
+      "Con una tabella si apre **Importa da CSV / TSV**. In **Colonne** controlla quale colonna è lunghezza, larghezza, quantità e materiale.",
+      "Guarda l'**Anteprima**: le righe scartate sono indicate con il motivo.",
+      "In **Importa in**, scegli il progetto corrente o **Nuovo progetto**.",
+      "Tocca il pulsante di importazione in fondo al foglio."
+     ],
+     "tip": "Le misure sono in millimetri, con virgola o punto. Un file può avere al massimo 5000 righe. Un backup completo sostituisce i dati attuali: l'app te lo chiede prima."
+    },
+    "fr": {
+     "title": "Importer une liste de pièces ou un projet",
+     "use": "Vos pièces sont déjà dans un tableau, ou vous avez reçu un projet Ebanist en fichier ? Importez-les sans tout ressaisir.",
+     "steps": [
+      "Dans **Projets**, touchez **Importer** et choisissez le fichier : CSV, TSV ou JSON enregistré depuis Ebanist.",
+      "Pour un tableau, **Importer depuis CSV / TSV** s'ouvre. Sous **Colonnes**, vérifiez quelle colonne contient la longueur, la largeur, la quantité et le matériau.",
+      "Regardez l'**Aperçu** : les lignes rejetées sont signalées avec leur motif.",
+      "Sous **Importer dans**, choisissez le projet actuel ou **Nouveau projet**.",
+      "Touchez le bouton d'importation en bas du panneau."
+     ],
+     "tip": "Les cotes sont en millimètres, avec virgule ou point. Un fichier peut contenir 5000 lignes au maximum. Une sauvegarde complète remplace vos données actuelles : l'application vous le demande avant."
+    },
+    "de": {
+     "title": "Eine Teileliste oder ein Projekt importieren",
+     "use": "Haben Sie die Teile schon in einer Tabelle oder ein Ebanist-Projekt als Datei bekommen? So übernehmen Sie alles, ohne es neu einzutippen.",
+     "steps": [
+      "Tippen Sie unter **Projekte** auf **Importieren** und wählen Sie die Datei: CSV, TSV oder eine in Ebanist gespeicherte JSON-Datei.",
+      "Bei einer Tabelle öffnet sich **Import aus CSV / TSV**. Prüfen Sie unter **Spalten**, welche Spalte Länge, Breite, Menge und Material enthält.",
+      "Sehen Sie sich die **Vorschau** an: Abgelehnte Zeilen werden mit Grund angezeigt.",
+      "Wählen Sie unter **Importieren in** das aktuelle Projekt oder **Neues Projekt**.",
+      "Tippen Sie unten auf die Import-Schaltfläche."
+     ],
+     "tip": "Die Maße sind in Millimetern, mit Komma oder Punkt. Eine Datei darf höchstens 5000 Zeilen haben. Eine vollständige Sicherung ersetzt Ihre aktuellen Daten: Die App fragt vorher nach."
+    },
+    "pl": {
+     "title": "Importuj listę części lub projekt",
+     "use": "Masz już części w tabeli albo dostałeś projekt Ebanist jako plik? Przeniesiesz je do aplikacji bez przepisywania.",
+     "steps": [
+      "W **Projekty** dotknij **Importuj** i wybierz plik: CSV, TSV albo JSON zapisany z Ebanist.",
+      "Dla tabeli otwiera się **Import z CSV / TSV**. W sekcji **Kolumny** sprawdź, która kolumna to długość, szerokość, ilość i materiał.",
+      "Obejrzyj **Podgląd**: odrzucone wiersze są pokazane z powodem.",
+      "W sekcji **Importuj do** wybierz bieżący projekt lub **Nowy projekt**.",
+      "Dotknij przycisku importu na dole panelu."
+     ],
+     "tip": "Wymiary są w milimetrach, z przecinkiem lub kropką. Plik może mieć najwyżej 5000 wierszy. Pełna kopia zapasowa zastępuje obecne dane: aplikacja najpierw o to pyta."
+    },
+    "es": {
+     "title": "Importa una lista de piezas o un proyecto",
+     "use": "¿Ya tienes las piezas en una tabla o te han enviado un proyecto de Ebanist como archivo? Tráelas a la aplicación sin volver a escribirlas.",
+     "steps": [
+      "En **Proyectos**, toca **Importar** y elige el archivo: CSV, TSV o un JSON guardado desde Ebanist.",
+      "Con una tabla se abre **Importar desde CSV / TSV**. En **Columnas**, comprueba qué columna es el largo, el ancho, la cantidad y el material.",
+      "Mira la **Vista previa**: las filas rechazadas aparecen con su motivo.",
+      "En **Importar en**, elige el proyecto actual o **Proyecto nuevo**.",
+      "Toca el botón de importar, al final del panel."
+     ],
+     "tip": "Las medidas van en milímetros, con coma o punto. Un archivo admite como máximo 5000 filas. Una copia de seguridad completa sustituye tus datos actuales: la aplicación te pregunta antes."
+    }
+   }
+  },
+  {
+   "id": "btnNewColl",
+   "els": [
+    "btnNewColl"
+   ],
+   "t": {
+    "ro": {
+     "title": "Grupează proiectele într-o colecție",
+     "use": "Ai o casă cu mai multe camere sau mai multe lucrări pentru același client? Le strângi într-o colecție, cu foldere înăuntru.",
+     "steps": [
+      "În **Proiecte**, apasă **Colecție nouă**.",
+      "Scrie numele colecției.",
+      "Bifează proiectele care intră.",
+      "Apasă **Salvează**. Proiectele apar împreună, sub numele colecției.",
+      "În colecție, apasă **Folder nou** ca să faci un folder pentru o cameră."
+     ],
+     "tip": "Colecția nu schimbă piesele: fiecare proiect se calculează separat. **Desface colecția** scoate proiectele fără să le șteargă. În planul gratuit ai un singur proiect propriu."
+    },
+    "en": {
+     "title": "Group projects in a collection",
+     "use": "A house with several rooms, or several jobs for the same client? Keep them together in a collection, with folders inside.",
+     "steps": [
+      "In **Projects**, tap **New collection**.",
+      "Type the name of the collection.",
+      "Tick the projects to include.",
+      "Tap **Save**. The projects appear together under the collection name.",
+      "Inside the collection, tap **New folder** to make a folder for a room."
+     ],
+     "tip": "A collection does not change the parts: each project is calculated on its own. **Ungroup collection** takes the projects out without deleting them. The free plan includes one project of your own."
+    },
+    "it": {
+     "title": "Raggruppa i progetti in una collezione",
+     "use": "Una casa con più stanze o più lavori per lo stesso cliente? Tienili insieme in una collezione, con le cartelle dentro.",
+     "steps": [
+      "In **Progetti**, tocca **Nuova collezione**.",
+      "Scrivi il nome della collezione.",
+      "Spunta i progetti da includere.",
+      "Tocca **Salva**. I progetti compaiono insieme, sotto il nome della collezione.",
+      "Nella collezione, tocca **Nuova cartella** per creare una cartella per una stanza."
+     ],
+     "tip": "La collezione non cambia i pezzi: ogni progetto si calcola da solo. **Scioglie la collezione** toglie i progetti senza cancellarli. Il piano gratuito comprende un solo progetto tuo."
+    },
+    "fr": {
+     "title": "Regrouper des projets dans une collection",
+     "use": "Une maison avec plusieurs pièces, ou plusieurs chantiers pour le même client ? Réunissez-les dans une collection, avec des dossiers à l'intérieur.",
+     "steps": [
+      "Dans **Projets**, touchez **Nouvelle collection**.",
+      "Saisissez le nom de la collection.",
+      "Cochez les projets à inclure.",
+      "Touchez **Enregistrer**. Les projets apparaissent ensemble sous le nom de la collection.",
+      "Dans la collection, touchez **Nouveau dossier** pour créer un dossier par pièce de la maison."
+     ],
+     "tip": "Une collection ne modifie pas les pièces à découper : chaque projet se calcule seul. **Dissoudre la collection** sort les projets sans les supprimer. La formule gratuite comprend un seul projet à vous."
+    },
+    "de": {
+     "title": "Projekte in einer Sammlung bündeln",
+     "use": "Ein Haus mit mehreren Räumen oder mehrere Aufträge für denselben Kunden? Halten Sie sie in einer Sammlung mit Ordnern zusammen.",
+     "steps": [
+      "Tippen Sie unter **Projekte** auf **Neue Sammlung**.",
+      "Geben Sie den Namen der Sammlung ein.",
+      "Haken Sie die Projekte an, die dazugehören.",
+      "Tippen Sie auf **Speichern**. Die Projekte stehen nun gemeinsam unter dem Namen der Sammlung.",
+      "Tippen Sie in der Sammlung auf **Neuer Ordner**, um einen Ordner für einen Raum anzulegen."
+     ],
+     "tip": "Eine Sammlung ändert nichts an den Teilen: Jedes Projekt wird für sich berechnet. **Sammlung auflösen** nimmt die Projekte heraus, ohne sie zu löschen. Kostenlos ist ein eigenes Projekt."
+    },
+    "pl": {
+     "title": "Zgrupuj projekty w kolekcji",
+     "use": "Dom z kilkoma pomieszczeniami albo kilka zleceń dla jednego klienta? Trzymaj je razem w kolekcji, z folderami w środku.",
+     "steps": [
+      "W **Projekty** dotknij **Nowa kolekcja**.",
+      "Wpisz nazwę kolekcji.",
+      "Zaznacz projekty, które mają się w niej znaleźć.",
+      "Dotknij **Zapisz**. Projekty pojawiają się razem pod nazwą kolekcji.",
+      "W kolekcji dotknij **Nowy folder**, aby utworzyć folder dla pomieszczenia."
+     ],
+     "tip": "Kolekcja nie zmienia części: każdy projekt liczy się osobno. **Rozwiąż kolekcję** wyjmuje projekty bez ich usuwania. W darmowym planie masz jeden własny projekt."
+    },
+    "es": {
+     "title": "Agrupa proyectos en una colección",
+     "use": "¿Una casa con varias estancias o varios trabajos para el mismo cliente? Tenlos juntos en una colección, con carpetas dentro.",
+     "steps": [
+      "En **Proyectos**, toca **Nueva colección**.",
+      "Escribe el nombre de la colección.",
+      "Marca los proyectos que quieres incluir.",
+      "Toca **Guardar**. Los proyectos aparecen juntos bajo el nombre de la colección.",
+      "Dentro de la colección, toca **Nueva carpeta** para crear una carpeta para una estancia."
+     ],
+     "tip": "La colección no cambia las piezas: cada proyecto se calcula por separado. **Deshacer la colección** saca los proyectos sin borrarlos. El plan gratuito incluye un solo proyecto tuyo."
+    }
+   }
+  },
+  {
+   "id": "btnBodies",
+   "els": [
+    "btnBodies"
+   ],
+   "t": {
+    "ro": {
+     "title": "Salvează corpurile pe care le refolosești",
+     "use": "Ai reglat un corp și îl vei mai face? Îl salvezi o dată și îl pui în orice proiect, cu materialele și feroneria lui.",
+     "steps": [
+      "Deschide **Proiectează** și reglează corpul.",
+      "În banda cu tipuri de corpuri, apasă **Salvează corpul**, scrie un nume și confirmă.",
+      "În alt proiect, apasă **Corpurile mele** în aceeași bandă.",
+      "Apasă **Pune în proiect**. Corpul intră în proiect, cu piesele lui.",
+      "Dacă vrei să schimbi cotele mai întâi, apasă **Deschide în Proiectează**."
+     ],
+     "tip": "Poți salva un corp și din **Piese**, cu semnul de carte de lângă numele lui. Cu **Salvează în fișier** și **Adaugă din fișier** muți corpurile pe alt dispozitiv."
+    },
+    "en": {
+     "title": "Save the cabinets you reuse",
+     "use": "Set up a cabinet you will build again? Save it once and add it to any project, with its materials and hardware.",
+     "steps": [
+      "Open **Design** and set up the cabinet.",
+      "In the strip of cabinet types, tap **Save cabinet**, type a name and confirm.",
+      "In another project, tap **My cabinets** in the same strip.",
+      "Tap **Add to project**. The cabinet goes into the project with its parts.",
+      "To change the sizes first, tap **Open in Design**."
+     ],
+     "tip": "You can also save a cabinet from **Parts**, with the bookmark next to its name. Use **Save to a file** and **Add from a file** to move your cabinets to another device."
+    },
+    "it": {
+     "title": "Salva i mobili che riusi",
+     "use": "Hai regolato un mobile che rifarai? Salvalo una volta e mettilo in qualsiasi progetto, con i suoi materiali e la ferramenta.",
+     "steps": [
+      "Apri **Progetta** e regola il mobile.",
+      "Nella striscia dei tipi di mobile, tocca **Salva il mobile**, scrivi un nome e conferma.",
+      "In un altro progetto, tocca **I miei mobili** nella stessa striscia.",
+      "Tocca **Metti nel progetto**. Il mobile entra nel progetto con i suoi pezzi.",
+      "Se vuoi cambiare prima le misure, tocca **Apri in Progetta**."
+     ],
+     "tip": "Puoi salvare un mobile anche da **Pezzi**, con il segnalibro accanto al nome. Con **Salva in un file** e **Aggiungi da file** porti i mobili su un altro dispositivo."
+    },
+    "fr": {
+     "title": "Enregistrer les meubles que vous refaites",
+     "use": "Vous avez réglé un meuble que vous referez ? Enregistrez-le une fois et mettez-le dans n'importe quel projet, avec ses matériaux et sa quincaillerie.",
+     "steps": [
+      "Ouvrez **Concevoir** et réglez le meuble.",
+      "Dans la bande des types de meubles, touchez **Enregistrer le meuble**, saisissez un nom et confirmez.",
+      "Dans un autre projet, touchez **Mes meubles** dans la même bande.",
+      "Touchez **Mettre dans le projet**. Le meuble entre dans le projet avec ses pièces.",
+      "Pour changer d'abord les cotes, touchez **Ouvrir dans Concevoir**."
+     ],
+     "tip": "Vous pouvez aussi enregistrer un meuble depuis **Pièces**, avec le signet à côté de son nom. **Enregistrer dans un fichier** et **Ajouter depuis un fichier** servent à passer vos meubles sur un autre appareil."
+    },
+    "de": {
+     "title": "Möbel speichern, die Sie wieder bauen",
+     "use": "Haben Sie ein Möbel eingestellt, das Sie öfter bauen? Speichern Sie es einmal und fügen Sie es mit Materialien und Beschlägen in jedes Projekt ein.",
+     "steps": [
+      "Öffnen Sie **Entwerfen** und stellen Sie das Möbel ein.",
+      "Tippen Sie in der Leiste mit den Möbeltypen auf **Möbel speichern**, geben Sie einen Namen ein und bestätigen Sie.",
+      "Tippen Sie in einem anderen Projekt in derselben Leiste auf **Meine Möbel**.",
+      "Tippen Sie auf **Ins Projekt einfügen**. Das Möbel kommt mit seinen Teilen ins Projekt.",
+      "Möchten Sie zuerst die Maße ändern, tippen Sie auf **In Entwerfen öffnen**."
+     ],
+     "tip": "Sie können ein Möbel auch unter **Teile** speichern, mit dem Lesezeichen neben seinem Namen. Mit **In Datei speichern** und **Aus Datei hinzufügen** übertragen Sie Ihre Möbel auf ein anderes Gerät."
+    },
+    "pl": {
+     "title": "Zapisz meble, do których wracasz",
+     "use": "Ustawiłeś mebel, który zrobisz jeszcze raz? Zapisz go raz i wstaw do dowolnego projektu, z materiałami i okuciami.",
+     "steps": [
+      "Otwórz **Projektuj** i ustaw mebel.",
+      "Na pasku z typami mebli dotknij **Zapisz mebel**, wpisz nazwę i potwierdź.",
+      "W innym projekcie dotknij **Moje meble** na tym samym pasku.",
+      "Dotknij **Wstaw do projektu**. Mebel trafia do projektu razem z częściami.",
+      "Jeśli chcesz najpierw zmienić wymiary, dotknij **Otwórz w Projektuj**."
+     ],
+     "tip": "Mebel zapiszesz też w **Części**, zakładką obok jego nazwy. **Zapisz do pliku** i **Dodaj z pliku** służą do przeniesienia mebli na inne urządzenie."
+    },
+    "es": {
+     "title": "Guarda los muebles que repites",
+     "use": "¿Has ajustado un mueble que volverás a hacer? Guárdalo una vez y ponlo en cualquier proyecto, con sus materiales y herrajes.",
+     "steps": [
+      "Abre **Diseñar** y ajusta el mueble.",
+      "En la tira de tipos de mueble, toca **Guardar el mueble**, escribe un nombre y confirma.",
+      "En otro proyecto, toca **Mis muebles** en la misma tira.",
+      "Toca **Poner en el proyecto**. El mueble entra en el proyecto con sus piezas.",
+      "Si quieres cambiar antes las medidas, toca **Abrir en Diseñar**."
+     ],
+     "tip": "También puedes guardar un mueble desde **Piezas**, con el marcador junto a su nombre. Con **Guardar en un archivo** y **Añadir desde un archivo** llevas tus muebles a otro dispositivo."
+    }
+   }
+  },
+  {
+   "id": "btnVanity",
+   "els": [
+    "btnVanity"
+   ],
+   "t": {
+    "ro": {
+     "title": "Bază sub lavoar, cu loc pentru sifon",
+     "use": "Faci mobilierul de sub lavoar? Obții un corp cu loc pentru sifon, deschidere în spate pentru evacuare și sertare care nu lovesc țeava.",
+     "steps": [
+      "Deschide **Proiectează** și, în banda cu tipuri, apasă **Bază sub lavoar**.",
+      "Alege **Montajul lavoarului**, apoi soluția de la **Fronturi**.",
+      "Scrie lățimea, înălțimea și adâncimea.",
+      "Deschide **Sifon și evacuare (estimări)** și scrie cotele măsurate la perete.",
+      "Apasă **Aplică pe corp** și verifică în 3D.",
+      "Apasă **Generează lista** ca să pui corpul în proiect."
+     ],
+     "tip": "Cotele de pornire pentru sifon și evacuare sunt estimări: măsoară-le pe șantier. Dacă țeava ar lovi sertarul, aplicația îți spune și nu aplică nimic."
+    },
+    "en": {
+     "title": "Vanity base with room for the trap",
+     "use": "Building the unit under a basin? You get a cabinet with room for the trap, an opening in the back for the waste, and drawers that clear the pipe.",
+     "steps": [
+      "Open **Design** and, in the strip of types, tap **Vanity base**.",
+      "Choose the **Basin mounting**, then a layout under **Fronts**.",
+      "Type the width, height and depth.",
+      "Open **Trap and waste (estimates)** and type the sizes you measured at the wall.",
+      "Tap **Apply to the unit** and check it in 3D.",
+      "Tap **Generate cut list** to add the cabinet to the project."
+     ],
+     "tip": "The starting values for the trap and waste are estimates: measure them on site. If the pipe would hit the drawer, the app tells you and applies nothing."
+    },
+    "it": {
+     "title": "Base sotto lavabo, con il posto per il sifone",
+     "use": "Devi fare il mobile sotto il lavabo? Ottieni un corpo con lo spazio per il sifone, l'apertura nello schienale per lo scarico e cassetti che non toccano il tubo.",
+     "steps": [
+      "Apri **Progetta** e, nella striscia dei tipi, tocca **Base sotto lavabo**.",
+      "Scegli **Montaggio del lavabo**, poi la soluzione in **Fronti**.",
+      "Scrivi larghezza, altezza e profondità.",
+      "Apri **Sifone e scarico (stime)** e scrivi le quote misurate alla parete.",
+      "Tocca **Applica al corpo** e controlla in 3D.",
+      "Tocca **Genera distinta** per mettere il mobile nel progetto."
+     ],
+     "tip": "Le quote iniziali di sifone e scarico sono stime: misurale in cantiere. Se il tubo urta il cassetto, l'app te lo dice e non applica nulla."
+    },
+    "fr": {
+     "title": "Meuble sous-vasque, avec la place du siphon",
+     "use": "Vous faites le meuble sous la vasque ? Vous obtenez un caisson avec la place du siphon, une ouverture au dos pour l'évacuation et des tiroirs qui évitent le tuyau.",
+     "steps": [
+      "Ouvrez **Concevoir** et, dans la bande des types, touchez **Meuble sous-vasque**.",
+      "Choisissez **Montage de la vasque**, puis la solution sous **Façades**.",
+      "Saisissez la largeur, la hauteur et la profondeur.",
+      "Ouvrez **Siphon et évacuation (estimations)** et saisissez les cotes relevées au mur.",
+      "Touchez **Appliquer au caisson** et vérifiez en 3D.",
+      "Touchez **Générer la liste** pour mettre le meuble dans le projet."
+     ],
+     "tip": "Les cotes de départ du siphon et de l'évacuation sont des estimations : mesurez-les sur chantier. Si le tuyau heurte le tiroir, l'application vous le signale et n'applique rien."
+    },
+    "de": {
+     "title": "Waschtisch-Unterschrank mit Platz für den Siphon",
+     "use": "Sie bauen den Schrank unter dem Waschbecken? Sie erhalten einen Korpus mit Platz für den Siphon, einer Öffnung in der Rückwand für den Abfluss und Schubladen, die nicht ans Rohr stoßen.",
+     "steps": [
+      "Öffnen Sie **Entwerfen** und tippen Sie in der Typenleiste auf **Waschtisch-Unterschrank**.",
+      "Wählen Sie **Becken-Montage** und dann die Lösung unter **Fronten**.",
+      "Geben Sie Breite, Höhe und Tiefe ein.",
+      "Öffnen Sie **Siphon und Abfluss (Schätzwerte)** und geben Sie die an der Wand gemessenen Maße ein.",
+      "Tippen Sie auf **Auf den Korpus anwenden** und prüfen Sie das Ergebnis in 3D.",
+      "Tippen Sie auf **Zuschnittliste erzeugen**, um den Schrank ins Projekt zu übernehmen."
+     ],
+     "tip": "Die Startwerte für Siphon und Abfluss sind Schätzungen: Messen Sie auf der Baustelle nach. Würde das Rohr an die Schublade stoßen, meldet die App das und wendet nichts an."
+    },
+    "pl": {
+     "title": "Szafka pod umywalkę z miejscem na syfon",
+     "use": "Robisz szafkę pod umywalkę? Dostajesz korpus z miejscem na syfon, otworem w plecach na odpływ i szufladami, które nie uderzają w rurę.",
+     "steps": [
+      "Otwórz **Projektuj** i na pasku typów dotknij **Szafka pod umywalkę**.",
+      "Wybierz **Montaż umywalki**, a potem rozwiązanie w polu **Fronty**.",
+      "Wpisz szerokość, wysokość i głębokość.",
+      "Otwórz **Syfon i odpływ (szacunki)** i wpisz wymiary zmierzone przy ścianie.",
+      "Dotknij **Zastosuj do korpusu** i sprawdź efekt w 3D.",
+      "Dotknij **Generuj listę formatek**, aby dodać szafkę do projektu."
+     ],
+     "tip": "Początkowe wymiary syfonu i odpływu to szacunki: zmierz je na budowie. Jeśli rura uderzałaby w szufladę, aplikacja o tym informuje i niczego nie stosuje."
+    },
+    "es": {
+     "title": "Mueble bajo lavabo, con sitio para el sifón",
+     "use": "¿Haces el mueble de debajo del lavabo? Obtienes un cuerpo con sitio para el sifón, una abertura trasera para el desagüe y cajones que no chocan con el tubo.",
+     "steps": [
+      "Abre **Diseñar** y, en la tira de tipos, toca **Mueble bajo lavabo**.",
+      "Elige **Montaje del lavabo** y luego la solución en **Frentes**.",
+      "Escribe el ancho, el alto y el fondo.",
+      "Abre **Sifón y desagüe (estimaciones)** y escribe las medidas tomadas en la pared.",
+      "Toca **Aplicar al cuerpo** y compruébalo en 3D.",
+      "Toca **Generar lista de despiece** para poner el mueble en el proyecto."
+     ],
+     "tip": "Las medidas iniciales del sifón y del desagüe son estimaciones: mídelas en obra. Si el tubo choca con el cajón, la aplicación te avisa y no aplica nada."
+    }
+   }
+  },
+  {
+   "id": "btnMirror",
+   "els": [
+    "btnMirror"
+   ],
+   "t": {
+    "ro": {
+     "title": "Dulap de baie cu oglindă și LED",
+     "use": "Pentru dulapul de deasupra lavoarului: un corp suspendat, puțin adânc, cu oglindă pe uși și bandă LED sus.",
+     "steps": [
+      "Deschide **Proiectează** și, în banda cu tipuri, apasă **Dulap cu oglindă**.",
+      "Scrie lățimea, înălțimea și adâncimea.",
+      "Alege câte uși și câte rafturi vrei.",
+      "Bifează sau scoate **Oglindă pe uși (se comandă la sticlar)** și **Bandă LED sus**.",
+      "Apasă **Aplică pe corp** și verifică în 3D.",
+      "Apasă **Generează lista** ca să pui dulapul în proiect."
+     ],
+     "tip": "Oglinda apare ca rând separat în listă, la mărimea ușii, ca s-o comanzi. O singură ușă merge până la 600 mm lățime. Înălțimea de montaj nu e în listă."
+    },
+    "en": {
+     "title": "Bathroom mirror cabinet with LED",
+     "use": "For the cabinet above the basin: a shallow wall-hung unit with mirrored doors and an LED strip at the top.",
+     "steps": [
+      "Open **Design** and, in the strip of types, tap **Mirror cabinet**.",
+      "Type the width, height and depth.",
+      "Choose how many doors and shelves you want.",
+      "Tick or untick **Mirror on the doors (ordered from the glazier)** and **LED strip at the top**.",
+      "Tap **Apply to the unit** and check it in 3D.",
+      "Tap **Generate cut list** to add the cabinet to the project."
+     ],
+     "tip": "The mirror is a separate row in the list, at door size, so you can order it. A single door works up to a width of 600 mm. The mounting height is not in the list."
+    },
+    "it": {
+     "title": "Pensile da bagno con specchio e LED",
+     "use": "Per il mobile sopra il lavabo: un pensile poco profondo, con lo specchio sulle ante e una striscia LED in alto.",
+     "steps": [
+      "Apri **Progetta** e, nella striscia dei tipi, tocca **Pensile con specchio**.",
+      "Scrivi larghezza, altezza e profondità.",
+      "Scegli quante ante e quanti ripiani vuoi.",
+      "Spunta o togli **Specchio sulle ante (da ordinare dal vetraio)** e **Striscia LED in alto**.",
+      "Tocca **Applica al corpo** e controlla in 3D.",
+      "Tocca **Genera distinta** per mettere il pensile nel progetto."
+     ],
+     "tip": "Lo specchio è una riga a parte nella distinta, a misura dell'anta, così lo puoi ordinare. Un'anta sola va bene fino a 600 mm di larghezza. L'altezza di montaggio non è nella distinta."
+    },
+    "fr": {
+     "title": "Armoire de toilette à miroir avec LED",
+     "use": "Pour l'armoire au-dessus de la vasque : un meuble suspendu peu profond, avec miroir sur les portes et ruban LED en haut.",
+     "steps": [
+      "Ouvrez **Concevoir** et, dans la bande des types, touchez **Armoire à miroir**.",
+      "Saisissez la largeur, la hauteur et la profondeur.",
+      "Choisissez le nombre de portes et d'étagères.",
+      "Cochez ou décochez **Miroir sur les portes (à commander chez le vitrier)** et **Ruban LED en haut**.",
+      "Touchez **Appliquer au caisson** et vérifiez en 3D.",
+      "Touchez **Générer la liste** pour mettre l'armoire dans le projet."
+     ],
+     "tip": "Le miroir a sa propre ligne dans la liste, à la taille de la porte, pour le commander. Une seule porte convient jusqu'à 600 mm de largeur. La hauteur de pose n'est pas dans la liste."
+    },
+    "de": {
+     "title": "Spiegelschrank fürs Bad mit LED",
+     "use": "Für den Schrank über dem Waschbecken: ein flacher Hängeschrank mit Spiegel auf den Türen und LED-Band oben.",
+     "steps": [
+      "Öffnen Sie **Entwerfen** und tippen Sie in der Typenleiste auf **Spiegelschrank**.",
+      "Geben Sie Breite, Höhe und Tiefe ein.",
+      "Wählen Sie die Anzahl der Türen und Böden.",
+      "Setzen oder entfernen Sie die Haken bei **Spiegel auf den Türen (beim Glaser bestellen)** und **LED-Band oben**.",
+      "Tippen Sie auf **Auf den Korpus anwenden** und prüfen Sie das Ergebnis in 3D.",
+      "Tippen Sie auf **Zuschnittliste erzeugen**, um den Schrank ins Projekt zu übernehmen."
+     ],
+     "tip": "Der Spiegel steht als eigene Zeile in der Liste, in Türgröße, damit Sie ihn bestellen können. Eine einzelne Tür geht bis 600 mm Breite. Die Montagehöhe steht nicht in der Liste."
+    },
+    "pl": {
+     "title": "Szafka łazienkowa z lustrem i LED",
+     "use": "Gdy robisz szafkę nad umywalkę: wiszący korpus o małej głębokości, z lustrem na frontach i taśmą LED na górze.",
+     "steps": [
+      "Otwórz **Projektuj** i na pasku typów dotknij **Szafka z lustrem**.",
+      "Wpisz szerokość, wysokość i głębokość.",
+      "Wybierz liczbę frontów i półek.",
+      "Zaznacz lub odznacz **Lustro na frontach (zamówienie u szklarza)** i **Taśma LED na górze**.",
+      "Dotknij **Zastosuj do korpusu** i sprawdź efekt w 3D.",
+      "Dotknij **Generuj listę formatek**, aby dodać szafkę do projektu."
+     ],
+     "tip": "Lustro jest osobnym wierszem na liście, w rozmiarze frontu, żeby można je było zamówić. Jeden front wystarcza do 600 mm szerokości. Wysokości montażu nie ma na liście."
+    },
+    "es": {
+     "title": "Armario de baño con espejo y LED",
+     "use": "Para el armario de encima del lavabo: un cuerpo colgado de poco fondo, con espejo en las puertas y tira LED arriba.",
+     "steps": [
+      "Abre **Diseñar** y, en la tira de tipos, toca **Armario con espejo**.",
+      "Escribe el ancho, el alto y el fondo.",
+      "Elige cuántas puertas y baldas quieres.",
+      "Marca o desmarca **Espejo en las puertas (pedir al cristalero)** y **Tira LED arriba**.",
+      "Toca **Aplicar al cuerpo** y compruébalo en 3D.",
+      "Toca **Generar lista de despiece** para poner el armario en el proyecto."
+     ],
+     "tip": "El espejo es una fila aparte en la lista, a la medida de la puerta, para que puedas pedirlo. Una sola puerta vale hasta 600 mm de ancho. La altura de montaje no está en la lista."
+    }
+   }
+  },
+  {
+   "id": "btnColumn",
+   "els": [
+    "btnColumn"
+   ],
+   "t": {
+    "ro": {
+     "title": "Coloană de baie, înaltă și îngustă",
+     "use": "Vrei depozitare pe înălțime în baie? Obții o coloană pe soclu sau suspendată, cu uși, sertare sau rafturi deschise.",
+     "steps": [
+      "Deschide **Proiectează** și, în banda cu tipuri, apasă **Coloană de baie**.",
+      "La **Soluția**, alege două uși, o ușă, rafturi deschise sus sau sertare jos.",
+      "Scrie lățimea, înălțimea și adâncimea.",
+      "Scrie **Înălțimea zonei de jos (mm)**: acolo stă raftul fix care desparte coloana.",
+      "Apasă **Aplică pe corp** și verifică în 3D.",
+      "Apasă **Generează lista** ca să pui coloana în proiect."
+     ],
+     "tip": "O ușă mai înaltă de 1500 mm e refuzată: folosește două uși. Fixează coloana de perete ca să nu se răstoarne; prinderea nu e în lista de piese."
+    },
+    "en": {
+     "title": "Tall, narrow bathroom column",
+     "use": "Need tall storage in a bathroom? You get a column on a plinth or wall-hung, with doors, drawers or open shelves.",
+     "steps": [
+      "Open **Design** and, in the strip of types, tap **Bathroom column**.",
+      "Under **Layout**, choose two doors, one door, open shelves above or drawers below.",
+      "Type the width, height and depth.",
+      "Type the **Lower zone height (mm)**: that is where the fixed shelf divides the column.",
+      "Tap **Apply to the unit** and check it in 3D.",
+      "Tap **Generate cut list** to add the column to the project."
+     ],
+     "tip": "A door taller than 1500 mm is refused: use two doors. Fix the column to the wall so it cannot tip over; the fixing is not in the parts list."
+    },
+    "it": {
+     "title": "Colonna bagno, alta e stretta",
+     "use": "Ti serve spazio in altezza nel bagno? Ottieni una colonna con zoccolo o sospesa, con ante, cassetti o ripiani aperti.",
+     "steps": [
+      "Apri **Progetta** e, nella striscia dei tipi, tocca **Colonna bagno**.",
+      "In **Soluzione**, scegli due ante, un'anta, ripiani aperti sopra o cassetti sotto.",
+      "Scrivi larghezza, altezza e profondità.",
+      "Scrivi **Altezza zona bassa (mm)**: lì sta il ripiano fisso che divide la colonna.",
+      "Tocca **Applica al corpo** e controlla in 3D.",
+      "Tocca **Genera distinta** per mettere la colonna nel progetto."
+     ],
+     "tip": "Un'anta più alta di 1500 mm viene rifiutata: usa due ante. Fissa la colonna alla parete perché non si ribalti; il fissaggio non è nella distinta."
+    },
+    "fr": {
+     "title": "Colonne de salle de bains, haute et étroite",
+     "use": "Besoin de rangement en hauteur dans la salle de bains ? Vous obtenez une colonne sur plinthe ou suspendue, avec portes, tiroirs ou étagères ouvertes.",
+     "steps": [
+      "Ouvrez **Concevoir** et, dans la bande des types, touchez **Colonne de salle de bains**.",
+      "Sous **Solution**, choisissez deux portes, une porte, des étagères ouvertes en haut ou des tiroirs en bas.",
+      "Saisissez la largeur, la hauteur et la profondeur.",
+      "Saisissez **Hauteur de la zone basse (mm)** : c'est là que l'étagère fixe partage la colonne.",
+      "Touchez **Appliquer au caisson** et vérifiez en 3D.",
+      "Touchez **Générer la liste** pour mettre la colonne dans le projet."
+     ],
+     "tip": "Une porte de plus de 1500 mm de haut est refusée : utilisez deux portes. Fixez la colonne au mur pour qu'elle ne bascule pas ; la fixation n'est pas dans la liste des pièces."
+    },
+    "de": {
+     "title": "Hoher, schmaler Badezimmerschrank",
+     "use": "Sie brauchen im Bad Stauraum in der Höhe? Sie erhalten einen Hochschrank mit Sockel oder hängend, mit Türen, Schubladen oder offenen Böden.",
+     "steps": [
+      "Öffnen Sie **Entwerfen** und tippen Sie in der Typenleiste auf **Badezimmer-Hochschrank**.",
+      "Wählen Sie unter **Lösung** zwei Türen, eine Tür, offene Böden oben oder Schubladen unten.",
+      "Geben Sie Breite, Höhe und Tiefe ein.",
+      "Geben Sie **Höhe des unteren Bereichs (mm)** ein: Dort sitzt der feste Boden, der den Schrank teilt.",
+      "Tippen Sie auf **Auf den Korpus anwenden** und prüfen Sie das Ergebnis in 3D.",
+      "Tippen Sie auf **Zuschnittliste erzeugen**, um den Schrank ins Projekt zu übernehmen."
+     ],
+     "tip": "Eine Tür über 1500 mm Höhe wird abgelehnt: Nehmen Sie zwei Türen. Befestigen Sie den Schrank an der Wand, damit er nicht kippt; die Befestigung steht nicht in der Teileliste."
+    },
+    "pl": {
+     "title": "Wysoki, wąski słupek łazienkowy",
+     "use": "Potrzebujesz w łazience miejsca na wysokość? Dostajesz słupek z cokołem albo wiszący, z frontami, szufladami lub otwartymi półkami.",
+     "steps": [
+      "Otwórz **Projektuj** i na pasku typów dotknij **Słupek łazienkowy**.",
+      "W polu **Rozwiązanie** wybierz dwa fronty, jeden front, otwarte półki na górze albo szuflady na dole.",
+      "Wpisz szerokość, wysokość i głębokość.",
+      "Wypełnij pole **Wysokość dolnej części (mm)**: tam jest stała półka, która dzieli słupek.",
+      "Dotknij **Zastosuj do korpusu** i sprawdź efekt w 3D.",
+      "Dotknij **Generuj listę formatek**, aby dodać słupek do projektu."
+     ],
+     "tip": "Front wyższy niż 1500 mm jest odrzucany: użyj dwóch frontów. Przymocuj słupek do ściany, żeby się nie przewrócił; mocowania nie ma na liście części."
+    },
+    "es": {
+     "title": "Columna de baño, alta y estrecha",
+     "use": "¿Necesitas almacenaje en altura en el baño? Obtienes una columna con zócalo o suspendida, con puertas, cajones o baldas abiertas.",
+     "steps": [
+      "Abre **Diseñar** y, en la tira de tipos, toca **Columna de baño**.",
+      "En **Solución**, elige dos puertas, una puerta, baldas abiertas arriba o cajones abajo.",
+      "Escribe el ancho, el alto y el fondo.",
+      "Escribe el **Alto de la zona baja (mm)**: ahí está la balda fija que divide la columna.",
+      "Toca **Aplicar al cuerpo** y compruébalo en 3D.",
+      "Toca **Generar lista de despiece** para poner la columna en el proyecto."
+     ],
+     "tip": "Una puerta de más de 1500 mm de alto se rechaza: usa dos puertas. Fija la columna a la pared para que no vuelque; la fijación no está en la lista de piezas."
+    }
+   }
+  },
+  {
+   "id": "btnSlopeCalc",
+   "els": [
+    "btnSlopeCalc"
+   ],
+   "t": {
+    "ro": {
+     "title": "Pante și sub scară",
+     "use": "Pentru un corp care stă sub scară sau într-o mansardă. Scrii ce ai măsurat, iar aplicația calculează unghiul și înălțimile.",
+     "steps": [
+      "Deschide **Proiectează** și apasă **Pante și sub scară**.",
+      "Apasă **Sub scară** sau **Mansardă** ca să pornești de la un exemplu.",
+      "La **Direcția pantei**, alege pe unde coboară panta: pe lățime sau pe adâncime.",
+      "Scrie lățimea, adâncimea și cele două înălțimi, în milimetri.",
+      "Verifică unghiul și înălțimile din listă, apoi apasă **Aplică pe corp**.",
+      "Uită-te la 3D și apasă **Generează lista**."
+     ],
+     "tip": "Panta are cel mult 60°. Găurile de pe muchia oblică nu se generează: verifică pe prima piesă tăiată."
+    },
+    "en": {
+     "title": "Slopes and under-stair",
+     "use": "For a unit that stands under stairs or in an attic. You enter what you measured and the app works out the angle and the heights.",
+     "steps": [
+      "Open **Design** and tap **Slopes and under-stair**.",
+      "Tap **Under stairs** or **Attic** to start from an example.",
+      "Under **Slope direction**, choose which way the slope falls: along the width or along the depth.",
+      "Enter the width, the depth and the two heights, in millimetres.",
+      "Check the angle and the heights in the list, then tap **Apply to the cabinet**.",
+      "Look at the 3D view and tap **Generate cut list**."
+     ],
+     "tip": "The slope can be 60° at most. Holes on the sloping edge are not generated: check them on the first piece you cut."
+    },
+    "it": {
+     "title": "Pendenze e sottoscala",
+     "use": "Per un mobile che sta sotto una scala o in mansarda. Scrivi quello che hai misurato e l’app calcola l’angolo e le altezze.",
+     "steps": [
+      "Apri **Progetta** e tocca **Pendenze e sottoscala**.",
+      "Tocca **Sottoscala** o **Mansarda** per partire da un esempio.",
+      "In **Direzione della pendenza**, scegli dove scende la pendenza: sulla larghezza o sulla profondità.",
+      "Scrivi larghezza, profondità e le due altezze, in millimetri.",
+      "Controlla l’angolo e le altezze nell’elenco, poi tocca **Applica al mobile**.",
+      "Guarda il 3D e tocca **Genera distinta**."
+     ],
+     "tip": "La pendenza arriva al massimo a 60°. I fori sul bordo inclinato non vengono generati: verificali sul primo pezzo tagliato."
+    },
+    "fr": {
+     "title": "Pentes et sous-escalier",
+     "use": "Pour un meuble placé sous un escalier ou dans des combles. Vous saisissez vos mesures et l’application calcule l’angle et les hauteurs.",
+     "steps": [
+      "Ouvrez **Concevoir** et touchez **Pentes et sous-escalier**.",
+      "Touchez **Sous escalier** ou **Combles** pour partir d’un exemple.",
+      "Dans **Sens de la pente**, choisissez où descend la pente : sur la largeur ou sur la profondeur.",
+      "Saisissez la largeur, la profondeur et les deux hauteurs, en millimètres.",
+      "Vérifiez l’angle et les hauteurs dans la liste, puis touchez **Appliquer au meuble**.",
+      "Regardez la vue 3D et touchez **Générer la liste**."
+     ],
+     "tip": "La pente est de 60° au maximum. Les perçages sur le chant incliné ne sont pas générés : vérifiez-les sur la première pièce coupée."
+    },
+    "de": {
+     "title": "Schrägen und Unter-der-Treppe",
+     "use": "Für einen Korpus unter der Treppe oder im Dachgeschoss. Sie geben Ihre Maße ein, die App berechnet den Winkel und die Höhen.",
+     "steps": [
+      "Öffnen Sie **Entwerfen** und tippen Sie auf **Schrägen und Unter-der-Treppe**.",
+      "Tippen Sie auf **Unter der Treppe** oder **Dachschräge**, um mit einem Beispiel zu beginnen.",
+      "Wählen Sie bei **Richtung der Schräge**, wohin die Schräge abfällt: über die Breite oder über die Tiefe.",
+      "Geben Sie Breite, Tiefe und die beiden Höhen in Millimetern ein.",
+      "Prüfen Sie den Winkel und die Höhen in der Liste und tippen Sie auf **Auf den Schrank übernehmen**.",
+      "Sehen Sie sich die 3D-Ansicht an und tippen Sie auf **Zuschnittliste erzeugen**."
+     ],
+     "tip": "Die Schräge darf höchstens 60° haben. Bohrungen an der schrägen Kante werden nicht erzeugt: Prüfen Sie sie am ersten zugeschnittenen Teil."
+    },
+    "pl": {
+     "title": "Skosy i pod schodami",
+     "use": "Dla korpusu, który stoi pod schodami albo na poddaszu. Wpisujesz swoje pomiary, a aplikacja oblicza kąt i wysokości.",
+     "steps": [
+      "Otwórz **Projektuj** i dotknij **Skosy i pod schodami**.",
+      "Dotknij **Pod schodami** albo **Poddasze**, żeby zacząć od przykładu.",
+      "W polu **Kierunek skosu** wybierz, w którą stronę opada skos: po szerokości czy po głębokości.",
+      "Wpisz szerokość, głębokość i obie wysokości w milimetrach.",
+      "Sprawdź kąt i wysokości na liście, a potem dotknij **Zastosuj do szafki**.",
+      "Obejrzyj widok 3D i dotknij **Generuj listę formatek**."
+     ],
+     "tip": "Skos może mieć najwyżej 60°. Otwory na skośnej krawędzi nie są generowane: sprawdź je na pierwszej wyciętej części."
+    },
+    "es": {
+     "title": "Pendientes y bajo escalera",
+     "use": "Para un mueble que va debajo de una escalera o en una buhardilla. Escribes lo que has medido y la app calcula el ángulo y las alturas.",
+     "steps": [
+      "Abre **Diseñar** y toca **Pendientes y bajo escalera**.",
+      "Toca **Bajo escalera** o **Buhardilla** para empezar con un ejemplo.",
+      "En **Dirección de la pendiente**, elige hacia dónde baja la pendiente: a lo ancho o a lo hondo.",
+      "Escribe el ancho, el fondo y las dos alturas, en milímetros.",
+      "Comprueba el ángulo y las alturas de la lista y toca **Aplicar al mueble**.",
+      "Mira el 3D y toca **Generar lista de despiece**."
+     ],
+     "tip": "La pendiente puede tener 60° como máximo. Los taladros del canto inclinado no se generan: compruébalos en la primera pieza cortada."
+    }
+   }
+  },
+  {
+   "id": "btnRender3d",
+   "els": [
+    "btnRender3d"
+   ],
+   "t": {
+    "ro": {
+     "title": "Imagine realistă (Render)",
+     "use": "Arată mobila cu materiale, lumină și umbre apropiate de realitate. E bună când îi arăți clientului cum va fi.",
+     "steps": [
+      "Deschide **Proiectează**.",
+      "Pentru toată camera, apasă **Tot** sub imaginea 3D. Pentru un singur corp, apasă numele lui.",
+      "Apasă butonul cu căsuță, **Render**, din rândul de sus al imaginii.",
+      "Rotește imaginea cu un deget și apropie cu două.",
+      "Apasă din nou **Render** ca să revii la vederea obișnuită."
+     ],
+     "tip": "Se schimbă numai imaginea, nu cotele și nu lista de piese. Pe un telefon mai slab, imaginea e simplificată sau butonul nu pornește."
+    },
+    "en": {
+     "title": "Realistic picture (Render)",
+     "use": "Shows the furniture with materials, light and shadows close to real life. Useful when you show a client how it will look.",
+     "steps": [
+      "Open **Design**.",
+      "For the whole room, tap **All** under the 3D picture. For one unit, tap its name.",
+      "Tap the little-house button, **Render**, in the top row of the picture.",
+      "Turn the picture with one finger and zoom with two.",
+      "Tap **Render** again to go back to the normal view."
+     ],
+     "tip": "Only the picture changes, not the sizes and not the parts list. On a weaker phone the picture is simplified or the button does not start."
+    },
+    "it": {
+     "title": "Immagine realistica (Render)",
+     "use": "Mostra il mobile con materiali, luce e ombre vicini alla realtà. Serve quando fai vedere al cliente come verrà.",
+     "steps": [
+      "Apri **Progetta**.",
+      "Per tutta la stanza, tocca **Tutto** sotto l’immagine 3D. Per un solo mobile, tocca il suo nome.",
+      "Tocca il pulsante con la casetta, **Render**, nella riga in alto dell’immagine.",
+      "Ruota l’immagine con un dito e avvicinala con due.",
+      "Tocca di nuovo **Render** per tornare alla vista normale."
+     ],
+     "tip": "Cambia solo l’immagine, non le misure né la lista dei pezzi. Su un telefono meno potente l’immagine è semplificata o il pulsante non parte."
+    },
+    "fr": {
+     "title": "Image réaliste (Rendu)",
+     "use": "Montre le meuble avec des matériaux, une lumière et des ombres proches de la réalité. Pratique pour montrer le résultat à un client.",
+     "steps": [
+      "Ouvrez **Concevoir**.",
+      "Pour toute la pièce, touchez **Tout** sous l’image 3D. Pour un seul meuble, touchez son nom.",
+      "Touchez le bouton avec la petite maison, **Rendu**, dans la rangée du haut de l’image.",
+      "Faites tourner l’image avec un doigt et zoomez avec deux.",
+      "Touchez de nouveau **Rendu** pour revenir à la vue normale."
+     ],
+     "tip": "Seule l’image change, pas les cotes ni la liste des pièces. Sur un téléphone moins puissant, l’image est simplifiée ou le bouton ne démarre pas."
+    },
+    "de": {
+     "title": "Realistisches Bild (Render)",
+     "use": "Zeigt das Möbel mit Materialien, Licht und Schatten, die der Wirklichkeit nahekommen. Praktisch, wenn Sie einem Kunden das Ergebnis zeigen.",
+     "steps": [
+      "Öffnen Sie **Entwerfen**.",
+      "Für den ganzen Raum tippen Sie unter dem 3D-Bild auf **Alles**, für einen einzelnen Korpus auf seinen Namen.",
+      "Tippen Sie in der oberen Reihe des Bildes auf die Taste mit dem Häuschen, **Render**.",
+      "Drehen Sie das Bild mit einem Finger und vergrößern Sie es mit zwei.",
+      "Tippen Sie noch einmal auf **Render**, um zur normalen Ansicht zurückzukehren."
+     ],
+     "tip": "Es ändert sich nur das Bild, nicht die Maße und nicht die Teileliste. Auf einem schwächeren Telefon ist das Bild vereinfacht oder die Taste startet nicht."
+    },
+    "pl": {
+     "title": "Realistyczny obraz (Render)",
+     "use": "Pokazuje mebel z materiałami, światłem i cieniami zbliżonymi do rzeczywistości. Przydaje się, gdy pokazujesz klientowi, jak to będzie wyglądać.",
+     "steps": [
+      "Otwórz **Projektuj**.",
+      "Dla całego pomieszczenia dotknij **Całość** pod obrazem 3D. Dla jednego korpusu dotknij jego nazwy.",
+      "Dotknij przycisku z domkiem, **Render**, w górnym rzędzie obrazu.",
+      "Obracaj obraz jednym palcem, a przybliżaj dwoma.",
+      "Dotknij ponownie **Render**, żeby wrócić do zwykłego widoku."
+     ],
+     "tip": "Zmienia się tylko obraz, nie wymiary i nie lista części. Na słabszym telefonie obraz jest uproszczony albo przycisk się nie włącza."
+    },
+    "es": {
+     "title": "Imagen realista (Render)",
+     "use": "Muestra el mueble con materiales, luz y sombras cercanos a la realidad. Va bien cuando le enseñas al cliente cómo quedará.",
+     "steps": [
+      "Abre **Diseñar**.",
+      "Para toda la habitación, toca **Todo** debajo de la imagen 3D. Para un solo mueble, toca su nombre.",
+      "Toca el botón de la casita, **Render**, en la fila de arriba de la imagen.",
+      "Gira la imagen con un dedo y acércala con dos.",
+      "Toca otra vez **Render** para volver a la vista normal."
+     ],
+     "tip": "Solo cambia la imagen, no las medidas ni la lista de piezas. En un teléfono menos potente la imagen se simplifica o el botón no arranca."
+    }
+   }
+  },
+  {
+   "id": "btnExplode",
+   "els": [
+    "btnExplode"
+   ],
+   "t": {
+    "ro": {
+     "title": "Vedere explodată",
+     "use": "Desface corpul în piese, ca să vezi cum e construit și ce vine unde. Ajută înainte de montaj.",
+     "steps": [
+      "Deschide **Proiectează**.",
+      "Dacă ai mai multe corpuri, apasă numele unuia, sub imaginea 3D.",
+      "Apasă primul buton de deasupra imaginii, **Vedere explodată**.",
+      "Rotește cu un deget ca să vezi piesele din spate.",
+      "Atinge o piesă ca să-i vezi numele și cotele.",
+      "Apasă din nou **Vedere explodată** ca să aduni piesele la loc."
+     ],
+     "tip": "Merge pe un singur corp: din camera întreagă, aplicația trece singură pe un corp. Cu **Numere piese** vezi numerele din lista de debitare."
+    },
+    "en": {
+     "title": "Exploded view",
+     "use": "Takes the unit apart into pieces, so you can see how it is built and what goes where. Helpful before assembly.",
+     "steps": [
+      "Open **Design**.",
+      "If you have several units, tap the name of one, under the 3D picture.",
+      "Tap the first button above the picture, **Exploded view**.",
+      "Turn it with one finger to see the pieces at the back.",
+      "Tap a piece to see its name and sizes.",
+      "Tap **Exploded view** again to put the pieces back together."
+     ],
+     "tip": "It works on one unit: from the whole room, the app switches to a single unit. With **Part numbers** you see the numbers from the cut list."
+    },
+    "it": {
+     "title": "Vista esplosa",
+     "use": "Scompone il mobile nei suoi pezzi, così vedi com’è costruito e cosa va dove. Aiuta prima del montaggio.",
+     "steps": [
+      "Apri **Progetta**.",
+      "Se hai più mobili, tocca il nome di uno, sotto l’immagine 3D.",
+      "Tocca il primo pulsante sopra l’immagine, **Vista esplosa**.",
+      "Ruota con un dito per vedere i pezzi dietro.",
+      "Tocca un pezzo per vedere il nome e le misure.",
+      "Tocca di nuovo **Vista esplosa** per ricomporre il mobile."
+     ],
+     "tip": "Funziona su un solo mobile: dalla stanza intera l’app passa da sola a un mobile. Con **Numeri pezzi** vedi i numeri della distinta."
+    },
+    "fr": {
+     "title": "Vue éclatée",
+     "use": "Sépare le meuble en pièces pour montrer comment il est construit et ce qui va où. Utile avant le montage.",
+     "steps": [
+      "Ouvrez **Concevoir**.",
+      "Si vous avez plusieurs meubles, touchez le nom de l’un d’eux, sous l’image 3D.",
+      "Touchez le premier bouton au-dessus de l’image, **Vue éclatée**.",
+      "Faites tourner avec un doigt pour voir les pièces à l’arrière.",
+      "Touchez une pièce pour voir son nom et ses cotes.",
+      "Touchez de nouveau **Vue éclatée** pour remettre les pièces en place."
+     ],
+     "tip": "Cela fonctionne sur un seul meuble : depuis la pièce entière, l’application passe d’elle-même à un meuble. Avec **Numéros des pièces**, vous voyez les numéros de la liste de débit."
+    },
+    "de": {
+     "title": "Explosionsansicht",
+     "use": "Zerlegt den Korpus in seine Teile, damit Sie sehen, wie er gebaut ist und was wohin gehört. Hilfreich vor der Montage.",
+     "steps": [
+      "Öffnen Sie **Entwerfen**.",
+      "Wenn Sie mehrere Korpusse haben, tippen Sie unter dem 3D-Bild auf den Namen eines Korpus.",
+      "Tippen Sie auf die erste Taste über dem Bild, **Explosionsansicht**.",
+      "Drehen Sie mit einem Finger, um die hinteren Teile zu sehen.",
+      "Tippen Sie auf ein Teil, um Namen und Maße zu sehen.",
+      "Tippen Sie noch einmal auf **Explosionsansicht**, um die Teile wieder zusammenzufügen."
+     ],
+     "tip": "Das geht mit einem einzelnen Korpus: Ist der ganze Raum gewählt, wechselt die App von selbst zu einem Korpus. Mit **Teilenummern** sehen Sie die Nummern aus der Zuschnittliste."
+    },
+    "pl": {
+     "title": "Widok rozstrzelony",
+     "use": "Rozkłada korpus na części, żeby było widać, jak jest zbudowany i co gdzie pasuje. Pomaga przed montażem.",
+     "steps": [
+      "Otwórz **Projektuj**.",
+      "Jeśli masz kilka korpusów, dotknij nazwy jednego z nich pod obrazem 3D.",
+      "Dotknij pierwszego przycisku nad obrazem, **Widok rozstrzelony**.",
+      "Obracaj jednym palcem, żeby zobaczyć części z tyłu.",
+      "Dotknij części, żeby zobaczyć jej nazwę i wymiary.",
+      "Dotknij ponownie **Widok rozstrzelony**, żeby złożyć części z powrotem."
+     ],
+     "tip": "Działa na jednym korpusie: z widoku całego pomieszczenia aplikacja sama przechodzi na jeden korpus. Z **Numery części** widzisz numery z listy formatek."
+    },
+    "es": {
+     "title": "Vista despiezada",
+     "use": "Separa el mueble en piezas para que veas cómo está construido y qué va en cada sitio. Ayuda antes del montaje.",
+     "steps": [
+      "Abre **Diseñar**.",
+      "Si tienes varios muebles, toca el nombre de uno, debajo de la imagen 3D.",
+      "Toca el primer botón de encima de la imagen, **Vista despiezada**.",
+      "Gira con un dedo para ver las piezas de atrás.",
+      "Toca una pieza para ver su nombre y sus medidas.",
+      "Toca otra vez **Vista despiezada** para volver a juntar las piezas."
+     ],
+     "tip": "Funciona con un solo mueble: desde la habitación entera, la app pasa sola a un mueble. Con **Números de piezas** ves los números de la lista de despiece."
+    }
+   }
+  },
+  {
+   "id": "btnDecor3d",
+   "els": [
+    "btnDecor3d"
+   ],
+   "t": {
+    "ro": {
+     "title": "Decor și ambient",
+     "use": "Pui în cameră canapea, plantă, covor și alte obiecte, și alegi podeaua, pereții și lumina. Clientul înțelege mai ușor cum va arăta locul.",
+     "steps": [
+      "În **Releveu**, așază pe pereți cel puțin două corpuri.",
+      "Deschide **Proiectează** și apasă **Tot** sub imaginea 3D.",
+      "Apasă butonul cu vază, **Decor**, din rândul de sus al imaginii.",
+      "În **Obiecte**, apasă un obiect ca să-l adaugi, apoi mută-l cu butoanele de sus, jos, stânga și dreapta. Distanța o alegi la **Pas (mm)**.",
+      "În **Ambient**, pornește **Stil Render pentru acest proiect** și alege podeaua, pereții și lumina.",
+      "Ai greșit? Apasă **Anulează**."
+     ],
+     "tip": "Obiectele sunt numai pentru imagine. Nu intră în lista de piese, în deviz sau în cote. Butonul nu apare cât timp vezi un singur corp."
+    },
+    "en": {
+     "title": "Decor and ambience",
+     "use": "You add a sofa, a plant, a rug and other objects to the room, and choose the floor, the walls and the light. It helps the client picture the place.",
+     "steps": [
+      "In **Survey**, place at least two units on the walls.",
+      "Open **Design** and tap **All** under the 3D picture.",
+      "Tap the vase button, **Decor**, in the top row of the picture.",
+      "In **Objects**, tap an object to add it, then move it with the up, down, left and right buttons. Set the distance under **Step (mm)**.",
+      "In **Ambience**, turn on **Render style for this project** and choose the floor, the walls and the light.",
+      "Made a mistake? Tap **Undo**."
+     ],
+     "tip": "The objects are only for the picture. They do not go into the parts list, the quote or the sizes. The button is hidden while you look at a single unit."
+    },
+    "it": {
+     "title": "Decor e ambiente",
+     "use": "Metti nella stanza divano, pianta, tappeto e altri oggetti, e scegli pavimento, pareti e luce. Il cliente capisce meglio come sarà il posto.",
+     "steps": [
+      "In **Rilievo**, metti almeno due mobili sulle pareti.",
+      "Apri **Progetta** e tocca **Tutto** sotto l’immagine 3D.",
+      "Tocca il pulsante con il vaso, **Decor**, nella riga in alto dell’immagine.",
+      "In **Oggetti**, tocca un oggetto per aggiungerlo, poi spostalo con i pulsanti su, giù, sinistra e destra. La distanza si sceglie in **Passo (mm)**.",
+      "In **Ambiente**, attiva **Stile Render per questo progetto** e scegli pavimento, pareti e luce.",
+      "Hai sbagliato? Tocca **Annulla**."
+     ],
+     "tip": "Gli oggetti servono solo per l’immagine. Non entrano nella lista dei pezzi, nel preventivo o nelle misure. Il pulsante non c’è finché guardi un solo mobile."
+    },
+    "fr": {
+     "title": "Décor et ambiance",
+     "use": "Vous ajoutez dans la pièce un canapé, une plante, un tapis et d’autres objets, et vous choisissez le sol, les murs et la lumière. Le client imagine mieux le lieu.",
+     "steps": [
+      "Dans **Relevé**, placez au moins deux meubles sur les murs.",
+      "Ouvrez **Concevoir** et touchez **Tout** sous l’image 3D.",
+      "Touchez le bouton avec le vase, **Décor**, dans la rangée du haut de l’image.",
+      "Dans **Objets**, touchez un objet pour l’ajouter, puis déplacez-le avec les boutons haut, bas, gauche et droite. La distance se règle dans **Pas (mm)**.",
+      "Dans **Ambiance**, activez **Style Render pour ce projet** et choisissez le sol, les murs et la lumière.",
+      "Une erreur ? Touchez **Annuler**."
+     ],
+     "tip": "Les objets servent uniquement à l’image. Ils n’entrent ni dans la liste des pièces, ni dans le devis, ni dans les cotes. Le bouton est masqué quand vous regardez un seul meuble."
+    },
+    "de": {
+     "title": "Deko und Ambiente",
+     "use": "Sie stellen Sofa, Pflanze, Teppich und andere Objekte in den Raum und wählen Boden, Wände und Licht. So kann sich der Kunde den Raum besser vorstellen.",
+     "steps": [
+      "Stellen Sie in **Aufmaß** mindestens zwei Korpusse an die Wände.",
+      "Öffnen Sie **Entwerfen** und tippen Sie unter dem 3D-Bild auf **Alles**.",
+      "Tippen Sie in der oberen Reihe des Bildes auf die Taste mit der Vase, **Deko**.",
+      "Tippen Sie in **Objekte** auf ein Objekt, um es hinzuzufügen, und verschieben Sie es mit den Schaltflächen für oben, unten, links und rechts. Den Abstand wählen Sie bei **Schritt (mm)**.",
+      "Schalten Sie in **Ambiente** die Option **Render-Stil für dieses Projekt** ein und wählen Sie Boden, Wände und Licht.",
+      "Vertippt? Tippen Sie auf **Rückgängig**."
+     ],
+     "tip": "Die Objekte sind nur für das Bild. Sie kommen nicht in die Teileliste, in das Angebot oder in die Maße. Die Taste fehlt, solange Sie nur einen Korpus ansehen."
+    },
+    "pl": {
+     "title": "Dekoracje i otoczenie",
+     "use": "Wstawiasz do pomieszczenia sofę, roślinę, dywan i inne przedmioty oraz wybierasz podłogę, ściany i światło. Klient łatwiej wyobraża sobie wnętrze.",
+     "steps": [
+      "W **Pomiar** ustaw przy ścianach co najmniej dwa korpusy.",
+      "Otwórz **Projektuj** i dotknij **Całość** pod obrazem 3D.",
+      "Dotknij przycisku z wazonem, **Dekoracje**, w górnym rzędzie obrazu.",
+      "W zakładce **Obiekty** dotknij przedmiotu, żeby go dodać, a potem przesuń go przyciskami w górę, w dół, w lewo i w prawo. Odległość wybierasz w polu **Krok (mm)**.",
+      "W zakładce **Otoczenie** włącz **Styl Render dla tego projektu** i wybierz podłogę, ściany i światło.",
+      "Pomyłka? Dotknij **Cofnij**."
+     ],
+     "tip": "Przedmioty służą tylko do obrazu. Nie trafiają na listę części, do wyceny ani do wymiarów. Przycisku nie ma, gdy oglądasz jeden korpus."
+    },
+    "es": {
+     "title": "Decoración y ambiente",
+     "use": "Pones en la habitación un sofá, una planta, una alfombra y otros objetos, y eliges el suelo, las paredes y la luz. Así el cliente se imagina mejor el lugar.",
+     "steps": [
+      "En **Medición**, coloca al menos dos muebles en las paredes.",
+      "Abre **Diseñar** y toca **Todo** debajo de la imagen 3D.",
+      "Toca el botón del jarrón, **Decoración**, en la fila de arriba de la imagen.",
+      "En **Objetos**, toca un objeto para añadirlo y muévelo con los botones de arriba, abajo, izquierda y derecha. La distancia se elige en **Paso (mm)**.",
+      "En **Ambiente**, activa **Estilo Render para este proyecto** y elige el suelo, las paredes y la luz.",
+      "¿Te has equivocado? Toca **Deshacer**."
+     ],
+     "tip": "Los objetos son solo para la imagen. No entran en la lista de piezas, en el presupuesto ni en las medidas. El botón no aparece mientras ves un solo mueble."
+    }
+   }
+  },
+  {
+   "id": "btnRoom",
+   "els": [
+    "btnRoom"
+   ],
+   "t": {
+    "ro": {
+     "title": "Mobila pe poza camerei",
+     "use": "Pui corpul peste o poză a camerei, ca să-ți faci o idee cum stă acolo. O poți arăta clientului pe loc.",
+     "steps": [
+      "În **Proiectează**, alege sau configurează corpul.",
+      "Coboară sub **Generează lista** și apasă **În camera ta**.",
+      "Alege o poză a camerei. Cu **Live** folosești direct camera telefonului.",
+      "Trage mobila la locul ei și ciupește cu două degete ca s-o mărești sau s-o micșorezi.",
+      "Potrivește unghiul cu **Rotație**, **Înclinare** și **Nivel**.",
+      "Apasă **Salvează JPG** ca să păstrezi imaginea."
+     ],
+     "tip": "Mărimea o potrivești din ochi: aplicația nu măsoară poza. Previzualizarea e gratuită, **Salvează JPG** ține de Pro."
+    },
+    "en": {
+     "title": "Furniture on a photo of the room",
+     "use": "You place the unit over a photo of the room to get an idea of how it sits there. You can show it to the client on the spot.",
+     "steps": [
+      "In **Design**, choose or set up the unit.",
+      "Scroll below **Generate cut list** and tap **In your room**.",
+      "Choose a photo of the room. With **Live** you use the phone camera directly.",
+      "Drag the unit into place and pinch with two fingers to make it bigger or smaller.",
+      "Match the angle with **Rotation**, **Tilt** and **Level**.",
+      "Tap **Save JPG** to keep the picture."
+     ],
+     "tip": "You set the size by eye: the app does not measure the photo. The preview is free, **Save JPG** is part of Pro."
+    },
+    "it": {
+     "title": "Il mobile sulla foto della stanza",
+     "use": "Metti il mobile sopra una foto della stanza, per farti un’idea di come ci sta. Puoi mostrarlo subito al cliente.",
+     "steps": [
+      "In **Progetta**, scegli o configura il mobile.",
+      "Scorri sotto **Genera distinta** e tocca **Nel tuo ambiente**.",
+      "Scegli una foto della stanza. Con **Live** usi direttamente la fotocamera del telefono.",
+      "Trascina il mobile al suo posto e pizzica con due dita per ingrandirlo o rimpicciolirlo.",
+      "Regola l’angolo con **Rotazione**, **Inclinazione** e **Livello**.",
+      "Tocca **Salva JPG** per tenere l’immagine."
+     ],
+     "tip": "La grandezza la regoli a occhio: l’app non misura la foto. L’anteprima è gratuita, **Salva JPG** fa parte di Pro."
+    },
+    "fr": {
+     "title": "Le meuble sur une photo de la pièce",
+     "use": "Vous placez le meuble sur une photo de la pièce pour vous faire une idée du résultat. Vous pouvez le montrer tout de suite au client.",
+     "steps": [
+      "Dans **Concevoir**, choisissez ou configurez le meuble.",
+      "Descendez sous **Générer la liste** et touchez **Dans votre pièce**.",
+      "Choisissez une photo de la pièce. Avec **Live**, vous utilisez directement l’appareil photo du téléphone.",
+      "Glissez le meuble à sa place et pincez avec deux doigts pour l’agrandir ou le réduire.",
+      "Ajustez l’angle avec **Rotation**, **Inclinaison** et **Niveau**.",
+      "Touchez **Enregistrer JPG** pour garder l’image."
+     ],
+     "tip": "La taille se règle à l’œil : l’application ne mesure pas la photo. L’aperçu est gratuit, **Enregistrer JPG** fait partie de Pro."
+    },
+    "de": {
+     "title": "Das Möbel auf dem Foto des Raums",
+     "use": "Sie legen den Korpus über ein Foto des Raums und bekommen einen Eindruck, wie er dort steht. Das können Sie dem Kunden gleich zeigen.",
+     "steps": [
+      "Wählen oder konfigurieren Sie in **Entwerfen** den Korpus.",
+      "Scrollen Sie bis unter **Zuschnittliste erzeugen** und tippen Sie auf **In Ihrem Raum**.",
+      "Wählen Sie ein Foto des Raums. Mit **Live** nutzen Sie direkt die Kamera des Telefons.",
+      "Ziehen Sie das Möbel an seinen Platz und ändern Sie die Größe mit zwei Fingern.",
+      "Passen Sie den Winkel mit **Drehung**, **Neigung** und **Waage** an.",
+      "Tippen Sie auf **JPG speichern**, um das Bild zu behalten."
+     ],
+     "tip": "Die Größe stellen Sie nach Augenmaß ein: Die App misst das Foto nicht. Die Vorschau ist kostenlos, **JPG speichern** gehört zu Pro."
+    },
+    "pl": {
+     "title": "Mebel na zdjęciu pomieszczenia",
+     "use": "Nakładasz korpus na zdjęcie pomieszczenia, żeby zobaczyć, jak tam mniej więcej wygląda. Możesz od razu pokazać to klientowi.",
+     "steps": [
+      "W **Projektuj** wybierz albo skonfiguruj korpus.",
+      "Przewiń poniżej **Generuj listę formatek** i dotknij **W Twoim pokoju**.",
+      "Wybierz zdjęcie pomieszczenia. Z **Live** używasz od razu aparatu telefonu.",
+      "Przeciągnij mebel na miejsce i zmień jego wielkość dwoma palcami.",
+      "Dopasuj kąt suwakami **Obrót**, **Nachylenie** i **Poziom**.",
+      "Dotknij **Zapisz JPG**, żeby zachować obraz."
+     ],
+     "tip": "Wielkość ustawiasz na oko: aplikacja nie mierzy zdjęcia. Podgląd jest bezpłatny, **Zapisz JPG** należy do Pro."
+    },
+    "es": {
+     "title": "El mueble sobre la foto de la habitación",
+     "use": "Pones el mueble sobre una foto de la habitación para hacerte una idea de cómo queda. Puedes enseñárselo al cliente en el momento.",
+     "steps": [
+      "En **Diseñar**, elige o configura el mueble.",
+      "Baja por debajo de **Generar lista de despiece** y toca **En tu habitación**.",
+      "Elige una foto de la habitación. Con **Live** usas directamente la cámara del teléfono.",
+      "Arrastra el mueble a su sitio y pellizca con dos dedos para agrandarlo o reducirlo.",
+      "Ajusta el ángulo con **Rotación**, **Inclinación** y **Nivel**.",
+      "Toca **Guardar JPG** para quedarte con la imagen."
+     ],
+     "tip": "El tamaño lo ajustas a ojo: la app no mide la foto. La vista previa es gratis, **Guardar JPG** es parte de Pro."
+    }
+   }
+  },
+  {
+   "id": "btnAR",
+   "els": [
+    "btnAR"
+   ],
+   "t": {
+    "ro": {
+     "title": "Mobila în cameră, la mărime reală (AR)",
+     "use": "Vezi corpul prin camera telefonului, așezat pe podeaua ta, la mărimea lui adevărată. Te ajută să vezi dacă are loc.",
+     "steps": [
+      "Deschide aplicația pe telefon, cu internet pornit.",
+      "În **Proiectează**, alege corpul pe care vrei să-l vezi.",
+      "Apasă **AR**, în dreapta imaginii 3D.",
+      "Așteaptă să se deschidă vizualizatorul telefonului și îndreaptă camera spre podea.",
+      "Mișcă încet telefonul până apare mobila, apoi plimbă-te în jurul ei."
+     ],
+     "tip": "Merge numai pe telefoane cu realitate augmentată. Modelul e trimis pe server ca să se poată deschide și e păstrat cel mult 24 de ore. Pentru cotele finale, măsoară cu ruleta."
+    },
+    "en": {
+     "title": "Furniture in the room, at real size (AR)",
+     "use": "You see the unit through the phone camera, standing on your floor, at its true size. It helps you see whether it fits.",
+     "steps": [
+      "Open the app on a phone, with the internet on.",
+      "In **Design**, choose the unit you want to see.",
+      "Tap **AR**, to the right of the 3D picture.",
+      "Wait for the phone’s viewer to open and point the camera at the floor.",
+      "Move the phone slowly until the furniture appears, then walk around it."
+     ],
+     "tip": "It only works on phones that support augmented reality. The model is sent to a server so it can be opened, and is kept for 24 hours at most. For final sizes, use a tape measure."
+    },
+    "it": {
+     "title": "Il mobile nella stanza, a grandezza reale (AR)",
+     "use": "Vedi il mobile con la fotocamera del telefono, appoggiato sul tuo pavimento, nella sua grandezza vera. Ti aiuta a capire se ci sta.",
+     "steps": [
+      "Apri l’app sul telefono, con internet attivo.",
+      "In **Progetta**, scegli il mobile che vuoi vedere.",
+      "Tocca **AR**, a destra dell’immagine 3D.",
+      "Aspetta che si apra il visualizzatore del telefono e punta la fotocamera sul pavimento.",
+      "Muovi piano il telefono finché compare il mobile, poi giraci intorno."
+     ],
+     "tip": "Funziona solo sui telefoni con realtà aumentata. Il modello viene inviato a un server per poterlo aprire e resta lì al massimo 24 ore. Per le misure definitive usa il metro."
+    },
+    "fr": {
+     "title": "Le meuble dans la pièce, en taille réelle (AR)",
+     "use": "Vous voyez le meuble à travers l’appareil photo du téléphone, posé sur votre sol, à sa vraie taille. Cela aide à voir s’il a la place.",
+     "steps": [
+      "Ouvrez l’application sur un téléphone connecté à internet.",
+      "Dans **Concevoir**, choisissez le meuble à voir.",
+      "Touchez **AR**, à droite de l’image 3D.",
+      "Attendez l’ouverture de la visionneuse du téléphone et dirigez l’appareil vers le sol.",
+      "Bougez lentement le téléphone jusqu’à ce que le meuble apparaisse, puis tournez autour."
+     ],
+     "tip": "Cela fonctionne uniquement sur les téléphones compatibles avec la réalité augmentée. Le modèle est envoyé sur un serveur pour pouvoir s’ouvrir et y reste 24 heures au maximum. Pour les cotes finales, mesurez au mètre."
+    },
+    "de": {
+     "title": "Das Möbel im Raum, in echter Größe (AR)",
+     "use": "Sie sehen den Korpus durch die Kamera des Telefons, auf Ihrem Boden und in seiner wirklichen Größe. So erkennen Sie, ob er hineinpasst.",
+     "steps": [
+      "Öffnen Sie die App auf einem Telefon mit Internetverbindung.",
+      "Wählen Sie in **Entwerfen** den Korpus, den Sie sehen möchten.",
+      "Tippen Sie rechts im 3D-Bild auf **AR**.",
+      "Warten Sie, bis sich die Anzeige des Telefons öffnet, und richten Sie die Kamera auf den Boden.",
+      "Bewegen Sie das Telefon langsam, bis das Möbel erscheint, und gehen Sie dann darum herum."
+     ],
+     "tip": "Das geht nur mit Telefonen, die Augmented Reality unterstützen. Das Modell wird zum Öffnen an einen Server gesendet und dort höchstens 24 Stunden aufbewahrt. Die endgültigen Maße nehmen Sie mit dem Maßband."
+    },
+    "pl": {
+     "title": "Mebel w pomieszczeniu, w naturalnej wielkości (AR)",
+     "use": "Widzisz korpus przez aparat telefonu, ustawiony na twojej podłodze, w prawdziwej wielkości. Pomaga ocenić, czy się zmieści.",
+     "steps": [
+      "Otwórz aplikację na telefonie z włączonym internetem.",
+      "W **Projektuj** wybierz korpus, który chcesz zobaczyć.",
+      "Dotknij **AR** po prawej stronie obrazu 3D.",
+      "Poczekaj, aż otworzy się przeglądarka modeli telefonu, i skieruj aparat na podłogę.",
+      "Poruszaj powoli telefonem, aż pojawi się mebel, a potem obejdź go dookoła."
+     ],
+     "tip": "Działa tylko na telefonach z rozszerzoną rzeczywistością. Model jest wysyłany na serwer, żeby dało się go otworzyć, i leży tam najwyżej 24 godziny. Ostateczne wymiary sprawdź miarką."
+    },
+    "es": {
+     "title": "El mueble en la habitación, a tamaño real (AR)",
+     "use": "Ves el mueble con la cámara del teléfono, apoyado en tu suelo, a su tamaño verdadero. Te ayuda a ver si cabe.",
+     "steps": [
+      "Abre la app en un teléfono con internet.",
+      "En **Diseñar**, elige el mueble que quieres ver.",
+      "Toca **AR**, a la derecha de la imagen 3D.",
+      "Espera a que se abra el visor del teléfono y apunta la cámara al suelo.",
+      "Mueve despacio el teléfono hasta que aparezca el mueble y camina a su alrededor."
+     ],
+     "tip": "Solo funciona en teléfonos con realidad aumentada. El modelo se envía a un servidor para poder abrirlo y se guarda 24 horas como máximo. Para las medidas finales, usa la cinta métrica."
+    }
+   }
+  },
+  {
+   "id": "htSize",
+   "els": [],
+   "t": {
+    "ro": {
+     "title": "Tipul corpului și cotele",
+     "use": "De aici începe orice corp: ce fel de mobilier este și cât de mare. Restul se calculează după aceste cote.",
+     "steps": [
+      "Deschide **Proiectează**.",
+      "Alege un model din rândul de sub imaginea 3D, de exemplu un dulap sau o bibliotecă.",
+      "Deschide **Corp și cote** și scrie un nume la **Ref. Modul**.",
+      "La **Tip corp**, alege felul corpului.",
+      "Scrie **Lăț. (mm)**, **Înălț. (mm)** și **Adânc. (mm)**. Imaginea 3D se schimbă pe loc.",
+      "Apasă **Generează lista** ca să faci lista de piese."
+     ],
+     "tip": "Toate cotele sunt în milimetri și sunt cele de la exterior. Dacă vezi puține câmpuri, apasă **Complet**."
+    },
+    "en": {
+     "title": "Type of unit and sizes",
+     "use": "Every unit starts here: what kind of furniture it is and how big. Everything else is worked out from these sizes.",
+     "steps": [
+      "Open **Design**.",
+      "Choose a model from the row under the 3D picture, for example a wardrobe or a bookcase.",
+      "Open **Body and sizes** and use **Module ref.** to give the unit a name.",
+      "Under **Type**, choose the kind of unit.",
+      "Enter **Width (mm)**, **Height (mm)** and **Depth (mm)**. The 3D picture changes right away.",
+      "Tap **Generate cut list** to make the parts list."
+     ],
+     "tip": "All sizes are in millimetres and are outside sizes. If you see only a few fields, tap **Full**."
+    },
+    "it": {
+     "title": "Tipo di mobile e misure",
+     "use": "Ogni mobile comincia da qui: che cos’è e quanto è grande. Il resto si calcola da queste misure.",
+     "steps": [
+      "Apri **Progetta**.",
+      "Scegli un modello dalla riga sotto l’immagine 3D, per esempio un armadio o una libreria.",
+      "Apri **Corpo e misure** e scrivi un nome in **Rif. Modulo**.",
+      "In **Tipo**, scegli il tipo di mobile.",
+      "Scrivi **Largh. (mm)**, **Alt. (mm)** e **Prof. (mm)**. L’immagine 3D cambia subito.",
+      "Tocca **Genera distinta** per fare la lista dei pezzi."
+     ],
+     "tip": "Tutte le misure sono in millimetri e sono esterne. Se vedi pochi campi, tocca **Completo**."
+    },
+    "fr": {
+     "title": "Type de meuble et cotes",
+     "use": "Chaque meuble commence ici : ce que c’est et sa taille. Le reste est calculé à partir de ces cotes.",
+     "steps": [
+      "Ouvrez **Concevoir**.",
+      "Choisissez un modèle dans la rangée sous l’image 3D, par exemple une armoire ou une bibliothèque.",
+      "Ouvrez **Caisson et cotes** et saisissez un nom dans **Réf. module**.",
+      "Dans **Type**, choisissez le genre de meuble.",
+      "Saisissez **Larg. (mm)**, **Haut. (mm)** et **Prof. (mm)**. L’image 3D change aussitôt.",
+      "Touchez **Générer la liste** pour créer la liste des pièces."
+     ],
+     "tip": "Toutes les cotes sont en millimètres et sont extérieures. Si vous voyez peu de champs, touchez **Complet**."
+    },
+    "de": {
+     "title": "Korpustyp und Maße",
+     "use": "Hier beginnt jeder Korpus: was es für ein Möbel ist und wie groß. Alles Weitere wird aus diesen Maßen berechnet.",
+     "steps": [
+      "Öffnen Sie **Entwerfen**.",
+      "Wählen Sie in der Reihe unter dem 3D-Bild ein Modell, zum Beispiel einen Schrank oder ein Regal.",
+      "Öffnen Sie **Korpus und Maße** und geben Sie bei **Korpus-Nr.** einen Namen ein.",
+      "Wählen Sie bei **Typ** die Art des Korpus.",
+      "Geben Sie **Breite (mm)**, **Höhe (mm)** und **Tiefe (mm)** ein. Das 3D-Bild ändert sich sofort.",
+      "Tippen Sie auf **Zuschnittliste erzeugen**, um die Teileliste zu erstellen."
+     ],
+     "tip": "Alle Maße sind in Millimetern und sind Außenmaße. Wenn Sie nur wenige Felder sehen, tippen Sie auf **Vollständig**."
+    },
+    "pl": {
+     "title": "Typ korpusu i wymiary",
+     "use": "Od tego zaczyna się każdy korpus: co to za mebel i jak duży. Reszta oblicza się z tych wymiarów.",
+     "steps": [
+      "Otwórz **Projektuj**.",
+      "Wybierz model z rzędu pod obrazem 3D, na przykład szafę albo regał.",
+      "Otwórz **Korpus i wymiary** i wpisz nazwę w polu **Nr korpusu**.",
+      "W polu **Typ** wybierz rodzaj korpusu.",
+      "Wpisz **Szerokość (mm)**, **Wysokość (mm)** i **Głębokość (mm)**. Obraz 3D zmienia się od razu.",
+      "Dotknij **Generuj listę formatek**, żeby utworzyć listę części."
+     ],
+     "tip": "Wszystkie wymiary są w milimetrach i są zewnętrzne. Jeśli widzisz mało pól, dotknij **Pełny**."
+    },
+    "es": {
+     "title": "Tipo de mueble y medidas",
+     "use": "Todo mueble empieza aquí: qué es y qué tamaño tiene. Lo demás se calcula a partir de estas medidas.",
+     "steps": [
+      "Abre **Diseñar**.",
+      "Elige un modelo de la fila que hay debajo de la imagen 3D, por ejemplo un armario o una librería.",
+      "Abre **Cuerpo y medidas** y escribe un nombre en **Ref. módulo**.",
+      "En **Tipo**, elige la clase de mueble.",
+      "Escribe **Ancho (mm)**, **Alto (mm)** y **Fondo (mm)**. La imagen 3D cambia al momento.",
+      "Toca **Generar lista de despiece** para hacer la lista de piezas."
+     ],
+     "tip": "Todas las medidas están en milímetros y son exteriores. Si ves pocos campos, toca **Completo**."
+    }
+   }
+  },
+  {
+   "id": "htInside",
+   "els": [],
+   "t": {
+    "ro": {
+     "title": "Rafturi, sertare și despărțitori",
+     "use": "Împarți interiorul corpului: câte secțiuni are și ce intră în fiecare. Piesele se adaugă singure în listă.",
+     "steps": [
+      "În **Proiectează**, deschide **Interior**.",
+      "La **Despărțitori**, scrie câți pereți verticali vrei. Unul singur face două secțiuni.",
+      "La **Rafturi/secț.**, scrie câte rafturi are fiecare secțiune.",
+      "La **Conținut secțiuni**, atinge o secțiune ca să-i schimbi conținutul, de exemplu în bară de haine.",
+      "La **Sertare/secț.**, scrie câte sertare vrei.",
+      "Verifică în 3D și apasă **Generează lista**."
+     ],
+     "tip": "Ușile acoperă interiorul? Apasă **Deschide** deasupra imaginii 3D. În **Complet** alegi și **Sistem sertar** și vezi cam ce greutate ține un raft; valoarea e orientativă."
+    },
+    "en": {
+     "title": "Shelves, drawers and dividers",
+     "use": "You divide the inside of the unit: how many sections it has and what goes in each. The parts are added to the list by themselves.",
+     "steps": [
+      "In **Design**, open **Inside**.",
+      "Under **Dividers**, enter how many upright panels you want. One panel makes two sections.",
+      "Under **Shelves/sec.**, enter how many shelves each section has.",
+      "Under **Section contents**, tap a section to change what is in it, for example to a clothes rail.",
+      "Under **Drawers/sec.**, enter how many drawers you want.",
+      "Check the 3D picture and tap **Generate cut list**."
+     ],
+     "tip": "Do the doors hide the inside? Tap **Open** above the 3D picture. In **Full** you also choose the **Drawer system** and see roughly what weight a shelf holds; the value is a guide only."
+    },
+    "it": {
+     "title": "Ripiani, cassetti e tramezzi",
+     "use": "Dividi l’interno del mobile: quante sezioni ha e cosa va in ognuna. I pezzi si aggiungono da soli alla lista.",
+     "steps": [
+      "In **Progetta**, apri **Interno**.",
+      "In **Tramezzi**, scrivi quanti pannelli verticali vuoi. Uno solo fa due sezioni.",
+      "In **Ripiani/sez.**, scrivi quanti ripiani ha ogni sezione.",
+      "In **Contenuto sezioni**, tocca una sezione per cambiare il contenuto, per esempio in asta appendiabiti.",
+      "In **Cassetti/sez.**, scrivi quanti cassetti vuoi.",
+      "Controlla il 3D e tocca **Genera distinta**."
+     ],
+     "tip": "Le ante coprono l’interno? Tocca **Apri** sopra l’immagine 3D. In **Completo** scegli anche **Sistema cassetto** e vedi circa quanto peso regge un ripiano; il valore è indicativo."
+    },
+    "fr": {
+     "title": "Tablettes, tiroirs et séparations",
+     "use": "Vous divisez l’intérieur du meuble : le nombre de sections et ce que contient chacune. Les pièces s’ajoutent d’elles-mêmes à la liste.",
+     "steps": [
+      "Dans **Concevoir**, ouvrez **Intérieur**.",
+      "Dans **Séparations**, saisissez le nombre de panneaux verticaux. Un seul panneau fait deux sections.",
+      "Dans **Tablettes/sec.**, saisissez le nombre de tablettes par section.",
+      "Dans **Contenu des sections**, touchez une section pour changer son contenu, par exemple en penderie.",
+      "Dans **Tiroirs/sec.**, saisissez le nombre de tiroirs.",
+      "Vérifiez la vue 3D et touchez **Générer la liste**."
+     ],
+     "tip": "Les portes cachent l’intérieur ? Touchez **Ouvrir** au-dessus de l’image 3D. En mode **Complet**, vous choisissez aussi **Système de tiroir** et vous voyez à peu près le poids qu’une tablette supporte ; la valeur est indicative."
+    },
+    "de": {
+     "title": "Böden, Schubladen und Trennwände",
+     "use": "Sie teilen das Innere des Korpus ein: wie viele Fächer es gibt und was in jedes kommt. Die Teile kommen von selbst in die Liste.",
+     "steps": [
+      "Öffnen Sie in **Entwerfen** den Bereich **Innenausstattung**.",
+      "Geben Sie bei **Trennwände** ein, wie viele senkrechte Wände Sie möchten. Eine Wand ergibt zwei Fächer.",
+      "Geben Sie bei **Böden/Fach** ein, wie viele Böden jedes Fach hat.",
+      "Tippen Sie bei **Fachinhalt** auf ein Fach, um den Inhalt zu ändern, zum Beispiel in eine Kleiderstange.",
+      "Geben Sie bei **Schubl./Fach** die Zahl der Schubladen ein.",
+      "Prüfen Sie das 3D-Bild und tippen Sie auf **Zuschnittliste erzeugen**."
+     ],
+     "tip": "Verdecken die Türen das Innere? Tippen Sie über dem 3D-Bild auf **Öffnen**. Unter **Vollständig** wählen Sie auch das **Schubladensystem** und sehen ungefähr, wie viel ein Boden trägt; der Wert ist nur ein Richtwert."
+    },
+    "pl": {
+     "title": "Półki, szuflady i przegrody",
+     "use": "Dzielisz wnętrze korpusu: ile ma sekcji i co jest w każdej z nich. Części same trafiają na listę.",
+     "steps": [
+      "W **Projektuj** otwórz **Wnętrze**.",
+      "W polu **Przegrody** wpisz, ile chcesz pionowych ścianek. Jedna ścianka daje dwie sekcje.",
+      "W polu **Półek/sekcję** wpisz, ile półek ma każda sekcja.",
+      "W polu **Zawartość sekcji** dotknij sekcji, żeby zmienić jej zawartość, na przykład na drążek na ubrania.",
+      "W polu **Szuflad/sekcję** wpisz liczbę szuflad.",
+      "Sprawdź widok 3D i dotknij **Generuj listę formatek**."
+     ],
+     "tip": "Drzwi zasłaniają wnętrze? Dotknij **Otwórz** nad obrazem 3D. W trybie **Pełny** wybierasz też **System szuflad** i widzisz, ile mniej więcej utrzyma półka; to wartość orientacyjna."
+    },
+    "es": {
+     "title": "Baldas, cajones y divisores",
+     "use": "Repartes el interior del mueble: cuántas secciones tiene y qué va en cada una. Las piezas se añaden solas a la lista.",
+     "steps": [
+      "En **Diseñar**, abre **Interior**.",
+      "En **Divisores**, escribe cuántos paneles verticales quieres. Uno solo hace dos secciones.",
+      "En **Baldas/sec.**, escribe cuántas baldas tiene cada sección.",
+      "En **Contenido de las secciones**, toca una sección para cambiar su contenido, por ejemplo a barra de colgar.",
+      "En **Cajones/sec.**, escribe cuántos cajones quieres.",
+      "Comprueba el 3D y toca **Generar lista de despiece**."
+     ],
+     "tip": "¿Las puertas tapan el interior? Toca **Abrir** encima de la imagen 3D. En **Completo** eliges también **Sistema de cajones** y ves más o menos qué peso aguanta una balda; el valor es orientativo."
+    }
+   }
+  },
+  {
+   "id": "htFronts",
+   "els": [],
+   "t": {
+    "ro": {
+     "title": "Uși, mânere și balamale",
+     "use": "Alegi câte uși are corpul, cum arată și cum se deschid. Găurile pentru balamale și mânere urmează alegerea ta.",
+     "steps": [
+      "În **Proiectează**, deschide **Fronturi și sprijin**.",
+      "Scrie numărul de **Uși**.",
+      "La **Front**, alege felul ușii: plină, cu sticlă sau **Ramă + panou (Shaker)**.",
+      "La **Deschidere**, alege **Mânere**, **Push-open** sau alt fel de deschidere.",
+      "Pentru poziții exacte, apasă **Complet** și completează **Înălțime mâner uși** și **Balamale pe ușă**.",
+      "Verifică în 3D și apasă **Generează lista**."
+     ],
+     "tip": "Un câmp gol înseamnă poziție automată. O balama cere cel puțin 40 mm până la marginea ușii și 80 mm până la următoarea."
+    },
+    "en": {
+     "title": "Doors, handles and hinges",
+     "use": "You choose how many doors the unit has, what they look like and how they open. The holes for hinges and handles follow your choice.",
+     "steps": [
+      "In **Design**, open **Fronts and support**.",
+      "Enter the number of **Doors**.",
+      "Under **Front**, choose the kind of door: plain, with glass or **Frame + panel (Shaker)**.",
+      "Under **Opening**, choose **Handles**, **Push-open** or another way to open.",
+      "For exact positions, tap **Full** and fill in **Door handle height** and **Hinges per door**.",
+      "Check the 3D picture and tap **Generate cut list**."
+     ],
+     "tip": "An empty field means an automatic position. A hinge needs at least 40 mm to the edge of the door and 80 mm to the next hinge."
+    },
+    "it": {
+     "title": "Ante, maniglie e cerniere",
+     "use": "Scegli quante ante ha il mobile, come sono fatte e come si aprono. I fori per cerniere e maniglie seguono la tua scelta.",
+     "steps": [
+      "In **Progetta**, apri **Frontali e appoggio**.",
+      "Scrivi il numero di **Ante**.",
+      "In **Frontale**, scegli il tipo di anta: piena, con vetro o **Telaio + pannello (Shaker)**.",
+      "In **Apertura**, scegli **Maniglie**, **Push-open** o un’altra apertura.",
+      "Per posizioni esatte, tocca **Completo** e compila **Altezza maniglia ante** e **Cerniere per anta**.",
+      "Controlla il 3D e tocca **Genera distinta**."
+     ],
+     "tip": "Un campo vuoto vuol dire posizione automatica. Una cerniera vuole almeno 40 mm dal bordo dell’anta e 80 mm dalla successiva."
+    },
+    "fr": {
+     "title": "Portes, poignées et charnières",
+     "use": "Vous choisissez le nombre de portes, leur aspect et leur ouverture. Les perçages des charnières et des poignées suivent votre choix.",
+     "steps": [
+      "Dans **Concevoir**, ouvrez **Façades et appui**.",
+      "Saisissez le nombre de **Portes**.",
+      "Dans **Façade**, choisissez le type de porte : pleine, vitrée ou **Cadre + panneau (Shaker)**.",
+      "Dans **Ouverture**, choisissez **Poignées**, **Push-open** ou une autre ouverture.",
+      "Pour des positions exactes, touchez **Complet** et remplissez **Hauteur poignée portes** et **Charnières par porte**.",
+      "Vérifiez la vue 3D et touchez **Générer la liste**."
+     ],
+     "tip": "Un champ vide signifie position automatique. Une charnière demande au moins 40 mm jusqu’au bord de la porte et 80 mm jusqu’à la suivante."
+    },
+    "de": {
+     "title": "Türen, Griffe und Scharniere",
+     "use": "Sie wählen, wie viele Türen der Korpus hat, wie sie aussehen und wie sie sich öffnen. Die Bohrungen für Scharniere und Griffe richten sich danach.",
+     "steps": [
+      "Öffnen Sie in **Entwerfen** den Bereich **Fronten und Unterbau**.",
+      "Geben Sie bei **Türen** die Anzahl ein.",
+      "Wählen Sie bei **Front** die Art der Tür: glatt, mit Glas oder **Rahmen + Füllung (Shaker)**.",
+      "Wählen Sie die **Öffnung**: **Griffe**, **Push-to-open** oder eine andere Art.",
+      "Für genaue Positionen tippen Sie auf **Vollständig** und füllen **Griffhöhe Türen** und **Scharniere je Tür** aus.",
+      "Prüfen Sie das 3D-Bild und tippen Sie auf **Zuschnittliste erzeugen**."
+     ],
+     "tip": "Ein leeres Feld bedeutet automatische Position. Ein Scharnier braucht mindestens 40 mm bis zur Türkante und 80 mm bis zum nächsten."
+    },
+    "pl": {
+     "title": "Drzwi, uchwyty i zawiasy",
+     "use": "Wybierasz, ile drzwi ma korpus, jak wyglądają i jak się otwierają. Otwory pod zawiasy i uchwyty dopasowują się do wyboru.",
+     "steps": [
+      "W **Projektuj** otwórz **Fronty i podstawa**.",
+      "W polu **Drzwi** wpisz ich liczbę.",
+      "W polu **Front** wybierz rodzaj drzwi: pełne, ze szkłem albo **Rama + płyta (Shaker)**.",
+      "W polu **Otwieranie** wybierz **Uchwyty**, **Push-open** albo inny sposób.",
+      "Żeby podać dokładne pozycje, dotknij **Pełny** i wypełnij **Wysokość uchwytu drzwi** oraz **Zawiasy na drzwi**.",
+      "Sprawdź widok 3D i dotknij **Generuj listę formatek**."
+     ],
+     "tip": "Puste pole oznacza pozycję automatyczną. Zawias potrzebuje co najmniej 40 mm do krawędzi drzwi i 80 mm do następnego."
+    },
+    "es": {
+     "title": "Puertas, tiradores y bisagras",
+     "use": "Eliges cuántas puertas tiene el mueble, cómo son y cómo se abren. Los taladros de bisagras y tiradores siguen tu elección.",
+     "steps": [
+      "En **Diseñar**, abre **Frentes y base**.",
+      "Escribe el número de **Puertas**.",
+      "En **Frente**, elige el tipo de puerta: lisa, con cristal o **Marco + panel (Shaker)**.",
+      "En **Apertura**, elige **Tiradores**, **Push-open** u otra forma de abrir.",
+      "Para posiciones exactas, toca **Completo** y rellena **Altura del tirador en puertas** y **Bisagras por puerta**.",
+      "Comprueba el 3D y toca **Generar lista de despiece**."
+     ],
+     "tip": "Un campo vacío significa posición automática. Una bisagra necesita al menos 40 mm hasta el borde de la puerta y 80 mm hasta la siguiente."
+    }
+   }
+  },
+  {
+   "id": "htAbs",
+   "els": [],
+   "t": {
+    "ro": {
+     "title": "Piese la cota ta exactă",
+     "use": "Pui un raft, un perete sau o ușă exact unde vrei, nu la distanțe egale. E pentru corpuri de tip **Standard** care nu se împart simetric.",
+     "steps": [
+      "În **Proiectează**, apasă **Complet** și deschide **Cote la cotă**.",
+      "Apasă **+ Despărțitor vertical**, **+ Poliță** sau **+ Ușă**.",
+      "Scrie cota în milimetri. Înălțimea se măsoară de la podea, iar poziția pe lățime de la fața exterioară din stânga.",
+      "Citește mesajul de sub butoane: **Cotele se închid** înseamnă că totul are loc. Un mesaj roșu îți spune ce nu se potrivește.",
+      "Apasă **Generează lista**."
+     ],
+     "tip": "Cât timp există o cotă scrisă aici, corpul nu se mai împarte singur în secțiuni egale. Ca să revii, apasă **Șterge cotele absolute**."
+    },
+    "en": {
+     "title": "Parts at your exact dimension",
+     "use": "You place a shelf, a panel or a door exactly where you want it, not at equal distances. It is for **Standard** units that are not divided evenly.",
+     "steps": [
+      "In **Design**, tap **Full** and open **Absolute dimensions**.",
+      "Tap **+ Vertical divider**, **+ Shelf** or **+ Door**.",
+      "Enter the dimension in millimetres. Height is measured from the floor, and the position across the width from the outer left face.",
+      "Read the message under the buttons: **The dimensions close** means everything fits. A red message tells you what does not match.",
+      "Tap **Generate cut list**."
+     ],
+     "tip": "As long as there is a dimension here, the unit is no longer divided into equal sections by itself. To go back, tap **Remove absolute positions**."
+    },
+    "it": {
+     "title": "Pezzi alla tua quota esatta",
+     "use": "Metti un ripiano, un pannello o un’anta proprio dove vuoi, non a distanze uguali. È per i mobili di tipo **Standard** che non si dividono in parti uguali.",
+     "steps": [
+      "In **Progetta**, tocca **Completo** e apri **Quote assolute**.",
+      "Tocca **+ Setto**, **+ Ripiano** o **+ Anta**.",
+      "Scrivi la quota in millimetri. L’altezza si misura da terra e la posizione in larghezza dalla faccia esterna sinistra.",
+      "Leggi il messaggio sotto i pulsanti: **Le quote chiudono** vuol dire che tutto ci sta. Un messaggio rosso ti dice cosa non torna.",
+      "Tocca **Genera distinta**."
+     ],
+     "tip": "Finché c’è una quota scritta qui, il mobile non si divide più da solo in sezioni uguali. Per tornare indietro, tocca **Togli le quote assolute**."
+    },
+    "fr": {
+     "title": "Des pièces à votre cote exacte",
+     "use": "Vous placez une étagère, une séparation ou une porte exactement où vous voulez, pas à distances égales. C’est pour les meubles de type **Standard** qui ne se divisent pas en parts égales.",
+     "steps": [
+      "Dans **Concevoir**, touchez **Complet** et ouvrez **Cotes absolues**.",
+      "Touchez **+ Séparation verticale**, **+ Étagère** ou **+ Porte**.",
+      "Saisissez la cote en millimètres. La hauteur se mesure depuis le sol et la position en largeur depuis la face extérieure gauche.",
+      "Lisez le message sous les boutons : **Les cotes se ferment** signifie que tout rentre. Un message rouge indique ce qui ne va pas.",
+      "Touchez **Générer la liste**."
+     ],
+     "tip": "Tant qu’une cote est saisie ici, le meuble ne se divise plus tout seul en sections égales. Pour revenir en arrière, touchez **Retirer les cotes absolues**."
+    },
+    "de": {
+     "title": "Teile auf Ihrem genauen Maß",
+     "use": "Sie setzen einen Boden, eine Wand oder eine Tür genau dorthin, wo Sie möchten, nicht in gleichen Abständen. Das ist für Korpusse vom Typ **Standard**, die nicht gleichmäßig geteilt sind.",
+     "steps": [
+      "Tippen Sie in **Entwerfen** auf **Vollständig** und öffnen Sie **Absolute Maße**.",
+      "Tippen Sie auf **+ Senkrechte Trennwand**, **+ Fachboden** oder **+ Tür**.",
+      "Geben Sie das Maß in Millimetern ein. Die Höhe zählt ab dem Boden, die Position in der Breite ab der linken Außenseite.",
+      "Lesen Sie die Meldung unter den Schaltflächen: **Die Maße schließen** heißt, dass alles passt. Eine rote Meldung sagt Ihnen, was nicht stimmt.",
+      "Tippen Sie auf **Zuschnittliste erzeugen**."
+     ],
+     "tip": "Solange hier ein Maß steht, teilt sich der Korpus nicht mehr von selbst in gleiche Fächer. Zum Zurücksetzen tippen Sie auf **Absolute Positionen entfernen**."
+    },
+    "pl": {
+     "title": "Części na dokładnym wymiarze",
+     "use": "Ustawiasz półkę, ściankę albo drzwi dokładnie tam, gdzie chcesz, a nie w równych odstępach. To dla korpusów typu **Standardowy**, których nie dzielisz po równo.",
+     "steps": [
+      "W **Projektuj** dotknij **Pełny** i otwórz **Wymiary bezwzględne**.",
+      "Dotknij **+ Przegroda pionowa**, **+ Półka** albo **+ Drzwi**.",
+      "Wpisz wymiar w milimetrach. Wysokość liczy się od podłogi, a położenie na szerokości od zewnętrznej powierzchni lewego boku.",
+      "Przeczytaj komunikat pod przyciskami: **Wymiary się zamykają** oznacza, że wszystko się mieści. Czerwony komunikat mówi, co się nie zgadza.",
+      "Dotknij **Generuj listę formatek**."
+     ],
+     "tip": "Dopóki jest tu wpisany wymiar, korpus nie dzieli się sam na równe sekcje. Żeby wrócić, dotknij **Usuń pozycje bezwzględne**."
+    },
+    "es": {
+     "title": "Piezas a tu medida exacta",
+     "use": "Pones una balda, un panel o una puerta justo donde quieres, no a distancias iguales. Es para muebles de tipo **Estándar** que no se reparten por igual.",
+     "steps": [
+      "En **Diseñar**, toca **Completo** y abre **Medidas absolutas**.",
+      "Toca **+ Divisor vertical**, **+ Balda** o **+ Puerta**.",
+      "Escribe la medida en milímetros. La altura se mide desde el suelo y la posición a lo ancho desde la cara exterior izquierda.",
+      "Lee el mensaje de debajo de los botones: **Las medidas cierran** quiere decir que todo cabe. Un mensaje rojo te dice qué no encaja.",
+      "Toca **Generar lista de despiece**."
+     ],
+     "tip": "Mientras haya una medida escrita aquí, el mueble ya no se reparte solo en secciones iguales. Para volver atrás, toca **Quitar las posiciones absolutas**."
+    }
+   }
+  },
+  {
+   "id": "htFix",
+   "els": [],
+   "t": {
+    "ro": {
+     "title": "Controale roșii și cum le rezolvi",
+     "use": "Aplicația verifică singură dacă piesele se pot tăia și monta. Când ceva nu e în regulă, îți arată problema și îți propune soluții.",
+     "steps": [
+      "Apasă **Generează lista**. Dacă un control nu trece, de obicei foaia **Alege soluțiile** se deschide singură.",
+      "O deschizi și mai târziu: în **Piese**, apasă bara roșie de sus, apoi **Alege soluția**.",
+      "Citește problema și bifează soluția care îți convine, de exemplu o înălțime mai mică.",
+      "Apasă **Aplică soluțiile**. Lista de piese se recalculează.",
+      "Nu ai nicio soluție propusă? Apasă **Deschide în Generator** și schimbă cota sau materialul."
+     ],
+     "tip": "Cât timp rămâne un control roșu, nu poți scoate documentele. Înainte de schimbare se face o copie de siguranță completă."
+    },
+    "en": {
+     "title": "Red checks and how to solve them",
+     "use": "The app checks by itself whether the parts can be cut and assembled. When something is wrong, it shows you the problem and suggests solutions.",
+     "steps": [
+      "Tap **Generate cut list**. If a check fails, the **Pick the solutions** sheet usually opens by itself.",
+      "You can also open it later: in **Parts**, tap the red bar at the top, then **Pick the solution**.",
+      "Read the problem and tick the solution that suits you, for example a smaller height.",
+      "Tap **Apply solutions**. The parts list is recalculated.",
+      "No solution suggested? Tap **Open in the Generator** and change the size or the material."
+     ],
+     "tip": "As long as a red check remains, you cannot export the documents. A full backup is made before the change."
+    },
+    "it": {
+     "title": "Controlli rossi e come risolverli",
+     "use": "L’app controlla da sola se i pezzi si possono tagliare e montare. Quando qualcosa non va, ti mostra il problema e propone soluzioni.",
+     "steps": [
+      "Tocca **Genera distinta**. Se un controllo non passa, di solito il foglio **Scegli le soluzioni** si apre da solo.",
+      "Puoi aprirlo anche dopo: in **Pezzi**, tocca la barra rossa in alto, poi **Scegli la soluzione**.",
+      "Leggi il problema e spunta la soluzione che ti va bene, per esempio un’altezza minore.",
+      "Tocca **Applica le soluzioni**. La lista dei pezzi si ricalcola.",
+      "Nessuna soluzione proposta? Tocca **Apri nel Generatore** e cambia la misura o il materiale."
+     ],
+     "tip": "Finché resta un controllo rosso, non puoi esportare i documenti. Prima della modifica si fa un backup completo."
+    },
+    "fr": {
+     "title": "Contrôles rouges et comment les résoudre",
+     "use": "L’application vérifie elle-même si les pièces peuvent être coupées et montées. Quand quelque chose ne va pas, elle montre le problème et propose des solutions.",
+     "steps": [
+      "Touchez **Générer la liste**. Si un contrôle échoue, la fenêtre **Choisir les solutions** s’ouvre en général toute seule.",
+      "Vous pouvez aussi l’ouvrir plus tard : dans **Pièces**, touchez la barre rouge en haut, puis **Choisir la solution**.",
+      "Lisez le problème et cochez la solution qui vous convient, par exemple une hauteur plus petite.",
+      "Touchez **Appliquer les solutions**. La liste des pièces est recalculée.",
+      "Aucune solution proposée ? Touchez **Ouvrir dans le Générateur** et changez la cote ou le matériau."
+     ],
+     "tip": "Tant qu’un contrôle reste rouge, vous ne pouvez pas exporter les documents. Une sauvegarde complète est faite avant la modification."
+    },
+    "de": {
+     "title": "Rote Prüfungen und wie Sie sie lösen",
+     "use": "Die App prüft selbst, ob sich die Teile zuschneiden und montieren lassen. Stimmt etwas nicht, zeigt sie das Problem und schlägt Lösungen vor.",
+     "steps": [
+      "Tippen Sie auf **Zuschnittliste erzeugen**. Wenn eine Prüfung fehlschlägt, öffnet sich meist das Fenster **Lösungen wählen** von selbst.",
+      "Sie können es auch später öffnen: Tippen Sie in **Teile** oben auf den roten Balken und dann auf **Lösung wählen**.",
+      "Lesen Sie das Problem und haken Sie die passende Lösung an, zum Beispiel eine kleinere Höhe.",
+      "Tippen Sie auf **Lösungen übernehmen**. Die Teileliste wird neu berechnet.",
+      "Keine Lösung vorgeschlagen? Tippen Sie auf **Im Generator öffnen** und ändern Sie das Maß oder das Material."
+     ],
+     "tip": "Solange eine Prüfung rot bleibt, können Sie die Dokumente nicht exportieren. Vor der Änderung wird eine vollständige Sicherung gemacht."
+    },
+    "pl": {
+     "title": "Czerwone kontrole i jak je rozwiązać",
+     "use": "Aplikacja sama sprawdza, czy części da się wyciąć i zmontować. Gdy coś się nie zgadza, pokazuje problem i proponuje rozwiązania.",
+     "steps": [
+      "Dotknij **Generuj listę formatek**. Jeśli kontrola nie przejdzie, okno **Wybierz rozwiązania** zwykle otwiera się samo.",
+      "Możesz je otworzyć też później: w **Części** dotknij czerwonego paska u góry, a potem **Wybierz rozwiązanie**.",
+      "Przeczytaj opis problemu i zaznacz rozwiązanie, które ci pasuje, na przykład mniejszą wysokość.",
+      "Dotknij **Zastosuj rozwiązania**. Lista części obliczy się od nowa.",
+      "Nie ma propozycji? Dotknij **Otwórz w Generatorze** i zmień wymiar albo materiał."
+     ],
+     "tip": "Dopóki choć jedna kontrola jest czerwona, nie wyeksportujesz dokumentów. Przed zmianą powstaje pełna kopia zapasowa."
+    },
+    "es": {
+     "title": "Controles rojos y cómo resolverlos",
+     "use": "La app comprueba sola si las piezas se pueden cortar y montar. Cuando algo no está bien, te muestra el problema y te propone soluciones.",
+     "steps": [
+      "Toca **Generar lista de despiece**. Si un control falla, normalmente la hoja **Elige las soluciones** se abre sola.",
+      "También puedes abrirla más tarde: en **Piezas**, toca la barra roja de arriba y luego **Elige la solución**.",
+      "Lee el problema y marca la solución que te convenga, por ejemplo una altura menor.",
+      "Toca **Aplicar las soluciones**. La lista de piezas se vuelve a calcular.",
+      "¿No hay ninguna solución propuesta? Toca **Abrir en el Generador** y cambia la medida o el material."
+     ],
+     "tip": "Mientras quede un control rojo, no puedes exportar los documentos. Antes del cambio se hace una copia de seguridad completa."
+    }
+   }
+  }
+ ]
+}

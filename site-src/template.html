@@ -52,8 +52,9 @@
       <a href="#projects">{{nav.projects}}</a>
       <a href="{{@blogIdx}}" data-goatcounter-click="nav-blog">{{nav.blog}}</a>
       <a href="#story">{{nav.how}}</a>
-      <a href="#features">{{nav.features}}</a>
+      <a href="{{@featIdx}}">{{nav.features}}</a>
       <a href="#pricing">{{nav.price}}</a>
+      <a href="{{@howIdx}}">{{how.nav}}</a>
       <a href="{{@helpIdx}}">{{help.nav}}</a>
     </nav>
     <span class="sp"></span>
@@ -121,18 +122,6 @@
   </div>
 </section>
 
-<!-- ======================= 2 · PROBLEM ======================= -->
-<section class="prob sec" id="problem">
-  <div class="wrap">
-    <p class="kicker mono rv">{{prob.kicker}}</p>
-    <h2 class="h2 split">{{prob.h}}</h2>
-    <ol class="prob-list">
-      <li class="prob-row"><span class="mono n">01</span><p class="prob-old"><span>{{prob.1}}</span><i class="laser-cut" aria-hidden="true"></i></p><p class="prob-new">{{prob.1s}}</p></li>
-      <li class="prob-row"><span class="mono n">02</span><p class="prob-old"><span>{{prob.2}}</span><i class="laser-cut" aria-hidden="true"></i></p><p class="prob-new">{{prob.2s}}</p></li>
-      <li class="prob-row"><span class="mono n">03</span><p class="prob-old"><span>{{prob.3}}</span><i class="laser-cut" aria-hidden="true"></i></p><p class="prob-new">{{prob.3s}}</p></li>
-    </ol>
-  </div>
-</section>
 
 <!-- ======================= 3 · SCROLL STORY ======================= -->
 <section class="story" id="story" aria-labelledby="storyH">
@@ -190,103 +179,18 @@
   </div>
 </section>
 
-<!-- ======================= 4 · BENTO ======================= -->
-<section class="sec bento-sec" id="features">
-  <div class="wrap">
-    <p class="kicker mono rv">{{bento.kicker}}</p>
-    <h2 class="h2 split">{{bento.h}}</h2>
-    <div class="bento">
-      <article class="card c-types rv" tabindex="0">
-        <h3>{{bento.types.t}}</h3><p>{{bento.types.d}}</p>
-        <ol class="types mono">{{@types}}</ol>
-      </article>
-      <article class="card c-hw rv" tabindex="0">
-        <h3>{{bento.hw.t}}</h3><p>{{bento.hw.d}}</p>
-        <table class="hw mono">
-          <tr><td>Blum CLIP top BLUMOTION 110°</td><td><span class="code">71B3550</span></td><td>10</td></tr>
-          <tr><td>Blum TANDEM BLUMOTION</td><td><span class="code">560H····B</span></td><td>3</td></tr>
-          <tr><td>Häfele shelf support ø5</td><td><span class="code">282.24.720</span></td><td>8</td></tr>
-          <tr><td>Häfele AXILO 78</td><td><span class="code">637.79.xxx</span></td><td>4</td></tr>
-          <tr><td>Häfele Minifix 15</td><td><span class="code">262.26.033</span></td><td>12</td></tr>
-        </table>
-      </article>
-      <article class="card c-mat rv" tabindex="0">
-        <h3>{{bento.mat.t}}</h3><p>{{bento.mat.d}}</p>
-        <div class="swatches">{{@swatches}}</div>
-        <div class="panel3d" aria-hidden="true"><i></i></div>
-      </article>
-      <article class="card c-lbl rv" tabindex="0">
-        <div class="crop crop-lbl"><picture><source type="image/avif" srcset="/site/docs/{{@lang}}/etichete-0-720.avif"><img src="/site/docs/{{@lang}}/etichete-0-720.webp" width="720" height="1019" alt="" loading="lazy"></picture></div>
-        <h3>{{bento.lbl.t}}</h3><p>{{bento.lbl.d}}</p>
-      </article>
-      <article class="card c-draw rv" tabindex="0">
-        <div class="crop crop-draw"><picture><source type="image/avif" srcset="/site/docs/{{@lang}}/desen-0-720.avif"><img src="/site/docs/{{@lang}}/desen-0-720.webp" width="720" height="1019" alt="" loading="lazy"></picture>
-          <svg class="dimline" viewBox="0 0 200 20" aria-hidden="true"><path d="M4 10H196M4 4v12M196 4v12M4 10l6-3v6zM196 10l-6-3v6z"/><text x="100" y="7">1000</text></svg></div>
-        <h3>{{bento.draw.t}}</h3><p>{{bento.draw.d}}</p>
-      </article>
-      <article class="card c-room rv" tabindex="0">
-        <div class="room"><picture><source type="image/avif" srcset="/site/img/3d-closed-1200.avif"><img src="/site/img/3d-closed-1200.webp" width="1200" height="871" alt="" loading="lazy"></picture></div>
-        <h3>{{bento.room.t}}</h3><p>{{bento.room.d}}</p>
-      </article>
-      <article class="card c-lab rv" tabindex="0">
-        <h3>{{bento.lab.t}}</h3><p>{{bento.lab.d}}</p>
-<pre class="json mono" aria-label="JSON"><code>{"ebanist_lab": 1,
- "pieces": [
-  {"modulo":"Armadio","elemento":"Fianco",
-   "lung":2200,"larg":600,"pz":2,
-   "bordo":"2L+2C","materiale":"Bianco"},
-  {"elemento":"Anta","lung":2114,
-   "larg":495,"pz":2,"bordo":"2L+2C",
-   "materiale":"Nogal Victoria"}, …
- ]}</code></pre>
-      </article>
-      <article class="card c-off rv" tabindex="0">
-        <h3>{{bento.off.t}}</h3><p>{{bento.off.d}}</p>
-        <dl class="off mono"><div><dt>{{bento.off.l1}}</dt><dd>0 KB</dd></div><div><dt>{{bento.off.l2}}</dt><dd>—</dd></div><div><dt>{{bento.off.l3}}</dt><dd>.json</dd></div></dl>
-      </article>
-    </div>
-  </div>
-</section>
 
 <section class="sec news-sec" id="news">
   <div class="wrap">
     <p class="kicker mono rv">{{news.kicker}}</p>
     <h2 class="h2 split">{{news.h}}</h2>
-    <div class="cats">{{@cats}}
-    </div>
+    <div class="cat-tiles">{{@catTiles}}</div>
+    <div class="cta-row rv"><a class="btn btn-laser" href="{{@howIdx}}" data-goatcounter-click="home-howto">{{how.nav}} <span aria-hidden="true">→</span></a><a class="btn btn-line" href="{{@featIdx}}" data-goatcounter-click="home-features">{{nav.features}}</a><a class="btn btn-line" href="{{@cutIdx}}" data-goatcounter-click="home-cut">{{cut.nav}}</a></div>
   </div>
 </section>
 
-<!-- ======================= 5 · OUTPUT ======================= -->
-<section class="sec paper" id="output">
-  <div class="grid32 grid32-paper" aria-hidden="true"></div>
-  <div class="wrap">
-    <p class="kicker mono rv">{{out.kicker}}</p>
-    <h2 class="h2 split">{{out.h}}</h2>
-    <p class="sub rv">{{out.sub}}</p>
-  </div>
-  <div class="pile" id="pile">{{@sheets}}</div>
-</section>
 
-<dialog class="lightbox" id="lightbox" aria-label="{{out.kicker}}">
-  <button type="button" class="lb-close" id="lbClose" aria-label="{{out.close}}">×</button>
-  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="{{out.prev}}">←</button>
-  <figure><img id="lbImg" src="" alt=""><figcaption class="mono" id="lbCap"></figcaption></figure>
-  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="{{out.next}}">→</button>
-</dialog>
 
-<!-- ======================= 6 · WHO ======================= -->
-<section class="sec who" id="who">
-  <div class="wrap">
-    <p class="kicker mono rv">{{who.kicker}}</p>
-    <h2 class="h2 split">{{who.h}}</h2>
-    <div class="who-grid">
-      <article class="who-card rv"><div class="ph"><picture><source type="image/avif" srcset="/site/img/work/niche-raw-900.avif"><img src="/site/img/work/niche-raw-900.webp" width="900" height="1125" alt="{{who.alt1}}" loading="lazy"></picture></div><span class="mono k">01 · {{who.1.k}}</span><h3>{{who.1.t}}</h3><p>{{who.1.d}}</p></article>
-      <article class="who-card rv"><div class="ph"><picture><source type="image/avif" srcset="/site/img/work/carcass-laser-900.avif"><img src="/site/img/work/carcass-laser-900.webp" width="900" height="1125" alt="{{who.alt2}}" loading="lazy"></picture></div><span class="mono k">02 · {{who.2.k}}</span><h3>{{who.2.t}}</h3><p>{{who.2.d}}</p></article>
-      <article class="who-card rv"><div class="ph"><picture><source type="image/avif" srcset="/site/img/work/wardrobe-finished-900.avif"><img src="/site/img/work/wardrobe-finished-900.webp" width="900" height="1125" alt="{{who.alt3}}" loading="lazy"></picture></div><span class="mono k">03 · {{who.3.k}}</span><h3>{{who.3.t}}</h3><p>{{who.3.d}}</p></article>
-    </div>
-  </div>
-</section>
 
 <!-- ======================= 6a · LUCRARE REALĂ (pagina de caz) ======================= -->
 <section class="sec case-teaser" id="case">
@@ -302,20 +206,6 @@
   </div>
 </section>
 
-<!-- ======================= 6b · DIN ATELIER ======================= -->
-<section class="sec work" id="work">
-  <div class="wrap">
-    <p class="kicker mono rv">{{work.kicker}}</p>
-    <h2 class="h2 split">{{work.h}}</h2>
-    <p class="sub rv">{{work.d}}</p>
-    <div class="work-grid">
-      <figure class="w-a rv"><picture><source type="image/avif" srcset="/site/img/work/door-reveals-800.avif"><img src="/site/img/work/door-reveals-800.webp" width="800" height="1000" alt="{{work.alt1}}" loading="lazy"></picture><figcaption class="mono">{{work.c1}}</figcaption></figure>
-      <figure class="w-b rv"><picture><source type="image/avif" srcset="/site/img/work/grille-1000.avif"><img src="/site/img/work/grille-1000.webp" width="1000" height="750" alt="{{work.alt2}}" loading="lazy"></picture><figcaption class="mono">{{work.c2}}</figcaption></figure>
-      <figure class="w-c rv"><picture><source type="image/avif" srcset="/site/img/work/niche-lacquered-800.avif"><img src="/site/img/work/niche-lacquered-800.webp" width="800" height="1000" alt="{{work.alt3}}" loading="lazy"></picture><figcaption class="mono">{{work.c3}}</figcaption></figure>
-      <figure class="w-d rv"><picture><source type="image/avif" srcset="/site/img/work/plinth-vent-1000.avif"><img src="/site/img/work/plinth-vent-1000.webp" width="1000" height="750" alt="{{work.alt4}}" loading="lazy"></picture><figcaption class="mono">{{work.c4}}</figcaption></figure>
-    </div>
-  </div>
-</section>
 
 <!-- ======================= 6b2 · VIDEO ======================= -->
 <section class="sec vstrip-sec" id="video">
@@ -327,53 +217,15 @@
       <figure class="rv"><video controls playsinline preload="none" poster="/site/video/poster-montaj.webp" aria-label="{{vs.2}}"><source src="/site/video/ebanist-montaj.mp4" type="video/mp4"></video><figcaption class="mono">{{vs.2}}</figcaption></figure>
       <figure class="rv"><video controls playsinline preload="none" poster="/site/video/poster-cucina.webp" aria-label="{{vs.3}}"><source src="/site/video/ebanist-cucina-it.mp4" type="video/mp4"></video><figcaption class="mono">{{vs.3}}</figcaption></figure>
     </div>
-  </div>
-</section>
-
-<!-- ======================= 6c · SOCIAL (TikTok, Instagram, Facebook) ======================= -->
-<section class="sec tt-sec" id="tiktok">
-  <div class="wrap tt-in">
-    <div>
-      <p class="kicker mono rv">{{tt.kicker}}</p>
-      <h2 class="h2 split">{{tt.h}}</h2>
-      <p class="sub rv">{{tt.d}}</p>
-      <div class="cta-row rv">
+    <div class="cta-row rv vs-soc">
         <a class="btn btn-tt" href="{{@cfg.TIKTOK_URL}}" rel="noopener" target="_blank" data-goatcounter-click="tiktok-section"><svg class="tt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>{{tt.btn}} · {{@cfg.TIKTOK_HANDLE}}</a>
         <a class="btn btn-ig" href="{{@cfg.INSTAGRAM_URL}}" rel="noopener" target="_blank" data-goatcounter-click="instagram-section">{{@icoIg}}Instagram · {{@cfg.INSTAGRAM_HANDLE}}</a>
         <a class="btn btn-fb" href="{{@cfg.FACEBOOK_URL}}" rel="noopener" target="_blank" data-goatcounter-click="facebook-section">{{@icoFb}}Facebook</a>
       </div>
-    </div>
-    <a class="tt-phone rv" href="{{@cfg.TIKTOK_URL}}" rel="noopener" target="_blank" aria-label="{{tt.btn}}" data-goatcounter-click="tiktok-phone">
-      <span class="scr"><picture><source type="image/avif" srcset="/site/screens/{{@lang}}/phone-build-780.avif"><img src="/site/screens/{{@lang}}/phone-build-780.webp" width="780" height="1688" alt="{{tt.alt}}" loading="lazy"></picture>
-        <video class="tt-vid" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="/site/video/ebanist-montaj.mp4"></video>
-        <span class="tt-ov"><span class="tt-play" aria-hidden="true">▶</span><span class="tt-meta"><b>{{@cfg.TIKTOK_HANDLE}}</b><span>{{tt.cap}}</span></span></span></span>
-    </a>
   </div>
 </section>
 
-<!-- ======================= 6d · CÂTE PLĂCI ======================= -->
-<section class="sec sheets-sec" id="sheets" data-res="{{sheets.res}}" data-res1="{{sheets.res1}}" data-use="{{sheets.use}}" data-pcs="{{sheets.pcs}}" data-err="{{sheets.err}}" data-empty="{{sheets.empty}}" data-board1="{{sheets.board1}}" data-boards="{{sheets.boards}}" data-lbl="{{sheets.lbl}}" data-rm="{{sheets.rm}}">
-  <div class="wrap sheets-in">
-    <div class="sh-intro">
-      <p class="kicker mono rv">{{sheets.kicker}}</p>
-      <h2 class="h2 split">{{sheets.h}}</h2>
-      <p class="sub rv">{{sheets.d}}</p>
-      <form class="sh-form rv" id="shForm" autocomplete="off" onsubmit="return false">
-        <div class="sh-row sh-head mono" aria-hidden="true"><span>{{sheets.len}}</span><span>{{sheets.wid}}</span><span>{{sheets.qty}}</span><span></span></div>
-        <div id="shRows"></div>
-        <button class="btn btn-line sh-add" type="button" id="shAdd">+ {{sheets.add}}</button>
-        <label class="sh-board mono"><span>{{sheets.board}}</span>
-          <select id="shBoard"><option value="2800x2070">2800 × 2070</option><option value="2750x1830">2750 × 1830</option><option value="2440x1220">2440 × 1220</option></select></label>
-      </form>
-    </div>
-    <div class="sh-out rv" id="shOut" aria-live="polite">
-      <div class="sh-res" id="shRes"></div>
-      <div class="sh-svgs" id="shSvgs"></div>
-      <p class="sh-note">{{sheets.note}}</p>
-      <a class="btn btn-laser" href="{{@app}}" data-goatcounter-click="sheets-cta">{{sheets.cta}}</a>
-    </div>
-  </div>
-</section>
+
 
 <!-- ======================= 7 · PRICING ======================= -->
 <section class="sec pricing" id="pricing">
@@ -405,12 +257,14 @@
       </article>
     </div>
     <p class="plans-note">{{cmp.note}}</p>
+    <details class="cmp-d"><summary>{{price.compare}}</summary>
     <div class="cmp-wrap rv">
       <table class="cmp">
         <thead><tr><th>{{cmp.head}}</th><th>{{cmp.free}}</th><th>{{cmp.pro}}</th></tr></thead>
         <tbody>{{@cmp}}</tbody>
       </table>
     </div>
+    </details>
     <p class="vat">{{price.vat}}</p>
   </div>
 </section>
@@ -455,6 +309,7 @@
       </div>
     </div>
     <nav class="foot-nav" aria-label="Footer">
+      <a href="{{@howIdx}}">{{how.nav}}</a>
       <a href="{{@helpIdx}}">{{help.nav}}</a>
       <a href="{{@blogIdx}}">{{foot.blog}}</a>
       <a href="/termeni.html">{{foot.terms}}</a>
@@ -476,6 +331,5 @@
 <script>window.EB={{@runtime}};</script>
 <script src="/site/js/main.js?v={{@ver}}" defer></script>
 <script src="/site/js/compare.js?v={{@ver}}" defer></script>
-<script src="/site/js/sheets.js?v={{@ver}}" defer></script>
 </body>
 </html>

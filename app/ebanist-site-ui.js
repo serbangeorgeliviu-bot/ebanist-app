@@ -18,7 +18,7 @@ var S18 = {
   siteTitle:    { en: "Site mode", ro: "Mod Șantier", it: "Modo cantiere", fr: "Mode chantier", de: "Baustellen-Modus", pl: "Tryb budowy", es: "Modo obra" },
   siteClose:    { en: "Close", ro: "Închide", it: "Chiudi", fr: "Fermer", de: "Schließen", pl: "Zamknij", es: "Cerrar" },
   siteBack:     { en: "Back", ro: "Înapoi", it: "Indietro", fr: "Retour", de: "Zurück", pl: "Wstecz", es: "Atrás" },
-  siteNoProj:   { en: "Open or create a project first.", ro: "Deschide sau creează întâi un proiect.", it: "Apri o crea prima un progetto.", fr: "Ouvrez ou créez d'abord un projet.", de: "Öffne oder erstelle zuerst ein Projekt.", pl: "Najpierw otwórz lub utwórz projekt.", es: "Abre o crea primero un proyecto." },
+  siteNoProj:   { en: "Open or create a project first.", ro: "Deschide sau creează întâi un proiect.", it: "Apri o crea prima un progetto.", fr: "Ouvrez ou créez d'abord un projet.", de: "Öffnen oder erstellen Sie zuerst ein Projekt.", pl: "Najpierw otwórz lub utwórz projekt.", es: "Abre o crea primero un proyecto." },
   siteSurvey:   { en: "Survey", ro: "Releveu", it: "Rilievo", fr: "Relevé", de: "Aufmaß", pl: "Pomiar", es: "Medición" },
   siteSurveyS:  { en: "Walls, heights, obstacles", ro: "Pereți, înălțimi, obstacole", it: "Pareti, altezze, ostacoli", fr: "Murs, hauteurs, obstacles", de: "Wände, Höhen, Hindernisse", pl: "Ściany, wysokości, przeszkody", es: "Paredes, alturas, obstáculos" },
   sitePhoto:    { en: "Photo", ro: "Poză", it: "Foto", fr: "Photo", de: "Foto", pl: "Zdjęcie", es: "Foto" },

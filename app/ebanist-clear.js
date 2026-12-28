@@ -71,7 +71,7 @@
     return { hits: hits, pass: Object.keys(best).map(k => best[k]).sort((a, b) => a.mm - b.mm), both: both };
   }
 
-  const K = ["clTitle", "clHint", "clHits", "clPass", "clPassRow", "clPassOpen", "clWall", "clBoth", "clBothRow", "clOk", "clNote", "clMin", "clShow", "cl3d"];
+  const K = ["clearTitle", "clearHint",   /* nu clTitle/clHint: acelea sunt ale foii de închidere (D-317) */ "clHits", "clPass", "clPassRow", "clPassOpen", "clWall", "clBoth", "clBothRow", "clOk", "clNote", "clMin", "clShow", "cl3d"];
   const T = {
     ro: ["Se deschide tot?", "Cu ușile și sertarele deschise complet, în camera din Releveu.", "Se lovesc", "Treceri înguste", "Între {a} și {b} rămân {mm} mm.", "Cu {a} deschis: {mm} mm.", "peretele {n}", "Nu se deschid în același timp", "{a} și {b}", "Totul se deschide, iar trecerile sunt suficiente.", "Orientativ. Sertarele sunt socotite cu ieșire completă, decorul la mărimea lui aproximativă. Mânerele, ușa camerei și tavanul nu sunt verificate.", "Trecere minimă (mm)", "Arată pe plan", "Vezi deschis în 3D"],
     it: ["Si apre tutto?", "Con ante e cassetti completamente aperti, nella stanza del Rilievo.", "Si urtano", "Passaggi stretti", "Tra {a} e {b} restano {mm} mm.", "Con {a} aperto: {mm} mm.", "la parete {n}", "Non si aprono insieme", "{a} e {b}", "Si apre tutto e i passaggi sono sufficienti.", "Indicativo. I cassetti sono considerati a estrazione totale, gli oggetti di arredo alla loro misura approssimativa. Maniglie, porta della stanza e soffitto non sono controllati.", "Passaggio minimo (mm)", "Mostra in pianta", "Vedi aperto in 3D"],

@@ -112,3 +112,10 @@ test("aleator: parse(join(rows)) readuce celulele, oricare delimitator și orice
     assert.deepStrictEqual(out.rows, rows.map(r => r.map(c => c)), JSON.stringify(text));
   }
 });
+
+test("D-317: antetele scrise ca în aplicație se recunosc, cu diacritice, în 7 limbi", () => {
+  for (const h of ["Piesă;Lungime (mm);Lățime (mm);Cantitate;Material", "Pièce;Longueur;Largeur;Quantité;Matériau", "Część;Długość;Szerokość;Ilość;Materiał", "Teil;Länge;Breite;Stück;Material", "Part;Length;Width;Quantity;Material", "Pezzo;Lunghezza;Larghezza;Quantità;Materiale", "Pieza;Longitud;Ancho;Cantidad;Material"]) {
+    const m = C.autoMap([h.split(";"), ["a", "700", "500", "3", "x"]], true);
+    assert.deepStrictEqual([m.elemento, m.lung, m.larg, m.pz, m.materiale], [0, 1, 2, 3, 4], h);
+  }
+});

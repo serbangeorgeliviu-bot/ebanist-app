@@ -2577,7 +2577,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"]) {
         state.lang = l; applyLang();
         const svg = EBSheet.partSheetSVG(pc, { face: 5, tr: t, opName, sheetNo: 1, sheetTot: 1, meta: { project: "P", name: "N", date: "2026-01-01", ver: APP_VER } });
-        o.titles[l] = (svg.match(/<text[^>]*>([^<]*)<\/text>/g) || []).map(s => s.replace(/<[^>]+>/g, ""));
+        o.titles[l] = [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1]);
         o.titles[l].filter(s => /^(sh[A-Z]\w*|op[A-Z]\w*|part[A-Z]\w*)$/.test(s)).forEach(s => o.raw.push(l + ":" + s));
       }
       o.elabRaw = [];
@@ -2585,7 +2585,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       for (const l of ["it", "ro", "en", "fr", "de", "pl", "es"]) {
         state.lang = l; applyLang();
         const sv = EBElab.elevationsSheetSVG(bxE, { tr: t, meta: { name: "E1", date: "d", ver: APP_VER } });
-        const tx = (sv.match(/<text[^>]*>([^<]*)<\/text>/g) || []).map(q => q.replace(/<[^>]+>/g, ""));
+        const tx = [...sv.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1]);
         titlesE[l] = tx.join("|"); tx.filter(q => /^(ea[A-Z]\w*|sh[A-Z]\w*)$/.test(q)).forEach(q => o.elabRaw.push(l + ":" + q));
       }
       o.elabDiff = new Set(Object.values(titlesE)).size === 7;
@@ -2595,14 +2595,14 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       state.lang = "de"; applyLang();
       PRINT_CAPTURE = []; document.getElementById("btnAsmA3").click(); const capA = PRINT_CAPTURE; PRINT_CAPTURE = null;
       o.asmCap = capA.length === 1 && /sh-svg/.test(capA[0]) && /Montage/.test(capA[0]) && /Explosionsansicht/.test(capA[0]);
-      const txA = (capA[0] || "").match(/<text[^>]*>([^<]*)<\/text>/g) || [];
-      o.asmRaw = txA.map(q => q.replace(/<[^>]+>/g, "")).filter(q => /^(as[A-Z]\w*|ea[A-Z]\w*|sh[A-Z]\w*|mStepsT|mParts)$/.test(q));
+      const txA = [...(capA[0] || "").matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1]);
+      o.asmRaw = txA.filter(q => /^(as[A-Z]\w*|ea[A-Z]\w*|sh[A-Z]\w*|mStepsT|mParts)$/.test(q));
       state.lang = "it"; applyLang();
       const pkP = proj(), pkMods = asmModules(pkP), pkPcs = pkMods.reduce((n, [, mm]) => n + mm.ops.pieces.length, 0);
       const pk = packBuild(pkP, { cover: 1, client: 1, report: 1, elev: 1, asm: 1, parts: 1 });
       o.packN = pk.length; o.packWant = pkMods.length * 4 + pkPcs + 1;
       o.packCover = /Dossier tecnico/.test(pk[0]) && /Indice dei fogli/.test(pk[0]);
-      o.packRaw = pk.flatMap(sv => (sv.match(/<text[^>]*>([^<]*)<\/text>/g) || []).map(q => q.replace(/<[^>]+>/g, ""))).filter(q => /^(dc[A-Z]\w*|rp[A-Z0-9]\w*|as[A-Z]\w*|ea[A-Z]\w*|sh[A-Z]\w*)$/.test(q));
+      o.packRaw = pk.flatMap(sv => [...sv.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1])).filter(q => /^(dc[A-Z]\w*|rp[A-Z0-9]\w*|as[A-Z]\w*|ea[A-Z]\w*|sh[A-Z]\w*)$/.test(q));
       o.packClient = /Presentazione cliente/.test(pk[1]) && /data:image\/jpeg/.test(pk[1]);
       state.lang = "fr"; applyLang();
       PRINT_CAPTURE = []; partSheetPrint(M, pc, 5); const cap = PRINT_CAPTURE; PRINT_CAPTURE = null;
@@ -9053,6 +9053,61 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-314: instalarea nouă pornește pe Simplu, cu cel mult 20 de câmpuri", r.start === "simple" && r.simple.length <= 20 && ["bL", "bH", "bP", "bDoors", "bShelves", "bDrawers"].every(i => r.simple.includes(i)) && r.full > 50, JSON.stringify([r.simple, r.full]));
     ok("D-314: comutarea nu schimbă corpul la niciun tip, iar ce e schimbat rămâne la vedere", !r.diff.length && !r.lost.length && !errs.length, JSON.stringify([r.diff, r.lost]) + errs.join("|"));
     await cx.close();
+  }
+
+  /* D-315: legăturile către ghiduri și înapoi */
+  {
+    const hp = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage(), errs = []; hp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await hp.goto(URL + "?lang=ro"); await hp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const a = await hp.evaluate(() => { closeSheets(); tlOpen(""); const L = document.querySelectorAll("#tlList .tl-it").length, q = [...document.querySelectorAll("#tlList .tl-q")], miss = EBTools.ITEMS.filter(i => !document.querySelector(`#tlList [data-el="${i.el}"]`)).map(i => i.el); closeSheets(); helpOpen(); return { L, q: q.length, h: q.every(x => /^\/ro\/howto\/[a-z]+\/#btn/.test(x.getAttribute("href"))), miss, help: document.getElementById("btnHowto").getAttribute("href") }; });
+    ok("D-315: «Toate funcțiile» arată tot de la prima deschidere, fiecare cu ghidul ei", a.miss.length <= 1 && a.L === a.q && a.h && a.help === "/ro/howto/", JSON.stringify(a));
+    const go = async id => { await hp.evaluate(i => { closeSheets(); location.hash = "#fn=" + i; }, id); await hp.waitForTimeout(700); return hp.evaluate(() => [currentView, [...document.querySelectorAll(".sheet.on")].map(x => x.id).join(), location.hash]); };
+    const b = await go("btnBodies"), c0 = await go("nuExista");
+    ok("D-315: #fn deschide funcția cerută, iar un nume necunoscut nu face nimic", b[0] === "build" && b[1] === "shBodies" && !b[2] && c0[0] === "build" && !c0[1] && !errs.length, JSON.stringify([b, c0]) + errs.join("|"));
+    await hp.context().close();
+  }
+
+  /* D-317: greșelile găsite la scrierea ghidurilor */
+  {
+    const fp = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage(), errs = []; fp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await fp.goto(URL + "?lang=ro"); await fp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    const nm = await fp.evaluate(() => { closeSheets(); setView("build"); return $("bName").value; });
+    ok("D-317: corpul de pornire are numele în limba aplicației", nm === "Dulap", nm);
+    const dif = [], sl = {}; let n = 0;
+    for (const d of ["bedroom", "kitchen", "living"]) {
+      await fp.evaluate(x => demoLoad(x), d); await fp.waitForTimeout(500);
+      const r = await fp.evaluate(() => { const q = proj(), { mods, items } = computeHardware(q, state.settings, true), sum = {}, dev = {}, sl = [], C = q.configs || {};
+        for (const m in mods) { const cf = C[m] || C[m.replace(/ [AB]$/, "")]; for (const k in mods[m]) if (mods[m][k] > 0) hwItemsOf(cf, mods[m], k).forEach(x => { const i = k + ":" + (x.it && x.it.id); sum[i] = +((sum[i] || 0) + x.n).toFixed(2); if (k === "hwSlide") sl.push(x.it && x.it.art); }); }
+        items.filter(i => i.qty > 0).forEach(i => { const id = i.k + ":" + (i.prod && i.prod.id); dev[id] = +((dev[id] || 0) + i.qty).toFixed(2); });
+        return { sl, n: Object.keys(dev).length, dif: [...new Set([...Object.keys(sum), ...Object.keys(dev)])].filter(i => Math.abs((sum[i] || 0) - (dev[i] || 0)) > .02).map(i => [i, sum[i], dev[i]]) }; });
+      n += r.n; dif.push(...r.dif); if (r.sl.length) sl[d] = r.sl;
+    }
+    ok("D-317: fișa de montaj și devizul au aceleași articole, cu aceleași cantități", n > 40 && !dif.length, JSON.stringify({ n, dif }));
+    ok("D-317: ușile glisante ies pe foaie cu toate codurile sistemului", ["9 242 713", "9 277 167", "9 252 651"].every(x => (sl.bedroom || []).includes(x)), JSON.stringify(sl));
+    const um = await fp.evaluate(() => { setView("build"); buildCfg = { ...PRESETS.armadio, name: "T" }; syncBuildForm(); const ev = (id, v) => { $(id).value = v; ["input", "change"].forEach(e => $(id).dispatchEvent(new Event(e))); }, L = () => buildModule(cfgFromForm()).pieces.map(x => x.elemento).join();
+      const p0 = L(); ev("bH", "720"); ev("bTram", "0"); ev("bDrawers", "0"); ev("bHang", "0"); ev("bShelves", "2"); const a = L(); ev("bHang", "1"); return { p0, a, b: L() }; });
+    ok("D-317: bara de umerașe și rafturile urmează câmpurile schimbate de om", /Asta/.test(um.p0) && !/Asta/.test(um.a) && /Ripiano mobile/.test(um.a) && /Asta/.test(um.b) && /Ripiano mobile/.test(um.b), JSON.stringify(um));
+    const ab = await fp.evaluate(() => { const q = state.projects.find(x => Object.values(x.configs || {}).some(c => !(+c.doors > 0) && (c.fronts || []).some(f => !f.fixed))); if (!q) return null; state.activeId = q.id; const c = Object.values(q.configs).find(c => !(+c.doors > 0) && (c.fronts || []).some(f => !f.fixed)); setView("build"); buildCfg = JSON.parse(JSON.stringify(c)); syncBuildForm(); return EBHwUI.flags ? EBHwUI.flags(buildCfg).doors : document.body.innerHTML.includes('data-slot="balamale"'); });
+    ok("D-317: corpul cu uși la cotă are rândul de balamale", !!ab, String(ab));
+    const cb = await fp.evaluate(() => { const bad = []; openSheet("shSettings"); document.querySelectorAll("input[type=checkbox],input[type=radio]").forEach(i => { const w = i.getBoundingClientRect().width; if (w > 30) bad.push([i.id || i.name, Math.round(w)]); }); return bad; });
+    ok("D-317: bifele nu se mai întind pe telefon", !cb.length && !errs.length, JSON.stringify(cb) + errs.join("|"));
+    const nw = await fp.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), o = {}; closeSheets();
+      o.t1 = document.querySelector("#shClosure h3").textContent; o.t2 = document.querySelector("#shClear h3").textContent;
+      demoLoad("kitchen"); await w(300); const p = proj(); setView("list"); await w(100);
+      let down = 0; const dl = window.download; window.download = () => { down++; };
+      CL_PASSED = null; $("btnShare").click(); await w(150); o.sheet = $("shClosure").classList.contains("on"); o.down = down; window.download = dl; closeSheets();
+      const lab = Object.values(computeTotals(p).mats)[0].label, was = JSON.stringify(state.stock || []); state.stock = [];
+      stockAdd(lab, 900, 500, 1, p.id); stockAdd(lab, 800, 400, 1); o.own = stkFor(lab).length; const all = state.stock.length; o.all = all; state.stock = JSON.parse(was);
+      setView("build"); await w(200); asmSel = ""; explodeOn = 0; drawPreview(); await w(100); $("btnExplode").click(); await w(200); o.ex = explodeOn === 1 && asmSel !== ""; $("btnExplode").click(); return o; });
+    ok("D-317: foaia de închidere are titlul ei, «Se deschide tot?» pe al lui", nw.t1 !== nw.t2, JSON.stringify(nw));
+    ok("D-317: «Trimite CSV» trece prin foaia de închidere", nw.sheet && nw.down === 0, JSON.stringify(nw));
+    ok("D-317: resturile planului nu se dau înapoi aceluiași plan", nw.all === 2 && nw.own === 1, JSON.stringify(nw));
+    ok("D-317: «Vedere explodată» în cameră trece pe un corp", nw.ex, JSON.stringify(nw));
+    const ov = []; for (const l of ["de", "ro", "pl"]) { const lp = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage(); await lp.goto(URL + "?lang=" + l); await lp.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+      ov.push(...await lp.evaluate(l => { closeSheets(); sxSet("full"); setView("build"); document.querySelectorAll("details").forEach(x => x.open = true); const R = [...document.querySelectorAll(".f2>.f>label,.f3>.f>label")].filter(e => e.offsetHeight && e.offsetWidth > 2).map(e => { const g = document.createRange(); g.selectNodeContents(e); return [e, g.getBoundingClientRect()]; }), out = [];
+        for (let i = 1; i < R.length; i++) { const a = R[i - 1][1], b = R[i][1]; if (a.right > b.left + 1 && b.right > a.left + 1 && a.bottom > b.top + 1 && b.bottom > a.top + 1) out.push(l + ": " + R[i - 1][0].textContent + " / " + R[i][0].textContent); } return out; }, l)); await lp.context().close(); }
+    ok("D-317: etichetele câmpurilor nu se suprapun pe telefon", !ov.length, ov.slice(0, 6).join(" | "));
+    await fp.context().close();
   }
 
   const bad = results.filter(r => !r.cond).length;

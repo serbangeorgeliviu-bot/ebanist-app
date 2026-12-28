@@ -21,7 +21,7 @@ var SLOPE_I18N = {
   "slErrInput": "Inserisci misure valide (maggiori di zero).",
   "slErrFlat": "Dislivello sotto {m} mm: usa un corpo dritto.",
   "slErrSteep": "Pendenza oltre {d}°: il motore non la accetta.",
-  "slApply": "Applica nel Costruttore",
+  "slApply": "Applica al mobile",
   "slApplied": "Pendenza applicata: controlla e genera."
  },
  "ro": {
@@ -45,7 +45,7 @@ var SLOPE_I18N = {
   "slErrInput": "Introdu cote valide (mai mari ca zero).",
   "slErrFlat": "Diferență sub {m} mm: folosește un corp drept.",
   "slErrSteep": "Pantă peste {d}°: motorul nu o acceptă.",
-  "slApply": "Aplică în Constructor",
+  "slApply": "Aplică pe corp",
   "slApplied": "Pantă aplicată: verifică și generează."
  },
  "en": {
@@ -69,7 +69,7 @@ var SLOPE_I18N = {
   "slErrInput": "Enter valid sizes (above zero).",
   "slErrFlat": "Difference under {m} mm: use a straight unit.",
   "slErrSteep": "Slope over {d}°: the engine does not accept it.",
-  "slApply": "Apply in Builder",
+  "slApply": "Apply to the cabinet",
   "slApplied": "Slope applied: check and generate."
  },
  "fr": {
@@ -93,7 +93,7 @@ var SLOPE_I18N = {
   "slErrInput": "Saisissez des cotes valides (supérieures à zéro).",
   "slErrFlat": "Dénivelé sous {m} mm : utilisez un corps droit.",
   "slErrSteep": "Pente au-delà de {d}° : le moteur ne l'accepte pas.",
-  "slApply": "Appliquer dans le Constructeur",
+  "slApply": "Appliquer au meuble",
   "slApplied": "Pente appliquée : vérifiez et générez."
  },
  "de": {
@@ -117,7 +117,7 @@ var SLOPE_I18N = {
   "slErrInput": "Gültige Maße eingeben (größer als null).",
   "slErrFlat": "Unterschied unter {m} mm: gerader Korpus.",
   "slErrSteep": "Schräge über {d}°: die Engine akzeptiert sie nicht.",
-  "slApply": "Im Konstruktor übernehmen",
+  "slApply": "Auf den Schrank übernehmen",
   "slApplied": "Schräge übernommen: prüfen und erzeugen."
  },
  "pl": {
@@ -141,7 +141,7 @@ var SLOPE_I18N = {
   "slErrInput": "Wpisz poprawne wymiary (powyżej zera).",
   "slErrFlat": "Różnica poniżej {m} mm: użyj prostego korpusu.",
   "slErrSteep": "Skos powyżej {d}°: silnik go nie przyjmuje.",
-  "slApply": "Zastosuj w Konstruktorze",
+  "slApply": "Zastosuj do szafki",
   "slApplied": "Skos zastosowany: sprawdź i generuj."
  },
  "es": {
@@ -165,7 +165,7 @@ var SLOPE_I18N = {
   "slErrInput": "Introduce medidas válidas (mayores que cero).",
   "slErrFlat": "Desnivel bajo {m} mm: usa un cuerpo recto.",
   "slErrSteep": "Pendiente superior a {d}°: el motor no la acepta.",
-  "slApply": "Aplicar en el Constructor",
+  "slApply": "Aplicar al mueble",
   "slApplied": "Pendiente aplicada: revisa y genera."
  }
 };

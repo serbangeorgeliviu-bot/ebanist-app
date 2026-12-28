@@ -1,0 +1,551 @@
+{
+ "items": [
+  {
+   "id": "htFirst",
+   "els": [],
+   "t": {
+    "ro": {
+     "title": "Primul corp, de la zero la lista de debitare",
+     "use": "Pornești de la un model gata făcut, îi schimbi cotele și primești lista pieselor de tăiat, cu dimensiuni și cant.",
+     "steps": [
+      "În **Proiecte** apasă **Proiect nou**, scrie un nume și apasă **Salvează**.",
+      "Mergi la **Proiectează** și alege un model din rândul de sub imaginea 3D, de exemplu **Corp bază**.",
+      "Scrie **Lăț. (mm)**, **Înălț. (mm)** și **Adânc. (mm)**. Desenul 3D se schimbă imediat.",
+      "Deschide **Materiale**, **Interior** și **Fronturi și sprijin** dacă vrei alt material, alte rafturi sau alte uși.",
+      "Apasă **Generează lista**.",
+      "Se deschide **Piese**, cu fiecare piesă: cote, număr de bucăți și cant."
+     ],
+     "tip": "Cotele din listă sunt cele finite, cu cantul inclus. Ca să schimbi corpul, corectează cotele și apasă din nou **Generează lista**."
+    },
+    "en": {
+     "title": "Your first unit, from zero to the cut list",
+     "use": "Start from a ready-made model, change its sizes and get the list of parts to cut, with dimensions and edge banding.",
+     "steps": [
+      "In **Projects**, tap **New project**, type a name and tap **Save**.",
+      "Go to **Design** and pick a model from the row under the 3D picture, for example **Base cabinet**.",
+      "Type **Width (mm)**, **Height (mm)** and **Depth (mm)**. The 3D drawing changes straight away.",
+      "Open **Materials**, **Inside** and **Fronts and support** if you want another material, other shelves or other doors.",
+      "Tap **Generate cut list**.",
+      "**Parts** opens with every part: sizes, quantity and edge banding."
+     ],
+     "tip": "The sizes in the list are finished sizes, edge band included. To change the unit, correct the sizes and tap **Generate cut list** again."
+    },
+    "it": {
+     "title": "Il primo mobile, da zero alla distinta",
+     "use": "Parti da un modello già pronto, cambi le misure e ottieni l’elenco dei pezzi da tagliare, con quote e bordi.",
+     "steps": [
+      "In **Progetti** tocca **Nuovo progetto**, scrivi un nome e tocca **Salva**.",
+      "Vai su **Progetta** e scegli un modello dalla riga sotto l’immagine 3D, per esempio **Mobile base**.",
+      "Scrivi **Largh. (mm)**, **Alt. (mm)** e **Prof. (mm)**. Il disegno 3D cambia subito.",
+      "Apri **Materiali**, **Interno** e **Frontali e appoggio** se vuoi un altro materiale, altri ripiani o altre ante.",
+      "Tocca **Genera distinta**.",
+      "Si apre **Pezzi** con tutti i pezzi: quote, quantità e bordi."
+     ],
+     "tip": "Le quote della distinta sono quelle finite, bordo compreso. Per modificare il mobile, correggi le misure e tocca di nuovo **Genera distinta**."
+    },
+    "fr": {
+     "title": "Votre premier meuble, de zéro à la liste de débit",
+     "use": "Vous partez d’un modèle prêt, vous changez ses cotes et vous obtenez la liste des pièces à couper, avec dimensions et chants.",
+     "steps": [
+      "Dans **Projets**, touchez **Nouveau projet**, saisissez un nom et touchez **Enregistrer**.",
+      "Allez dans **Concevoir** et choisissez un modèle dans la rangée sous l’image 3D, par exemple **Meuble bas**.",
+      "Saisissez **Larg. (mm)**, **Haut. (mm)** et **Prof. (mm)**. Le dessin 3D change aussitôt.",
+      "Ouvrez **Matériaux**, **Intérieur** et **Façades et appui** si vous voulez un autre matériau, d’autres tablettes ou d’autres portes.",
+      "Touchez **Générer la liste**.",
+      "**Pièces** s’ouvre avec chaque pièce : cotes, quantité et chants."
+     ],
+     "tip": "Les cotes de la liste sont les cotes finies, chant compris. Pour modifier le meuble, corrigez les cotes et touchez de nouveau **Générer la liste**."
+    },
+    "de": {
+     "title": "Ihr erster Schrank, von null bis zur Zuschnittliste",
+     "use": "Sie beginnen mit einer fertigen Vorlage, ändern die Maße und erhalten die Liste der Teile mit Maßen und Kanten.",
+     "steps": [
+      "Tippen Sie unter **Projekte** auf **Neues Projekt**, geben Sie einen Namen ein und tippen Sie auf **Speichern**.",
+      "Gehen Sie zu **Entwerfen** und wählen Sie in der Reihe unter dem 3D-Bild eine Vorlage, zum Beispiel **Unterschrank**.",
+      "Geben Sie **Breite (mm)**, **Höhe (mm)** und **Tiefe (mm)** ein. Die 3D-Zeichnung ändert sich sofort.",
+      "Öffnen Sie **Materialien**, **Innenausstattung** und **Fronten und Unterbau**, wenn Sie anderes Material, andere Böden oder andere Türen möchten.",
+      "Tippen Sie auf **Zuschnittliste erzeugen**.",
+      "**Teile** öffnet sich mit jedem Teil: Maße, Stückzahl und Kanten."
+     ],
+     "tip": "Die Maße in der Liste sind Fertigmaße, einschließlich Kante. Um den Schrank zu ändern, korrigieren Sie die Maße und tippen Sie erneut auf **Zuschnittliste erzeugen**."
+    },
+    "pl": {
+     "title": "Pierwszy mebel, od zera do listy formatek",
+     "use": "Zaczynasz od gotowego modelu, zmieniasz wymiary i dostajesz listę elementów do cięcia, z wymiarami i obrzeżem.",
+     "steps": [
+      "W **Projekty** dotknij **Nowy projekt**, wpisz nazwę i dotknij **Zapisz**.",
+      "Przejdź do **Projektuj** i wybierz model z rzędu pod obrazem 3D, na przykład **Szafka dolna**.",
+      "Wpisz **Szerokość (mm)**, **Wysokość (mm)** i **Głębokość (mm)**. Rysunek 3D zmienia się od razu.",
+      "Otwórz **Materiały**, **Wnętrze** i **Fronty i podstawa**, jeśli chcesz inny materiał, inne półki lub inne drzwi.",
+      "Dotknij **Generuj listę formatek**.",
+      "Otwiera się **Części** z każdym elementem: wymiary, liczba sztuk i obrzeże."
+     ],
+     "tip": "Wymiary na liście to wymiary gotowe, razem z obrzeżem. Aby zmienić mebel, popraw wymiary i ponownie dotknij **Generuj listę formatek**."
+    },
+    "es": {
+     "title": "Tu primer mueble, de cero al despiece",
+     "use": "Partes de un modelo ya preparado, cambias sus medidas y obtienes la lista de piezas para cortar, con medidas y cantos.",
+     "steps": [
+      "En **Proyectos** toca **Nuevo proyecto**, escribe un nombre y toca **Guardar**.",
+      "Ve a **Diseñar** y elige un modelo de la fila que hay debajo de la imagen 3D, por ejemplo **Mueble bajo**.",
+      "Escribe **Ancho (mm)**, **Alto (mm)** y **Fondo (mm)**. El dibujo 3D cambia al momento.",
+      "Abre **Materiales**, **Interior** y **Frentes y base** si quieres otro material, otras baldas u otras puertas.",
+      "Toca **Generar lista de despiece**.",
+      "Se abre **Piezas** con cada pieza: medidas, cantidad y cantos."
+     ],
+     "tip": "Las medidas del despiece son las finales, con el canto incluido. Para cambiar el mueble, corrige las medidas y vuelve a tocar **Generar lista de despiece**."
+    }
+   }
+  },
+  {
+   "id": "htScreens",
+   "els": [],
+   "t": {
+    "ro": {
+     "title": "Cele cinci ecrane din meniul de jos",
+     "use": "Meniul de jos urmează ordinea lucrului: măsori, proiectezi, verifici piesele, scoți documentele.",
+     "steps": [
+      "**Proiecte**: aici creezi, deschizi și organizezi proiectele.",
+      "**Releveu**: treci pereții, înălțimile și obstacolele măsurate la client.",
+      "**Proiectează**: faci corpurile. Sus treci între **Generator** și **Bucătărie**.",
+      "**Piese**: vezi piesele. Sus treci între **Listă** și **Debitare**, adică planul de tăiere.",
+      "**Documente**: vezi totalurile, documentele de tipărit și tabelele de materiale și costuri."
+     ],
+     "tip": "Celelalte ecrane arată proiectul activ. Numele lui este scris sus, sub EBANIST."
+    },
+    "en": {
+     "title": "The five screens in the bottom menu",
+     "use": "The bottom menu follows the order of the job: measure, design, check the parts, produce the documents.",
+     "steps": [
+      "**Projects**: create, open and organise your projects.",
+      "**Survey**: enter the walls, heights and obstacles you measured on site.",
+      "**Design**: build the units. At the top, switch between **Builder** and **Kitchen**.",
+      "**Parts**: see the parts. At the top, switch between **Cut list** and **Layout**, which is the cutting plan.",
+      "**Documents**: see the totals, the documents to print and the material and cost tables."
+     ],
+     "tip": "The other screens show the active project. Its name is written at the top, under EBANIST."
+    },
+    "it": {
+     "title": "Le cinque schermate del menu in basso",
+     "use": "Il menu in basso segue l’ordine del lavoro: misuri, progetti, controlli i pezzi, prepari i documenti.",
+     "steps": [
+      "**Progetti**: qui crei, apri e organizzi i progetti.",
+      "**Rilievo**: inserisci pareti, altezze e ostacoli misurati dal cliente.",
+      "**Progetta**: costruisci i mobili. In alto passi da **Genera** a **Cucina**.",
+      "**Pezzi**: vedi i pezzi. In alto passi da **Distinta** a **Taglio**, cioè il piano di taglio.",
+      "**Documenti**: vedi i totali, i documenti da stampare e le tabelle di materiali e costi."
+     ],
+     "tip": "Le altre schermate mostrano il progetto attivo. Il suo nome è scritto in alto, sotto EBANIST."
+    },
+    "fr": {
+     "title": "Les cinq écrans du menu du bas",
+     "use": "Le menu du bas suit l’ordre du travail : mesurer, concevoir, vérifier les pièces, sortir les documents.",
+     "steps": [
+      "**Projets** : créez, ouvrez et organisez vos projets.",
+      "**Relevé** : saisissez les murs, les hauteurs et les obstacles mesurés chez le client.",
+      "**Concevoir** : construisez les meubles. En haut, passez de **Créer** à **Cuisine**.",
+      "**Pièces** : voyez les pièces. En haut, passez de **Débit** à **Découpe**, c’est-à-dire le plan de coupe.",
+      "**Documents** : voyez les totaux, les documents à imprimer et les tableaux de matériaux et de coûts."
+     ],
+     "tip": "Les autres écrans montrent le projet actif. Son nom est écrit en haut, sous EBANIST."
+    },
+    "de": {
+     "title": "Die fünf Bildschirme im unteren Menü",
+     "use": "Das untere Menü folgt dem Arbeitsablauf: messen, entwerfen, Teile prüfen, Dokumente ausgeben.",
+     "steps": [
+      "**Projekte**: Hier legen Sie Projekte an, öffnen und ordnen sie.",
+      "**Aufmaß**: Hier tragen Sie Wände, Höhen und Hindernisse ein, die Sie vor Ort gemessen haben.",
+      "**Entwerfen**: Hier entstehen die Möbel. Oben wechseln Sie zwischen **Konfigurator** und **Küche**.",
+      "**Teile**: Hier sehen Sie die Teile. Oben wechseln Sie zwischen **Zuschnitt** und **Aufteilung**, dem Schnittplan.",
+      "**Dokumente**: Hier sehen Sie die Summen, die Dokumente zum Drucken und die Tabellen für Material und Kosten."
+     ],
+     "tip": "Die anderen Bildschirme zeigen das aktive Projekt. Sein Name steht oben unter EBANIST."
+    },
+    "pl": {
+     "title": "Pięć ekranów w dolnym menu",
+     "use": "Dolne menu idzie zgodnie z kolejnością pracy: mierzysz, projektujesz, sprawdzasz elementy, przygotowujesz dokumenty.",
+     "steps": [
+      "**Projekty**: tu tworzysz, otwierasz i porządkujesz projekty.",
+      "**Pomiar**: wpisujesz ściany, wysokości i przeszkody zmierzone u klienta.",
+      "**Projektuj**: tworzysz meble. U góry przełączasz między **Konfigurator** a **Kuchnia**.",
+      "**Części**: widzisz elementy. U góry przełączasz między **Formatki** a **Rozkrój**, czyli planem cięcia.",
+      "**Dokumenty**: widzisz sumy, dokumenty do druku oraz tabele materiałów i kosztów."
+     ],
+     "tip": "Pozostałe ekrany pokazują aktywny projekt. Jego nazwa jest u góry, pod napisem EBANIST."
+    },
+    "es": {
+     "title": "Las cinco pantallas del menú inferior",
+     "use": "El menú inferior sigue el orden del trabajo: mides, diseñas, revisas las piezas y preparas los documentos.",
+     "steps": [
+      "**Proyectos**: aquí creas, abres y organizas los proyectos.",
+      "**Medición**: introduces las paredes, alturas y obstáculos medidos en casa del cliente.",
+      "**Diseñar**: haces los muebles. Arriba cambias entre **Configurador** y **Cocina**.",
+      "**Piezas**: ves las piezas. Arriba cambias entre **Despiece** y **Corte**, es decir, el plan de corte.",
+      "**Documentos**: ves los totales, los documentos para imprimir y las tablas de materiales y costes."
+     ],
+     "tip": "Las demás pantallas muestran el proyecto activo. Su nombre aparece arriba, debajo de EBANIST."
+    }
+   }
+  },
+  {
+   "id": "htSimple",
+   "els": [],
+   "t": {
+    "ro": {
+     "title": "Simplu sau Complet: câte opțiuni vezi",
+     "use": "La început ai nevoie de puține câmpuri. **Simplu** le arată numai pe cele esențiale, **Complet** le arată pe toate.",
+     "steps": [
+      "Deschide **Proiectează** și coboară până la butoanele **Simplu** și **Complet**.",
+      "Alege **Simplu** pentru corpurile obișnuite: tip, cote, materiale, rafturi, sertare, uși.",
+      "Alege **Complet** când cauți ceva anume, de exemplu cote absolute.",
+      "Din **Simplu** poți apăsa și **Arată toate opțiunile**, mai jos pe ecran."
+     ],
+     "tip": "Schimbi numai ce se vede, nu și corpul: valorile ascunse rămân, iar un câmp pe care l-ai modificat nu se ascunde. Alegerea se ține minte pe dispozitivul acesta."
+    },
+    "en": {
+     "title": "Simple or Full: how many options you see",
+     "use": "At the beginning you need only a few fields. **Simple** shows the essentials, **Full** shows everything.",
+     "steps": [
+      "Open **Design** and scroll down to the **Simple** and **Full** buttons.",
+      "Choose **Simple** for ordinary units: type, sizes, materials, shelves, drawers, doors.",
+      "Choose **Full** when you need something specific, such as absolute positions.",
+      "In **Simple** you can also tap **Show all options**, further down the screen."
+     ],
+     "tip": "This changes only what you see, not the unit: hidden values stay as they are, and a field you have changed is never hidden. The choice is remembered on this device."
+    },
+    "it": {
+     "title": "Semplice o Completo: quante opzioni vedi",
+     "use": "All’inizio servono pochi campi. **Semplice** mostra solo l’essenziale, **Completo** mostra tutto.",
+     "steps": [
+      "Apri **Progetta** e scendi fino ai pulsanti **Semplice** e **Completo**.",
+      "Scegli **Semplice** per i mobili comuni: tipo, misure, materiali, ripiani, cassetti, ante.",
+      "Scegli **Completo** quando cerchi qualcosa di preciso, per esempio le quote assolute.",
+      "Da **Semplice** puoi anche toccare **Mostra tutte le opzioni**, più in basso."
+     ],
+     "tip": "Cambia solo quello che vedi, non il mobile: i valori nascosti restano e un campo che hai modificato non viene nascosto. La scelta resta memorizzata su questo dispositivo."
+    },
+    "fr": {
+     "title": "Simple ou Complet : combien d’options afficher",
+     "use": "Au début, quelques champs suffisent. **Simple** montre l’essentiel, **Complet** montre tout.",
+     "steps": [
+      "Ouvrez **Concevoir** et descendez jusqu’aux boutons **Simple** et **Complet**.",
+      "Choisissez **Simple** pour les meubles courants : type, cotes, matériaux, tablettes, tiroirs, portes.",
+      "Choisissez **Complet** quand vous cherchez un réglage précis, par exemple les cotes absolues.",
+      "Depuis **Simple**, vous pouvez aussi toucher **Afficher toutes les options**, plus bas sur l’écran."
+     ],
+     "tip": "Seul l’affichage change, pas le meuble : les valeurs masquées restent, et un champ que vous avez modifié n’est jamais masqué. Le choix est mémorisé sur cet appareil."
+    },
+    "de": {
+     "title": "Einfach oder Vollständig: wie viele Optionen Sie sehen",
+     "use": "Am Anfang genügen wenige Felder. **Einfach** zeigt das Wesentliche, **Vollständig** zeigt alles.",
+     "steps": [
+      "Öffnen Sie **Entwerfen** und scrollen Sie bis zu den Schaltflächen **Einfach** und **Vollständig**.",
+      "Wählen Sie **Einfach** für übliche Möbel: Typ, Maße, Material, Böden, Schubladen, Türen.",
+      "Wählen Sie **Vollständig**, wenn Sie etwas Bestimmtes suchen, zum Beispiel absolute Maße.",
+      "In **Einfach** können Sie auch weiter unten auf **Alle Optionen anzeigen** tippen."
+     ],
+     "tip": "Es ändert sich nur die Anzeige, nicht das Möbel: Ausgeblendete Werte bleiben erhalten, und ein von Ihnen geändertes Feld wird nie ausgeblendet. Die Auswahl wird auf diesem Gerät gespeichert."
+    },
+    "pl": {
+     "title": "Prosty czy Pełny: ile opcji widzisz",
+     "use": "Na początku wystarczy kilka pól. **Prosty** pokazuje to, co najważniejsze, **Pełny** pokazuje wszystko.",
+     "steps": [
+      "Otwórz **Projektuj** i przewiń do przycisków **Prosty** i **Pełny**.",
+      "Wybierz **Prosty** do zwykłych mebli: typ, wymiary, materiały, półki, szuflady, drzwi.",
+      "Wybierz **Pełny**, gdy szukasz czegoś konkretnego, na przykład wymiarów bezwzględnych.",
+      "W trybie **Prosty** możesz też dotknąć **Pokaż wszystkie opcje**, niżej na ekranie."
+     ],
+     "tip": "Zmienia się tylko widok, nie mebel: ukryte wartości zostają, a pole, które zmienisz, nigdy nie jest ukrywane. Wybór jest zapamiętany na tym urządzeniu."
+    },
+    "es": {
+     "title": "Sencillo o Completo: cuántas opciones ves",
+     "use": "Al principio bastan unos pocos campos. **Sencillo** muestra lo esencial y **Completo** lo muestra todo.",
+     "steps": [
+      "Abre **Diseñar** y baja hasta los botones **Sencillo** y **Completo**.",
+      "Elige **Sencillo** para muebles corrientes: tipo, medidas, materiales, baldas, cajones, puertas.",
+      "Elige **Completo** cuando busques algo concreto, por ejemplo las cotas absolutas.",
+      "Desde **Sencillo** también puedes tocar **Mostrar todas las opciones**, más abajo en la pantalla."
+     ],
+     "tip": "Solo cambia lo que ves, no el mueble: los valores ocultos se mantienen y un campo que hayas modificado nunca se oculta. La elección se recuerda en este dispositivo."
+    }
+   }
+  },
+  {
+   "id": "htOffline",
+   "els": [],
+   "t": {
+    "ro": {
+     "title": "Fără internet și pe ecranul telefonului",
+     "use": "În pivniță sau pe șantier nu ai mereu semnal. După prima deschidere cu internet, măsori, proiectezi și vezi lista și fără rețea.",
+     "steps": [
+      "Deschide Ebanist o dată cu internet și așteaptă să se încarce.",
+      "Pe Android, instalează aplicația Ebanist din Google Play.",
+      "Pe iPhone, deschide ebanist.com în Safari, apasă butonul Distribuie și alege „Adaugă pe ecranul principal”.",
+      "De acum deschide Ebanist din pictograma de pe ecran.",
+      "Când apare bara cu versiunea nouă, apasă **Actualizează**. Poți căuta și singur, din **Setări**, cu **Verifică actualizări**."
+     ],
+     "tip": "Contul, asistentul AI și actualizările au nevoie de internet. Pe iPhone, Safari șterge datele siturilor nevizitate 7 zile; pictograma de pe ecranul principal te ferește de asta."
+    },
+    "en": {
+     "title": "Offline, and on your phone’s home screen",
+     "use": "In a basement or on site there is not always a signal. After the first opening with internet, you can measure, design and see the list without a network.",
+     "steps": [
+      "Open Ebanist once with internet and wait for it to load.",
+      "On Android, install the Ebanist app from Google Play.",
+      "On iPhone, open ebanist.com in Safari, tap the Share button and choose “Add to Home Screen”.",
+      "From now on, open Ebanist from its icon on the screen.",
+      "When the new version bar appears, tap **Update**. You can also check yourself in **Settings**, with **Check for updates**."
+     ],
+     "tip": "The account, the AI assistant and updates need internet. On iPhone, Safari clears the data of sites not visited for 7 days; the Home Screen icon protects you from that."
+    },
+    "it": {
+     "title": "Senza internet e sulla schermata del telefono",
+     "use": "In cantina o in cantiere non c’è sempre segnale. Dopo la prima apertura con internet, misuri, progetti e vedi la distinta anche senza rete.",
+     "steps": [
+      "Apri Ebanist una volta con internet e aspetta che si carichi.",
+      "Su Android, installa l’app Ebanist da Google Play.",
+      "Su iPhone, apri ebanist.com in Safari, tocca il pulsante Condividi e scegli «Aggiungi a Home».",
+      "Da adesso apri Ebanist dall’icona sullo schermo.",
+      "Quando compare la barra della nuova versione, tocca **Aggiorna**. Puoi anche controllare da **Impostazioni**, con **Verifica aggiornamenti**."
+     ],
+     "tip": "Account, assistente AI e aggiornamenti hanno bisogno di internet. Su iPhone, Safari cancella i dati dei siti non visitati per 7 giorni; l’icona sulla schermata Home ti evita questo problema."
+    },
+    "fr": {
+     "title": "Sans internet et sur l’écran du téléphone",
+     "use": "En sous-sol ou sur un chantier, le réseau manque parfois. Après une première ouverture avec internet, vous mesurez, concevez et consultez la liste sans réseau.",
+     "steps": [
+      "Ouvrez Ebanist une fois avec internet et attendez la fin du chargement.",
+      "Sur Android, installez l’application Ebanist depuis Google Play.",
+      "Sur iPhone, ouvrez ebanist.com dans Safari, touchez le bouton Partager et choisissez « Sur l’écran d’accueil ».",
+      "Ouvrez désormais Ebanist depuis son icône à l’écran.",
+      "Quand la barre de nouvelle version apparaît, touchez **Mettre à jour**. Vous pouvez aussi vérifier dans **Réglages**, avec **Vérifier les mises à jour**."
+     ],
+     "tip": "Le compte, l’assistant IA et les mises à jour ont besoin d’internet. Sur iPhone, Safari efface les données des sites non visités pendant 7 jours ; l’icône sur l’écran d’accueil vous en protège."
+    },
+    "de": {
+     "title": "Ohne Internet und auf dem Startbildschirm",
+     "use": "Im Keller oder auf der Baustelle gibt es nicht immer Empfang. Nach dem ersten Öffnen mit Internet messen, entwerfen und prüfen Sie die Liste auch ohne Netz.",
+     "steps": [
+      "Öffnen Sie Ebanist einmal mit Internet und warten Sie, bis alles geladen ist.",
+      "Auf Android installieren Sie die Ebanist-App aus Google Play.",
+      "Auf dem iPhone öffnen Sie ebanist.com in Safari, tippen auf „Teilen“ und wählen „Zum Home-Bildschirm“.",
+      "Öffnen Sie Ebanist ab jetzt über das Symbol auf dem Bildschirm.",
+      "Erscheint die Leiste mit der neuen Version, tippen Sie auf **Aktualisieren**. Sie können auch selbst unter **Einstellungen** mit **Nach Updates suchen** nachsehen."
+     ],
+     "tip": "Konto, KI-Assistent und Updates brauchen Internet. Auf dem iPhone löscht Safari die Daten von Websites, die 7 Tage nicht besucht wurden; das Symbol auf dem Home-Bildschirm schützt Sie davor."
+    },
+    "pl": {
+     "title": "Bez internetu i na ekranie telefonu",
+     "use": "W piwnicy czy na budowie nie zawsze jest zasięg. Po pierwszym otwarciu z internetem mierzysz, projektujesz i przeglądasz listę także bez sieci.",
+     "steps": [
+      "Otwórz Ebanist raz z internetem i poczekaj, aż się załaduje.",
+      "Na Androidzie zainstaluj aplikację Ebanist z Google Play.",
+      "Na iPhonie otwórz ebanist.com w Safari, dotknij przycisku Udostępnij i wybierz „Dodaj do ekranu początkowego”.",
+      "Od teraz otwieraj Ebanist z ikony na ekranie.",
+      "Gdy pojawi się pasek nowej wersji, dotknij **Aktualizuj**. Możesz też sprawdzić samodzielnie: **Ustawienia**, potem **Sprawdź aktualizacje**."
+     ],
+     "tip": "Konto, asystent AI i aktualizacje wymagają internetu. Na iPhonie Safari usuwa dane stron nieodwiedzanych przez 7 dni; ikona na ekranie początkowym przed tym chroni."
+    },
+    "es": {
+     "title": "Sin internet y en la pantalla del móvil",
+     "use": "En un sótano o en la obra no siempre hay cobertura. Después de abrirla una vez con internet, mides, diseñas y ves el despiece también sin red.",
+     "steps": [
+      "Abre Ebanist una vez con internet y espera a que se cargue.",
+      "En Android, instala la aplicación Ebanist desde Google Play.",
+      "En iPhone, abre ebanist.com en Safari, toca el botón Compartir y elige «Añadir a pantalla de inicio».",
+      "A partir de ahora, abre Ebanist desde su icono en la pantalla.",
+      "Cuando aparezca la barra de la nueva versión, toca **Actualizar**. También puedes comprobarlo en **Ajustes**, con **Buscar actualizaciones**."
+     ],
+     "tip": "La cuenta, el asistente de IA y las actualizaciones necesitan internet. En iPhone, Safari borra los datos de los sitios que no visitas en 7 días; el icono en la pantalla de inicio te protege de eso."
+    }
+   }
+  },
+  {
+   "id": "htFree",
+   "els": [],
+   "t": {
+    "ro": {
+     "title": "Ce e gratuit și ce e Pro",
+     "use": "Poți încerca aplicația pe un proiect real înainte să alegi Pro. Gratuit vezi totul pe ecran; Pro scoate documentele și ridică limita de proiecte.",
+     "steps": [
+      "Gratuit ai un proiect al tău, cu proiectare, 3D, releveu, listă, plan de tăiere și cost, pe ecran.",
+      "Copiile din **Proiecte demo** nu se numără, cât timp nu salvezi nimic la ele în **Modifică proiectul**.",
+      "Primul document tipărit pe dispozitiv este gratuit, cu filigran. Oferta și dosarul tehnic A3 cer Pro de la început.",
+      "Pro aduce proiecte nelimitate, documente fără filigran, CSV, etichete și modul **Client** pe proiectele tale.",
+      "În **Setări**, la **Abonament**, vezi ce ai acum. Butonul **Ebanist Pro** arată lista completă.",
+      "Dacă ai deja un cod, apasă **Ebanist Pro**, scrie-l la **Am deja o cheie** și apasă **Activează**."
+     ],
+     "tip": "Dacă Pro se termină, proiectele tale nu se șterg. Backup-ul rămâne gratuit. În aplicația Android, abonamentul trece prin Google Play."
+    },
+    "en": {
+     "title": "What is free and what is Pro",
+     "use": "You can try the app on a real project before choosing Pro. Free shows everything on screen; Pro produces the documents and lifts the project limit.",
+     "steps": [
+      "Free gives you one project of your own, with design, 3D, survey, list, cutting plan and cost, on screen.",
+      "Copies from **Demo projects** do not count, as long as you save nothing on them in **Edit project**.",
+      "The first document printed on a device is free, with a watermark. The quote and the A3 technical dossier need Pro from the start.",
+      "Pro adds unlimited projects, documents without a watermark, CSV, labels and **Client** mode on your own projects.",
+      "In **Settings**, under **Subscription**, you see what you have now. The **Ebanist Pro** button shows the full list.",
+      "If you already have a code, tap **Ebanist Pro**, type it under **I already have a key** and tap **Activate**."
+     ],
+     "tip": "If Pro ends, your projects are not deleted. Backups stay free. In the Android app, the subscription goes through Google Play."
+    },
+    "it": {
+     "title": "Cosa è gratis e cosa è Pro",
+     "use": "Puoi provare l’app su un progetto vero prima di scegliere Pro. Gratis vedi tutto a schermo; Pro produce i documenti e toglie il limite dei progetti.",
+     "steps": [
+      "Gratis hai un progetto tuo, con progettazione, 3D, rilievo, distinta, piano di taglio e costo, a schermo.",
+      "Le copie da **Progetti demo** non contano, finché non salvi niente in **Modifica progetto**.",
+      "Il primo documento stampato su un dispositivo è gratis, con filigrana. Il preventivo e il dossier tecnico A3 richiedono Pro da subito.",
+      "Pro aggiunge progetti illimitati, documenti senza filigrana, CSV, etichette e la modalità **Cliente** sui tuoi progetti.",
+      "In **Impostazioni**, alla voce **Abbonamento**, vedi cosa hai adesso. Il pulsante **Ebanist Pro** mostra l’elenco completo.",
+      "Se hai già un codice, tocca **Ebanist Pro**, scrivilo sotto **Ho già una chiave** e tocca **Attiva**."
+     ],
+     "tip": "Se Pro finisce, i tuoi progetti non vengono cancellati. Il backup resta gratis. Nell’app Android l’abbonamento passa da Google Play."
+    },
+    "fr": {
+     "title": "Ce qui est gratuit et ce qui est Pro",
+     "use": "Vous pouvez essayer l’application sur un vrai projet avant de choisir Pro. En gratuit, vous voyez tout à l’écran ; Pro produit les documents et lève la limite de projets.",
+     "steps": [
+      "En gratuit, vous avez un projet à vous, avec conception, 3D, relevé, liste, plan de coupe et coût, à l’écran.",
+      "Les copies de **Projets démo** ne comptent pas, tant que vous n’enregistrez rien dans **Modifier le projet**.",
+      "Le premier document imprimé sur un appareil est gratuit, avec filigrane. Le devis et le dossier technique A3 demandent Pro dès le départ.",
+      "Pro ajoute les projets illimités, les documents sans filigrane, le CSV, les étiquettes et le mode **Client** sur vos projets.",
+      "Dans **Réglages**, sous **Abonnement**, vous voyez ce que vous avez. Le bouton **Ebanist Pro** montre la liste complète.",
+      "Si vous avez déjà un code, touchez **Ebanist Pro**, saisissez-le sous **J'ai déjà une clé** et touchez **Activer**."
+     ],
+     "tip": "Si Pro prend fin, vos projets ne sont pas effacés. La sauvegarde reste gratuite. Dans l’application Android, l’abonnement passe par Google Play."
+    },
+    "de": {
+     "title": "Was kostenlos ist und was zu Pro gehört",
+     "use": "Sie können die App an einem echten Projekt testen, bevor Sie Pro wählen. Kostenlos sehen Sie alles am Bildschirm; Pro gibt die Dokumente aus und hebt die Projektgrenze auf.",
+     "steps": [
+      "Kostenlos haben Sie ein eigenes Projekt mit Entwurf, 3D, Aufmaß, Liste, Schnittplan und Kosten am Bildschirm.",
+      "Kopien aus **Demo-Projekte** zählen nicht, solange Sie unter **Projekt bearbeiten** nichts daran speichern.",
+      "Das erste gedruckte Dokument je Gerät ist kostenlos, mit Wasserzeichen. Für das Angebot und die technischen Unterlagen A3 brauchen Sie von Anfang an Pro.",
+      "Pro bringt unbegrenzt viele Projekte, Dokumente ohne Wasserzeichen, CSV, Etiketten und den Modus **Kunde** für Ihre eigenen Projekte.",
+      "Unter **Einstellungen** sehen Sie bei **Abonnement**, was Sie gerade haben. Die Schaltfläche **Ebanist Pro** zeigt die ganze Liste.",
+      "Haben Sie schon einen Code, tippen Sie auf **Ebanist Pro**, geben Sie ihn unter **Ich habe bereits einen Schlüssel** ein und tippen Sie auf **Aktivieren**."
+     ],
+     "tip": "Endet Pro, werden Ihre Projekte nicht gelöscht. Die Sicherung bleibt kostenlos. In der Android-App läuft das Abonnement über Google Play."
+    },
+    "pl": {
+     "title": "Co jest za darmo, a co w Pro",
+     "use": "Możesz wypróbować aplikację na prawdziwym projekcie, zanim wybierzesz Pro. Za darmo widzisz wszystko na ekranie; Pro daje dokumenty i znosi limit projektów.",
+     "steps": [
+      "Za darmo masz jeden własny projekt: projektowanie, 3D, pomiar, lista, plan cięcia i koszt na ekranie.",
+      "Kopie z **Projekty demo** nie liczą się, dopóki nie zapiszesz niczego w **Edytuj projekt**.",
+      "Pierwszy dokument wydrukowany na urządzeniu jest darmowy, ze znakiem wodnym. Oferta i dokumentacja techniczna A3 od razu wymagają Pro.",
+      "Pro daje projekty bez limitu, dokumenty bez znaku wodnego, CSV, etykiety i tryb **Klient** we własnych projektach.",
+      "W **Ustawienia**, w części **Subskrypcja**, widzisz, co masz teraz. Przycisk **Ebanist Pro** pokazuje pełną listę.",
+      "Jeśli masz już kod, dotknij **Ebanist Pro**, wpisz go pod **Mam już klucz** i dotknij **Aktywuj**."
+     ],
+     "tip": "Gdy Pro się skończy, Twoje projekty nie zostaną usunięte. Kopia zapasowa pozostaje darmowa. W aplikacji na Androida subskrypcja działa przez Google Play."
+    },
+    "es": {
+     "title": "Qué es gratis y qué es Pro",
+     "use": "Puedes probar la aplicación con un proyecto real antes de elegir Pro. Gratis lo ves todo en pantalla; Pro saca los documentos y quita el límite de proyectos.",
+     "steps": [
+      "Gratis tienes un proyecto propio, con diseño, 3D, medición, despiece, plan de corte y coste, en pantalla.",
+      "Las copias de **Proyectos demo** no cuentan mientras no guardes nada en **Editar proyecto**.",
+      "El primer documento impreso en un dispositivo es gratis, con marca de agua. El presupuesto y el dossier técnico A3 requieren Pro desde el principio.",
+      "Pro añade proyectos ilimitados, documentos sin marca de agua, CSV, etiquetas y el modo **Cliente** en tus proyectos.",
+      "En **Ajustes**, en **Suscripción**, ves lo que tienes ahora. El botón **Ebanist Pro** muestra la lista completa.",
+      "Si ya tienes un código, toca **Ebanist Pro**, escríbelo en **Ya tengo una clave** y toca **Activar**."
+     ],
+     "tip": "Si Pro termina, tus proyectos no se borran. La copia de seguridad sigue siendo gratis. En la aplicación Android, la suscripción pasa por Google Play."
+    }
+   }
+  },
+  {
+   "id": "htTools",
+   "els": [],
+   "t": {
+    "ro": {
+     "title": "Toate funcțiile: găsești repede un buton",
+     "use": "Știi ce vrei să faci, dar nu știi unde e. Aici sunt funcțiile aplicației, pe categorii, cu căutare.",
+     "steps": [
+      "Apasă sus butonul cu patru pătrate colorate.",
+      "Alege o categorie, de exemplu **Taie**, sau scrie un cuvânt în căsuța de căutare.",
+      "Apasă numele funcției. Ebanist deschide ecranul potrivit și o pornește.",
+      "Apasă **?** de lângă nume ca să vezi pe site ghidul ei cu imagini.",
+      "Din **Proiecte** poți apăsa direct una dintre cele șase dale colorate."
+     ],
+     "tip": "Cele mai multe funcții lucrează pe proiectul activ. Dacă nu ai niciunul, ajungi în **Proiecte**."
+    },
+    "en": {
+     "title": "All functions: find a button quickly",
+     "use": "You know what you want to do, but not where it is. Here are the app’s functions, by category, with search.",
+     "steps": [
+      "At the top, tap the button with four coloured squares.",
+      "Choose a category, for example **Cut**, or type a word in the search box.",
+      "Tap the name of the function. Ebanist opens the right screen and starts it.",
+      "Tap **?** next to the name to see its guide with pictures on the website.",
+      "In **Projects** you can also tap one of the six coloured tiles."
+     ],
+     "tip": "Most functions work on the active project. If you have none, you are taken to **Projects**."
+    },
+    "it": {
+     "title": "Tutte le funzioni: trova subito un pulsante",
+     "use": "Sai cosa vuoi fare, ma non dove si trova. Qui ci sono le funzioni dell’app, per categoria, con la ricerca.",
+     "steps": [
+      "Tocca in alto il pulsante con quattro quadrati colorati.",
+      "Scegli una categoria, per esempio **Taglia**, oppure scrivi una parola nella casella di ricerca.",
+      "Tocca il nome della funzione. Ebanist apre la schermata giusta e la avvia.",
+      "Tocca **?** accanto al nome per vedere sul sito la guida con immagini.",
+      "Da **Progetti** puoi toccare direttamente uno dei sei riquadri colorati."
+     ],
+     "tip": "La maggior parte delle funzioni lavora sul progetto attivo. Se non ne hai, arrivi in **Progetti**."
+    },
+    "fr": {
+     "title": "Toutes les fonctions : trouver vite un bouton",
+     "use": "Vous savez ce que vous voulez faire, mais pas où c’est. Voici les fonctions de l’application, par catégorie, avec une recherche.",
+     "steps": [
+      "Touchez en haut le bouton aux quatre carrés de couleur.",
+      "Choisissez une catégorie, par exemple **Débiter**, ou saisissez un mot dans la case de recherche.",
+      "Touchez le nom de la fonction. Ebanist ouvre le bon écran et la lance.",
+      "Touchez **?** à côté du nom pour voir son guide en images sur le site.",
+      "Depuis **Projets**, vous pouvez aussi toucher l’une des six tuiles de couleur."
+     ],
+     "tip": "La plupart des fonctions travaillent sur le projet actif. Si vous n’en avez pas, vous arrivez dans **Projets**."
+    },
+    "de": {
+     "title": "Alle Funktionen: eine Schaltfläche schnell finden",
+     "use": "Sie wissen, was Sie tun möchten, aber nicht, wo es ist. Hier finden Sie die Funktionen der App nach Kategorien, mit Suche.",
+     "steps": [
+      "Tippen Sie oben auf die Schaltfläche mit den vier farbigen Quadraten.",
+      "Wählen Sie eine Kategorie, zum Beispiel **Zuschneiden**, oder geben Sie ein Wort in das Suchfeld ein.",
+      "Tippen Sie auf den Namen der Funktion. Ebanist öffnet den passenden Bildschirm und startet sie.",
+      "Tippen Sie auf **?** neben dem Namen, um die Anleitung mit Bildern auf der Website zu sehen.",
+      "Unter **Projekte** können Sie auch direkt auf eine der sechs farbigen Kacheln tippen."
+     ],
+     "tip": "Die meisten Funktionen arbeiten mit dem aktiven Projekt. Haben Sie keines, gelangen Sie zu **Projekte**."
+    },
+    "pl": {
+     "title": "Wszystkie funkcje: szybko znajdź przycisk",
+     "use": "Wiesz, co chcesz zrobić, ale nie wiesz, gdzie to jest. Tu są funkcje aplikacji według kategorii, z wyszukiwaniem.",
+     "steps": [
+      "Dotknij u góry przycisku z czterema kolorowymi kwadratami.",
+      "Wybierz kategorię, na przykład **Potnij**, albo wpisz słowo w polu wyszukiwania.",
+      "Dotknij nazwy funkcji. Ebanist otworzy właściwy ekran i ją uruchomi.",
+      "Dotknij **?** obok nazwy, aby zobaczyć na stronie przewodnik z obrazami.",
+      "W **Projekty** możesz też dotknąć jednego z sześciu kolorowych kafelków."
+     ],
+     "tip": "Większość funkcji działa na aktywnym projekcie. Jeśli go nie masz, trafisz do **Projekty**."
+    },
+    "es": {
+     "title": "Todas las funciones: encuentra rápido un botón",
+     "use": "Sabes lo que quieres hacer, pero no dónde está. Aquí tienes las funciones de la aplicación por categorías, con buscador.",
+     "steps": [
+      "Toca arriba el botón de los cuatro cuadrados de colores.",
+      "Elige una categoría, por ejemplo **Cortar**, o escribe una palabra en el buscador.",
+      "Toca el nombre de la función. Ebanist abre la pantalla adecuada y la inicia.",
+      "Toca **?** junto al nombre para ver en la web su guía con imágenes.",
+      "En **Proyectos** también puedes tocar una de las seis fichas de colores."
+     ],
+     "tip": "La mayoría de las funciones trabajan con el proyecto activo. Si no tienes ninguno, llegas a **Proyectos**."
+    }
+   }
+  }
+ ]
+}

@@ -839,7 +839,7 @@ html.xh input,html.xh textarea{cursor:text}
 @media (max-width:359px){.top .bar>.tt-btn{display:none}}
 @media (max-width:760px){.panel3d{right:0}}
 .devs{overflow-x:clip}
-[data-cat=measure]{--cc:#1f6391}[data-cat=design]{--cc:#17694a}[data-cat=hw]{--cc:#6b4fa0}[data-cat=cut]{--cc:#a8480f}[data-cat=client]{--cc:#7d5c00}[data-cat=site]{--cc:#a3324f}
+[data-cat=start]{--cc:#5d6420}[data-cat=app]{--cc:#4a5a63}[data-cat=measure]{--cc:#1f6391}[data-cat=design]{--cc:#17694a}[data-cat=hw]{--cc:#6b4fa0}[data-cat=cut]{--cc:#a8480f}[data-cat=client]{--cc:#7d5c00}[data-cat=site]{--cc:#a3324f}
 .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(28px,4vw,56px);align-items:start}
 .cat{padding:clamp(18px,2vw,26px);border-radius:var(--r);background:color-mix(in srgb,var(--cc) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--cc) 26%,transparent);border-top:4px solid var(--cc)}
 .cat h3{display:flex;align-items:center;gap:12px;font:400 clamp(1.35rem,1.9vw,1.7rem)/1.15 var(--serif);color:var(--cc)}
@@ -857,6 +857,22 @@ html.xh input,html.xh textarea{cursor:text}
 @media (max-width:960px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.cats{grid-template-columns:1fr;gap:10px}}
 @media (max-width:620px){.types{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}}
+.howto .blog-hero{max-width:1100px}.how-h{display:flex;align-items:center;gap:16px}.how-h .tl-ic{width:44px;height:44px;flex:none;color:var(--cc)}
+.how-q{display:block;width:100%;max-width:520px;min-height:52px;margin-top:28px;padding:12px 18px;border:1px solid var(--line2);border-radius:14px;background:var(--paper);color:var(--txt);font:inherit;font-size:17px}.how-q[hidden]{display:none}
+.how-cats{padding-bottom:clamp(40px,6vw,80px)}.how-cats .cat h2{display:flex;align-items:center;gap:12px;font:400 clamp(1.35rem,1.9vw,1.7rem)/1.15 var(--serif)}.how-cats .cat h2 .tl-ic{color:var(--cc)}.how-cats .cat h2 a{color:var(--cc);text-decoration:none}
+.how-cats ul{list-style:none;margin:0;padding:0}.how-cats li{border-top:1px solid color-mix(in srgb,var(--cc) 20%,transparent)}.how-cats li a{display:flex;align-items:center;min-height:44px;padding:6px 0;color:var(--txt);text-decoration:none;font-size:15px;font-weight:550}.how-cats li a:hover{color:var(--cc);text-decoration:underline}
+.how-a{position:absolute;margin-top:-76px}.how-pro{display:inline-block;vertical-align:middle;padding:3px 9px;border-radius:999px;background:var(--gold-ink);color:#fff;font:600 12px/1.4 var(--sans,inherit);letter-spacing:.04em}
+.how-try{margin-top:22px}.howto .hp-fig video{display:block;width:100%;max-width:330px;height:auto;border-radius:20px;border:1px solid var(--line2);background:#06150f;box-shadow:0 18px 44px -20px rgba(14,59,42,.35)}.howto .hp-fig-wide video{max-width:100%;border-radius:14px}
+.how-more{display:flex;flex-wrap:wrap;gap:10px;padding-top:32px;padding-bottom:24px;border-top:1px solid var(--line)}.how-more a{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--cc) 30%,transparent);background:color-mix(in srgb,var(--cc) 8%,var(--paper));color:var(--cc);text-decoration:none;font-weight:600}.how-more .tl-ic{width:22px;height:22px;flex:none}
+@media (max-width:760px){.howto .hp-fig video{margin:0 auto}}
+.cat-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:clamp(24px,3vw,44px)}
+.cat-t{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:6px;align-items:center;padding:clamp(14px,1.6vw,22px);border-radius:var(--r);text-decoration:none;color:var(--txt2);background:color-mix(in srgb,var(--cc) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--cc) 26%,transparent);border-top:4px solid var(--cc)}
+.cat-t:hover{border-color:var(--cc)}.cat-t .tl-ic{width:26px;height:26px;color:var(--cc)}.cat-t b{font:400 clamp(1.15rem,1.7vw,1.5rem)/1.15 var(--serif);color:var(--cc)}.cat-t span{grid-column:1/-1;font-size:15px;line-height:1.4}
+.news-sec .cta-row,.vs-soc{margin-top:clamp(22px,2.4vw,34px)}
+.cmp-d{margin-top:22px;border:1px solid var(--line2);border-radius:var(--r);background:var(--paper)}.cmp-d summary{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;padding:12px 20px;cursor:pointer;font-weight:600;list-style:none}.cmp-d summary::-webkit-details-marker{display:none}.cmp-d summary::after{content:"+";font-size:22px;color:var(--gold-ink)}.cmp-d[open] summary::after{content:"–"}.cmp-d .cmp-wrap{margin-top:0}
+.feat .blog-hero{max-width:1100px}
+@media (max-width:760px){.cat-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cat-t span{font-size:14px}}
+@media (max-width:359px){.cat-tiles{grid-template-columns:1fr}}
 </style>
 <link rel="preload" as="image" href="/site/img/hero-carcass-900.avif" type="image/avif" media="(max-width:900px)" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ebanist","applicationCategory":"DesignApplication","operatingSystem":"Web, Android","url":"https://ebanist.com/pl/","inLanguage":"pl","installUrl":"https://play.google.com/store/apps/details?id=com.domusrenov.ebanist","description":"Aplikacja do projektowania mebli: lista formatek, etykiety, instrukcja montażu i oferta z telefonu. Działa offline. Za darmo dla 1 projektu.","offers":[{"@type":"Offer","name":"Darmowa","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro","price":"9","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"9","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","name":"Founders","price":"149","priceCurrency":"EUR"}],"publisher":{"@type":"Organization","name":"Domus Renov SRL","email":"info@ebanist.com","sameAs":["https://www.tiktok.com/@ebanist.app","https://www.instagram.com/ebanistapp/","https://www.facebook.com/profile.php?id=1338321806034355","https://play.google.com/store/apps/details?id=com.domusrenov.ebanist"]}}</script>
@@ -1126,8 +1142,9 @@ c66 -3 133 -12 160 -22z"/>
       <a href="#projects">Projekty</a>
       <a href="/pl/blog/" data-goatcounter-click="nav-blog">Blog</a>
       <a href="#story">Jak to działa</a>
-      <a href="#features">Funkcje</a>
+      <a href="/pl/features/">Funkcje</a>
       <a href="#pricing">Cennik</a>
+      <a href="/pl/howto/">Jak to zrobić</a>
       <a href="/pl/help/">Pomoc</a>
     </nav>
     <span class="sp"></span>
@@ -1218,17 +1235,6 @@ c66 -3 133 -12 160 -22z"/>
   </div>
 </section>
 
-<section class="prob sec" id="problem">
-  <div class="wrap">
-    <p class="kicker mono rv">Problem</p>
-    <h2 class="h2 split">Trzy rzeczy, które co tydzień kosztują warsztat.</h2>
-    <ol class="prob-list">
-      <li class="prob-row"><span class="mono n">01</span><p class="prob-old"><span>Listy formatek liczone ręcznie, w nocy.</span><i class="laser-cut" aria-hidden="true"></i></p><p class="prob-new">Każdy element liczony z jednego modelu — wymiar gotowy, z dokładnością do 0,1 mm.</p></li>
-      <li class="prob-row"><span class="mono n">02</span><p class="prob-old"><span>Zła głębokość odkryta dopiero na budowie.</span><i class="laser-cut" aria-hidden="true"></i></p><p class="prob-new">Grubość wynika z materiału. Jeśli korpus się nie zgadza, PDF się nie wydrukuje.</p></li>
-      <li class="prob-row"><span class="mono n">03</span><p class="prob-old"><span>Dni stracone między rysunkiem a produkcją.</span><i class="laser-cut" aria-hidden="true"></i></p><p class="prob-new">Lista formatek, etykiety i instrukcja montażu wychodzą z tego samego modelu, tego samego dnia.</p></li>
-    </ol>
-  </div>
-</section>
 
 <section class="story" id="story" aria-labelledby="storyH">
   <div class="wrap story-head">
@@ -1288,111 +1294,18 @@ c66 -3 133 -12 160 -22z"/>
   </div>
 </section>
 
-<section class="sec bento-sec" id="features">
-  <div class="wrap">
-    <p class="kicker mono rv">Funkcje</p>
-    <h2 class="h2 split">Wszystko, co warsztat <em>pisał kiedyś ręcznie.</em></h2>
-    <div class="bento">
-      <article class="card c-types rv" tabindex="0">
-        <h3>22 typów mebli</h3><p>Wszystkie parametryczne. Zmień wymiar, a każdy element podąży.</p>
-        <ol class="types mono"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM12 2v20"/></svg><span>01</span>Szafa</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h20v20H2zM12 2v20M2 12h10"/></svg><span>02</span>Garderoba</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM3 8l2-3h14l2 3"/></svg><span>03</span>Szafka dolna</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v15H3zM3 10h18M3 15h18"/></svg><span>04</span>Szafka dolna z szufladami</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v10H3z"/></svg><span>05</span>Szafka wisząca</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1h10v22H7zM7 12h10"/></svg><span>06</span>Słupek</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM4 8h16M4 14h16"/></svg><span>07</span>Regał na książki</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M3 14h18"/></svg><span>08</span>Komoda</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h12v18H2zM14 11h8v10h-8"/></svg><span>09</span>Szafa narożna</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2zM12 4v16M2 20h20"/></svg><span>10</span>Przesuwna</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h20v8H2zM6 18v2M18 18v2"/></svg><span>11</span>Szafka RTV</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v10H3zM6 10V6a3 3 0 0 1 6 0"/></svg><span>12</span>Łazienka</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM8 6h8v12H8z"/></svg><span>13</span>Witryna</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M4 8v12M20 8v12M4 13h7"/></svg><span>14</span>Biurko</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h20M5 9v11M19 9v11"/></svg><span>15</span>Stół</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20v6H2zM2 8h5v4"/></svg><span>16</span>Łóżko</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg><span>17</span>Okrągły</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c5 0 9 3 9 7s-4 7-9 7-9-3-9-7 4-7 9-7z"/></svg><span>18</span>Owalny</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z"/></svg><span>19</span>Zaokrąglona</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20M8 2v20M12 2v20M16 2v20M20 2v20"/></svg><span>20</span>Lamele</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM6 6h5v12H6zM13 6h5v12h-5z"/></svg><span>21</span>Okładzina ramowa</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c0-8 4-14 10-14 4 0 6 3 6 6 0 5-6 3-6 8z"/></svg><span>22</span>Kontur</li></ol>
-      </article>
-      <article class="card c-hw rv" tabindex="0">
-        <h3>Okucia czołowych producentów</h3><p>Prawdziwe numery artykułów, edytowalne. Liczone raz — oferta i instrukcja montażu zawsze się zgadzają.</p>
-        <table class="hw mono">
-          <tr><td>Blum CLIP top BLUMOTION 110°</td><td><span class="code">71B3550</span></td><td>10</td></tr>
-          <tr><td>Blum TANDEM BLUMOTION</td><td><span class="code">560H····B</span></td><td>3</td></tr>
-          <tr><td>Häfele shelf support ø5</td><td><span class="code">282.24.720</span></td><td>8</td></tr>
-          <tr><td>Häfele AXILO 78</td><td><span class="code">637.79.xxx</span></td><td>4</td></tr>
-          <tr><td>Häfele Minifix 15</td><td><span class="code">262.26.033</span></td><td>12</td></tr>
-        </table>
-      </article>
-      <article class="card c-mat rv" tabindex="0">
-        <h3>17 materiałów + dekory Egger</h3><p>Grubość wynika z materiału, nigdy z „18” wpisanego na chybił trafił.</p>
-        <div class="swatches"><span class="sw" style="--c:#A8B08A"><i></i><em class="mono">Avocado Green<br>19 mm</em></span><span class="sw" style="--c:#5C7A99"><i></i><em class="mono">Blue Avio<br>19 mm</em></span><span class="sw" style="--c:#F5F5F2"><i></i><em class="mono">Bianco<br>19 mm</em></span><span class="sw" style="--c:#3C4043"><i></i><em class="mono">Antracite / Storm Grey<br>19 mm</em></span><span class="sw" style="--c:#9A9A95"><i></i><em class="mono">Textil Grigio<br>19 mm</em></span><span class="sw" style="--c:#B6B4AE"><i></i><em class="mono">Cemento / Concrete Art Pearl Grey<br>19 mm</em></span><span class="sw wood" style="--c:#6E4B33"><i></i><em class="mono">Nogal Victoria<br>19 mm</em></span><span class="sw" style="--c:#F5F5F2"><i></i><em class="mono">Bianco (2)<br>18 mm</em></span><span class="sw" style="--c:#6B2431"><i></i><em class="mono">Bordeaux<br>19 mm</em></span><span class="sw wood" style="--c:#C4A87C"><i></i><em class="mono">Rovere Wood Lime Classic<br>19 mm</em></span><span class="sw" style="--c:#F2F1EC"><i></i><em class="mono">Blanc Grace<br>18 mm</em></span><span class="sw" style="--c:#A8A49C"><i></i><em class="mono">Tessuto<br>18 mm</em></span></div>
-        <div class="panel3d" aria-hidden="true"><i></i></div>
-      </article>
-      <article class="card c-lbl rv" tabindex="0">
-        <div class="crop crop-lbl"><picture><source type="image/avif" srcset="/site/docs/pl/etichete-0-720.avif"><img src="/site/docs/pl/etichete-0-720.webp" width="720" height="1019" alt="" loading="lazy"></picture></div>
-        <h3>Etykiety A4, 24 na arkusz</h3><p>Schemat obrzeży i wycięcia na każdej etykiecie.</p>
-      </article>
-      <article class="card c-draw rv" tabindex="0">
-        <div class="crop crop-draw"><picture><source type="image/avif" srcset="/site/docs/pl/desen-0-720.avif"><img src="/site/docs/pl/desen-0-720.webp" width="720" height="1019" alt="" loading="lazy"></picture>
-          <svg class="dimline" viewBox="0 0 200 20" aria-hidden="true"><path d="M4 10H196M4 4v12M196 4v12M4 10l6-3v6zM196 10l-6-3v6z"/><text x="100" y="7">1000</text></svg></div>
-        <h3>Rysunek 2D z wymiarami</h3><p>Widok z przodu i z boku z wymiarami z modelu.</p>
-      </article>
-      <article class="card c-room rv" tabindex="0">
-        <div class="room"><picture><source type="image/avif" srcset="/site/img/3d-closed-1200.avif"><img src="/site/img/3d-closed-1200.webp" width="1200" height="871" alt="" loading="lazy"></picture></div>
-        <h3>„W Twoim pokoju”</h3><p>Rendering 3D z prawdziwym usłojeniem drewna, obrót w trzech osiach, eksport JPG na WhatsApp.</p>
-      </article>
-      <article class="card c-lab rv" tabindex="0">
-        <h3>Pakiet dla produkcji</h3><p>JSON bez cen dla centrum cięcia, plus import i eksport CSV.</p>
-<pre class="json mono" aria-label="JSON"><code>{"ebanist_lab": 1,
- "pieces": [
-  {"modulo":"Armadio","elemento":"Fianco",
-   "lung":2200,"larg":600,"pz":2,
-   "bordo":"2L+2C","materiale":"Bianco"},
-  {"elemento":"Anta","lung":2114,
-   "larg":495,"pz":2,"bordo":"2L+2C",
-   "materiale":"Nogal Victoria"}, …
- ]}</code></pre>
-      </article>
-      <article class="card c-off rv" tabindex="0">
-        <h3>Offline, lokalnie, Twoje</h3><p>Projekty zostają na Twoim urządzeniu. Pełna kopia w jednym pliku, kiedy tylko chcesz.</p>
-        <dl class="off mono"><div><dt>sieć</dt><dd>0 KB</dd></div><div><dt>konto</dt><dd>—</dd></div><div><dt>kopia</dt><dd>.json</dd></div></dl>
-      </article>
-    </div>
-  </div>
-</section>
 
 <section class="sec news-sec" id="news">
   <div class="wrap">
     <p class="kicker mono rv">Według kategorii</p>
     <h2 class="h2 split">Wiesz, co chcesz zrobić. <em>Od razu znajdziesz gdzie.</em></h2>
-    <div class="cats"><article class="cat rv" data-cat="measure"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16 16 3l5 5L8 21z"/><path d="m7 12 2 2M10 9l2 2M13 6l2 2"/></svg><span>Zmierz</span></h3><p class="cat-d">Ściany, wysokości, przeszkody, pokój w 3D</p>
-        <details><summary>Tryb Budowa na telefonie</summary><p>Jedno wejście na pełnym ekranie z dużymi przyciskami, zrobione z myślą o rękawicach i słabym świetle: pomiar, zdjęcia, montaż moduł po module i protokół odbioru z usterkami i podpisem na ekranie.</p></details></article>
-      <article class="cat rv" data-cat="design"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7.3 12 12l8.7-4.7M12 22V12"/></svg><span>Zaprojektuj</span></h3><p class="cat-d">Projekty, meble, wygląd 3D</p>
-        <details><summary>Kuchnie, LED, biurka, łóżka, korpusy okrągłe</summary><p>Wnęki na sprzęt AGD, LED w wycenie, półka na klawiaturę, łóżka z pojemnikiem na pistonach, korpusy okrągłe, owalne i łączone z otwarciem z przodu.</p></details><details><summary>Wspólne projekty, na każdym urządzeniu</summary><p>To, co robisz na telefonie, pojawia się na komputerze. Zaproś kolegę jako czytelnika, komentującego lub edytora, kodem ważnym 7 dni.</p></details></article>
-      <article class="cat rv" data-cat="hw"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><path d="M11 12h10M17 8v8"/><path d="M7 8h.01M7 16h.01"/></svg><span>Materiały i okucia</span></h3><p class="cat-d">Katalog, szuflady, otwory, materiały</p>
-        <details><summary>Jeden selektor okuć</summary><p>Ponad tysiąc artykułów w jednej wyszukiwarce, z tym, co pasuje do korpusu, na początku, i powodem dla reszty. Nic nie stosuje się samo.</p></details><details><summary>109 dekorów Egger</summary><p>Jednolite, drewno, kamień, tkanina, metal i beton, z oficjalnym kodem i nazwą, plus trzy projekty demo gotowe do pokazania klientom.</p></details><details><summary>3D, które pokazuje okucia</summary><p>Zawiasy, prowadnice Blum, łączniki Lamello i Festool rysowane wg danych producenta, prawdziwy rysunek drewna, tryby jakości dla każdego telefonu.</p></details><details><summary>Fronty podnoszone do góry</summary><p>16 systemów Blum, Hettich i Häfele, z wariantem siły z tabeli producenta, ostrzeżeniami i frontem otwieranym w górę w 3D.</p></details></article>
-      <article class="cat rv" data-cat="cut"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><span>Potnij</span></h3><p class="cat-d">Plan cięcia, listy, etykiety, dostawca</p>
-        <details><summary>QR na każdej etykiecie</summary><p>Skanujesz etykietę w warsztacie i otwiera się karta elementu z wymiarami i otworami. Zlecenia i statusy dla zespołu.</p></details></article>
-      <article class="cat rv" data-cat="client"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.5l7 3 3 7z"/><path d="m10 13.5 4-4"/></svg><span>Pokaż klientowi</span></h3><p class="cat-d">Prezentacja, oferta, animacja</p>
-        <details><summary>Tryb Klienta: wykończenia i okucia</summary><p>Na tablecie klient wybiera wykończenia i, gdy nie zmienia to żadnego wymiaru, zawiasy, prowadnice i uchwyty. Cena wynika z kalkulacji wyceny.</p></details></article>
-      <article class="cat rv" data-cat="site"><h3><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-7h6v7"/></svg><span>Montaż i warsztat</span></h3><p class="cat-d">Rysunki, montaż, odbiór, godziny pracy</p>
-        <details><summary>Instrukcja montażu, krok po kroku</summary><p>Fazy, ponumerowane części, co jest potrzebne w każdym kroku, ikony dla dwóch osób i mocowania do ściany. Dla każdego rodzaju mebla: stoły, łóżka, biurka, korpusy okrągłe.</p></details></article>
-    </div>
+    <div class="cat-tiles"><a class="cat-t rv" data-cat="measure" href="/pl/howto/measure/" data-goatcounter-click="home-cat-measure"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16 16 3l5 5L8 21z"/><path d="m7 12 2 2M10 9l2 2M13 6l2 2"/></svg><b>Zmierz</b><span>Ściany, wysokości, przeszkody, pokój w 3D</span></a><a class="cat-t rv" data-cat="design" href="/pl/howto/design/" data-goatcounter-click="home-cat-design"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7.3 12 12l8.7-4.7M12 22V12"/></svg><b>Zaprojektuj</b><span>Projekty, meble, wygląd 3D</span></a><a class="cat-t rv" data-cat="hw" href="/pl/howto/hw/" data-goatcounter-click="home-cat-hw"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><path d="M11 12h10M17 8v8"/><path d="M7 8h.01M7 16h.01"/></svg><b>Materiały i okucia</b><span>Katalog, szuflady, otwory, materiały</span></a><a class="cat-t rv" data-cat="cut" href="/pl/howto/cut/" data-goatcounter-click="home-cat-cut"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><b>Potnij</b><span>Plan cięcia, listy, etykiety, dostawca</span></a><a class="cat-t rv" data-cat="client" href="/pl/howto/client/" data-goatcounter-click="home-cat-client"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.5l7 3 3 7z"/><path d="m10 13.5 4-4"/></svg><b>Pokaż klientowi</b><span>Prezentacja, oferta, animacja</span></a><a class="cat-t rv" data-cat="site" href="/pl/howto/site/" data-goatcounter-click="home-cat-site"><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-7h6v7"/></svg><b>Montaż i warsztat</b><span>Rysunki, montaż, odbiór, godziny pracy</span></a></div>
+    <div class="cta-row rv"><a class="btn btn-laser" href="/pl/howto/" data-goatcounter-click="home-howto">Jak to zrobić <span aria-hidden="true">→</span></a><a class="btn btn-line" href="/pl/features/" data-goatcounter-click="home-features">Funkcje</a><a class="btn btn-line" href="/pl/tools/cutting-optimizer/" data-goatcounter-click="home-cut">Optymalizator rozkroju</a></div>
   </div>
 </section>
 
-<section class="sec paper" id="output">
-  <div class="grid32 grid32-paper" aria-hidden="true"></div>
-  <div class="wrap">
-    <p class="kicker mono rv">Efekt</p>
-    <h2 class="h2 split">To przekazujesz <em>do produkcji.</em></h2>
-    <p class="sub rv">Prawdziwe strony wydrukowane przez aplikację dla szafy W1000 — żadnych makiet. Dotknij arkusza, aby go przeczytać.</p>
-  </div>
-  <div class="pile" id="pile"><button type="button" class="sheet-doc" data-i="0" data-full="/site/docs/pl/distinta-0-1500.webp" data-cap="Lista formatek" aria-label="Lista formatek"><picture><source type="image/avif" srcset="/site/docs/pl/distinta-0-720.avif"><img src="/site/docs/pl/distinta-0-720.webp" width="720" height="1019" alt="Lista formatek" loading="lazy"></picture><span class="mono tag">01 · Lista formatek</span></button><button type="button" class="sheet-doc" data-i="1" data-full="/site/docs/pl/etichete-0-1500.webp" data-cap="Etykiety 70 × 37" aria-label="Etykiety 70 × 37"><picture><source type="image/avif" srcset="/site/docs/pl/etichete-0-720.avif"><img src="/site/docs/pl/etichete-0-720.webp" width="720" height="1019" alt="Etykiety 70 × 37" loading="lazy"></picture><span class="mono tag">02 · Etykiety 70 × 37</span></button><button type="button" class="sheet-doc" data-i="2" data-full="/site/docs/pl/montaj-0-1500.webp" data-cap="Instrukcja montażu · 1" aria-label="Instrukcja montażu · 1"><picture><source type="image/avif" srcset="/site/docs/pl/montaj-0-720.avif"><img src="/site/docs/pl/montaj-0-720.webp" width="720" height="1019" alt="Instrukcja montażu · 1" loading="lazy"></picture><span class="mono tag">03 · Instrukcja montażu · 1</span></button><button type="button" class="sheet-doc" data-i="3" data-full="/site/docs/pl/montaj-1-1500.webp" data-cap="Instrukcja montażu · 2" aria-label="Instrukcja montażu · 2"><picture><source type="image/avif" srcset="/site/docs/pl/montaj-1-720.avif"><img src="/site/docs/pl/montaj-1-720.webp" width="720" height="1019" alt="Instrukcja montażu · 2" loading="lazy"></picture><span class="mono tag">04 · Instrukcja montażu · 2</span></button><button type="button" class="sheet-doc" data-i="4" data-full="/site/docs/pl/desen-0-1500.webp" data-cap="Rysunek techniczny" aria-label="Rysunek techniczny"><picture><source type="image/avif" srcset="/site/docs/pl/desen-0-720.avif"><img src="/site/docs/pl/desen-0-720.webp" width="720" height="1019" alt="Rysunek techniczny" loading="lazy"></picture><span class="mono tag">05 · Rysunek techniczny</span></button><button type="button" class="sheet-doc" data-i="5" data-full="/site/docs/pl/oferta-0-1500.webp" data-cap="Oferta" aria-label="Oferta"><picture><source type="image/avif" srcset="/site/docs/pl/oferta-0-720.avif"><img src="/site/docs/pl/oferta-0-720.webp" width="720" height="1019" alt="Oferta" loading="lazy"></picture><span class="mono tag">06 · Oferta</span></button></div>
-</section>
 
-<dialog class="lightbox" id="lightbox" aria-label="Efekt">
-  <button type="button" class="lb-close" id="lbClose" aria-label="Zamknij">×</button>
-  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Poprzedni arkusz">←</button>
-  <figure><img id="lbImg" src="" alt=""><figcaption class="mono" id="lbCap"></figcaption></figure>
-  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Następny arkusz">→</button>
-</dialog>
 
-<section class="sec who" id="who">
-  <div class="wrap">
-    <p class="kicker mono rv">Dla kogo</p>
-    <h2 class="h2 split">Zbudowany w warsztacie, <em>dla warsztatów.</em></h2>
-    <div class="who-grid">
-      <article class="who-card rv"><div class="ph"><picture><source type="image/avif" srcset="/site/img/work/niche-raw-900.avif"><img src="/site/img/work/niche-raw-900.webp" width="900" height="1125" alt="Wnęka zabudowy z surowej płyty MDF z ramą z sosny, przed malowaniem" loading="lazy"></picture></div><span class="mono k">01 · Stolarz na własny rachunek</span><h3>Twoje wieczory z powrotem.</h3><p>Pomiar po południu, lista formatek do dostawcy płyt jeszcze tego samego dnia.</p></article>
-      <article class="who-card rv"><div class="ph"><picture><source type="image/avif" srcset="/site/img/work/carcass-laser-900.avif"><img src="/site/img/work/carcass-laser-900.webp" width="900" height="1125" alt="Montaż korpusu szafy, wyrównywanego laserem" loading="lazy"></picture></div><span class="mono k">02 · Mały warsztat</span><h3>Jeden arkusz, żadnych pytań.</h3><p>Etykiety na każdym elemencie i instrukcja montażu, za którą monter nadąży bez dzwonienia do Ciebie.</p></article>
-      <article class="who-card rv"><div class="ph"><picture><source type="image/avif" srcset="/site/img/work/wardrobe-finished-900.avif"><img src="/site/img/work/wardrobe-finished-900.webp" width="900" height="1125" alt="Gotowa szafa wnękowa z dwoma lakierowanymi drzwiami i mosiężną kratką wentylacyjną" loading="lazy"></picture></div><span class="mono k">03 · Monter · remontowiec</span><h3>Klient decyduje na miejscu.</h3><p>Pokaż mebel w 3D na tablecie, zmień wykończenie, weź podpis, zanim wyjdziesz.</p></article>
-    </div>
-  </div>
-</section>
 
 <section class="sec case-teaser" id="case">
   <div class="wrap ct-in">
@@ -1407,19 +1320,6 @@ c66 -3 133 -12 160 -22z"/>
   </div>
 </section>
 
-<section class="sec work" id="work">
-  <div class="wrap">
-    <p class="kicker mono rv">Z naszego warsztatu</p>
-    <h2 class="h2 split">Meble, które budujemy — <em>od MDF-u po ostatnią warstwę.</em></h2>
-    <p class="sub rv">Szafy wnękowe i zabudowy wnęk od Domus Renov, warsztatu stojącego za Ebanist. Każda reguła w aplikacji była tu najpierw błędem, którego należało uniknąć.</p>
-    <div class="work-grid">
-      <figure class="w-a rv"><picture><source type="image/avif" srcset="/site/img/work/door-reveals-800.avif"><img src="/site/img/work/door-reveals-800.webp" width="800" height="1000" alt="Zbliżenie na drzwi z MDF-u z równymi szczelinami 3 mm" loading="lazy"></picture><figcaption class="mono">Drzwi · szczeliny 3 mm</figcaption></figure>
-      <figure class="w-b rv"><picture><source type="image/avif" srcset="/site/img/work/grille-1000.avif"><img src="/site/img/work/grille-1000.webp" width="1000" height="750" alt="Mosiężna kratka wentylacyjna wpuszczona w gzyms szafy" loading="lazy"></picture><figcaption class="mono">Mosiężna kratka w gzymsie</figcaption></figure>
-      <figure class="w-c rv"><picture><source type="image/avif" srcset="/site/img/work/niche-lacquered-800.avif"><img src="/site/img/work/niche-lacquered-800.webp" width="800" height="1000" alt="Lakierowana wnęka zabudowy z czterema półkami" loading="lazy"></picture><figcaption class="mono">Wnęka · lakierowana</figcaption></figure>
-      <figure class="w-d rv"><picture><source type="image/avif" srcset="/site/img/work/plinth-vent-1000.avif"><img src="/site/img/work/plinth-vent-1000.webp" width="1000" height="750" alt="Malowany cokół z perforowaną mosiężną kratką pod drzwiami" loading="lazy"></picture><figcaption class="mono">Cokół z wentylacją</figcaption></figure>
-    </div>
-  </div>
-</section>
 
 <section class="sec vstrip-sec" id="video">
   <div class="wrap">
@@ -1430,51 +1330,15 @@ c66 -3 133 -12 160 -22z"/>
       <figure class="rv"><video controls playsinline preload="none" poster="/site/video/poster-montaj.webp" aria-label="Instrukcja montażu krok po kroku"><source src="/site/video/ebanist-montaj.mp4" type="video/mp4"></video><figcaption class="mono">Instrukcja montażu krok po kroku</figcaption></figure>
       <figure class="rv"><video controls playsinline preload="none" poster="/site/video/poster-cucina.webp" aria-label="Kuchnia: od projektu do listy cięcia (po włosku)"><source src="/site/video/ebanist-cucina-it.mp4" type="video/mp4"></video><figcaption class="mono">Kuchnia: od projektu do listy cięcia (po włosku)</figcaption></figure>
     </div>
-  </div>
-</section>
-
-<section class="sec tt-sec" id="tiktok">
-  <div class="wrap tt-in">
-    <div>
-      <p class="kicker mono rv">Obserwuj nas na TikToku, Instagramie i Facebooku</p>
-      <h2 class="h2 split">Zobacz Ebanist <em>w akcji</em> w 30 sekund.</h2>
-      <p class="sub rv">Krótkie filmy z budowy i z warsztatu: mebel zaprojektowany na telefonie, lista formatek, etykiety, 3D. Nowe klipy co tydzień.</p>
-      <div class="cta-row rv">
+    <div class="cta-row rv vs-soc">
         <a class="btn btn-tt" href="https://www.tiktok.com/@ebanist.app" rel="noopener" target="_blank" data-goatcounter-click="tiktok-section"><svg class="tt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>Oglądaj na TikToku · @ebanist.app</a>
         <a class="btn btn-ig" href="https://www.instagram.com/ebanistapp/" rel="noopener" target="_blank" data-goatcounter-click="instagram-section"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Instagram · @ebanistapp</a>
         <a class="btn btn-fb" href="https://www.facebook.com/profile.php?id=1338321806034355" rel="noopener" target="_blank" data-goatcounter-click="facebook-section"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.6 21v-7.6h2.6l.4-3.1h-3V8.4c0-.9.3-1.5 1.6-1.5h1.6V4.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3.1h2.7V21z"/></svg>Facebook</a>
       </div>
-    </div>
-    <a class="tt-phone rv" href="https://www.tiktok.com/@ebanist.app" rel="noopener" target="_blank" aria-label="Oglądaj na TikToku" data-goatcounter-click="tiktok-phone">
-      <span class="scr"><picture><source type="image/avif" srcset="/site/screens/pl/phone-build-780.avif"><img src="/site/screens/pl/phone-build-780.webp" width="780" height="1688" alt="Ebanist na telefonie: szafa 3D w generatorze" loading="lazy"></picture>
-        <video class="tt-vid" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="/site/video/ebanist-montaj.mp4"></video>
-        <span class="tt-ov"><span class="tt-play" aria-hidden="true">▶</span><span class="tt-meta"><b>@ebanist.app</b><span>Od pomiaru do listy formatek — na telefonie, na budowie.</span></span></span></span>
-    </a>
   </div>
 </section>
 
-<section class="sec sheets-sec" id="sheets" data-res="{n} płyt {b}" data-res1="1 płyta {b}" data-use="{u}% wykorzystane · {w}% odpadu" data-pcs="{p} elementów na {n} {bw}" data-err="Element jest większy niż płyta, sprawdź wymiary." data-empty="Dodaj co najmniej jeden element." data-board1="płycie" data-boards="płytach" data-lbl="Płyta {i}" data-rm="Usuń">
-  <div class="wrap sheets-in">
-    <div class="sh-intro">
-      <p class="kicker mono rv">Darmowe narzędzie</p>
-      <h2 class="h2 split">Ile płyt <em>potrzebujesz?</em></h2>
-      <p class="sub rv">Wpisz gotowe wymiary elementów. Ebanist używa tego samego optymalizatora cięcia co aplikacja i podpowiada, ile płyt kupić i ile zostanie.</p>
-      <form class="sh-form rv" id="shForm" autocomplete="off" onsubmit="return false">
-        <div class="sh-row sh-head mono" aria-hidden="true"><span>Długość mm</span><span>Szerokość mm</span><span>Szt.</span><span></span></div>
-        <div id="shRows"></div>
-        <button class="btn btn-line sh-add" type="button" id="shAdd">+ Dodaj element</button>
-        <label class="sh-board mono"><span>Format płyty</span>
-          <select id="shBoard"><option value="2800x2070">2800 × 2070</option><option value="2750x1830">2750 × 1830</option><option value="2440x1220">2440 × 1220</option></select></label>
-      </form>
-    </div>
-    <div class="sh-out rv" id="shOut" aria-live="polite">
-      <div class="sh-res" id="shRes"></div>
-      <div class="sh-svgs" id="shSvgs"></div>
-      <p class="sh-note">Wymiary gotowe, piła 4 mm, układ słojów pominięty. W aplikacji dostajesz też obrzeża, kompensację wymiaru cięcia, etykiety i pełny plan cięcia.</p>
-      <a class="btn btn-laser" href="/app/?lang=pl&utm_source=site&utm_medium=web&utm_campaign=site-pl" data-goatcounter-click="sheets-cta">Zrób to dla swojego prawdziwego projektu w Ebanist</a>
-    </div>
-  </div>
-</section>
+
 
 <section class="sec pricing" id="pricing">
   <div class="wrap">
@@ -1505,12 +1369,14 @@ c66 -3 133 -12 160 -22z"/>
       </article>
     </div>
     <p class="plans-note">Wszystkie trzy plany odblokowują dokładnie te same funkcje.</p>
+    <details class="cmp-d"><summary>Porównaj wersję darmową i Pro wiersz po wierszu</summary>
     <div class="cmp-wrap rv">
       <table class="cmp">
         <thead><tr><th>Co dostajesz</th><th>Darmowa</th><th>Pro</th></tr></thead>
         <tbody><tr><th scope="row">Projekty</th><td class="v">1</td><td class="v">Bez limitu</td></tr><tr><th scope="row">Każdy typ mebla, 3D z elementami i otworami</th><td class="y" aria-label="✓">✓</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Pomiar na budowie, plan pomieszczenia z kontrolą kolizji</th><td class="y" aria-label="✓">✓</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Lista formatek, plan cięcia i oferta, na ekranie</th><td class="y" aria-label="✓">✓</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Podgląd „W Twoim pokoju” i karta elementu, na ekranie</th><td class="y" aria-label="✓">✓</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">PDF i CSV listy formatek dla centrum cięcia</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Etykiety elementów (A4, 24 na arkusz, ze schematem obrzeża)</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Ilustrowana instrukcja montażu i rysunek techniczny 2D</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Lista zamówienia: płyty, obrzeża, okucia</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Pakiet dla centrum cięcia</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Oferta PDF dla klienta i tryb Klienta</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Eksport JPG i AR z „W Twoim pokoju”</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Animacja montażu, nagrana jako wideo</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Szablony wiercenia STL na drukarkę 3D</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr><tr><th scope="row">Logo Twojej firmy na dokumentach</th><td class="n" aria-label="—">—</td><td class="y" aria-label="✓">✓</td></tr></tbody>
       </table>
     </div>
+    </details>
     <p class="vat">Płatność obsługuje Stripe, zarejestrowany sprzedawca; VAT wliczony. Subskrypcje można anulować w dowolnej chwili, Founders płaci się jednorazowo; Twoje projekty pozostają Twoje.</p>
   </div>
 </section>
@@ -1553,6 +1419,7 @@ c66 -3 133 -12 160 -22z"/>
       </div>
     </div>
     <nav class="foot-nav" aria-label="Footer">
+      <a href="/pl/howto/">Jak to zrobić</a>
       <a href="/pl/help/">Pomoc</a>
       <a href="/pl/blog/">Blog</a>
       <a href="/termeni.html">Regulamin</a>
@@ -1571,9 +1438,8 @@ c66 -3 133 -12 160 -22z"/>
 <div class="xhair" id="xhair" aria-hidden="true"><i class="xh-h"></i><i class="xh-v"></i><span class="mono" id="xhairTxt"></span></div>
 
 <script src="/app/config/billing.js"></script>
-<script>window.EB={"lang":"pl","langs":["en","ro","it","fr","de","pl","es"],"home":{"en":"/","ro":"/ro/","it":"/it/","fr":"/fr/","de":"/de/","pl":"/pl/","es":"/es/"},"langNames":{"en":"English","ro":"română","it":"italiano","fr":"français","de":"Deutsch","pl":"Polski","es":"Español"},"suggest":{"en":{"text":"This page is also in {lang}.","go":"Switch"},"ro":{"text":"Pagina e disponibilă și în {lang}.","go":"Schimbă"},"it":{"text":"Questa pagina è disponibile anche in {lang}.","go":"Cambia"},"fr":{"text":"Cette page existe aussi en {lang}.","go":"Changer"},"de":{"text":"Diese Seite gibt es auch in dieser Sprache: {lang}.","go":"Wechseln"},"pl":{"text":"Ta strona jest dostępna także w języku: {lang}.","go":"Przełącz"},"es":{"text":"Esta página también está disponible en: {lang}.","go":"Cambiar"}},"yearly":"Rocznie — {y} · ponad trzy miesiące gratis","pieces":["BOK L","BOK P","PRZEGRODA","PÓŁKA","PÓŁKA","COKÓŁ","BOK SZUFLADY","BOK SZUFLADY","BOK SZUFLADY"],"app":"/app/?lang=pl&utm_source=site&utm_medium=web&utm_campaign=site-pl","ver":"5.220.0.s7"};</script>
-<script src="/site/js/main.js?v=5.220.0.s7" defer></script>
-<script src="/site/js/compare.js?v=5.220.0.s7" defer></script>
-<script src="/site/js/sheets.js?v=5.220.0.s7" defer></script>
+<script>window.EB={"lang":"pl","moved":{"feat":"/pl/features/","cut":"/pl/tools/cutting-optimizer/"},"langs":["en","ro","it","fr","de","pl","es"],"home":{"en":"/","ro":"/ro/","it":"/it/","fr":"/fr/","de":"/de/","pl":"/pl/","es":"/es/"},"langNames":{"en":"English","ro":"română","it":"italiano","fr":"français","de":"Deutsch","pl":"Polski","es":"Español"},"suggest":{"en":{"text":"This page is also in {lang}.","go":"Switch"},"ro":{"text":"Pagina e disponibilă și în {lang}.","go":"Schimbă"},"it":{"text":"Questa pagina è disponibile anche in {lang}.","go":"Cambia"},"fr":{"text":"Cette page existe aussi en {lang}.","go":"Changer"},"de":{"text":"Diese Seite gibt es auch in dieser Sprache: {lang}.","go":"Wechseln"},"pl":{"text":"Ta strona jest dostępna także w języku: {lang}.","go":"Przełącz"},"es":{"text":"Esta página también está disponible en: {lang}.","go":"Cambiar"}},"yearly":"Rocznie — {y} · ponad trzy miesiące gratis","pieces":["BOK L","BOK P","PRZEGRODA","PÓŁKA","PÓŁKA","COKÓŁ","BOK SZUFLADY","BOK SZUFLADY","BOK SZUFLADY"],"app":"/app/?lang=pl&utm_source=site&utm_medium=web&utm_campaign=site-pl","ver":"5.222.0.s7"};</script>
+<script src="/site/js/main.js?v=5.222.0.s7" defer></script>
+<script src="/site/js/compare.js?v=5.222.0.s7" defer></script>
 </body>
 </html>

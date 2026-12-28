@@ -1,0 +1,765 @@
+{
+ "items": [
+  {
+   "id": "btnCatalog",
+   "els": [
+    "btnCatalog"
+   ],
+   "t": {
+    "ro": {
+     "title": "Catalogul de feronerie și materiale",
+     "use": "Pui o dată articolele și prețurile cu care lucrezi. Aplicația le folosește în toate proiectele, la costuri și la listele de feronerie.",
+     "steps": [
+      "Apasă rotița **Setări** de sus, deschide **Aplicație și aspect** și apoi **Catalog feronerie & materiale**.",
+      "La fiecare categorie vezi articolul implicit. Îl folosesc corpurile la care nu ai ales altceva.",
+      "Apasă **Schimbă** ca să alegi alt articol. Codul și prețul le scrii direct în rând.",
+      "Dacă articolul tău nu e în listă, apasă **Adaugă articol** și scrie marca, numele, codul și prețul.",
+      "Mai jos, la **Materiale (€/m²)**, cauți un decor și îi pui prețul tău. Cu **Adaugă material** pui o placă proprie.",
+      "Apasă **Salvează**."
+     ],
+     "tip": "Placa adăugată se numește la început «Material nou» și stă prima în listă: scrie-i numele, grosimea și prețul. Verifică codurile cu furnizorul înainte de comandă."
+    },
+    "en": {
+     "title": "The hardware and materials catalog",
+     "use": "You enter the articles and prices you work with once. The app uses them in every project, for costs and hardware lists.",
+     "steps": [
+      "Tap the **Settings** gear at the top, open **App & appearance**, then **Hardware & materials catalog**.",
+      "Each category shows its default article. It is used by the units where you have not chosen anything else.",
+      "Tap **Change** to pick another article. Type the article number and price straight into the row.",
+      "If your article is not listed, tap **Add article** and enter the brand, name, number and price.",
+      "Further down, under **Materials (€/m²)**, search for a décor and enter your own price. **Add material** creates a board of your own.",
+      "Tap **Save**."
+     ],
+     "tip": "A board you add is first called “New material” and sits first in the list: enter its name, thickness and price. Check article numbers with your supplier before ordering."
+    },
+    "it": {
+     "title": "Il catalogo di ferramenta e materiali",
+     "use": "Inserisci una volta sola gli articoli e i prezzi con cui lavori. L’app li usa in tutti i progetti, per i costi e per le liste di ferramenta.",
+     "steps": [
+      "Tocca l’ingranaggio **Impostazioni** in alto, apri **App e aspetto** e poi **Catalogo ferramenta & materiali**.",
+      "In ogni categoria vedi l’articolo predefinito. Lo usano i mobili per cui non hai scelto altro.",
+      "Tocca **Cambia** per scegliere un altro articolo. Codice e prezzo si scrivono direttamente nella riga.",
+      "Se il tuo articolo non c’è, tocca **Aggiungi articolo** e scrivi marca, nome, codice e prezzo.",
+      "Più in basso, in **Materiali (€/m²)**, cerca un decoro e inserisci il tuo prezzo. Con **Aggiungi materiale** crei un pannello tuo.",
+      "Tocca **Salva**."
+     ],
+     "tip": "Il pannello aggiunto all’inizio si chiama «Nuovo materiale» e è il primo della lista: scrivi nome, spessore e prezzo. Controlla i codici con il fornitore prima di ordinare."
+    },
+    "fr": {
+     "title": "Le catalogue de quincaillerie et de matériaux",
+     "use": "Vous saisissez une seule fois les articles et les prix avec lesquels vous travaillez. L’application les utilise dans tous les projets, pour les coûts et les listes de quincaillerie.",
+     "steps": [
+      "Touchez la roue **Réglages** en haut, ouvrez **App et affichage**, puis **Catalogue quincaillerie & matériaux**.",
+      "Chaque catégorie affiche son article par défaut. Il sert aux meubles pour lesquels vous n’avez rien choisi d’autre.",
+      "Touchez **Changer** pour prendre un autre article. La référence et le prix s’écrivent directement dans la ligne.",
+      "Si votre article n’y est pas, touchez **Ajouter un article** et saisissez la marque, le nom, la référence et le prix.",
+      "Plus bas, dans **Matériaux (€/m²)**, cherchez un décor et saisissez votre prix. **Ajouter un matériau** crée votre propre panneau.",
+      "Touchez **Enregistrer**."
+     ],
+     "tip": "Le panneau ajouté s’appelle d’abord « Nouveau matériau » et se trouve en tête de liste : saisissez son nom, son épaisseur et son prix. Vérifiez les références avec votre fournisseur avant de commander."
+    },
+    "de": {
+     "title": "Der Beschlag- und Materialkatalog",
+     "use": "Sie tragen die Artikel und Preise, mit denen Sie arbeiten, einmal ein. Die App nutzt sie in allen Projekten, für Kosten und Beschlaglisten.",
+     "steps": [
+      "Tippen Sie oben auf das Zahnrad **Einstellungen**, öffnen Sie **App und Darstellung** und dann **Beschlag- & Materialkatalog**.",
+      "Jede Kategorie zeigt ihren Standardartikel. Er gilt für Möbel, bei denen Sie nichts anderes gewählt haben.",
+      "Tippen Sie auf **Ändern**, um einen anderen Artikel zu wählen. Artikelnummer und Preis schreiben Sie direkt in die Zeile.",
+      "Fehlt Ihr Artikel, tippen Sie auf **Artikel hinzufügen** und tragen Sie Marke, Name, Nummer und Preis ein.",
+      "Weiter unten, bei **Materialien (€/m²)**, suchen Sie ein Dekor und tragen Ihren Preis ein. Mit **Material hinzufügen** legen Sie eine eigene Platte an.",
+      "Tippen Sie auf **Speichern**."
+     ],
+     "tip": "Eine neue Platte heißt zuerst „Neues Material“ und steht als Erstes in der Liste: Tragen Sie Name, Stärke und Preis ein. Prüfen Sie die Artikelnummern vor der Bestellung bei Ihrem Lieferanten."
+    },
+    "pl": {
+     "title": "Katalog okuć i materiałów",
+     "use": "Raz wpisujesz artykuły i ceny, z którymi pracujesz. Aplikacja używa ich we wszystkich projektach, w kosztach i na listach okuć.",
+     "steps": [
+      "Dotknij koła zębatego **Ustawienia** u góry, otwórz **Aplikacja i wygląd**, a potem **Katalog okuć i materiałów**.",
+      "Przy każdej kategorii widzisz artykuł domyślny. Używają go meble, dla których nie wybrano niczego innego.",
+      "Dotknij **Zmień**, aby wybrać inny artykuł. Numer i cenę wpisujesz bezpośrednio w wierszu.",
+      "Jeśli brakuje Twojego artykułu, dotknij **Dodaj artykuł** i wpisz markę, nazwę, numer i cenę.",
+      "Niżej, w części **Materiały (€/m²)**, wyszukaj dekor i wpisz swoją cenę. **Dodaj materiał** tworzy Twoją własną płytę.",
+      "Dotknij **Zapisz**."
+     ],
+     "tip": "Dodana płyta nazywa się na początku „Nowy materiał” i jest pierwsza na liście: wpisz jej nazwę, grubość i cenę. Przed zamówieniem sprawdź numery artykułów u dostawcy."
+    },
+    "es": {
+     "title": "El catálogo de herrajes y materiales",
+     "use": "Introduces una sola vez los artículos y precios con los que trabajas. La app los usa en todos los proyectos, en los costes y en las listas de herrajes.",
+     "steps": [
+      "Toca la rueda **Ajustes** de arriba, abre **App y aspecto** y después **Catálogo de herrajes y materiales**.",
+      "Cada categoría muestra su artículo predeterminado. Lo usan los muebles en los que no has elegido otra cosa.",
+      "Toca **Cambiar** para elegir otro artículo. El código y el precio se escriben directamente en la fila.",
+      "Si tu artículo no está, toca **Añadir artículo** y escribe la marca, el nombre, el código y el precio.",
+      "Más abajo, en **Materiales (€/m²)**, busca un decorado y pon tu precio. Con **Añadir material** creas un tablero propio.",
+      "Toca **Guardar**."
+     ],
+     "tip": "El tablero añadido se llama al principio «Material nuevo» y está el primero de la lista: escribe su nombre, grosor y precio. Comprueba los códigos con tu proveedor antes de pedir."
+    }
+   }
+  },
+  {
+   "id": "btnDrawCalc",
+   "els": [
+    "btnDrawCalc"
+   ],
+   "t": {
+    "ro": {
+     "title": "Calculează numai piesele sertarelor",
+     "use": "Când corpurile sunt gata și îți trebuie doar sertarele. Primești fundul, spatele și, la sertarele din lemn, lateralele, cu cotele de debitare.",
+     "steps": [
+      "În ecranul **Proiecte**, apasă **Calculator de sertare**.",
+      "Scrie **Lățime corp (mm)** și **Adâncime (mm)**.",
+      "Alege **Sistem**, apoi **Nr. sertare** și **Înălțime**. Cu **+ Grup de înălțime** pui sertare de altă înălțime în același corp.",
+      "Pentru alt corp, apasă **+ Adaugă corp**. Bifează **Include și fronturile** dacă le tai tot tu.",
+      "Mai jos citești lista de piese, câte plăci îți trebuie și cum se așază pe placă.",
+      "Apasă **Adaugă piesele în proiect** ca să le pui în lista proiectului deschis."
+     ],
+     "tip": "Calculul și lista se văd gratuit. **Descarcă CSV** și **Plan de tăiere** sunt în Pro. Verifică pe un sertar de probă înainte de a tăia seria."
+    },
+    "en": {
+     "title": "Calculate just the drawer parts",
+     "use": "For when the cabinets are done and you only need the drawers. You get the bottom, the back and, for wooden drawers, the sides, with cutting sizes.",
+     "steps": [
+      "On the **Projects** screen, tap **Drawer calculator**.",
+      "Enter **Cabinet width (mm)** and **Depth (mm)**.",
+      "Choose the **System**, then **No. of drawers** and **Height**. **+ Height group** adds drawers of another height in the same cabinet.",
+      "For another cabinet, tap **+ Add cabinet**. Tick **Include the fronts too** if you cut those as well.",
+      "Below you can read the parts list, how many sheets you need and how the parts fit on the sheet.",
+      "Tap **Add the parts to the project** to put them in the list of the open project."
+     ],
+     "tip": "The calculation and the list are free to view. **Download CSV** and **Cutting plan** are in Pro. Check with one test drawer before you cut the whole batch."
+    },
+    "it": {
+     "title": "Calcola solo i pezzi dei cassetti",
+     "use": "Quando i corpi sono già fatti e ti servono solo i cassetti. Ottieni fondo, retro e, per i cassetti in legno, i fianchi, con le misure di taglio.",
+     "steps": [
+      "Nella schermata **Progetti**, tocca **Calcolatore cassetti**.",
+      "Scrivi **Larghezza corpo (mm)** e **Profondità (mm)**.",
+      "Scegli il **Sistema**, poi **N. cassetti** e **Altezza**. Con **+ Gruppo di altezza** metti cassetti di un’altra altezza nello stesso corpo.",
+      "Per un altro corpo, tocca **+ Aggiungi corpo**. Spunta **Includi anche i frontali** se tagli anche quelli.",
+      "Più in basso leggi la lista dei pezzi, quanti pannelli servono e come si dispongono sul pannello.",
+      "Tocca **Aggiungi i pezzi al progetto** per metterli nella distinta del progetto aperto."
+     ],
+     "tip": "Il calcolo e la lista si vedono gratis. **Scarica CSV** e **Piano di taglio** sono in Pro. Controlla con un cassetto di prova prima di tagliare la serie."
+    },
+    "fr": {
+     "title": "Calculer seulement les pièces des tiroirs",
+     "use": "Quand les caissons sont faits et qu’il ne vous manque que les tiroirs. Vous obtenez le fond, le dos et, pour les tiroirs en bois, les côtés, avec les cotes de débit.",
+     "steps": [
+      "Dans l’écran **Projets**, touchez **Calculateur de tiroirs**.",
+      "Saisissez **Largeur du caisson (mm)** et **Profondeur (mm)**.",
+      "Choisissez le **Système**, puis **Nb de tiroirs** et **Hauteur**. **+ Groupe de hauteur** ajoute des tiroirs d’une autre hauteur dans le même caisson.",
+      "Pour un autre caisson, touchez **+ Ajouter un caisson**. Cochez **Inclure aussi les façades** si vous les débitez aussi.",
+      "Plus bas, vous lisez la liste des pièces, le nombre de panneaux et leur disposition sur le panneau.",
+      "Touchez **Ajouter les pièces au projet** pour les mettre dans la liste du projet ouvert."
+     ],
+     "tip": "Le calcul et la liste se consultent gratuitement. **Télécharger le CSV** et **Plan de coupe** sont dans Pro. Vérifiez sur un tiroir d’essai avant de débiter la série."
+    },
+    "de": {
+     "title": "Nur die Schubladenteile berechnen",
+     "use": "Wenn die Korpusse fertig sind und nur noch die Schubladen fehlen. Sie erhalten Boden, Rückwand und bei Holzschubladen die Seiten, mit Zuschnittmaßen.",
+     "steps": [
+      "Tippen Sie auf der Seite **Projekte** auf **Schubladenrechner**.",
+      "Geben Sie **Korpusbreite (mm)** und **Tiefe (mm)** ein.",
+      "Wählen Sie das **System**, dann **Anz. Schubladen** und **Höhe**. Mit **+ Höhengruppe** kommen Schubladen anderer Höhe in denselben Korpus.",
+      "Für einen weiteren Korpus tippen Sie auf **+ Korpus hinzufügen**. Setzen Sie den Haken bei **Fronten mit einbeziehen**, wenn Sie auch diese zuschneiden.",
+      "Darunter stehen die Teileliste, die Zahl der Platten und die Aufteilung auf der Platte.",
+      "Tippen Sie auf **Teile ins Projekt übernehmen**, um sie in die Liste des offenen Projekts zu setzen."
+     ],
+     "tip": "Berechnung und Liste sehen Sie kostenlos. **CSV laden** und **Schnittplan** gehören zu Pro. Prüfen Sie die Maße an einer Probeschublade, bevor Sie die Serie zuschneiden."
+    },
+    "pl": {
+     "title": "Oblicz tylko części szuflad",
+     "use": "Gdy korpusy są gotowe i potrzebujesz samych szuflad. Dostajesz dno, tył, a przy szufladach drewnianych także boki, z wymiarami do cięcia.",
+     "steps": [
+      "Na ekranie **Projekty** dotknij **Kalkulator szuflad**.",
+      "Wpisz **Szerokość korpusu (mm)** i **Głębokość (mm)**.",
+      "Wybierz **System**, potem **Liczba szuflad** i **Wysokość**. **+ Grupa wysokości** dodaje szuflady o innej wysokości w tym samym korpusie.",
+      "Aby dodać kolejny korpus, dotknij **+ Dodaj korpus**. Zaznacz **Dolicz też fronty**, jeśli również je tniesz.",
+      "Niżej odczytasz listę części, liczbę płyt i rozkład na płycie.",
+      "Dotknij **Dodaj części do projektu**, aby trafiły na listę otwartego projektu."
+     ],
+     "tip": "Obliczenie i listę zobaczysz bezpłatnie. **Pobierz CSV** i **Plan cięcia** są w Pro. Sprawdź wymiary na jednej próbnej szufladzie, zanim potniesz całą serię."
+    },
+    "es": {
+     "title": "Calcula solo las piezas de los cajones",
+     "use": "Para cuando los muebles ya están hechos y solo te faltan los cajones. Obtienes el fondo, la trasera y, en los cajones de madera, los laterales, con medidas de corte.",
+     "steps": [
+      "En la pantalla **Proyectos**, toca **Calculadora de cajones**.",
+      "Escribe **Ancho del mueble (mm)** y **Fondo (mm)**.",
+      "Elige el **Sistema**, después **N.º de cajones** y **Altura**. Con **+ Grupo de altura** pones cajones de otra altura en el mismo mueble.",
+      "Para otro mueble, toca **+ Añadir mueble**. Marca **Incluir también los frentes** si también los cortas tú.",
+      "Más abajo lees la lista de piezas, cuántos tableros necesitas y cómo se reparten en el tablero.",
+      "Toca **Añadir las piezas al proyecto** para ponerlas en la lista del proyecto abierto."
+     ],
+     "tip": "El cálculo y la lista se ven gratis. **Descargar CSV** y **Plan de corte** están en Pro. Comprueba las medidas con un cajón de prueba antes de cortar la serie."
+    }
+   }
+  },
+  {
+   "id": "btnHw3d",
+   "els": [
+    "btnHw3d"
+   ],
+   "t": {
+    "ro": {
+     "title": "Vezi feroneria în 3D",
+     "use": "Vrei să știi unde vin balamalele, glisierele și îmbinările unui corp. Panourile devin transparente și rămâne la vedere feroneria.",
+     "steps": [
+      "Deschide **Proiectează** și atinge numele corpului sub vederea 3D.",
+      "În bara de deasupra desenului, apasă pictograma **Feronerie**.",
+      "În panoul **Piese** apare lista: fiecare tip, articolul și câte bucăți sunt.",
+      "Atinge un rând. Vederea se apropie de prima bucată; atinge din nou ca să treci la următoarea.",
+      "Apasă iar **Feronerie** ca să revii la corpul normal."
+     ],
+     "tip": "Desenul te ajută să verifici poziția. Cotele de găurire vin din cataloage: măsoară pe o piesă de probă înainte de a găuri."
+    },
+    "en": {
+     "title": "See the hardware in 3D",
+     "use": "For when you want to know where a unit’s hinges, runners and joints go. The panels turn transparent and the hardware stays visible.",
+     "steps": [
+      "Open **Design** and tap the unit’s name below the 3D view.",
+      "In the bar above the drawing, tap the **Hardware** icon.",
+      "The **Parts** panel shows the list: each type, the article and how many there are.",
+      "Tap a row. The view moves in on the first one; tap again for the next.",
+      "Tap **Hardware** again to go back to the normal view."
+     ],
+     "tip": "The drawing helps you check positions. Drilling sizes come from catalogs: measure on a test piece before you drill."
+    },
+    "it": {
+     "title": "Guarda la ferramenta in 3D",
+     "use": "Per sapere dove vanno cerniere, guide e giunzioni di un mobile. I pannelli diventano trasparenti e resta visibile la ferramenta.",
+     "steps": [
+      "Apri **Progetta** e tocca il nome del mobile sotto la vista 3D.",
+      "Nella barra sopra il disegno, tocca l’icona **Ferramenta**.",
+      "Nel riquadro **Pezzi** compare la lista: ogni tipo, l’articolo e quanti sono.",
+      "Tocca una riga. La vista si avvicina al primo; tocca di nuovo per passare al successivo.",
+      "Tocca ancora **Ferramenta** per tornare alla vista normale."
+     ],
+     "tip": "Il disegno ti aiuta a controllare le posizioni. Le quote di foratura vengono dai cataloghi: misura su un pezzo di prova prima di forare."
+    },
+    "fr": {
+     "title": "Voir la quincaillerie en 3D",
+     "use": "Pour savoir où se placent les charnières, les coulisses et les assemblages d’un meuble. Les panneaux deviennent transparents et la quincaillerie reste visible.",
+     "steps": [
+      "Ouvrez **Concevoir** et touchez le nom du meuble sous la vue 3D.",
+      "Dans la barre au-dessus du dessin, touchez l’icône **Quincaillerie**.",
+      "Le volet **Pièces** affiche la liste : chaque type, l’article et la quantité.",
+      "Touchez une ligne. La vue s’approche du premier élément ; touchez encore pour passer au suivant.",
+      "Touchez de nouveau **Quincaillerie** pour revenir à la vue normale."
+     ],
+     "tip": "Le dessin vous aide à vérifier les positions. Les cotes de perçage viennent des catalogues : mesurez sur une pièce d’essai avant de percer."
+    },
+    "de": {
+     "title": "Beschläge in 3D ansehen",
+     "use": "Damit Sie wissen, wo Scharniere, Auszüge und Verbinder eines Möbels sitzen. Die Platten werden durchsichtig, die Beschläge bleiben sichtbar.",
+     "steps": [
+      "Öffnen Sie **Entwerfen** und tippen Sie unter der 3D-Ansicht auf den Namen des Möbels.",
+      "Tippen Sie in der Leiste über der Zeichnung auf das Symbol **Beschläge**.",
+      "Im Bereich **Teile** steht die Liste: jede Art, der Artikel und die Stückzahl.",
+      "Tippen Sie auf eine Zeile. Die Ansicht fährt an das erste Stück heran; nochmals tippen führt zum nächsten.",
+      "Tippen Sie wieder auf **Beschläge**, um zur normalen Ansicht zurückzukehren."
+     ],
+     "tip": "Die Zeichnung hilft beim Prüfen der Lage. Die Bohrmaße stammen aus Katalogen: Messen Sie an einem Probestück nach, bevor Sie bohren."
+    },
+    "pl": {
+     "title": "Zobacz okucia w 3D",
+     "use": "Gdy chcesz wiedzieć, gdzie są zawiasy, prowadnice i złącza mebla. Płyty stają się przezroczyste, a okucia pozostają widoczne.",
+     "steps": [
+      "Otwórz **Projektuj** i dotknij nazwy mebla pod widokiem 3D.",
+      "Na pasku nad rysunkiem dotknij ikony **Okucia**.",
+      "W panelu **Elementy** pojawia się lista: każdy rodzaj, artykuł i liczba sztuk.",
+      "Dotknij wiersza. Widok zbliża się do pierwszej sztuki; dotknij ponownie, aby przejść do następnej.",
+      "Dotknij jeszcze raz **Okucia**, aby wrócić do zwykłego widoku."
+     ],
+     "tip": "Rysunek pomaga sprawdzić położenie. Wymiary wierceń pochodzą z katalogów: przed wierceniem zmierz na elemencie próbnym."
+    },
+    "es": {
+     "title": "Ver los herrajes en 3D",
+     "use": "Para saber dónde van las bisagras, las guías y las uniones de un mueble. Los tableros se vuelven transparentes y los herrajes quedan a la vista.",
+     "steps": [
+      "Abre **Diseñar** y toca el nombre del mueble debajo de la vista 3D.",
+      "En la barra de encima del dibujo, toca el icono **Herrajes**.",
+      "En el panel **Piezas** aparece la lista: cada tipo, el artículo y cuántos hay.",
+      "Toca una fila. La vista se acerca al primero; toca otra vez para pasar al siguiente.",
+      "Toca de nuevo **Herrajes** para volver a la vista normal."
+     ],
+     "tip": "El dibujo te ayuda a comprobar las posiciones. Las cotas de taladrado vienen de catálogos: mide en una pieza de prueba antes de taladrar."
+    }
+   }
+  },
+  {
+   "id": "btnHoles3d",
+   "els": [
+    "btnHoles3d"
+   ],
+   "t": {
+    "ro": {
+     "title": "Vezi găurile fiecărei piese",
+     "use": "Înainte de a găuri, vezi ce găuri are fiecare piesă și pe ce față sunt.",
+     "steps": [
+      "Deschide **Proiectează** și atinge numele corpului sub vederea 3D.",
+      "În bara de deasupra desenului, apasă pictograma **Găuri**. Găurile apar pe piese.",
+      "Deschide panoul **Piese**. Numărul din dreapta fiecărui rând arată câte găuri are piesa.",
+      "Atinge o piesă din listă, apoi **Fișa piesei**.",
+      "Citește desenul: culoarea arată diametrul, iar tabelul dă poziția și adâncimea fiecărei găuri. **Fața 5** și **Fața 6** sunt cele două fețe mari."
+     ],
+     "tip": "Fișa se vede gratuit; tipărirea și exportul ei sunt în Pro. Cotele vin din cataloage: probează pe un rest de placă înainte de a găuri piesa bună."
+    },
+    "en": {
+     "title": "See the holes in each part",
+     "use": "Before you drill, see which holes each part has and which face they are on.",
+     "steps": [
+      "Open **Design** and tap the unit’s name below the 3D view.",
+      "In the bar above the drawing, tap the **Holes** icon. The holes appear on the parts.",
+      "Open the **Parts** panel. The number at the right of each row is how many holes the part has.",
+      "Tap a part in the list, then **Part sheet**.",
+      "Read the drawing: the colour shows the diameter, and the table gives each hole’s position and depth. **Face 5** and **Face 6** are the two large faces."
+     ],
+     "tip": "The sheet is free to view; printing and exporting it are in Pro. Sizes come from catalogs: try them on an offcut before you drill the real part."
+    },
+    "it": {
+     "title": "Guarda i fori di ogni pezzo",
+     "use": "Prima di forare, vedi quali fori ha ogni pezzo e su quale faccia si trovano.",
+     "steps": [
+      "Apri **Progetta** e tocca il nome del mobile sotto la vista 3D.",
+      "Nella barra sopra il disegno, tocca l’icona **Fori**. I fori compaiono sui pezzi.",
+      "Apri il riquadro **Pezzi**. Il numero a destra di ogni riga indica quanti fori ha il pezzo.",
+      "Tocca un pezzo della lista, poi **Scheda pezzo**.",
+      "Leggi il disegno: il colore indica il diametro e la tabella dà posizione e profondità di ogni foro. **Faccia 5** e **Faccia 6** sono le due facce grandi."
+     ],
+     "tip": "La scheda si vede gratis; stamparla ed esportarla è in Pro. Le quote vengono dai cataloghi: provale su uno scarto prima di forare il pezzo buono."
+    },
+    "fr": {
+     "title": "Voir les perçages de chaque pièce",
+     "use": "Avant de percer, voyez quels perçages porte chaque pièce et sur quelle face ils se trouvent.",
+     "steps": [
+      "Ouvrez **Concevoir** et touchez le nom du meuble sous la vue 3D.",
+      "Dans la barre au-dessus du dessin, touchez l’icône **Perçages**. Les perçages apparaissent sur les pièces.",
+      "Ouvrez le volet **Pièces**. Le nombre à droite de chaque ligne indique combien de perçages porte la pièce.",
+      "Touchez une pièce de la liste, puis **Fiche pièce**.",
+      "Lisez le dessin : la couleur indique le diamètre, et le tableau donne la position et la profondeur de chaque perçage. **Face 5** et **Face 6** sont les deux grandes faces."
+     ],
+     "tip": "La fiche se consulte gratuitement ; l’impression et l’export sont dans Pro. Les cotes viennent des catalogues : essayez-les sur une chute avant de percer la bonne pièce."
+    },
+    "de": {
+     "title": "Die Bohrungen jedes Teils ansehen",
+     "use": "Sehen Sie vor dem Bohren, welche Bohrungen jedes Teil hat und auf welcher Fläche sie liegen.",
+     "steps": [
+      "Öffnen Sie **Entwerfen** und tippen Sie unter der 3D-Ansicht auf den Namen des Möbels.",
+      "Tippen Sie in der Leiste über der Zeichnung auf das Symbol **Bohrungen**. Die Bohrungen erscheinen auf den Teilen.",
+      "Öffnen Sie den Bereich **Teile**. Die Zahl rechts in jeder Zeile zeigt, wie viele Bohrungen das Teil hat.",
+      "Tippen Sie auf ein Teil in der Liste und dann auf **Teileblatt**.",
+      "Lesen Sie die Zeichnung: Die Farbe zeigt den Durchmesser, die Tabelle nennt Lage und Tiefe jeder Bohrung. **Fläche 5** und **Fläche 6** sind die beiden großen Flächen."
+     ],
+     "tip": "Das Teileblatt sehen Sie kostenlos; Drucken und Exportieren gehören zu Pro. Die Maße stammen aus Katalogen: Probieren Sie sie an einem Reststück aus, bevor Sie das richtige Teil bohren."
+    },
+    "pl": {
+     "title": "Zobacz otwory w każdym elemencie",
+     "use": "Przed wierceniem sprawdź, jakie otwory ma każdy element i po której stronie się znajdują.",
+     "steps": [
+      "Otwórz **Projektuj** i dotknij nazwy mebla pod widokiem 3D.",
+      "Na pasku nad rysunkiem dotknij ikony **Otwory**. Otwory pojawią się na elementach.",
+      "Otwórz panel **Elementy**. Liczba po prawej stronie wiersza mówi, ile otworów ma element.",
+      "Dotknij elementu na liście, a potem **Karta elementu**.",
+      "Odczytaj rysunek: kolor oznacza średnicę, a tabela podaje położenie i głębokość każdego otworu. **Strona 5** i **Strona 6** to dwie duże strony."
+     ],
+     "tip": "Kartę zobaczysz bezpłatnie; drukowanie i eksport są w Pro. Wymiary pochodzą z katalogów: wypróbuj je na ścinku, zanim nawiercisz właściwy element."
+    },
+    "es": {
+     "title": "Ver los taladros de cada pieza",
+     "use": "Antes de taladrar, mira qué taladros lleva cada pieza y en qué cara están.",
+     "steps": [
+      "Abre **Diseñar** y toca el nombre del mueble debajo de la vista 3D.",
+      "En la barra de encima del dibujo, toca el icono **Taladros**. Los taladros aparecen en las piezas.",
+      "Abre el panel **Piezas**. El número a la derecha de cada fila indica cuántos taladros tiene la pieza.",
+      "Toca una pieza de la lista y después **Ficha de pieza**.",
+      "Lee el dibujo: el color indica el diámetro y la tabla da la posición y la profundidad de cada taladro. **Cara 5** y **Cara 6** son las dos caras grandes."
+     ],
+     "tip": "La ficha se ve gratis; imprimirla y exportarla está en Pro. Las cotas vienen de catálogos: pruébalas en un retal antes de taladrar la pieza buena."
+    }
+   }
+  },
+  {
+   "id": "btnMatSwap",
+   "els": [
+    "btnMatSwap"
+   ],
+   "t": {
+    "ro": {
+     "title": "Schimbă un material în tot proiectul",
+     "use": "Clientul vrea alt decor. Schimbi o singură dată, în toate corpurile, și vezi înainte ce se modifică la cost și la piese.",
+     "steps": [
+      "Deschide **Piese** și apasă **Schimbă materialul**.",
+      "La **Materialul de acum** e deja pus cel mai folosit. Schimbă-l dacă vrei altul.",
+      "Apasă **Materialul nou** și alege decorul.",
+      "Alege unde: **Peste tot**, **Fronturi și soclu** sau **Restul corpului**.",
+      "Compară **Cost acum** cu **Cost după** și citește **Ce se schimbă**. Scoate bifa de la corpurile pe care le lași ca acum.",
+      "Apasă butonul de jos ca să confirmi. Până atunci nu se scrie nimic."
+     ],
+     "tip": "La altă grosime se schimbă și cotele, iar butonul devine **Salvează o copie și schimbă**. Corpurile cu piese bifate ca tăiate sunt lăsate deoparte până le bifezi tu."
+    },
+    "en": {
+     "title": "Change a material across the whole project",
+     "use": "The client wants another décor. You change it once, in every unit, and see beforehand what happens to the cost and the parts.",
+     "steps": [
+      "Open **Parts** and tap **Change material**.",
+      "**Current material** already shows the one used most. Change it if you mean another.",
+      "Tap **New material** and pick the décor.",
+      "Choose where: **Everywhere**, **Fronts and plinth** or **Rest of the unit**.",
+      "Compare **Cost now** with **Cost after** and read **What changes**. Untick the units you want to leave as they are.",
+      "Tap the button at the bottom to confirm. Nothing is written until then."
+     ],
+     "tip": "With a different thickness the sizes change too, and the button becomes **Save a backup and change**. Units with parts ticked as cut are left out until you tick them yourself."
+    },
+    "it": {
+     "title": "Cambia un materiale in tutto il progetto",
+     "use": "Il cliente vuole un altro decoro. Lo cambi una volta sola, in tutti i mobili, e vedi prima cosa succede ai costi e ai pezzi.",
+     "steps": [
+      "Apri **Pezzi** e tocca **Cambia materiale**.",
+      "In **Materiale attuale** c’è già quello più usato. Cambialo se ne vuoi un altro.",
+      "Tocca **Materiale nuovo** e scegli il decoro.",
+      "Scegli dove: **Ovunque**, **Frontali e zoccolo** o **Resto del mobile**.",
+      "Confronta **Costo ora** con **Costo dopo** e leggi **Cosa cambia**. Togli la spunta ai mobili che vuoi lasciare come sono.",
+      "Tocca il pulsante in basso per confermare. Fino ad allora non viene scritto nulla."
+     ],
+     "tip": "Con uno spessore diverso cambiano anche le misure e il pulsante diventa **Salva una copia e cambia**. I mobili con pezzi segnati come tagliati restano esclusi finché non li spunti tu."
+    },
+    "fr": {
+     "title": "Changer un matériau dans tout le projet",
+     "use": "Le client veut un autre décor. Vous le changez une seule fois, dans tous les meubles, et vous voyez d’abord l’effet sur le coût et les pièces.",
+     "steps": [
+      "Ouvrez **Pièces** et touchez **Changer le matériau**.",
+      "**Matériau actuel** affiche déjà le plus utilisé. Changez-le si vous en visez un autre.",
+      "Touchez **Nouveau matériau** et choisissez le décor.",
+      "Choisissez où : **Partout**, **Façades et plinthe** ou **Reste du meuble**.",
+      "Comparez **Coût actuel** et **Coût après**, puis lisez **Ce qui change**. Décochez les meubles à laisser tels quels.",
+      "Touchez le bouton du bas pour confirmer. Rien n’est écrit avant."
+     ],
+     "tip": "Avec une autre épaisseur, les cotes changent aussi et le bouton devient **Sauvegarder et changer**. Les meubles dont des pièces sont cochées comme débitées restent exclus tant que vous ne les cochez pas."
+    },
+    "de": {
+     "title": "Ein Material im ganzen Projekt ändern",
+     "use": "Der Kunde möchte ein anderes Dekor. Sie ändern es einmal für alle Möbel und sehen vorher, was sich bei Kosten und Teilen tut.",
+     "steps": [
+      "Öffnen Sie **Teile** und tippen Sie auf **Material ändern**.",
+      "Bei **Jetziges Material** steht schon das am meisten verwendete. Ändern Sie es, wenn Sie ein anderes meinen.",
+      "Tippen Sie auf **Neues Material** und wählen Sie das Dekor.",
+      "Wählen Sie, wo: **Überall**, **Fronten und Sockel** oder **Rest des Möbels**.",
+      "Vergleichen Sie **Kosten jetzt** mit **Kosten danach** und lesen Sie **Was sich ändert**. Entfernen Sie den Haken bei Möbeln, die bleiben sollen.",
+      "Tippen Sie zum Bestätigen auf die Schaltfläche unten. Vorher wird nichts geschrieben."
+     ],
+     "tip": "Bei anderer Dicke ändern sich auch die Maße, und die Schaltfläche heißt dann **Sichern und ändern**. Möbel mit bereits als zugeschnitten markierten Teilen bleiben außen vor, bis Sie sie selbst anhaken."
+    },
+    "pl": {
+     "title": "Zmień materiał w całym projekcie",
+     "use": "Klient chce inny dekor. Zmieniasz go raz, we wszystkich meblach, i wcześniej widzisz, co stanie się z kosztem i elementami.",
+     "steps": [
+      "Otwórz **Części** i dotknij **Zmień materiał**.",
+      "W polu **Obecny materiał** jest już ten najczęściej używany. Zmień go, jeśli chodzi o inny.",
+      "Dotknij **Nowy materiał** i wybierz dekor.",
+      "Wybierz gdzie: **Wszędzie**, **Fronty i cokół** albo **Reszta mebla**.",
+      "Porównaj **Koszt teraz** i **Koszt po zmianie**, a potem przeczytaj **Co się zmienia**. Odznacz meble, które mają zostać bez zmian.",
+      "Dotknij przycisku na dole, aby potwierdzić. Wcześniej nic nie jest zapisywane."
+     ],
+     "tip": "Przy innej grubości zmieniają się też wymiary, a przycisk nazywa się wtedy **Zapisz kopię i zmień**. Meble z elementami oznaczonymi jako pocięte są pomijane, dopóki ich nie zaznaczysz."
+    },
+    "es": {
+     "title": "Cambiar un material en todo el proyecto",
+     "use": "El cliente quiere otro decorado. Lo cambias una sola vez, en todos los muebles, y ves antes qué pasa con el coste y las piezas.",
+     "steps": [
+      "Abre **Piezas** y toca **Cambiar material**.",
+      "En **Material actual** ya está el más usado. Cámbialo si quieres otro.",
+      "Toca **Material nuevo** y elige el decorado.",
+      "Elige dónde: **En todas partes**, **Frentes y zócalo** o **Resto del mueble**.",
+      "Compara **Coste ahora** con **Coste después** y lee **Qué cambia**. Quita la marca a los muebles que quieras dejar como están.",
+      "Toca el botón de abajo para confirmar. Hasta entonces no se escribe nada."
+     ],
+     "tip": "Con otro grosor cambian también las medidas y el botón pasa a ser **Guardar copia y cambiar**. Los muebles con piezas marcadas como cortadas quedan fuera hasta que los marques tú."
+    }
+   }
+  },
+  {
+   "id": "btnOrderSend",
+   "els": [
+    "btnOrderSend"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Trimite lista de feronerie furnizorului",
+     "use": "Ceri ofertă sau comanzi fără să copiezi codurile de mână. Lista din proiect pleacă pe e-mail sau WhatsApp, grupată pe mărci.",
+     "steps": [
+      "Deschide **Documente** și grupul **Debitare și furnizor**.",
+      "Apasă **Trimite lista de feronerie**.",
+      "Telefonul deschide fereastra de partajare. Alege e-mailul, WhatsApp sau altă aplicație.",
+      "Verifică mesajul, scrie-i furnizorului ce ai nevoie și trimite-l."
+     ],
+     "tip": "Lista are cod, denumire și cantitate, fără prețuri. Unde nu e posibilă partajarea, de obicei pe calculator, textul se copiază și îl lipești în mesaj. Confirmă codurile în catalogul de acum al furnizorului."
+    },
+    "en": {
+     "title": "Send the hardware list to your supplier",
+     "use": "Ask for a quote or order without copying the numbers by hand. The project’s list goes out by e-mail or WhatsApp, grouped by brand.",
+     "steps": [
+      "Open **Documents** and the **Cutting and supplier** group.",
+      "Tap **Send hardware list**.",
+      "Your phone opens its share window. Choose e-mail, WhatsApp or another app.",
+      "Check the message, tell the supplier what you need and send it."
+     ],
+     "tip": "The list has article number, name and quantity, without prices. Where sharing is not available, usually on a computer, the text is copied and you paste it into your message. Confirm the numbers in the supplier’s current catalog."
+    },
+    "it": {
+     "title": "Invia la lista della ferramenta al fornitore",
+     "use": "Chiedi un’offerta o ordina senza copiare i codici a mano. La lista del progetto parte per e-mail o WhatsApp, raggruppata per marca.",
+     "steps": [
+      "Apri **Documenti** e il gruppo **Taglio e fornitore**.",
+      "Tocca **Invia lista ferramenta**.",
+      "Il telefono apre la finestra di condivisione. Scegli e-mail, WhatsApp o un’altra app.",
+      "Controlla il messaggio, scrivi al fornitore cosa ti serve e invialo."
+     ],
+     "tip": "La lista contiene codice, nome e quantità, senza prezzi. Dove la condivisione non è disponibile, di solito sul computer, il testo viene copiato e lo incolli nel messaggio. Verifica i codici nel catalogo attuale del fornitore."
+    },
+    "fr": {
+     "title": "Envoyer la liste de quincaillerie au fournisseur",
+     "use": "Demandez un devis ou commandez sans recopier les références à la main. La liste du projet part par e-mail ou WhatsApp, groupée par marque.",
+     "steps": [
+      "Ouvrez **Documents** et le groupe **Débit et fournisseur**.",
+      "Touchez **Envoyer la liste de quincaillerie**.",
+      "Le téléphone ouvre sa fenêtre de partage. Choisissez l’e-mail, WhatsApp ou une autre application.",
+      "Vérifiez le message, précisez votre demande au fournisseur et envoyez."
+     ],
+     "tip": "La liste contient la référence, le nom et la quantité, sans prix. Là où le partage n’est pas possible, en général sur ordinateur, le texte est copié et vous le collez dans votre message. Confirmez les références dans le catalogue actuel du fournisseur."
+    },
+    "de": {
+     "title": "Die Beschlagliste an den Lieferanten senden",
+     "use": "Fragen Sie an oder bestellen Sie, ohne Artikelnummern abzuschreiben. Die Liste des Projekts geht per E-Mail oder WhatsApp hinaus, nach Marken geordnet.",
+     "steps": [
+      "Öffnen Sie **Dokumente** und die Gruppe **Zuschnitt und Lieferant**.",
+      "Tippen Sie auf **Beschlagliste senden**.",
+      "Das Telefon öffnet das Teilen-Fenster. Wählen Sie E-Mail, WhatsApp oder eine andere App.",
+      "Prüfen Sie die Nachricht, schreiben Sie dem Lieferanten, was Sie brauchen, und senden Sie sie ab."
+     ],
+     "tip": "Die Liste enthält Artikelnummer, Bezeichnung und Menge, ohne Preise. Wo Teilen nicht möglich ist, meist am Computer, wird der Text kopiert und Sie fügen ihn in Ihre Nachricht ein. Gleichen Sie die Nummern mit dem aktuellen Katalog des Lieferanten ab."
+    },
+    "pl": {
+     "title": "Wyślij listę okuć do dostawcy",
+     "use": "Zapytaj o ofertę albo zamów bez ręcznego przepisywania numerów. Lista z projektu wychodzi e-mailem lub przez WhatsApp, pogrupowana według marek.",
+     "steps": [
+      "Otwórz **Dokumenty** i grupę **Cięcie i dostawca**.",
+      "Dotknij **Wyślij listę okuć**.",
+      "Telefon otworzy okno udostępniania. Wybierz e-mail, WhatsApp lub inną aplikację.",
+      "Sprawdź wiadomość, dopisz dostawcy, czego potrzebujesz, i wyślij."
+     ],
+     "tip": "Na liście są numer, nazwa i ilość, bez cen. Tam, gdzie udostępnianie nie działa, zwykle na komputerze, tekst zostaje skopiowany i wklejasz go do wiadomości. Potwierdź numery w aktualnym katalogu dostawcy."
+    },
+    "es": {
+     "title": "Enviar la lista de herrajes al proveedor",
+     "use": "Pide presupuesto o haz el pedido sin copiar los códigos a mano. La lista del proyecto sale por correo o WhatsApp, agrupada por marcas.",
+     "steps": [
+      "Abre **Documentos** y el grupo **Corte y proveedor**.",
+      "Toca **Enviar la lista de herrajes**.",
+      "El teléfono abre la ventana de compartir. Elige correo, WhatsApp u otra aplicación.",
+      "Revisa el mensaje, dile al proveedor lo que necesitas y envíalo."
+     ],
+     "tip": "La lista lleva código, nombre y cantidad, sin precios. Donde no se puede compartir, normalmente en el ordenador, el texto se copia y lo pegas en tu mensaje. Confirma los códigos en el catálogo actual del proveedor."
+    }
+   }
+  },
+  {
+   "id": "htMaterials",
+   "els": [],
+   "t": {
+    "ro": {
+     "title": "Alege materialele unui corp",
+     "use": "Pui decorul și grosimea pentru corp, fronturi și spate. Cotele pieselor țin cont de grosimea plăcii alese.",
+     "steps": [
+      "Deschide **Proiectează**, atinge corpul sub vederea 3D și deschide grupul **Materiale**.",
+      "Apasă pe câmpul **Corp**, **Fronturi** sau **Spate**.",
+      "Caută după nume sau cod ori filtrează după furnizor, decor și grosime. Atinge materialul dorit.",
+      "Vederea 3D se schimbă pe loc. Verifică și cotele.",
+      "Dacă un raft sau fundul e din altă placă, deschide **Materiale pe element** și alege acolo. Restul rămâne pe **Moștenește din structură**.",
+      "Apasă **Generează lista** ca să treci schimbarea în lista de piese."
+     ],
+     "tip": "Dacă placa ta lipsește, o adaugi din Setări, în **Catalog feronerie & materiale**. Culorile de pe ecran sunt orientative: arată-i clientului o mostră reală."
+    },
+    "en": {
+     "title": "Choose a unit’s materials",
+     "use": "You set the décor and thickness for the carcass, fronts and back. Part sizes follow the thickness of the board you choose.",
+     "steps": [
+      "Open **Design**, tap the unit below the 3D view and open the **Materials** group.",
+      "Tap the **Carcass**, **Fronts** or **Back panel** field.",
+      "Search by name or code, or filter by supplier, décor and thickness. Tap the material you want.",
+      "The 3D view changes at once. Check the sizes too.",
+      "If a shelf or the bottom uses another board, open **Material per part** and choose it there. The rest stays on **Inherit from carcass**.",
+      "Tap **Generate cut list** to carry the change over to the parts list."
+     ],
+     "tip": "If your board is missing, add it from Settings, in **Hardware & materials catalog**. Colours on screen are approximate: show the client a real sample."
+    },
+    "it": {
+     "title": "Scegli i materiali di un mobile",
+     "use": "Imposti decoro e spessore per corpo, frontali e schienale. Le misure dei pezzi seguono lo spessore del pannello scelto.",
+     "steps": [
+      "Apri **Progetta**, tocca il mobile sotto la vista 3D e apri il gruppo **Materiali**.",
+      "Tocca il campo **Corpo**, **Frontali** o **Schienale**.",
+      "Cerca per nome o codice, oppure filtra per fornitore, decoro e spessore. Tocca il materiale che vuoi.",
+      "La vista 3D cambia subito. Controlla anche le misure.",
+      "Se un ripiano o il fondo è di un altro pannello, apri **Materiali per elemento** e sceglilo lì. Il resto rimane su **Eredita dalla struttura**.",
+      "Tocca **Genera distinta** per riportare la modifica nella lista dei pezzi."
+     ],
+     "tip": "Se manca il tuo pannello, lo aggiungi dalle Impostazioni, in **Catalogo ferramenta & materiali**. I colori sullo schermo sono indicativi: mostra al cliente un campione vero."
+    },
+    "fr": {
+     "title": "Choisir les matériaux d’un meuble",
+     "use": "Vous fixez le décor et l’épaisseur du caisson, des façades et du fond. Les cotes des pièces suivent l’épaisseur du panneau choisi.",
+     "steps": [
+      "Ouvrez **Concevoir**, touchez le meuble sous la vue 3D et ouvrez le groupe **Matériaux**.",
+      "Touchez le champ **Caisson**, **Façades** ou **Fond**.",
+      "Cherchez par nom ou référence, ou filtrez par fournisseur, décor et épaisseur. Touchez le matériau voulu.",
+      "La vue 3D change aussitôt. Vérifiez aussi les cotes.",
+      "Si une tablette ou le dessous est d’un autre panneau, ouvrez **Matériau par élément** et choisissez-le là. Le reste garde **Hérite de la structure**.",
+      "Touchez **Générer la liste** pour reporter le changement dans la liste des pièces."
+     ],
+     "tip": "Si votre panneau manque, ajoutez-le depuis les Réglages, dans **Catalogue quincaillerie & matériaux**. Les couleurs à l’écran sont indicatives : montrez un vrai échantillon au client."
+    },
+    "de": {
+     "title": "Die Materialien eines Möbels wählen",
+     "use": "Sie legen Dekor und Dicke für Korpus, Fronten und Rückwand fest. Die Maße der Teile richten sich nach der Dicke der gewählten Platte.",
+     "steps": [
+      "Öffnen Sie **Entwerfen**, tippen Sie unter der 3D-Ansicht auf das Möbel und öffnen Sie die Gruppe **Materialien**.",
+      "Tippen Sie auf das Feld **Korpus**, **Fronten** oder **Rückwand**.",
+      "Suchen Sie nach Name oder Code oder filtern Sie nach Lieferant, Dekor und Dicke. Tippen Sie auf das gewünschte Material.",
+      "Die 3D-Ansicht ändert sich sofort. Prüfen Sie auch die Maße.",
+      "Ist ein Fachboden oder der Boden aus einer anderen Platte, öffnen Sie **Material pro Bauteil** und wählen Sie dort. Der Rest bleibt auf **Vom Korpus übernehmen**.",
+      "Tippen Sie auf **Zuschnittliste erzeugen**, um die Änderung in die Teileliste zu übernehmen."
+     ],
+     "tip": "Fehlt Ihre Platte, fügen Sie sie in den Einstellungen im **Beschlag- & Materialkatalog** hinzu. Die Farben am Bildschirm sind nur Anhaltspunkte: Zeigen Sie dem Kunden ein echtes Muster."
+    },
+    "pl": {
+     "title": "Wybierz materiały mebla",
+     "use": "Ustawiasz dekor i grubość korpusu, frontów i pleców. Wymiary elementów uwzględniają grubość wybranej płyty.",
+     "steps": [
+      "Otwórz **Projektuj**, dotknij mebla pod widokiem 3D i otwórz grupę **Materiały**.",
+      "Dotknij pola **Korpus**, **Fronty** albo **Plecy**.",
+      "Szukaj po nazwie lub kodzie albo filtruj według dostawcy, dekoru i grubości. Dotknij wybranego materiału.",
+      "Widok 3D zmienia się od razu. Sprawdź też wymiary.",
+      "Jeśli półka lub dno jest z innej płyty, otwórz **Materiał na element** i wybierz ją tam. Reszta zostaje na **Dziedzicz z korpusu**.",
+      "Dotknij **Generuj listę formatek**, aby przenieść zmianę na listę elementów."
+     ],
+     "tip": "Jeśli brakuje Twojej płyty, dodasz ją w Ustawieniach, w sekcji **Katalog okuć i materiałów**. Kolory na ekranie są orientacyjne: pokaż klientowi prawdziwą próbkę."
+    },
+    "es": {
+     "title": "Elegir los materiales de un mueble",
+     "use": "Pones el decorado y el grosor del cuerpo, los frentes y la trasera. Las medidas de las piezas siguen el grosor del tablero elegido.",
+     "steps": [
+      "Abre **Diseñar**, toca el mueble debajo de la vista 3D y abre el grupo **Materiales**.",
+      "Toca el campo **Cuerpo**, **Frentes** o **Trasera**.",
+      "Busca por nombre o código, o filtra por proveedor, decorado y grosor. Toca el material que quieras.",
+      "La vista 3D cambia al momento. Comprueba también las medidas.",
+      "Si una balda o la base es de otro tablero, abre **Material por pieza** y elige allí el material. El resto queda en **Heredar del cuerpo**.",
+      "Toca **Generar lista de despiece** para pasar el cambio a la lista de piezas."
+     ],
+     "tip": "Si falta tu tablero, lo añades desde Ajustes, en **Catálogo de herrajes y materiales**. Los colores en pantalla son orientativos: enseña al cliente una muestra real."
+    }
+   }
+  },
+  {
+   "id": "htHwPick",
+   "els": [],
+   "t": {
+    "ro": {
+     "title": "Alege feroneria unui corp",
+     "use": "Vrei alte balamale sau alte glisiere la un singur corp. Aplicația îți arată ce se potrivește la greutatea și cotele lui, și de ce.",
+     "steps": [
+      "Deschide **Proiectează** și atinge corpul sub vederea 3D. Alege **Complet** dacă ești pe **Simplu**.",
+      "Deschide grupul **Feronerie corp**. Fiecare rând e o funcție: balamale, sertare, îmbinări.",
+      "Apasă **Schimbă** la rândul care te interesează.",
+      "Uită-te întâi la **Recomandate**, apoi la **Potrivite**. **Detalii** arată datele articolului.",
+      "Atinge articolul ales. **Niciuna / implicit** revine la cel din catalog.",
+      "Apasă **Generează lista** ca să intre în proiect."
+     ],
+     "tip": "Sugestiile nu se aplică singure: apeși tu **Aplică**. «verificat: nu» înseamnă că datele vin din catalog și nu au fost probate pe o piesă reală."
+    },
+    "en": {
+     "title": "Choose a unit’s hardware",
+     "use": "You want different hinges or runners on just one unit. The app shows what suits its weight and sizes, and why.",
+     "steps": [
+      "Open **Design** and tap the unit below the 3D view. Choose **Full** if you are on **Simple**.",
+      "Open the **Unit hardware** group. Each row is a function: hinges, drawers, joints.",
+      "Tap **Change** on the row you want.",
+      "Look at **Recommended** first, then **Suitable**. **Details** shows the article’s data.",
+      "Tap the article you want. **None / default** goes back to the one from the catalog.",
+      "Tap **Generate cut list** to bring it into the project."
+     ],
+     "tip": "Suggestions never apply themselves: you tap **Apply**. “verified: no” means the data comes from a catalog and has not been tested on a real part."
+    },
+    "it": {
+     "title": "Scegli la ferramenta di un mobile",
+     "use": "Vuoi altre cerniere o altre guide su un solo mobile. L’app ti mostra cosa va bene per il suo peso e le sue misure, e perché.",
+     "steps": [
+      "Apri **Progetta** e tocca il mobile sotto la vista 3D. Scegli **Completo** se sei su **Semplice**.",
+      "Apri il gruppo **Ferramenta del corpo**. Ogni riga è una funzione: cerniere, cassetti, giunzioni.",
+      "Tocca **Cambia** nella riga che ti interessa.",
+      "Guarda prima i **Consigliati**, poi gli **Adatti**. **Dettagli** mostra i dati dell’articolo.",
+      "Tocca l’articolo scelto. **Nessuna / predefinito** torna a quello del catalogo.",
+      "Tocca **Genera distinta** per portarlo nel progetto."
+     ],
+     "tip": "I suggerimenti non si applicano da soli: tocchi tu **Applica**. «verificato: no» significa che i dati vengono dal catalogo e non sono stati provati su un pezzo reale."
+    },
+    "fr": {
+     "title": "Choisir la quincaillerie d’un meuble",
+     "use": "Vous voulez d’autres charnières ou coulisses sur un seul meuble. L’application montre ce qui convient à son poids et à ses cotes, et pourquoi.",
+     "steps": [
+      "Ouvrez **Concevoir** et touchez le meuble sous la vue 3D. Choisissez **Complet** si vous êtes en **Simple**.",
+      "Ouvrez le groupe **Quincaillerie du caisson**. Chaque ligne est une fonction : charnières, tiroirs, assemblages.",
+      "Touchez **Changer** sur la ligne voulue.",
+      "Regardez d’abord **Recommandés**, puis **Adaptés**. **Détails** affiche les données de l’article.",
+      "Touchez l’article choisi. **Aucune / par défaut** revient à celui du catalogue.",
+      "Touchez **Générer la liste** pour l’intégrer au projet."
+     ],
+     "tip": "Les suggestions ne s’appliquent jamais seules : c’est vous qui touchez **Appliquer**. « vérifié : non » signifie que les données viennent du catalogue et n’ont pas été essayées sur une pièce réelle."
+    },
+    "de": {
+     "title": "Die Beschläge eines Möbels wählen",
+     "use": "Sie möchten nur bei einem Möbel andere Scharniere oder Auszüge. Die App zeigt, was zu Gewicht und Maßen passt, und warum.",
+     "steps": [
+      "Öffnen Sie **Entwerfen** und tippen Sie unter der 3D-Ansicht auf das Möbel. Wählen Sie **Vollständig**, falls **Einfach** eingestellt ist.",
+      "Öffnen Sie die Gruppe **Beschläge des Möbels**. Jede Zeile ist eine Funktion: Scharniere, Schubladen, Verbinder.",
+      "Tippen Sie in der gewünschten Zeile auf **Ändern**.",
+      "Sehen Sie zuerst unter **Empfohlen** nach, dann unter **Geeignet**. **Details** zeigt die Daten des Artikels.",
+      "Tippen Sie auf den gewünschten Artikel. **Keine / Standard** führt zurück zum Artikel aus dem Katalog.",
+      "Tippen Sie auf **Zuschnittliste erzeugen**, um ihn ins Projekt zu übernehmen."
+     ],
+     "tip": "Vorschläge werden nie von selbst übernommen: Sie tippen auf **Anwenden**. „geprüft: nein“ heißt, dass die Daten aus dem Katalog stammen und nicht an einem echten Teil erprobt sind."
+    },
+    "pl": {
+     "title": "Wybierz okucia mebla",
+     "use": "Chcesz innych zawiasów lub prowadnic tylko w jednym meblu. Aplikacja pokazuje, co pasuje do jego ciężaru i wymiarów, i dlaczego.",
+     "steps": [
+      "Otwórz **Projektuj** i dotknij mebla pod widokiem 3D. Wybierz **Pełny**, jeśli masz włączony tryb **Prosty**.",
+      "Otwórz grupę **Okucia mebla**. Każdy wiersz to jedna funkcja: zawiasy, szuflady, złącza.",
+      "Dotknij **Zmień** w wybranym wierszu.",
+      "Zacznij od **Zalecane**, potem zobacz **Pasujące**. **Szczegóły** pokazują dane artykułu.",
+      "Dotknij wybranego artykułu. **Brak / domyślnie** wraca do artykułu z katalogu.",
+      "Dotknij **Generuj listę formatek**, aby trafił do projektu."
+     ],
+     "tip": "Sugestie nigdy nie działają same: to Ty dotykasz **Zastosuj**. „zweryfikowano: nie” oznacza, że dane pochodzą z katalogu i nie były sprawdzone na prawdziwym elemencie."
+    },
+    "es": {
+     "title": "Elegir los herrajes de un mueble",
+     "use": "Quieres otras bisagras u otras guías en un solo mueble. La app te muestra qué encaja con su peso y sus medidas, y por qué.",
+     "steps": [
+      "Abre **Diseñar** y toca el mueble debajo de la vista 3D. Elige **Completo** si estás en **Sencillo**.",
+      "Abre el grupo **Herrajes del mueble**. Cada fila es una función: bisagras, cajones, uniones.",
+      "Toca **Cambiar** en la fila que te interese.",
+      "Mira primero **Recomendados** y después **Adecuados**. **Detalles** muestra los datos del artículo.",
+      "Toca el artículo elegido. **Ninguna / predeterminado** vuelve al del catálogo.",
+      "Toca **Generar lista de despiece** para llevarlo al proyecto."
+     ],
+     "tip": "Las sugerencias nunca se aplican solas: tocas tú **Aplicar**. «verificado: no» significa que los datos vienen del catálogo y no se han probado en una pieza real."
+    }
+   }
+  }
+ ]
+}

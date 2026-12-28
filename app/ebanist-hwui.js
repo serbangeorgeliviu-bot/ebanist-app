@@ -308,7 +308,9 @@
 
   function flags(cfg) {
     cfg = cfg || {};
-    return { doors: +cfg.doors || 0, drawers: +cfg.drawers || 0, drawerBlocks: (typeof hasDrawerBlocks === "function") ? hasDrawerBlocks(cfg) : false,
+    /* ușile puse la cotă (`fronts`, D-56) sunt tot uși: fără ele, rândul de balamale lipsea (D-317) */
+    var fr = (Array.isArray(cfg.fronts) ? cfg.fronts : []).filter(function (f) { return f && !f.fixed; }).length;
+    return { doors: (+cfg.doors || 0) + fr, drawers: +cfg.drawers || 0, drawerBlocks: (typeof hasDrawerBlocks === "function") ? hasDrawerBlocks(cfg) : false,
              support: cfg.support, shelves: +cfg.shelves || 0, hang: +cfg.hang || 0,
              slideRow: !!$("rowSlide") && $("rowSlide").style.display !== "none", cornerRow: !!$("rowCU") && $("rowCU").style.display !== "none" };
   }

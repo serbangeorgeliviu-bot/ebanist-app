@@ -1,0 +1,1019 @@
+{
+ "items": [
+  {
+   "id": "htNest",
+   "els": [],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Planul de tăiere și resturile",
+     "use": "Vezi câte plăci îți trebuie și cum stau piesele pe fiecare. Resturile rămase le poți folosi la lucrările următoare.",
+     "steps": [
+      "Deschide **Piese**, apoi **Debitare**.",
+      "Citește cifrele de sus: **Coli noi**, **Resturi folosite** și cât din plăci se folosește.",
+      "Apasă **Ordinea tăierilor**. Tăieturile apar numerotate pe placă, iar cotele lor sub desen. Atinge desenul ca să-l mărești.",
+      "Ai resturi de la alte lucrări? Apasă **Resturi în stoc**, scrie lungimea, lățimea și materialul, apoi **Adaugă restul**. Planul folosește întâi resturile.",
+      "Îndreptarea marginilor se schimbă din **Setări**, **Panou și debitare**, câmpul **Îndreptarea plăcii, pe latură (mm)**. Implicit sunt 10 mm; 0 înseamnă fără îndreptare."
+     ],
+     "tip": "Butonul care pune în stoc resturile din planul de acum se apasă după ce ai tăiat plăcile. Le folosesc celelalte proiecte, nu planul din care vin. Cifrele se văd gratuit; desenele și stocul sunt în Pro."
+    },
+    "en": {
+     "title": "Cutting plan and offcuts",
+     "use": "See how many boards you need and how the parts sit on each one. You can use the leftover pieces on later jobs.",
+     "steps": [
+      "Open **Parts**, then **Layout**.",
+      "Read the figures at the top: **New boards**, **Offcuts used** and how much of the boards is used.",
+      "Tap **Cutting order**. The cuts are numbered on the board, with their positions below the drawing. Tap the drawing to enlarge it.",
+      "Got offcuts from other jobs? Tap **Offcut stock**, enter the length, width and material, then tap **Add offcut**. The plan uses them first.",
+      "To change the edge trim, go to **Settings**, **Panel & cutting**, field **Board edge trim, per side (mm)**. The default is 10 mm; 0 means no trim."
+     ],
+     "tip": "Only tap the button that adds this plan's offcuts to stock after you have cut the boards. Your other projects use them, not the plan they come from. The figures are free; the drawings and the stock are in Pro."
+    },
+    "it": {
+     "title": "Piano di taglio e ritagli",
+     "use": "Vedi quanti pannelli servono e come stanno i pezzi su ognuno. I ritagli avanzati li puoi usare nei lavori successivi.",
+     "steps": [
+      "Apri **Pezzi**, poi **Taglio**.",
+      "Leggi i numeri in alto: **Pannelli nuovi**, **Ritagli usati** e quanto dei pannelli viene usato.",
+      "Tocca **Ordine dei tagli**. I tagli appaiono numerati sul pannello, con le quote sotto il disegno. Tocca il disegno per ingrandirlo.",
+      "Hai ritagli di altri lavori? Tocca **Ritagli in magazzino**, scrivi lunghezza, larghezza e materiale, poi **Aggiungi ritaglio**. Il piano li usa per primi.",
+      "La rifilatura si cambia in **Impostazioni**, **Pannello e taglio**, campo **Rifilatura lastra, per lato (mm)**. Di base sono 10 mm; 0 significa nessuna rifilatura."
+     ],
+     "tip": "Il pulsante che mette in magazzino i ritagli di questo piano si tocca dopo aver tagliato i pannelli. Li usano gli altri progetti, non il piano da cui vengono. I numeri si vedono gratis; i disegni e il magazzino sono in Pro."
+    },
+    "fr": {
+     "title": "Plan de coupe et chutes",
+     "use": "Voyez combien de panneaux il vous faut et comment les pièces y sont placées. Les chutes peuvent servir aux chantiers suivants.",
+     "steps": [
+      "Ouvrez **Pièces**, puis **Découpe**.",
+      "Lisez les chiffres en haut : **Panneaux neufs**, **Chutes utilisées** et la part utilisée des panneaux.",
+      "Touchez **Ordre des coupes**. Les coupes sont numérotées sur le panneau, avec leurs cotes sous le dessin. Touchez le dessin pour l’agrandir.",
+      "Vous avez des chutes d’autres chantiers ? Touchez **Chutes en stock**, saisissez la longueur, la largeur et le matériau, puis **Ajouter la chute**. Le plan les utilise en premier.",
+      "Le délignage se règle dans **Réglages**, **Panneau et débit**, champ **Délignage du panneau, par côté (mm)**. Par défaut : 10 mm ; 0 = pas de délignage."
+     ],
+     "tip": "Touchez le bouton qui met en stock les chutes de ce plan seulement après avoir coupé les panneaux. Vos autres projets les utilisent, pas le plan dont elles viennent. Les chiffres sont gratuits ; les dessins et le stock sont dans Pro."
+    },
+    "de": {
+     "title": "Schnittplan und Reste",
+     "use": "Sie sehen, wie viele Platten Sie brauchen und wie die Teile darauf liegen. Übrige Reste können Sie bei späteren Aufträgen verwenden.",
+     "steps": [
+      "Öffnen Sie **Teile**, dann **Aufteilung**.",
+      "Lesen Sie oben die Zahlen: **Neue Platten**, **Verwendete Reste** und wie viel von den Platten genutzt wird.",
+      "Tippen Sie auf **Schnittreihenfolge**. Die Schnitte sind auf der Platte nummeriert, die Maße stehen unter der Zeichnung. Tippen Sie auf die Zeichnung, um sie zu vergrößern.",
+      "Sie haben Reste aus anderen Aufträgen? Tippen Sie auf **Restplatten-Lager**, geben Sie Länge, Breite und Material ein, dann **Restplatte hinzufügen**. Der Plan nimmt diese zuerst.",
+      "Die Besäumung ändern Sie unter **Einstellungen**, **Platte und Zuschnitt**, Feld **Besäumung der Platte, je Seite (mm)**. Voreingestellt sind 10 mm; 0 heißt keine Besäumung."
+     ],
+     "tip": "Nehmen Sie die Reste dieses Plans erst ins Lager auf, wenn die Platten gesägt sind. Ihre anderen Projekte nutzen sie, nicht der Plan, aus dem sie stammen. Die Zahlen sind kostenlos; Zeichnungen und Lager gehören zu Pro."
+    },
+    "pl": {
+     "title": "Plan cięcia i resztki",
+     "use": "Widzisz, ile płyt potrzebujesz i jak elementy leżą na każdej z nich. Resztki możesz wykorzystać przy następnych zleceniach.",
+     "steps": [
+      "Otwórz **Części**, potem **Rozkrój**.",
+      "Odczytaj liczby u góry: **Nowe płyty**, **Użyte resztki** i jaka część płyt jest wykorzystana.",
+      "Dotknij **Kolejność cięcia**. Cięcia są ponumerowane na płycie, a ich wymiary widać pod rysunkiem. Dotknij rysunku, aby go powiększyć.",
+      "Masz resztki z innych zleceń? Dotknij **Magazyn resztek**, wpisz długość, szerokość i materiał, potem **Dodaj resztkę**. Plan używa ich najpierw.",
+      "Obrównanie zmienisz w **Ustawienia**, **Płyta i cięcie**, pole **Obrównanie płyty, na stronę (mm)**. Domyślnie to 10 mm; 0 oznacza brak obrównania."
+     ],
+     "tip": "Przycisku, który dodaje do magazynu resztki z tego planu, użyj dopiero po pocięciu płyt. Korzystają z nich inne projekty, a nie plan, z którego pochodzą. Liczby widać za darmo; rysunki i magazyn są w Pro."
+    },
+    "es": {
+     "title": "Plan de corte y retales",
+     "use": "Ves cuántos tableros necesitas y cómo van las piezas en cada uno. Los retales que sobran te sirven para otros trabajos.",
+     "steps": [
+      "Abre **Piezas** y luego **Corte**.",
+      "Lee las cifras de arriba: **Tableros nuevos**, **Retales usados** y cuánto se aprovecha de los tableros.",
+      "Toca **Orden de corte**. Los cortes salen numerados en el tablero, con sus medidas debajo del dibujo. Toca el dibujo para ampliarlo.",
+      "¿Tienes retales de otros trabajos? Toca **Almacén de retales**, escribe el largo, el ancho y el material, y luego **Añadir retal**. El plan los usa primero.",
+      "El saneado se cambia en **Ajustes**, **Tablero y corte**, campo **Saneado del tablero, por lado (mm)**. Por defecto son 10 mm; 0 significa sin saneado."
+     ],
+     "tip": "Toca el botón que guarda en el almacén los retales de este plan solo cuando ya hayas cortado los tableros. Los usan tus otros proyectos, no el plan del que salen. Las cifras son gratis; los dibujos y el almacén son de Pro."
+    }
+   }
+  },
+  {
+   "id": "btnSaw",
+   "els": [
+    "btnSaw"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "La circular: tai piesă după piesă",
+     "use": "La ferăstrău vezi o singură piesă odată, cu cota scrisă mare. Știi mereu ce ai tăiat și ce urmează.",
+     "steps": [
+      "Deschide **Piese**, apoi **Debitare**.",
+      "Apasă **La circular**. Apare prima piesă, cu materialul, cantul și locul ei pe placă.",
+      "Taie piesa, apoi apasă **Marcat tăiat**. Trece singur la următoarea.",
+      "Ai greșit? Întoarce-te cu **Înapoi** și apasă din nou pe butonul verde ca să anulezi marcajul.",
+      "Vrei să auzi cota? Apasă difuzorul din dreapta sus."
+     ],
+     "tip": "Poți închide ecranul: marcajele rămân în proiect. **Reia de la capăt** le șterge pe toate. Vocea merge numai dacă telefonul are citire vocală."
+    },
+    "en": {
+     "title": "At the saw: cut one piece at a time",
+     "use": "At the saw you see one piece at a time, with its size in large figures. You always know what is cut and what comes next.",
+     "steps": [
+      "Open **Parts**, then **Layout**.",
+      "Tap **At the saw**. The first piece appears with its material, edge banding and place on the board.",
+      "Cut the piece, then tap **Mark as cut**. The next one comes up by itself.",
+      "Made a mistake? Go back with **Back** and tap the green button again to undo the mark.",
+      "Want to hear the size? Tap the speaker at the top right."
+     ],
+     "tip": "You can close the screen: the marks stay in the project. **Start over** clears them all. The voice works only if your phone has text-to-speech."
+    },
+    "it": {
+     "title": "Alla sezionatrice: un pezzo alla volta",
+     "use": "Alla sega vedi un pezzo alla volta, con la misura scritta in grande. Sai sempre cosa hai tagliato e cosa viene dopo.",
+     "steps": [
+      "Apri **Pezzi**, poi **Taglio**.",
+      "Tocca **Alla sezionatrice**. Appare il primo pezzo, con materiale, bordo e posizione sul pannello.",
+      "Taglia il pezzo, poi tocca **Segna tagliato**. Passa da solo al successivo.",
+      "Hai sbagliato? Torna con **Indietro** e tocca di nuovo il pulsante verde per annullare il segno.",
+      "Vuoi sentire la misura? Tocca l’altoparlante in alto a destra."
+     ],
+     "tip": "Puoi chiudere la schermata: i segni restano nel progetto. **Ricomincia da capo** li cancella tutti. La voce funziona solo se il telefono ha la lettura vocale."
+    },
+    "fr": {
+     "title": "À la scie : une pièce à la fois",
+     "use": "À la scie, vous voyez une seule pièce à la fois, avec sa cote en grand. Vous savez toujours ce qui est coupé et ce qui suit.",
+     "steps": [
+      "Ouvrez **Pièces**, puis **Découpe**.",
+      "Touchez **À la scie**. La première pièce s’affiche avec son matériau, son chant et sa place sur le panneau.",
+      "Coupez la pièce, puis touchez **Marquer coupée**. La suivante s’affiche toute seule.",
+      "Une erreur ? Revenez avec **Retour** et touchez de nouveau le bouton vert pour annuler la marque.",
+      "Vous voulez entendre la cote ? Touchez le haut-parleur en haut à droite."
+     ],
+     "tip": "Vous pouvez fermer l’écran : les marques restent dans le projet. **Recommencer** les efface toutes. La voix ne marche que si votre téléphone dispose de la synthèse vocale."
+    },
+    "de": {
+     "title": "An der Säge: Teil für Teil sägen",
+     "use": "An der Säge sehen Sie immer nur ein Teil, mit großem Maß. So wissen Sie, was schon gesägt ist und was als Nächstes kommt.",
+     "steps": [
+      "Öffnen Sie **Teile**, dann **Aufteilung**.",
+      "Tippen Sie auf **An der Säge**. Das erste Teil erscheint mit Material, Kante und Lage auf der Platte.",
+      "Sägen Sie das Teil und tippen Sie auf **Als gesägt markieren**. Das nächste erscheint von selbst.",
+      "Vertippt? Blättern Sie mit **Zurück** zum Teil und tippen Sie noch einmal auf die grüne Taste, um die Markierung aufzuheben.",
+      "Möchten Sie das Maß hören? Tippen Sie oben rechts auf den Lautsprecher."
+     ],
+     "tip": "Sie können den Bildschirm schließen: Die Markierungen bleiben im Projekt. **Von vorn beginnen** löscht sie alle. Die Stimme funktioniert nur, wenn Ihr Telefon eine Sprachausgabe hat."
+    },
+    "pl": {
+     "title": "Przy pile: element po elemencie",
+     "use": "Przy pile widzisz jeden element naraz, z dużym wymiarem. Zawsze wiesz, co jest pocięte i co będzie następne.",
+     "steps": [
+      "Otwórz **Części**, potem **Rozkrój**.",
+      "Dotknij **Przy pile**. Pojawi się pierwszy element z materiałem, obrzeżem i miejscem na płycie.",
+      "Wytnij element, potem dotknij **Oznacz jako pocięta**. Następny pojawi się sam.",
+      "Pomyłka? Cofnij się przyciskiem **Wstecz** i dotknij zielonego przycisku jeszcze raz, aby cofnąć oznaczenie.",
+      "Chcesz usłyszeć wymiar? Dotknij głośnika w prawym górnym rogu."
+     ],
+     "tip": "Możesz zamknąć ekran: oznaczenia zostają w projekcie. **Zacznij od nowa** usuwa wszystkie. Głos działa tylko wtedy, gdy telefon ma syntezę mowy."
+    },
+    "es": {
+     "title": "En la sierra: pieza a pieza",
+     "use": "En la sierra ves una sola pieza a la vez, con la medida en grande. Siempre sabes qué has cortado y qué viene después.",
+     "steps": [
+      "Abre **Piezas** y luego **Corte**.",
+      "Toca **En la sierra**. Aparece la primera pieza, con su material, su canto y su sitio en el tablero.",
+      "Corta la pieza y toca **Marcar cortada**. Pasa sola a la siguiente.",
+      "¿Te has equivocado? Vuelve con **Atrás** y toca otra vez el botón verde para quitar la marca.",
+      "¿Quieres oír la medida? Toca el altavoz de arriba a la derecha."
+     ],
+     "tip": "Puedes cerrar la pantalla: las marcas se quedan en el proyecto. **Empezar de nuevo** las borra todas. La voz solo funciona si tu teléfono tiene lectura en voz alta."
+    }
+   }
+  },
+  {
+   "id": "btnDef",
+   "els": [
+    "btnDef"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Zone de defect: ocolește partea stricată a plăcii",
+     "use": "Placa are un nod, o zgârietură sau un colț lovit. Marchezi locul, iar planul nu mai pune piese acolo.",
+     "steps": [
+      "Deschide **Piese**, **Debitare**, apoi apasă **Zone de defect**.",
+      "Alege materialul și placa din câmpul **Coala**: una anume sau **Toate colile**.",
+      "Trage cu degetul pe schemă ca să desenezi zona. Poți scrie și cotele de mână.",
+      "Apasă **Adaugă zona**. Planul se reface imediat.",
+      "Închide foaia. Zona apare hașurată cu roșu pe plan."
+     ],
+     "tip": "Alege **Toate colile** numai dacă defectul se repetă pe fiecare placă. Aplicația te anunță dacă îți trebuie o placă în plus sau dacă o piesă nu mai încape."
+    },
+    "en": {
+     "title": "Defect zones: work around damaged areas",
+     "use": "The board has a knot, a scratch or a damaged corner. Mark the spot and the plan stops placing parts there.",
+     "steps": [
+      "Open **Parts**, **Layout**, then tap **Defect zones**.",
+      "Choose the material and the board in the **Sheet** field: a single one or **Every sheet**.",
+      "Drag your finger on the diagram to draw the zone. You can also type the sizes.",
+      "Tap **Add the zone**. The plan is redone at once.",
+      "Close the panel. The zone shows as red hatching on the plan."
+     ],
+     "tip": "Choose **Every sheet** only if the defect repeats on each board. The app tells you if you need an extra board or if a part no longer fits."
+    },
+    "it": {
+     "title": "Zone difettose: evita la parte rovinata",
+     "use": "Il pannello ha un nodo, un graffio o un angolo rotto. Segni il punto e il piano non ci mette più pezzi.",
+     "steps": [
+      "Apri **Pezzi**, **Taglio**, poi tocca **Zone difettose**.",
+      "Scegli il materiale e il pannello nel campo **Pannello**: uno solo oppure **Tutti i pannelli**.",
+      "Trascina il dito sullo schema per disegnare la zona. Puoi anche scrivere le misure.",
+      "Tocca **Aggiungi la zona**. Il piano si rifà subito.",
+      "Chiudi la finestra. La zona appare tratteggiata in rosso sul piano."
+     ],
+     "tip": "Scegli **Tutti i pannelli** solo se il difetto si ripete su ogni pannello. L’app ti avvisa se serve un pannello in più o se un pezzo non entra più."
+    },
+    "fr": {
+     "title": "Zones de défaut : contourner la partie abîmée",
+     "use": "Le panneau a un nœud, une rayure ou un coin abîmé. Marquez l’endroit et le plan n’y place plus de pièces.",
+     "steps": [
+      "Ouvrez **Pièces**, **Découpe**, puis touchez **Zones de défaut**.",
+      "Choisissez le matériau et le panneau dans le champ **Panneau** : un seul ou **Tous les panneaux**.",
+      "Faites glisser le doigt sur le schéma pour dessiner la zone. Vous pouvez aussi saisir les cotes.",
+      "Touchez **Ajouter la zone**. Le plan est refait aussitôt.",
+      "Fermez la fenêtre. La zone apparaît hachurée en rouge sur le plan."
+     ],
+     "tip": "Choisissez **Tous les panneaux** seulement si le défaut se répète sur chaque panneau. L’application vous prévient s’il faut un panneau de plus ou si une pièce n’entre plus."
+    },
+    "de": {
+     "title": "Fehlerzonen: Schadstellen aussparen",
+     "use": "Die Platte hat einen Ast, einen Kratzer oder eine beschädigte Ecke. Markieren Sie die Stelle, dann legt der Plan dort keine Teile mehr hin.",
+     "steps": [
+      "Öffnen Sie **Teile**, **Aufteilung** und tippen Sie auf **Fehlerzonen**.",
+      "Wählen Sie das Material und im Feld **Platte** eine bestimmte Platte oder **Alle Platten**.",
+      "Ziehen Sie mit dem Finger auf dem Schema, um die Zone zu zeichnen. Sie können die Maße auch eintippen.",
+      "Tippen Sie auf **Zone hinzufügen**. Der Plan wird sofort neu berechnet.",
+      "Schließen Sie das Fenster. Die Zone ist im Plan rot schraffiert."
+     ],
+     "tip": "Wählen Sie **Alle Platten** nur, wenn der Fehler auf jeder Platte vorkommt. Die App meldet, wenn eine zusätzliche Platte nötig ist oder ein Teil nicht mehr passt."
+    },
+    "pl": {
+     "title": "Strefy wad: omiń uszkodzone miejsce",
+     "use": "Płyta ma sęk, rysę albo uszkodzony róg. Zaznaczasz to miejsce, a plan nie układa tam elementów.",
+     "steps": [
+      "Otwórz **Części**, **Rozkrój**, potem dotknij **Strefy wad**.",
+      "Wybierz materiał i płytę w polu **Płyta**: jedną konkretną albo **Wszystkie płyty**.",
+      "Przeciągnij palcem po schemacie, aby narysować strefę. Wymiary możesz też wpisać.",
+      "Dotknij **Dodaj strefę**. Plan od razu się przelicza.",
+      "Zamknij okno. Strefa jest na planie zakreskowana na czerwono."
+     ],
+     "tip": "Wybierz **Wszystkie płyty** tylko wtedy, gdy wada powtarza się na każdej płycie. Aplikacja ostrzega, gdy potrzebna jest dodatkowa płyta albo gdy element już się nie mieści."
+    },
+    "es": {
+     "title": "Zonas defectuosas: evita la parte dañada",
+     "use": "El tablero tiene un nudo, un arañazo o una esquina golpeada. Marcas el sitio y el plan ya no pone piezas ahí.",
+     "steps": [
+      "Abre **Piezas**, **Corte** y toca **Zonas defectuosas**.",
+      "Elige el material y el tablero en el campo **Tablero**: uno concreto o **Todos los tableros**.",
+      "Arrastra el dedo sobre el esquema para dibujar la zona. También puedes escribir las medidas.",
+      "Toca **Añadir la zona**. El plan se rehace al momento.",
+      "Cierra la ventana. La zona aparece rayada en rojo en el plan."
+     ],
+     "tip": "Elige **Todos los tableros** solo si el defecto se repite en cada tablero. La app te avisa si hace falta un tablero más o si una pieza ya no cabe."
+    }
+   }
+  },
+  {
+   "id": "btnGs",
+   "els": [
+    "btnGs"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Fibră continuă peste mai multe fronturi",
+     "use": "Vrei ca desenul lemnului să treacă de la un sertar la altul. Planul taie fronturile alese din aceeași fâșie, în ordine.",
+     "steps": [
+      "Deschide **Piese**, **Debitare**, apoi apasă **Fibră continuă**.",
+      "Alege materialul și cum stau fronturile: **Una lângă alta** sau **Una peste alta**.",
+      "Alege direcția fibrei: **Orizontală** sau **Verticală**.",
+      "Apasă piesele din listă, în ordinea în care stau pe mobilă. Vezi desenul cu numerele 1, 2, 3.",
+      "Apasă **Salvează setul**. Pe plan, piesele setului primesc un semn: A1, A2, A3."
+     ],
+     "tip": "Aceleași semne apar și pe etichete. Setul poate cere o placă în plus, iar aplicația ți-o spune. Vederea 3D nu arată fibra continuă, iar așezarea din fila CNC nu ține cont de seturi."
+    },
+    "en": {
+     "title": "Continuous grain across several fronts",
+     "use": "You want the wood pattern to run from one drawer to the next. The plan cuts the chosen fronts from the same strip, in order.",
+     "steps": [
+      "Open **Parts**, **Layout**, then tap **Continuous grain**.",
+      "Choose the material and how the fronts sit: **Side by side** or **One above the other**.",
+      "Choose the grain direction: **Horizontal** or **Vertical**.",
+      "Tap the parts in the list, in the order they sit on the furniture. The drawing shows them as 1, 2, 3.",
+      "Tap **Save the set**. On the plan, the parts of the set are marked A1, A2, A3."
+     ],
+     "tip": "The same marks are printed on the labels. A set may need one more board, and the app tells you so. The 3D view does not show the continuous grain, and the layout in the CNC tab ignores sets."
+    },
+    "it": {
+     "title": "Venatura continua su più frontali",
+     "use": "Vuoi che il disegno del legno passi da un cassetto all’altro. Il piano taglia i frontali scelti dalla stessa striscia, in ordine.",
+     "steps": [
+      "Apri **Pezzi**, **Taglio**, poi tocca **Venatura continua**.",
+      "Scegli il materiale e come stanno i frontali: **Uno accanto all'altro** oppure **Uno sopra l'altro**.",
+      "Scegli la direzione della venatura: **Orizzontale** o **Verticale**.",
+      "Tocca i pezzi nella lista, nell’ordine in cui stanno sul mobile. Il disegno li mostra con 1, 2, 3.",
+      "Tocca **Salva il gruppo**. Sul piano i pezzi del gruppo sono segnati A1, A2, A3."
+     ],
+     "tip": "Gli stessi segni sono sulle etichette. Il gruppo può richiedere un pannello in più, e l’app te lo dice. La vista 3D non mostra la venatura continua e la disposizione nella scheda CNC non tiene conto dei gruppi."
+    },
+    "fr": {
+     "title": "Fil continu sur plusieurs façades",
+     "use": "Vous voulez que le dessin du bois passe d’un tiroir à l’autre. Le plan coupe les façades choisies dans la même bande, dans l’ordre.",
+     "steps": [
+      "Ouvrez **Pièces**, **Découpe**, puis touchez **Fil continu**.",
+      "Choisissez le matériau et la position des façades : **Côte à côte** ou **L'une au-dessus de l'autre**.",
+      "Choisissez le sens du fil : **Horizontal** ou **Vertical**.",
+      "Touchez les pièces de la liste dans l’ordre où elles sont sur le meuble. Le dessin les montre avec 1, 2, 3.",
+      "Touchez **Enregistrer le groupe**. Sur le plan, les pièces du groupe portent les repères A1, A2, A3."
+     ],
+     "tip": "Les mêmes repères figurent sur les étiquettes. Un groupe peut demander un panneau de plus, et l’application vous le dit. La vue 3D ne montre pas le fil continu et le placement de l’onglet CNC ne tient pas compte des groupes."
+    },
+    "de": {
+     "title": "Durchlaufende Maserung über mehrere Fronten",
+     "use": "Das Holzbild soll von einer Schublade zur nächsten laufen. Der Plan schneidet die gewählten Fronten der Reihe nach aus demselben Streifen.",
+     "steps": [
+      "Öffnen Sie **Teile**, **Aufteilung** und tippen Sie auf **Durchlaufende Maserung**.",
+      "Wählen Sie das Material und die Lage der Fronten: **Nebeneinander** oder **Übereinander**.",
+      "Wählen Sie die Richtung der Maserung: **Waagerecht** oder **Senkrecht**.",
+      "Tippen Sie die Teile in der Liste so an, wie sie am Möbel aufeinander folgen. Die Zeichnung zeigt sie mit 1, 2, 3.",
+      "Tippen Sie auf **Gruppe speichern**. Im Plan sind die Teile der Gruppe mit A1, A2, A3 markiert."
+     ],
+     "tip": "Dieselben Zeichen stehen auf den Etiketten. Eine Gruppe kann eine Platte mehr brauchen, die App sagt es Ihnen. Die 3D-Ansicht zeigt die durchlaufende Maserung nicht, und die Aufteilung im CNC-Bereich berücksichtigt Gruppen nicht."
+    },
+    "pl": {
+     "title": "Ciągłe usłojenie na kilku frontach",
+     "use": "Chcesz, aby rysunek drewna przechodził z jednej szuflady na drugą. Plan tnie wybrane fronty z tego samego pasa, po kolei.",
+     "steps": [
+      "Otwórz **Części**, **Rozkrój**, potem dotknij **Ciągłe usłojenie**.",
+      "Wybierz materiał i ustawienie frontów: **Obok siebie** albo **Jeden nad drugim**.",
+      "Wybierz kierunek usłojenia: **Poziome** albo **Pionowe**.",
+      "Dotykaj elementów na liście w kolejności, w jakiej są na meblu. Rysunek pokazuje je z numerami 1, 2, 3.",
+      "Dotknij **Zapisz zestaw**. Na planie elementy zestawu mają oznaczenia A1, A2, A3."
+     ],
+     "tip": "Te same oznaczenia są na etykietach. Zestaw może wymagać dodatkowej płyty i aplikacja o tym mówi. Widok 3D nie pokazuje ciągłego usłojenia, a układ w zakładce CNC nie uwzględnia zestawów."
+    },
+    "es": {
+     "title": "Veta continua en varios frentes",
+     "use": "Quieres que el dibujo de la madera pase de un cajón a otro. El plan corta los frentes elegidos de la misma tira, en orden.",
+     "steps": [
+      "Abre **Piezas**, **Corte** y toca **Veta continua**.",
+      "Elige el material y cómo están los frentes: **Uno al lado del otro** o **Uno encima del otro**.",
+      "Elige la dirección de la veta: **Horizontal** o **Vertical**.",
+      "Toca las piezas de la lista en el orden en que van en el mueble. El dibujo las muestra con 1, 2, 3.",
+      "Toca **Guardar el grupo**. En el plan, las piezas del grupo llevan las marcas A1, A2, A3."
+     ],
+     "tip": "Las mismas marcas salen en las etiquetas. Un grupo puede pedir un tablero más, y la app te lo dice. La vista 3D no muestra la veta continua y la distribución de la pestaña CNC no tiene en cuenta los grupos."
+    }
+   }
+  },
+  {
+   "id": "btnStations",
+   "els": [
+    "btnStations"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Foi pe postazione: hârtiile pentru atelier",
+     "use": "Fiecare om din atelier primește numai foaia de care are nevoie: tăiere, cant, găurire, montaj. Foile sunt în ordinea în care trece piesa.",
+     "steps": [
+      "Deschide **Documente**, grupa **Debitare și furnizor**.",
+      "Apasă **Foi pe postazione**. Vezi cele șapte postazioni și câte piese sau foi are fiecare.",
+      "Apasă foaia de care ai nevoie, de exemplu **Plan de tăiere** sau **Fișe de găurire**.",
+      "Ca să scoți tot dosarul odată, apasă **Tipărește tot**.",
+      "În fereastra de tipărire alege imprimanta sau salvarea ca PDF."
+     ],
+     "tip": "Tipărește întâi **Fișa de parcurs**: fiecare postazione bifează și semnează pe ea când termină. În varianta gratuită scoți un singur document, cu filigran; **Tipărește tot** e numai în Pro."
+    },
+    "en": {
+     "title": "Sheets per station: paperwork for the workshop",
+     "use": "Each person in the workshop gets only the sheet they need: cutting, edging, drilling, assembly. The sheets follow the order the piece travels.",
+     "steps": [
+      "Open **Documents**, group **Cutting and supplier**.",
+      "Tap **Sheets per station**. You see the seven stations and how many pieces or sheets each one has.",
+      "Tap the sheet you need, for example **Cutting plan** or **Drilling sheets**.",
+      "To print the whole file at once, tap **Print everything**.",
+      "In the print window choose your printer or save as PDF."
+     ],
+     "tip": "Print the **Routing sheet** first: each station ticks and initials it when done. The free version gives you one document, with a watermark; **Print everything** is Pro only."
+    },
+    "it": {
+     "title": "Fogli per postazione: le carte per il laboratorio",
+     "use": "Ognuno in laboratorio riceve solo il foglio che gli serve: taglio, bordo, foratura, montaggio. I fogli seguono il percorso del pezzo.",
+     "steps": [
+      "Apri **Documenti**, gruppo **Taglio e fornitore**.",
+      "Tocca **Fogli per postazione**. Vedi le sette postazioni e quanti pezzi o fogli ha ognuna.",
+      "Tocca il foglio che ti serve, per esempio **Piano di taglio** o **Schede di foratura**.",
+      "Per stampare tutto il dossier in una volta, tocca **Stampa tutto**.",
+      "Nella finestra di stampa scegli la stampante o il salvataggio in PDF."
+     ],
+     "tip": "Stampa per prima la **Scheda di percorso**: ogni postazione la spunta e la firma quando ha finito. Nella versione gratuita hai un solo documento, con filigrana; **Stampa tutto** è solo in Pro."
+    },
+    "fr": {
+     "title": "Fiches par poste : les papiers de l’atelier",
+     "use": "Chacun reçoit seulement la feuille dont il a besoin : coupe, chants, perçage, montage. Les feuilles suivent le parcours de la pièce.",
+     "steps": [
+      "Ouvrez **Documents**, groupe **Débit et fournisseur**.",
+      "Touchez **Fiches par poste**. Vous voyez les sept postes et le nombre de pièces ou de feuilles de chacun.",
+      "Touchez la feuille voulue, par exemple **Plan de coupe** ou **Fiches de perçage**.",
+      "Pour sortir tout le dossier d’un coup, touchez **Tout imprimer**.",
+      "Dans la fenêtre d’impression, choisissez l’imprimante ou l’enregistrement en PDF."
+     ],
+     "tip": "Imprimez d’abord la **Fiche de parcours** : chaque poste la coche et la paraphe quand il a fini. La version gratuite donne un seul document, avec filigrane ; **Tout imprimer** est réservé à Pro."
+    },
+    "de": {
+     "title": "Blätter je Station: Papiere für die Werkstatt",
+     "use": "Jeder in der Werkstatt bekommt nur das Blatt, das er braucht: Zuschnitt, Kanten, Bohren, Montage. Die Blätter folgen dem Weg des Teils.",
+     "steps": [
+      "Öffnen Sie **Dokumente**, Gruppe **Zuschnitt und Lieferant**.",
+      "Tippen Sie auf **Blätter je Station**. Sie sehen die sieben Stationen und wie viele Teile oder Blätter jede hat.",
+      "Tippen Sie auf das gewünschte Blatt, zum Beispiel **Zuschnittplan** oder **Bohrblätter**.",
+      "Für die ganze Mappe auf einmal tippen Sie auf **Alles drucken**.",
+      "Wählen Sie im Druckfenster den Drucker oder das Speichern als PDF."
+     ],
+     "tip": "Drucken Sie zuerst den **Laufzettel**: Jede Station hakt ihn ab und zeichnet ihn ab, wenn sie fertig ist. Kostenlos erhalten Sie ein einziges Dokument mit Wasserzeichen; **Alles drucken** gibt es nur in Pro."
+    },
+    "pl": {
+     "title": "Karty na stanowisko: papiery dla warsztatu",
+     "use": "Każdy w warsztacie dostaje tylko kartę, której potrzebuje: cięcie, okleina, wiercenie, montaż. Karty są w kolejności drogi elementu.",
+     "steps": [
+      "Otwórz **Dokumenty**, grupa **Cięcie i dostawca**.",
+      "Dotknij **Karty na stanowisko**. Widzisz siedem stanowisk i liczbę elementów lub kart na każdym.",
+      "Dotknij karty, której potrzebujesz, na przykład **Plan cięcia** albo **Karty wiercenia**.",
+      "Aby wydrukować całą teczkę naraz, dotknij **Drukuj wszystko**.",
+      "W oknie drukowania wybierz drukarkę albo zapis do PDF."
+     ],
+     "tip": "Zacznij od wydruku **Karta przebiegu**: po skończonej pracy każde stanowisko stawia na niej znak i parafę. W wersji darmowej masz jeden dokument ze znakiem wodnym; **Drukuj wszystko** jest tylko w Pro."
+    },
+    "es": {
+     "title": "Hojas por puesto: los papeles del taller",
+     "use": "Cada persona del taller recibe solo la hoja que necesita: corte, cantos, taladrado, montaje. Las hojas siguen el recorrido de la pieza.",
+     "steps": [
+      "Abre **Documentos**, grupo **Corte y proveedor**.",
+      "Toca **Hojas por puesto**. Ves los siete puestos y cuántas piezas u hojas tiene cada uno.",
+      "Toca la hoja que necesitas, por ejemplo **Plano de corte** o **Fichas de taladrado**.",
+      "Para sacar todo el dossier de una vez, toca **Imprimir todo**.",
+      "En la ventana de impresión elige la impresora o guardar como PDF."
+     ],
+     "tip": "Imprime primero la **Hoja de ruta**: cada puesto la marca y la firma al terminar. En la versión gratuita tienes un solo documento, con marca de agua; **Imprimir todo** es solo de Pro."
+    }
+   }
+  },
+  {
+   "id": "btnPdf",
+   "els": [
+    "btnPdf"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "PDF listă: lista de debitare pe hârtie",
+     "use": "Ai nevoie de lista de piese la tăiat sau vrei s-o dai unui debitator. Obții un document cu fiecare corp, cotele, bucățile, cantul, materialul și feroneria.",
+     "steps": [
+      "Deschide **Documente**, grupa **Debitare și furnizor**.",
+      "Apasă **PDF listă**. Apare o foaie cu fiecare corp, cotele și grosimile lui.",
+      "Citește cotele, apoi bifează **Am verificat cotele și grosimile**.",
+      "Apasă **Generează distinta**.",
+      "În fereastra de tipărire alege imprimanta sau salvarea ca PDF."
+     ],
+     "tip": "Lista arată cotele finite. Dacă tai fără cant, pornește **Cota de tăiere minus cantul** din **Setări**, **Panou și debitare**: apare și o coloană cu cota de tăiere. Dacă un corp nu se închide la cote, documentul nu iese. Primul document e gratuit, cu filigran."
+    },
+    "en": {
+     "title": "PDF list: the cut list on paper",
+     "use": "You need the parts list at the saw, or you want to give it to a cutting service. You get a document with each unit, its sizes, quantities, edging, material and hardware.",
+     "steps": [
+      "Open **Documents**, group **Cutting and supplier**.",
+      "Tap **PDF list**. A sheet shows each unit with its sizes and thicknesses.",
+      "Read the sizes, then tick **I have checked sizes and thicknesses**.",
+      "Tap **Generate the cut list**.",
+      "In the print window choose your printer or save as PDF."
+     ],
+     "tip": "The list shows finished sizes. If you cut before edging, turn on **Cut size minus edge band** in **Settings**, **Panel & cutting**: a column with the cut size is added. If the sizes of a unit do not add up, the document is stopped. The first document is free, with a watermark."
+    },
+    "it": {
+     "title": "PDF distinta: la distinta su carta",
+     "use": "Ti serve la lista dei pezzi alla sega o vuoi darla a chi taglia per te. Ottieni un documento con ogni mobile, misure, quantità, bordo, materiale e ferramenta.",
+     "steps": [
+      "Apri **Documenti**, gruppo **Taglio e fornitore**.",
+      "Tocca **PDF distinta**. Un foglio mostra ogni mobile con misure e spessori.",
+      "Leggi le misure, poi spunta **Ho verificato quote e grossezze**.",
+      "Tocca **Genera la distinta**.",
+      "Nella finestra di stampa scegli la stampante o il salvataggio in PDF."
+     ],
+     "tip": "La distinta mostra le misure finite. Se tagli prima di bordare, attiva **Quota di taglio meno il bordo** in **Impostazioni**, **Pannello e taglio**: si aggiunge una colonna con la misura di taglio. Se le misure di un mobile non tornano, il documento non esce. Il primo documento è gratuito, con filigrana."
+    },
+    "fr": {
+     "title": "PDF liste : la liste de débit sur papier",
+     "use": "Il vous faut la liste des pièces à la scie, ou vous voulez la donner à un débiteur. Vous obtenez un document avec chaque meuble, ses cotes, quantités, chants, matériaux et quincaillerie.",
+     "steps": [
+      "Ouvrez **Documents**, groupe **Débit et fournisseur**.",
+      "Touchez **PDF liste**. Une feuille montre chaque meuble avec ses cotes et ses épaisseurs.",
+      "Lisez les cotes, puis cochez **J'ai vérifié les cotes et les épaisseurs**.",
+      "Touchez **Générer la liste de débit**.",
+      "Dans la fenêtre d’impression, choisissez l’imprimante ou l’enregistrement en PDF."
+     ],
+     "tip": "La liste donne les cotes finies. Si vous coupez avant de plaquer les chants, activez **Cote de coupe moins le chant** dans **Réglages**, **Panneau et débit** : une colonne avec la cote de coupe s’ajoute. Si les cotes d’un meuble ne concordent pas, le document ne sort pas. Le premier document est gratuit, avec filigrane."
+    },
+    "de": {
+     "title": "PDF-Liste: Zuschnittliste auf Papier",
+     "use": "Sie brauchen die Teileliste an der Säge oder möchten sie einem Zuschnittbetrieb geben. Sie erhalten ein Dokument mit jedem Möbel, Maßen, Stückzahlen, Kanten, Material und Beschlägen.",
+     "steps": [
+      "Öffnen Sie **Dokumente**, Gruppe **Zuschnitt und Lieferant**.",
+      "Tippen Sie auf **PDF-Liste**. Ein Blatt zeigt jedes Möbel mit Maßen und Stärken.",
+      "Lesen Sie die Maße und haken Sie **Ich habe Maße und Stärken geprüft** an.",
+      "Tippen Sie auf **Zuschnittliste erzeugen**.",
+      "Wählen Sie im Druckfenster den Drucker oder das Speichern als PDF."
+     ],
+     "tip": "Die Liste zeigt Fertigmaße. Wenn Sie vor dem Bekanten zuschneiden, schalten Sie **Zuschnittmaß abzüglich Kante** unter **Einstellungen**, **Platte und Zuschnitt** ein: Eine Spalte mit dem Zuschnittmaß kommt dazu. Stimmen die Maße eines Möbels nicht, wird das Dokument nicht ausgegeben. Das erste Dokument ist kostenlos, mit Wasserzeichen."
+    },
+    "pl": {
+     "title": "Lista PDF: lista formatek na papierze",
+     "use": "Potrzebujesz listy elementów przy pile albo chcesz ją dać firmie, która tnie płyty. Dostajesz dokument z każdym meblem, wymiarami, ilością, obrzeżem, materiałem i okuciami.",
+     "steps": [
+      "Otwórz **Dokumenty**, grupa **Cięcie i dostawca**.",
+      "Dotknij **Lista PDF**. Pojawi się karta z każdym meblem, jego wymiarami i grubościami.",
+      "Przeczytaj wymiary, potem zaznacz **Sprawdziłem wymiary i grubości**.",
+      "Dotknij **Generuj listę formatek**.",
+      "W oknie drukowania wybierz drukarkę albo zapis do PDF."
+     ],
+     "tip": "Lista podaje wymiary gotowe. Jeśli tniesz przed oklejaniem, włącz **Wymiar cięcia minus obrzeże** w **Ustawienia**, **Płyta i cięcie**: dojdzie kolumna z wymiarem cięcia. Jeśli wymiary mebla się nie zgadzają, dokument nie powstanie. Pierwszy dokument jest darmowy, ze znakiem wodnym."
+    },
+    "es": {
+     "title": "Lista en PDF: la lista de corte en papel",
+     "use": "Necesitas la lista de piezas en la sierra o quieres dársela a quien te corta los tableros. Obtienes un documento con cada mueble, medidas, cantidades, canto, material y herrajes.",
+     "steps": [
+      "Abre **Documentos**, grupo **Corte y proveedor**.",
+      "Toca **Lista en PDF**. Una hoja muestra cada mueble con sus medidas y grosores.",
+      "Lee las medidas y marca **He comprobado medidas y grosores**.",
+      "Toca **Generar la lista de despiece**.",
+      "En la ventana de impresión elige la impresora o guardar como PDF."
+     ],
+     "tip": "La lista da las medidas acabadas. Si cortas antes de cantear, activa **Medida de corte menos el canto** en **Ajustes**, **Tablero y corte**: se añade una columna con la medida de corte. Si las medidas de un mueble no cuadran, el documento no sale. El primer documento es gratis, con marca de agua."
+    }
+   }
+  },
+  {
+   "id": "btnLabels",
+   "els": [
+    "btnLabels"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Etichete piese pe coli A4",
+     "use": "După tăiere, piesele seamănă între ele. Lipești pe fiecare o etichetă cu numele, cota, materialul, cantul și un cod QR.",
+     "steps": [
+      "Deschide **Documente**, grupa **Debitare și furnizor**.",
+      "Apasă **Etichete piese**. Fiecare piesă tăiată are eticheta ei; barele, benzile LED și alte accesorii nu primesc.",
+      "În fereastra de tipărire alege hârtia A4.",
+      "Taie etichetele pe liniile punctate și lipește-le pe piese.",
+      "Scanează codul QR cu telefonul: se deschide fișa piesei."
+     ],
+     "tip": "Încearcă întâi o etichetă cu telefonul tău, înainte să tipărești toate colile. Pentru că fișa stă în cod, scanarea nu cere cont. Primul document e gratuit, cu filigran."
+    },
+    "en": {
+     "title": "Piece labels on A4 sheets",
+     "use": "After cutting, parts look alike. Stick a label on each one with its name, size, material, edging and a QR code.",
+     "steps": [
+      "Open **Documents**, group **Cutting and supplier**.",
+      "Tap **Piece labels**. Each cut part has its own label; rails, LED strips and other accessories get none.",
+      "In the print window choose A4 paper.",
+      "Cut the labels along the dotted lines and stick them on the parts.",
+      "Scan the QR code with your phone: the part sheet opens."
+     ],
+     "tip": "Test one label with your own phone before you print all the sheets. The part's data is in the code, so scanning needs no account. The first document is free, with a watermark."
+    },
+    "it": {
+     "title": "Etichette pezzi su fogli A4",
+     "use": "Dopo il taglio i pezzi si somigliano. Su ognuno incolli un’etichetta con nome, misura, materiale, bordo e un codice QR.",
+     "steps": [
+      "Apri **Documenti**, gruppo **Taglio e fornitore**.",
+      "Tocca **Etichette pezzi**. Ogni pezzo tagliato ha la sua etichetta; aste, strisce LED e altri accessori no.",
+      "Nella finestra di stampa scegli la carta A4.",
+      "Taglia le etichette lungo le linee tratteggiate e incollale sui pezzi.",
+      "Scansiona il codice QR con il telefono: si apre la scheda del pezzo."
+     ],
+     "tip": "Prova prima un’etichetta con il tuo telefono, poi stampa tutti i fogli. I dati del pezzo sono nel codice, quindi la scansione non richiede un account. Il primo documento è gratuito, con filigrana."
+    },
+    "fr": {
+     "title": "Étiquettes pièces sur feuilles A4",
+     "use": "Après la coupe, les pièces se ressemblent. Collez sur chacune une étiquette avec son nom, sa cote, son matériau, ses chants et un code QR.",
+     "steps": [
+      "Ouvrez **Documents**, groupe **Débit et fournisseur**.",
+      "Touchez **Étiquettes pièces**. Chaque pièce coupée a son étiquette ; les tringles, bandes LED et autres accessoires n’en ont pas.",
+      "Dans la fenêtre d’impression, choisissez le papier A4.",
+      "Découpez les étiquettes le long des pointillés et collez-les sur les pièces.",
+      "Scannez le code QR avec votre téléphone : la fiche de la pièce s’ouvre."
+     ],
+     "tip": "Essayez d’abord une étiquette avec votre téléphone avant d’imprimer toutes les feuilles. Les données de la pièce sont dans le code : le scan ne demande pas de compte. Le premier document est gratuit, avec filigrane."
+    },
+    "de": {
+     "title": "Teileetiketten auf A4-Bögen",
+     "use": "Nach dem Zuschnitt sehen sich die Teile ähnlich. Kleben Sie auf jedes ein Etikett mit Name, Maß, Material, Kante und QR-Code.",
+     "steps": [
+      "Öffnen Sie **Dokumente**, Gruppe **Zuschnitt und Lieferant**.",
+      "Tippen Sie auf **Teileetiketten**. Jedes zugeschnittene Teil hat sein Etikett; Stangen, LED-Streifen und anderes Zubehör bekommen keines.",
+      "Wählen Sie im Druckfenster das Papierformat A4.",
+      "Schneiden Sie die Etiketten an den gepunkteten Linien und kleben Sie sie auf die Teile.",
+      "Scannen Sie den QR-Code mit dem Telefon: Das Teileblatt öffnet sich."
+     ],
+     "tip": "Testen Sie zuerst ein Etikett mit Ihrem Telefon, bevor Sie alle Bögen drucken. Die Daten des Teils stehen im Code, das Scannen braucht kein Konto. Das erste Dokument ist kostenlos, mit Wasserzeichen."
+    },
+    "pl": {
+     "title": "Etykiety elementów na arkuszach A4",
+     "use": "Po cięciu elementy są do siebie podobne. Na każdy naklejasz etykietę z nazwą, wymiarem, materiałem, obrzeżem i kodem QR.",
+     "steps": [
+      "Otwórz **Dokumenty**, grupa **Cięcie i dostawca**.",
+      "Dotknij **Etykiety elementów**. Każdy pocięty element ma swoją etykietę; drążki, taśmy LED i inne akcesoria jej nie mają.",
+      "W oknie drukowania wybierz papier A4.",
+      "Potnij etykiety wzdłuż kropkowanych linii i naklej je na elementy.",
+      "Zeskanuj kod QR telefonem: otworzy się karta elementu."
+     ],
+     "tip": "Najpierw sprawdź jedną etykietę swoim telefonem, potem drukuj wszystkie arkusze. Dane elementu są w kodzie, więc skanowanie nie wymaga konta. Pierwszy dokument jest darmowy, ze znakiem wodnym."
+    },
+    "es": {
+     "title": "Etiquetas de piezas en hojas A4",
+     "use": "Después de cortar, las piezas se parecen. Pegas en cada una una etiqueta con su nombre, medida, material, canto y un código QR.",
+     "steps": [
+      "Abre **Documentos**, grupo **Corte y proveedor**.",
+      "Toca **Etiquetas de piezas**. Cada pieza cortada tiene su etiqueta; las barras, tiras LED y otros accesorios no llevan.",
+      "En la ventana de impresión elige papel A4.",
+      "Corta las etiquetas por las líneas de puntos y pégalas en las piezas.",
+      "Escanea el código QR con el teléfono: se abre la ficha de la pieza."
+     ],
+     "tip": "Prueba antes una etiqueta con tu teléfono y después imprime todas las hojas. Los datos de la pieza van en el código, así que escanear no pide cuenta. El primer documento es gratis, con marca de agua."
+    }
+   }
+  },
+  {
+   "id": "btnLabelsRoll",
+   "els": [
+    "btnLabelsRoll"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Etichete pe rolă 100 × 50 mm, la imprimantă termică",
+     "use": "Ai o imprimantă termică de 4 inch în atelier. Obții aceleași etichete ca pe A4, câte una pe pagină, cu litere și cod QR mai mari.",
+     "steps": [
+      "Deschide aplicația pe calculatorul legat la imprimantă: **ebanist.com/app**.",
+      "Mergi la **Documente**, grupa **Debitare și furnizor**.",
+      "Apasă **Etichete pe rolă 100 × 50**.",
+      "În fereastra de tipărire alege hârtia de 100 × 50 mm, fără margini, scara 100 %.",
+      "Tipărește întâi o singură etichetă și scaneaz-o cu telefonul."
+     ],
+     "tip": "Din aplicația Android nu se pot tipări: butonul îți spune să folosești calculatorul. Formatul nu a fost încă încercat de noi pe o imprimantă reală, așa că verifică prima etichetă. Primul document e gratuit, cu filigran."
+    },
+    "en": {
+     "title": "Roll labels 100 × 50 mm on a thermal printer",
+     "use": "You have a 4-inch thermal printer in the workshop. You get the same labels as on A4, one per page, with larger text and QR code.",
+     "steps": [
+      "Open the app on the computer connected to the printer: **ebanist.com/app**.",
+      "Go to **Documents**, group **Cutting and supplier**.",
+      "Tap **Roll labels 100 × 50**.",
+      "In the print window choose 100 × 50 mm paper, no margins, scale 100%.",
+      "Print a single label first and scan it with your phone."
+     ],
+     "tip": "They cannot be printed from the Android app: the button tells you to use a computer. We have not yet tested this format on a real printer, so check the first label. The first document is free, with a watermark."
+    },
+    "it": {
+     "title": "Etichette su rotolo 100 × 50 mm con stampante termica",
+     "use": "Hai una stampante termica da 4 pollici in laboratorio. Ottieni le stesse etichette dell’A4, una per pagina, con testo e codice QR più grandi.",
+     "steps": [
+      "Apri l’app sul computer collegato alla stampante: **ebanist.com/app**.",
+      "Vai su **Documenti**, gruppo **Taglio e fornitore**.",
+      "Tocca **Etichette su rotolo 100 × 50**.",
+      "Nella finestra di stampa scegli il formato 100 × 50 mm, senza margini, scala 100 %.",
+      "Stampa prima una sola etichetta e scansionala con il telefono."
+     ],
+     "tip": "Dall’app Android non si possono stampare: il pulsante ti dice di usare il computer. Non abbiamo ancora provato questo formato su una stampante reale, quindi controlla la prima etichetta. Il primo documento è gratuito, con filigrana."
+    },
+    "fr": {
+     "title": "Étiquettes en rouleau 100 × 50 mm sur imprimante thermique",
+     "use": "Vous avez une imprimante thermique 4 pouces à l’atelier. Vous obtenez les mêmes étiquettes que sur A4, une par page, avec un texte et un code QR plus grands.",
+     "steps": [
+      "Ouvrez l’application sur l’ordinateur relié à l’imprimante : **ebanist.com/app**.",
+      "Allez dans **Documents**, groupe **Débit et fournisseur**.",
+      "Touchez **Étiquettes en rouleau 100 × 50**.",
+      "Dans la fenêtre d’impression, choisissez le format 100 × 50 mm, sans marges, échelle 100 %.",
+      "Imprimez d’abord une seule étiquette et scannez-la avec votre téléphone."
+     ],
+     "tip": "L’impression n’est pas possible depuis l’application Android : le bouton vous renvoie vers l’ordinateur. Nous n’avons pas encore essayé ce format sur une vraie imprimante, vérifiez donc la première étiquette. Le premier document est gratuit, avec filigrane."
+    },
+    "de": {
+     "title": "Rollenetiketten 100 × 50 mm mit Thermodrucker",
+     "use": "Sie haben einen 4-Zoll-Thermodrucker in der Werkstatt. Sie erhalten dieselben Etiketten wie auf A4, eines pro Seite, mit größerer Schrift und größerem QR-Code.",
+     "steps": [
+      "Öffnen Sie die App auf dem Computer am Drucker: **ebanist.com/app**.",
+      "Gehen Sie zu **Dokumente**, Gruppe **Zuschnitt und Lieferant**.",
+      "Tippen Sie auf **Rollenetiketten 100 × 50**.",
+      "Wählen Sie im Druckfenster das Papier 100 × 50 mm, ohne Ränder, Skalierung 100 %.",
+      "Drucken Sie zuerst ein einziges Etikett und scannen Sie es mit dem Telefon."
+     ],
+     "tip": "Aus der Android-App ist der Druck nicht möglich: Die Taste verweist Sie auf den Computer. Wir haben dieses Format noch nicht auf einem echten Drucker getestet, prüfen Sie also das erste Etikett. Das erste Dokument ist kostenlos, mit Wasserzeichen."
+    },
+    "pl": {
+     "title": "Etykiety z rolki 100 × 50 mm na drukarce termicznej",
+     "use": "Masz w warsztacie drukarkę termiczną 4 cale. Dostajesz te same etykiety co na A4, po jednej na stronie, z większym tekstem i kodem QR.",
+     "steps": [
+      "Otwórz aplikację na komputerze podłączonym do drukarki: **ebanist.com/app**.",
+      "Przejdź do **Dokumenty**, grupa **Cięcie i dostawca**.",
+      "Dotknij **Etykiety z rolki 100 × 50**.",
+      "W oknie drukowania wybierz papier 100 × 50 mm, bez marginesów, skala 100%.",
+      "Najpierw wydrukuj jedną etykietę i zeskanuj ją telefonem."
+     ],
+     "tip": "Z aplikacji Android nie da się ich drukować: przycisk odsyła do komputera. Nie sprawdziliśmy jeszcze tego formatu na prawdziwej drukarce, więc skontroluj pierwszą etykietę. Pierwszy dokument jest darmowy, ze znakiem wodnym."
+    },
+    "es": {
+     "title": "Etiquetas en rollo 100 × 50 mm con impresora térmica",
+     "use": "Tienes una impresora térmica de 4 pulgadas en el taller. Obtienes las mismas etiquetas que en A4, una por página, con letra y código QR más grandes.",
+     "steps": [
+      "Abre la app en el ordenador conectado a la impresora: **ebanist.com/app**.",
+      "Ve a **Documentos**, grupo **Corte y proveedor**.",
+      "Toca **Etiquetas en rollo 100 × 50**.",
+      "En la ventana de impresión elige papel de 100 × 50 mm, sin márgenes, escala 100 %.",
+      "Imprime primero una sola etiqueta y escanéala con el teléfono."
+     ],
+     "tip": "Desde la app de Android no se pueden imprimir: el botón te dice que uses el ordenador. Todavía no hemos probado este formato en una impresora real, así que comprueba la primera etiqueta. El primer documento es gratis, con marca de agua."
+    }
+   }
+  },
+  {
+   "id": "btnLab",
+   "els": [
+    "btnLab"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Pachet laborator: piesele, fără prețuri",
+     "use": "Dai lucrarea altui atelier care folosește tot Ebanist. Trimiți un fișier cu piesele, fără prețuri și fără numele clientului.",
+     "steps": [
+      "Deschide **Documente**, grupa **Debitare și furnizor**.",
+      "Apasă **Pachet laborator**.",
+      "Verifică fiecare corp, bifează **Am verificat cotele și grosimile** și apasă **Generează distinta**.",
+      "Trimite fișierul primit. Dacă telefonul poate, se deschide direct fereastra de partajare; altfel fișierul se descarcă.",
+      "Celălalt atelier îl deschide în Ebanist, din **Proiecte**, cu **Importă**."
+     ],
+     "tip": "Fișierul conține numele proiectului. Dacă ai scris acolo numele clientului, schimbă-l înainte. Ajung numai piesele, cu cote, cant și material, nu și corpurile 3D."
+    },
+    "en": {
+     "title": "Workshop package: the parts, without prices",
+     "use": "You hand the job to another workshop that also uses Ebanist. You send a file with the parts, without prices or the client's name.",
+     "steps": [
+      "Open **Documents**, group **Cutting and supplier**.",
+      "Tap **Workshop package**.",
+      "Check each unit, tick **I have checked sizes and thicknesses** and tap **Generate the cut list**.",
+      "Send the file. If your phone allows it, the share window opens directly; otherwise the file is downloaded.",
+      "The other workshop opens it in Ebanist, in **Projects**, with **Import**."
+     ],
+     "tip": "The file contains the project name. If you put the client's name there, change it first. Only the parts are sent, with sizes, edging and material, not the 3D units."
+    },
+    "it": {
+     "title": "Pacchetto laboratorio: i pezzi, senza prezzi",
+     "use": "Passi il lavoro a un altro laboratorio che usa anche lui Ebanist. Mandi un file con i pezzi, senza prezzi e senza il nome del cliente.",
+     "steps": [
+      "Apri **Documenti**, gruppo **Taglio e fornitore**.",
+      "Tocca **Pacchetto laboratorio**.",
+      "Controlla ogni mobile, spunta **Ho verificato quote e grossezze** e tocca **Genera la distinta**.",
+      "Manda il file. Se il telefono lo permette si apre subito la finestra di condivisione; altrimenti il file viene scaricato.",
+      "L’altro laboratorio lo apre in Ebanist, da **Progetti**, con **Importa**."
+     ],
+     "tip": "Il file contiene il nome del progetto. Se lì hai scritto il nome del cliente, cambialo prima. Arrivano solo i pezzi, con misure, bordo e materiale, non i mobili in 3D."
+    },
+    "fr": {
+     "title": "Paquet atelier : les pièces, sans les prix",
+     "use": "Vous confiez le travail à un autre atelier qui utilise aussi Ebanist. Vous envoyez un fichier avec les pièces, sans prix ni nom du client.",
+     "steps": [
+      "Ouvrez **Documents**, groupe **Débit et fournisseur**.",
+      "Touchez **Paquet atelier**.",
+      "Vérifiez chaque meuble, cochez **J'ai vérifié les cotes et les épaisseurs** et touchez **Générer la liste de débit**.",
+      "Envoyez le fichier. Si votre téléphone le permet, la fenêtre de partage s’ouvre directement ; sinon le fichier est téléchargé.",
+      "L’autre atelier l’ouvre dans Ebanist, depuis **Projets**, avec **Importer**."
+     ],
+     "tip": "Le fichier contient le nom du projet. Si vous y avez mis le nom du client, changez-le avant. Seules les pièces sont transmises, avec cotes, chants et matériau, pas les meubles en 3D."
+    },
+    "de": {
+     "title": "Werkstattpaket: die Teile, ohne Preise",
+     "use": "Sie geben den Auftrag an eine andere Werkstatt, die auch Ebanist nutzt. Sie senden eine Datei mit den Teilen, ohne Preise und ohne Kundennamen.",
+     "steps": [
+      "Öffnen Sie **Dokumente**, Gruppe **Zuschnitt und Lieferant**.",
+      "Tippen Sie auf **Werkstattpaket**.",
+      "Prüfen Sie jedes Möbel, haken Sie **Ich habe Maße und Stärken geprüft** an und tippen Sie auf **Zuschnittliste erzeugen**.",
+      "Senden Sie die Datei. Wenn Ihr Telefon es kann, öffnet sich direkt das Teilen-Fenster; sonst wird die Datei heruntergeladen.",
+      "Die andere Werkstatt öffnet sie in Ebanist unter **Projekte** mit **Importieren**."
+     ],
+     "tip": "Die Datei enthält den Projektnamen. Steht dort der Name des Kunden, ändern Sie ihn vorher. Übertragen werden nur die Teile mit Maßen, Kanten und Material, nicht die 3D-Möbel."
+    },
+    "pl": {
+     "title": "Pakiet dla warsztatu: elementy bez cen",
+     "use": "Oddajesz pracę innemu warsztatowi, który też używa Ebanist. Wysyłasz plik z elementami, bez cen i bez nazwiska klienta.",
+     "steps": [
+      "Otwórz **Dokumenty**, grupa **Cięcie i dostawca**.",
+      "Dotknij **Pakiet dla warsztatu**.",
+      "Sprawdź każdy mebel, zaznacz **Sprawdziłem wymiary i grubości** i dotknij **Generuj listę formatek**.",
+      "Wyślij plik. Jeśli telefon na to pozwala, od razu otwiera się okno udostępniania; w innym razie plik się pobiera.",
+      "Drugi warsztat otwiera go w Ebanist, w **Projekty**, przyciskiem **Importuj**."
+     ],
+     "tip": "Plik zawiera nazwę projektu. Jeśli jest w niej nazwisko klienta, najpierw ją zmień. Przekazywane są tylko elementy z wymiarami, obrzeżem i materiałem, bez mebli w 3D."
+    },
+    "es": {
+     "title": "Paquete de taller: las piezas, sin precios",
+     "use": "Pasas el trabajo a otro taller que también usa Ebanist. Envías un archivo con las piezas, sin precios y sin el nombre del cliente.",
+     "steps": [
+      "Abre **Documentos**, grupo **Corte y proveedor**.",
+      "Toca **Paquete de taller**.",
+      "Revisa cada mueble, marca **He comprobado medidas y grosores** y toca **Generar la lista de despiece**.",
+      "Envía el archivo. Si tu teléfono lo permite, se abre directamente la ventana de compartir; si no, el archivo se descarga.",
+      "El otro taller lo abre en Ebanist, desde **Proyectos**, con **Importar**."
+     ],
+     "tip": "El archivo lleva el nombre del proyecto. Si ahí pusiste el nombre del cliente, cámbialo antes. Solo se envían las piezas, con medidas, canto y material, no los muebles en 3D."
+    }
+   }
+  },
+  {
+   "id": "btnOrder",
+   "els": [
+    "btnOrder"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Comandă furnizor: ce ai de cumpărat",
+     "use": "Vrei să știi ce comanzi înainte să începi. Obții o listă cu plăcile, metrii de cant și feroneria proiectului.",
+     "steps": [
+      "Verifică întâi resturile din **Debitare**, **Resturi în stoc**: ce ai în stoc se folosește primul.",
+      "Deschide **Documente**, grupa **Debitare și furnizor**.",
+      "Apasă **Comandă furnizor**.",
+      "În fereastra de tipărire alege imprimanta sau salvarea ca PDF.",
+      "Verifică în lista furnizorului codurile și cantitățile, apoi trimite comanda."
+     ],
+     "tip": "Metrii de cant au deja 10% în plus pentru pierderi. Lista nu are prețuri. Unele articole de feronerie nu au cod întreg: le alegi din catalogul actual al furnizorului. Primul document e gratuit, cu filigran."
+    },
+    "en": {
+     "title": "Supplier order: what you need to buy",
+     "use": "You want to know what to order before you start. You get a list with the boards, metres of edging and hardware for the project.",
+     "steps": [
+      "Check your offcuts first in **Layout**, **Offcut stock**: what you have in stock is used first.",
+      "Open **Documents**, group **Cutting and supplier**.",
+      "Tap **Supplier order**.",
+      "In the print window choose your printer or save as PDF.",
+      "Check the codes and quantities against the supplier's catalog, then send the order."
+     ],
+     "tip": "The metres of edging already include 10% for waste. The list has no prices. Some hardware items have no complete code: choose them from the supplier's current catalog. The first document is free, with a watermark."
+    },
+    "it": {
+     "title": "Ordine fornitore: cosa devi comprare",
+     "use": "Vuoi sapere cosa ordinare prima di iniziare. Ottieni una lista con pannelli, metri di bordo e ferramenta del progetto.",
+     "steps": [
+      "Controlla prima i ritagli in **Taglio**, **Ritagli in magazzino**: quello che hai in magazzino si usa per primo.",
+      "Apri **Documenti**, gruppo **Taglio e fornitore**.",
+      "Tocca **Ordine fornitore**.",
+      "Nella finestra di stampa scegli la stampante o il salvataggio in PDF.",
+      "Verifica codici e quantità sul catalogo del fornitore, poi manda l’ordine."
+     ],
+     "tip": "I metri di bordo hanno già il 10% in più per lo sfrido. La lista non ha prezzi. Alcuni articoli di ferramenta non hanno il codice completo: sceglili dal catalogo attuale del fornitore. Il primo documento è gratuito, con filigrana."
+    },
+    "fr": {
+     "title": "Commande fournisseur : ce qu’il faut acheter",
+     "use": "Vous voulez savoir quoi commander avant de commencer. Vous obtenez une liste avec les panneaux, les mètres de chant et la quincaillerie du projet.",
+     "steps": [
+      "Vérifiez d’abord vos chutes dans **Découpe**, **Chutes en stock** : ce que vous avez en stock est utilisé en premier.",
+      "Ouvrez **Documents**, groupe **Débit et fournisseur**.",
+      "Touchez **Commande fournisseur**.",
+      "Dans la fenêtre d’impression, choisissez l’imprimante ou l’enregistrement en PDF.",
+      "Vérifiez les codes et les quantités dans le catalogue du fournisseur, puis envoyez la commande."
+     ],
+     "tip": "Les mètres de chant comptent déjà 10 % de chute. La liste n’a pas de prix. Certains articles de quincaillerie n’ont pas de code complet : choisissez-les dans le catalogue actuel du fournisseur. Le premier document est gratuit, avec filigrane."
+    },
+    "de": {
+     "title": "Lieferantenbestellung: was Sie kaufen müssen",
+     "use": "Sie möchten vor dem Start wissen, was zu bestellen ist. Sie erhalten eine Liste mit Platten, Metern Kante und Beschlägen des Projekts.",
+     "steps": [
+      "Prüfen Sie zuerst Ihre Reste unter **Aufteilung**, **Restplatten-Lager**: Was auf Lager ist, wird zuerst verwendet.",
+      "Öffnen Sie **Dokumente**, Gruppe **Zuschnitt und Lieferant**.",
+      "Tippen Sie auf **Lieferantenbestellung**.",
+      "Wählen Sie im Druckfenster den Drucker oder das Speichern als PDF.",
+      "Vergleichen Sie Artikelnummern und Mengen mit dem Katalog des Lieferanten und senden Sie die Bestellung ab."
+     ],
+     "tip": "Die Kantenmeter enthalten schon 10 % Verschnitt. Die Liste enthält keine Preise. Manche Beschläge haben keine vollständige Artikelnummer: Wählen Sie sie im aktuellen Katalog des Lieferanten. Das erste Dokument ist kostenlos, mit Wasserzeichen."
+    },
+    "pl": {
+     "title": "Zamówienie u dostawcy: co trzeba kupić",
+     "use": "Chcesz wiedzieć, co zamówić, zanim zaczniesz. Dostajesz listę z płytami, metrami obrzeża i okuciami projektu.",
+     "steps": [
+      "Najpierw sprawdź resztki w **Rozkrój**, **Magazyn resztek**: to, co masz w magazynie, jest używane najpierw.",
+      "Otwórz **Dokumenty**, grupa **Cięcie i dostawca**.",
+      "Dotknij **Zamówienie u dostawcy**.",
+      "W oknie drukowania wybierz drukarkę albo zapis do PDF.",
+      "Sprawdź kody i ilości w katalogu dostawcy, potem wyślij zamówienie."
+     ],
+     "tip": "Metry obrzeża zawierają już 10% na odpad. Lista nie ma cen. Niektóre okucia nie mają pełnego kodu: wybierz je z aktualnego katalogu dostawcy. Pierwszy dokument jest darmowy, ze znakiem wodnym."
+    },
+    "es": {
+     "title": "Pedido al proveedor: lo que tienes que comprar",
+     "use": "Quieres saber qué pedir antes de empezar. Obtienes una lista con los tableros, los metros de canto y los herrajes del proyecto.",
+     "steps": [
+      "Revisa antes tus retales en **Corte**, **Almacén de retales**: lo que tienes en el almacén se usa primero.",
+      "Abre **Documentos**, grupo **Corte y proveedor**.",
+      "Toca **Pedido al proveedor**.",
+      "En la ventana de impresión elige la impresora o guardar como PDF.",
+      "Comprueba los códigos y las cantidades en el catálogo del proveedor y envía el pedido."
+     ],
+     "tip": "Los metros de canto ya incluyen un 10% de desperdicio. La lista no lleva precios. Algunos herrajes no tienen el código completo: elígelos en el catálogo actual del proveedor. El primer documento es gratis, con marca de agua."
+    }
+   }
+  },
+  {
+   "id": "btnCsv",
+   "els": [
+    "btnCsv",
+    "btnShare"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "CSV: lista pentru calculator",
+     "use": "Debitatorul îți cere lista într-un tabel, nu pe hârtie. Obții un fișier CSV cu toate piesele, care se deschide în programele de calcul tabelar.",
+     "steps": [
+      "Deschide **Documente**, grupa **Debitare și furnizor**.",
+      "Apasă **CSV** ca să salvezi fișierul pe dispozitiv.",
+      "Verifică fiecare corp, bifează **Am verificat cotele și grosimile** și apasă **Generează distinta**.",
+      "Vrei să-l trimiți pe loc? Apasă **Trimite CSV** și alege aplicația, de exemplu e-mailul."
+     ],
+     "tip": "Coloanele sunt despărțite prin punct și virgulă, cu titlurile în limba aplicației. Lista are cotele finite și nu are prețuri. Și **Trimite CSV** trece prin foaia de verificare. Dacă telefonul nu poate partaja fișiere, CSV-ul se descarcă."
+    },
+    "en": {
+     "title": "CSV: the list for a computer",
+     "use": "Your cutting service wants the list as a table, not on paper. You get a CSV file with all the parts, which opens in spreadsheet programs.",
+     "steps": [
+      "Open **Documents**, group **Cutting and supplier**.",
+      "Tap **CSV** to save the file on your device.",
+      "Check each unit, tick **I have checked sizes and thicknesses** and tap **Generate the cut list**.",
+      "Want to send it right away? Tap **Share CSV** and pick an app, for example e-mail."
+     ],
+     "tip": "The columns are separated by semicolons, with headings in the app's language. The list has finished sizes and no prices. **Share CSV** goes through the check sheet too. If your phone cannot share files, the CSV is downloaded."
+    },
+    "it": {
+     "title": "CSV: la lista per il computer",
+     "use": "Chi taglia per te vuole la lista in una tabella, non su carta. Ottieni un file CSV con tutti i pezzi, che si apre nei fogli di calcolo.",
+     "steps": [
+      "Apri **Documenti**, gruppo **Taglio e fornitore**.",
+      "Tocca **CSV** per salvare il file sul dispositivo.",
+      "Controlla ogni mobile, spunta **Ho verificato quote e grossezze** e tocca **Genera la distinta**.",
+      "Vuoi mandarlo subito? Tocca **Condividi CSV** e scegli l’app, per esempio l’e-mail."
+     ],
+     "tip": "Le colonne sono separate da punto e virgola, con i titoli nella lingua dell’app. La lista ha le misure finite e non ha prezzi. Anche **Condividi CSV** passa dal foglio di controllo. Se il telefono non può condividere file, il CSV viene scaricato."
+    },
+    "fr": {
+     "title": "CSV : la liste pour l’ordinateur",
+     "use": "Votre débiteur veut la liste dans un tableau, pas sur papier. Vous obtenez un fichier CSV avec toutes les pièces, qui s’ouvre dans un tableur.",
+     "steps": [
+      "Ouvrez **Documents**, groupe **Débit et fournisseur**.",
+      "Touchez **CSV** pour enregistrer le fichier sur votre appareil.",
+      "Vérifiez chaque meuble, cochez **J'ai vérifié les cotes et les épaisseurs** et touchez **Générer la liste de débit**.",
+      "Vous voulez l’envoyer tout de suite ? Touchez **Partager le CSV** et choisissez l’application, par exemple l’e-mail."
+     ],
+     "tip": "Les colonnes sont séparées par des points-virgules, avec les titres dans la langue de l’application. La liste donne les cotes finies, sans prix. **Partager le CSV** passe aussi par la feuille de contrôle. Si votre téléphone ne peut pas partager de fichiers, le CSV est téléchargé."
+    },
+    "de": {
+     "title": "CSV: die Liste für den Computer",
+     "use": "Ihr Zuschnittbetrieb möchte die Liste als Tabelle, nicht auf Papier. Sie erhalten eine CSV-Datei mit allen Teilen, die sich in Tabellenprogrammen öffnen lässt.",
+     "steps": [
+      "Öffnen Sie **Dokumente**, Gruppe **Zuschnitt und Lieferant**.",
+      "Tippen Sie auf **CSV**, um die Datei auf Ihrem Gerät zu speichern.",
+      "Prüfen Sie jedes Möbel, haken Sie **Ich habe Maße und Stärken geprüft** an und tippen Sie auf **Zuschnittliste erzeugen**.",
+      "Möchten Sie sie gleich senden? Tippen Sie auf **CSV teilen** und wählen Sie die App, zum Beispiel E-Mail."
+     ],
+     "tip": "Die Spalten sind durch Semikolon getrennt, die Überschriften stehen in der Sprache der App. Die Liste enthält Fertigmaße und keine Preise. Auch **CSV teilen** geht über das Prüfblatt. Kann Ihr Telefon keine Dateien teilen, wird die CSV-Datei heruntergeladen."
+    },
+    "pl": {
+     "title": "CSV: lista na komputer",
+     "use": "Firma, która tnie płyty, chce listy w tabeli, a nie na papierze. Dostajesz plik CSV ze wszystkimi elementami, który otwiera się w arkuszu kalkulacyjnym.",
+     "steps": [
+      "Otwórz **Dokumenty**, grupa **Cięcie i dostawca**.",
+      "Dotknij **CSV**, aby zapisać plik na urządzeniu.",
+      "Sprawdź każdy mebel, zaznacz **Sprawdziłem wymiary i grubości** i dotknij **Generuj listę formatek**.",
+      "Chcesz wysłać go od razu? Dotknij **Udostępnij CSV** i wybierz aplikację, na przykład e-mail."
+     ],
+     "tip": "Kolumny są rozdzielone średnikami, a nagłówki są w języku aplikacji. Lista ma wymiary gotowe i nie ma cen. **Udostępnij CSV** też przechodzi przez kartę kontrolną. Jeśli telefon nie może udostępniać plików, CSV się pobiera."
+    },
+    "es": {
+     "title": "CSV: la lista para el ordenador",
+     "use": "Quien te corta los tableros quiere la lista en una tabla, no en papel. Obtienes un archivo CSV con todas las piezas, que se abre en una hoja de cálculo.",
+     "steps": [
+      "Abre **Documentos**, grupo **Corte y proveedor**.",
+      "Toca **CSV** para guardar el archivo en tu dispositivo.",
+      "Revisa cada mueble, marca **He comprobado medidas y grosores** y toca **Generar la lista de despiece**.",
+      "¿Quieres enviarlo ya? Toca **Compartir CSV** y elige la app, por ejemplo el correo."
+     ],
+     "tip": "Las columnas van separadas por punto y coma, con los títulos en el idioma de la app. La lista lleva las medidas acabadas y no lleva precios. **Compartir CSV** también pasa por la hoja de control. Si tu teléfono no puede compartir archivos, el CSV se descarga."
+    }
+   }
+  }
+ ]
+}

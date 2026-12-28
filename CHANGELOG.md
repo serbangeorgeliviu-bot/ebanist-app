@@ -3,6 +3,32 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.222.0 — 27 decembrie 2026
+
+**Greșelile găsite la scrierea ghidurilor (D-317).**
+
+- Un link din ghiduri sau de pe o etichetă, deschis cu aplicația pornită, nu mai e luat drept «Înapoi»: două la rând scoteau omul din aplicație.
+- **Deviz, comandă, pașaport:** mecanismul de ridicare ales pe corp (`cfg.lift`), unitatea și alimentatorul lui apăreau cu articolul și prețul implicit. Acum e articolul ales. Devizele vechi cu uși care se ridică își schimbă prețul la redeschidere.
+- **Fișa de montaj (tipărită, A3, dosar tehnic):** un sistem glisant sau pliant are toate codurile lui, cu cantitatea fiecăruia; la fel lateralele de sertar, senzorul LED și alimentatoarele.
+- **Constructor:** «Bară umerașe» și «Rafturi» bat conținutul pe secțiuni rămas de la modelul dinainte; balamalele se aleg și la uși puse la cotă; corpul de pornire are numele în limba aplicației; sub camera 3D stau totalurile proiectului; sarcina raftului nu se mai scrie sub 200 mm.
+- **Import CSV:** antete cu diacritice și «Cantitate»; numărul arătat e de bucăți.
+- **Pe telefon:** bifele au mărimea lor; «Arată pe plan» arată planul; la «Izolează» se vede piesa; etichetele câmpurilor nu se mai suprapun.
+- **Planșa A3:** cotele mici stau pe un rând al lor, fără suprapuneri. **Catalog:** materialele proprii sunt primele.
+- **Foaia de închidere** dinaintea PDF-ului și CSV-ului avea titlul funcției «Se deschide tot?»; are iar titlul ei. **«Trimite CSV»** trece și el prin ea.
+- **Stoc:** resturile puse în stoc din planul unui proiect nu se mai scad din același plan (cereau mai puține plăci noi) și nu se dublează la a doua apăsare.
+- **«Vedere explodată»** în camera întreagă trece singură pe un corp.
+- **Texte:** Gratuit/Pro corectate («În camera ta» și AR se văd gratuit), RoomScan e în probe, nume de ecrane, germana cu «Sie», franceza cu «vous».
+
+## Site — 27 decembrie 2026
+
+**Prima pagină scurtată la jumătate (D-316).** Rămân: proiectele, blogul, „Un corp. Cinci foi.”, ecranele, categoriile ca plăci mici spre ghiduri, cazul real, clipurile cu rețelele sociale, prețul (tabelul Gratuit/Pro pliat), întrebările. Funcțiile pe larg, documentele, „pentru cine” și lucrările sunt pe pagina nouă `/features/`, în 7 limbi. Linkurile vechi (`/#features`, `/#work`, `/#sheets`…) duc la locul nou.
+
+## 5.221.0 — 27 decembrie 2026
+
+**«How to» (D-315).** Pe site, `/howto/` explică fiecare funcție din «Toate funcțiile», pe categorii, în 7 limbi, cu imagini și clipuri scoase din aplicație. În aplicație: «?» lângă fiecare funcție și linkul din Ajutor. Butonul «Încearcă în aplicație» de pe site deschide funcția prin `#fn=<buton>`.
+
+**Reparat:** «Toate funcțiile», deschisă înainte de prima intrare în Proiectează, nu arăta Corpurile mele, Bază sub lavoar, Dulap cu oglindă, Coloană de baie și Decor.
+
 ## 5.220.0 — 27 decembrie 2026
 
 **Simplu / Complet în Proiectează (D-314).** Simplu arată 14 câmpuri la un dulap, plus cele trei materiale, în loc de 99. Un câmp cu altă valoare decât cea de pornire se vede și în Simplu, iar valorile ascunse rămân în corp: distinta e aceeași. Pornesc pe Simplu numai instalările noi; cine folosește deja aplicația rămâne pe Complet. Alegerea e a dispozitivului.
