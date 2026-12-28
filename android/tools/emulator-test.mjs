@@ -98,7 +98,9 @@ console.log("WebView:", await ev("navigator.userAgent"), "· WebGL:", await ev(`
 const w0 = await size(); shot("normala"); ok("fără alegere: pagina are lățimea ecranului", w0[1] === 1 && (await ev("EbanistAndroid.textScale()")) === 100, w0);
 { const o = await over("t100"); ok("fără alegere: nimic nu iese din ecran (martor)", !o.length, o); }
 for (const s of [115, 130]) {
-  await ev(`EbanistAndroid.setTextScale(${s})`); await wait(4000); const w = await size(); shot("text-" + s);
+  await ev(`EbanistAndroid.setTextScale(${s})`); const t = Date.now(); let w;
+  do { await wait(300); w = await size(); } while (!(near(w[0], w0[0] * 100 / s) && near(w[2], w[0])) && Date.now() - t < 20000);
+  console.log(`  reașezată în ${Date.now() - t} ms (emulator fără placă video)`); await calm("text-" + s);
   ok(`text ${s} %: pagina se reașază pe lățimea ecranului`, near(w[0], w0[0] * 100 / s) && near(w[2], w[0]), w);
   const o = await over("t" + s); ok(`text ${s} %: nimic nu iese din ecran`, !o.length, o);
 }
