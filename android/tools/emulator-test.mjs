@@ -44,10 +44,10 @@ const over = () => ev(`(async()=>{const o=[];for(const v of ["projects","build",
 
 /* PDF-ul pe care îl vede dialogul de tipărire: ia fișierul din printspooler (emulator cu root) */
 async function pdf(n) {
-  sh("rm -f /data/data/com.android.printspooler/files/* /data/data/com.android.printspooler/cache/*");
+  sh("find /data/data/com.android.printspooler /data/user_de/0/com.android.printspooler -type f -name '*.pdf' -exec rm -f {} + 2>/dev/null; true");
   await ev(`setView("list");EbanistAndroid.print("proba")`);
   let f = "";
-  for (let i = 0; i < 30 && !f; i++) { await wait(1000); f = sh("find /data/data/com.android.printspooler /data/user_de/0/com.android.printspooler -type f -name '*.pdf' -size +2k 2>/dev/null | head -1"); }
+  for (let i = 0; i < 30 && !f; i++) { await wait(1000); f = sh("find /data/data/com.android.printspooler /data/user_de/0/com.android.printspooler -type f -name '*.pdf' -size +2k 2>/dev/null | head -1; true"); }
   await wait(2500); shot("tiparire-" + n);
   let b = null; if (f) { b = adb("exec-out", "cat", f); writeFileSync(`${OUT}/${n}.pdf`, b); }
   sh("input keyevent 4"); await wait(1500);
