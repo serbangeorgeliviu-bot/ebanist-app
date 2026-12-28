@@ -63,3 +63,30 @@ test("ștergere: plase de siguranță — listă goală, listă de dimensiunea p
   assert.deepStrictEqual(S.remoteDeletions({ list: [{ id: "p1" }, { id: "p2" }, { id: "p3" }, { id: "p4" }], projects: ps, metaById: m, deleted: [] }), ["p5", "p6"]);
   assert.deepStrictEqual(S.remoteDeletions({ list: null, projects: ps, metaById: m, deleted: [] }), []);
 });
+/* ---- D-320: două file deschise în același browser ---- */
+const st = (projects, x) => Object.assign({ projects, settings: { cur: "€", hidden: [] }, lang: "ro", activeId: "a" }, x);
+const pr = (id, name) => ({ id, name });
+const cp = p => Object.assign({}, p, { id: p.id + "'", name: p.name + " (c)" });
+const names = m => m.projects.map(p => p.name);
+test("două file: ce s-a adăugat dincolo se păstrează, iar munca de aici rămâne", () => {
+  const base = st([pr("a", "A")]), ours = st([pr("n1", "aici"), pr("a", "A")]), theirs = st([pr("n2", "dincolo"), pr("a", "A")]);
+  const m = S.mergeTabs(base, ours, theirs, cp);
+  assert.deepStrictEqual(names(m).sort(), ["A", "aici", "dincolo"]); assert.ok(m.changed); assert.strictEqual(m.copies.length, 0);
+  assert.strictEqual(m.projects.find(p => p.id === "a"), ours.projects[1], "obiectul neatins rămâne același");
+});
+test("două file: schimbat numai dincolo → se ia; numai aici → rămâne; în amândouă → copie, nimic pierdut", () => {
+  const base = st([pr("a", "A"), pr("b", "B"), pr("c", "C")]);
+  const m = S.mergeTabs(base, st([pr("a", "A"), pr("b", "B-aici"), pr("c", "C-aici")]), st([pr("a", "A-dincolo"), pr("b", "B"), pr("c", "C-dincolo")]), cp);
+  assert.deepStrictEqual(names(m), ["A-dincolo", "B-aici", "C-aici", "C-dincolo (c)"]);
+});
+test("două file: șters dincolo și neatins aici → pleacă; șters într-o parte și schimbat în cealaltă → rămâne", () => {
+  const base = st([pr("a", "A"), pr("b", "B"), pr("c", "C")]);
+  const m = S.mergeTabs(base, st([pr("a", "A"), pr("b", "B2")]), st([pr("c", "C2")]), cp);
+  assert.deepStrictEqual(names(m).sort(), ["B2", "C2"]);
+  assert.deepStrictEqual(names(S.mergeTabs(base, st([pr("a", "A")]), base, cp)), ["A"], "ce am șters noi nu revine");
+});
+test("două file: setările se unesc pe cheie; limba și proiectul activ sunt ale filei; nimic schimbat → changed:false", () => {
+  const base = st([]), m = S.mergeTabs(base, st([], { settings: { cur: "RON", hidden: [] } }), st([], { settings: { cur: "€", hidden: ["x"] }, lang: "it", activeId: "z", stock: [1] }), cp);
+  assert.deepStrictEqual(m.set, { stock: [1], settings: { cur: "RON", hidden: ["x"] } });
+  assert.strictEqual(S.mergeTabs(base, st([pr("a", "A")]), base, cp).changed, false);
+});

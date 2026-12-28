@@ -9137,6 +9137,59 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await fp.context().close();
   }
 
+  /* D-320: folosire obișnuită care strica ceva: două file, dublă atingere, cont, fus orar, limbă, ecrane */
+  {
+    const errs = [], mk = async (o, n) => { const c = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, locale: "ro-RO", serviceWorkers: "block", ...o }), L = [];
+      for (let i = 0; i < (n || 1); i++) { const p = await c.newPage(); p.on("pageerror", e => errs.push(String(e).slice(0, 160))); await p.goto(URL); await p.waitForFunction(() => window.MAT_LOADED === true && proj()); await p.waitForTimeout(600); await p.evaluate(() => closeSheets()); L.push(p); } return L; };
+    const names = p => p.evaluate(() => state.projects.map(x => x.name).sort()), disk = p => p.evaluate(() => JSON.parse(localStorage.tagliapro).projects.map(x => x.name).sort());
+    const add = (p, n) => p.evaluate(n => { const q = JSON.parse(JSON.stringify(state.projects[0])); q.id = uid(); q.name = n; state.projects.unshift(q); persist(); }, n);
+    const [a, b] = await mk({}, 2);
+    const has = (p, n) => p.waitForFunction(n => state.projects.some(x => x.name === n), n, { timeout: 5000 }).then(() => 1, () => 0);
+    await b.evaluate(() => { state.projects[0].client = "Z"; persist(); }); await a.waitForFunction(() => state.projects[0].client === "Z", null, { timeout: 5000 }).catch(() => {});
+    await add(a, "F1"); await has(b, "F1"); await add(b, "F2"); await has(a, "F2");
+    const na = await names(a), nd = await disk(a);
+    ok("D-320: două file deschise: munca din amândouă rămâne, fără copii false", na.length === 3 && na.includes("F1") && na.includes("F2") && JSON.stringify(na) === JSON.stringify(await names(b)) && JSON.stringify(na) === JSON.stringify(nd), JSON.stringify([na, nd]));
+    /* același proiect schimbat în amândouă, înainte ca vreuna să afle de cealaltă */
+    const cf = await a.evaluate(() => { const o = JSON.parse(localStorage.tagliapro); o.projects.find(p => p.name === "F1").client = "dincolo"; localStorage.setItem("tagliapro", JSON.stringify(o)); localStorage.setItem("tagliapro_at", String(Date.now() + 5));
+      const mine = state.projects.find(p => p.name === "F1"); mine.client = "aici"; persist(); const L = JSON.parse(localStorage.tagliapro).projects.filter(p => /^F1/.test(p.name)); return [L.map(p => p.client), new Set(L.map(p => p.id)).size, state.projects.includes(mine)]; });
+    ok("D-320: același proiect schimbat în două file = o copie, nimic pierdut", JSON.stringify(cf) === '[["aici","dincolo"],2,true]', JSON.stringify(cf));
+    await a.evaluate(() => openSheet("shPro")); await b.evaluate(() => licWrite({ kind: "stripe", key: "comp_TESTTESTTESTTESTTESTTEST", status: "active", activated: true, checkedAt: Date.now() }));
+    const pr = await a.waitForFunction(() => PRO && !$("shPro").classList.contains("on"), null, { timeout: 5000 }).then(() => 1, () => 0);
+    ok("D-320: Pro activat în altă filă închide aici ecranul de cumpărare", pr);
+    /* atingere dublă reală */
+    await a.bringToFront();   /* o filă din spate nu termină animația foii */
+    await a.evaluate(() => { openProjectEditor(null); $("prName").value = "Dublu"; }); await a.waitForTimeout(500);
+    const n0 = (await names(a)).length, sv = a.locator("#btnProjectSave"); await sv.scrollIntoViewIfNeeded(); const bb = await sv.boundingBox();
+    await a.touchscreen.tap(bb.x + bb.width / 2, bb.y + bb.height / 2); await a.waitForTimeout(60); await a.touchscreen.tap(bb.x + bb.width / 2, bb.y + bb.height / 2); await a.waitForTimeout(400);
+    ok("D-320: atingerea dublă pe «Salvează» face un singur proiect", (await names(a)).length === n0 + 1, String(await names(a)));
+    /* cont */
+    let hits = 0; await a.route("**/auth/v1/**", async r => { const u = r.request().url(); if (u.includes("settings")) return r.fulfill({ status: 200, contentType: "application/json", body: "{}" }); hits++; await new Promise(z => setTimeout(z, 150));
+      return u.includes("recover") ? r.abort() : u.includes("signup") ? r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ id: "x", email: "a@b.ro", identities: [] }) }) : r.fulfill({ status: 400, contentType: "application/json", body: JSON.stringify({ code: "invalid_credentials", error_code: "invalid_credentials", msg: "Invalid login credentials" }) }); });
+    const acc = async (em, pw, id) => { hits = 0; const m = await a.evaluate(async ([em, pw, id]) => { $("toast").textContent = ""; $("acctEmail").value = em; $("acctPassword").value = pw; $(id).click(); $(id).click(); for (let i = 0; i < 80 && !$("toast").textContent; i++) await new Promise(r => setTimeout(r, 100));
+      const k = Object.keys(AUTH_I18N.ro).find(k => ta(k) === $("toast").textContent) || (t("proMailBad") === $("toast").textContent ? "proMailBad" : $("toast").textContent); return k + ($(id).disabled ? "!" : ""); }, [em, pw, id]); return m + hits; };
+    await a.evaluate(() => { closeSheets(); openSheet("shAccount"); });
+    const ac = [await acc("", "", "btnAcctSignup"), await acc("a@", "12345678", "btnAcctSignup"), await acc("a@b.ro", "         ", "btnAcctSignup"), await acc("a@b.ro", "parola123", "btnAcctSignup"), await acc("a@b.ro", "", "btnAcctLogin"), await acc("a@b.ro", "x", "btnAcctLogin"), await acc("a@b.ro", "", "btnAcctForgot")];
+    ok("D-320: contul spune ce lipsește, pe limba omului, și trimite o singură cerere", ac.join() === "acctNeedEmail0,proMailBad0,acctPwdShort0,acctExists1,acctNeedPwd0,acctBadLogin1,acctNoNet1", ac.join());
+    await a.route("**/agatat", () => {});
+    const mi = await a.evaluate(async () => { const o = {}; acctSession = { user: { id: "u1", email: "om@x.ro" } }; o.mail = knownEmail(); syncMeta = { x: 1 }; syncOwner(); o.first = Object.keys(syncMeta).length; acctSession = { user: { id: "u2", email: "z@privaterelay.appleid.com" } }; syncOwner(); o.other = Object.keys(syncMeta).length; o.relay = knownEmail(); syncForget(); acctSession = null;
+      const t0 = Date.now(); o.hang = await fetchT("/agatat", {}, 400).then(() => "?", e => e.name); o.ms = Date.now() - t0 < 3000; o.lang = Object.keys(AUTH_I18N).every(l => ["tabCopy", "acctNeedPwd", "acctBadLogin", "acctExists", "acctRate", "acctErr"].every(k => AUTH_I18N[l][k])); return o; });
+    ok("D-320: adresa contului ajunge la plată, alt cont = istoric de sincronizare nou, o cerere agățată se oprește", mi.mail === "om@x.ro" && mi.relay === "" && mi.first === 1 && mi.other === 0 && mi.hang === "AbortError" && mi.ms && mi.lang, JSON.stringify(mi));
+    /* nume uriaș, pe toate ecranele */
+    const wide = []; for (const [w, h, big] of [[412, 915], [280, 653], [673, 841], [844, 390], [412, 915, 1]]) { await a.setViewportSize({ width: w, height: h });
+      wide.push(...await a.evaluate(async ([w, big]) => { closeSheets(); textSet(big ? "1.3" : "1"); const q = proj(); q.name = q.client = "Bucătărie 😎 " + "X".repeat(400); render(); const out = [];
+        for (const v of ["projects", "build", "list", "nest", "summary"]) { setView(v); await new Promise(r => setTimeout(r, 150)); const f = document.querySelector(".fab.on"), W = document.documentElement.clientWidth; if (document.documentElement.scrollWidth > W + 1 || f && f.getBoundingClientRect().right > W) out.push([w, big, v, document.documentElement.scrollWidth, W]); } return out; }, [w, big])); }
+    const ts = await a.evaluate(() => { const r = [document.querySelector("meta[name=viewport]").content, innerWidth < 340]; textSet("1"); $("btnSettings").click(); r.push(!$("sTextBox").hidden, document.querySelector("meta[name=viewport]").content.includes("device-width")); closeSheets(); return r; });
+    ok("D-320: un nume uriaș nu lățește pagina, nici pe telefon pliat, culcat sau cu text mare", !wide.length, JSON.stringify(wide));
+    ok("D-320: mărimea textului reașază pagina și se întoarce la normal", /initial-scale=1\.3/.test(ts[0]) && ts[1] && ts[2] && ts[3], JSON.stringify(ts));
+    await a.context().close();
+    const lg = []; for (const l of ["ar", "nl-NL", "pl-PL"]) { const [p] = await mk({ locale: l }); lg.push(await p.evaluate(() => state.lang)); await p.context().close(); }
+    ok("D-320: o limbă pe care nu o avem pornește în engleză", lg.join() === "en,en,pl", lg.join());
+    const tc = await browser.newContext({ timezoneId: "Europe/Bucharest" }), tp = await tc.newPage(); await tp.clock.setFixedTime(new Date("2026-12-28T22:30:00Z")); await tp.goto(URL); await tp.waitForFunction(() => window.MAT_LOADED === true);
+    const dz = await tp.evaluate(() => [dayISO(), daysTo("2026-12-29"), daysTo("2026-12-31"), String(daysTo(""))].join());
+    ok("D-320: după miezul nopții ziua e cea din calendarul omului", dz === "2026-12-29,0,2,NaN", dz); await tc.close();
+    ok("D-320: fără erori în pagină", !errs.length, errs.join("|"));
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

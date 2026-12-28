@@ -53,11 +53,39 @@
     if (!Array.isArray(list) || list.length === 0 || list.length >= PAGE) return [];
     var onServer = {}; list.forEach(function (r) { if (r && r.id) onServer[r.id] = 1; });
     var del = {}; (o.deleted || []).forEach(function (i) { del[i] = 1; });
-    var synced = projects.filter(function (p) { return meta[p.id] && meta[p.id].lastSyncedSnapshot; });
+    var synced = projects.filter(function (p) { return meta[p.id] && meta[p.id].lastSyncedSnapshot && !meta[p.id].denied; });
     var gone = synced.filter(function (p) { return !onServer[p.id] && !del[p.id] && JSON.stringify(p) === meta[p.id].lastSyncedSnapshot; })
       .map(function (p) { return p.id; });
     return gone.length > Math.max(2, Math.floor(synced.length / 2)) ? [] : gone;
   }
 
-  root.EBSync = { decidePush: decidePush, decidePull: decidePull, needed: needed, conflictCopy: conflictCopy, remoteDeletions: remoteDeletions };
+  /* două file ale aceleiași aplicații (D-320): `base` = ultima stare comună, `ours` = fila asta, `theirs` = ce a salvat cealaltă.
+     Pe proiect: schimbat numai acolo → se ia; schimbat numai aici → rămâne; schimbat în amândouă → rămâne al nostru, al lor vine ca o copie
+     (`copy(p)`). Șters acolo și neatins aici → pleacă; șters aici, dar schimbat acolo → revine. Setările, la fel, pe cheie.
+     Obiectele neatinse rămân ACELEAȘI (ecranele deschise țin referințe la ele). Limba și proiectul activ sunt ale filei. */
+  function mergeTabs(base, ours, theirs, copy) {
+    var J = JSON.stringify, by = function (a) { var m = {}; (a || []).forEach(function (p) { if (p && p.id) m[p.id] = p; }); return m; };
+    var B = by(base.projects), O = by(ours.projects), T = by(theirs.projects), out = [], copies = [], changed = false;
+    var add = (theirs.projects || []).filter(function (p) { return p && p.id && !O[p.id] && (!B[p.id] || J(B[p.id]) !== J(p)); });
+    (ours.projects || []).forEach(function (p) {
+      var b = B[p.id], th = T[p.id], jo = J(p), jb = b ? J(b) : null;
+      if (!th) { if (b && jb === jo) { changed = true; return; } out.push(p); return; }
+      var jt = J(th);
+      if (jt === jo || jt === jb) { out.push(p); return; }
+      changed = true;
+      if (jo === jb) { out.push(th); return; }
+      var c = copy(th); copies.push(c); out.push(p, c);
+    });
+    if (add.length) { changed = true; out = add.concat(out); }
+    var pick = function (b, o, th, skip) {
+      var set = {};
+      Object.keys(th || {}).forEach(function (k) { if (skip[k]) return; var jt = J(th[k]), jb = J((b || {})[k]), jo = J((o || {})[k]); if (jt !== jo && jt !== jb && jo === jb) set[k] = th[k]; });
+      return set;
+    };
+    var set = pick(base, ours, theirs, { projects: 1, settings: 1, activeId: 1, lang: 1 }), st = pick(base.settings, ours.settings, theirs.settings, {});
+    if (Object.keys(st).length) set.settings = Object.assign({}, ours.settings, st);
+    return { projects: out, set: set, copies: copies, changed: changed || Object.keys(set).length > 0 };
+  }
+
+  root.EBSync = { mergeTabs: mergeTabs, decidePush: decidePush, decidePull: decidePull, needed: needed, conflictCopy: conflictCopy, remoteDeletions: remoteDeletions };
 })(typeof globalThis !== "undefined" ? globalThis : this);

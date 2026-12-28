@@ -220,7 +220,7 @@
   function boardModel(jobs, progMap, now, opts) {
     opts = opts || {};
     var waitH = opts.waitHours > 0 ? opts.waitHours : 24;
-    var today = new Date(now).toISOString().slice(0, 10);
+    var dn = new Date(now), z2 = function (n) { return (n < 10 ? "0" : "") + n; }, today = dn.getFullYear() + "-" + z2(dn.getMonth() + 1) + "-" + z2(dn.getDate());   // ziua locală (D-320)
     var queue = {}; STATIONS_ALL.forEach(function (st) { queue[st] = 0; });
     /* coloanele panoului: postazioni active + cele ulterioare numai dacă au date */
     var used = {}; Object.keys(progMap || {}).forEach(function (k) { (progMap[k] || []).forEach(function (r) { used[r.station] = 1; }); });
