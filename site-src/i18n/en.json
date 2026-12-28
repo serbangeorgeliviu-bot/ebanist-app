@@ -528,5 +528,21 @@
  "blog.idx.list": "Articles and news",
  "blog.f.all": "All",
  "blog.f.guide": "Guides",
- "blog.f.news": "News"
+ "blog.f.news": "News",
+ "prj.title": "Furniture projects drawn in Ebanist",
+ "prj.desc": "Kitchens, wardrobes, TV walls and a classic sideboard, drawn in Ebanist. See the renders and part counts, then open the rooms in 3D without an account.",
+ "prj.h": "Projects, <em>down to the last part.</em>",
+ "prj.lead": "The renders here come from the app, from the same project that produces the cut list. Most of them you can open yourself.",
+ "prj.rk": "Calma Materica · room by room",
+ "prj.rh": "One house, <em>six rooms.</em>",
+ "prj.rs": "They open together, as a collection: turn the room around, open the drawers and look through the parts list.",
+ "prj.dk": "Demo projects",
+ "prj.dh": "Three complete rooms <em>to take apart.</em>",
+ "prj.ds": "A copy loads in the app. Change sizes, materials and doors: your own projects stay untouched.",
+ "prj.n": "{b} units · {p} panel parts",
+ "prj.open": "Open in 3D",
+ "prj.bk": "Built on site",
+ "prj.all": "All projects",
+ "prj.ctaH": "The next one is yours",
+ "prj.ctaP": "Your first project is free and needs no account."
 }

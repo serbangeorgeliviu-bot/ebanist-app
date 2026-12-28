@@ -528,5 +528,21 @@
  "blog.idx.list": "Articles et nouveautés",
  "blog.f.all": "Tous",
  "blog.f.guide": "Guides",
- "blog.f.news": "Nouveautés"
+ "blog.f.news": "Nouveautés",
+ "prj.title": "Projets de meubles dessinés dans Ebanist",
+ "prj.desc": "Cuisines, dressings, murs TV et un buffet classique, dessinés dans Ebanist. Regardez les rendus et le nombre de pièces, puis ouvrez les pièces en 3D sans compte.",
+ "prj.h": "Des projets, <em>jusqu’à la dernière pièce.</em>",
+ "prj.lead": "Les rendus de cette page sortent de l’application, du même projet qui donne la liste de débit. Vous pouvez en ouvrir la plupart vous-même.",
+ "prj.rk": "Calma Materica · pièce par pièce",
+ "prj.rh": "Une maison, <em>six pièces.</em>",
+ "prj.rs": "Elles s’ouvrent ensemble, comme une collection : tournez la vue, ouvrez les tiroirs et parcourez la liste de débit.",
+ "prj.dk": "Projets démo",
+ "prj.dh": "Trois aménagements complets <em>à démonter.</em>",
+ "prj.ds": "Une copie s’ouvre dans l’application. Changez les cotes, les matériaux et les portes : vos projets ne sont pas touchés.",
+ "prj.n": "{b} meubles · {p} pièces de panneau",
+ "prj.open": "Ouvrir en 3D",
+ "prj.bk": "Construit sur chantier",
+ "prj.all": "Tous les projets",
+ "prj.ctaH": "Le prochain est le vôtre",
+ "prj.ctaP": "Le premier projet est gratuit et ne demande pas de compte."
 }

@@ -872,6 +872,23 @@ html.xh input,html.xh textarea{cursor:text}
 .feat .blog-hero{max-width:1100px}
 @media (max-width:760px){.cat-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cat-t span{font-size:14px}}
 @media (max-width:359px){.cat-tiles{grid-template-columns:1fr}}
+.prj-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,44px) clamp(16px,2.2vw,32px);margin-top:clamp(26px,4vw,52px)}
+.prj-c{min-width:0;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.prj-c picture{display:block;overflow:hidden;border-radius:var(--r);background:var(--graphite)}
+.prj-c img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
+.prj-c:hover img{transform:scale(1.03)}
+.prj-c h3{hyphens:auto;overflow-wrap:anywhere;font:400 clamp(1.4rem,2vw,1.9rem)/1.1 var(--serif);margin-top:14px}
+.prj-c p{color:var(--txt2);margin-top:8px}
+.prj-c .prj-n{color:var(--txt3);font-size:12px}
+.prj-c .blog-read{margin-top:auto;padding-top:12px}
+.prj-built{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(22px,4vw,64px);align-items:center}
+.prj-built .ph img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+@media (max-width:900px){.prj-g{grid-template-columns:repeat(2,minmax(0,1fr))}.prj-built{grid-template-columns:1fr}}
+.prj-page .sec{padding-block:clamp(32px,4.6vw,72px)}
+.prj-page .blog-hero{padding-bottom:0}
+.prj-page .pj-list{padding-top:0}
+@media (max-width:600px){.prj-g3{grid-template-columns:1fr}.prj-g:not(.prj-g3){gap:22px 14px}.prj-g:not(.prj-g3) h3{font-size:1.15rem}}
+@media (prefers-reduced-motion:reduce){.prj-c img{transition:none}.prj-c:hover img{transform:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Ayuda y guías · Ebanist","description":"Guías paso a paso de Ebanist con capturas reales: primer despiece, 3D, documentos, medición, modo Cliente, copias de seguridad y Pro. También sin conexión.","inLanguage":"es","url":"https://ebanist.com/es/help/","isPartOf":{"@type":"WebSite","name":"Ebanist","url":"https://ebanist.com"}},{"@type":"FAQPage","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Funciona sin internet?","acceptedAnswer":{"@type":"Answer","text":"Sí. Tras el primer inicio, toda la aplicación (medición, diseño, 3D, despiece) funciona sin red."}},{"@type":"Question","name":"¿Qué es gratis y qué es Pro?","acceptedAnswer":{"@type":"Answer","text":"Gratis: un proyecto y todo lo que se ve en pantalla: todos los tipos de mueble, 3D, medición, despiece, plan de corte y presupuesto. Pro: proyectos ilimitados, PDF y CSV, etiquetas, hoja de montaje, plano técnico, modo Cliente, imágenes JPG, paquete de taller y tu propio logo."}},{"@type":"Question","name":"¿Qué incluye Founders?","acceptedAnswer":{"@type":"Answer","text":"Un solo pago, Pro de por vida, incluido todo lo que se añada a Pro a partir de ahora. Solo 100 plazas, solo en la web."}},{"@type":"Question","name":"¿En qué dispositivos funciona?","acceptedAnswer":{"@type":"Answer","text":"En móvil, tableta y PC, con un navegador actual (Chrome, Edge, Firefox, Safari), o en la aplicación Android. Windows 10 y 11 sirven. Windows XP no es compatible: ya no existe un navegador moderno para él."}},{"@type":"Question","name":"¿Están seguros mis proyectos?","acceptedAnswer":{"@type":"Answer","text":"Se guardan automáticamente en tu dispositivo. Haz una copia desde Ajustes de vez en cuando. Con una cuenta gratuita, tus proyectos también se sincronizan entre dispositivos. Cuando termina una suscripción, los proyectos nunca se borran."}},{"@type":"Question","name":"¿Cómo pido ayuda?","acceptedAnswer":{"@type":"Answer","text":"Escríbenos a info@ebanist.com. Para ideas, usa Sugerir una función en Ajustes."}}]}]}</script>
 <script data-goatcounter="https://ebanist.goatcounter.com/count" data-goatcounter-settings='{"allow_local":false}' async src="/site/js/count.js"></script>

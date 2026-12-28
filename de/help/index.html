@@ -872,6 +872,23 @@ html.xh input,html.xh textarea{cursor:text}
 .feat .blog-hero{max-width:1100px}
 @media (max-width:760px){.cat-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cat-t span{font-size:14px}}
 @media (max-width:359px){.cat-tiles{grid-template-columns:1fr}}
+.prj-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,44px) clamp(16px,2.2vw,32px);margin-top:clamp(26px,4vw,52px)}
+.prj-c{min-width:0;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.prj-c picture{display:block;overflow:hidden;border-radius:var(--r);background:var(--graphite)}
+.prj-c img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
+.prj-c:hover img{transform:scale(1.03)}
+.prj-c h3{hyphens:auto;overflow-wrap:anywhere;font:400 clamp(1.4rem,2vw,1.9rem)/1.1 var(--serif);margin-top:14px}
+.prj-c p{color:var(--txt2);margin-top:8px}
+.prj-c .prj-n{color:var(--txt3);font-size:12px}
+.prj-c .blog-read{margin-top:auto;padding-top:12px}
+.prj-built{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(22px,4vw,64px);align-items:center}
+.prj-built .ph img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+@media (max-width:900px){.prj-g{grid-template-columns:repeat(2,minmax(0,1fr))}.prj-built{grid-template-columns:1fr}}
+.prj-page .sec{padding-block:clamp(32px,4.6vw,72px)}
+.prj-page .blog-hero{padding-bottom:0}
+.prj-page .pj-list{padding-top:0}
+@media (max-width:600px){.prj-g3{grid-template-columns:1fr}.prj-g:not(.prj-g3){gap:22px 14px}.prj-g:not(.prj-g3) h3{font-size:1.15rem}}
+@media (prefers-reduced-motion:reduce){.prj-c img{transition:none}.prj-c:hover img{transform:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Hilfe und Anleitungen · Ebanist","description":"Schritt-für-Schritt-Anleitungen für Ebanist mit echten Screenshots: erste Zuschnittliste, 3D, Dokumente, Aufmaß, Kundenmodus, Sicherung, Pro. Auch offline.","inLanguage":"de","url":"https://ebanist.com/de/help/","isPartOf":{"@type":"WebSite","name":"Ebanist","url":"https://ebanist.com"}},{"@type":"FAQPage","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Funktioniert es ohne Internet?","acceptedAnswer":{"@type":"Answer","text":"Ja. Nach dem ersten Start funktioniert die ganze App (Aufmaß, Entwurf, 3D, Zuschnittliste) ohne Netz."}},{"@type":"Question","name":"Was ist kostenlos und was ist Pro?","acceptedAnswer":{"@type":"Answer","text":"Kostenlos: ein Projekt und alles auf dem Bildschirm: alle Möbeltypen, 3D, Aufmaß, Zuschnittliste, Zuschnittplan und Angebot. Pro: unbegrenzt viele Projekte, PDFs und CSV, Etiketten, Montageanleitung, technische Zeichnung, Kundenmodus, JPG-Bilder, Werkstattpaket und Ihr eigenes Logo."}},{"@type":"Question","name":"Was beinhaltet Founders?","acceptedAnswer":{"@type":"Answer","text":"Eine einmalige Zahlung, Pro auf Lebenszeit, einschließlich allem, was ab jetzt zu Pro hinzukommt. Nur 100 Plätze, nur im Web."}},{"@type":"Question","name":"Auf welchen Geräten läuft es?","acceptedAnswer":{"@type":"Answer","text":"Auf Handy, Tablet und PC, in einem aktuellen Browser (Chrome, Edge, Firefox, Safari) oder in der Android-App. Windows 10 und 11 funktionieren. Windows XP wird nicht unterstützt: Dafür gibt es keinen modernen Browser mehr."}},{"@type":"Question","name":"Sind meine Projekte sicher?","acceptedAnswer":{"@type":"Answer","text":"Sie werden automatisch auf Ihrem Gerät gespeichert. Machen Sie ab und zu eine Sicherung in den Einstellungen. Mit einem kostenlosen Konto werden Projekte auch zwischen Geräten synchronisiert. Wenn ein Abonnement endet, werden Projekte nie gelöscht."}},{"@type":"Question","name":"Wie bekomme ich Hilfe?","acceptedAnswer":{"@type":"Answer","text":"Schreiben Sie an info@ebanist.com. Für Ideen nutzen Sie Funktion vorschlagen in den Einstellungen."}}]}]}</script>
 <script data-goatcounter="https://ebanist.goatcounter.com/count" data-goatcounter-settings='{"allow_local":false}' async src="/site/js/count.js"></script>

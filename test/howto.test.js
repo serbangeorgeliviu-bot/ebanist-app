@@ -20,6 +20,7 @@ test("fiecare ghid are imagine în fiecare limbă, iar clipul există și e mic"
 test("paginile, căutarea și sitemap-ul", () => {
   const sm = rd("sitemap.xml");
   for (const l of LANGS) for (const c of ["", ...CATS]) { const p = (l === "en" ? "" : l + "/") + "howto/" + (c ? c + "/" : ""), h = rd(p + "index.html"); assert.ok(h.includes(`<html lang="${l}">`) && !/undefined|\{\{/.test(noCode(h)), p); assert.ok(sm.includes(`https://ebanist.com/${p}<`), p); }
+  for (const l of LANGS) for (const c of CATS) { const h = rd((l === "en" ? "" : l + "/") + `howto/${c}/index.html`); for (const x of HOW[c]) { assert.ok(h.includes(`/site/howto/${l}/${x.id}.webp`), `${l} ${x.id}: imaginea nu e pe pagină`); assert.equal(h.includes(`/site/howto/${l}/${x.id}.mp4`), !!CAP[c][x.id].clip, `${l} ${x.id}: clipul`); } }
   for (const it of E.ITEMS) { const h = rd(`ro/howto/${it.cat}/index.html`); assert.equal(h.split(`id="${it.el}"`).length, 2, it.el); }
   assert.equal(E.howUrl("en", { cat: "cut", el: "btnSaw" }), "/howto/cut/#btnSaw"); assert.equal(E.howUrl("de"), "/de/howto/");
 });

@@ -528,5 +528,21 @@
  "blog.idx.list": "Articoli e novità",
  "blog.f.all": "Tutti",
  "blog.f.guide": "Guide",
- "blog.f.news": "Novità"
+ "blog.f.news": "Novità",
+ "prj.title": "Progetti di mobili disegnati in Ebanist",
+ "prj.desc": "Cucine, cabine armadio, pareti TV e una credenza classica, disegnate in Ebanist. Guarda i render e il numero di pezzi, poi apri le stanze in 3D senza account.",
+ "prj.h": "Progetti, <em>fino all’ultimo pezzo.</em>",
+ "prj.lead": "I render di questa pagina escono dall’app, dallo stesso progetto che dà la distinta di taglio. Quasi tutti li puoi aprire tu.",
+ "prj.rk": "Calma Materica · stanza per stanza",
+ "prj.rh": "Una casa, <em>sei stanze.</em>",
+ "prj.rs": "Si aprono insieme, come collezione: giri la stanza, apri i cassetti e scorri la lista dei pezzi.",
+ "prj.dk": "Progetti demo",
+ "prj.dh": "Tre stanze complete <em>da smontare.</em>",
+ "prj.ds": "Nell’app si carica una copia. Cambia misure, materiali e ante: i tuoi progetti non si toccano.",
+ "prj.n": "{b} mobili · {p} pezzi di pannello",
+ "prj.open": "Apri in 3D",
+ "prj.bk": "Costruito in cantiere",
+ "prj.all": "Tutti i progetti",
+ "prj.ctaH": "Il prossimo è il tuo",
+ "prj.ctaP": "Il primo progetto è gratuito e non serve un account."
 }

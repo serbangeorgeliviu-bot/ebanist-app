@@ -873,6 +873,23 @@ html.xh input,html.xh textarea{cursor:text}
 .feat .blog-hero{max-width:1100px}
 @media (max-width:760px){.cat-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cat-t span{font-size:14px}}
 @media (max-width:359px){.cat-tiles{grid-template-columns:1fr}}
+.prj-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,44px) clamp(16px,2.2vw,32px);margin-top:clamp(26px,4vw,52px)}
+.prj-c{min-width:0;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.prj-c picture{display:block;overflow:hidden;border-radius:var(--r);background:var(--graphite)}
+.prj-c img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
+.prj-c:hover img{transform:scale(1.03)}
+.prj-c h3{hyphens:auto;overflow-wrap:anywhere;font:400 clamp(1.4rem,2vw,1.9rem)/1.1 var(--serif);margin-top:14px}
+.prj-c p{color:var(--txt2);margin-top:8px}
+.prj-c .prj-n{color:var(--txt3);font-size:12px}
+.prj-c .blog-read{margin-top:auto;padding-top:12px}
+.prj-built{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(22px,4vw,64px);align-items:center}
+.prj-built .ph img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+@media (max-width:900px){.prj-g{grid-template-columns:repeat(2,minmax(0,1fr))}.prj-built{grid-template-columns:1fr}}
+.prj-page .sec{padding-block:clamp(32px,4.6vw,72px)}
+.prj-page .blog-hero{padding-bottom:0}
+.prj-page .pj-list{padding-top:0}
+@media (max-width:600px){.prj-g3{grid-template-columns:1fr}.prj-g:not(.prj-g3){gap:22px 14px}.prj-g:not(.prj-g3) h3{font-size:1.15rem}}
+@media (prefers-reduced-motion:reduce){.prj-c img{transition:none}.prj-c:hover img{transform:none}}
 </style>
 <link rel="preload" as="image" href="/site/img/hero-carcass-900.avif" type="image/avif" media="(max-width:900px)" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ebanist","applicationCategory":"DesignApplication","operatingSystem":"Web, Android","url":"https://ebanist.com/de/","inLanguage":"de","installUrl":"https://play.google.com/store/apps/details?id=com.domusrenov.ebanist","description":"Möbelplanungs-App: Zuschnittliste, Teileetiketten, Montageanleitung und Angebot vom Handy. Läuft offline. Kostenlos für 1 Projekt.","offers":[{"@type":"Offer","name":"Kostenlos","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro","price":"9","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"9","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","name":"Founders","price":"149","priceCurrency":"EUR"}],"publisher":{"@type":"Organization","name":"Domus Renov SRL","email":"info@ebanist.com","sameAs":["https://www.tiktok.com/@ebanist.app","https://www.instagram.com/ebanistapp/","https://www.facebook.com/profile.php?id=1338321806034355","https://play.google.com/store/apps/details?id=com.domusrenov.ebanist"]}}</script>
@@ -1139,7 +1156,7 @@ c66 -3 133 -12 160 -22z"/>
       <span>EBANIST</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#projects">Projekte</a>
+      <a href="/de/projects/">Projekte</a>
       <a href="/de/blog/" data-goatcounter-click="nav-blog">Blog</a>
       <a href="#story">So funktioniert's</a>
       <a href="/de/features/">Funktionen</a>
@@ -1210,6 +1227,7 @@ c66 -3 133 -12 160 -22z"/>
         <dl class="pj-f"><div><dt>Räume zum Öffnen</dt><dd>6</dd></div><div><dt>Plattenteile</dt><dd>771</dd></div><div><dt>Module</dt><dd>84</dd></div></dl>
         <p class="pj-a"><a class="btn btn-laser btn-sm" href="/de/blog/calma-materica-riviera-2027/" data-goatcounter-click="project-btn-calma-materica-riviera-2027">Projekt ansehen <span aria-hidden="true">→</span></a><a class="btn btn-line btn-sm" href="/app/?lang=de&demo=calma&utm_source=site&utm_medium=web&utm_campaign=calma-materica-riviera-2027" data-goatcounter-click="project-3d-calma-materica-riviera-2027">In 3D öffnen</a></p></div>
     </article>
+    <p class="btease-all rv"><a class="btn btn-line" href="/de/projects/" data-goatcounter-click="home-projects-all">Alle Projekte <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
