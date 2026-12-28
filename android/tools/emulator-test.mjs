@@ -20,11 +20,11 @@ async function connect() {
     try {
       const pid = sh(`pidof ${PKG}`);
       adb("forward", "tcp:9333", `localabstract:webview_devtools_remote_${pid}`);
-      const L = await (await fetch("http://127.0.0.1:9333/json")).json(), p = L.find((x) => /ebanist\.com\/app/.test(x.url));
+      const L = await (await fetch("http://127.0.0.1:9333/json")).json(), p = L.find((x) => String(x.url).startsWith("https://ebanist.com/app"));
       if (p) {
         ws = new WebSocket(p.webSocketDebuggerUrl.replace(/^ws:\/\/[^/]*/, "ws://127.0.0.1:9333"));
         await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
-        ws.onmessage = (e) => { const m = JSON.parse(e.data), f = pend.get(m.id); if (f) { pend.delete(m.id); f(m); } };
+        ws.onmessage = (e) => { const m = JSON.parse(e.data), f = pend.get(m.id); if (typeof f === "function") { pend.delete(m.id); f(m); } };
         for (let k = 0; k < 60; k++) { if (await ev("window.MAT_LOADED===true&&!!proj()").catch(() => false)) { await wait(4000); await ev("closeSheets()"); await wait(500); return; } await wait(1000); }
       }
     } catch (e) { /* încă pornește */ }
