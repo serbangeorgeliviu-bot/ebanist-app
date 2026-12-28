@@ -632,7 +632,9 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void setTextScale(int pct) {
             prefs.edit().putInt("textScale", pct == 115 || pct == 130 ? pct : 100).apply();
-            runOnUiThread(() -> applyText());
+            /* pe o pagină deja deschisă WebView-ul rămâne uneori la scara veche
+               (văzut pe Android 11 și 15): sigur o ia numai la încărcare */
+            runOnUiThread(() -> { applyText(); web.loadUrl(START); });
         }
 
         @JavascriptInterface
