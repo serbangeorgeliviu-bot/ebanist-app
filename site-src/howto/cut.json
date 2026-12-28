@@ -185,6 +185,106 @@
    }
   },
   {
+   "id": "btnCutDays",
+   "els": [
+    "btnCutDays"
+   ],
+   "pro": true,
+   "t": {
+    "ro": {
+     "title": "Program pe zile: împarți tăierea pe zile",
+     "use": "La o lucrare mare nu tai totul într-o zi. Vezi ce plăci tai azi și câte piese merg apoi la cant și la găurit.",
+     "steps": [
+      "Deschide **Piese**, apoi **Debitare**.",
+      "Apasă **Program pe zile** și scrie câte plăci tai pe zi, la **Plăci pe zi**.",
+      "Uită-te sub fiecare zi: acolo scrie ce corpuri au toate piesele tăiate.",
+      "Vrei o placă în altă zi? Deschide **Plăcile zilei** și alege ziua din dreptul ei.",
+      "Apasă butonul de tăiere al zilei. Vin numai piesele ei, una câte una.",
+      "Pentru atelier, apasă **Tipărește programul**: fiecare zi începe pe pagina ei."
+     ],
+     "tip": "Dacă schimbi mobila, planul de tăiere se reface. Plăcile mutate de tine care nu mai sunt la fel revin la împărțirea automată, iar aplicația îți spune câte."
+    },
+    "en": {
+     "title": "Plan by day: split the cutting over days",
+     "use": "A big job is not cut in one day. You see which boards to cut today and how many pieces then go to edging and drilling.",
+     "steps": [
+      "Open **Parts**, then **Layout**.",
+      "Tap **Plan by day** and enter how many boards you cut in a day under **Boards per day**.",
+      "Look under each day: it lists the cabinets that have all their pieces cut.",
+      "Want a board on another day? Open **Boards of the day** and pick the day next to it.",
+      "Tap the day’s cutting button. Only its pieces come up, one at a time.",
+      "For the workshop, tap **Print the plan**: each day starts on its own page."
+     ],
+     "tip": "If you change the furniture, the cutting layout is redone. Boards you moved that are no longer the same go back to the automatic split, and the app tells you how many."
+    },
+    "it": {
+     "title": "Programma a giorni: dividi il taglio in più giorni",
+     "use": "Un lavoro grande non si taglia in un giorno. Vedi quali pannelli tagli oggi e quanti pezzi vanno poi a bordare e a forare.",
+     "steps": [
+      "Apri **Pezzi**, poi **Taglio**.",
+      "Tocca **Programma a giorni** e scrivi quanti pannelli tagli al giorno in **Pannelli al giorno**.",
+      "Guarda sotto ogni giorno: trovi i mobili che hanno tutti i pezzi tagliati.",
+      "Vuoi un pannello in un altro giorno? Apri **Pannelli del giorno** e scegli il giorno accanto.",
+      "Tocca il pulsante di taglio del giorno. Arrivano solo i suoi pezzi, uno alla volta.",
+      "Per il laboratorio tocca **Stampa il programma**: ogni giorno inizia su una pagina nuova."
+     ],
+     "tip": "Se cambi i mobili, il piano di taglio si rifà. I pannelli spostati da te che non sono più uguali tornano alla divisione automatica, e l’app ti dice quanti."
+    },
+    "fr": {
+     "title": "Programme par jour : répartir la découpe sur plusieurs jours",
+     "use": "Un gros chantier ne se coupe pas en un jour. Vous voyez les panneaux à couper aujourd’hui et combien de pièces partent ensuite au chant et au perçage.",
+     "steps": [
+      "Ouvrez **Pièces**, puis **Découpe**.",
+      "Touchez **Programme par jour** et indiquez combien de panneaux vous coupez par jour dans **Panneaux par jour**.",
+      "Regardez sous chaque jour : vous y trouvez les meubles dont toutes les pièces sont coupées.",
+      "Un panneau un autre jour ? Ouvrez **Panneaux du jour** et choisissez le jour à côté.",
+      "Touchez le bouton de découpe du jour. Seules ses pièces s’affichent, une par une.",
+      "Pour l’atelier, touchez **Imprimer le programme** : chaque jour commence sur sa propre page."
+     ],
+     "tip": "Si vous modifiez les meubles, le plan de découpe est refait. Les panneaux déplacés qui ne sont plus identiques reviennent à la répartition automatique, et l’application vous dit combien."
+    },
+    "de": {
+     "title": "Plan nach Tagen: den Zuschnitt auf Tage verteilen",
+     "use": "Ein großer Auftrag wird nicht an einem Tag gesägt. Sie sehen, welche Platten heute dran sind und wie viele Teile danach zur Kante und zum Bohren gehen.",
+     "steps": [
+      "Öffnen Sie **Teile**, dann **Aufteilung**.",
+      "Tippen Sie auf **Plan nach Tagen** und geben Sie unter **Platten pro Tag** ein, wie viele Platten Sie am Tag sägen.",
+      "Sehen Sie unter jedem Tag nach: Dort stehen die Möbel, bei denen alle Teile gesägt sind.",
+      "Eine Platte an einem anderen Tag? Öffnen Sie **Platten des Tages** und wählen Sie daneben den Tag.",
+      "Tippen Sie auf die Sägetaste des Tages. Es kommen nur seine Teile, eins nach dem anderen.",
+      "Für die Werkstatt tippen Sie auf **Plan drucken**: Jeder Tag beginnt auf einer eigenen Seite."
+     ],
+     "tip": "Wenn Sie die Möbel ändern, wird der Zuschnittplan neu berechnet. Verschobene Platten, die nicht mehr gleich sind, werden wieder automatisch verteilt, und die App sagt Ihnen, wie viele."
+    },
+    "pl": {
+     "title": "Plan na dni: podziel cięcie na dni",
+     "use": "Dużego zlecenia nie tnie się w jeden dzień. Widzisz, które płyty tniesz dzisiaj i ile elementów idzie potem do okleinowania i wiercenia.",
+     "steps": [
+      "Otwórz **Części**, potem **Rozkrój**.",
+      "Dotknij **Plan na dni** i wpisz, ile płyt tniesz dziennie, w polu **Płyt dziennie**.",
+      "Spójrz pod każdy dzień: są tam meble, które mają wszystkie elementy pocięte.",
+      "Płyta w innym dniu? Otwórz **Płyty tego dnia** i wybierz dzień obok niej.",
+      "Dotknij przycisku cięcia danego dnia. Pojawią się tylko jego elementy, jeden po drugim.",
+      "Do warsztatu dotknij **Drukuj plan**: każdy dzień zaczyna się na osobnej stronie."
+     ],
+     "tip": "Jeśli zmienisz meble, rozkrój powstaje od nowa. Przeniesione płyty, które nie są już takie same, wracają do podziału automatycznego, a aplikacja podaje ile."
+    },
+    "es": {
+     "title": "Plan por días: reparte el corte en varios días",
+     "use": "Un trabajo grande no se corta en un día. Ves qué tableros cortas hoy y cuántas piezas van después al canteado y al taladrado.",
+     "steps": [
+      "Abre **Piezas** y luego **Corte**.",
+      "Toca **Plan por días** y escribe cuántos tableros cortas al día en **Tableros por día**.",
+      "Mira debajo de cada día: ahí están los muebles que tienen todas las piezas cortadas.",
+      "¿Quieres un tablero en otro día? Abre **Tableros del día** y elige el día a su lado.",
+      "Toca el botón de corte del día. Solo salen sus piezas, una a una.",
+      "Para el taller, toca **Imprimir el plan**: cada día empieza en su propia página."
+     ],
+     "tip": "Si cambias los muebles, el plan de corte se rehace. Los tableros movidos por ti que ya no son iguales vuelven al reparto automático, y la aplicación te dice cuántos."
+    }
+   }
+  },
+  {
    "id": "btnDef",
    "els": [
     "btnDef"

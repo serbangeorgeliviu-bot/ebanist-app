@@ -39,6 +39,8 @@ module.exports = {
       await p.evaluate(() => { const m = matById(matIdByLabel(proj().pieces.find(x => x.lung > 500 && !/^accessorio/i.test(x.materiale)).materiale)).label, s = document.querySelector("#stMat"), o = [...s.options].find(o => o.value === m); if (!o) throw new Error("material lipsă"); s.value = m; });
       await h.tap("#btnStockAdd"); await h.wait(300); await h.view("nest"); await p.evaluate(() => scrollTo({ top: 0, behavior: "smooth" })); await h.wait(900); } },
 
+  btnCutDays: { demo: "bedroom", go: async (p, h) => { await h.view("nest"); await h.tap("#btnCutDays"); await p.fill("#cdPer", "6"); await p.dispatchEvent("#cdPer", "change"); await h.wait(300); }, ring: '#cdBody [data-cd="go"]',
+    clip: async (p, h) => { await h.view("nest"); await h.tap("#btnCutDays"); await h.wait(1300); await p.fill("#cdPer", "6"); await p.dispatchEvent("#cdPer", "change"); await h.wait(1300); await slide(p, h, "#shCutDays", 500, 6); await h.wait(600); await h.tap('#cdBody [data-cd="go"][data-n="2"]'); await h.wait(900); for (let i = 0; i < 2; i++) { await h.tap('#sawBody [data-saw="mark"]'); await h.wait(600); } } },
   btnSaw: { demo: "bedroom", go: async (p, h) => { await h.view("nest"); await h.tap("#btnSaw"); for (let i = 0; i < 3; i++) await h.tap('#sawBody [data-saw="mark"]'); }, ring: '#sawBody [data-saw="mark"]',
     clip: async (p, h) => { await h.view("nest"); await h.tap("#btnSaw"); await h.wait(1200); for (let i = 0; i < 3; i++) { await h.tap('#sawBody [data-saw="mark"]'); await h.wait(500); } } },
 

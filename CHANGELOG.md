@@ -3,6 +3,16 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.223.0 — 28 decembrie 2026
+
+**Program de tăiere pe zile (D-319).** În «Debitare», butonul «Program pe zile».
+
+- Spui câte plăci tai pe zi; lucrarea se împarte pe zile, cu plăci întregi, în ordinea planului de debitare. Orice placă se poate muta în altă zi.
+- La fiecare zi: câte plăci și piese, câte piese la cant (cu metri), câte la găurit și ce corpuri au toate piesele tăiate.
+- «La circular» pornește pe ziua aleasă; marcajele celorlalte zile rămân.
+- Programul se tipărește, fiecare zi pe pagina ei, și se deschide și din «Foi pe stație».
+- Pro, ca «La circular». Cotele, piesele și planul de debitare nu se schimbă.
+
 ## 5.222.0 — 27 decembrie 2026
 
 **Greșelile găsite la scrierea ghidurilor (D-317).**

@@ -9067,6 +9067,33 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await hp.context().close();
   }
 
+  /* D-319: programul de tăiere pe zile */
+  {
+    const cp = await (await browser.newContext({ viewport: { width: 360, height: 740 } })).newPage(), errs = []; cp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await cp.goto(URL + "?lang=ro&demo=bedroom"); await cp.waitForFunction(() => window.MAT_LOADED === true && proj() && proj().pieces.length > 50, null, { timeout: 20000 });
+    const r = await cp.evaluate(async () => {
+      const w = n => new Promise(z => setTimeout(z, n)), o = {}, q = s => document.querySelector(s), ch = (e, v) => { e.value = v; e.dispatchEvent(new Event("change", { bubbles: true })); };
+      closeSheets(); setView("nest"); isPro = () => false; q("#btnCutDays").click(); await w(200); o.gate = !q("#shCutDays").classList.contains("on"); closeSheets(); isPro = () => true;
+      const p = proj(), before = JSON.stringify(p.pieces), doc0 = atDocSaw(p), all = EBSaw.buildSeq(sawPlans(p).plans, cutLW).length;
+      q("#btnCutDays").click(); await w(200); ch(q("#cdPer"), "4"); o.days = CDP.days.map(d => d.sheets.length); o.sum = CDP.days.reduce((a, d) => a + d.pieces, 0) === all && all === computeTotals(p).panelPcs;
+      const eg = CDP.days.reduce((a, d) => a + d.edgeMm, 0) / 1000, tot = p.pieces.filter(x => !isAccPiece(x)).reduce((a, x) => a + bandingMm(x.bordo, x.lung, x.larg, x.angL, x.angR, x.shape, x.perim) * x.pz / 1000, 0); o.edge = Math.abs(eg - tot) < 0.01;
+      o.ready = CDP.days.flatMap(d => d.ready).length === new Set(CDP.days.flatMap(d => d.ready)).size && CDP.days.flatMap(d => d.ready).length > 5;
+      q("#cdBody details").open = true; const sel = q("#cdBody [data-cdk]"), k = sel.dataset.cdk; ch(sel, "3"); o.moved = CDP.moved === 1 && CDP.sheets.find(s => s.key === k).day === 3 && CDP.days[0].sheets.length === 3 && q("#cdBody details").open;
+      o.wide = document.documentElement.scrollWidth <= innerWidth && q("#shCutDays").scrollWidth <= q("#shCutDays").clientWidth;
+      /* marcaj în ziua 1, apoi ziua 2: numai piesele ei; „Reia” șterge numai ziua */
+      q('#cdBody [data-cd="go"][data-n="1"]').click(); await w(200); const n1 = SAWU.length; q('#sawBody [data-saw="mark"]').click(); closeSheets();
+      q("#btnCutDays").click(); await w(100); q('#cdBody [data-cd="go"][data-n="2"]').click(); await w(200); o.day2 = SAWU.length === CDP.days[1].pieces && n1 === CDP.days[0].pieces && /Ziua 2/.test(q("#sawBody").innerText) && Object.keys(p.saw.done).length === 1;
+      q('#sawBody [data-saw="mark"]').click(); q('#sawBody [data-saw="reset"]').click(); await w(100); q('#dlgYes').click(); await w(200); o.reset = Object.keys(p.saw.done).length === 1;
+      closeSheets(); q("#btnSaw").click(); await w(200); o.full = SAWU.length === all && !/Ziua/.test(q("#sawBody").innerText); closeSheets();
+      const h = atDocSaw(p, cdPlan(p)), svg = x => (x.match(/<svg style="width:100%/g) || []).length; o.doc = svg(h) === svg(doc0) && (h.match(/page-break-before:always/g) || []).length === CDP.days.length - 1; o.same = atDocSaw(p) === doc0 && JSON.stringify(p.pieces) === before;
+      q("#btnCutDays").click(); await w(100); q('#cdBody [data-cd="auto"]').click(); o.auto = CDP.moved === 0; o.dup = !("cutDays" in (() => { const n = state.projects.length; editingProjectId = p.id; document.getElementById("btnProjectDup").click(); return state.projects.length > n ? proj() : { cutDays: 1 }; })());
+      return o;
+    });
+    ok("D-319: plăcile se împart pe zile, sumele sunt cele din distinctă, o placă mutată nu le mișcă pe celelalte; încape pe 360 px", r.gate && r.days.slice(0, 4).every(n => n === 4) && r.sum && r.edge && r.ready && r.moved && r.wide && r.auto && !errs.length, JSON.stringify(r) + errs.join("|"));
+    ok("D-319: «La circular» ia numai ziua, marcajele celorlalte rămân; tipăritura are toate plăcile, iar documentul vechi e neschimbat", r.day2 && r.reset && r.full && r.doc && r.same && r.dup, JSON.stringify(r));
+    await cp.context().close();
+  }
+
   /* D-317: greșelile găsite la scrierea ghidurilor */
   {
     const fp = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage(), errs = []; fp.on("pageerror", e => errs.push(String(e).slice(0, 160)));
