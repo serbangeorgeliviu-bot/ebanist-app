@@ -7,7 +7,14 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 
 const APK = process.argv[2], OUT = process.env.OUT || ".", PKG = "com.domusrenov.ebanist";
-const adb = (...a) => execFileSync("adb", a, { maxBuffer: 1 << 28 });
+const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+/* legătura cu emulatorul cade uneori o clipă (repornirea ca root, procesor încărcat): se reia numai pentru asta */
+function adb(...a) {
+  for (let i = 0; ; i++) {
+    try { return execFileSync("adb", a, { maxBuffer: 1 << 28, timeout: 120000 }); }
+    catch (e) { if (i >= 20 || !/offline|not found|error: closed|no devices/.test(e.message)) throw e; pause(3000); }
+  }
+}
 const sh = (c) => adb("shell", c).toString().trim();
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let bad = 0;
@@ -71,7 +78,8 @@ async function pdf(n) {
 }
 const shape = (b) => { if (!b) return null; const s = b.toString("latin1"); return { pages: (s.match(/\/Type\s*\/Page\b/g) || []).length, bytes: b.length }; };
 
-adb("install", "-r", "-g", APK); try { adb("root"); await wait(3000); adb("wait-for-device"); } catch (e) { /* fără root */ }
+adb("install", "-r", "-g", APK); try { adb("root"); } catch (e) { console.log("  fără root"); }
+await wait(3000); console.log("  legătura:", sh("id -un"));
 /* emulatorul nu are placă video: 3D-ul desenat pe procesor îl oprește. Aici se probează așezarea paginii, deci WebGL e stins de la pornire */
 sh("echo '_ --disable-3d-apis' > /data/local/tmp/webview-command-line; chmod 644 /data/local/tmp/webview-command-line");
 sh("settings put system accelerometer_rotation 0; settings put system user_rotation 0");
