@@ -23,9 +23,9 @@ python cut.py <cadre> <out.wav> <fonturi Inter> <out.mp4>
 ```
 
 Decor: Poly Haven (CC0). Voce: vidIQ. Efecte: Creative Claw (aceleași înregistrări ca la EP01 și EP02). Cadrele, vocea și mp4-ul nu se comit.
-**Stare:** nepublicat.
+**Publicat:** 28.12.2026, 21:11 (ora Italiei), IT, pe YouTube Shorts (QblF1TsIJEE), Instagram, Facebook, TikTok, Threads, LinkedIn; fără Story; `utm_campaign=ep03-hidden-kitchen-it`.
 
-## Texte pentru postare (IT, ciornă, de aprobat)
+## Texte pentru postare (IT, aprobate și publicate)
 
 **YouTube Shorts, titlu:** Ho chiesto a Claude di nascondere una cucina intera 👀 #shorts
 **YouTube, descriere:**
