@@ -44,8 +44,9 @@ async function connect() {
       if (p) {
         ws = new WebSocket(p.webSocketDebuggerUrl.replace(/^ws:\/\/[^/]*/, "ws://127.0.0.1:9333"));
         await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
-        ws.onclose = () => console.log("  (legătura cu WebView s-a închis)"); ws.onmessage = (e) => { const m = JSON.parse(e.data), f = pend.get(m.id); if (typeof f === "function") { pend.delete(m.id); f(m); } };
-        if (await ready()) { await wait(3000); return; }
+        ws.onclose = () => { for (const f of pend.values()) f({ closed: true }); pend.clear(); }; ws.onmessage = (e) => { const m = JSON.parse(e.data), f = pend.get(m.id); if (typeof f === "function") { pend.delete(m.id); f(m); } };
+        if (!await ev("!!window.__old") && await ready()) { await wait(3000); return; }
+        ws.close();
       }
     } catch (e) { /* încă pornește */ }
     await wait(1000);
@@ -70,8 +71,8 @@ async function ready() {
   }
   return false;
 }
-/* setTextScale reîncarcă pagina: se așteaptă cea nouă */
-const scale = async (pct) => { await ev(`(window.__old=1,setTimeout(()=>EbanistAndroid.setTextScale(${pct}),50),0)`); await wait(300); if (!await ready()) throw new Error("pagina nu s-a reîncărcat"); };
+/* setTextScale reface fereastra: legătura se ia de la capăt, cu WebView-ul nou */
+const scale = async (pct) => { await ev(`(window.__old=1,setTimeout(()=>EbanistAndroid.setTextScale(${pct}),50),0)`); await wait(1500); await connect(); };
 const near = (a, b) => Math.abs(a - b) <= 2;
 /* fiecare ecran pe rând: ce iese din lățime și cât a durat; captura după ce pagina s-a desenat */
 async function over(n) {
@@ -106,6 +107,8 @@ await wait(3000); console.log("  legătura:", sh("id -un"));
 /* emulatorul nu are placă video: 3D-ul desenat pe procesor îl oprește. Aici se probează așezarea paginii, deci WebGL e stins de la pornire */
 sh("echo '_ --disable-3d-apis' > /data/local/tmp/webview-command-line; chmod 644 /data/local/tmp/webview-command-line");
 sh("settings put system accelerometer_rotation 0; settings put system user_rotation 0");
+/* fără rețea aplicația arată „No connection" și proba n-are ce proba: se așteaptă ca telefonul să găsească adresa */
+for (let i = 0; !/^PING /m.test(sh("ping -c1 -W1 ebanist.com 2>&1; true")); i++) { if (i > 40) throw new Error("emulatorul nu are rețea (DNS)"); await wait(2000); }
 await start();
 console.log("WebView:", await ev("navigator.userAgent"), "· WebGL:", await ev(`!!document.createElement("canvas").getContext("webgl")`));
 const w0 = await size(); shot("normala"); ok("fără alegere: pagina are lățimea ecranului", w0[1] === 1 && (await ev("EbanistAndroid.textScale()")) === 100, w0);
@@ -128,8 +131,8 @@ for (const [i, v] of ["1.15", "1", "1.3", "1", "1.15", "1.3", "1.15", "1"].entri
   const open = await ev(`(window.__old=1,$("btnSettings").click(),[$("sTextBox").hidden,$("sText").value])`);
   if (i < 2) await calm("setari-" + was);
   await ev(`($("sText").focus(),$("sText").value="${v}",$("sText").dispatchEvent(new Event("change")),closeSheets(),textApply(),0)`);
-  await wait(900); const back = await ready(); await wait(1500); const w = await size(); await wait(3000); const w2 = await size();
-  ok(`Setări → ${v}: aplicată și rămâne`, !open[0] && open[1] === was && back && near(w[0], w0[0] / v) && near(w[2], w[0]) && String(w) === String(w2), [open, w, w2]);
+  await wait(2000); await connect(); const w = await size(); await wait(3000); const w2 = await size();
+  ok(`Setări → ${v}: aplicată și rămâne`, !open[0] && open[1] === was && near(w[0], w0[0] / v) && near(w[2], w[0]) && String(w) === String(w2), [open, w, w2]);
 }
 const z = await size(); await calm("inapoi-normala"); ok("«normală» dă pagina de la început", z[0] === w0[0] && z[1] === 1, z);
 /* tiparul la urmă: dialogul Android stă peste aplicație și îi oprește pagina */

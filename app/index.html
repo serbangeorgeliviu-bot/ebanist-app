@@ -7595,7 +7595,7 @@ function textSet(v){
   try{ localStorage.setItem(TEXT_KEY,v); }catch(e){}
   document.querySelector("meta[name=viewport]").setAttribute("content",v==="1"?VP0:"initial-scale="+v+", viewport-fit=cover");
 }
-/* WebView-ul ia sigur o scară nouă numai când încarcă pagina, deci aplicația Android o reîncarcă (setTextScale).
+/* Un WebView ia sigur o scară nouă numai când e nou, deci aplicația Android își reface fereastra (setTextScale).
    Se face după ce omul a închis Setările, ca un câmp nesalvat să nu se piardă; altă foaie deschisă între timp = se așteaptă. */
 var textPend=null;
 function textApply(){

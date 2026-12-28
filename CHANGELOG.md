@@ -5,7 +5,7 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ## 5.225.1 — 28 decembrie 2026
 
-**Mărimea textului în aplicația Android: alegerea se vede pe orice WebView și se aplică sigur (D-321).** Unele WebView-uri nu raportează atingerea cu degetul, iar câmpul rămânea ascuns. Mărimea nouă se aplică după ce închizi Setările, prin reîncărcarea paginii: schimbată pe pagina deschisă, WebView-ul rămânea uneori la cea veche. În browser, ca înainte.
+**Mărimea textului în aplicația Android: alegerea se vede pe orice WebView și se aplică sigur (D-321).** Unele WebView-uri nu raportează atingerea cu degetul, iar câmpul rămânea ascuns. Mărimea nouă se aplică după ce închizi Setările, cu o fereastră nouă: schimbată pe cea deschisă, WebView-ul rămânea uneori la cea veche. În browser, ca înainte.
 
 ## 5.225.0 — 28 decembrie 2026
 
