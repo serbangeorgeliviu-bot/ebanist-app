@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.225.0", date: "2026-12-28", t: {
+      en: { title: "Text size in the Android app too", items: ["In the app from Google Play, version 1.5.0 or newer, Settings now has the text size: normal, large, very large. Printed documents stay the same."] },
+      ro: { title: "Mărimea textului și în aplicația Android", items: ["În aplicația din Google Play, de la versiunea 1.5.0, alegi în Setări mărimea textului: normală, mare, foarte mare. Documentele tipărite rămân la fel."] },
+      it: { title: "Dimensione del testo anche nell’app Android", items: ["Nell’app di Google Play, dalla versione 1.5.0, scegli nelle Impostazioni la dimensione del testo: normale, grande, molto grande. I documenti stampati restano uguali."] },
+      fr: { title: "La taille du texte aussi dans l’application Android", items: ["Dans l’application Google Play, à partir de la version 1.5.0, les Réglages proposent la taille du texte : normale, grande, très grande. Les documents imprimés ne changent pas."] },
+      de: { title: "Textgröße auch in der Android-App", items: ["In der App aus Google Play ab Version 1.5.0 wählen Sie in den Einstellungen die Textgröße: normal, groß, sehr groß. Gedruckte Dokumente bleiben gleich."] },
+      pl: { title: "Wielkość tekstu także w aplikacji na Androida", items: ["W aplikacji z Google Play od wersji 1.5.0 wybierzesz w Ustawieniach wielkość tekstu: normalna, duża, bardzo duża. Wydruki się nie zmieniają."] },
+      es: { title: "El tamaño del texto también en la app de Android", items: ["En la app de Google Play, desde la versión 1.5.0, eliges en Ajustes el tamaño del texto: normal, grande, muy grande. Los documentos impresos no cambian."] }
+    } },
     { v: "5.224.0", date: "2026-12-28", t: {
       en: { title: "Two windows, no lost work", items: ["Ebanist open in two tabs or windows: what you do in one now reaches the other. If you change the same project in both, the second version is kept as a copy.", "Account: clear messages in your language for a wrong password, an empty field, an existing account or no connection.", "On a phone, Settings now has a text size: normal, large, very large.", "A double tap on Save no longer makes two projects, and very long names no longer push the page sideways.", "A weak signal no longer leaves an order or a sync waiting forever, and dates follow your own calendar day."] },
       ro: { title: "Două ferestre deschise, nimic pierdut", items: ["Ebanist deschis în două file sau ferestre: ce lucrezi într-una ajunge acum și în cealaltă. Dacă schimbi același proiect în amândouă, a doua versiune se păstrează ca o copie.", "Cont: mesaje clare, în limba ta, pentru parolă greșită, câmp gol, cont existent sau lipsa conexiunii.", "Pe telefon, în Setări, alegi mărimea textului: normală, mare, foarte mare.", "O atingere dublă pe Salvează nu mai face două proiecte, iar numele foarte lungi nu mai lățesc pagina.", "Semnalul slab nu mai lasă o comandă sau o sincronizare să aștepte la nesfârșit, iar datele urmează ziua din calendarul tău."] },

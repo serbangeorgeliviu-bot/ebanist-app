@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.graphics.Insets;
 import android.media.MediaScannerConnection;
 import android.net.Uri;
@@ -174,6 +175,8 @@ public class MainActivity extends Activity {
         /* Cotele și tabelele sunt desenate pe mm: mărimea fontului din
            sistem nu trebuie să le rupă rândurile. */
         s.setTextZoom(100);
+        applyText();
+        if (BuildConfig.DEBUG) WebView.setWebContentsDebuggingEnabled(true);   // proba din emulator (android/tools/emulator-test.mjs)
         s.setUserAgentString(s.getUserAgentString() + " EbanistAndroid/" + BuildConfig.VERSION_NAME);
 
         billing = new PlayBilling(this, (kind, payload) -> runOnUiThread(() -> web.evaluateJavascript(
@@ -195,6 +198,21 @@ public class MainActivity extends Activity {
         /* Proiectele stau în localStorage-ul site-ului, nu în starea
            ferestrei: la repornire se încarcă mereu aplicația curată. */
         boot(startUrl(getIntent()));
+    }
+
+    /* „Mărimea textului" din Setări (D-321): se mărește pagina întreagă, iar
+       lățimea ei scade cu aceeași scară, deci totul se reașază, ca în browser.
+       Nu setTextZoom: acela ar mări numai literele, și pe documentele tipărite.
+       0 = scara de dinainte, neatinsă pentru cine nu alege nimic. */
+    void applyText() {
+        int pct = prefs.getInt("textScale", 100);
+        web.setInitialScale(pct == 100 ? 0 : Math.round(getResources().getDisplayMetrics().density * pct));
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration c) {
+        super.onConfigurationChanged(c);
+        applyText();   // alt ecran (telefon desfăcut) = altă densitate
     }
 
     /* Mutarea pe ebanist.com (L.10). Pentru WebView, adresa veche și cea nouă
@@ -605,6 +623,16 @@ public class MainActivity extends Activity {
                 if (!tryStart(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + id))))
                     openExternal(Uri.parse("https://play.google.com/store/apps/details?id=" + id));
             });
+        }
+
+        /* ---- mărimea textului, în procente: 100, 115 sau 130 (D-321) ---- */
+        @JavascriptInterface
+        public int textScale() { return prefs.getInt("textScale", 100); }
+
+        @JavascriptInterface
+        public void setTextScale(int pct) {
+            prefs.edit().putInt("textScale", pct == 115 || pct == 130 ? pct : 100).apply();
+            runOnUiThread(() -> applyText());
         }
 
         @JavascriptInterface

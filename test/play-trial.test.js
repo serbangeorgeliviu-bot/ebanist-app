@@ -48,7 +48,7 @@ describe("partea nativă (sursa Java)", () => {
     assert.match(JAVA, /PRODUCT_ID = "ebanist_pro"/);
     assert.match(JAVA, /acknowledgePurchase/);
   });
-  test("versiunea Android: versionCode 12, 1.4.2 (9 a fost pe canalul intern, 10 = 1.4.0, 11 = 1.4.1)", () => { assert.match(GRADLE, /versionCode 12\n/); assert.match(GRADLE, /versionName "1\.4\.2"/); });
+  test("versiunea Android: versionCode 13, 1.5.0 (9 a fost pe canalul intern, 10 = 1.4.0, 11 = 1.4.1, 12 = 1.4.2)", () => { assert.match(GRADLE, /versionCode 13\n/); assert.match(GRADLE, /versionName "1\.5\.0"/); });
 });
 
 describe("isoDays (oglinda JS a funcției Java)", () => {
