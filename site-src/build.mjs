@@ -317,7 +317,9 @@ function cutJsonld(L) {
 /* ---------- «How to» (D-315): site-src/howto/<categorie>.json; imaginile și clipurile din site/howto, făcute de tools/howto-capture.cjs ---------- */
 const HOW = "howto/", HOWCATS = ["start", ...EBTools.ALL];
 const HOWTO = Object.fromEntries(HOWCATS.map(c => { const f = path.join(SRC, "howto", c + ".json"); return [c, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")).items : []]; }));
-const HOWCAP = Object.fromEntries(HOWCATS.map(c => { const f = path.join(SRC, "howto/cap", c + ".cjs"); return [c, fs.existsSync(f) ? createRequire(import.meta.url)(f) : {}]; }));
+/* rețetele unei categorii pot fi împărțite: design-a.cjs, design-b.cjs; un ghid fără rețetă oprește construcția, altfel pagina ar ieși fără imagine */
+const HOWCAP = Object.fromEntries(HOWCATS.map(c => { const d = path.join(SRC, "howto/cap"), m = Object.assign({}, ...fs.readdirSync(d).filter(f => f === c + ".cjs" || (f.startsWith(c + "-") && f.endsWith(".cjs"))).map(f => createRequire(import.meta.url)(path.join(d, f))));
+  for (const x of HOWTO[c]) if (!m[x.id]) throw new Error(`ghid fără imagine: ${c}/${x.id}`); return [c, m]; }));
 const howHome = (l, c = "") => home(l) + HOW + (c ? c + "/" : ""), howUrl = (l, c) => cfg.SITE_URL + howHome(l, c);
 const howName = (L, c) => c === "start" ? t(L, "how.start") : EBTools.t(L, "c_" + c), howDesc = (L, c) => c === "start" ? t(L, "how.startd") : EBTools.t(L, "d_" + c);
 const howIcon = c => c === "start" ? '<svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4 3 4H5"/></svg>' : EBTools.icon(c);

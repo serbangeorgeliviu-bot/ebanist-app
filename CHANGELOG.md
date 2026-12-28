@@ -19,6 +19,10 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 - **«Vedere explodată»** în camera întreagă trece singură pe un corp.
 - **Texte:** Gratuit/Pro corectate («În camera ta» și AR se văd gratuit), RoomScan e în probe, nume de ecrane, germana cu «Sie», franceza cu «vous».
 
+## Site — imaginile ghidurilor «Proiectează», 28 decembrie 2026
+
+- Cele 20 de ghiduri de la «Proiectează» au ieșit fără imagini și clipuri; acum le au, iar construcția se oprește dacă un ghid rămâne fără.
+
 ## Site — 27 decembrie 2026
 
 **Prima pagină scurtată la jumătate (D-316).** Rămân: proiectele, blogul, „Un corp. Cinci foi.”, ecranele, categoriile ca plăci mici spre ghiduri, cazul real, clipurile cu rețelele sociale, prețul (tabelul Gratuit/Pro pliat), întrebările. Funcțiile pe larg, documentele, „pentru cine” și lucrările sunt pe pagina nouă `/features/`, în 7 limbi. Linkurile vechi (`/#features`, `/#work`, `/#sheets`…) duc la locul nou.
