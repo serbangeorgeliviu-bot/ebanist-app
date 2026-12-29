@@ -58,7 +58,7 @@ click(T0[6]+(15.38-14.25)/.56)
 rng = np.random.default_rng(5); X += sosfilt(butter(2, [90, 500], "band", fs=SR, output="sos"), rng.normal(size=len(X)))*.003
 X = np.tanh(X[:int(DUR*SR)]*1.1); X *= .9/np.abs(X).max()
 wv = tempfile.mktemp(".wav"); w = wave.open(wv, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((X*32767).astype("<i2").tobytes()); w.close()
-p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wv, "-af", "volume=7dB,alimiter=limit=0.8:attack=1:release=60:level=false,aresample=48000", "-ac", "2", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", str(DUR), OUT], stdin=subprocess.PIPE)
+p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wv, "-af", "aformat=channel_layouts=stereo,volume=16dB,alimiter=limit=0.72:attack=1:release=40:level=false,aresample=48000", "-ac", "2", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", str(DUR), OUT], stdin=subprocess.PIPE)
 i = 0
 for k in range(len(SEG)):
     for f in clip(k): p.stdin.write(put(f, i/FPS).tobytes()); i += 1
