@@ -122,7 +122,7 @@ for v in XRAY:
 tq = tableG["boxes"][0]; dm = sorted(((tq["x1"]-tq["x0"])/1000, (tq["y1"]-tq["y0"])/1000, (tq["z1"]-tq["z0"])/1000)); assert all(abs(a-b) < 1e-6 for a, b in zip(dm, (K.T, K.W, K.L)))
 PV = empty("ax", (CX, K.PIV[0], K.PIV[1])); w2 = K.W/2; hang(box("blat", (-w2, 0, 0), (w2, K.T, K.L), TOPM, .003, 2), PV)
 for f in list(range(DOWN[0]-1, DOWN[1]+2))+list(range(UP[0]-1, UP[1]+2)): key(PV, f, rotation_euler=(math.radians(ang(f)), 0, 0))
-for f in range(TT-14, TT+1): k = 1-out((f-TT+14)/14)**1.3; key(PV, f, location=(CX, K.PIV[0]-3.4*k, K.PIV[1]-.1*k))
+for f in range(TT-14, TT+1): k = 1-out((f-TT+14)/14)**1.3; key(PV, f, location=(CX-2.7*k, K.PIV[0]-.9*k, K.PIV[1]))   # intră din lateral, din afara cadrului (din față acoperea tot ecranul un cadru)
 key(PV, TT+1, location=(CX, K.PIV[0], K.PIV[1])); leave(PV, Vector((CX, K.PIV[0], K.PIV[1])), (.3, -5.4, .3), 0); EV.append((round(TT/FPS, 3), "C1 Tavolo", "blat", 57.6, CX))
 STB = flat("otelNegru", (.02, .02, .022), .4, .6); sL = K.S_LEG; le_ = K.LEG
 PIC = bpy.data.materials.new("tablou"); PIC.use_nodes = True; nn = PIC.node_tree.nodes; ti = nn.new("ShaderNodeTexImage"); ti.image = img(f"{GEO}/quadro.png"); PIC.node_tree.links.new(ti.outputs[0], nn["Principled BSDF"].inputs["Base Color"]); nn["Principled BSDF"].inputs["Roughness"].default_value = .7
