@@ -22,17 +22,17 @@ python cut.py <cadre> <out.wav> <fonturi Inter> <out.mp4>
 ```
 Decor: Poly Haven (CC0). Voce: vidIQ, „Marco”. Efecte: Creative Claw (cele vechi + `roll`, `robot`).
 
-**Stare:** de aprobat de Liviu, nepostat.
+**Stare:** aprobat de Liviu; programat în Metricool pentru 29.12.2026, 18:55 (Europe/Rome), pe Instagram, Facebook, YouTube, TikTok, Threads, LinkedIn.
 
-## Texte pentru postare (IT, propuse)
+## Texte pentru postare (IT)
 **YouTube Shorts, titlu:** Ho chiesto a Claude di usare lo spazio sotto la scala 👀 #shorts
 **Instagram / Facebook:**
 Cappotti, dispensa, scarpe, attrezzi… e l'ultimo modulo ha già un inquilino 🤖
 35 pannelli, tutti progettati da Claude in Ebanist. Tu cosa ci metteresti? 👇
 Il movimento dei moduli, la scala e gli oggetti sono un concept. (voce e suoni creati con l'AI)
 #sottoscala #arredamento #falegnameria #casapiccola
-**TikTok:** Sotto la scala c'è posto per tutti. Anche per lui 🤖 Tu cosa ci metteresti? (voce e suoni creati con l'AI) #sottoscala #arredamento #falegnameria #claude
-**Threads:** Ho chiesto a Claude di usare lo spazio sotto la scala. L'ultimo modulo ha già un inquilino. Tu cosa ci metteresti? (voce e suoni creati con l'AI)
+**TikTok:** Sotto la scala c'è posto per tutti. Anche per lui 🤖 Tu cosa ci metteresti? (Il movimento dei moduli è un concept. Voce e suoni creati con l'AI) #sottoscala #arredamento #falegnameria #claude
+**Threads:** Ho chiesto a Claude di usare lo spazio sotto la scala. L'ultimo modulo ha già un inquilino 🤖 Tu cosa ci metteresti? (Il movimento dei moduli è un concept. Voce e suoni creati con l'AI)
 **LinkedIn:** Un sottoscala, cinque moduli estraibili con il cielo inclinato, 35 pannelli: progettato da Claude in Ebanist. Il movimento dei moduli, la scala e gli oggetti sono un concept. Per chi progetta: cosa vi chiedono più spesso sotto la scala? (voce e suoni creati con l'AI)
 **Link (YouTube, Facebook, LinkedIn):** `https://ebanist.com/?utm_source=<rețea>&utm_medium=social&utm_campaign=ep05-under-stairs-it`
 **Primul comentariu:** Il robot ha già scelto il suo. E tu, cosa ci metteresti sotto la scala? 😄
