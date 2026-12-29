@@ -60,5 +60,5 @@ Il tavolo ribaltabile, le sedie e gli oggetti sono un concept. (voce e suoni cre
 **TikTok:** Quel quadro non è un quadro 👀 Tu quanti ne inviti? (Il tavolo ribaltabile e le sedie sono un concept. Progettato da Claude in Ebanist. Voce e suoni creati con l'AI) #monolocale #arredamento #falegnameria #claude
 **Threads:** Ho chiesto a Claude un tavolo per sei in 18 m². L'ha nascosto dietro un quadro 👀 Tu quanti ne inviti? (Il tavolo ribaltabile e le sedie sono un concept. Voce e suoni creati con l'AI)
 **LinkedIn:** Un monolocale di 18 m², una parete di 3,4 metri, un tavolo per sei che sparisce: 52 pannelli progettati da Claude in Ebanist. Il ribaltamento del tavolo, le sedie e gli oggetti sono un concept. Per chi progetta: come risolvete il tavolo nei monolocali? (voce e suoni creati con l'AI)
-**Link (YouTube, Facebook, Threads, LinkedIn):** `https://ebanist.com/?utm_source=<rețea>&utm_medium=social&utm_campaign=ep04-hidden-table-it`
+**Link (YouTube, Threads, LinkedIn în text; Facebook numai în primul comentariu, recomandarea Facebook din 29.12.2026):** `https://ebanist.com/?utm_source=<rețea>&utm_medium=social&utm_campaign=ep04-hidden-table-it`
 **Primul comentariu:** Noi siamo in sei. E da te, quanti ci stanno a tavola? 😄

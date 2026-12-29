@@ -25,4 +25,4 @@ python social/viral/ep04b-table-parts/cut.py <cadrele EP04> <app> <foley> <out.m
 ## Texte pentru postare
 **YouTube, titlu:** Il tavolo nascosto, pezzo per pezzo 👀 #shorts
 **Instagram / Facebook / TikTok:** Ecco cosa c'è dietro il quadro: 5 moduli, 51 pezzi più il tavolo, tutti progettati da Claude in Ebanist. Tu cosa nasconderesti? 👇 (Il tavolo ribaltabile, le sedie e gli oggetti sono un concept. Suoni creati con l'AI.) #monolocale #arredamento #falegnameria #casapiccola
-**Link (Facebook, YouTube, Threads, LinkedIn):** `https://ebanist.com/?utm_source=<rețea>&utm_medium=social&utm_campaign=ep04b-table-parts-it`
+**Link (YouTube, Threads, LinkedIn în text; Facebook numai în primul comentariu):** `https://ebanist.com/?utm_source=<rețea>&utm_medium=social&utm_campaign=ep04b-table-parts-it`
