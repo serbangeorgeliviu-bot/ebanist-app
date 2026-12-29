@@ -8538,6 +8538,19 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       if (process.env.SHOT) { await dp.waitForTimeout(300); await dp.screenshot({ path: process.env.SHOT + "4.png" }); }
       const mt = q2.l.find(q => q.t === "mattress"), cs = q2.l.find(q => q.t === "cushion");
       ok("D-324: salteaua ia mărimea patului, perna urcă pe ea, distinta neatinsă", mt.y === 450 && mt.r === rb && mt.w === 1600 && cs.y === 650 && q2.same, JSON.stringify(q2.l));
+      /* D-325: patul mutat, rotit, pe alt perete, șters; «Anulează» global le întoarce pe amândouă */
+      const fb = await dp.evaluate(async () => {
+        const w = ms => new Promise(r => setTimeout(r, ms)), p = proj(), rel = () => { const q = proj(), s = decorSurfaces().find(b => b.bed), a = s.r * Math.PI / 180; return q.decor.map(i => { const x = i.x - s.cx, z = i.z - s.cz; return [i.t, x * Math.cos(a) - z * Math.sin(a), i.y - s.y, x * Math.sin(a) + z * Math.cos(a), ((i.r - Math.round(s.r)) % 360 + 360) % 360].map(v => typeof v === "number" ? Math.round(v) : v).join(); }).join(" "); };
+        persist(); const out = { r0: rel(), at: !!p.bedAt }, L = p.layout.Pat;
+        snapUndo(); undoToast("x"); L.from += 250; persist(); renderPlan(); out.from = rel(); L.off += 150; persist(); out.off = rel(); L.rot = 65; persist(); out.rot = rel(); L.lift = 100; persist(); out.lift = rel(); L.lift = 0; persist();
+        const other = p.survey.walls.find(q => q.id !== L.wall); L.wall = other.id; persist(); out.wall = rel(); await w(300);
+        $("undoBar").querySelector("button").click(); await w(200); out.undo = rel(); out.und = proj().layout.Pat.rot;
+        const c = { ...proj().configs.Pat, L: 1060 }; generateInto(proj(), c); persist(); const m = proj().decor.find(q => q.t === "mattress"); out.w = m.w;
+        const same = JSON.stringify(proj().decor); persist(); persist(); out.idem = same === JSON.stringify(proj().decor);
+        delete proj().layout.Pat; delete proj().configs.Pat; persist(); out.del = proj().decor.map(q => q.y).sort().join(); out.at2 = proj().bedAt === undefined; return out;
+      });
+      ok("D-325: salteaua și perna urmează patul mutat, rotit, ridicat și pus pe alt perete", fb.at && ["from", "off", "rot", "lift", "wall"].every(k => fb[k] === fb.r0), JSON.stringify(fb));
+      ok("D-325: «Anulează» le întoarce împreună; pat îngustat = saltea îngustată; pat șters = pe pardoseală", fb.undo === fb.r0 && fb.und === 20 && fb.w === 1000 && fb.idem && fb.del === "0,200" && fb.at2, JSON.stringify(fb));
       ok("D-324: fără erori JS", !er.length, er.join("; "));
     }
     await cx.close();
