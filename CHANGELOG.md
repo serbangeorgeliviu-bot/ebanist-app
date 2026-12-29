@@ -11,6 +11,7 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 - **Patul** ține și el obiecte. Obiect nou de decor, «Saltea»: se așază singură pe pat, la mărimea lui, iar perna stă pe ea, cu spatele la tăblie. Salteaua nu intră în distinctă sau deviz.
 - Ce stă pe ele merge cu ele la mutare, rotire și schimbarea mărimii; dacă masa se șterge, obiectele coboară pe suprafața pe care stătea ea.
 - Scaunele, canapeaua și lampadarele stau ele însele numai pe pardoseală.
+- Reparat: de la 5.222.0, nucleul aplicației se descărca de două ori la pornire (revizia cerută de pagină rămăsese 5.213.0). 20 de fișiere de teste care nu erau rulate automat, printre care cel al decorului, sunt acum în CI.
 
 ## 5.227.0 — 29 decembrie 2026
 
