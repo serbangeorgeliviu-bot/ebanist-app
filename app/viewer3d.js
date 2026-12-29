@@ -1015,10 +1015,19 @@ function setDecor(list, sel) {
     if (pick.has(it.id)) {   /* conturul obiectului selectat: cutie de gabarit, muchii ambre */
       g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(g), sz = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3());
       const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(sz.x, sz.y, sz.z)), new THREE.LineBasicMaterial({ color: 0xe0a030, depthTest: false, transparent: true, opacity: .95 }));
-      e.position.copy(c); e.renderOrder = 10; e.userData.selBox = 1; e.raycast = () => {}; grp.add(e);
+      e.position.copy(c); e.renderOrder = 10; e.userData.selBox = 1; e.userData.boxOf = it.id; e.raycast = () => {}; grp.add(e);
     }
   });
   R.decorG = grp; R.root.add(grp);
+}
+/* D-322: piesele care opresc raza la tragerea decorului */
+function decorSolids() {
+  const out = [], fade = WALL_FADE(); for (const P of R.pieces.values()) if (P.g.visible) P.meshes.forEach(m => { const k = m.userData.key; if (m.visible && m.material !== fade && k !== "__glass" && k !== "__glassclear") out.push(m); });
+  return out;
+}
+function decorRc(cx, cy) {
+  const r = R.canvas.getBoundingClientRect(), rc = new THREE.Raycaster();
+  rc.setFromCamera(new THREE.Vector2(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1), R.camera); return rc;
 }
 function fadeWalls() {
   if (!R.camera) return;
@@ -3206,6 +3215,43 @@ const GL3D = {
   /* D-269: decor și ambient fără refacerea modelului (editare pe loc din panou) */
   decor(list, sel) { if (!R || !R.room) return; setDecor(list, sel); kick(); },
   look(look) { if (!R || !R.room) return; setLook(look); kick(); },
+  /* D-322: decorul tras cu degetul sau mouse-ul. Unde cade obiectul hotărăște EBDecor.dragTo (pur); aici sunt numai atingerea, raza și mutarea pe loc. */
+  /* id-ul decorului de sub deget (null dacă e în spatele unei piese); `slop` = toleranța în px, pentru obiecte mici pe telefon */
+  decorPick(cx, cy, slop) {
+    if (!this.ok || !R.room || !R.decorG) return null;
+    const at = [[0, 0]]; if (slop) for (const k of [.5, 1]) for (let a = 0; a < 8; a++) at.push([Math.cos(a * Math.PI / 4) * slop * k, Math.sin(a * Math.PI / 4) * slop * k]);
+    const solid = decorSolids(); R.scene.updateMatrixWorld(true);
+    for (const [dx, dy] of at) {
+      const rc = decorRc(cx + dx, cy + dy), h = rc.intersectObject(R.decorG, true)[0]; if (!h) continue;
+      const w = rc.intersectObjects(solid, false)[0]; if (w && w.distance < h.distance - .005) continue;
+      let o = h.object; while (o && !(o.userData && o.userData.decorId)) o = o.parent;
+      if (o) return o.userData.decorId;
+    }
+    return null;
+  },
+  /* raza prin pixel, în mm, și prima piesă pe care o atinge (pereții subțiați și sticla nu opresc); front = ușă sau front de sertar */
+  decorRay(cx, cy) {
+    if (!this.ok || !R.room) return null;
+    R.scene.updateMatrixWorld(true);
+    const rc = decorRc(cx, cy), O = rc.ray.origin, D = rc.ray.direction, h = rc.intersectObjects(decorSolids(), false)[0];
+    let hit = null;
+    if (h) { const P = R.pieces.get(h.object.userData.pk), b = P && P.boxes && P.boxes[P.meshes.indexOf(h.object)]; hit = { x: h.point.x / MM, y: h.point.y / MM, z: h.point.z / MM, t: h.distance / MM, front: !!(b && b.kind === "f") }; }
+    return { o: [O.x / MM, O.y / MM, O.z / MM], d: [D.x, D.y, D.z], hit };
+  },
+  /* un punct (mm) → pixeli de ecran */
+  decorProject(x, y, z) {
+    if (!this.ok) return null;
+    const r = R.canvas.getBoundingClientRect(), v = new THREE.Vector3(x * MM, y * MM, z * MM); R.camera.updateMatrixWorld(); v.project(R.camera);
+    return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height];
+  },
+  /* mută obiectele pe loc, fără să le reconstruiască: by = { id: [dx, dy, dz] } în mm față de lista desenată; conturul e verde cât e lipit de o suprafață */
+  decorShift(by, snapped) {
+    if (!R || !R.decorG) return;
+    R.decorG.children.forEach(g => { const q = by[g.userData.decorId || g.userData.boxOf]; if (!q) return;
+      if (g.userData.boxOf) { if (!g.userData.p0) g.userData.p0 = g.position.clone(); g.position.copy(g.userData.p0).add(new THREE.Vector3(q[0] * MM, q[1] * MM, q[2] * MM)); g.material.color.setHex(snapped ? 0x2f9e5f : 0xe0a030); }
+      else g.position.set(q[0] * MM, q[1] * MM, q[2] * MM); });
+    R.need = true; kick();
+  },
   /* D-271: câte fâșii de ramă și câte sticle de ușă se desenează (audit: ușa cu ramă + sticlă în cameră, nu placă plină) */
   glassInfo() { let f = 0, g = 0; if (R && R.pieces) for (const P of R.pieces.values()) for (const b of P.boxes || []) { if (b.frameOf) f++; if (b.glassOf) g++; } return { frames: f, glass: g }; },
   decorInfo() { return R && R.decorG ? { n: R.decorG.children.filter(c => c.userData.decorId).length, sel: R.decorG.children.filter(c => c.userData.selBox).length } : { n: 0, sel: 0 }; },

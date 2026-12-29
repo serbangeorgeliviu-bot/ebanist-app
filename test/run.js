@@ -8453,6 +8453,47 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     }
   }
 
+  head("Decor tras cu degetul sau mouse-ul (D-322)");
+  {
+    const cx = await browser.newContext({ viewport: { width: 1100, height: 900 }, hasTouch: true }), dp = await cx.newPage(), er = []; dp.on("pageerror", e => er.push(String(e)));
+    await dp.goto(URL); await dp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 }); await dp.waitForTimeout(3300);
+    const gl = await dp.evaluate(async () => {
+      if (!(window.GL3D && GL3D.ok)) return false;
+      const w = ms => new Promise(r => setTimeout(r, ms)); closeSheets(); await demoLoad("calma"); const q = state.projects.find(x => x.showcase === "calma" && x.folder.id === "hol"); state.activeId = q.id;
+      q.decor = EBDecor.sanitize([{ id: "v", t: "vase", on: "shelf", x: 600, y: 460, z: 300 }, { id: "h", t: "hydrangea", on: "top", x: 2200, y: 845, z: 380 }, { id: "r", t: "rug", on: "floor", x: 2400, y: 0, z: 1900 }]);
+      setView("survey"); await w(400); renderPlan(); $("btnRoom3D").click(); await w(1200); EBDecorUI.open("decor");
+      for (let i = 0, l = "", n = 0; i < 60 && n < 3; i++) { await w(150); const z = GL3D.decorProject(2400, 0, 1900).map(v => v.toFixed(1)).join(); n = z === l ? n + 1 : 0; l = z; }   /* camera s-a așezat */
+      return true;
+    });
+    if (!gl) ok("D-322: sărit (fără WebGL)", true);
+    else {
+      const it = id => dp.evaluate(id => Object.assign({}, proj().decor.find(q => q.id === id), { yaw: VIEW.yaw, zoom: VIEW.zoom, sel: EBDecorUI.selection() }), id);
+      /* punctul de prins (mijlocul obiectului) și punctul în care trebuie dus degetul ca baza să ajungă în `to` */
+      const pts = (id, to) => dp.evaluate(([id, to]) => { const i = proj().decor.find(q => q.id === id), a = GL3D.decorProject(i.x, i.y + (i.t === "rug" ? 0 : 110), i.z), b = GL3D.decorProject(i.x, i.y, i.z), t = GL3D.decorProject(...to); return [a, [t[0] + a[0] - b[0], t[1] + a[1] - b[1]]]; }, [id, to]);
+      const drag = async (id, to) => { const [a, b] = await pts(id, to); await dp.mouse.move(...a); await dp.mouse.down(); await dp.mouse.move(...b, { steps: 8 }); await dp.mouse.up(); await dp.waitForTimeout(120); return it(id); };
+      const sig0 = await dp.evaluate(() => JSON.stringify(proj().pieces)), y0 = (await it("v")).yaw;
+      const a = await drag("v", [2300, 0, 1500]);
+      ok("D-322: vaza trasă de pe raft pe podea stă acolo, aleasă, iar camera nu se rotește", a.on === "floor" && a.y === 0 && Math.abs(a.x - 2300) < 15 && Math.abs(a.z - 1500) < 15 && a.sel.join() === "v" && a.yaw === y0, JSON.stringify(a));
+      const b = await drag("v", [900, 460, 300]), pad = await dp.evaluate(() => roomBoxes().find(q => q.rmRole === "cuscino").y1);
+      ok("D-322: trasă înapoi pe bancă, se lipește de ea, deasupra pernei", b.on === "shelf" && b.y === pad && pad > 460 && b.x > 298 && b.x < 1182, JSON.stringify(b));
+      const u = await dp.evaluate(() => { document.querySelector('#decorPanel [data-do="undo"]').click(); return proj().decor[0]; });
+      ok("D-322: «Anulează» întoarce o tragere întreagă", u.on === "floor" && u.x === a.x && u.z === a.z, JSON.stringify(u));
+      const h = await drag("h", [2300, 1280, 200]);
+      ok("D-322: unde nu încape, obiectul se întoarce de unde a plecat", h.x === 2200 && h.y === 845 && h.z === 380, JSON.stringify(h));
+      const r = await drag("r", [2000, 0, 1900]), [t] = await pts("r", [0, 0, 0]); await dp.waitForTimeout(400);
+      await dp.mouse.click(...t); await dp.waitForTimeout(400); const s1 = await it("r"), r2 = await drag("r", [2200, 0, 1700]);
+      ok("D-322: covorul neales lasă camera să se rotească; atins o dată, se trage", r.x === 2400 && r.yaw !== y0 && s1.sel.join() === "r" && r2.x !== 2400 && r2.yaw === s1.yaw, JSON.stringify([r, s1, r2]));
+      const [g] = await pts("v", [0, 0, 0]), v0 = await it("v"), cdp = await cx.newCDPSession(dp), T = (type, q) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: q.map(z => ({ x: z[0], y: z[1] })) });
+      await T("touchStart", [g]); for (let i = 1; i < 6; i++) await T("touchMove", [[g[0] + i * 8, g[1]]]);
+      const dr = await dp.evaluate(() => GL3D.decorInfo().sel === 1);
+      await T("touchStart", [[g[0] + 40, g[1]], [g[0] + 90, g[1]]]); await T("touchMove", [[g[0] + 30, g[1]], [g[0] + 150, g[1]]]); await T("touchEnd", []); await dp.waitForTimeout(200);
+      const v1 = await it("v");
+      ok("D-322: pe ecran tactil al doilea deget face zoom, iar obiectul rămâne unde era", dr && v1.x === v0.x && v1.z === v0.z && v1.zoom > v0.zoom, JSON.stringify([v0, v1]));
+      ok("D-322: distinta neatinsă, fără erori JS", await dp.evaluate(() => JSON.stringify(proj().pieces)) === sig0 && !er.length, er.join("; "));
+    }
+    await cx.close();
+  }
+
   /* numerele pieselor în 3D (D-273, 5.179.0): butonul, sprite-urile pe piese, explozia, documentele neutre */
   {
     const d = await pg.evaluate(async () => {

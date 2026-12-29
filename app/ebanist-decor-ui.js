@@ -6,6 +6,7 @@
    `p.decor` (obiecte) și `p.look` (ambient); logica stă în `EBDecor` (pur),
    aici e numai ecranul. Tot ce are nevoie de la aplicație intră prin `init(ctx)`:
      t, esc, proj, persist, toast,
+     gl()            → vizorul 3D (GL3D) sau null: tragerea obiectelor cu degetul/mouse-ul (D-322)
      surfaces()      → suprafețele de ancorare (rafturi, blaturi, podea) în coordonatele camerei
      glDecor(l, s)   → desenează lista (fără refacerea modelului)
      glLook(look)    → aplică ambientul
@@ -18,7 +19,7 @@
    ===================================================================== */
 (function (global) {
   "use strict";
-  var D = global.EBDecor, X = null, sel = [], hist = null, tab = "decor", step = 50, el = null, collapsed = false, styled = false, sheet = "mid", drag = null;
+  var D = global.EBDecor, X = null, sel = [], hist = null, tab = "decor", step = 50, el = null, collapsed = false, styled = false, sheet = "mid", drag = null, mv = null;
   var SHEETS = ["min", "mid", "max"];
   function phone() { try { return !!(global.matchMedia && global.matchMedia("(max-width:640px)").matches); } catch (e) { return false; } }
 
@@ -30,7 +31,7 @@
     "#decorPanel .dc-x{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;padding:4px 8px;cursor:pointer;border-radius:8px}" +
     "#decorPanel .dc-b{overflow:auto;padding:10px 12px 14px}" +
     "#decorPanel.min .dc-b{display:none}" +
-    "#decorPanel .dc-sub{margin:0 0 8px;color:var(--muted);font-size:12px}" +
+    "#decorPanel .dc-sub{margin:0 0 8px;color:var(--muted);font-size:12px}#decorPanel .dc-drag{color:var(--text)}" +
     "#decorPanel .dc-seg{display:flex;gap:6px;margin:0 0 10px}" +
     "#decorPanel .dc-seg button{flex:1;padding:7px 8px;border:1px solid var(--line);background:var(--field);border-radius:10px;font:inherit;color:var(--text);cursor:pointer}" +
     "#decorPanel .dc-seg button.on,#decorPanel .dc-grid button.on{background:var(--red-soft);border-color:var(--red-line);color:var(--red)}" +
@@ -50,12 +51,12 @@
     "#decorPanel .dc-dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--ink-b);display:inline-block}" +
     "#decorPanel .dc-info{margin:6px 0 0;padding:0;list-style:none;color:var(--muted);font-size:12px}" +
     "#decorPanel .dc-grip{display:none}" +
-    "@media (max-width:640px){#decorPanel{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;max-height:none;border-radius:18px 18px 0 0;border-width:1px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.3);padding-bottom:env(safe-area-inset-bottom);transition:height .22s ease;touch-action:pan-y}" +
+    "@media (max-width:640px){#decorPanel{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;max-height:none;border-radius:18px 18px 0 0;border-width:1px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.3);transition:height .22s ease;touch-action:pan-y}" +
     "#decorPanel.sz-min{height:auto}#decorPanel.sz-mid{height:34vh}#decorPanel.sz-max{height:68vh}" +
     "#decorPanel.sz-min .dc-b{display:none}" +
     "#decorPanel .dc-h{position:relative;padding:18px 12px 8px;touch-action:none;user-select:none;-webkit-user-select:none}" +
     "#decorPanel .dc-grip{display:block;position:absolute;left:50%;top:4px;width:64px;height:20px;margin-left:-32px;background:none;border:0;padding:0;cursor:pointer}#decorPanel .dc-grip::after{content:\"\";position:absolute;left:10px;right:10px;top:7px;height:5px;border-radius:3px;background:var(--muted);opacity:.55}" +
-    "#decorPanel .dc-b{flex:1;min-height:0;padding:8px 12px 12px}" +
+    "#decorPanel .dc-b{flex:1;min-height:0;padding:8px 12px calc(12px + env(safe-area-inset-bottom))}" +
     "#decorPanel .dc-grid button,#decorPanel .dc-act button{padding:5px 9px}" +
     "#decorPanel .dc-x{padding:8px 12px}}";
 
@@ -92,6 +93,7 @@
     var L = list(), sh = "";
     var selItems = L.filter(function (it) { return sel.indexOf(it.id) >= 0; }), one = selItems[0];
     var h = '<p class="dc-sub">' + X.esc(T("dcSub")) + "</p>";
+    if (L.length) h += '<p class="dc-sub dc-drag">' + X.esc(T("dcDrag")) + "</p>";
     h += "<h4>" + X.esc(T("dcAdd")) + '</h4><div class="dc-grid">' + D.TYPES.map(function (t) { return '<button type="button" data-add="' + t + '">' + X.esc(nm(t)) + "</button>"; }).join("") + "</div>";
     h += "<h4>" + X.esc(T("dcPlaced")) + " · " + X.esc(T("dcCount").replace("{n}", L.length)) + '</h4>';
     if (!L.length) h += '<p class="dc-sub">' + X.esc(T("dcNone")) + "</p>";
@@ -203,6 +205,55 @@
     if (e.target.id === "dcVein") { var p = P(); if (p && p.look) { X.persist(); X.glLook(p.look); paint(); } }   /* textura travertinului se face din nou numai la sfârșitul gestului, nu la fiecare pas */
   }
 
+  /* ---------------------------------------------------------------- tragerea în 3D (D-322)
+     Cât panoul e deschis, un obiect atins se alege, iar tras se mută după deget; lângă un raft, un blat sau podea se lipește. În afara obiectelor, gestul rotește camera ca înainte.
+     grab → (move…) → drop | cancel; grab întoarce true dacă gestul e al decorului. */
+  function gl() { try { return X && X.gl ? X.gl() : null; } catch (e) { return null; } }
+  function grab(x, y, touch) {
+    var G = isOpen() ? gl() : null; if (!G || !G.decorPick || tab !== "decor") return false;
+    var id = G.decorPick(x, y, touch ? 14 : 3), it = id && list().filter(function (q) { return q.id === id; })[0];
+    if (!it) return false;
+    mv = { id: id, x: x, y: y, touch: touch, on: false, back: !!D.BACKDROP[it.t] && sel.indexOf(id) < 0, it: it, base: list(), next: null, lead: null };
+    if (mv.back) { var m = mv; mv = null; pend = m; return false; }   /* fundal mare neales: gestul rotește camera; o simplă atingere îl alege (tap) */
+    return true;
+  }
+  var pend = null;
+  /* atingere scurtă pe un fundal (covor, perdea…) nealese: numai îl alege */
+  function tap() { var m = pend; pend = null; if (!m || !isOpen()) return false; sel = [m.id]; X.glDecor(list(), sel); paint(); return true; }
+  /* obiectul rămâne sub deget la pornire? (o pernă sau o muchie îl poate acoperi puțin) */
+  function near(t, it) { return !!t && Math.hypot(t.x - it.x, t.z - it.z) < 250 && Math.abs(t.y - it.y) < 130; }
+  function start(G) {
+    var it = mv.it, s = sf(), a = G.decorProject(it.x, it.y, it.z), r = a && G.decorRay(a[0], a[1]), t;
+    mv.sf = s; mv.on = true; mv.off = a ? [a[0] - mv.x, a[1] - mv.y] : [0, 0];
+    if (sel.indexOf(mv.id) < 0) { sel = [mv.id]; X.glDecor(mv.base, sel); }
+    /* baza obiectului e ascunsă de o piesă: la cele de podea nu se ține cont de piese, la celelalte raza trece prin deget */
+    if (r) { t = D.dragTo(it, r, s); if (!near(t, it)) { mv.free = true; t = D.dragTo(it, Object.assign({ free: true }, r), s); if (!near(t, it)) { mv.free = false; mv.off = [0, 0]; } } }
+  }
+  function moveTo(x, y) {
+    if (!mv) return; var G = gl(); if (!G) return;
+    if (!mv.on) { if (Math.hypot(x - mv.x, y - mv.y) < (mv.touch ? 8 : 4)) return; if (G.state.explode > 0) { mv = null; return; } start(G); }
+    var r = G.decorRay(x + mv.off[0], y + mv.off[1]); if (!r) return; r.free = mv.free;
+    var was = mv.lead, lead = D.dragTo(Object.assign({}, mv.it, was || {}), r, mv.sf); if (!lead) return;
+    mv.lead = lead; show(G, lead);
+    if (lead.sn !== 0 && was && (was.sn === 0 || was.y !== lead.y) && X.haptic) X.haptic();
+  }
+  function show(G, lead) {
+    mv.next = D.applyDrag(mv.base, [mv.id], lead, mv.sf); var by = {}, i;
+    for (i = 0; i < mv.base.length; i++) { var a = mv.base[i], b = mv.next[i]; if (b && (a.x !== b.x || a.y !== b.y || a.z !== b.z)) by[a.id] = [b.x - a.x, b.y - a.y, b.z - a.z]; else by[a.id] = [0, 0, 0]; }
+    G.decorShift(by, lead.sn !== 0);
+  }
+  function drop() {
+    var m = mv; mv = null; if (!m) return;
+    if (!m.on) { sel = [m.id]; X.glDecor(list(), sel); paint(); return; }
+    var end = m.lead && D.dropTo(m.lead, m.sf);
+    if (!end) { undoShift(m); paint(); X.toast(T("dcNoFit")); return; }
+    commit(D.applyDrag(m.base, [m.id], end, m.sf), null, true);
+  }
+  function undoShift(m) { var G = gl(), by = {}; if (G && m.on) { m.base.forEach(function (it) { by[it.id] = [0, 0, 0]; }); G.decorShift(by, false); } }
+  function cancel() { var m = mv; mv = null; pend = null; if (m) undoShift(m); }
+  /* mouse peste un obiect: cursorul arată că se poate lua */
+  function over(x, y) { var G = isOpen() && tab === "decor" ? gl() : null; return !!(G && G.decorPick && G.decorPick(x, y, 3)); }
+
   function ensure() {
     if (el) return;
     if (!styled) { var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st); styled = true; }
@@ -231,10 +282,10 @@
     hist = D.makeHistory(30); sel = []; collapsed = false; sheet = "mid"; drag = null; paint(); el.classList.add("on");
     X.glDecor(list(), sel);
   }
-  function close() { if (!el) return; el.classList.remove("on"); sel = []; try { X.glDecor(list(), []); } catch (e) {} }
+  function close() { cancel(); if (!el) return; el.classList.remove("on"); sel = []; try { X.glDecor(list(), []); } catch (e) {} }
   function isOpen() { return !!(el && el.classList.contains("on")); }
   function refresh() { if (isOpen()) paint(); }
   function init(ctx) { X = ctx; }
 
-  global.EBDecorUI = { init: init, open: open, close: close, isOpen: isOpen, refresh: refresh, selection: function () { return isOpen() ? sel.slice() : null; } };
+  global.EBDecorUI = { init: init, open: open, close: close, isOpen: isOpen, refresh: refresh, grab: grab, moveTo: moveTo, drop: drop, cancel: cancel, tap: tap, over: over, selection: function () { return isOpen() ? sel.slice() : null; } };
 })(typeof self !== "undefined" ? self : this);
