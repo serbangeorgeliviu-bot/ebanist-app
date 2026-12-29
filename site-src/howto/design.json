@@ -1160,7 +1160,7 @@
       "În **Releveu**, așază pe pereți cel puțin două corpuri.",
       "Deschide **Proiectează** și apasă **Tot** sub imaginea 3D.",
       "Apasă butonul cu vază, **Decor**, din rândul de sus al imaginii.",
-      "În **Obiecte**, apasă un obiect ca să-l adaugi, apoi trage-l direct în imaginea 3D, cu degetul sau cu mouse-ul: lângă un raft, un blat sau pardoseală se lipește singur. Pentru mutări fine ai butoanele de sus, jos, stânga și dreapta, cu distanța de la **Pas (mm)**.",
+      "În **Obiecte**, apasă un obiect ca să-l adaugi, apoi trage-l direct în imaginea 3D, cu degetul sau cu mouse-ul: lângă un raft, un blat, o măsuță, un pat sau pardoseală se lipește singur. Pentru mutări fine ai butoanele de sus, jos, stânga și dreapta, cu distanța de la **Pas (mm)**.",
       "În **Ambient**, pornește **Stil Render pentru acest proiect** și alege podeaua, pereții și lumina.",
       "Ai greșit? Apasă **Anulează**."
      ],
@@ -1173,7 +1173,7 @@
       "In **Survey**, place at least two units on the walls.",
       "Open **Design** and tap **All** under the 3D picture.",
       "Tap the vase button, **Decor**, in the top row of the picture.",
-      "In **Objects**, tap an object to add it, then drag it right in the 3D picture, with a finger or the mouse: near a shelf, a top or the floor it snaps into place. For fine moves use the up, down, left and right buttons, with the distance under **Step (mm)**.",
+      "In **Objects**, tap an object to add it, then drag it right in the 3D picture, with a finger or the mouse: near a shelf, a top, a coffee table, a bed or the floor it snaps into place. For fine moves use the up, down, left and right buttons, with the distance under **Step (mm)**.",
       "In **Ambience**, turn on **Render style for this project** and choose the floor, the walls and the light.",
       "Made a mistake? Tap **Undo**."
      ],
@@ -1186,7 +1186,7 @@
       "In **Rilievo**, metti almeno due mobili sulle pareti.",
       "Apri **Progetta** e tocca **Tutto** sotto l’immagine 3D.",
       "Tocca il pulsante con il vaso, **Decor**, nella riga in alto dell’immagine.",
-      "In **Oggetti**, tocca un oggetto per aggiungerlo, poi trascinalo direttamente nell’immagine 3D, con il dito o il mouse: vicino a un ripiano, a un piano o al pavimento si appoggia da solo. Per i ritocchi usa i pulsanti su, giù, sinistra e destra, con la distanza in **Passo (mm)**.",
+      "In **Oggetti**, tocca un oggetto per aggiungerlo, poi trascinalo direttamente nell’immagine 3D, con il dito o il mouse: vicino a un ripiano, a un piano, a un tavolino, a un letto o al pavimento si appoggia da solo. Per i ritocchi usa i pulsanti su, giù, sinistra e destra, con la distanza in **Passo (mm)**.",
       "In **Ambiente**, attiva **Stile Render per questo progetto** e scegli pavimento, pareti e luce.",
       "Hai sbagliato? Tocca **Annulla**."
      ],
@@ -1199,7 +1199,7 @@
       "Dans **Relevé**, placez au moins deux meubles sur les murs.",
       "Ouvrez **Concevoir** et touchez **Tout** sous l’image 3D.",
       "Touchez le bouton avec le vase, **Décor**, dans la rangée du haut de l’image.",
-      "Dans **Objets**, touchez un objet pour l’ajouter, puis faites-le glisser directement dans l’image 3D, au doigt ou à la souris : près d’une étagère, d’un plan ou du sol, il se pose tout seul. Pour les petits réglages, utilisez les boutons haut, bas, gauche et droite, avec la distance dans **Pas (mm)**.",
+      "Dans **Objets**, touchez un objet pour l’ajouter, puis faites-le glisser directement dans l’image 3D, au doigt ou à la souris : près d’une étagère, d’un plan, d’une table basse, d’un lit ou du sol, il se pose tout seul. Pour les petits réglages, utilisez les boutons haut, bas, gauche et droite, avec la distance dans **Pas (mm)**.",
       "Dans **Ambiance**, activez **Style Render pour ce projet** et choisissez le sol, les murs et la lumière.",
       "Une erreur ? Touchez **Annuler**."
      ],
@@ -1212,7 +1212,7 @@
       "Stellen Sie in **Aufmaß** mindestens zwei Korpusse an die Wände.",
       "Öffnen Sie **Entwerfen** und tippen Sie unter dem 3D-Bild auf **Alles**.",
       "Tippen Sie in der oberen Reihe des Bildes auf die Taste mit der Vase, **Deko**.",
-      "Tippen Sie in **Objekte** auf ein Objekt, um es hinzuzufügen, und ziehen Sie es direkt im 3D-Bild, mit dem Finger oder der Maus: Nahe einem Boden, einer Platte oder dem Fußboden rastet es von selbst ein. Für kleine Schritte gibt es die Schaltflächen für oben, unten, links und rechts, mit dem Abstand bei **Schritt (mm)**.",
+      "Tippen Sie in **Objekte** auf ein Objekt, um es hinzuzufügen, und ziehen Sie es direkt im 3D-Bild, mit dem Finger oder der Maus: Nahe einem Boden, einer Platte, einem Couchtisch, einem Bett oder dem Fußboden rastet es von selbst ein. Für kleine Schritte gibt es die Schaltflächen für oben, unten, links und rechts, mit dem Abstand bei **Schritt (mm)**.",
       "Schalten Sie in **Ambiente** die Option **Render-Stil für dieses Projekt** ein und wählen Sie Boden, Wände und Licht.",
       "Vertippt? Tippen Sie auf **Rückgängig**."
      ],
@@ -1225,7 +1225,7 @@
       "W **Pomiar** ustaw przy ścianach co najmniej dwa korpusy.",
       "Otwórz **Projektuj** i dotknij **Całość** pod obrazem 3D.",
       "Dotknij przycisku z wazonem, **Dekoracje**, w górnym rzędzie obrazu.",
-      "W **Obiekty** dotknij obiektu, aby go dodać, a potem przeciągnij go bezpośrednio na obrazie 3D, palcem lub myszą: blisko półki, blatu lub podłogi sam się przyklei. Do drobnych przesunięć służą przyciski w górę, w dół, w lewo i w prawo, z odległością w **Krok (mm)**.",
+      "W **Obiekty** dotknij obiektu, aby go dodać, a potem przeciągnij go bezpośrednio na obrazie 3D, palcem lub myszą: blisko półki, blatu, stolika, łóżka lub podłogi sam się przyklei. Do drobnych przesunięć służą przyciski w górę, w dół, w lewo i w prawo, z odległością w **Krok (mm)**.",
       "W zakładce **Otoczenie** włącz **Styl Render dla tego projektu** i wybierz podłogę, ściany i światło.",
       "Pomyłka? Dotknij **Cofnij**."
      ],
@@ -1238,7 +1238,7 @@
       "En **Medición**, coloca al menos dos muebles en las paredes.",
       "Abre **Diseñar** y toca **Todo** debajo de la imagen 3D.",
       "Toca el botón del jarrón, **Decoración**, en la fila de arriba de la imagen.",
-      "En **Objetos**, toca un objeto para añadirlo y arrástralo directamente en la imagen 3D, con el dedo o el ratón: cerca de un estante, una encimera o el suelo se apoya solo. Para ajustes finos usa los botones de arriba, abajo, izquierda y derecha, con la distancia en **Paso (mm)**.",
+      "En **Objetos**, toca un objeto para añadirlo y arrástralo directamente en la imagen 3D, con el dedo o el ratón: cerca de un estante, una encimera, una mesa de centro, una cama o el suelo se apoya solo. Para ajustes finos usa los botones de arriba, abajo, izquierda y derecha, con la distancia en **Paso (mm)**.",
       "En **Ambiente**, activa **Estilo Render para este proyecto** y elige el suelo, las paredes y la luz.",
       "¿Te has equivocado? Toca **Deshacer**."
      ],

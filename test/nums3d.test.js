@@ -55,7 +55,8 @@ test("vtNums tradus în toate cele 7 limbi", () => {
 test("nucleul: revizia cerută de index.html e cea din ebanist-core.js (altfel se descarcă de două ori, iar unul vechi din cache trece drept bun)", () => {
   const core = require("fs").readFileSync(require("path").join(__dirname, "../app/ebanist-core.js"), "utf8").match(/CORE_REV = "([^"]+)"/)[1];
   assert.equal(HTML.match(/window\.CORE_REV!=="([^"]+)"/)[1], core); assert.equal(HTML.match(/ebanist-core\.js\?rev=([\d.]+)/)[1], core);
-  assert.equal(HTML.match(/const APP_VER="([^"]+)"/)[1], core);
+  /* revizia se schimbă numai când se schimbă nucleul, deci poate fi mai veche decât aplicația, niciodată mai nouă */
+  const n = v => v.split(".").reduce((q, k) => q * 1000 + +k, 0); assert.ok(n(core) <= n(HTML.match(/const APP_VER="([^"]+)"/)[1]), core);
 });
 test("versiunea: APP_VER, SW_CACHE și sw.js merg împreună", () => {
   assert.match(HTML, /const APP_VER="5\.\d+\.\d+"/);
