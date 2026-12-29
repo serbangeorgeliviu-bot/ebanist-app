@@ -224,3 +224,43 @@ test("decor de bucătărie (D-290): aparate, plită, chiuvetă, baterie, scaune 
     assert.ok(p.length > 0 && p.every(q => q.d.every(Number.isFinite) && q.p.every(Number.isFinite)), t);
   }
 });
+
+/* ===== D-322 (5.226.0): decorul tras cu degetul sau mouse-ul ===== */
+const EYE = [1350, 1600, 3500];
+/* raza din ochi prin punctul p; hit = prima piesă atinsă (implicit chiar p) */
+const RAY = (p, hit) => { const v = p.map((c, i) => c - EYE[i]), n = Math.hypot(...v), d = v.map(c => c / n); return { o: EYE, d, hit: hit === null ? null : Object.assign({ x: p[0], y: p[1], z: p[2], t: n, front: false }, hit || {}) }; };
+const VASE = { id: "d1", t: "vase", c: "cream", x: 500, y: 845, z: 300, r: 0, s: 1, on: "top", sn: 1 };
+
+test("D-322 tragere: lângă raft se lipește (de sus și de jos), pe podea stă la 0, departe de orice rămâne în aer", () => {
+  const a = J(D.dragTo(VASE, RAY([1300, 1181, 200]), SF)); assert.deepEqual([a.on, a.y, a.sn], ["shelf", 1181, 1]); assert.ok(Math.abs(a.x - 1300) < 1 && Math.abs(a.z - 200) < 1);
+  const b = D.dragTo(VASE, RAY([1300, 1270, 10]), SF); assert.deepEqual([b.on, b.y], ["shelf", 1181]);                    /* spatele corpului, 89 mm peste raft */
+  const c = D.dragTo(VASE, RAY([1300, 1660, 340]), SF); assert.deepEqual([c.on, c.y], ["shelf", 1689]);                   /* muchia unui raft văzut de jos */
+  const f = D.dragTo(VASE, RAY([1500, 0, 2000], null), SF); assert.deepEqual([f.on, f.y, f.sn], ["floor", 0, 1]); assert.ok(Math.abs(f.z - 2000) < 1);
+  const g = D.dragTo(VASE, RAY([1300, 1450, 10]), SF); assert.equal(g.sn, 0); assert.ok(Math.abs(g.y - 1450) < 1);
+  const d = D.dragTo(VASE, RAY([1300, 1200, 360], { front: true }), SF); assert.equal(d.sn, 0);                            /* o ușă închisă nu lasă obiectul pe raftul din spatele ei */
+});
+test("D-322 eliberare: cade pe prima suprafață de sub el; unde nu încape întoarce null", () => {
+  const air = (o) => ({ ...VASE, sn: 0, ...o });
+  assert.equal(D.dropTo(air({ x: 1300, y: 1450, z: 200 }), SF).y, 1181);
+  assert.equal(D.dropTo(air({ x: 1300, y: 1450, z: 2000 }), SF).on, "floor");
+  assert.equal(D.dropTo(air({ t: "branch", x: 1300, y: 1450, z: 200 }), SF), null);                                        /* 600 mm între rafturi la 508 */
+  assert.equal(D.dropTo(air({ x: 300, y: 400, z: 200 }), SF), null);                                                      /* sub blat, în corp */
+});
+test("D-322: canapeaua și scaunul rămân pe podea, în fața mobilei; covorul e fundal; înălțimea aleasă de om se păstrează", () => {
+  const s = { id: "d2", t: "chair", c: "sand", x: 1500, y: 0, z: 2000, r: 0, s: 1, on: "floor", sn: 1 };
+  const a = D.dragTo(s, RAY([1300, 600, 558]), SF); assert.deepEqual([a.on, a.y], ["floor", 0]); assert.ok(a.z >= 558 + 270, "z " + a.z);
+  assert.ok(D.BACKDROP.rug && !D.BACKDROP.vase);
+  const w = D.dragTo({ ...s, y: 300, sn: 0 }, RAY([1500, 300, 1000]), SF); assert.deepEqual([w.y, w.sn], [300, 0]);
+});
+test("D-322: grupul se mută împreună; fundul corpului e suprafață numai pentru tragere, nu pentru «adaugă»", () => {
+  const L = [VASE, { ...VASE, id: "d3", x: 800 }, { ...VASE, id: "d4", x: 100 }].map((q, i) => (i < 2 ? { ...q, g: "g1" } : q));
+  const lead = { ...L[0], x: 1300, y: 0, z: 2000, on: "floor", sn: 1 }, R = J(D.applyDrag(L, ["d1"], lead, SF));
+  assert.deepEqual([R[1].x, R[1].y, R[1].on], [1600, 0, "floor"]); assert.deepEqual([R[2].x, R[2].y], [100, 845]); assert.equal(L[0].x, 500);
+  const S = D.surfacesFromBoxes([{ kind: "p", rmRole: "base", rmMod: "A", x0: 0, x1: 600, z0: 0, z1: 500, y1: 118 }, { kind: "p", rmRole: "base_cielo", rmMod: "B", x0: 700, x1: 1300, z0: 0, z1: 500, y1: 118 },
+    { kind: "p", rmRole: "base_cielo", rmMod: "B", x0: 700, x1: 1300, z0: 0, z1: 500, y1: 2000 }], [[0, 0], [4000, 0], [4000, 3000], [0, 3000]]);
+  assert.deepEqual(J(S.map(s => [s.y, !!s.low])), [[118, true], [118, true], [0, false]]);
+  assert.equal(D.add([], "vase", null, S).list[0].on, "floor");
+  assert.equal(D.dragTo(VASE, RAY([300, 118, 300]), S).y, 118);
+  const B = D.surfacesFromBoxes([{ kind: "p", rmRole: "ripiano", rmMod: "A", x0: 0, x1: 900, z0: 0, z1: 500, y1: 460 }, { kind: "m", rmRole: "cuscino", rmMod: "A", x0: 0, x1: 900, z0: 0, z1: 500, y1: 520 }], [[0, 0], [4000, 0], [4000, 3000], [0, 3000]]);
+  assert.equal(D.dragTo(VASE, RAY([400, 520, 300]), B).y, 520); assert.equal(D.dropTo({ ...VASE, y: 900, sn: 0 }, B).y, 520);   /* pe perna băncii, nu în ea */
+});

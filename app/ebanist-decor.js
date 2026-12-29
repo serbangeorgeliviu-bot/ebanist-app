@@ -646,19 +646,24 @@
   /* ------------------------------------------------------------------ suprafețe și ancorare */
   /* boxes = cutiile camerei (`roomBoxes()`): rafturile, capacele corpurilor și blaturile au fața de sus orizontală */
   function surfacesFromBoxes(boxes, floorPoly) {
-    var out = [];
+    var out = [], bottoms = [], pads = [];
     (boxes || []).forEach(function (b) {
       if (!b || b.kind === "w") return;
       var r = b.rmRole;
-      if (r !== "ripiano" && r !== "blat" && r !== "cielo") return;
+      if (r !== "ripiano" && r !== "blat" && r !== "cielo" && r !== "base" && r !== "base_cielo" && r !== "cuscino") return;
       var x0 = +b.x0, x1 = +b.x1, z0 = +b.z0, z1 = +b.z1, y = +b.y1;
       if (!(isFinite(x0 + x1 + z0 + z1 + y)) || x1 - x0 < 80 || z1 - z0 < 80) return;
+      if (r === "cuscino") { pads.push({ k: "shelf", x0: x0, x1: x1, z0: z0, z1: z1, y: y, mod: b.rmMod || null, low: 1 }); return; }   /* perna băncii: ce se trage pe bancă stă pe ea, nu în ea */
+      if (r === "base" || r === "base_cielo") { bottoms.push({ k: "shelf", x0: x0, x1: x1, z0: z0, z1: z1, y: y, mod: b.rmMod || null, low: 1 }); return; }
       out.push({ k: r === "ripiano" ? "shelf" : "top", x0: x0, x1: x1, z0: z0, z1: z1, y: y, mod: b.rmMod || null, src: r });
     });
     /* fața de sus a corpului de sub un blat nu e o suprafață de lucru: obiectul ar dispărea sub blat */
     var tops = out.filter(function (q) { return q.src === "blat"; });
     out = out.filter(function (q) { return !(q.src === "cielo" && tops.some(function (w) { return q.x1 > w.x0 && q.x0 < w.x1 && q.z1 > w.z0 && q.z0 < w.z1 && w.y > q.y - 5 && w.y < q.y + 150; })); });
     out.forEach(function (q) { delete q.src; });
+    /* D-322: fundul corpului e și el un raft (se pune o vază jos în dulap); stă după rafturi, ca «adaugă» să le ia întâi pe ele. La `base_cielo` numai placa de jos a corpului */
+    bottoms.forEach(function (q) { if (!bottoms.some(function (w) { return w.mod === q.mod && w.y < q.y - 60 && w.x0 < q.x1 && w.x1 > q.x0 && w.z0 < q.z1 && w.z1 > q.z0; })) out.push(q); });
+    out = out.concat(pads);
     if (floorPoly && floorPoly.length >= 3) {
       var X0 = 1e12, X1 = -1e12, Z0 = 1e12, Z1 = -1e12;
       floorPoly.forEach(function (p) { X0 = Math.min(X0, p[0]); X1 = Math.max(X1, p[0]); Z0 = Math.min(Z0, p[1]); Z1 = Math.max(Z1, p[1]); });
@@ -670,7 +675,7 @@
     var w = d.w * s, h = d.d * s; return { w: Math.abs(w * Math.cos(a)) + Math.abs(h * Math.sin(a)), d: Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a)) }; }
   /* mută obiectul pe suprafața cea mai potrivită din categoria lui `on`: cea care îl conține (sau cea mai apropiată), la înălțimea cea mai apropiată; apoi îl ține în ea */
   function snap(it, surfaces) {
-    var cand = (surfaces || []).filter(function (s) { return s.k === it.on; });
+    var cand = (surfaces || []).filter(function (s) { return s.k === it.on && (!s.low || Math.abs(s.y - it.y) < 1.5); });   /* fundul corpului (`low`) numai pentru ce stă deja pe el: butoanele nu trimit un obiect în spatele sertarelor */
     if (!cand.length) return it;
     var best = null, bd = 1e18;
     cand.forEach(function (s) {
@@ -678,12 +683,94 @@
       var dd = Math.hypot(dx, dz) * 4 + Math.abs(s.y - it.y) * 0.05;   /* mai întâi poziția în plan, apoi înălțimea */
       if (dd < bd) { bd = dd; best = s; }
     });
-    var f = footprint(it), hw = f.w / 2, hd = f.d / 2, o = Object.assign({}, it);
-    var cx = (best.x0 + best.x1) / 2, cz = (best.z0 + best.z1) / 2;
-    o.x = best.x1 - best.x0 <= f.w ? cx : Math.max(best.x0 + hw, Math.min(best.x1 - hw, it.x));
-    o.z = best.z1 - best.z0 <= f.d ? cz : Math.max(best.z0 + hd, Math.min(best.z1 - hd, it.z));
-    o.y = best.y; o.sn = 1;
+    return sit(it, best);
+  }
+  /* pune obiectul pe suprafața `s`: la înălțimea ei și cu amprenta înăuntru (sau centrat, dacă nu încape) */
+  function sit(it, s, px, pz) {
+    var f = footprint(it), hw = f.w / 2, hd = f.d / 2, o = Object.assign({}, it), x = px == null ? it.x : px, z = pz == null ? it.z : pz;
+    o.x = s.x1 - s.x0 <= f.w ? (s.x0 + s.x1) / 2 : Math.max(s.x0 + hw, Math.min(s.x1 - hw, x));
+    o.z = s.z1 - s.z0 <= f.d ? (s.z0 + s.z1) / 2 : Math.max(s.z0 + hd, Math.min(s.z1 - hd, z));
+    o.y = s.y; o.on = s.k; o.sn = 1;
     return o;
+  }
+
+  /* ------------------------------------------------------------------ tragerea cu degetul sau mouse-ul (D-322)
+     `dragTo` primește raza prin baza obiectului (mm, coordonatele camerei) și prima piesă pe care o atinge; întoarce unde stă obiectul:
+     lipit de raft/blat/podea când e aproape, altfel liber în aer (sn 0). `dropTo` îl lasă să cadă la eliberare. */
+  var NEAR_DOWN = 120, NEAR_UP = 60, EDGE = 40;
+  var FLOOR_LOOSE = { plant: 1, basket: 1 };                                     /* singurele obiecte de podea care pot sta și pe mobilă */
+  var BACKDROP = { rug: 1, glazing: 1, curtain: 1, lighttrack: 1 };              /* fundaluri mari: se trag numai după ce au fost alese, altfel ar opri rotirea camerei */
+  function floorOnly(it) { var d = CATALOG[it.t]; return !!d && d.on === "floor" && !FLOOR_LOOSE[it.t]; }
+  function inside(s, x, z, m) { return x >= s.x0 - m && x <= s.x1 + m && z >= s.z0 - m && z <= s.z1 + m; }
+  function floorOf(surfaces) { for (var i = 0; i < surfaces.length; i++) if (surfaces[i].k === "floor") return surfaces[i]; return null; }
+  /* încape pe suprafață în punctul (x, z): amprenta și înălțimea liberă până la raftul de deasupra */
+  function fits(it, s, surfaces, x, z) {
+    if (s.k === "floor") return true;
+    if (floorOnly(it)) return false;
+    var f = footprint(it), h = (CATALOG[it.t] || { h: 0 }).h * (it.s || 1), p = sit(it, s, x, z);
+    if (f.w > s.x1 - s.x0 + 30 || f.d > s.z1 - s.z0 + 60) return false;
+    return !surfaces.some(function (q) { return q !== s && q.k !== "floor" && q.y > s.y + 30 && inside(q, p.x, p.z, 0) && q.y - 18 - s.y < h; });
+  }
+  function dragTo(it, q, surfaces) {
+    surfaces = surfaces || [];
+    var o = q.o, d = q.d, H = q.hit || null, fl = floorOf(surfaces), f = footprint(it), back = Math.min(f.w, f.d) / 2;
+    var L = Math.hypot(d[0], d[2]) || 1, fw = [d[0] / L, d[2] / L];
+    function at(t) { return { x: o[0] + d[0] * t, y: o[1] + d[1] * t, z: o[2] + d[2] * t, t: t }; }
+    function level(y) { var t = (y - o[1]) / d[1]; return isFinite(t) && t > 0 ? at(t) : null; }                /* raza ∩ planul orizontal y */
+    function upright() { var c = d[0] * fw[0] + d[2] * fw[1], t = ((it.x - o[0]) * fw[0] + (it.z - o[2]) * fw[1]) / c; return isFinite(t) && t > 0 ? at(t) : null; }   /* raza ∩ planul vertical prin obiect */
+    /* locul de pe podea din fața mobilei atinse: spre cameră, până iese obiectul de sub orice corp */
+    function inFront(x, z) {
+      for (var n = 0; n < 100 && surfaces.some(function (s) { return s.k !== "floor" && inside(s, x, z, f.d / 2); }); n++) { x -= fw[0] * 20; z -= fw[1] * 20; }
+      return n < 100 && n > 0 ? { x: x, z: z } : { x: H.x - fw[0] * back, z: H.z - fw[1] * back };
+    }
+    var P, F = fl ? level(0) : null;
+    if (F && !(inside(fl, F.x, F.z, 0) && (!H || q.free || F.t <= H.t + 1))) F = null;
+    if (floorOnly(it)) {
+      if (it.sn === 0 && it.y !== 0) { P = level(it.y); return P ? Object.assign({}, it, { x: P.x, z: P.z }) : null; }   /* prins la înălțime aleasă de om: o păstrează */
+      if (!fl) return null;
+      P = F || (H && !q.free ? inFront(H.x, H.z) : upright());
+      return P ? sit(it, fl, P.x, P.z) : null;
+    }
+    if (F) return sit(it, fl, F.x, F.z);
+    if (!H) { P = upright(); return P ? Object.assign({}, it, { x: P.x, y: Math.max(0, P.y), z: P.z, sn: 0 }) : null; }
+    var best = null, bd = 1e9;
+    if (!H.front) surfaces.forEach(function (s) {
+      var dy = H.y - s.y, same = it.sn !== 0 && it.on === s.k && Math.abs(it.y - s.y) < 1 && inside(s, it.x, it.z, 1);
+      if (s.k === "floor" || dy > NEAR_DOWN || dy < -NEAR_UP || !inside(s, H.x, H.z, EDGE) || Math.abs(dy) >= bd) return;
+      var p = level(s.y);
+      if (!(p && d[1] < 0 && p.t <= H.t + 1)) p = d[1] >= 0 && same ? upright() || H : H;   /* raft privit de jos: adâncimea rămâne cea de dinainte */
+      if (same || fits(it, s, surfaces, p.x, p.z)) { bd = Math.abs(dy); best = { s: s, P: p }; }
+    });
+    if (best) return sit(it, best.s, best.P.x, best.P.z);
+    var x = H.x - fw[0] * back, z = H.z - fw[1] * back;
+    if (fl && H.y <= NEAR_DOWN && inside(fl, x, z, EDGE)) return sit(it, fl, x, z);
+    return Object.assign({}, it, { x: x, y: Math.max(0, H.y), z: z, sn: 0 });
+  }
+  /* la eliberare, un obiect rămas în aer cade pe prima suprafață de sub el; null = acolo nu încape sau ar ajunge într-un corp, deci se întoarce de unde a plecat */
+  function dropTo(it, surfaces) {
+    if (it.sn !== 0 || floorOnly(it)) return it;
+    var fl = floorOf(surfaces || []), best = null, under = false;
+    (surfaces || []).forEach(function (s) {
+      if (s.k === "floor" || !inside(s, it.x, it.z, EDGE)) return;
+      under = true;
+      if (s.y <= it.y + 1 && (!best || s.y > best.y)) best = s;
+    });
+    if (best) return fits(it, best, surfaces) ? sit(it, best) : null;
+    return fl && !under ? sit(it, fl) : null;
+  }
+  /* mută tot grupul după obiectul tras (`lead` = noua lui stare): cele de pe aceeași suprafață trec cu el, celelalte păstrează distanța */
+  function applyDrag(list, ids, lead, surfaces) {
+    list = clone(list); var i0 = find(list, lead.id); if (i0 < 0) return list;
+    var A = list[i0], dx = lead.x - A.x, dy = lead.y - A.y, dz = lead.z - A.z;
+    expand(list, ids).forEach(function (id) {
+      var i = find(list, id), it = list[i]; if (id === lead.id) return;
+      var o = Object.assign({}, it, { x: it.x + dx, y: it.y + dy, z: it.z + dz });
+      if (lead.sn === 0) o.sn = 0; else if (it.on === A.on && Math.abs(it.y - A.y) < 1) { o.on = lead.on; o.sn = 1; }
+      if (o.sn !== 0 && surfaces && surfaces.length) o = snap(o, surfaces);
+      list[i] = o;
+    });
+    list[i0] = Object.assign({}, lead);
+    return sanitize(list);
   }
 
   /* ------------------------------------------------------------------ operațiile de editare (întorc liste noi; nu modifică intrarea) */
@@ -701,7 +788,7 @@
     var f = footprint(it), hw = f.w / 2, hd = f.d / 2;
     var order = [it.on].concat(ON.filter(function (o) { return o !== it.on; }));
     for (var oi = 0; oi < order.length; oi++) {
-      var cand = surfaces.filter(function (s) { return s.k === order[oi]; });
+      var cand = surfaces.filter(function (s) { return s.k === order[oi] && !s.low; });
       for (var ci = 0; ci < cand.length; ci++) {
         var s = cand[ci], z = (s.z0 + s.z1) / 2, W = s.x1 - s.x0;
         var xs = W <= f.w ? [(s.x0 + s.x1) / 2] : [], x;
@@ -878,7 +965,7 @@
     WALL_TONES: WALL_TONES, CEIL_TONES: CEIL_TONES, FLOOR_TONES: FLOOR_TONES,
     palHex: palHex, hexOf: hexOf, prims: prims, worldPrims: worldPrims, footprint: footprint,
     sanitize: sanitize, sanitizeLook: sanitizeLook, applyPreset: applyPreset, defaultLook: defaultLook,
-    surfacesFromBoxes: surfacesFromBoxes, snap: snap, expand: expand,
+    surfacesFromBoxes: surfacesFromBoxes, snap: snap, dragTo: dragTo, dropTo: dropTo, applyDrag: applyDrag, BACKDROP: BACKDROP, expand: expand,
     add: add, move: move, rotate: rotate, scale: scale, setColor: setColor, setOn: setOn, resnap: resnap,
     remove: remove, duplicate: duplicate, group: group, ungroup: ungroup,
     makeHistory: makeHistory, infoRows: infoRows

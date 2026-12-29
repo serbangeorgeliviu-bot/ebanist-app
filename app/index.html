@@ -13691,9 +13691,13 @@ function init3DControls(){
      il suo ordinamento delle facce e scritto per quello. */
   const GL=gl3dOn();
   const lim=GL?{y0:-1e9,y1:1e9,p0:-0.25,p1:1.52,z0:0.35,z1:8}:{y0:0.08,y1:1.45,p0:0.05,p1:1.2,z0:0.5,z1:3};
-  const ptrs=new Map(); let pinchD=0,lastTap=0,down=null;
+  const ptrs=new Map(); let pinchD=0,lastTap=0,down=null, dk=null, dkT=0, dkAt=null;   /* dk: degetul care ține un obiect de decor (D-322) */
+  const DK=()=>GL&&window.EBDecorUI&&EBDecorUI.isOpen()?EBDecorUI:null;
   el.addEventListener("pointerdown",e=>{
-    el.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+    el.setPointerCapture(e.pointerId);
+    if(dk!=null){ EBDecorUI.cancel(); ptrs.set(dk,dkAt); dk=null; el.style.cursor="grab"; }   /* al doilea deget: obiectul se întoarce, începe zoom-ul */
+    else if(ptrs.size===0&&e.button===0&&DK()&&EBDecorUI.grab(e.clientX,e.clientY,e.pointerType!=="mouse")){ dk=e.pointerId; dkAt=[e.clientX,e.clientY]; lastTap=0; el.style.cursor="grabbing"; return; }
+    ptrs.set(e.pointerId,[e.clientX,e.clientY]);
     down=ptrs.size===1?{x:e.clientX,y:e.clientY,t:Date.now(),moved:0}:null;
     if(ptrs.size===2){ const a=[...ptrs.values()]; pinchD=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]); }
     const now=Date.now();
@@ -13701,6 +13705,8 @@ function init3DControls(){
     lastTap=now;
   });
   el.addEventListener("pointermove",e=>{
+    if(dk===e.pointerId){ dkAt=[e.clientX,e.clientY]; EBDecorUI.moveTo(e.clientX,e.clientY); return; }
+    if(!ptrs.size&&dk==null&&e.pointerType==="mouse"&&!e.buttons){ const n=Date.now(); if(n-dkT>80){ dkT=n; el.style.cursor=DK()&&EBDecorUI.over(e.clientX,e.clientY)?"move":"grab"; } return; }
     if(!ptrs.has(e.pointerId))return;
     const prev=ptrs.get(e.pointerId); ptrs.set(e.pointerId,[e.clientX,e.clientY]);
     if(down) down.moved+=Math.abs(e.clientX-prev[0])+Math.abs(e.clientY-prev[1]);
@@ -13715,6 +13721,8 @@ function init3DControls(){
     }
   });
   const up=e=>{
+    if(dk===e.pointerId){ dk=null; el.style.cursor="grab"; EBDecorUI.drop(); return; }
+    if(down&&ptrs.size===1&&down.moved<7&&Date.now()-down.t<350&&DK()&&EBDecorUI.tap()){ ptrs.delete(e.pointerId);pinchD=0;down=null; return; }
     /* un tocco fermo e breve e una SCELTA, non un giro: seleziona il pezzo */
     if(GL&&!ROOM_GL&&!document.body.classList.contains("client-on")&&down&&ptrs.size===1&&down.moved<7&&Date.now()-down.t<350&&window.GL3D.pick){
       if(window.GL3D.pickHw&&window.GL3D.pickHw(e.clientX,e.clientY)==="leddim"){ ptrs.delete(e.pointerId);pinchD=0;down=null; window.GL3D.set({ledOn:!window.GL3D.state.ledOn}); studioSync(); if(typeof haptic==="function") haptic(); return; }
@@ -13725,7 +13733,7 @@ function init3DControls(){
       else window.GL3D.select(pk,window.GL3D.state.iso&&String(cur)===String(pk));
     }
     ptrs.delete(e.pointerId);pinchD=0;down=null;};
-  el.addEventListener("pointerup",up); el.addEventListener("pointercancel",e=>{ptrs.delete(e.pointerId);pinchD=0;down=null;});
+  el.addEventListener("pointerup",up); el.addEventListener("pointercancel",e=>{ if(dk===e.pointerId){ dk=null; EBDecorUI.cancel(); } ptrs.delete(e.pointerId);pinchD=0;down=null;});
   el.addEventListener("wheel",e=>{e.preventDefault();
     VIEW.zoom=Math.min(lim.z1,Math.max(lim.z0,VIEW.zoom*(e.deltaY<0?1.1:0.9))); redrawCam();},{passive:false});
 }
@@ -21941,7 +21949,7 @@ function gl3dRedrawRoom(){
 }
 if(window.EBDecorUI&&window.EBDecor) EBDecorUI.init({
   t:k=>t(k), esc:esc, proj:proj, persist:()=>persist(), toast:toast,
-  surfaces:decorSurfaces,
+  surfaces:decorSurfaces, gl:()=>gl3dOn()?window.GL3D:null, haptic:()=>haptic(),
   glDecor:(l,s)=>{ if(gl3dOn()) window.GL3D.decor(l,s); },
   glLook:l=>{ if(gl3dOn()) window.GL3D.look(l); },
   setRender:lookRender, renderOn:()=>!!(gl3dOn()&&window.GL3D.state.render),
@@ -26625,12 +26633,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.225.1"; /* APP_VER-MARKER */
+const APP_VER="5.226.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v437";
+const SW_CACHE="ebanist-v438";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
