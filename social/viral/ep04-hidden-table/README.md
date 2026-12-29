@@ -48,7 +48,7 @@ python audio.py <cadre>/events.json <foley> <voce> it <out.wav>
 python cut.py <cadre> <out.wav> <fonturi Inter> <out.mp4>
 ```
 
-**Stare:** aprobat de Liviu; de programat în Metricool pentru sâmbătă, 2.01.2027, 18:30 (Europe/Rome), pe șase rețele.
+**Stare:** programat în Metricool pentru sâmbătă, 2.01.2027, 18:30 (Europe/Rome), pe șase rețele (id 492856891–492857800).
 
 ## Texte pentru postare (IT)
 **YouTube Shorts, titlu:** Ho chiesto a Claude un tavolo per sei in 18 m² 👀 #shorts
