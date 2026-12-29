@@ -3,6 +3,14 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.230.0 — 29 decembrie 2026
+
+**Exporturile exemplului, gratuite (D-326).** Pe proiectul-exemplu neatins (sau o copie demo), CSV-ul, video-ul 3D, șabloanele de găurire, trimiterea și documentele nu mai deschid ecranul Pro: nu e lucrarea omului și nu are valoare de fabrică.
+
+- Aceeași regulă ca la modul Client pe demo (D-305, `EBDemo.clientTry`); documentele tipărite păstrează filigranul și nu consumă proba gratuită.
+- Imediat ce în proiect intră un corp al omului, orice export cere Pro, ca înainte. Prețurile și ofertele nu se schimbă.
+- Pe 30 de zile, ecranul Pro la «export» a apărut de 268 de ori și a dus la 2 cumpărări.
+
 ## 5.229.0 — 29 decembrie 2026
 
 **Salteaua și perna urmează patul (D-325).** Când muți patul în Releveu, îl rotești, îl treci pe alt perete sau îi schimbi mărimea, decorul de pe el merge cu el.

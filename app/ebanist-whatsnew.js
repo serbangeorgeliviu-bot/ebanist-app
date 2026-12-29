@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.230.0", date: "2026-12-29", t: {
+      en: { title: "Try the exports on the example, free", items: ["On the example project you can now try CSV, 3D video, drill jigs and documents without Pro. They come with the watermark where documents are printed.", "Your own work still exports with Pro."] },
+      ro: { title: "Încerci exporturile pe exemplu, gratuit", items: ["Pe proiectul exemplu poți încerca acum CSV-ul, video-ul 3D, șabloanele de găurire și documentele fără Pro. Documentele tipărite au filigran.", "Exportul lucrării tale rămâne cu Pro."] },
+      it: { title: "Prova le esportazioni sull’esempio, gratis", items: ["Sul progetto di esempio puoi ora provare CSV, video 3D, dime di foratura e documenti senza Pro. I documenti stampati hanno la filigrana.", "L’esportazione del tuo lavoro resta con Pro."] },
+      fr: { title: "Essayez les exports sur l’exemple, gratuitement", items: ["Sur le projet d’exemple, vous pouvez maintenant essayer le CSV, la vidéo 3D, les gabarits de perçage et les documents sans Pro. Les documents imprimés portent le filigrane.", "L’export de votre propre travail reste avec Pro."] },
+      de: { title: "Exporte am Beispiel gratis ausprobieren", items: ["Im Beispielprojekt können Sie CSV, 3D-Video, Bohrschablonen und Unterlagen jetzt ohne Pro ausprobieren. Gedruckte Unterlagen tragen das Wasserzeichen.", "Der Export Ihrer eigenen Arbeit bleibt Pro."] },
+      pl: { title: "Wypróbuj eksporty na przykładzie, za darmo", items: ["W projekcie przykładowym możesz teraz wypróbować CSV, wideo 3D, szablony do wiercenia i dokumenty bez Pro. Drukowane dokumenty mają znak wodny.", "Eksport Twojej własnej pracy nadal wymaga Pro."] },
+      es: { title: "Prueba las exportaciones en el ejemplo, gratis", items: ["En el proyecto de ejemplo ya puedes probar el CSV, el vídeo 3D, las plantillas de taladrado y los documentos sin Pro. Los documentos impresos llevan marca de agua.", "La exportación de tu propio trabajo sigue con Pro."] },
+    } },
     { v: "5.229.0", date: "2026-12-29", t: {
       en: { title: "Mattress and cushion follow the bed", items: ["Move, turn or resize a bed in the Survey and what stands on it goes with it; the mattress takes the new size."] },
       ro: { title: "Salteaua și perna urmează patul", items: ["Muți, rotești sau redimensionezi patul, iar ce stă pe el merge cu el; salteaua ia mărimea nouă."] },

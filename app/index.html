@@ -7353,13 +7353,22 @@ function proGate(why){
   openPro(why);
   return false;
 }
+/* D-324: un export al exemplului sau al unei copii demo nu e lucrul omului (nu are valoare de fabrică): se încearcă gratuit, ca modul Client
+   (D-305, aceeași regulă `EBDemo.clientTry`). Ecranul Pro vine abia la exportul lucrării lui. Documentele tipărite își păstrează filigranul. */
+function demoFree(){
+  if(isPro()) return false;
+  const p=proj(); if(!p||!(p.demo||p.showcase)) return false;
+  const mods=Object.keys(p.configs||{}).filter(n=>p.pieces.some(x=>x.gen===n||x.modulo===n||x.modulo===n+" A"||x.modulo===n+" B"));
+  return EBDemo.clientTry(p,mods,cmSampleUnit());
+}
+function proGateWork(why){ return demoFree()?true:proGate(why); }
 /* D-180 — un document de probă, cu filigran. O singură dată pe dispozitiv, pentru ce iese pe hârtie (toate trec prin printOut(),
    unde filigranul se pune): meseriașul vede cu ochii lui ce primește, apoi i se oferă Pro. CSV, JPG, STL, DXF, pachetele rămân
    Pro, fiecare cu poarta lui. Fără probă consumată, nimic nu se tipărește pentru cine nu e Pro. */
 const SAMPLE={key:"ebanist_sample",armedAt:0,why:""};
 function sampleLeft(){ try{ return !localStorage.getItem(SAMPLE.key); }catch(e){ return false; } }
 function proGateSample(why){
-  if(isPro()) return true;
+  if(isPro()||demoFree()) return true;
   if(sampleLeft()){ SAMPLE.armedAt=Date.now(); SAMPLE.why=why; return true; }
   openPro(why);
   return false;
@@ -9889,7 +9898,7 @@ function download(name,content,mime){
 const slug=s=>asciiName(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 $("btnCsv").addEventListener("click",()=>{
   const p=proj(); if(!p)return;
-  if(!proGate("export")) return;
+  if(!proGateWork("export")) return;
   /* il CSV va al debitatore come il PDF: stesse cote, stesso cancello,
      stessa foglia di chiusura */
   if(closureFirst("btnCsv")) return;
@@ -14278,7 +14287,7 @@ function studioInit(){
     if(window.GL3D.asmInfo()){ window.GL3D.stopAssemble(); $("btnAsm3d").classList.remove("on"); return; }
     $("btnAsm3d").classList.add("on"); await window.GL3D.assemble({ms:9000}); $("btnAsm3d").classList.remove("on"); studioSync(); });
   $("btnRec3d").addEventListener("click",async()=>{ if(!gl3dOn())return;
-    if(!proGate("export")) return;
+    if(!proGateWork("export")) return;
     const veil=$("aiVeilBuild"), txt=$("aiVeilTxtBuild"); veil.classList.add("on"); if(txt) txt.textContent=t("vidRec");
     let r=null; try{ r=await window.GL3D.record({ms:9000,title:buildCfg&&buildCfg.name,sub:buildCfg&&buildCfg.L?`${Math.round(buildCfg.L)} × ${Math.round(buildCfg.H)} × ${Math.round(buildCfg.P)} mm`:"",brand:(typeof prCoName==="function"&&prCoName())||"Ebanist",bg:"light",openEnd:true}); }catch(e){ console.warn(e); }
     veil.classList.remove("on"); if(txt) txt.textContent="";
@@ -18117,7 +18126,7 @@ function printOut(){
   if(!exportAllowed()) return;
   /* plasa de siguranță: fiecare buton are poarta lui, ÎNAINTE de lucru;
      aici se prinde un document nou care a uitat-o */
-  if(!isPro()&&!PRINT_CAPTURE&&!sampleTake()){ openPro("pdf"); return; }
+  if(!isPro()&&!PRINT_CAPTURE&&!demoFree()&&!sampleTake()){ openPro("pdf"); return; }
   const pa=$("printArea");
   pa.querySelectorAll(".wm-diag,.wm-foot").forEach(n=>n.remove());
   if(PRINT_CAPTURE){ PRINT_CAPTURE.push(pa.innerHTML); return; }
@@ -20351,7 +20360,7 @@ function jigInfo(){
   }catch(e){ $("jigInfo").textContent=""; $("jigNote").textContent=""; $("jigErr").textContent=auT(String(e.message||e).replace(/^jig:\s*/,"")); $("jigDl").disabled=true; }
 }
 function jigOpen(){
-  if(!proGate("export")) return;
+  if(!proGateWork("export")) return;
   if(!window.EBJig){ toast(t("jigNoLib")); return; }
   jigRender(true); openSheet("shJig");
 }
@@ -20580,7 +20589,7 @@ cncSync();
 $("jigKind").addEventListener("change",()=>{ jigState.kind=$("jigKind").value; jigState.vals={}; jigRender(false); });
 $("jigClose").addEventListener("click",closeSheets);
 $("jigDl").addEventListener("click",()=>{
-  if(!proGate("export")) return;
+  if(!proGateWork("export")) return;
   try{
     const {r,id}=jigBuild(), sh=EBJig.printOrient(r.shells), stl=EBJig.toBinaryStl(sh,jigState.kind);
     download(`${t("fnJig")}-${jigState.kind}-d${id}.stl`,stl,"model/stl"); haptic();
@@ -21601,7 +21610,7 @@ function buildCsv(p){
 }
 $("btnShare").addEventListener("click",async()=>{
   const p=proj(); if(!p)return;
-  if(!proGate("export")) return;
+  if(!proGateWork("export")) return;
   if(closureFirst("btnShare")||!exportAllowed()) return;   /* pleacă la debitat ca PDF-ul și CSV-ul: aceeași foaie, același cancel (D-317) */
   const csv=buildCsv(p), fname=`${t("fnCut")}_${slug(p.name)}.csv`;
   try{
@@ -26681,12 +26690,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.229.0"; /* APP_VER-MARKER */
+const APP_VER="5.230.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v441";
+const SW_CACHE="ebanist-v442";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

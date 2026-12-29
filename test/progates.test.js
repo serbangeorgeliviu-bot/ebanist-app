@@ -18,7 +18,7 @@ function after(marker, n = 220) {
   return SRC.slice(i, i + n);
 }
 const gatedS = (head, why) => new RegExp('proGateSample\\("' + why + '"\\)').test(head);
-const gated = (head, why) => new RegExp('proGate\\("' + why + '"\\)').test(head);
+const gated = (head, why) => new RegExp('proGate(?:Work)?\\("' + why + '"\\)').test(head);
 
 describe("„În camera ta”: se deschide gratuit, iese numai cu Pro", () => {
   test("butonul care deschide previzualizarea nu are poartă", () => assert.ok(!/proGate\(/.test(after('$("btnRoom").addEventListener("click"', 160))));
@@ -60,7 +60,7 @@ describe("documentul de probă gratuit, cu filigran (D-180)", () => {
   });
   test("printOut() deschide Pro numai dacă proba nu se poate lua, iar filigranul se pune tot pentru cine nu e Pro", () => {
     const head = after("function printOut(){", 1500);
-    assert.match(head, /if\(!isPro\(\)&&!PRINT_CAPTURE&&!sampleTake\(\)\)\{ openPro\("pdf"\); return; \}/);
+    assert.match(head, /if\(!isPro\(\)&&!PRINT_CAPTURE&&!demoFree\(\)&&!sampleTake\(\)\)\{ openPro\("pdf"\); return; \}/);
     assert.match(head, /if\(!isPro\(\)\)\{\s*const d=document\.createElement\("div"\);\s*d\.className="wm-diag"/);
   });
   test("proba se ia o singură dată: cheie proprie, consumată în sampleTake, armată cel mult 60 s", () => {
@@ -72,5 +72,25 @@ describe("documentul de probă gratuit, cu filigran (D-180)", () => {
   });
   test("window.print() există într-un singur loc, în printOut(), deci niciun document nu iese fără filigran", () => {
     assert.equal((SRC.match(/window\.print\(\)/g) || []).length, 1);
+  });
+});
+
+describe("exportul exemplului neatins e gratuit, al lucrării omului rămâne Pro (D-324)", () => {
+  test("demoFree folosește aceeași regulă ca modul Client (EBDemo.clientTry) și nu se aplică la Pro", () => {
+    const f = after("function demoFree(){", 520);
+    assert.match(f, /if\(isPro\(\)\) return false;/);
+    assert.match(f, /EBDemo\.clientTry\(p,mods,cmSampleUnit\(\)\)/);
+    assert.match(f, /p\.demo\|\|p\.showcase/);
+  });
+  test("cele cinci butoane de export trec prin proGateWork, nu prin nimic mai slab", () => {
+    for (const id of ['$("btnCsv").addEventListener("click"', '$("btnShare").addEventListener("click"', '$("jigDl").addEventListener("click"', '$("btnRec3d").addEventListener("click"'])
+      assert.match(after(id, 200), /proGateWork\("export"\)/, id);
+    assert.match(after("function jigOpen(){", 80), /proGateWork\("export"\)/);
+    assert.equal((SRC.match(/proGate\("export"\)/g) || []).length, 0, "un export a rămas cu poarta veche");
+  });
+  test("documentele tipărite ale exemplului nu consumă proba, dar rămân cu filigran", () => {
+    assert.match(after("function proGateSample(why){", 90), /isPro\(\)\|\|demoFree\(\)/);
+    assert.match(SRC, /!isPro\(\)&&!PRINT_CAPTURE&&!demoFree\(\)&&!sampleTake\(\)/);
+    assert.match(after("if(!isPro()){\n    const d=document.createElement(\"div\");", 160), /wm-diag/);
   });
 });
