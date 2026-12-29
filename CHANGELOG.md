@@ -3,6 +3,14 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.231.0 — 29 decembrie 2026
+
+**Decorul urmează și dulapurile, și rafturile (D-327).** Când muți, rotești, ridici sau redimensionezi un corp, ce stă pe el și pe rafturile lui merge cu el, ca la pat.
+
+- Un raft mutat sau un corp mai înalt duce obiectele la înălțimea nouă. Dacă se schimbă numărul de rafturi, obiectele trec pe cel mai apropiat.
+- Decorul de pe blat urmează blatul, nu corpurile de sub el.
+- Pe un corp rotit liber, obiectele se așază pe raftul rotit, nu în colțurile din jurul lui.
+
 ## 5.230.0 — 29 decembrie 2026
 
 **Exporturile exemplului, gratuite (D-326).** Pe proiectul-exemplu neatins (sau o copie demo), CSV-ul, video-ul 3D, șabloanele de găurire, trimiterea și documentele nu mai deschid ecranul Pro: nu e lucrarea omului și nu are valoare de fabrică.

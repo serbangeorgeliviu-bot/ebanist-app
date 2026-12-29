@@ -340,3 +340,29 @@ test("D-325: salteaua, perna și cartea de pe ele merg cu patul mutat, rotit, ri
   const e = q.find(t => t.id === "c"); assert.ok(Math.hypot(e.x - 1400 - 262.8, e.z - 700) < 2 && e.r === 0, JSON.stringify(e));
   assert.equal(D.sanitizeBeds({ a: { cx: "x" }, b: 3 }), null);
 });
+
+/* ===== D-327 (5.231.0): decorul urmează corpurile și rafturile ===== */
+test("D-327: vaza de pe raft, de pe corp și cea de pe teancul de cărți merg cu corpul; raft mutat, rafturi în plus, corp șters", () => {
+  const bx = ys => [{ kind: "p", rmRole: "base", x0: 18, x1: 582, z0: 0, z1: 500, y1: 118 }, ...ys.map(y => ({ kind: "p", rmRole: "ripiano", x0: 18, x1: 582, z0: 0, z1: 480, y1: y })), { kind: "p", rmRole: "cielo", x0: 0, x1: 600, z0: 0, z1: 500, y1: 2000 }];
+  const at = (cx, cz, r) => (x, z) => { const a = r * Math.PI / 180; return [cx + x * Math.cos(a) + z * Math.sin(a), cz - x * Math.sin(a) + z * Math.cos(a)]; };
+  const mod = (n, cx, cz, r, lift, ys) => J(D.modSurfaces(n, bx(ys || [700, 1300]), at(cx, cz, r), r, lift || 0));
+  const L = J(D.sanitize([["a", "vase", 700, 300], ["k", "books", 1300, 200], ["t", "vase", 2000, 300], ["j", "vase", 118, 300]].map(q => ({ id: q[0], t: q[1], c: "cream", x: 1000 + q[3], y: q[2], z: 250, r: 0, s: 1, on: q[0] === "t" ? "top" : "shelf", sn: 1 })).concat([{ id: "p", t: "vase", c: "cream", x: 1200, y: 1386, z: 250, r: 0, s: 1, on: "top", sn: 1 }, { id: "f", t: "vase", c: "cream", x: 1300, y: 0, z: 900, r: 0, s: 1, on: "floor", sn: 1 }])));
+  const A = mod("Dulap|A", 1000, 0, 0), run = (now, l, was, has) => { const R = J(D.syncBeds(l || L, was || A, now, has || (() => true))), o = {}; R.list.forEach(q => (o[q.id] = q)); return [o, R]; };
+  const at0 = D.syncBeds(L, null, A, () => true).at; assert.equal(Object.keys(at0).length, 4); assert.deepEqual(J(D.sanitizeBeds(at0)), J(at0));
+  let [o, R] = run(mod("Dulap|A", 1500, 100, 0, 50), L, at0); assert.ok(R.moved);
+  for (const q of L) assert.deepEqual([o[q.id].x - q.x, o[q.id].y - q.y, o[q.id].z - q.z, o[q.id].on], q.id === "f" ? [0, 0, 0, "floor"] : [500, 50, 100, q.on], q.id);
+  [o] = run(mod("Dulap|A", 1000, 0, 90), L, at0); assert.deepEqual([o.a.x, o.a.z, o.a.r], [1250, -300, 90]);
+  [o] = run(mod("Dulap|A", 1000, 0, 0, 0, [800, 1300]), L, at0); assert.deepEqual([o.a.y, o.p.y, o.t.y], [800, 1386, 2000]);                                  /* raftul mutat */
+  [o] = run(mod("Dulap|A", 1000, 0, 0, 0, [500, 900, 1500]), L, at0); assert.deepEqual([o.a.y, o.k.y, o.p.y, o.t.y, o.j.y], [500, 1500, 1586, 2000, 118].map((v, i) => i ? v : o.a.y)); assert.ok([500, 900].includes(o.a.y));
+  [o] = run({}, L, at0, () => false); assert.deepEqual([o.a.y, o.k.y, o.p.y, o.t.y, o.a.on], [0, 0, 86, 0, "floor"]);                                        /* corp șters */
+  [o, R] = run({}, L, at0); assert.ok(!R.moved && Object.keys(R.at).length === 4);                                                                        /* numai scos din cameră */
+  /* două corpuri care își schimbă locul în aceeași salvare: fiecare își păstrează vaza */
+  const V = (id, x) => ({ id, t: "vase", c: "cream", x, y: 700, z: 250, r: 0, s: 1, on: "shelf", sn: 1 }), P = J(D.sanitize([V("u", 300), V("w", 1000)])), W0 = { ...mod("U", 0, 0, 0), ...mod("W", 700, 0, 0) };
+  [o] = run({ ...mod("U", 700, 0, 0), ...mod("W", 0, 0, 0) }, P, W0); assert.deepEqual([o.u.x, o.w.x], [1000, 300]);
+});
+test("D-327: raftul unui corp rotit liber e raftul rotit; la 90° rămâne dreptunghiul de dinainte", () => {
+  const rot = d => { const a = d * Math.PI / 180, c = [2000, 1500], p = [[-300, -200], [300, -200], [300, 200], [-300, 200]].map(q => [c[0] + q[0] * Math.cos(a) + q[1] * Math.sin(a), c[1] - q[0] * Math.sin(a) + q[1] * Math.cos(a)]), X = p.map(q => q[0]), Z = p.map(q => q[1]); return { kind: "p", rmRole: "ripiano", rmMod: "A", x0: Math.min(...X), x1: Math.max(...X), z0: Math.min(...Z), z1: Math.max(...Z), y1: 700, pc: p }; };
+  const s = D.surfacesFromBoxes([rot(30)])[0]; assert.ok(Math.abs(s.r - 30) < 1e-6 && Math.abs(s.cx - 2000) < 1e-6 && Math.abs(s.x1 - 300) < 1e-6);
+  assert.equal(D.surfacesFromBoxes([rot(90)])[0].cx, undefined);
+  const R = D.add([], "vase", null, [s]); assert.ok(Math.hypot(R.list[0].x - 2000, R.list[0].z - 1500) < 1);
+});

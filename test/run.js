@@ -8551,6 +8551,28 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       });
       ok("D-325: salteaua și perna urmează patul mutat, rotit, ridicat și pus pe alt perete", fb.at && ["from", "off", "rot", "lift", "wall"].every(k => fb[k] === fb.r0), JSON.stringify(fb));
       ok("D-325: «Anulează» le întoarce împreună; pat îngustat = saltea îngustată; pat șters = pe pardoseală", fb.undo === fb.r0 && fb.und === 20 && fb.w === 1000 && fb.idem && fb.del === "0,200" && fb.at2, JSON.stringify(fb));
+      /* D-327: vaze pe rafturile și pe fața de sus a unui dulap, mutat, rotit, ridicat, pe alt perete, îngustat, mai înalt; toate exemplele rămân neatinse la salvare */
+      const fc = await dp.evaluate(async () => {
+        const w = ms => new Promise(r => setTimeout(r, ms)), p = proj(); generateInto(p, { ...PRESETS.armadio, name: "Dul", shelves: 3, drawers: 0 });
+        const wl = p.survey.walls.reduce((a, b) => (+b.len > +a.len ? b : a)); Object.keys(p.layout).forEach(k => delete p.layout[k]); p.layout.Dul = { wall: wl.id, from: 300, off: 100, lift: 0, rot: 20 };
+        const M = () => { const q = proj(), L = q.layout.Dul, fr = wallFrames(q.survey.walls).find(f => f.id === L.wall); return furnSurfaces([placedModule(q, "Dul", fr, L)]); };
+        const S0 = M(), ks = Object.keys(S0), dec = ks.map((k, i) => { const s = S0[k], a = s.r * Math.PI / 180, x = (s.x0 + s.x1) / 2, z = (s.z0 + s.z1) / 2; return { id: "v" + i, t: "vase", on: k.split("|")[1], x: s.cx + x * Math.cos(a) + z * Math.sin(a), y: s.y, z: s.cz - x * Math.sin(a) + z * Math.cos(a), s: .6 }; });
+        p.decor = EBDecor.sanitize(dec); const sig = JSON.stringify(p.pieces);
+        const rel = () => { const S = M(), kk = Object.keys(S); return proj().decor.map(i => { const h = kk.find(k => { const s = S[k], a = s.r * Math.PI / 180, x = i.x - s.cx, z = i.z - s.cz; return Math.abs(i.y - s.y) < 1 && Math.abs(x * Math.cos(a) - z * Math.sin(a) - (s.x0 + s.x1) / 2) < 1.5 && Math.abs(x * Math.sin(a) + z * Math.cos(a) - (s.z0 + s.z1) / 2) < 30; }); return i.id + ":" + h; }).join(); };
+        persist(); const out = { n: ks.length, r0: rel(), at: Object.keys(p.bedAt || {}).length }, L = p.layout.Dul;
+        snapUndo(); undoToast("x"); L.from += 250; persist(); renderPlan(); out.from = rel(); L.off += 150; persist(); out.off = rel(); L.rot = 65; persist(); out.rot = rel(); L.lift = 100; persist(); out.lift = rel();
+        L.wall = p.survey.walls.find(q => q.id !== L.wall).id; persist(); out.wall = rel(); out.same = JSON.stringify(proj().pieces) === sig;
+        $("undoBar").querySelector("button").click(); await w(200); out.undo = rel(); out.und = proj().layout.Dul.rot;
+        generateInto(proj(), { ...proj().configs.Dul, L: proj().configs.Dul.L - 200 }); persist(); out.thin = rel(); generateInto(proj(), { ...proj().configs.Dul, H: proj().configs.Dul.H - 200 }); persist(); out.low = rel();
+        proj().layout.Dul.rot = 30; persist(); drawRoom3D(); await w(300); const o = decorSurfaces().filter(s => s.mod === "Dul"); out.or = o.length > 3 && o.every(s => s.cx != null); out.surf = rel();
+        const t0 = performance.now(); for (let i = 0; i < 10; i++) bedFollow(); out.ms = Math.round((performance.now() - t0) / 10);
+        const act = state.activeId; out.demo = []; state.projects.filter(q => q.showcase === "calma" && q.id !== act && q.decor).forEach(q => { state.activeId = q.id; const d = JSON.stringify(q.decor), t = performance.now(); persist(); persist(); out.demo.push([q.folder.id, JSON.stringify(proj().decor) === d, Math.round((performance.now() - t) / 2), Object.keys(proj().bedAt || {}).length]); });
+        state.activeId = act; return out;
+      });
+      if (process.env.SHOT) await dp.screenshot({ path: process.env.SHOT + "5.png" });
+      ok("D-327: decorul de pe dulap și din rafturi îl urmează: mutat, rotit, ridicat, pe alt perete; distinta neatinsă", fc.n > 3 && fc.at === fc.n && fc.same && !/undefined/.test(fc.r0) && ["from", "off", "rot", "lift", "wall"].every(k => fc[k] === fc.r0), JSON.stringify(fc));
+      ok("D-327: «Anulează» le întoarce împreună; dulap îngustat sau mai scund = vazele rămân pe rafturile lor; raft rotit = suprafață rotită", fc.undo === fc.r0 && fc.und === 20 && fc.thin === fc.r0 && fc.low === fc.r0 && fc.surf === fc.r0 && fc.or, JSON.stringify(fc));
+      ok("D-327: decorul camerelor demo nu se mișcă la salvare", fc.demo.length > 2 && fc.demo.every(q => q[1]), JSON.stringify(fc.demo));
       ok("D-324: fără erori JS", !er.length, er.join("; "));
     }
     await cx.close();
