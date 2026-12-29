@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.229.0", date: "2026-12-29", t: {
+      en: { title: "Mattress and cushion follow the bed", items: ["Move, turn or resize a bed in the Survey and what stands on it goes with it; the mattress takes the new size."] },
+      ro: { title: "Salteaua și perna urmează patul", items: ["Muți, rotești sau redimensionezi patul, iar ce stă pe el merge cu el; salteaua ia mărimea nouă."] },
+      it: { title: "Materasso e cuscino seguono il letto", items: ["Sposta, ruota o ridimensiona il letto: ciò che ci sta sopra lo segue e il materasso prende la nuova misura."] },
+      fr: { title: "Le matelas et le coussin suivent le lit", items: ["Déplacez, tournez ou redimensionnez le lit : ce qui est posé dessus le suit et le matelas prend la nouvelle taille."] },
+      de: { title: "Matratze und Kissen folgen dem Bett", items: ["Bett verschieben, drehen oder in der Größe ändern: Was darauf liegt, geht mit, und die Matratze übernimmt die neue Größe."] },
+      pl: { title: "Materac i poduszka podążają za łóżkiem", items: ["Przesuń, obróć lub zmień rozmiar łóżka: to, co na nim leży, przesunie się razem z nim, a materac przyjmie nowy rozmiar."] },
+      es: { title: "El colchón y el cojín siguen a la cama", items: ["Mueve, gira o cambia el tamaño de la cama: lo que está encima va con ella y el colchón toma la nueva medida."] }
+    } },
     { v: "5.228.0", date: "2026-12-29", t: {
       en: { title: "A vase on the coffee table", items: ["When you drag decor in 3D, an object now also sits on a coffee table, a farm table, a stack of books, the sofa seat, a washer, a dryer or a chair. A cushion turns to match the chair.", "What stands on a table goes with it when you move, turn or resize the table.", "Beds work too: add Mattress from Decor, it sizes itself to the bed, then drag a cushion onto it."] },
       ro: { title: "Vaza pe măsuță", items: ["Când tragi decorul în 3D, un obiect stă acum și pe măsuța de cafea, pe masa rustică, pe un teanc de cărți, pe canapea, pe mașina de spălat, pe uscător sau pe un scaun. Perna se întoarce singură după scaun.", "Ce stă pe o masă merge cu ea când o muți, o rotești sau îi schimbi mărimea.", "Merge și patul: adaugă Saltea din Decor, se face singură cât patul, apoi trage perna pe ea."] },

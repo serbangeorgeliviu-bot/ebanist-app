@@ -3,9 +3,15 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.229.0 — 29 decembrie 2026
+
+**Salteaua și perna urmează patul (D-325).** Când muți patul în Releveu, îl rotești, îl treci pe alt perete sau îi schimbi mărimea, decorul de pe el merge cu el.
+
+- Salteaua ia și mărimea nouă a patului. Dacă patul se șterge, decorul coboară pe pardoseală; dacă e numai scos din cameră, îl urmează când e pus la loc.
+
 ## 5.228.0 — 29 decembrie 2026
 
-**Decorul stă și pe alt decor (D-323).** O vază trasă pe măsuța de cafea rămâne pe ea.
+**Decorul stă și pe alt decor (D-324).** O vază trasă pe măsuța de cafea rămâne pe ea.
 
 - Pot ține alte obiecte: măsuța de cafea, masa rustică, teancul de cărți, canapeaua și scaunele (pe șezut), mașina de spălat și uscătorul. Perna se întoarce singură după scaun sau canapea.
 - **Patul** ține și el obiecte. Obiect nou de decor, «Saltea»: se așază singură pe pat, la mărimea lui, iar perna stă pe ea, cu spatele la tăblie. Salteaua nu intră în distinctă sau deviz.

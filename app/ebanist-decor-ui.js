@@ -288,7 +288,9 @@
   function close() { cancel(); if (!el) return; el.classList.remove("on"); sel = []; try { X.glDecor(list(), []); } catch (e) {} }
   function isOpen() { return !!(el && el.classList.contains("on")); }
   function refresh() { if (isOpen()) paint(); }
+  /* decorul a fost mutat din afara panoului (patul, D-325): pașii vechi din «Anulează» l-ar pune unde nu mai e patul */
+  function moved() { cancel(); hist = D.makeHistory(30); if (isOpen()) { X.glDecor(list(), sel); paint(); } }
   function init(ctx) { X = ctx; }
 
-  global.EBDecorUI = { init: init, open: open, close: close, isOpen: isOpen, refresh: refresh, grab: grab, moveTo: moveTo, drop: drop, cancel: cancel, tap: tap, over: over, selection: function () { return isOpen() ? sel.slice() : null; } };
+  global.EBDecorUI = { init: init, open: open, close: close, isOpen: isOpen, refresh: refresh, moved: moved, grab: grab, moveTo: moveTo, drop: drop, cancel: cancel, tap: tap, over: over, selection: function () { return isOpen() ? sel.slice() : null; } };
 })(typeof self !== "undefined" ? self : this);
