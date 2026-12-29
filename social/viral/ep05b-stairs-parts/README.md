@@ -20,9 +20,9 @@ node social/house/render/scene-rec.cjs <sc.json> 9x16 a_room,b_disp,c_robot,d_ne
 python social/viral/ep05b-stairs-parts/cut.py <cadrele EP05> <app> <foley> <out.mp4> [secunde de probă]
 ```
 
-**Stare:** de aprobat de Liviu, nepostat.
+**Stare:** aprobat de Liviu; programat în Metricool pentru 31.12.2026, 12:30 (Europe/Rome), pe șase rețele.
 
-## Texte pentru postare (propuse)
+## Texte pentru postare
 **YouTube, titlu:** Sotto la scala, pezzo per pezzo 👀 #shorts
 **Instagram / Facebook / TikTok:** Ecco cosa c'è dentro il sottoscala: 5 moduli, 35 pezzi, tutti progettati da Claude in Ebanist. Quale modulo vorresti a casa tua? 👇 (Il movimento dei moduli, la scala e gli oggetti sono un concept. Suoni creati con l'AI.) #sottoscala #arredamento #falegnameria #casapiccola
 **Link (Facebook, YouTube, Threads, LinkedIn):** `https://ebanist.com/?utm_source=<rețea>&utm_medium=social&utm_campaign=ep05b-stairs-parts-it`
