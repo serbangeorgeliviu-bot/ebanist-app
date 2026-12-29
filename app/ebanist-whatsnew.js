@@ -29,7 +29,7 @@
   };
 
   var RELEASES = [
-    { v: "5.229.0", date: "2026-12-29", t: {
+    { v: "5.230.0", date: "2026-12-29", t: {
       en: { title: "Try the exports on the example, free", items: ["On the example project you can now try CSV, 3D video, drill jigs and documents without Pro. They come with the watermark where documents are printed.", "Your own work still exports with Pro."] },
       ro: { title: "Încerci exporturile pe exemplu, gratuit", items: ["Pe proiectul exemplu poți încerca acum CSV-ul, video-ul 3D, șabloanele de găurire și documentele fără Pro. Documentele tipărite au filigran.", "Exportul lucrării tale rămâne cu Pro."] },
       it: { title: "Prova le esportazioni sull’esempio, gratis", items: ["Sul progetto di esempio puoi ora provare CSV, video 3D, dime di foratura e documenti senza Pro. I documenti stampati hanno la filigrana.", "L’esportazione del tuo lavoro resta con Pro."] },
@@ -37,6 +37,15 @@
       de: { title: "Exporte am Beispiel gratis ausprobieren", items: ["Im Beispielprojekt können Sie CSV, 3D-Video, Bohrschablonen und Unterlagen jetzt ohne Pro ausprobieren. Gedruckte Unterlagen tragen das Wasserzeichen.", "Der Export Ihrer eigenen Arbeit bleibt Pro."] },
       pl: { title: "Wypróbuj eksporty na przykładzie, za darmo", items: ["W projekcie przykładowym możesz teraz wypróbować CSV, wideo 3D, szablony do wiercenia i dokumenty bez Pro. Drukowane dokumenty mają znak wodny.", "Eksport Twojej własnej pracy nadal wymaga Pro."] },
       es: { title: "Prueba las exportaciones en el ejemplo, gratis", items: ["En el proyecto de ejemplo ya puedes probar el CSV, el vídeo 3D, las plantillas de taladrado y los documentos sin Pro. Los documentos impresos llevan marca de agua.", "La exportación de tu propio trabajo sigue con Pro."] },
+    } },
+    { v: "5.229.0", date: "2026-12-29", t: {
+      en: { title: "Mattress and cushion follow the bed", items: ["Move, turn or resize a bed in the Survey and what stands on it goes with it; the mattress takes the new size."] },
+      ro: { title: "Salteaua și perna urmează patul", items: ["Muți, rotești sau redimensionezi patul, iar ce stă pe el merge cu el; salteaua ia mărimea nouă."] },
+      it: { title: "Materasso e cuscino seguono il letto", items: ["Sposta, ruota o ridimensiona il letto: ciò che ci sta sopra lo segue e il materasso prende la nuova misura."] },
+      fr: { title: "Le matelas et le coussin suivent le lit", items: ["Déplacez, tournez ou redimensionnez le lit : ce qui est posé dessus le suit et le matelas prend la nouvelle taille."] },
+      de: { title: "Matratze und Kissen folgen dem Bett", items: ["Bett verschieben, drehen oder in der Größe ändern: Was darauf liegt, geht mit, und die Matratze übernimmt die neue Größe."] },
+      pl: { title: "Materac i poduszka podążają za łóżkiem", items: ["Przesuń, obróć lub zmień rozmiar łóżka: to, co na nim leży, przesunie się razem z nim, a materac przyjmie nowy rozmiar."] },
+      es: { title: "El colchón y el cojín siguen a la cama", items: ["Mueve, gira o cambia el tamaño de la cama: lo que está encima va con ella y el colchón toma la nueva medida."] }
     } },
     { v: "5.228.0", date: "2026-12-29", t: {
       en: { title: "A vase on the coffee table", items: ["When you drag decor in 3D, an object now also sits on a coffee table, a farm table, a stack of books, the sofa seat, a washer, a dryer or a chair. A cushion turns to match the chair.", "What stands on a table goes with it when you move, turn or resize the table.", "Beds work too: add Mattress from Decor, it sizes itself to the bed, then drag a cushion onto it."] },

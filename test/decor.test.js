@@ -322,3 +322,21 @@ test("D-324: patul: salteaua ia mărimea lui (și rotit), perna stă pe ea cu sp
   }
   const s = D.prims("mattress", { w: 900, d: 2000 }); assert.equal(Math.max(...s.map(q => q.d[0])), 903);
 });
+
+/* ===== D-325 (5.229.0): decorul urmează patul ===== */
+test("D-325: salteaua, perna și cartea de pe ele merg cu patul mutat, rotit, ridicat, redimensionat; lampa de lângă pat rămâne", () => {
+  const S0 = { cx: 1000, cz: 500, r: 0, y: 450, x0: 28, x1: 1632, z0: 24, z1: 2036 }, bed = { ...S0, k: "top", low: 1, bed: "Pat" };
+  const A = D.add([], "mattress", null, [bed]).list, m = A[0], c = { id: "c", t: "cushion", c: "sage", x: 1400, y: 650, z: 700, r: 0, s: 1, on: "top", sn: 1, g: "g1" };
+  const L = J(D.sanitize([...A, c, { id: "l", t: "lamp", c: "sand", x: 900, y: 0, z: 600, r: 0, s: 1, on: "floor", sn: 1, g: "g1" }, { id: "b", t: "books", c: "sand", x: 1900, y: 650, z: 1500, r: 10, s: 1, on: "top", sn: 1 }, { id: "v", t: "vase", c: "cream", x: 1900, y: 736, z: 1500, r: 0, s: 1, on: "top", sn: 1 }]));
+  const go = (s1, l) => { const R = J(D.syncBeds(l || L, { Pat: S0 }, s1 ? { Pat: s1 } : {}, () => false)); const o = {}; R.list.forEach(q => (o[q.id] = q)); return [o, R]; };
+  let [o, R] = go({ ...S0, cx: 1300, cz: 900 }); assert.ok(R.moved); for (const id of [m.id, "c", "b", "v"]) { const w = L.find(q => q.id === id); assert.deepEqual([o[id].x, o[id].y, o[id].z, o[id].r], [w.x + 300, w.y, w.z + 400, w.r], id); }
+  assert.deepEqual(o.l, L.find(q => q.id === "l")); assert.equal(R.at.Pat.cx, 1300);
+  [o] = go({ ...S0, r: 90, y: 500 }); assert.deepEqual([o.c.x, o.c.y, o.c.z, o.c.r], [1200, 700, 100, 90]); assert.equal(o[m.id].r, 90); assert.equal(o.b.r, 100);
+  [o] = go({ ...S0, x1: 932 }); assert.equal(o[m.id].w, 900); assert.ok(o.c.x + 200 <= 1932.1 && o.b.x < 1932); assert.equal(o.v.y, 736);                         /* pat mai îngust: rămân pe el */
+  [o] = go(null); assert.deepEqual([o[m.id].y, o[m.id].on, o.c.y, o.v.y], [0, "floor", 200, 286]);                                                       /* patul șters */
+  const K = D.syncBeds(L, { Pat: S0 }, {}, () => true); assert.ok(!K.moved && K.at.Pat.cx === 1000);                                                      /* numai scos din cameră */
+  assert.ok(!D.syncBeds(L, { Pat: S0 }, { Pat: S0 }, () => true).moved); assert.equal(D.syncBeds([L[2]], null, { Pat: S0 }, () => true).at, null);
+  let q = L, s = S0; for (let i = 1; i <= 36; i++) { const n = { ...S0, r: i * 10, cx: 1000 + i * 7.3 }; q = J(D.syncBeds(q, { Pat: s }, { Pat: n }, () => true).list); s = n; }
+  const e = q.find(t => t.id === "c"); assert.ok(Math.hypot(e.x - 1400 - 262.8, e.z - 700) < 2 && e.r === 0, JSON.stringify(e));
+  assert.equal(D.sanitizeBeds({ a: { cx: "x" }, b: 3 }), null);
+});

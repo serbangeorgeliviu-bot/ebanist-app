@@ -6771,6 +6771,7 @@ function persist(){
     if(ro.length){ ro.forEach(id=>{ const i=state.projects.findIndex(x=>x.id===id); try{ state.projects[i]=JSON.parse(syncMeta[id].lastSyncedSnapshot); }catch(e){} });
       setTimeout(()=>{ try{ toast(ta("shReadOnly")); render(); }catch(e){} },0); } } }catch(e){}
   tabPull();
+  try{ bedFollow(); }catch(e){}
   const now=Date.now();
   hwUseSoon();
   let json=null;
@@ -21964,15 +21965,35 @@ function lookRender(on){
   try{ const b=$("cmRender"); if(b) b.classList.toggle("on",!!G.state.render); }catch(e){}
   try{ EBDecorUI.refresh(); }catch(e){}
 }
-function decorSurfaces(){
-  const bx=roomBoxes(); if(!bx||!bx.length) return [];
-  const RL=roomLayout(); const floor=RL.frames.map(f=>{ const q=toRoom(f,0,0,0); return [q.x,q.y]; });
+function bedSurfaces(RL){
   /* patul: planul de sus al somierei, între tăblii, rotit odată cu patul (D-324) */
-  const beds=[]; RL.mods.forEach(m=>{ if(!m.cfg||m.cfg.type!=="letto") return; try{
+  const beds=[]; if(RL) RL.mods.forEach(m=>{ if(!m.cfg||m.cfg.type!=="letto") return; try{
     const B=buildModule(m.cfg).boxes, top=B.filter(b=>b.role==="doga"||b.role==="somiera_pan"), hb=B.find(b=>b.sub==="testiera"), fb=B.find(b=>b.sub==="pediera"); if(!top.length||!hb||!fb) return;
     const at=(x,z)=>toRoom(m.fr,m.from,x,z,m.off,m.rot,m.piv), o=at(0,0), q=at(100,0), mx=k=>Math.max.apply(null,top.map(b=>b[k])), mn=k=>Math.min.apply(null,top.map(b=>b[k]));
     beds.push({k:"top",low:1,bed:m.name,seat:1,mod:m.name,cx:o.x,cz:o.y,r:Math.atan2(o.y-q.y,q.x-o.x)*180/Math.PI,x0:mn("x0")+5,x1:mx("x1")-5,z0:hb.z1+5,z1:fb.z0-5,y:mx("y1")+m.lift}); }catch(e){} });
-  return window.EBDecor.surfacesFromBoxes(bx,floor).concat(beds);
+  return beds;
+}
+/* decorul de pe pat merge cu patul, oricum s-ar muta (plan, X/Y/Z/rotire, alt perete, Constructor, asistent): se compară la fiecare salvare cu locul ținut minte (D-325).
+   `look` = numai ține minte, pe dispozitiv, fără să scrie în proiect (la desenarea planului). */
+const BED_SEEN=new WeakMap();
+function bedFollow(look){
+  const p=proj(); if(!p||!window.EBDecor) return;
+  if(!Array.isArray(p.decor)||!p.decor.length){ if(!look) delete p.bedAt; return; }
+  const cf=p.configs||{}, was=p.bedAt||BED_SEEN.get(p)||null;
+  if(!was&&!Object.keys(p.layout||{}).some(n=>cf[n]&&cf[n].type==="letto")) return;
+  if(!look&&shareOn&&shareMap[p.id]&&!EBShare.canEdit(shareMap[p.id].role)) return;
+  const RL=roomLayout(); if(!RL) return;
+  const beds={}; bedSurfaces(RL).forEach(b=>{ beds[b.bed]=b; });
+  if(look){ if(!was){ const s=EBDecor.syncBeds(p.decor,null,beds,()=>true); if(s.at) BED_SEEN.set(p,s.at); } return; }
+  const R=EBDecor.syncBeds(p.decor,was,beds,n=>!!cf[n]);
+  if(R.at) p.bedAt=R.at; else delete p.bedAt;
+  BED_SEEN.delete(p);
+  if(R.moved){ p.decor=R.list; setTimeout(()=>{ try{ EBDecorUI.moved(); if(ROOM_GL) drawRoom3D(); }catch(e){} },0); }
+}
+function decorSurfaces(){
+  const bx=roomBoxes(); if(!bx||!bx.length) return [];
+  const RL=roomLayout(); const floor=RL.frames.map(f=>{ const q=toRoom(f,0,0,0); return [q.x,q.y]; });
+  return window.EBDecor.surfacesFromBoxes(bx,floor).concat(bedSurfaces(RL));
 }
 function shelfMods(){
   const RL=roomLayout(), out=[]; if(!RL) return out;
@@ -22340,7 +22361,7 @@ function renderPlan(){
   const walls=sv?sv.walls:[];
   $("svPlanCard").style.display=walls.length?"":"none";
   if(!walls.length){ el.innerHTML=""; $("svPlanInfo").textContent=""; svRLc=null; if($("svWtCard")) $("svWtCard").style.display="none"; if($("svBfCard")) $("svBfCard").style.display="none"; renderGapBar(sv); renderSvSteps(); return; }
-  const RL=roomLayout(); svRLc=RL;
+  const RL=roomLayout(); svRLc=RL; try{ bedFollow(true); }catch(e){}
   const v=svDrawPlan(sv,RL), gap=v.model.cl.gap;
   /* cu mobilă pe plan, atingerea trage corpurile; fără ea, planul nu mai blochează derularea paginii pe telefon */
   el.style.touchAction=(RL&&RL.mods.length)?"none":"pan-y pinch-zoom";
@@ -26669,12 +26690,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.229.0"; /* APP_VER-MARKER */
+const APP_VER="5.230.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v441";
+const SW_CACHE="ebanist-v442";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

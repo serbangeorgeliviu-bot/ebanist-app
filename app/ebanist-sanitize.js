@@ -143,6 +143,7 @@
     /* D-269: decorul și ambientul camerei (numai desen): tipuri sigure, limite, ce nu se cunoaște se scoate */
     var DK = global.EBDecor;
     if ("decor" in c) { if (DK) { c.decor = DK.sanitize(c.decor); if (!c.decor.length) delete c.decor; } else if (!Array.isArray(c.decor)) delete c.decor; }
+    if ("bedAt" in c) { var ba = DK && c.decor ? DK.sanitizeBeds(c.bedAt) : null; if (ba) c.bedAt = ba; else delete c.bedAt; }
     if ("look" in c) { var lk = DK ? DK.sanitizeLook(c.look) : (isObj(c.look) ? c.look : null); if (lk) c.look = lk; else delete c.look; }
     if (Array.isArray(c.offers)) c.offers = c.offers.map(offer).filter(Boolean);
     if (c.survey && typeof c.survey === "object") surveyNums(c.survey, 0);
