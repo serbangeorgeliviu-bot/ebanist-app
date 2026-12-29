@@ -20,7 +20,7 @@ node social/house/render/scene-rec.cjs <sc.json> 9x16 a_room,b_nicchia,c_sedie,d
 python social/viral/ep04b-table-parts/cut.py <cadrele EP04> <app> <foley> <out.mp4> [secunde de probă]
 ```
 
-**Stare:** de trimis lui Liviu pentru aprobare.
+**Stare:** aprobat de Liviu; de programat în Metricool pentru luni, 4.01.2027, 12:30 (Europe/Rome), pe șase rețele.
 
 ## Texte pentru postare
 **YouTube, titlu:** Il tavolo nascosto, pezzo per pezzo 👀 #shorts
