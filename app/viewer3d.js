@@ -3230,7 +3230,7 @@ const GL3D = {
     return null;
   },
   /* raza prin pixel, în mm, și prima piesă pe care o atinge (pereții subțiați și sticla nu opresc); front = ușă sau front de sertar.
-     `skip` (listă de id-uri) = raza se oprește și pe decorul care poate ține altceva, în afară de acestea (`dec` = id-ul lui, D-323) */
+     `skip` (listă de id-uri) = raza se oprește și pe decorul care poate ține altceva, în afară de acestea (`dec` = id-ul lui, D-324) */
   decorRay(cx, cy, skip) {
     if (!this.ok || !R.room) return null;
     R.scene.updateMatrixWorld(true);

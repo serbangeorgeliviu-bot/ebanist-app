@@ -3,13 +3,21 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
-## 5.227.0 — 29 decembrie 2026
+## 5.228.0 — 29 decembrie 2026
 
 **Decorul stă și pe alt decor (D-323).** O vază trasă pe măsuța de cafea rămâne pe ea.
 
 - Pot ține alte obiecte: măsuța de cafea, masa rustică, teancul de cărți, canapeaua și scaunele (pe șezut), mașina de spălat și uscătorul. Perna se întoarce singură după scaun sau canapea.
+- **Patul** ține și el obiecte. Obiect nou de decor, «Saltea»: se așază singură pe pat, la mărimea lui, iar perna stă pe ea, cu spatele la tăblie. Salteaua nu intră în distinctă sau deviz.
 - Ce stă pe ele merge cu ele la mutare, rotire și schimbarea mărimii; dacă masa se șterge, obiectele coboară pe suprafața pe care stătea ea.
 - Scaunele, canapeaua și lampadarele stau ele însele numai pe pardoseală.
+
+## 5.227.0 — 29 decembrie 2026
+
+**Primul corp al omului, în doi pași (D-323).** Pe proiectul-exemplu neatins, cardul nu mai trimite la «Distinta» unui dulap care nu e al omului, ci la un corp nou.
+
+- Butonul «Pasul 1: fă-l pe al tău, pune dimensiunile tale» deschide Constructorul cu un nume gata pus (nu mai rămâne «Generează» fără efect pe un nume gol) și cu câmpul de lățime selectat.
+- Eveniment anonim nou `first_gen` (o dată pe dispozitiv): primul corp generat din Constructor, și într-un exemplu. `first_project` nu-l vedea, deci pâlnia subestima cine își face ceva.
 
 ## 5.226.0 — 29 decembrie 2026
 

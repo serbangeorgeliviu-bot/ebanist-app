@@ -225,7 +225,7 @@
   function start(G) {
     var it = mv.it, skip = D.withRiders(mv.base, [mv.id]), s = sf().concat(D.decorTops(mv.base, skip)), a = G.decorProject(it.x, it.y, it.z), r, t;
     var home = D.hostOf(mv.base, it); mv.home = home && home.id;
-    mv.skip = D.floorOnly(it) ? null : skip;   /* raza se oprește și pe măsuțe, cărți, canapea (D-323), nu și pe ce se trage */
+    mv.skip = D.floorOnly(it) ? null : skip;   /* raza se oprește și pe măsuțe, cărți, canapea (D-324), nu și pe ce se trage */
     r = a && G.decorRay(a[0], a[1], mv.skip);
     mv.sf = s; mv.on = true; mv.off = a ? [a[0] - mv.x, a[1] - mv.y] : [0, 0];
     if (sel.indexOf(mv.id) < 0) { sel = [mv.id]; X.glDecor(mv.base, sel); }

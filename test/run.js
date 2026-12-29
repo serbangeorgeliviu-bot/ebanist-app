@@ -8494,7 +8494,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cx.close();
   }
 
-  head("Decor pe decor: vaza pe măsuță (D-323)");
+  head("Decor pe decor: vaza pe măsuță (D-324)");
   {
     const cx = await browser.newContext({ viewport: { width: 1100, height: 900 } }), dp = await cx.newPage(), er = []; dp.on("pageerror", e => er.push(String(e)));
     await dp.goto(URL); await dp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 }); await dp.waitForTimeout(3300);
@@ -8506,21 +8506,39 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       for (let i = 0, l = "", n = 0; i < 60 && n < 3; i++) { await w(150); const z = GL3D.decorProject(2400, 0, 1900).map(v => v.toFixed(1)).join(); n = z === l ? n + 1 : 0; l = z; }
       return true;
     });
-    if (!gl) ok("D-323: sărit (fără WebGL)", true);
+    if (!gl) ok("D-324: sărit (fără WebGL)", true);
     else {
       const it = id => dp.evaluate(id => ({ ...proj().decor.find(q => q.id === id) }), id);
       const drag = async (id, h, to) => { const [a, b] = await dp.evaluate(([id, h, to]) => { const i = proj().decor.find(q => q.id === id), a = GL3D.decorProject(i.x, i.y + h, i.z), b = GL3D.decorProject(i.x, i.y, i.z), t = GL3D.decorProject(...to); return [a, [t[0] + a[0] - b[0], t[1] + a[1] - b[1]]]; }, [id, h, to]);
         await dp.mouse.move(...a); await dp.mouse.down(); await dp.mouse.move(...b, { steps: 8 }); await dp.mouse.up(); await dp.waitForTimeout(120); return it(id); };
       const v = await drag("v", 110, [2600, 360, 1700]); if (process.env.SHOT) await dp.screenshot({ path: process.env.SHOT + "1.png" });
-      ok("D-323: vaza trasă pe măsuța rotită stă pe ea", v.y === 360 && v.on === "top" && v.sn === 1 && Math.abs(v.x - 2600) < 15 && Math.abs(v.z - 1700) < 15, JSON.stringify(v));
+      ok("D-324: vaza trasă pe măsuța rotită stă pe ea", v.y === 360 && v.on === "top" && v.sn === 1 && Math.abs(v.x - 2600) < 15 && Math.abs(v.z - 1700) < 15, JSON.stringify(v));
       const m = await drag("m", 100, [2100, 0, 2000]), v2 = await it("v"); if (process.env.SHOT) await dp.screenshot({ path: process.env.SHOT + "2.png" });
-      ok("D-323: măsuța trasă duce vaza cu ea", m.on === "floor" && m.y === 0 && m.x < 2400 && Math.abs((v2.x - m.x) - (v.x - 2500)) < .3 && Math.abs((v2.z - m.z) - (v.z - 1700)) < .3 && v2.y === 360, JSON.stringify([m, v2]));
+      ok("D-324: măsuța trasă duce vaza cu ea", m.on === "floor" && m.y === 0 && m.x < 2400 && Math.abs((v2.x - m.x) - (v.x - 2500)) < .3 && Math.abs((v2.z - m.z) - (v.z - 1700)) < .3 && v2.y === 360, JSON.stringify([m, v2]));
       const f = await drag("v", 110, [1300, 0, 2300]);
-      ok("D-323: trasă de pe măsuță, vaza ajunge iar pe podea", f.y === 0 && f.on === "floor" && Math.abs(f.x - 1300) < 15, JSON.stringify(f));
+      ok("D-324: trasă de pe măsuță, vaza ajunge iar pe podea", f.y === 0 && f.on === "floor" && Math.abs(f.x - 1300) < 15, JSON.stringify(f));
       await dp.evaluate(() => { const p = proj(); p.decor = EBDecor.sanitize([{ id: "c", t: "cushion", on: "floor", x: 1300, y: 0, z: 2200 }, { id: "s", t: "chair", on: "floor", x: 2500, y: 0, z: 1800, r: 60 }]); GL3D.decor(p.decor, []); });
       const c = await drag("c", 200, [2500, 534, 1800]); if (process.env.SHOT) await dp.screenshot({ path: process.env.SHOT + "3.png" });
-      ok("D-323: perna trasă pe scaunul rotit stă pe șezut, întoarsă după el", c.y === 534 && c.r === 60 && c.on === "top" && Math.hypot(c.x - 2500, c.z - 1800) < 200, JSON.stringify(c));
-      ok("D-323: fără erori JS", !er.length, er.join("; "));
+      ok("D-324: perna trasă pe scaunul rotit stă pe șezut, întoarsă după el", c.y === 534 && c.r === 60 && c.on === "top" && Math.hypot(c.x - 2500, c.z - 1800) < 200, JSON.stringify(c));
+      /* patul: un pat pus la perete și rotit, salteaua din «Decor» și perna trasă pe el */
+      const bed = await dp.evaluate(async () => {
+        const w = ms => new Promise(r => setTimeout(r, ms)), p = proj(); generateInto(p, { ...PRESETS.letto, name: "Pat" });
+        const wl = p.survey.walls.reduce((a, b) => (+b.len > +a.len ? b : a)); Object.keys(p.layout).forEach(k => delete p.layout[k]); p.layout.Pat = { wall: wl.id, from: 300, off: 400, lift: 0, rot: 20 };
+        p.decor = []; renderPlan(); drawRoom3D(); await w(900);
+        for (let i = 0, l = "", n = 0; i < 60 && n < 3; i++) { await w(150); const z = GL3D.decorProject(1400, 0, 1900).map(v => v.toFixed(1)).join(); n = z === l ? n + 1 : 0; l = z; }
+        const s = decorSurfaces().find(q => q.bed); if (!s) return null; const a = s.r * Math.PI / 180, W = (x, z) => [s.cx + x * Math.cos(a) + z * Math.sin(a), s.cz - x * Math.sin(a) + z * Math.cos(a)];
+        const tb = roomBoxes().find(q => q.rmRole === "frontale" && q.y1 - q.y0 > 900), hc = tb.pc.reduce((m, q) => [m[0] + q[0] / 4, m[1] + q[1] / 4], [0, 0]);
+        const c0 = W(2100, 1500); p.decor = EBDecor.sanitize([{ id: "c", t: "cushion", on: "floor", x: c0[0], y: 0, z: c0[1] }]); GL3D.decor(p.decor, []); await w(200);
+        return { s, p: W(830, 500), h: Math.hypot(hc[0] - W(830, 9)[0], hc[1] - W(830, 9)[1]) };
+      });
+      ok("D-324: patul rotit dă o suprafață la somieră, aliniată cu tăblia lui", bed && bed.s.y === 450 && bed.h < 3 && Math.abs(bed.s.r % 90) > 15, JSON.stringify(bed));
+      const q1 = await drag("c", 200, [bed.p[0], 450, bed.p[1]]), rb = ((Math.round(bed.s.r) % 360) + 360) % 360;
+      ok("D-324: perna trasă pe pat stă pe somieră, cu spatele la tăblie", q1.y === 450 && q1.r === rb && q1.on === "top", JSON.stringify(q1));
+      const q2 = await dp.evaluate(() => { const p = proj(), n = JSON.stringify(p.generated), R = EBDecor.add(p.decor, "mattress", null, decorSurfaces()); p.decor = R.list; GL3D.decor(p.decor, []); return { l: R.list, same: JSON.stringify(p.generated) === n }; });
+      if (process.env.SHOT) { await dp.waitForTimeout(300); await dp.screenshot({ path: process.env.SHOT + "4.png" }); }
+      const mt = q2.l.find(q => q.t === "mattress"), cs = q2.l.find(q => q.t === "cushion");
+      ok("D-324: salteaua ia mărimea patului, perna urcă pe ea, distinta neatinsă", mt.y === 450 && mt.r === rb && mt.w === 1600 && cs.y === 650 && q2.same, JSON.stringify(q2.l));
+      ok("D-324: fără erori JS", !er.length, er.join("; "));
     }
     await cx.close();
   }

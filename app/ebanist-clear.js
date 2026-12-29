@@ -12,7 +12,7 @@
   const JOINED = 300;      /* mm: sub atât corpurile sunt alipite sau fac un colț mort, nu e o trecere (o ușă care n-are loc iese la lovituri) */
   const LOW = 1200;        /* mm: ce începe mai sus (corp suspendat) nu îngustează trecerea */
   /* decor plat, prins pe ceva, atârnat de tavan sau care cedează: nu oprește o ușă */
-  const SOFT = ["rug", "curtain", "glazing", "wallart", "sconce", "wreath", "pendant", "pendantshort", "pendantbar", "lighttrack", "oven", "coffeemachine", "hob", "hood", "sink", "basin", "dryrail"];
+  const SOFT = ["rug", "mattress", "curtain", "glazing", "wallart", "sconce", "wreath", "pendant", "pendantshort", "pendantbar", "lighttrack", "oven", "coffeemachine", "hob", "hood", "sink", "basin", "dryrail"];
   /* decor mare, care rămâne pe loc: îngustează trecerea (scaunele se trag) */
   const FIXED = ["sofa", "coffee", "farmtable", "washer", "dryer"];
   const passMin = v => { v = Math.round(+v); return v >= PASS_LO && v <= PASS_HI ? v : PASS_DEF; };
