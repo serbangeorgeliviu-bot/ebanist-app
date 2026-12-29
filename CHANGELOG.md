@@ -3,6 +3,13 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.227.0 — 29 decembrie 2026
+
+**Primul corp al omului, în doi pași (D-323).** Pe proiectul-exemplu neatins, cardul nu mai trimite la «Distinta» unui dulap care nu e al omului, ci la un corp nou.
+
+- Butonul «Pasul 1: fă-l pe al tău, pune dimensiunile tale» deschide Constructorul cu un nume gata pus (nu mai rămâne «Generează» fără efect pe un nume gol) și cu câmpul de lățime selectat.
+- Eveniment anonim nou `first_gen` (o dată pe dispozitiv): primul corp generat din Constructor, și într-un exemplu. `first_project` nu-l vedea, deci pâlnia subestima cine își face ceva.
+
 ## 5.226.0 — 29 decembrie 2026
 
 **Decorul se trage direct în 3D (D-322).** În camera 3D și în Constructor, cu panoul «Decor» deschis, un obiect se mută cu degetul sau cu mouse-ul.

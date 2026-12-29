@@ -5279,6 +5279,13 @@ Object.assign(I18N.fr,{"pjCont": "Reprendre là où vous en étiez", "pjSample":
 Object.assign(I18N.de,{"pjCont": "Dort weitermachen, wo Sie aufgehört haben", "pjSample": "Beispielprojekt", "pjOpen3d": "In 3D öffnen", "pjSampleUnit": "Schrank", "introDemo": "Beispielküche in 3D öffnen", "introDemoSub": "In Ebanist gezeichnet, Teil für Teil"});
 Object.assign(I18N.pl,{"pjCont": "Kontynuuj tam, gdzie skończyłeś", "pjSample": "Projekt przykładowy", "pjOpen3d": "Otwórz w 3D", "pjSampleUnit": "Szafa", "introDemo": "Otwórz przykładową kuchnię w 3D", "introDemoSub": "Narysowana w Ebanist, część po części"});
 Object.assign(I18N.es,{"pjCont": "Sigue donde lo dejaste", "pjSample": "Proyecto de ejemplo", "pjOpen3d": "Abrir en 3D", "pjSampleUnit": "Armario", "introDemo": "Abrir la cocina de ejemplo en 3D", "introDemoSub": "Dibujada en Ebanist, pieza a pieza"});
+Object.assign(I18N.it,{"nsOwn": "Passo 1: fallo tuo, metti le tue misure", "nsOwnHint": "Metti le tue misure e genera la distinta."});
+Object.assign(I18N.ro,{"nsOwn": "Pasul 1: fă-l pe al tău, pune dimensiunile tale", "nsOwnHint": "Pune dimensiunile tale și generează lista."});
+Object.assign(I18N.en,{"nsOwn": "Step 1: make it yours, enter your own sizes", "nsOwnHint": "Enter your sizes, then generate the list."});
+Object.assign(I18N.fr,{"nsOwn": "Étape 1 : faites le vôtre, entrez vos dimensions", "nsOwnHint": "Saisissez vos dimensions et générez la liste."});
+Object.assign(I18N.de,{"nsOwn": "Schritt 1: Machen Sie es zu Ihrem, geben Sie Ihre Maße ein", "nsOwnHint": "Maße eingeben und Liste erzeugen."});
+Object.assign(I18N.pl,{"nsOwn": "Krok 1: zrób własną szafkę, wpisz swoje wymiary", "nsOwnHint": "Wpisz wymiary i wygeneruj listę."});
+Object.assign(I18N.es,{"nsOwn": "Paso 1: hazlo tuyo, pon tus medidas", "nsOwnHint": "Pon tus medidas y genera la lista."});
 Object.assign(I18N.it,{"intro4":"Crea un account per avere i progetti (e il Pro) su ogni dispositivo.","proAcctHint":"Hai già pagato il Pro? Accedi con il tuo account (stessa email del pagamento): il Pro si attiva da solo, su ogni dispositivo.","proAcctBtn":"Accedi o crea account","proAcctIn":"Connesso come {e}. Se hai pagato con un altro indirizzo, usa il codice qui sotto.","proAcctRecheck":"Controlla di nuovo dall'account","proAcctNone":"Nessun abbonamento Pro trovato per questa email. Se hai pagato con un altro indirizzo, usa il codice.","proAcctUnconf":"Conferma prima la tua email (controlla la posta), poi riprova."});
 Object.assign(I18N.ro,{"intro4":"Creează un cont ca să ai proiectele (și Pro) pe orice dispozitiv.","proAcctHint":"Ai plătit deja Pro? Autentifică-te cu contul tău (aceeași adresă de e-mail ca la plată): Pro se activează singur, pe orice dispozitiv.","proAcctBtn":"Conectează-te sau creează cont","proAcctIn":"Conectat ca {e}. Dacă ai plătit cu altă adresă, folosește codul de mai jos.","proAcctRecheck":"Verifică din nou din cont","proAcctNone":"Nu am găsit niciun abonament Pro pentru această adresă. Dacă ai plătit cu altă adresă, folosește codul.","proAcctUnconf":"Confirmă întâi adresa de e-mail (verifică poșta), apoi încearcă din nou."});
 Object.assign(I18N.en,{"intro4":"Create an account to have your projects (and Pro) on every device.","proAcctHint":"Already paid for Pro? Sign in with your account (same e-mail as the payment): Pro turns on by itself, on every device.","proAcctBtn":"Sign in or create account","proAcctIn":"Signed in as {e}. If you paid with another address, use the code below.","proAcctRecheck":"Check again from the account","proAcctNone":"No Pro subscription found for this e-mail. If you paid with another address, use the code.","proAcctUnconf":"Confirm your e-mail first (check your inbox), then try again."});
@@ -8204,8 +8211,10 @@ const PJ_IC={
 };
 let pjSwipedAt=0;
 /* „Pasul următor” pe cardul proiectului: numai din ce se vede deja pe card (piese, piese bifate); nu schimbă nimic singur */
-function nextStep(tot,pct){
+function nextStep(tot,pct,p){
   if(!tot.panelPcs) return {key:"nsStart",view:"build"};
+  /* D-315: exemplul neatins duce spre primul corp al omului (dimensiunile lui), nu spre «Distinta» unui dulap care nu e al lui */
+  if(p&&p.demo&&!pct) return {key:"nsOwn",view:"build",own:1};
   if(pct>=100) return {key:"nsDone",view:"summary"};
   if(pct>0) return {key:"nsLeft",view:"list"};
   return {key:"nsDocs",view:"list"};
@@ -8253,7 +8262,7 @@ function renderProjects(){
         <div class="pj-stat"><b data-n="${tot.edge}" data-d="1">${fmt(tot.edge,1)}</b><span>${PJ_IC.ruler}${esc(tat("docMl"))}</span></div>
       </div>
       ${tot.panelPcs?`<div class="prog"><i style="width:${pct}%"></i></div><div class="mini" style="margin-top:4px">${donePz}/${tot.panelPcs} · ${pct}%</div>`:""}
-      ${(ns=>`<button class="pj-next" data-next="${ns.view}">${esc(t(ns.key))}</button>`)(nextStep(tot,pct))}
+      ${(ns=>`<button class="pj-next" data-next="${ns.view}"${ns.own?" data-own":""}>${esc(t(ns.key))}</button>`)(nextStep(tot,pct,p))}
       <div class="pj-add">
         <button class="btn sm red" data-addmod>＋ ${esc(t("addFurniture"))}</button>
         <button class="btn sm ghost" data-addpiece>＋ ${esc(t("addPlainPiece"))}</button>
@@ -8266,7 +8275,19 @@ function renderProjects(){
       if(e.target.closest("[data-org]")){collSheet({mode:"move",id:p.id});return;}
       const act=()=>{ state.activeId=p.id; listQ=""; listMatF=""; $("listSearch").value=""; persist(); };
       const nx=e.target.closest("[data-next]");
-      if(nx){ act(); const v=nx.dataset.next; if(v==="build"){ buildCfg={...PRESETS.armadio,name:""}; if(buildFormReady)syncBuildForm(); } setView(v); return; }
+      if(nx){
+        act(); const v=nx.dataset.next;
+        if(v==="build"){
+          /* D-315: «Fă-l pe al tău»: corp nou cu nume liber și cotele la vedere; un Generează cu numele gol nu făcea nimic */
+          const own="own" in nx.dataset;
+          buildCfg={...PRESETS.armadio,name:own?EBBodies.uniqueName(t("pjSampleUnit"),n=>!!(p.configs||{})[n]||p.pieces.some(x=>x.modulo===n||x.modulo===n+" A"||x.modulo===n+" B")):""};
+          if(buildFormReady)syncBuildForm();
+          setView(v);
+          if(own) setTimeout(()=>{ const f=$("bL"); if(f){ try{ f.scrollIntoView({block:"center"}); f.focus(); f.select(); }catch(e){} } toast(t("nsOwnHint")); },250);
+          return;
+        }
+        setView(v); return;
+      }
       if(e.target.closest("[data-addmod]")){ act(); buildCfg={...PRESETS.armadio,name:""}; if(buildFormReady)syncBuildForm(); setView("build"); return; }
       if(e.target.closest("[data-addpiece]")){ act(); setView("list"); openPieceEditor(null); return; }
       act(); setView("list");
@@ -17023,6 +17044,7 @@ $("btnGenerate").addEventListener("click",()=>{
   let gen;
   try{ gen=generateInto(p,cfg); }
   catch(e){ toast(auT(e&&e.message||String(e))); return; }
+  try{ EBFunnel.once("first_gen"); }catch(e){}   /* D-315: primul corp generat de om, și în exemplu (first_project nu-l vede) */
   afterGenerate(cfg,gen);
 });
 /* după orice corp pus în proiect (din Constructor sau din «Corpurile mele»): regulile, apoi mesajul; `say` = alt mesaj de reușită */
@@ -26633,12 +26655,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.226.0"; /* APP_VER-MARKER */
+const APP_VER="5.227.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v438";
+const SW_CACHE="ebanist-v439";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

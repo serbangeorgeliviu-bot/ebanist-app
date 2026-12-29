@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.227.0", date: "2026-12-29", t: {
+      en: { title: "Make your first unit in two steps", items: ["On the example project, the new first step takes you straight to a fresh unit with your own name and the width field ready: enter your sizes and generate the list.", "The cut list, 3D and documents then come from your own measurements."] },
+      ro: { title: "Primul tău corp, în doi pași", items: ["Pe proiectul exemplu, primul pas te duce direct la un corp nou, cu nume gata pus și câmpul de lățime la îndemână: pui dimensiunile tale și generezi lista.", "Distinta, 3D-ul și documentele vin apoi din cotele tale."] },
+      it: { title: "Il tuo primo mobile in due passi", items: ["Sul progetto di esempio, il nuovo primo passo ti porta subito a un mobile nuovo, con nome già pronto e il campo larghezza a portata di mano: metti le tue misure e genera la distinta.", "Distinta, 3D e documenti arrivano poi dalle tue misure."] },
+      fr: { title: "Votre premier meuble en deux étapes", items: ["Sur le projet d’exemple, la nouvelle première étape mène directement à un meuble neuf, avec un nom déjà prêt et le champ largeur à portée de main : saisissez vos dimensions et générez la liste.", "La liste de débit, la 3D et les documents viennent ensuite de vos propres cotes."] },
+      de: { title: "Ihr erstes Möbel in zwei Schritten", items: ["Im Beispielprojekt führt der neue erste Schritt direkt zu einem neuen Möbel, mit fertigem Namen und dem Breitenfeld griffbereit: Maße eingeben und die Liste erzeugen.", "Zuschnittliste, 3D und Unterlagen entstehen dann aus Ihren eigenen Maßen."] },
+      pl: { title: "Twoja pierwsza szafka w dwóch krokach", items: ["W projekcie przykładowym nowy pierwszy krok prowadzi od razu do nowej szafki, z gotową nazwą i polem szerokości pod ręką: wpisz swoje wymiary i wygeneruj listę.", "Lista formatek, 3D i dokumenty powstają potem z Twoich wymiarów."] },
+      es: { title: "Tu primer mueble en dos pasos", items: ["En el proyecto de ejemplo, el nuevo primer paso te lleva directo a un mueble nuevo, con el nombre ya puesto y el campo de ancho a mano: pon tus medidas y genera la lista.", "La lista de despiece, el 3D y los documentos salen luego de tus propias medidas."] },
+    } },
     { v: "5.226.0", date: "2026-12-29", t: {
       en: { title: "Drag the decor right in 3D", items: ["In the room in 3D, with Decor open, drag a vase, a plant or a chair with a finger or the mouse. Near a shelf, a top or the floor it snaps into place; where it does not fit, it goes back.", "The outline is green when the object sits on something and amber while it is in the air. Outside the objects, dragging still turns the room."] },
       ro: { title: "Tragi decorul direct în 3D", items: ["În camera 3D, cu Decor deschis, tragi o vază, o plantă sau un scaun cu degetul sau cu mouse-ul. Lângă un raft, un blat sau pardoseală se lipește singur; unde nu încape, se întoarce.", "Conturul e verde când obiectul stă pe ceva și galben cât e în aer. În afara obiectelor, trasul rotește camera ca înainte."] },
