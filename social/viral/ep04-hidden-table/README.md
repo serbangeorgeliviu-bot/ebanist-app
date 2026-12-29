@@ -22,3 +22,28 @@
 
 **Cost estimat:** voce circa 14 credite vidIQ; două efecte noi (scaune, farfurii) circa 4 credite Creative Claw. Restul efectelor există. Randarea se face local, fără credite.
 **Postare propusă:** sâmbătă, 2.01.2027.
+
+## Construit (29.12.2026)
+
+17,6 s (528 de cadre), buclă: la sfârșit totul se strânge, peretele se desface în lateral și rămâne camera goală din cadrul 0.
+
+| Timp | Imagine | Voce |
+|---|---|---|
+| 0–6,6 | Camera goală, peretele se montează, contor până la 52 | Ho chiesto a Claude un tavolo per sei, in diciotto metri quadri. / Una libreria, una dispensa, un quadro. |
+| 6,9–8,9 | Peretele închis, apoi radiografie, «0 collisioni» | Il tavolo? Quale tavolo? |
+| 9–10,6 | Bătăi la ușă | Siamo in sei! |
+| 10–12,4 | „Tabloul” coboară: e masa, iar rama lui e piciorul; farfuriile vin din nișă | Il tavolo c'è. |
+| 12,5–13,7 | Masa pusă, niciun scaun | E le sedie? |
+| 13,1–14,9 | Dulapul se deschide, șase scaune pliante vin la masă | Eccole! |
+| 15–17,6 | Masa cu șase locuri, apoi totul înapoi | Tu, quanti ne inviti? |
+
+**Real:** 52 de panouri din două proiecte Ebanist (`spec.cjs`: peretele de 3400 × 2620, 51; blatul 1800 × 800 × 40, 1), fără controale roșii și fără probleme de cameră.
+**Desen:** balamaua mesei, piciorul, tabloul, scaunele pliante, deschiderea ușii, decorul. `fold.py` arată numai că piesele mecanismului nu se ating (0–90°, la 0,25°); prinderea și greutatea mesei nu sunt calculate. Nu e plan de execuție.
+
+```
+node export.cjs <geo>                       # proiectele + controalele; python quadro.py <geo>/quadro.png = tabloul
+python fold.py                              # cursa mesei, piciorul, scaunele
+python scene.py <geo> <assets> <cadre> range 0 528 1 720 1280 8
+python audio.py <cadre>/events.json <foley> <voce> it <out.wav>
+python cut.py <cadre> <out.wav> <fonturi Inter> <out.mp4>
+```
