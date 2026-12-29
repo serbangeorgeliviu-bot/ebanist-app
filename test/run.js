@@ -8494,6 +8494,34 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await cx.close();
   }
 
+  head("Decor pe decor: vaza pe măsuță (D-323)");
+  {
+    const cx = await browser.newContext({ viewport: { width: 1100, height: 900 } }), dp = await cx.newPage(), er = []; dp.on("pageerror", e => er.push(String(e)));
+    await dp.goto(URL); await dp.waitForFunction(() => window.MAT_LOADED === true, null, { timeout: 15000 }); await dp.waitForTimeout(3300);
+    const gl = await dp.evaluate(async () => {
+      if (!(window.GL3D && GL3D.ok)) return false;
+      const w = ms => new Promise(r => setTimeout(r, ms)); closeSheets(); await demoLoad("calma"); const q = state.projects.find(x => x.showcase === "calma" && x.folder.id === "hol"); state.activeId = q.id;
+      q.decor = EBDecor.sanitize([{ id: "v", t: "vase", on: "floor", x: 1300, y: 0, z: 2100 }, { id: "m", t: "coffee", on: "floor", x: 2500, y: 0, z: 1700, r: 30 }]);
+      setView("survey"); await w(400); renderPlan(); $("btnRoom3D").click(); await w(1200); EBDecorUI.open("decor");
+      for (let i = 0, l = "", n = 0; i < 60 && n < 3; i++) { await w(150); const z = GL3D.decorProject(2400, 0, 1900).map(v => v.toFixed(1)).join(); n = z === l ? n + 1 : 0; l = z; }
+      return true;
+    });
+    if (!gl) ok("D-323: sărit (fără WebGL)", true);
+    else {
+      const it = id => dp.evaluate(id => ({ ...proj().decor.find(q => q.id === id) }), id);
+      const drag = async (id, h, to) => { const [a, b] = await dp.evaluate(([id, h, to]) => { const i = proj().decor.find(q => q.id === id), a = GL3D.decorProject(i.x, i.y + h, i.z), b = GL3D.decorProject(i.x, i.y, i.z), t = GL3D.decorProject(...to); return [a, [t[0] + a[0] - b[0], t[1] + a[1] - b[1]]]; }, [id, h, to]);
+        await dp.mouse.move(...a); await dp.mouse.down(); await dp.mouse.move(...b, { steps: 8 }); await dp.mouse.up(); await dp.waitForTimeout(120); return it(id); };
+      const v = await drag("v", 110, [2600, 360, 1700]); if (process.env.SHOT) await dp.screenshot({ path: process.env.SHOT + "1.png" });
+      ok("D-323: vaza trasă pe măsuța rotită stă pe ea", v.y === 360 && v.on === "top" && v.sn === 1 && Math.abs(v.x - 2600) < 15 && Math.abs(v.z - 1700) < 15, JSON.stringify(v));
+      const m = await drag("m", 100, [2100, 0, 2000]), v2 = await it("v"); if (process.env.SHOT) await dp.screenshot({ path: process.env.SHOT + "2.png" });
+      ok("D-323: măsuța trasă duce vaza cu ea", m.on === "floor" && m.y === 0 && m.x < 2400 && Math.abs((v2.x - m.x) - (v.x - 2500)) < .3 && Math.abs((v2.z - m.z) - (v.z - 1700)) < .3 && v2.y === 360, JSON.stringify([m, v2]));
+      const f = await drag("v", 110, [1300, 0, 2300]);
+      ok("D-323: trasă de pe măsuță, vaza ajunge iar pe podea", f.y === 0 && f.on === "floor" && Math.abs(f.x - 1300) < 15, JSON.stringify(f));
+      ok("D-323: fără erori JS", !er.length, er.join("; "));
+    }
+    await cx.close();
+  }
+
   /* numerele pieselor în 3D (D-273, 5.179.0): butonul, sprite-urile pe piese, explozia, documentele neutre */
   {
     const d = await pg.evaluate(async () => {

@@ -3,6 +3,14 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.227.0 — 29 decembrie 2026
+
+**Decorul stă și pe alt decor (D-323).** O vază trasă pe măsuța de cafea rămâne pe ea.
+
+- Pot ține alte obiecte: măsuța de cafea, masa rustică, teancul de cărți, canapeaua (pe șezut), mașina de spălat și uscătorul.
+- Ce stă pe ele merge cu ele la mutare, rotire și schimbarea mărimii; dacă masa se șterge, obiectele coboară pe suprafața pe care stătea ea.
+- Scaunele, canapeaua și lampadarele rămân numai pe pardoseală.
+
 ## 5.226.0 — 29 decembrie 2026
 
 **Decorul se trage direct în 3D (D-322).** În camera 3D și în Constructor, cu panoul «Decor» deschis, un obiect se mută cu degetul sau cu mouse-ul.

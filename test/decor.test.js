@@ -264,3 +264,34 @@ test("D-322: grupul se mută împreună; fundul corpului e suprafață numai pen
   const B = D.surfacesFromBoxes([{ kind: "p", rmRole: "ripiano", rmMod: "A", x0: 0, x1: 900, z0: 0, z1: 500, y1: 460 }, { kind: "m", rmRole: "cuscino", rmMod: "A", x0: 0, x1: 900, z0: 0, z1: 500, y1: 520 }], [[0, 0], [4000, 0], [4000, 3000], [0, 3000]]);
   assert.equal(D.dragTo(VASE, RAY([400, 520, 300]), B).y, 520); assert.equal(D.dropTo({ ...VASE, y: 900, sn: 0 }, B).y, 520);   /* pe perna băncii, nu în ea */
 });
+
+/* ===== D-323 (5.227.0): decor pe decor ===== */
+const TBL = { id: "t1", t: "coffee", c: "stone", x: 1500, y: 0, z: 2000, r: 0, s: 1, on: "floor", sn: 1 };
+const TS = L => SF.concat(D.decorTops(L, ["d1"]));
+test("D-323: fața de sus din TOPS e cea desenată", () => {
+  for (const t of Object.keys(D.TOPS)) {
+    const T = D.TOPS[t], P = D.prims(t).filter(q => q.s === "box" && Math.abs(q.p[0] - T.x) <= T.w / 2 && Math.abs(q.p[2] - T.z) <= T.d / 2);
+    assert.ok(P.some(q => Math.abs(q.p[1] + q.d[1] / 2 - T.y) < 1.1), t);
+  }
+});
+test("D-323: vaza se lipește pe măsuță, și arătată din lateral, și rotită; la eliberare cade pe ea", () => {
+  const a = D.dragTo(VASE, RAY([1400, 360, 2100], { dec: "t1" }), TS([TBL])); assert.deepEqual([a.on, a.y, a.sn, Math.round(a.x), Math.round(a.z)], ["top", 360, 1, 1400, 2100]);
+  const b = D.dragTo(VASE, RAY([1500, 100, 2300], { dec: "t1" }), TS([TBL])); assert.equal(b.y, 360); assert.ok(b.z <= 2300 - 65 + .1);
+  const R = { ...TBL, r: 90 }, c = D.dragTo(VASE, RAY([1500, 360, 2450], { dec: "t1" }), TS([R])); assert.deepEqual([c.y, Math.round(c.z)], [360, 2450]);   /* rotită, lungimea e pe z */
+  const e = D.dragTo(VASE, RAY([1900, 360, 2000], { dec: "t1" }), TS([R])); assert.ok(e.x <= 1800 - 65 + .1, "x " + e.x);
+  assert.equal(D.dropTo({ ...VASE, x: 1500, y: 700, z: 2000, sn: 0 }, TS([TBL])).y, 360);
+  const s = D.dragTo({ ...TBL, id: "d1", t: "chair" }, RAY([1500, 0, 2100], null), TS([TBL])); assert.deepEqual([s.on, s.y], ["floor", 0]);                 /* scaunul rămâne pe podea */
+});
+test("D-323: ce stă pe masă merge cu ea (mutare, rotire, scară, tragere) și coboară când masa se șterge", () => {
+  const v = { ...VASE, x: 1900, y: 360, z: 2000 }, b = { id: "b1", t: "books", c: "sand", x: 1300, y: 360, z: 2000, r: 0, s: 1, on: "top", sn: 1 }, w = { ...VASE, id: "d5", x: 1300, y: 446, z: 2000 }, L = [w, v, b, TBL];
+  const at = (R, id) => R.find(q => q.id === id), pos = q => [q.x, q.y, q.z].map(n => Math.round(n));
+  assert.deepEqual(J(D.withRiders(L, ["t1"])).sort(), ["b1", "d1", "d5", "t1"]); assert.deepEqual(J(D.withRiders(L, ["b1"])), ["b1", "d5"]);
+  let R = D.move(L, ["t1"], "x", 200, SF); assert.deepEqual(pos(at(R, "d1")), [2100, 360, 2000]); assert.equal(at(R, "d5").x - at(R, "b1").x, 0); assert.equal(at(R, "d5").y, 446);
+  R = D.rotate(L, ["t1"], 90, SF); assert.deepEqual(pos(at(R, "d1")), [1500, 360, 1600]); assert.equal(at(R, "d1").r, 90);
+  R = D.scale(L, ["t1"], .5, SF); assert.equal(at(R, "d1").y, 540); assert.equal(at(R, "d5").y, 626);
+  R = D.applyDrag(L, ["t1"], { ...TBL, x: 1000, z: 1500 }, SF); assert.deepEqual(pos(at(R, "d1")), [1400, 360, 1500]);
+  R = D.move(L, ["d1"], "x", 500, SF); assert.deepEqual(pos(at(R, "d1")), [1985, 360, 2000]);                                                             /* cu butoanele rămâne pe masă */
+  R = D.remove(L, ["t1"]); assert.deepEqual([at(R, "d1").y, at(R, "d1").on, at(R, "b1").y, at(R, "d5").y], [0, "floor", 0, 86]);
+  const g = L.map(q => (q.id === "d1" || q.id === "t1" ? { ...q, g: "g1" } : q)); R = D.scale(g, ["t1"], .5, SF); assert.equal(at(R, "d1").y, 540);
+  R = D.applyDrag(g, ["t1"], { ...g[3], x: 1000 }, SF); assert.deepEqual(pos(at(R, "d1")), [1400, 360, 2000]);
+});

@@ -673,23 +673,69 @@
   }
   function footprint(it) { var d = CATALOG[it.t] || { w: 100, d: 100 }, s = it.s || 1, a = (it.r || 0) * Math.PI / 180;
     var w = d.w * s, h = d.d * s; return { w: Math.abs(w * Math.cos(a)) + Math.abs(h * Math.sin(a)), d: Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a)) }; }
+  /* ------------------------------------------------------------------ obiecte pe obiecte (D-323)
+     TOPS = fața pe care stă altceva, la scara 1, în coordonatele obiectului (cotele din `prims`): y = înălțimea, x/z = centrul, w/d = mărimea.
+     Legătura nu se salvează: un obiect stă pe altul dacă are baza la înălțimea acelei fețe și centrul deasupra ei (toleranță în sus RIDE_UP). */
+  var TOPS = {
+    coffee: { y: 360, x: 0, z: 0, w: 1100, d: 600 }, farmtable: { y: 760.5, x: 0, z: 0, w: 1760, d: 900 },
+    washer: { y: 849, x: 0, z: -12, w: 590, d: 560 }, dryer: { y: 849, x: 0, z: -12, w: 590, d: 560 },
+    books: { y: 86, x: -6, z: 2, w: 222, d: 164 }, sofa: { y: 490, x: 0, z: 118, w: 1850, d: 680 }
+  };
+  var RIDE_UP = 16;
+  function topOf(it) {
+    var T = TOPS[it.t]; if (!T) return null; var s = it.s || 1;
+    return { k: "top", low: 1, dec: it.id, y: it.y + T.y * s, r: it.r || 0, cx: it.x, cz: it.z, x0: (T.x - T.w / 2) * s, x1: (T.x + T.w / 2) * s, z0: (T.z - T.d / 2) * s, z1: (T.z + T.d / 2) * s, mod: null };
+  }
+  /* fețele de sus ale decorului din listă, fără obiectele din `skip` (id-uri) */
+  function decorTops(list, skip) {
+    return (list || []).filter(function (it) { return TOPS[it.t] && (skip || []).indexOf(it.id) < 0; }).map(topOf);
+  }
+  /* o față de decor poate fi rotită: x0…z1 sunt în coordonatele ei; aceeași convenție de rotire ca în worldPrims */
+  function turn(x, z, deg) { var a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [x * c + z * s, -x * s + z * c]; }
+  function toLoc(s, x, z) { return s.dec ? turn(x - s.cx, z - s.cz, -s.r) : [x, z]; }
+  function toRoom(s, x, z) { if (!s.dec) return [x, z]; var p = turn(x, z, s.r); return [p[0] + s.cx, p[1] + s.cz]; }
+  /* obiectul pe care stă `it` (sau null) */
+  function hostOf(list, it) {
+    var best = null, bd = 1e9;
+    (list || []).forEach(function (h) {
+      var s = h.id !== it.id && topOf(h); if (!s) return;
+      var dy = it.y - s.y; if (dy < -1.5 || dy > RIDE_UP || Math.abs(dy) >= bd || !inside(s, it.x, it.z, 0)) return;
+      bd = Math.abs(dy); best = h;
+    });
+    return best;
+  }
+  /* id-urile date, cu grupul lor și cu tot ce stă pe ele, de jos în sus */
+  function withRiders(list, ids) {
+    var set = {}, more = true; expand(list, ids).forEach(function (id) { set[id] = 1; });
+    while (more) { more = false; list.forEach(function (it) { if (set[it.id]) return; var h = hostOf(list, it); if (h && set[h.id]) { set[it.id] = 1; more = true; } }); }
+    return list.filter(function (it) { return set[it.id]; }).sort(function (a, b) { return a.y - b.y; }).map(function (it) { return it.id; });
+  }
+  /* ce stă pe un obiect mutat, rotit sau scalat (h0 → h1) merge cu el */
+  function carry(it, h0, h1) {
+    var a = (h1.r || 0) - (h0.r || 0), p = turn(it.x - h0.x, it.z - h0.z, a), s1 = topOf(h1);
+    var o = Object.assign({}, it, { x: h1.x + p[0], y: it.y + s1.y - topOf(h0).y, z: h1.z + p[1], r: (it.r || 0) + a });
+    return it.sn !== 0 ? sit(o, s1) : o;
+  }
+  function snapIn(it, list, surfaces) { return snap(it, surfaces.filter(function (s) { return !s.dec; }).concat(decorTops(list, [it.id]))); }
+
   /* mută obiectul pe suprafața cea mai potrivită din categoria lui `on`: cea care îl conține (sau cea mai apropiată), la înălțimea cea mai apropiată; apoi îl ține în ea */
   function snap(it, surfaces) {
     var cand = (surfaces || []).filter(function (s) { return s.k === it.on && (!s.low || Math.abs(s.y - it.y) < 1.5); });   /* fundul corpului (`low`) numai pentru ce stă deja pe el: butoanele nu trimit un obiect în spatele sertarelor */
     if (!cand.length) return it;
     var best = null, bd = 1e18;
     cand.forEach(function (s) {
-      var dx = it.x < s.x0 ? s.x0 - it.x : it.x > s.x1 ? it.x - s.x1 : 0, dz = it.z < s.z0 ? s.z0 - it.z : it.z > s.z1 ? it.z - s.z1 : 0;
+      var q = toLoc(s, it.x, it.z), dx = q[0] < s.x0 ? s.x0 - q[0] : q[0] > s.x1 ? q[0] - s.x1 : 0, dz = q[1] < s.z0 ? s.z0 - q[1] : q[1] > s.z1 ? q[1] - s.z1 : 0;
       var dd = Math.hypot(dx, dz) * 4 + Math.abs(s.y - it.y) * 0.05;   /* mai întâi poziția în plan, apoi înălțimea */
       if (dd < bd) { bd = dd; best = s; }
     });
     return sit(it, best);
   }
+  function footOn(it, s) { return s.dec && s.r ? footprint(Object.assign({}, it, { r: (it.r || 0) - s.r })) : footprint(it); }
   /* pune obiectul pe suprafața `s`: la înălțimea ei și cu amprenta înăuntru (sau centrat, dacă nu încape) */
   function sit(it, s, px, pz) {
-    var f = footprint(it), hw = f.w / 2, hd = f.d / 2, o = Object.assign({}, it), x = px == null ? it.x : px, z = pz == null ? it.z : pz;
-    o.x = s.x1 - s.x0 <= f.w ? (s.x0 + s.x1) / 2 : Math.max(s.x0 + hw, Math.min(s.x1 - hw, x));
-    o.z = s.z1 - s.z0 <= f.d ? (s.z0 + s.z1) / 2 : Math.max(s.z0 + hd, Math.min(s.z1 - hd, z));
+    var f = footOn(it, s), hw = f.w / 2, hd = f.d / 2, o = Object.assign({}, it), q = toLoc(s, px == null ? it.x : px, pz == null ? it.z : pz);
+    q = toRoom(s, s.x1 - s.x0 <= f.w ? (s.x0 + s.x1) / 2 : Math.max(s.x0 + hw, Math.min(s.x1 - hw, q[0])), s.z1 - s.z0 <= f.d ? (s.z0 + s.z1) / 2 : Math.max(s.z0 + hd, Math.min(s.z1 - hd, q[1])));
+    o.x = q[0]; o.z = q[1];
     o.y = s.y; o.on = s.k; o.sn = 1;
     return o;
   }
@@ -701,18 +747,18 @@
   var FLOOR_LOOSE = { plant: 1, basket: 1 };                                     /* singurele obiecte de podea care pot sta și pe mobilă */
   var BACKDROP = { rug: 1, glazing: 1, curtain: 1, lighttrack: 1 };              /* fundaluri mari: se trag numai după ce au fost alese, altfel ar opri rotirea camerei */
   function floorOnly(it) { var d = CATALOG[it.t]; return !!d && d.on === "floor" && !FLOOR_LOOSE[it.t]; }
-  function inside(s, x, z, m) { return x >= s.x0 - m && x <= s.x1 + m && z >= s.z0 - m && z <= s.z1 + m; }
+  function inside(s, x, z, m) { var q = toLoc(s, x, z); x = q[0]; z = q[1]; return x >= s.x0 - m && x <= s.x1 + m && z >= s.z0 - m && z <= s.z1 + m; }
   function floorOf(surfaces) { for (var i = 0; i < surfaces.length; i++) if (surfaces[i].k === "floor") return surfaces[i]; return null; }
   /* încape pe suprafață în punctul (x, z): amprenta și înălțimea liberă până la raftul de deasupra */
   function fits(it, s, surfaces, x, z) {
     if (s.k === "floor") return true;
     if (floorOnly(it)) return false;
-    var f = footprint(it), h = (CATALOG[it.t] || { h: 0 }).h * (it.s || 1), p = sit(it, s, x, z);
-    if (f.w > s.x1 - s.x0 + 30 || f.d > s.z1 - s.z0 + 60) return false;
+    var f = footOn(it, s), h = (CATALOG[it.t] || { h: 0 }).h * (it.s || 1), p = sit(it, s, x, z), m = s.dec ? 60 : 30;   /* pe un teanc de cărți un bol iese puțin în afară */
+    if (f.w > s.x1 - s.x0 + m || f.d > s.z1 - s.z0 + m + 30) return false;
     return !surfaces.some(function (q) { return q !== s && q.k !== "floor" && q.y > s.y + 30 && inside(q, p.x, p.z, 0) && q.y - 18 - s.y < h; });
   }
   function dragTo(it, q, surfaces) {
-    surfaces = surfaces || [];
+    surfaces = surfaces || []; if (floorOnly(it)) surfaces = surfaces.filter(function (s) { return !s.dec; });
     var o = q.o, d = q.d, H = q.hit || null, fl = floorOf(surfaces), f = footprint(it), back = Math.min(f.w, f.d) / 2;
     var L = Math.hypot(d[0], d[2]) || 1, fw = [d[0] / L, d[2] / L];
     function at(t) { return { x: o[0] + d[0] * t, y: o[1] + d[1] * t, z: o[2] + d[2] * t, t: t }; }
@@ -733,6 +779,10 @@
     }
     if (F) return sit(it, fl, F.x, F.z);
     if (!H) { P = upright(); return P ? Object.assign({}, it, { x: P.x, y: Math.max(0, P.y), z: P.z, sn: 0 }) : null; }
+    if (H.dec) {   /* arătat cu degetul oriunde pe un obiect care poate ține altceva: stă pe el */
+      var S = surfaces.filter(function (s) { return s.dec === H.dec; })[0], E = S && level(S.y);
+      if (S) { if (!(E && d[1] < 0 && E.t <= H.t + 1)) E = H; if (fits(it, S, surfaces, E.x, E.z)) return sit(it, S, E.x, E.z); }
+    }
     var best = null, bd = 1e9;
     if (!H.front) surfaces.forEach(function (s) {
       var dy = H.y - s.y, same = it.sn !== 0 && it.on === s.k && Math.abs(it.y - s.y) < 1 && inside(s, it.x, it.z, 1);
@@ -761,15 +811,16 @@
   /* mută tot grupul după obiectul tras (`lead` = noua lui stare): cele de pe aceeași suprafață trec cu el, celelalte păstrează distanța */
   function applyDrag(list, ids, lead, surfaces) {
     list = clone(list); var i0 = find(list, lead.id); if (i0 < 0) return list;
-    var A = list[i0], dx = lead.x - A.x, dy = lead.y - A.y, dz = lead.z - A.z;
-    expand(list, ids).forEach(function (id) {
+    var A = list[i0], dx = lead.x - A.x, dy = lead.y - A.y, dz = lead.z - A.z, old = clone(list), set = expand(list, ids);
+    list[i0] = Object.assign({}, lead);
+    withRiders(old, ids).forEach(function (id) {
       var i = find(list, id), it = list[i]; if (id === lead.id) return;
+      if (set.indexOf(id) < 0) { var h = hostOf(old, it); list[i] = carry(it, h, list[find(list, h.id)]); return; }
       var o = Object.assign({}, it, { x: it.x + dx, y: it.y + dy, z: it.z + dz });
       if (lead.sn === 0) o.sn = 0; else if (it.on === A.on && Math.abs(it.y - A.y) < 1) { o.on = lead.on; o.sn = 1; }
-      if (o.sn !== 0 && surfaces && surfaces.length) o = snap(o, surfaces);
+      if (o.sn !== 0 && surfaces && surfaces.length) o = snapIn(o, list, surfaces);
       list[i] = o;
     });
-    list[i0] = Object.assign({}, lead);
     return sanitize(list);
   }
 
@@ -820,10 +871,14 @@
     return { list: list, id: it.id };
   }
   function patch(list, ids, fn, surfaces) {
-    list = clone(list);
-    expand(list, ids).forEach(function (id) {
-      var i = find(list, id); if (i < 0) return;
-      var o = fn(list[i]); if (surfaces && surfaces.length && o.sn !== 0) o = snap(o, surfaces); list[i] = o;
+    list = clone(list); var old = clone(list), set = expand(list, ids);
+    withRiders(old, ids).forEach(function (id) {
+      var i = find(list, id), it = list[i], h0 = hostOf(old, it), h1 = h0 && list[find(list, h0.id)];
+      if (set.indexOf(id) < 0) { list[i] = carry(it, h0, h1); return; }
+      var o = fn(it);
+      if (h0 && o.sn !== 0 && o.on === it.on) o.y += topOf(h1).y - topOf(h0).y;   /* masa din același grup și-a schimbat înălțimea */
+      if (surfaces && surfaces.length && o.sn !== 0) o = snapIn(o, list, surfaces);
+      list[i] = o;
     });
     return sanitize(list);
   }
@@ -853,7 +908,12 @@
   }
   function resnap(list, ids, surfaces) { return patch(list, ids, function (it) { return Object.assign({}, it, { sn: 1 }); }, surfaces); }
   function remove(list, ids) {
-    list = clone(list); var del = {}; expand(list, ids).forEach(function (id) { del[id] = 1; });
+    list = clone(list); var del = {}, old = clone(list); expand(list, ids).forEach(function (id) { del[id] = 1; });
+    /* ce stătea pe un obiect șters coboară pe suprafața pe care stătea el */
+    withRiders(old, ids).forEach(function (id) {
+      if (del[id]) return; var i = find(list, id), h = hostOf(old, list[i]), h1 = list[find(list, h.id)];
+      list[i] = del[h.id] ? Object.assign({}, list[i], { y: h1.y, on: h1.on }) : carry(list[i], h, h1);
+    });
     return list.filter(function (it) { return !del[it.id]; });
   }
   /* copiile se pun alături (deplasate pe x cu lățimea obiectului + 40 mm); un grup se copiază ca grup nou */
@@ -866,7 +926,7 @@
       var it = Object.assign({}, list[i]), w = (CATALOG[it.t].w || 100) * (it.s || 1);
       it.id = nextId(list); it.x = it.x + w + 40;
       if (it.g) { gmap[it.g] = gmap[it.g] || ("g" + (Object.keys(gmap).length + 1) + "_" + it.id); it.g = gmap[it.g]; }
-      if (surfaces && surfaces.length && it.sn !== 0) it = snap(it, surfaces);
+      if (surfaces && surfaces.length && it.sn !== 0) it = snapIn(it, list, surfaces);
       list.push(it); newIds.push(it.id);
     });
     return { list: sanitize(list), ids: newIds };
@@ -965,7 +1025,7 @@
     WALL_TONES: WALL_TONES, CEIL_TONES: CEIL_TONES, FLOOR_TONES: FLOOR_TONES,
     palHex: palHex, hexOf: hexOf, prims: prims, worldPrims: worldPrims, footprint: footprint,
     sanitize: sanitize, sanitizeLook: sanitizeLook, applyPreset: applyPreset, defaultLook: defaultLook,
-    surfacesFromBoxes: surfacesFromBoxes, snap: snap, dragTo: dragTo, dropTo: dropTo, applyDrag: applyDrag, BACKDROP: BACKDROP, expand: expand,
+    surfacesFromBoxes: surfacesFromBoxes, snap: snap, dragTo: dragTo, dropTo: dropTo, applyDrag: applyDrag, BACKDROP: BACKDROP, TOPS: TOPS, decorTops: decorTops, withRiders: withRiders, hostOf: hostOf, floorOnly: floorOnly, expand: expand,
     add: add, move: move, rotate: rotate, scale: scale, setColor: setColor, setOn: setOn, resnap: resnap,
     remove: remove, duplicate: duplicate, group: group, ungroup: ungroup,
     makeHistory: makeHistory, infoRows: infoRows

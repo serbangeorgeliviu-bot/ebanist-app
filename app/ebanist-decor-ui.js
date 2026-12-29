@@ -223,7 +223,9 @@
   /* obiectul rămâne sub deget la pornire? (o pernă sau o muchie îl poate acoperi puțin) */
   function near(t, it) { return !!t && Math.hypot(t.x - it.x, t.z - it.z) < 250 && Math.abs(t.y - it.y) < 130; }
   function start(G) {
-    var it = mv.it, s = sf(), a = G.decorProject(it.x, it.y, it.z), r = a && G.decorRay(a[0], a[1]), t;
+    var it = mv.it, skip = D.withRiders(mv.base, [mv.id]), s = sf().concat(D.decorTops(mv.base, skip)), a = G.decorProject(it.x, it.y, it.z), r, t;
+    mv.skip = D.floorOnly(it) ? null : skip;   /* raza se oprește și pe măsuțe, cărți, canapea (D-323), nu și pe ce se trage */
+    r = a && G.decorRay(a[0], a[1], mv.skip);
     mv.sf = s; mv.on = true; mv.off = a ? [a[0] - mv.x, a[1] - mv.y] : [0, 0];
     if (sel.indexOf(mv.id) < 0) { sel = [mv.id]; X.glDecor(mv.base, sel); }
     /* baza obiectului e ascunsă de o piesă: la cele de podea nu se ține cont de piese, la celelalte raza trece prin deget */
@@ -232,7 +234,7 @@
   function moveTo(x, y) {
     if (!mv) return; var G = gl(); if (!G) return;
     if (!mv.on) { if (Math.hypot(x - mv.x, y - mv.y) < (mv.touch ? 8 : 4)) return; if (G.state.explode > 0) { mv = null; return; } start(G); }
-    var r = G.decorRay(x + mv.off[0], y + mv.off[1]); if (!r) return; r.free = mv.free;
+    var r = G.decorRay(x + mv.off[0], y + mv.off[1], mv.skip); if (!r) return; r.free = mv.free;
     var was = mv.lead, lead = D.dragTo(Object.assign({}, mv.it, was || {}), r, mv.sf); if (!lead) return;
     mv.lead = lead; show(G, lead);
     if (lead.sn !== 0 && was && (was.sn === 0 || was.y !== lead.y) && X.haptic) X.haptic();

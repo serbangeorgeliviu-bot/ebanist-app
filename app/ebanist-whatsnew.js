@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.227.0", date: "2026-12-29", t: {
+      en: { title: "A vase on the coffee table", items: ["When you drag decor in 3D, an object now also sits on a coffee table, a farm table, a stack of books, the sofa seat, a washer or a dryer.", "What stands on a table goes with it when you move, turn or resize the table."] },
+      ro: { title: "Vaza pe măsuță", items: ["Când tragi decorul în 3D, un obiect stă acum și pe măsuța de cafea, pe masa rustică, pe un teanc de cărți, pe canapea, pe mașina de spălat sau pe uscător.", "Ce stă pe o masă merge cu ea când o muți, o rotești sau îi schimbi mărimea."] },
+      it: { title: "Un vaso sul tavolino", items: ["Trascinando il decor nel 3D, un oggetto ora si appoggia anche sul tavolino, sul tavolo rustico, su una pila di libri, sul divano, sulla lavatrice o sull’asciugatrice.", "Ciò che sta su un tavolo lo segue quando lo sposta, lo ruota o ne cambia la misura."] },
+      fr: { title: "Un vase sur la table basse", items: ["Quand vous faites glisser le décor dans la 3D, un objet se pose maintenant aussi sur la table basse, la table de ferme, une pile de livres, le canapé, le lave-linge ou le sèche-linge.", "Ce qui est posé sur une table la suit quand vous la déplacez, la tournez ou changez sa taille."] },
+      de: { title: "Eine Vase auf dem Couchtisch", items: ["Beim Ziehen der Deko im 3D steht ein Objekt jetzt auch auf dem Couchtisch, dem Landhaustisch, einem Bücherstapel, dem Sofa, der Waschmaschine oder dem Trockner.", "Was auf einem Tisch steht, geht mit, wenn Sie ihn verschieben, drehen oder seine Größe ändern."] },
+      pl: { title: "Wazon na stoliku", items: ["Gdy przeciągasz dekoracje w 3D, obiekt stanie teraz także na stoliku kawowym, stole rustykalnym, stosie książek, sofie, pralce lub suszarce.", "To, co stoi na stole, przesuwa się, obraca i zmienia położenie razem z nim."] },
+      es: { title: "Un jarrón sobre la mesa de centro", items: ["Al arrastrar la decoración en 3D, un objeto ahora también se apoya en la mesa de centro, la mesa rústica, una pila de libros, el sofá, la lavadora o la secadora.", "Lo que está sobre una mesa va con ella cuando la mueves, la giras o cambias su tamaño."] }
+    } },
     { v: "5.226.0", date: "2026-12-29", t: {
       en: { title: "Drag the decor right in 3D", items: ["In the room in 3D, with Decor open, drag a vase, a plant or a chair with a finger or the mouse. Near a shelf, a top or the floor it snaps into place; where it does not fit, it goes back.", "The outline is green when the object sits on something and amber while it is in the air. Outside the objects, dragging still turns the room."] },
       ro: { title: "Tragi decorul direct în 3D", items: ["În camera 3D, cu Decor deschis, tragi o vază, o plantă sau un scaun cu degetul sau cu mouse-ul. Lângă un raft, un blat sau pardoseală se lipește singur; unde nu încape, se întoarce.", "Conturul e verde când obiectul stă pe ceva și galben cât e în aer. În afara obiectelor, trasul rotește camera ca înainte."] },

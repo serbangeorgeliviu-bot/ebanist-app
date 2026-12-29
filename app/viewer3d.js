@@ -1006,7 +1006,7 @@ function setDecor(list, sel) {
   if (!sig) return;
   const grp = new THREE.Group(), pick = new Set(sel || []); R.scN = 0;
   list.forEach(it => {
-    const g = new THREE.Group(); g.userData.decorId = it.id;
+    const g = new THREE.Group(); g.userData.decorId = it.id; g.userData.holds = !!(D.TOPS && D.TOPS[it.t]);
     mergeDecor(D.worldPrims(it)).forEach(mesh => g.add(mesh));
     if (it.t === "sconce" && RSTYLE && (R.scN = (R.scN || 0) + 1) <= 4) {   /* D-294: aplica luminează peretele în stilul Render (cel mult 4) */
       const k = (it.s || 1), a = (it.r || 0) * Math.PI / 180, pl = new THREE.PointLight(0xffc98a, .55, 2.4, 2); pl.position.set((it.x + 40 * Math.sin(a)) * MM, (it.y + 1772 * k) * MM, (it.z + 40 * Math.cos(a)) * MM); pl.castShadow = false; g.add(pl);
@@ -3229,13 +3229,18 @@ const GL3D = {
     }
     return null;
   },
-  /* raza prin pixel, în mm, și prima piesă pe care o atinge (pereții subțiați și sticla nu opresc); front = ușă sau front de sertar */
-  decorRay(cx, cy) {
+  /* raza prin pixel, în mm, și prima piesă pe care o atinge (pereții subțiați și sticla nu opresc); front = ușă sau front de sertar.
+     `skip` (listă de id-uri) = raza se oprește și pe decorul care poate ține altceva, în afară de acestea (`dec` = id-ul lui, D-323) */
+  decorRay(cx, cy, skip) {
     if (!this.ok || !R.room) return null;
     R.scene.updateMatrixWorld(true);
     const rc = decorRc(cx, cy), O = rc.ray.origin, D = rc.ray.direction, h = rc.intersectObjects(decorSolids(), false)[0];
     let hit = null;
     if (h) { const P = R.pieces.get(h.object.userData.pk), b = P && P.boxes && P.boxes[P.meshes.indexOf(h.object)]; hit = { x: h.point.x / MM, y: h.point.y / MM, z: h.point.z / MM, t: h.distance / MM, front: !!(b && b.kind === "f") }; }
+    if (skip && R.decorG) {
+      const G = R.decorG.children.filter(g => g.userData.holds && skip.indexOf(g.userData.decorId) < 0), q = rc.intersectObjects(G, true)[0];
+      if (q && (!h || q.distance < h.distance)) { let g = q.object; while (!g.userData.decorId) g = g.parent; hit = { x: q.point.x / MM, y: q.point.y / MM, z: q.point.z / MM, t: q.distance / MM, front: false, dec: g.userData.decorId }; }
+    }
     return { o: [O.x / MM, O.y / MM, O.z / MM], d: [D.x, D.y, D.z], hit };
   },
   /* un punct (mm) → pixeli de ecran */
