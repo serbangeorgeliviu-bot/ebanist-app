@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.231.0", date: "2026-12-29", t: {
+      en: { title: "Decor follows cabinets and shelves", items: ["Move, turn, raise or resize a cabinet: what stands on it and on its shelves goes with it."] },
+      ro: { title: "Decorul urmează dulapurile și rafturile", items: ["Muți, rotești, ridici sau redimensionezi un corp, iar ce stă pe el și pe rafturile lui merge cu el."] },
+      it: { title: "Le decorazioni seguono mobili e ripiani", items: ["Sposta, ruota, alza o ridimensiona un mobile: ciò che sta sopra e sui suoi ripiani lo segue."] },
+      fr: { title: "La décoration suit les meubles et les étagères", items: ["Déplacez, tournez, relevez ou redimensionnez un meuble : ce qui est posé dessus et sur ses étagères le suit."] },
+      de: { title: "Deko folgt Schränken und Böden", items: ["Schrank verschieben, drehen, anheben oder in der Größe ändern: Was darauf und auf seinen Böden steht, geht mit."] },
+      pl: { title: "Dekoracje podążają za szafkami i półkami", items: ["Przesuń, obróć, podnieś lub zmień rozmiar szafki: to, co stoi na niej i na jej półkach, przesunie się razem z nią."] },
+      es: { title: "La decoración sigue a los muebles y estantes", items: ["Mueve, gira, sube o cambia el tamaño de un mueble: lo que está encima y en sus estantes va con él."] }
+    } },
     { v: "5.230.0", date: "2026-12-29", t: {
       en: { title: "Try the exports on the example, free", items: ["On the example project you can now try CSV, 3D video, drill jigs and documents without Pro. They come with the watermark where documents are printed.", "Your own work still exports with Pro."] },
       ro: { title: "Încerci exporturile pe exemplu, gratuit", items: ["Pe proiectul exemplu poți încerca acum CSV-ul, video-ul 3D, șabloanele de găurire și documentele fără Pro. Documentele tipărite au filigran.", "Exportul lucrării tale rămâne cu Pro."] },
