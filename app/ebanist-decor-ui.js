@@ -224,24 +224,25 @@
   function near(t, it) { return !!t && Math.hypot(t.x - it.x, t.z - it.z) < 250 && Math.abs(t.y - it.y) < 130; }
   function start(G) {
     var it = mv.it, skip = D.withRiders(mv.base, [mv.id]), s = sf().concat(D.decorTops(mv.base, skip)), a = G.decorProject(it.x, it.y, it.z), r, t;
+    var home = D.hostOf(mv.base, it); mv.home = home && home.id;
     mv.skip = D.floorOnly(it) ? null : skip;   /* raza se oprește și pe măsuțe, cărți, canapea (D-323), nu și pe ce se trage */
     r = a && G.decorRay(a[0], a[1], mv.skip);
     mv.sf = s; mv.on = true; mv.off = a ? [a[0] - mv.x, a[1] - mv.y] : [0, 0];
     if (sel.indexOf(mv.id) < 0) { sel = [mv.id]; X.glDecor(mv.base, sel); }
     /* baza obiectului e ascunsă de o piesă: la cele de podea nu se ține cont de piese, la celelalte raza trece prin deget */
-    if (r) { t = D.dragTo(it, r, s); if (!near(t, it)) { mv.free = true; t = D.dragTo(it, Object.assign({ free: true }, r), s); if (!near(t, it)) { mv.free = false; mv.off = [0, 0]; } } }
+    if (r) { r.home = mv.home; t = D.dragTo(it, r, s); if (!near(t, it)) { mv.free = true; t = D.dragTo(it, Object.assign({ free: true }, r), s); if (!near(t, it)) { mv.free = false; mv.off = [0, 0]; } } }
   }
   function moveTo(x, y) {
     if (!mv) return; var G = gl(); if (!G) return;
     if (!mv.on) { if (Math.hypot(x - mv.x, y - mv.y) < (mv.touch ? 8 : 4)) return; if (G.state.explode > 0) { mv = null; return; } start(G); }
-    var r = G.decorRay(x + mv.off[0], y + mv.off[1], mv.skip); if (!r) return; r.free = mv.free;
-    var was = mv.lead, lead = D.dragTo(Object.assign({}, mv.it, was || {}), r, mv.sf); if (!lead) return;
+    var r = G.decorRay(x + mv.off[0], y + mv.off[1], mv.skip); if (!r) return; r.free = mv.free; r.home = mv.home;
+    var was = mv.lead, lead = D.dragTo(Object.assign({}, mv.it, was || {}, { r: mv.it.r }), r, mv.sf); if (!lead) return;
     mv.lead = lead; show(G, lead);
     if (lead.sn !== 0 && was && (was.sn === 0 || was.y !== lead.y) && X.haptic) X.haptic();
   }
   function show(G, lead) {
     mv.next = D.applyDrag(mv.base, [mv.id], lead, mv.sf); var by = {}, i;
-    for (i = 0; i < mv.base.length; i++) { var a = mv.base[i], b = mv.next[i]; if (b && (a.x !== b.x || a.y !== b.y || a.z !== b.z)) by[a.id] = [b.x - a.x, b.y - a.y, b.z - a.z]; else by[a.id] = [0, 0, 0]; }
+    for (i = 0; i < mv.base.length; i++) { var a = mv.base[i], b = mv.next[i]; if (b && (a.x !== b.x || a.y !== b.y || a.z !== b.z || a.r !== b.r)) by[a.id] = [b.x - a.x, b.y - a.y, b.z - a.z, b.r - a.r, a.x, a.z]; else by[a.id] = [0, 0, 0]; }
     G.decorShift(by, lead.sn !== 0);
   }
   function drop() {

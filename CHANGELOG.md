@@ -7,9 +7,9 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 **Decorul stă și pe alt decor (D-323).** O vază trasă pe măsuța de cafea rămâne pe ea.
 
-- Pot ține alte obiecte: măsuța de cafea, masa rustică, teancul de cărți, canapeaua (pe șezut), mașina de spălat și uscătorul.
+- Pot ține alte obiecte: măsuța de cafea, masa rustică, teancul de cărți, canapeaua și scaunele (pe șezut), mașina de spălat și uscătorul. Perna se întoarce singură după scaun sau canapea.
 - Ce stă pe ele merge cu ele la mutare, rotire și schimbarea mărimii; dacă masa se șterge, obiectele coboară pe suprafața pe care stătea ea.
-- Scaunele, canapeaua și lampadarele rămân numai pe pardoseală.
+- Scaunele, canapeaua și lampadarele stau ele însele numai pe pardoseală.
 
 ## 5.226.0 — 29 decembrie 2026
 

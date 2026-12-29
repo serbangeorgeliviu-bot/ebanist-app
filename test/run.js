@@ -8517,6 +8517,9 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       ok("D-323: măsuța trasă duce vaza cu ea", m.on === "floor" && m.y === 0 && m.x < 2400 && Math.abs((v2.x - m.x) - (v.x - 2500)) < .3 && Math.abs((v2.z - m.z) - (v.z - 1700)) < .3 && v2.y === 360, JSON.stringify([m, v2]));
       const f = await drag("v", 110, [1300, 0, 2300]);
       ok("D-323: trasă de pe măsuță, vaza ajunge iar pe podea", f.y === 0 && f.on === "floor" && Math.abs(f.x - 1300) < 15, JSON.stringify(f));
+      await dp.evaluate(() => { const p = proj(); p.decor = EBDecor.sanitize([{ id: "c", t: "cushion", on: "floor", x: 1300, y: 0, z: 2200 }, { id: "s", t: "chair", on: "floor", x: 2500, y: 0, z: 1800, r: 60 }]); GL3D.decor(p.decor, []); });
+      const c = await drag("c", 200, [2500, 534, 1800]); if (process.env.SHOT) await dp.screenshot({ path: process.env.SHOT + "3.png" });
+      ok("D-323: perna trasă pe scaunul rotit stă pe șezut, întoarsă după el", c.y === 534 && c.r === 60 && c.on === "top" && Math.hypot(c.x - 2500, c.z - 1800) < 200, JSON.stringify(c));
       ok("D-323: fără erori JS", !er.length, er.join("; "));
     }
     await cx.close();

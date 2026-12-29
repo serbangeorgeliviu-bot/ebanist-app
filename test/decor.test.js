@@ -295,3 +295,14 @@ test("D-323: ce stă pe masă merge cu ea (mutare, rotire, scară, tragere) și 
   const g = L.map(q => (q.id === "d1" || q.id === "t1" ? { ...q, g: "g1" } : q)); R = D.scale(g, ["t1"], .5, SF); assert.equal(at(R, "d1").y, 540);
   R = D.applyDrag(g, ["t1"], { ...g[3], x: 1000 }, SF); assert.deepEqual(pos(at(R, "d1")), [1400, 360, 2000]);
 });
+test("D-323: perna pe scaun stă pe șezut, în fața spătarului, întoarsă după scaun; pe scaunul ei își păstrează rotirea", () => {
+  const cu = { id: "d1", t: "cushion", c: "sage", x: 500, y: 845, z: 300, r: 0, s: 1, on: "top", sn: 1 };
+  for (const t of ["chair", "chairwood", "barstool", "barstoolw", "swivelchair", "crosschair", "sofa"]) for (const r of [0, 90, 180, 215]) {
+    const ch = { id: "s1", t, c: "sand", x: 1500, y: 0, z: 2000, r, s: 1, on: "floor", sn: 1 }, T = D.TOPS[t], q = RAY([1500, T.y + 200, 2000], { dec: "s1" });
+    const a = D.dragTo(cu, q, TS([ch])); assert.deepEqual([a.y, a.r, a.on, a.sn], [T.y, r, "top", 1], t + r); assert.equal(D.hostOf([ch, a], a).id, "s1");
+    assert.equal(D.dragTo({ ...a, r: 30 }, { ...q, home: "s1" }, TS([ch])).r, 30);
+    assert.equal(D.dropTo({ ...cu, x: 1500, y: 1500, z: 2000, sn: 0 }, TS([ch])).r, r);
+    const m = D.move([ch, a], ["s1"], "x", 200, SF); assert.ok(Math.abs(m[1].x - a.x - 200) < .2 && m[1].y === T.y);
+  }
+  assert.equal(D.dragTo({ ...VASE, r: 10 }, RAY([1500, 534, 2000], { dec: "s1" }), TS([{ id: "s1", t: "chair", x: 1500, y: 0, z: 2000, r: 90, s: 1 }])).r, 10);
+});
