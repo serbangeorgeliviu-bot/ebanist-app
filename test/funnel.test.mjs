@@ -466,7 +466,7 @@ describe("D-262: sursa și primele evenimente", () => {
   });
   test("aplicația cheamă once() pentru cele trei evenimente", () => {
     const html = fs.readFileSync(path.join(here, "..", "app", "index.html"), "utf8");
-    for (const n of ["first_project", "first_3d", "first_doc"]) assert.ok(html.includes('EBFunnel.once("' + n + '")'), n);
+    for (const n of ["first_project", "first_3d", "first_doc", "first_gen"]) assert.ok(html.includes('EBFunnel.once("' + n + '")'), n);
   });
 });
 
