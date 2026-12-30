@@ -43,7 +43,7 @@ for t, mod, role, vol, x in E:
 clip("meow1", 1.72, .22, .5); clip("meow2", 13.05, .42, .2)
 def room(x, ms, g): n = int(ms*SR); ir = np.exp(-np.arange(n)/SR/(ms/5))[:, None]*rng.normal(size=(n, 2)); ir /= np.sqrt((ir**2).sum(0)); return x+g*np.stack([fftconvolve(x[:, c], filt(ir[:, c], 4500, "low"))[:len(x)] for c in (0, 1)], 1)
 # vocea: tăiată de liniști, așezată pe imagine
-AT = {"it": (.12, 3.32, 4.92, 7.55, 9.45, 11.10, 13.75)}[LANG]; duck = np.zeros(len(L)); end = 0
+AT = {"it": (.12, 3.32, 4.80, 7.24, 9.45, 11.10, 13.75)}[LANG]; duck = np.zeros(len(L)); end = 0
 for i, t in enumerate(AT):
     x = read(f"{VO}/{LANG}{i}.mp3"); e = np.sqrt(np.convolve(x**2, np.ones(480)/480, "same")); on = np.flatnonzero(e > .03*e.max()); x = x[max(0, on[0]-960):on[-1]+2400]
     x = filt(x, 75, "high"); x /= np.sqrt(np.mean(x[np.abs(x) > .05*np.abs(x).max()]**2)); s = int(t*SR); assert t >= end, (i, t, end); end = t+len(x)/SR; print(LANG, i, t, "->", round(end, 2)); V[s:s+len(x)] += .15*x[:, None]; duck[s:s+len(x)] = 1

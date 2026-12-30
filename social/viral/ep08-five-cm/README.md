@@ -22,7 +22,7 @@ python cut.py <cadre> <out.wav> <fonturi Inter> <out.mp4>
 ```
 Decor: Poly Haven (CC0). Voce: vidIQ, „Marco” (14 credite). Efecte: cele de la EP07.
 
-**Stare:** în lucru. Propunere: luni, 4.01.2027, 18:30 (Europe/Rome).
+**Stare:** trimis lui Liviu la aprobare. Propunere: luni, 4.01.2027, 18:30 (Europe/Rome).
 
 ## Texte pentru postare (IT)
 **YouTube Shorts, titlu:** L'armadio è finito, ma non passa dalla porta 🚪 #shorts

@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from scipy.signal import butter, sosfilt
 SRC, APP, FOL, OUT = sys.argv[1:5]; W, H, FPS, SR = 1080, 1920, 30, 48000
 # (sursă, început în sursă, durată pe ecran, viteză)
-SEG = [("ep", .1, 2.4, 1), ("a_camera", 0, 1.8, 1), ("b_m1", 0, 2.9, 1), ("c_m2", 0, 2.9, 1), ("d_nest", 0, 2.3, 1), ("ep", 13.3, 2.9, 1)]
+SEG = [("ep", .1, 2.4, 1), ("a_camera", 0, 1.8, 1), ("b_m1", 0, 2.9, 1), ("c_m2", 0, 2.9, 1), ("d_nest", 0, 2.3, 1), ("ep", 6.45, 1.5, 1), ("ep", 14.3, 2.1, 1)]
 T0 = [sum(s[2] for s in SEG[:i]) for i in range(len(SEG)+1)]; DUR = T0[-1]; N = round(DUR*FPS)
 # 26 = panourile proiectului; 10 / 16 = piesele modulelor M1, M2; numărul de plăci = planul de tăiere din aplicație
 TXT = [(0, 2.3, "Diviso in due,\npezzo per pezzo.", 100, 170), (T0[1]+.05, T0[2]-.05, "Il progetto: 26 pezzi", 84, 1500), (T0[2]+.1, T0[3]-.08, "Modulo 1: 10 pezzi", 88, 1580), (T0[3]+.1, T0[4]-.08, "Modulo 2: 16 pezzi", 88, 1580),

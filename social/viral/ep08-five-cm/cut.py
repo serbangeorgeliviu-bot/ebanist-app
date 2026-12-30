@@ -23,7 +23,7 @@ def frame(i):
     t = i/FPS; im = Image.open(f"{FR}/f{min(i, NR-1):04d}.png").convert("RGB").resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 55, 2)).convert("RGBA")
     im = text(im, "L'armadio è finito.\nMa non passa.", 170, 98, vis(t, 0, 2.25, 0, .15))
     im = text(im, "5 cm", 1190, 230, vis(t, 2.45, 3.72, .08, .1), col=(255, 84, 56))
-    for a, b, s, z in ((4.85, 7.1, "Ho chiesto a Claude:\ndue moduli.", 92), (7.6, 9.3, "Passano sdraiati.", 104), (9.45, 11.0, "Dentro si rialzano.", 98), (11.15, 12.45, "Un armadio solo.", 108), (12.55, 13.6, "Occupato.", 124)): im = text(im, s, 170, z, vis(t, a, b, .1, .12))
+    for a, b, s, z in ((4.75, 6.95, "Ho chiesto a Claude:\ndue moduli.", 92), (7.1, 9.2, "Passano sdraiati.", 104), (9.45, 11.0, "Dentro si rialzano.", 98), (11.15, 12.45, "Un armadio solo.", 108), (12.55, 13.6, "Occupato.", 124)): im = text(im, s, 170, z, vis(t, a, b, .1, .12))
     im = text(im, "Tu la porta\nl'hai misurata?", 170, 116, vis(t, 13.75, 16.5, .08, .12)); im = text(im, "progettato da Claude in Ebanist", 1640, 46, vis(t, 13.9, 16.5, .2, .12), 600)
     return im.convert("RGB")
 if __name__ == "__main__":
