@@ -21,7 +21,7 @@ node social/house/render/scene-rec.cjs <sc.json> 9x16 a_casa,b_m1,c_m4,e_m5,d_ne
 python social/viral/ep07b-cat-parts/cut.py <cadrele EP07> <app> <foley> <out.mp4> [secunde de probă]
 ```
 
-**Stare:** montat; trimis lui Liviu, de aprobat. Propunere: duminică, 3.01.2027, 18:30 (Europe/Rome).
+**Stare:** aprobat de Liviu; programat în Metricool pentru duminică, 3.01.2027, 18:30 (Europe/Rome), pe șase rețele.
 
 ## Texte pentru postare
 **YouTube, titlu:** La casa del gatto, pezzo per pezzo 🐈‍⬛ #shorts

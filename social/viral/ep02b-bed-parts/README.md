@@ -21,7 +21,7 @@ node social/house/render/scene-rec.cjs <sc.json> 9x16 a_room,b_book,c_bed,d_nest
 python social/viral/ep02b-bed-parts/cut.py <ep02it.mp4> <app> <foley> <out.mp4> [secunde de probă]
 ```
 
-**Stare:** aprobat de Liviu; programat în Metricool pentru 30.12.2026, 18:30 (Europe/Rome), pe șase rețele.
+**Stare:** aprobat de Liviu; programat în Metricool pentru 30.12.2026, 18:30 (Europe/Rome), pe șase rețele. Clip înlocuit pe 30.12 cu varianta corectă, 7 pannelli (D-328).
 
 ## Texte pentru postare (propuse)
 **YouTube, titlu:** Il letto nascosto, pezzo per pezzo 🛏️ #shorts
