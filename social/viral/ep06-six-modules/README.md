@@ -24,7 +24,7 @@ ffmpeg -i <out.mp4> -c:v copy -af volume=-1dB -c:a aac -b:a 192k -movflags +fast
 ```
 Decor: Poly Haven (CC0). Voce: vidIQ, „Marco” (14 credite). Efecte: cele de la EP04, niciunul nou.
 
-**Stare:** gata (516 cadre, −14 LUFS), trimis; de aprobat de Liviu. Propunere: joi, 7.01.2027, 18:30 (Europe/Rome).
+**Stare:** aprobat de Liviu (30.12.2026); programat în Metricool pe șase rețele: joi, 7.01.2027, 18:30 (Europe/Rome).
 
 ## Texte pentru postare (IT)
 **YouTube Shorts, titlu:** Ho chiesto a Claude un mobile che trasloca con te 📦 #shorts
