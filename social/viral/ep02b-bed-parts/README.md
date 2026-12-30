@@ -8,10 +8,10 @@ Continuarea EP02: același proiect, desfăcut în aplicația reală. Numai text 
 | 1,75–4,5 | Aplicația: camera, ușile se deschid | La parete: 76 pezzi |
 | 4,5–7,5 | A2 Libreria, vedere explodată + numere | Una libreria: 11 pezzi |
 | 7,5–10,5 | C1 Cassone letto, la fel | Il letto: 6 pezzi |
-| 10,5–13 | Planul de tăiere | 76 pezzi in 8 pannelli |
+| 10,5–13 | Planul de tăiere | 76 pezzi in 7 pannelli |
 | 13–15,5 | EP02: patul jos, lumina se stinge | Cosa nascondiamo la prossima volta? |
 
-Cifrele sunt cele din aplicație: peretele 76 + patul 6 + blatul 1 = 83. Cei 8 pannelli sunt numai pentru perete. Mecanismul de rabatare rămâne un concept (vezi EP02).
+Cifrele sunt cele din aplicație: peretele 76 + patul 6 + blatul 1 = 83. Cei 7 pannelli sunt numai pentru perete. Mecanismul de rabatare rămâne un concept (vezi EP02).
 
 ```
 node social/viral/ep02-hidden-bed/export.cjs <geo>

@@ -12,7 +12,7 @@ Continuarea EP07: proiectul real, deschis în aplicație. Text pe ecran, efecte 
 | 11–13,2 | Planul de tăiere | 32 pezzi in 3 pannelli |
 | 13,2–15,9 | EP07: pisica sare în cutie | Lui preferisce la scatola. |
 
-Cifrele sunt cele din aplicație (2 plăci de stejar + 1 verde). **Aplicația afișează 4:** rândul «Lavorazione — rigatura anta» (frezare pe ușa deja tăiată) e pus de planul de tăiere pe o placă a lui; de aceea scena pornește de sub contor. `module` din `gen.cjs` cere numele ÎNTREG al corpului; un nume necunoscut arată, fără eroare, primul corp.
+Cifrele sunt cele din aplicație (2 plăci de stejar + 1 verde). Filmat cu 5.231.1, unde rigatura ușii nu mai cere placă (D-328). `module` din `gen.cjs` cere numele ÎNTREG al corpului; un nume necunoscut arată, fără eroare, primul corp.
 
 ```
 node social/viral/ep07-cat-house/export.cjs <geo>

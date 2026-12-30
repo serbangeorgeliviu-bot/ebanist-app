@@ -3,6 +3,13 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.231.1 — 30 decembrie 2026
+
+**Ușile rigate nu mai cer o placă în plus (D-328).** Rigatura se frezează pe ușa deja tăiată, dar planul de tăiere o punea pe o placă a ei, iar placa ajungea și în comanda către furnizor.
+
+- Reparat în plan, sumar, comanda de plăci, costul «pe plăci întregi», zonele de defect, documentele de atelier și prețul Atelier. La fel pentru rama frezată pe sertare.
+- Lista de piese și costul la m² rămân ca înainte. O comandă de plăci tipărită deja pentru o mobilă cu uși rigate trebuie verificată.
+
 ## 5.231.0 — 29 decembrie 2026
 
 **Decorul urmează și dulapurile, și rafturile (D-327).** Când muți, rotești, ridici sau redimensionezi un corp, ce stă pe el și pe rafturile lui merge cu el, ca la pat.

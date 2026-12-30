@@ -11,7 +11,7 @@ CHAIRS = (.51, .74, .77, .99, 1.03, 1.26)   # scaunele ajung la masă, în ultim
 T0 = [sum(s[2] for s in SEG[:i]) for i in range(len(SEG)+1)]; DUR = T0[-1]; N = round(DUR*FPS)
 # 51, 11 și 8 = piesele din aplicație (peretele, A3, A1); numărul de plăci = planul de tăiere din aplicație. Blatul mesei e al doilea proiect.
 TXT = [(0, 1.7, "Il tavolo nascosto,\npezzo per pezzo.", 96, 210), (T0[1]+.1, T0[2]-.08, "5 moduli, 51 pezzi\n+ il tavolo", 84, 1440), (T0[2]+.1, T0[3]-.08, "Dietro il quadro: 11 pezzi", 76, 1580),
-       (T0[3]+.1, T0[4]-.08, "L'armadio delle sedie: 8 pezzi", 66, 1580), (T0[4]+.1, T0[5]-.08, "51 pezzi in 8 pannelli", 80, 1440), (T0[5]+.1, DUR-.25, "Tu cosa\nnasconderesti?", 104, 180), (T0[5]+.1, DUR-.25, "progettato da Claude in Ebanist", 46, 1730)]
+       (T0[3]+.1, T0[4]-.08, "L'armadio delle sedie: 8 pezzi", 66, 1580), (T0[4]+.1, T0[5]-.08, "51 pezzi in 7 pannelli", 80, 1440), (T0[5]+.1, DUR-.25, "Tu cosa\nnasconderesti?", 104, 180), (T0[5]+.1, DUR-.25, "progettato da Claude in Ebanist", 46, 1730)]
 def dec(p, ss, d, spd, scale):
     n = round(d*FPS); vf = [f"setpts=PTS/{spd}", "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1"] if spd != 1 else []
     r = subprocess.run(["ffmpeg", "-v", "error", *(["-framerate", "30"] if "%" in p else []), "-ss", str(ss), "-t", str(d*spd+.2), "-i", p, "-vf", ",".join(vf+scale+["fps=30"]), "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout

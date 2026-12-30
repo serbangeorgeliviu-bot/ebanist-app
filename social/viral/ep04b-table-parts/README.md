@@ -8,7 +8,7 @@ Continuarea EP04: peretele din același proiect, desfăcut în aplicația reală
 | 1,8–4,5 | Aplicația: cele cinci module în cameră | 5 moduli, 51 pezzi + il tavolo |
 | 4,5–7,5 | A3 Nicchia tavolo, vedere explodată + numere | Dietro il quadro: 11 pezzi |
 | 7,5–10,5 | A1 Sedie, la fel | L'armadio delle sedie: 8 pezzi |
-| 10,5–13 | Planul de tăiere | 51 pezzi in 8 pannelli |
+| 10,5–13 | Planul de tăiere | 51 pezzi in 7 pannelli |
 | 13–15,5 | EP04: scaunele vin la masă | Tu cosa nasconderesti? |
 
 Cifrele sunt cele din aplicație, pentru proiectul peretelui; blatul mesei (o piesă) e al doilea proiect și nu apare în scenele din aplicație. Masa rabatabilă, piciorul, scaunele, tabloul și decorul rămân concept.

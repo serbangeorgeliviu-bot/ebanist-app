@@ -7,9 +7,9 @@ SRC, APP, FOL, OUT = sys.argv[1:5]; W, H, FPS, SR = 1080, 1920, 30, 48000
 # (sursă, început în sursă, durată pe ecran, viteză)
 SEG = [("ep", 13.36, 1.25, .28), ("ep", 13.71, .5, 1), ("a_room", 0, 2.75, 1), ("b_book", 0, 3, 1), ("c_bed", 0, 3, 1), ("d_nest", 0, 2.5, 1), ("ep", 14.25, 2.5, .56)]
 T0 = [sum(s[2] for s in SEG[:i]) for i in range(len(SEG)+1)]; DUR = T0[-1]; N = round(DUR*FPS)
-# 76 + 7 = cele două proiecte (info.panelPieces din export); 8 pannelli = planul de tăiere al peretelui din aplicație
+# 76 + 7 = cele două proiecte (info.panelPieces din export); 7 pannelli = planul de tăiere al peretelui din aplicație
 TXT = [(0, 1.7, "Il letto nascosto,\npezzo per pezzo.", 104, 250), (T0[2]+.1, T0[3]-.08, "La parete: 76 pezzi", 88, 1500), (T0[3]+.1, T0[4]-.08, "Una libreria: 11 pezzi", 88, 1500),
-       (T0[4]+.1, T0[5]-.08, "Il letto: 6 pezzi", 88, 1500), (T0[5]+.1, T0[6]-.08, "76 pezzi in 8 pannelli", 80, 1440), (T0[6]+.1, DUR-.35, "Cosa nascondiamo\nla prossima volta?", 96, 250)]
+       (T0[4]+.1, T0[5]-.08, "Il letto: 6 pezzi", 88, 1500), (T0[5]+.1, T0[6]-.08, "76 pezzi in 7 pannelli", 80, 1440), (T0[6]+.1, DUR-.35, "Cosa nascondiamo\nla prossima volta?", 96, 250)]
 def dec(p, ss, d, spd, scale):
     n = round(d*FPS); vf = [f"setpts=PTS/{spd}", "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1"] if spd != 1 else []
     r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), "-t", str(d*spd+.2), "-i", p, "-vf", ",".join(vf+scale+["fps=30"]), "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout

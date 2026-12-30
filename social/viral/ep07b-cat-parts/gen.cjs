@@ -10,5 +10,5 @@ fs.writeFileSync(OUT, JSON.stringify({ scenes: [
   s("b_m1", { module: "M1 Lettiera", dur: 2.7, yaw0: -.15, pitch0: .16, zoom0: 1.02, tl: ex(-.15, 1.1) }),
   s("c_m4", { module: "M4 Gradino", dur: 2.7, yaw0: -.15, pitch0: .12, zoom0: 1.25, tl: ex(-.15, 1.08) }),
   s("e_m5", { module: "M5 Cuccia", dur: 2.7, yaw0: -.15, pitch0: .16, zoom0: 1.02, tl: ex(-.15, 1.1) }),
-  s("d_nest", { view: "nest", dur: 2.3, pre: ["window.scrollTo(0,440)"], tl: [{ t: .45, scroll: { y: 700 }, d: .7 }, { t: 1.35, scroll: { y: 1090 }, d: .7 }] })
+  s("d_nest", { view: "nest", dur: 2.3, tl: [{ t: .7, scroll: { y: 560 }, d: .8 }, { t: 1.5, scroll: { y: 1100 }, d: .7 }] })
 ] }));

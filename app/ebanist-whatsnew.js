@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.231.1", date: "2026-12-30", t: {
+      en: { title: "Fluted doors no longer ask for an extra sheet", items: ["The fluting is milled on a door that is already cut, but the cutting plan and the sheet order counted a separate sheet for it. If you have already printed an order for furniture with fluted doors, check the number of sheets."] },
+      ro: { title: "Ușile rigate nu mai cer o placă în plus", items: ["Rigatura se frezează pe ușa deja tăiată, dar planul de tăiere și comanda de plăci numărau o placă separată pentru ea. Dacă ai tipărit deja o comandă pentru o mobilă cu uși rigate, verifică numărul de plăci."] },
+      it: { title: "Le ante rigate non chiedono più un pannello in più", items: ["La rigatura si fresa sull’anta già tagliata, ma il piano di taglio e l’ordine dei pannelli contavano un pannello a parte. Se hai già stampato un ordine per un mobile con ante rigate, controlla il numero di pannelli."] },
+      fr: { title: "Les portes cannelées ne demandent plus de panneau en trop", items: ["Les cannelures se fraisent sur la porte déjà coupée, mais le plan de coupe et la commande de panneaux comptaient un panneau à part. Si vous avez déjà imprimé une commande pour un meuble à portes cannelées, vérifiez le nombre de panneaux."] },
+      de: { title: "Gerillte Türen verlangen keine zusätzliche Platte mehr", items: ["Die Rillen werden in die bereits zugeschnittene Tür gefräst, aber Zuschnittplan und Plattenbestellung zählten dafür eine eigene Platte. Wenn Sie schon eine Bestellung für ein Möbel mit gerillten Türen gedruckt haben, prüfen Sie die Plattenzahl."] },
+      pl: { title: "Ryflowane drzwi nie wymagają już dodatkowej płyty", items: ["Rowki frezuje się na już wyciętych drzwiach, ale plan cięcia i zamówienie płyt liczyły na nie osobną płytę. Jeśli masz już wydrukowane zamówienie na mebel z ryflowanymi drzwiami, sprawdź liczbę płyt."] },
+      es: { title: "Las puertas acanaladas ya no piden un tablero de más", items: ["Las estrías se fresan en la puerta ya cortada, pero el plan de corte y el pedido de tableros contaban un tablero aparte. Si ya imprimiste un pedido para un mueble con puertas acanaladas, comprueba el número de tableros."] }
+    } },
     { v: "5.231.0", date: "2026-12-29", t: {
       en: { title: "Decor follows cabinets and shelves", items: ["Move, turn, raise or resize a cabinet: what stands on it and on its shelves goes with it."] },
       ro: { title: "Decorul urmează dulapurile și rafturile", items: ["Muți, rotești, ridici sau redimensionezi un corp, iar ce stă pe el și pe rafturile lui merge cu el."] },

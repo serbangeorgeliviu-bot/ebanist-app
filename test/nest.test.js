@@ -35,3 +35,13 @@ test("stoc: resturile se folosesc întâi", () => {
   assert.strictEqual(r.panels.length, 1);
   assert.ok(r.panels[0].stock);
 });
+
+test("D-328: accesoriile și lucrările (rigatura pe ușă, rama frezată) nu cer placă; regula stă într-un singur loc", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../app/index.html"), "utf8");
+  const isAcc = new Function(html.match(/function isAccessoryMat\(label\)\{.*\}/)[0] + "\nreturn isAccessoryMat;")();
+  const mats = [...html.matchAll(/const (MAT_\w+)="([^"]+)"/g)].map(m => m[2]).filter(l => /^(Accessorio|Lavorazione)/.test(l));
+  assert.ok(mats.some(l => /rigatura anta/.test(l)) && mats.some(l => /fresatura telaio/.test(l)));
+  for (const l of mats) assert.ok(isAcc(l), l);
+  for (const l of ["Rovere Halifax naturale", "Bianco", "", null, "Truciolare Bilaminato Bianco lucido 18mm"]) assert.ok(!isAcc(l), String(l));
+  assert.ok(!/\/\^accessorio\/i\.test/.test(html), "test propriu pe «accessorio»: folosește isAccessoryMat()");
+});
