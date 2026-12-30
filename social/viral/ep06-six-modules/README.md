@@ -20,6 +20,7 @@ python moves.py                  # moves.json
 python scene.py <geo> <assets> <cadre> range 0 516 1 720 1280 8
 python audio.py <cadre>/events.json <foley> <voce> it <out.wav>
 GAIN=1.05 python cut.py <cadre> <out.wav> <fonturi Inter> <out.mp4>
+ffmpeg -i <out.mp4> -c:v copy -af volume=-1dB -c:a aac -b:a 192k -movflags +faststart <final.mp4>   # −14 LUFS
 ```
 Decor: Poly Haven (CC0). Voce: vidIQ, „Marco” (14 credite). Efecte: cele de la EP04, niciunul nou.
 
