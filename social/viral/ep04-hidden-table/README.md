@@ -21,7 +21,7 @@
 **Cote de pornire, de verificat la construcție:** masa e prinsă de latura scurtă, la 740 mm; ridicată ajunge la 2540 mm (tavanul e la 2640). La 1800 mm revin 600 mm de om, trei pe fiecare parte. Corpul scaunelor: circa 600 × 450 mm, grosimea unui scaun pliat e o estimare.
 
 **Cost estimat:** voce circa 14 credite vidIQ; două efecte noi (scaune, farfurii) circa 4 credite Creative Claw. Restul efectelor există. Randarea se face local, fără credite.
-**Postare propusă:** sâmbătă, 2.01.2027.
+**Postare:** joi, 31.12.2026.
 
 ## Construit (29.12.2026)
 
@@ -48,7 +48,7 @@ python audio.py <cadre>/events.json <foley> <voce> it <out.wav>
 python cut.py <cadre> <out.wav> <fonturi Inter> <out.mp4>
 ```
 
-**Stare:** programat în Metricool pentru sâmbătă, 2.01.2027, 18:30 (Europe/Rome), pe șase rețele (id 492856891–492857800).
+**Stare:** programat în Metricool pentru joi, 31.12.2026, 12:30 (Europe/Rome), pe șase rețele (mutat din 2.01 la cererea lui Liviu).
 
 ## Texte pentru postare (IT)
 **YouTube Shorts, titlu:** Ho chiesto a Claude un tavolo per sei in 18 m² 👀 #shorts

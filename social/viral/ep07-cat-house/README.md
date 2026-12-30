@@ -22,7 +22,7 @@ python cut.py <cadre> <out.wav> <fonturi Inter> <out.mp4>
 ```
 Decor: Poly Haven (CC0), pisica e `concrete_cat_statue` revopsită, cu ochi desenați. Voce: vidIQ, „Marco” (14 credite). Efecte: cele vechi + biblioteca gratuită vidIQ (`nature-cat-meow-0761`, `nature-cat-meow-7028`, `nature-cat-purr-0762`, `boom-cardboard-box-slam-impact-soft-14139/14140`, `foley-cardboard-box-opening-11685`).
 
-**Stare:** în randare; de aprobat de Liviu. Propunere: marți, 12.01.2027, 18:30 (Europe/Rome).
+**Stare:** în randare; de aprobat de Liviu. Propunere: sâmbătă, 2.01.2027, 18:30 (Europe/Rome).
 
 ## Texte pentru postare (IT)
 **YouTube Shorts, titlu:** Ho chiesto a Claude un mobile per il gatto 🐈‍⬛ #shorts

@@ -20,7 +20,7 @@ node social/house/render/scene-rec.cjs <sc.json> 9x16 a_room,b_disp,c_robot,d_ne
 python social/viral/ep05b-stairs-parts/cut.py <cadrele EP05> <app> <foley> <out.mp4> [secunde de probă]
 ```
 
-**Stare:** aprobat de Liviu; programat în Metricool pentru 31.12.2026, 12:30 (Europe/Rome), pe șase rețele.
+**Stare:** aprobat de Liviu; programat în Metricool pentru 30.12.2026, 12:30 (Europe/Rome), pe șase rețele.
 
 ## Texte pentru postare
 **YouTube, titlu:** Sotto la scala, pezzo per pezzo 👀 #shorts

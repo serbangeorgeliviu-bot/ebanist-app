@@ -20,7 +20,7 @@ node social/house/render/scene-rec.cjs <sc.json> 9x16 a_libreria,a_tv,a_scrivani
 python social/viral/ep06b-modules-parts/cut.py <cadrele EP06> <app> <foley> <out.mp4> [secunde de probă]
 ```
 
-**Stare:** aprobat de Liviu (30.12.2026); programat în Metricool pe șase rețele: sâmbătă, 9.01.2027, 12:30 (Europe/Rome). Primul comentariu: «Quanti traslochi hai fatto finora? 📦».
+**Stare:** aprobat de Liviu (30.12.2026); programat în Metricool pe șase rețele: sâmbătă, 2.01.2027, 12:30 (Europe/Rome). Primul comentariu: «Quanti traslochi hai fatto finora? 📦».
 
 ## Texte pentru postare
 **YouTube, titlu:** Un mobile, quattro case, pezzo per pezzo 👀 #shorts
