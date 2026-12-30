@@ -70,7 +70,7 @@ function track(evs, key, init) {
 async function recordScene(sc, fmt, outDir, opts = {}) {
   const P = FMT[fmt], phone = fmt === "9x16";
   if (phone && sc.phone) sc = { ...sc, ...sc.phone };   /* abateri pentru telefon (ex. alt zoom, altă axă de timp) */
-  const A = await L.open({ w: P.w, h: P.h, dpr: P.dpr }); const pg = A.pg; pg.setDefaultTimeout(60000);
+  const A = await L.open({ w: P.w, h: P.h, dpr: P.dpr, lang: sc.lang || "en" }); const pg = A.pg; pg.setDefaultTimeout(60000);
   const proj = await L.loadProject(pg, sc.project || "living-calma");
   if (sc.compare) await prepareCompare(pg, sc, fmt, P);
   /* aranjarea */

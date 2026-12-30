@@ -8269,6 +8269,11 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       o.row = !!row && /×10\/40\)/.test(row.elemento);
       const noId = L => JSON.stringify(L.map(x => { const y = { ...x }; delete y.id; return y; }));
       o.rest = noId(q1.pieces.filter(x => !/Rigatura/.test(x.elemento))) === noId(p0);
+      /* D-328: rigatura se frezează pe ușa deja tăiată — aceleași plăci cu și fără flute, în plan, comandă, cost și zone de defect */
+      const q2 = proj(), sheets = () => ({ ord: orderRows(q2).panels.map(x => [x.label, x.n]), def: defMats(q2).map(m => m.label), whole: projectCosts(q2).cWhole, use: Object.values(panelUsage(q2)).reduce((t, u) => t + u.neu, 0) });
+      const withF = sheets(); keepF = q2.pieces; renderNest(); const txtF = $("nestOut").textContent, noMill = txtF.length > 0 && !txtF.includes(matLabelUI(MAT_FLUTE));
+      q2.pieces = p0.slice(); const noF = sheets(); q2.pieces = keepF;
+      o.sheets = JSON.stringify(withF) === JSON.stringify(noF) && noF.use > 0 && noMill;
       /* 3D: cu flute lamele pe ușă, fără flute nu; schimbarea pasului schimbă imaginea */
       const cap = cfg => { GL3D.render(cfg, { explode: 0 }); return GL3D.capture(cfg, { w: 320, h: 240 }).img; };
       GL3D.set({ lux: false });
@@ -8280,6 +8285,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("flute: rând vizibil numai la corp standard, câmpul dimensiuni la bifă", r.vis && r.dim && r.type, JSON.stringify(r));
     ok("flute: cfg din formular cu limite (pas ≥ canal+4, canal 3–40), fără bifă nu rămâne nimic", r.cfg && r.clampP && r.clampW && r.off, JSON.stringify(r));
     ok("flute: rândul «Rigatura anta» numai cu flute, restul distintei identic", r.plain && r.row && r.rest, JSON.stringify(r));
+    ok("flute: rigatura nu cere placă — plan, comandă, cost pe plăci ca fără flute (D-328)", r.sheets, JSON.stringify(r));
     ok("flute: 3D cu lamele, determinist, pasul schimbă imaginea, fără flute = ca înainte", r.d3, JSON.stringify(r));
     const miss = await pg.evaluate(() => { const ks = ["fFlute", "fluteNone", "fluteYes", "fFluteW", "fFluteP", "hFlute"]; return ["ro","en","it","fr","de","pl","es"].filter(l => ks.some(k => !I18N[l][k])); });
     ok("flute: textele nou în toate cele 7 limbi", miss.length === 0, JSON.stringify(miss));
