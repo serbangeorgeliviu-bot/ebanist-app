@@ -20,7 +20,7 @@ node social/house/render/scene-rec.cjs <sc.json> 9x16 a_libreria,a_tv,a_scrivani
 python social/viral/ep06b-modules-parts/cut.py <cadrele EP06> <app> <foley> <out.mp4> [secunde de probă]
 ```
 
-**Stare:** filmat; montajul așteaptă cadrele EP06; de aprobat de Liviu. Propunere: sâmbătă, 9.01.2027, 12:30 (Europe/Rome).
+**Stare:** gata (462 cadre, −13,6 LUFS), trimis; de aprobat de Liviu. Propunere: sâmbătă, 9.01.2027, 12:30 (Europe/Rome).
 
 ## Texte pentru postare
 **YouTube, titlu:** Un mobile, quattro case, pezzo per pezzo 👀 #shorts

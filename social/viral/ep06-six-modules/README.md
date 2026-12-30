@@ -19,11 +19,11 @@ node export.cjs <geo>            # + quadro.png din EP04 (imaginea de pe televiz
 python moves.py                  # moves.json
 python scene.py <geo> <assets> <cadre> range 0 516 1 720 1280 8
 python audio.py <cadre>/events.json <foley> <voce> it <out.wav>
-python cut.py <cadre> <out.wav> <fonturi Inter> <out.mp4>
+GAIN=1.05 python cut.py <cadre> <out.wav> <fonturi Inter> <out.mp4>
 ```
 Decor: Poly Haven (CC0). Voce: vidIQ, „Marco” (14 credite). Efecte: cele de la EP04, niciunul nou.
 
-**Stare:** în randare; de aprobat de Liviu. Propunere: joi, 7.01.2027, 18:30 (Europe/Rome).
+**Stare:** gata (516 cadre, −14 LUFS), trimis; de aprobat de Liviu. Propunere: joi, 7.01.2027, 18:30 (Europe/Rome).
 
 ## Texte pentru postare (IT)
 **YouTube Shorts, titlu:** Ho chiesto a Claude un mobile che trasloca con te 📦 #shorts
