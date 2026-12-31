@@ -25,10 +25,10 @@ python fold.py                 # mișcarea
 python plansa.py <out.svg>     # planșa celor patru pași
 ```
 
-**Stare:** scenariul așteaptă aprobarea lui Liviu; nimic randat, nimic programat. Răspunsul la comentariu e publicat (31.12.2026) și promite masa de 12.
+**Stare:** publicat, vezi «Publicat».
 
 ## Publicat
-**YouTube Shorts, 31.12.2026, 21:11 (Europe/Rome):** https://youtube.com/shorts/2Cen7Jqsf7k, public, prin Metricool; numai YouTube. Această secțiune înlocuiește orice stare anterioară din fișier.
+**YouTube Shorts, 31.12.2026, 21:11 (Europe/Rome):** https://youtube.com/shorts/2Cen7Jqsf7k, public, prin Metricool. Instagram, Facebook, TikTok, Threads și LinkedIn: programate în Metricool pentru 3.01.2027, 12:30 (Europe/Rome).
 **Titlu:** „Da me siamo in 11”: il tavolo da 6 diventa da 12
 **Descriere:** Ce l'avete scritto nei commenti: a pranzo siete in 11. Allora il tavolo nascosto nella parete si apre in due: 3,60 m, 12 sedie e un posto libero. Mobile progettato da Claude in Ebanist; il movimento del tavolo è un concept. Voce e suoni creati con l'AI. + `https://ebanist.com/?utm_source=youtube&utm_medium=social&utm_campaign=ep08-table-for-twelve-it`
 **Randare:** 540 de cadre, 720×1280, 8 mostre, pe CPU, în două procese (≈70 min); montaj 1080×1920, −15 LUFS. Locul liber: al cincilea pe dreapta. Voce: Marco (vidIQ).
