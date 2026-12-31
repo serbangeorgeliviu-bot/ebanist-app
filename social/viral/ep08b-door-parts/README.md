@@ -20,7 +20,7 @@ node social/house/render/scene-rec.cjs <sc.json> 9x16 a_camera,b_m1,c_m2,d_nest 
 python social/viral/ep08b-door-parts/cut.py <cadrele EP08> <app> <foley> <out.mp4> [secunde de probă]
 ```
 
-**Stare:** trimis lui Liviu la aprobare. Propunere: marți, 5.01.2027, 18:30 (Europe/Rome).
+**Stare:** aprobat de Liviu; programat în Metricool pentru marți, 5.01.2027, 18:30 (Europe/Rome), pe șase rețele.
 
 ## Texte pentru postare (IT)
 **YouTube Shorts, titlu:** Un armadio diviso in due: 26 pezzi, 6 pannelli 🪚 #shorts
