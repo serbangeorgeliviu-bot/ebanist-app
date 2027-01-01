@@ -175,6 +175,16 @@
     return c;
   }
 
+  /* D-339: o setare numerică stricată (null = un NaN trecut prin JSON, text, negativ) bloca «Documente»; revine la valoarea implicită. `def` = setările implicite. */
+  function settingsNums(s, def) {
+    Object.keys(def).forEach(function (k) {
+      if (typeof def[k] !== "number") return;
+      var v = s[k], n = finite(typeof v === "string" ? v.trim().replace(",", ".") : v);
+      s[k] = n == null || n < 0 || (n === 0 && (k === "panelL" || k === "panelW")) ? def[k] : n;
+    });
+    return s;
+  }
+
   /* un backup întreg: { state:{projects,settings,stock}, photos } */
   function backup(o) {
     if (!isObj(o) || !isObj(o.state) || !Array.isArray(o.state.projects)) return null;
@@ -188,7 +198,7 @@
     return { value: out, dropped: dropped };
   }
 
-  var EBSanitize = { scrub: scrub, neutral: neutral, dataImage: dataImage, project: project, settings: settings, backup: backup, finite: finite };
+  var EBSanitize = { scrub: scrub, neutral: neutral, dataImage: dataImage, project: project, settings: settings, settingsNums: settingsNums, backup: backup, finite: finite };
   global.EBSanitize = EBSanitize;
   if (typeof module !== "undefined" && module.exports) module.exports = EBSanitize;
 })(typeof window !== "undefined" ? window : globalThis);

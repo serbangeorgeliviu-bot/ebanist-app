@@ -3,6 +3,16 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.237.1 — 1 ianuarie 2027
+
+**Plan de tăiere tipărit, setări, nume lungi (D-339).**
+
+- Pe planul de tăiere tipărit apar iar hașurile: roșu la zonele de defect, gri la rest. Pe ecran se vedeau, pe hârtie lipseau.
+- O setare de preț sau de cotă stricată nu mai blochează fila «Documente»: revine la valoarea implicită, celelalte rămân.
+- Pe telefon, numele lungi ale corpurilor și ale materialelor trec pe rândul următor, nu se mai taie.
+
+**Site:** opt pagini alunecau lateral pe telefoane de 320 px; acum încap. `/favicon.ico` răspunde.
+
 ## 5.237.0 — 1 ianuarie 2027
 
 **Lupă în plan și în 3D (D-338).** Butonul «Lupă» e în Releveu, în «Camera în 3D» și în bara vederii 3D. O ferestruică rotundă urmează mouse-ul și arată de trei ori mai mare ce e sub el; 3D-ul e desenat din nou mai aproape, deci rămâne clar. Pe telefon ții apăsat, apoi muți degetul. Vederea, selecția și proiectul nu se schimbă.

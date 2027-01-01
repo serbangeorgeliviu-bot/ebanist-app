@@ -57,6 +57,11 @@
 # diventerebbero /a/ebanist-core.js e l'app non partirebbe affatto.
 # Il link corto resta quello che si condivide; il browser atterra su
 # /app/?atelier=<slug>. Dettagli in DECISIONS.md §2.1.
+# browserele și roboții cer /favicon.ico din rădăcină (D-339)
+[[redirects]]
+  from = "/favicon.ico"
+  to = "/app/icons/favicon.ico"
+  status = 200
 [[redirects]]
   from = "/a/:slug"
   to = "/app/?atelier=:slug"
