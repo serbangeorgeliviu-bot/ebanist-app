@@ -142,7 +142,7 @@ describe("Ogni regola prende quello che sorveglia", () => {
 });
 
 describe("Quello che la regola NON puo dire, lo dice", () => {
-  test("D-330: pe un perete oblic I4 compară cu lățimea din față; ușile bune trec, una cu 6 mm mai îngustă cade", () => {
+  test("D-331: pe un perete oblic I4 compară cu lățimea din față; ușile bune trec, una cu 6 mm mai îngustă cade", () => {
     for (const o of [{ angL: 80 }, { angR: 100 }, { angL: 75, angR: 110 }]) {
       const b = build({ ...BASE, tram: 0, ...o }), r = b.rule("I4");
       assert.equal(r.ok, true, JSON.stringify(o) + " " + JSON.stringify(r));

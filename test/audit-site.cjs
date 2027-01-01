@@ -1,4 +1,4 @@
-/* Ebanist — auditul site-ului (D-331): fiecare pagină publică, pe telefon și pe calculator: erori JavaScript, resurse lipsă, legături și ancore moarte, pagini mai late decât ecranul,
+/* Ebanist — auditul site-ului (D-332): fiecare pagină publică, pe telefon și pe calculator: erori JavaScript, resurse lipsă, legături și ancore moarte, pagini mai late decât ecranul,
  * text stricat, imagini lipsă, butoane fără nume, id-uri duble, titlu/descriere/h1.
  *   node audit-site.cjs [partea] [din]     Cere Chromium; nu intră în `test:full`. */
 const {FILES,chromium,http,fs}=require("./audit-buttons.cjs"),path=require("path");const [,,sh=0,ns=1]=process.argv;

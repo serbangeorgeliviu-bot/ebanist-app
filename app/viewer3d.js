@@ -2495,7 +2495,7 @@ function applyState() {
   const st = R.st, sel = st.sel != null ? String(st.sel) : null;
   const hwMode = st.mode === "hw";
   for (const P of R.pieces.values()) {
-    const isSel = sel === P.pk, isMod = !sel && !!st.mod && !!P.boxes[0] && P.boxes[0].rmMod === st.mod;   /* D-331: corpul atins în camera întreagă: numai contur, restul camerei rămâne vizibil */
+    const isSel = sel === P.pk, isMod = !sel && !!st.mod && !!P.boxes[0] && P.boxes[0].rmMod === st.mod;   /* D-332: corpul atins în camera întreagă: numai contur, restul camerei rămâne vizibil */
     const show = !(st.iso && sel && !isSel);
     P.g.visible = show;
     const ghost = (hwMode && !isSel) || (sel && !isSel && !st.iso);
@@ -3353,7 +3353,7 @@ const GL3D = {
   decorInfo() { return R && R.decorG ? { n: R.decorG.children.filter(c => c.userData.decorId).length, sel: R.decorG.children.filter(c => c.userData.selBox).length } : { n: 0, sel: 0 }; },
   model() { return R ? R.model : null; },
   /* ieșirea din camera 3D: fără podea, cu umbra de contact la loc */
-  /* D-331: corpul căruia îi aparține piesa atinsă în camera întreagă */
+  /* D-332: corpul căruia îi aparține piesa atinsă în camera întreagă */
   modOf(pk) { const P = R && R.pieces.get(String(pk)), b = P && P.boxes[0]; return (b && b.rmMod) || null; },
   leaveRoom() { if (!R) return; setDecor(null); setLook(null); setRoom(null); R.st.mod = null; if (R.ceil) { R.scene.remove(R.ceil); R.ceil.material.dispose(); R.ceil = null; } R.contact.visible = true; R.need = true; kick(); },
   /* per le prove: podeaua și pereții camerei */

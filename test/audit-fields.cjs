@@ -1,4 +1,4 @@
-/* Ebanist — auditul câmpurilor (D-330): fiecare tip de corp, fiecare câmp din Constructor × valori greșite (gol, 0, negativ, zecimale, prea mare), fiecare opțiune din liste.
+/* Ebanist — auditul câmpurilor (D-331): fiecare tip de corp, fiecare câmp din Constructor × valori greșite (gol, 0, negativ, zecimale, prea mare), fiecare opțiune din liste.
  * Cade (cod 1) la: eroare în pagină, NaN/undefined în formular, piese, 3D sau text, piesă ori cutie negativă, pagină înghețată.
  * Un refuz spus omului (mesaj de eroare al corpului, control roșu) nu e greșeală.
  *   node audit-fields.cjs                 tot, pe părți (JOBS = câte browsere odată, implicit 2)

@@ -1244,7 +1244,7 @@ function validateInvariants(corpo, pieces, geometry, opts) {
     /* le ante escono arrotondate al mm: su una larghezza che non si divide
        esatta la somma non torna MAI al millesimo. Mezzo millimetro per anta
        e l'arrotondamento, non un errore. */
-    /* D-330: pe un perete oblic L e măsurat la spate; fronturile închid lățimea din FAȚĂ (aceeași formulă ca `frontW` din generator) */
+    /* D-331: pe un perete oblic L e măsurat la spate; fronturile închid lățimea din FAȚĂ (aceeași formulă ca `frontW` din generator) */
     var Wf = W - (+c.P || 0) * (wallCot(c.angL) + wallCot(c.angR));
     rule("I4", "Σ L_fronturi + Σ jocuri == L_nom",
       Math.abs(tot - Wf) <= (nA + colS.n) * 0.5 + 0.05,

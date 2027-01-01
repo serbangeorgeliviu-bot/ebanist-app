@@ -121,7 +121,7 @@ describe("recepția", () => {
     assert.strictEqual(r.site.receipt, null);
     assert.strictEqual(S.sign(null, U, "Mario", "", 1).why, "sig");
   });
-  test("D-330: procesul-verbal semnat nu se mai schimbă: corpurile, verificările și rezervele rămân cele din clipa semnării", () => {
+  test("D-331: procesul-verbal semnat nu se mai schimbă: corpurile, verificările și rezervele rămân cele din clipa semnării", () => {
     let s = S.sign({ mounted: { A: 1 }, check: { 1: true }, defects: [{ id: 1, text: "x", at: 2 }] }, U, "Mario", "d", 5).site;
     s = S.addDefect(S.toggleCheck(S.toggleMounted(s, "B", 9), 2), "nou", "2", 9);
     s = S.norm(JSON.parse(JSON.stringify(s)));

@@ -1,4 +1,4 @@
-/* D-332: numele din proiectele demo urmează limba aplicației: dus-întors prin toate limbile = copia încărcată direct în limba aceea */
+/* D-333: numele din proiectele demo urmează limba aplicației: dus-întors prin toate limbile = copia încărcată direct în limba aceea */
 "use strict";
 const test = require("node:test"), assert = require("node:assert"), fs = require("fs"), path = require("path");
 const vm = require("vm"), ctx = vm.createContext({}); ctx.window = ctx;

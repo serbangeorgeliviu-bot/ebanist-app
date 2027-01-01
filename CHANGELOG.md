@@ -3,11 +3,11 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
-## 5.233.0 — 1 ianuarie 2027
+## 5.234.0 — 1 ianuarie 2027
 
-**Numele din proiectele demo urmează limba aplicației (D-332).** Proiectul, dosarele, corpurile și exemplul de pornire se traduc la schimbarea limbii și la pornire, și pentru demo-urile deja încărcate. Numele scrise de om rămân. Termenul intern „verificat:false” nu mai apare în texte. Un demo cu ofertă, recepție sau comandă Atelier nu se atinge.
+**Numele din proiectele demo urmează limba aplicației (D-333).** Proiectul, dosarele, corpurile și exemplul de pornire se traduc la schimbarea limbii și la pornire, și pentru demo-urile deja încărcate. Numele scrise de om rămân. Termenul intern „verificat:false” nu mai apare în texte. Un demo cu ofertă, recepție sau comandă Atelier nu se atinge.
 
-**Deschizi, modifici și arăți un proiect dintr-o atingere (D-331).**
+**Deschizi, modifici și arăți un proiect dintr-o atingere (D-332).**
 
 - Proiectul la care lucrezi stă primul pe ecran; uneltele sunt imediat sub el. Fiecare card are «Deschide în 3D» și «Arată clientului». Atingerea cardului deschide mobila; înainte deschidea lista de piese.
 - În camera întreagă atingi un corp și apare «Modifică corpul», cu numele și gabaritul lui. Înainte se alegea o singură scândură, iar restul camerei devenea transparent, ca și cum proiectul ar fi dispărut.
@@ -15,7 +15,7 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 - De la șase proiecte în sus le cauți după nume sau client. Miniatura arată corpul cel mai mare, nu o nișă goală.
 - Pe laptop, vederea 3D e mai înaltă: lista de piese nu se mai deschide singură peste ea.
 
-**Cotele și calculele, verificate câmp cu câmp (D-330).**
+**Cotele și calculele, verificate câmp cu câmp (D-331).**
 
 - **Grosimea lamei de 3,2 mm se salva ca 3.** Planul de tăiere ieșea cu 0,2 mm mai puțin la fiecare tăietură. Uită-te o dată în Setări, la lamă, și scrie din nou valoarea ta. Lama 0 devenea 4, iar ora de manoperă 0 devenea 35.
 - Cotele cu zecimale se păstrează: un soclu de 99,5 mm rămânea 99.

@@ -225,7 +225,7 @@
     }
     walk(p); return map;
   }
-  /* D-332: numele proiectelor demo și ale dosarelor, ca schimbarea limbii să le poată traduce fără rețea. Aceleași ca în app/demo/*.json (verificat în showcase.test.js). */
+  /* D-333: numele proiectelor demo și ale dosarelor, ca schimbarea limbii să le poată traduce fără rețea. Aceleași ca în app/demo/*.json (verificat în showcase.test.js). */
   var PN = {
     living: ["Living — peretele TV", "Soggiorno — parete TV", "Living room — TV wall", "Salon — mur TV", "Wohnzimmer — TV-Wand", "Salon — ściana TV", "Salón — pared TV"],
     kitchen: ["Bucătărie — insulă și coloane", "Cucina — isola e colonne", "Kitchen — island and tall units", "Cuisine — îlot et colonnes", "Küche — Insel und Hochschränke", "Kuchnia — wyspa i zabudowa", "Cocina — isla y columnas"],
@@ -270,7 +270,7 @@
       r = split(n, function (x) { return !!T[x]; }); return r ? n : null;
     };
   }
-  /* D-332: copia demo (`showcase`) trece în limba cerută: proiect, colecție, dosar, corpuri. Ce a redenumit omul rămâne. Un proiect cu ofertă, recepție sau comandă nu se atinge:
+  /* D-333: copia demo (`showcase`) trece în limba cerută: proiect, colecție, dosar, corpuri. Ce a redenumit omul rămâne. Un proiect cu ofertă, recepție sau comandă nu se atinge:
    * numele corpurilor sunt chei și în ce s-a semnat sau tipărit. → harta { corp vechi: corp nou } sau null dacă nu s-a schimbat nimic */
   function relang(p, lang) {
     if (!p || !p.showcase || LANGS.indexOf(lang) < 0) return null;

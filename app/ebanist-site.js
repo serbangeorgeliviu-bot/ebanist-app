@@ -111,12 +111,12 @@
     if (!c.ok) return { ok: false, why: c.why, site: norm(site) };
     var s = norm(site), pr = progress(s, list);
     s.receipt = { name: String(name).trim(), sig: sig, at: now || Date.now(), mounted: pr.done, total: pr.total, partial: pr.done < pr.total,
-      /* D-330: ce a semnat clientul nu se mai schimbă: corpurile, verificările și rezervele din clipa semnării */
+      /* D-331: ce a semnat clientul nu se mai schimbă: corpurile, verificările și rezervele din clipa semnării */
       snap: { units: list.filter(function (u) { return s.mounted[u.id]; }).map(function (u) { return String(u.name); }), check: Object.assign({}, s.check), defects: s.defects.map(function (d) { return d.text; }) } };
     return { ok: true, why: "", site: s };
   }
 
-  /* ce scrie procesul-verbal: starea din clipa semnării; la un proiect semnat înainte de D-330, ce s-a montat și notat până la data semnării */
+  /* ce scrie procesul-verbal: starea din clipa semnării; la un proiect semnat înainte de D-331, ce s-a montat și notat până la data semnării */
   function signed(site, list) {
     var s = norm(site), r = s.receipt; if (!r) return null;
     if (r.snap) return r.snap;
