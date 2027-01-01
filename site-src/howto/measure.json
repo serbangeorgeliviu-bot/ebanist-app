@@ -201,7 +201,7 @@
      "steps": [
       "Deschide **Releveu** și mergi la **Obstacole**.",
       "Apasă **Adaugă obstacol**.",
-      "Alege la **Tip** ce este. Pentru o ușă sau o fereastră alege **Gol**.",
+      "Alege la **Tip** ce este. Dacă nu e în listă, alege **Altele** și scrie la **Ce este** despre ce e vorba.",
       "Alege peretele la **Pe perete** și scrie distanța de la colț și de la podea.",
       "Scrie lățimea și înălțimea, apoi verifică semnul de pe plan."
      ],
@@ -213,7 +213,7 @@
      "steps": [
       "Open **Survey** and go to **Obstacles**.",
       "Tap **Add obstacle**.",
-      "Under **Type**, choose what it is. For a door or a window choose **Opening**.",
+      "Under **Type**, choose what it is. If it is not in the list, choose **Other** and write it under **What it is**.",
       "Choose the wall under **On wall** and enter the distance from the corner and from the floor.",
       "Enter the width and height, then check the mark on the plan."
      ],
@@ -225,7 +225,7 @@
      "steps": [
       "Apri **Rilievo** e vai a **Ostacoli**.",
       "Tocca **Aggiungi ostacolo**.",
-      "In **Tipo** scegli che cos'è. Per una porta o una finestra scegli **Vano**.",
+      "In **Tipo** scegli che cos'è. Se non è nell'elenco, scegli **Altro** e scrivilo in **Che cos'è**.",
       "Scegli la parete in **Su parete** e scrivi la distanza dall'angolo e da terra.",
       "Scrivi larghezza e altezza, poi controlla il segno in pianta."
      ],
@@ -237,7 +237,7 @@
      "steps": [
       "Ouvrez **Relevé** et allez à **Obstacles**.",
       "Touchez **Ajouter un obstacle**.",
-      "Dans **Type**, choisissez ce que c'est. Pour une porte ou une fenêtre, choisissez **Ouverture**.",
+      "Dans **Type**, choisissez ce que c'est. S'il n'est pas dans la liste, choisissez **Autre** et écrivez-le dans **Ce que c’est**.",
       "Choisissez le mur dans **Sur le mur** et saisissez la distance depuis l'angle et depuis le sol.",
       "Saisissez la largeur et la hauteur, puis vérifiez le repère sur le plan."
      ],
@@ -249,7 +249,7 @@
      "steps": [
       "Öffnen Sie **Aufmaß** und gehen Sie zu **Hindernisse**.",
       "Tippen Sie auf **Hindernis hinzufügen**.",
-      "Wählen Sie unter **Typ**, was es ist. Für eine Tür oder ein Fenster wählen Sie **Öffnung**.",
+      "Wählen Sie unter **Typ**, was es ist. Steht es nicht in der Liste, wählen Sie **Sonstiges** und schreiben Sie es unter **Was es ist**.",
       "Wählen Sie die Wand unter **An Wand** und tragen Sie den Abstand von der Ecke und vom Boden ein.",
       "Tragen Sie Breite und Höhe ein und prüfen Sie das Zeichen im Plan."
      ],
@@ -261,7 +261,7 @@
      "steps": [
       "Otwórz **Pomiar** i przejdź do części **Przeszkody**.",
       "Dotknij **Dodaj przeszkodę**.",
-      "W polu **Typ** wybierz, co to jest. Dla drzwi lub okna wybierz **Otwór**.",
+      "W polu **Typ** wybierz, co to jest. Jeśli nie ma tego na liście, wybierz **Inne** i wpisz to w polu **Co to jest**.",
       "Wybierz ścianę w polu **Na ścianie** i wpisz odległość od narożnika i od podłogi.",
       "Wpisz szerokość i wysokość, a potem sprawdź znak na planie."
      ],
@@ -273,7 +273,7 @@
      "steps": [
       "Abre **Medición** y ve a **Obstáculos**.",
       "Toca **Añadir obstáculo**.",
-      "En **Tipo**, elige qué es. Para una puerta o una ventana elige **Hueco**.",
+      "En **Tipo**, elige qué es. Si no está en la lista, elige **Otro** y escríbelo en **Qué es**.",
       "Elige la pared en **En la pared** y escribe la distancia desde la esquina y desde el suelo.",
       "Escribe el ancho y el alto, y comprueba la marca en el plano."
      ],
@@ -481,7 +481,7 @@
       "Apasă **Deschide ușile și sertarele** ca să vezi interiorul și cât loc ocupă deschise.",
       "Apasă numele unui corp ca să-l vezi separat. **Tot** le arată iar pe toate."
      ],
-     "tip": "Fără niciun corp așezat pe un perete, nu ai ce vedea în 3D. **Decor** și **Render** schimbă numai imaginea, nu și piesele."
+     "tip": "Camera se vede în 3D și fără mobilă, cu ușile, ferestrele și obstacolele care au perete și cote. **Decor** și **Render** schimbă numai imaginea, nu și piesele."
     },
     "en": {
      "title": "See the whole room in 3D",
@@ -493,7 +493,7 @@
       "Tap **Open doors and drawers** to see the inside and how much space they take when open.",
       "Tap the name of a unit to see it on its own. **All** shows them all again."
      ],
-     "tip": "With no unit placed on a wall there is nothing to see in 3D. **Decor** and **Render** change only the picture, not the parts."
+     "tip": "The room shows in 3D even without furniture, with the doors, windows and obstacles that have a wall and sizes. **Decor** and **Render** change only the picture, not the parts."
     },
     "it": {
      "title": "Guarda tutta la stanza in 3D",
@@ -505,7 +505,7 @@
       "Tocca **Apri ante e cassetti** per vedere l'interno e quanto spazio occupano da aperti.",
       "Tocca il nome di un corpo per vederlo da solo. **Tutto** li mostra di nuovo tutti."
      ],
-     "tip": "Se nessun corpo è posizionato su una parete, in 3D non c'è niente da vedere. **Decor** e **Render** cambiano solo l'immagine, non i pezzi."
+     "tip": "La stanza si vede in 3D anche senza mobili, con porte, finestre e ostacoli che hanno parete e misure. **Decor** e **Render** cambiano solo l'immagine, non i pezzi."
     },
     "fr": {
      "title": "Voir toute la pièce en 3D",
@@ -517,7 +517,7 @@
       "Touchez **Ouvrir portes et tiroirs** pour voir l'intérieur et la place prise une fois ouverts.",
       "Touchez le nom d'un caisson pour le voir seul. **Tout** les montre de nouveau tous."
      ],
-     "tip": "Si aucun caisson n'est placé contre un mur, il n'y a rien à voir en 3D. **Décor** et **Render** ne changent que l'image, pas les pièces."
+     "tip": "La pièce se voit en 3D même sans meubles, avec les portes, fenêtres et obstacles qui ont un mur et des cotes. **Décor** et **Render** ne changent que l'image, pas les pièces."
     },
     "de": {
      "title": "Den ganzen Raum in 3D ansehen",
@@ -529,7 +529,7 @@
       "Tippen Sie auf **Türen und Schubladen öffnen**, um das Innere zu sehen und wie viel Platz sie geöffnet brauchen.",
       "Tippen Sie auf den Namen eines Möbels, um es einzeln zu sehen. **Alles** zeigt wieder alle."
      ],
-     "tip": "Steht kein Möbel an einer Wand, gibt es in 3D nichts zu sehen. **Deko** und **Render** ändern nur das Bild, nicht die Teile."
+     "tip": "Der Raum ist auch ohne Möbel in 3D zu sehen, mit den Türen, Fenstern und Hindernissen, die Wand und Maße haben. **Deko** und **Render** ändern nur das Bild, nicht die Teile."
     },
     "pl": {
      "title": "Zobacz całe pomieszczenie w 3D",
@@ -541,7 +541,7 @@
       "Dotknij **Otwórz drzwi i szuflady**, żeby zobaczyć wnętrze i ile miejsca zajmują po otwarciu.",
       "Dotknij nazwy mebla, żeby zobaczyć go osobno. **Całość** pokazuje znowu wszystkie."
      ],
-     "tip": "Jeśli żaden mebel nie stoi przy ścianie, w 3D nie ma czego oglądać. **Dekoracje** i **Render** zmieniają tylko obraz, nie formatki."
+     "tip": "Pomieszczenie widać w 3D także bez mebli, z drzwiami, oknami i przeszkodami, które mają ścianę i wymiary. **Dekoracje** i **Render** zmieniają tylko obraz, nie formatki."
     },
     "es": {
      "title": "Mira toda la habitación en 3D",
@@ -553,7 +553,7 @@
       "Toca **Abrir puertas y cajones** para ver el interior y cuánto sitio ocupan abiertos.",
       "Toca el nombre de un mueble para verlo solo. **Todo** los muestra todos otra vez."
      ],
-     "tip": "Si no hay ningún mueble colocado en una pared, no hay nada que ver en 3D. **Decoración** y **Render** solo cambian la imagen, no las piezas."
+     "tip": "La habitación se ve en 3D también sin muebles, con las puertas, ventanas y obstáculos que tienen pared y medidas. **Decoración** y **Render** solo cambian la imagen, no las piezas."
     }
    }
   },
