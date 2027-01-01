@@ -77,7 +77,7 @@ const PAGE_LIB = `
 const COST = PAGE_LIB + `
   const V={std:{},P900:{P:900},trav:{top:"traverse"},ped:{support:"piedini",plinth:100},gola:{handles:"gola"},push:{handles:"push"},vetro:{front:"vetro"},shaker:{front:"shaker"},led:{led:"top"},aw:{antiWarp:"all"},
     domino:{hwSel:{conn:"fes_domino"}},confirmat:{hwSel:{conn:"gen_confirmat"}},wide:{L:2400,doors:4,drawers:2,tram:2}};
-  Object.assign(state.settings,{waste:13,labor:17,margin:21,iva:20,priceMl:1.7,hourly:41,kerf:4});
+  Object.assign(state.settings,{waste:13,labor:17,margin:21,iva:20,priceMl:1.7,hourly:41,kerf:3.2});
   let nB=0,nP=0,known={};
   const perim=(a,b)=>{ const h=((a-b)/(a+b))**2; return Math.PI*(a+b)*(1+3*h/(10+Math.sqrt(4-3*h))); };
   const edge=x=>{ const b=String(x.bordo||"").toUpperCase(); if(!b) return 0; if(x.shape==="contur") return /CONT/.test(b)?x.perim||0:0;

@@ -4,17 +4,43 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="description" content="Ebanist — page not found">
 <title>404 — Ebanist</title>
 <style>
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:0 auto;padding:48px 18px;color:#222;line-height:1.55;background:#fafaf8}
-  h1{font-size:1.5rem;color:#0E3B2A}
-  p{margin:.6em 0}
-  a{color:#0E3B2A}
+  @font-face{font-family:Fraunces;src:url(/fonts/site-fraunces-400.woff2) format("woff2");font-display:swap}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px 20px;background:#eaeee4;color:#1d221b;font:17px/1.55 "Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{width:100%;max-width:560px}
+  small{display:block;color:#6b5410;letter-spacing:.14em;font:600 13px/1 ui-monospace,Menlo,monospace}
+  h1{font:400 clamp(34px,8vw,52px)/1.08 Fraunces,Georgia,serif;margin:18px 0 12px;letter-spacing:-.02em}
+  p{margin:0 0 26px;color:#4f584b}
+  .b{display:flex;flex-wrap:wrap;gap:10px}
+  .b a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;text-decoration:none;font-weight:600;color:#0E3B2A;background:#fff;border:1px solid rgba(14,59,42,.22)}
+  .b a:first-child{background:#0E3B2A;color:#fff}
+  a:focus-visible{outline:3px solid #b8912a;outline-offset:2px}
 </style>
 </head>
 <body>
-<h1>404</h1>
-<p>Pagina nu există · Pagina non trovata · Page introuvable · Page not found</p>
-<p><a href="/">ebanist.com</a> · <a href="/app/">Ebanist app</a> · <a href="/ro/">RO</a> · <a href="/it/">IT</a> · <a href="/fr/">FR</a></p>
+<main>
+<small>404 · EBANIST</small>
+<h1 id="h">This page does not exist.</h1>
+<p id="p">The address may have changed. Your projects in the app are not affected.</p>
+<div class="b"><a id="a" href="/">Go to the home page</a><a id="o" href="/app/">Open Ebanist</a><a id="w" href="/howto/">How to</a></div>
+</main>
+<script>
+(function(){
+  var T={ro:["Pagina aceasta nu există.","Poate că adresa s-a schimbat. Proiectele tale din aplicație nu sunt atinse.","Prima pagină","Deschide Ebanist","Cum se face"],
+    it:["Questa pagina non esiste.","Forse l’indirizzo è cambiato. I tuoi progetti nell’app restano intatti.","Pagina iniziale","Apri Ebanist","Come si fa"],
+    fr:["Cette page n’existe pas.","L’adresse a peut-être changé. Vos projets dans l’application ne sont pas touchés.","Page d’accueil","Ouvrir Ebanist","Comment faire"],
+    de:["Diese Seite gibt es nicht.","Vielleicht hat sich die Adresse geändert. Ihre Projekte in der App sind nicht betroffen.","Zur Startseite","Ebanist öffnen","So geht’s"],
+    es:["Esta página no existe.","Puede que la dirección haya cambiado. Tus proyectos en la aplicación no se ven afectados.","Página de inicio","Abrir Ebanist","Cómo se hace"],
+    pl:["Ta strona nie istnieje.","Adres mógł się zmienić. Twoje projekty w aplikacji są nienaruszone.","Strona główna","Otwórz Ebanist","Jak to zrobić"]};
+  var m=/^\/(ro|it|fr|de|es|pl)(\/|$)/.exec(location.pathname), l=m?m[1]:(location.pathname==="/404.html"||!/^\/(blog|features|howto|help|projects)/.test(location.pathname)?(navigator.language||"en").slice(0,2).toLowerCase():"en"), t=T[l];
+  if(!t) return;
+  document.documentElement.lang=l;
+  [["h",0],["p",1],["a",2],["o",3],["w",4]].forEach(function(x){ document.getElementById(x[0]).textContent=t[x[1]]; });
+  document.getElementById("a").href="/"+l+"/"; document.getElementById("w").href="/"+l+"/howto/";
+})();
+</script>
 </body>
 </html>

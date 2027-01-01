@@ -9403,6 +9403,75 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await c.close();
   }
 
+  /* D-330: câmpurile păstrează cota scrisă, limitele se spun, corpul cu perete oblic nu iese greșit, procesul-verbal semnat nu se schimbă */
+  {
+    const c = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, serviceWorkers: "block" }), p = await c.newPage(), errs = [];
+    p.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await p.goto(URL + "?lang=ro"); await p.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    await p.evaluate(() => { closeSheets(); try { sxSet("full"); } catch (e) {} window.__fire = (id, v) => { const e = $(id); e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); };
+      window.__C = (k, o) => ({ ...JSON.parse(JSON.stringify(PRESETS[k])), ...(o || {}), name: "A" });
+      window.__P = cfg => { const q = { id: uid(), name: "D330", date: dayISO(), pieces: [], configs: {}, geomVersion: GEOM_VERSION }; state.projects.unshift(q); state.activeId = q.id; generateInto(q, cfg); return q; }; });
+    const st = await p.evaluate(async () => { const o = [], S = state.settings, s0 = JSON.stringify(S);
+      for (const [k, h] of [["3.2", "0"], ["0", "35.5"], ["", ""]]) { $("btnSettings").click(); $("sKerf").value = k; $("sHourly").value = h; $("btnSettingsSave").click(); o.push(S.kerf + "/" + S.hourly); }
+      state.settings = JSON.parse(s0); return o.join(" "); });
+    ok("D-330: lama de 3,2 mm rămâne 3,2, iar 0 rămâne 0 (lama și ora de manoperă)", st === "3.2/0 0/35.5 4/35", st);
+    const f = await p.evaluate(() => { setView("build"); const o = {}; const L = (k, x) => { buildLoad(__C(k, x), "__body"); drawPreview(); };
+      L("armadio"); __fire("bPlinth", "99.5"); o.pl = cfgFromForm().plinth; buildLoad(cfgFromForm(), "__body"); o.pl2 = cfgFromForm().plinth;
+      const R = (id, v, k) => { L("armadio"); $("toast").textContent = ""; __fire(id, v); return [$(id).value, cfgFromForm()[k], $("toast").textContent !== ""].join(); };
+      o.r = [R("bL", "80", "L"), R("bShelves", "15", "shelves"), R("bShelves", "2.7", "shelves"), R("bH", "", "H"), R("bP", "600", "P"), R("bPlinth", "0", "plinth")].join(" ");
+      o.big = ["lambriu", "boiserie", "tavolo", "armadio"].map(k => { L(k); const a = performance.now(); __fire("bL", "1000000000"); return [$("bL").value, performance.now() - a < 4000].join(); }).join(" ");
+      L("contur"); __fire("bTipo", "standard"); o.P = cfgFromForm().P; return o; });
+    ok("D-330: o cotă cu zecimale din formular nu se taie, nici la redeschidere", f.pl === 99.5 && f.pl2 === 99.5, JSON.stringify(f));
+    ok("D-330: o valoare în afara limitelor se corectează în câmp, cu mesaj; una bună nu se atinge", f.r === "100,100,true 10,10,true 2,2,true 720,720,true 600,600,false 0,0,false", f.r);
+    ok("D-330: o cotă cu prea multe cifre nu blochează aplicația", f.big === Array(4).fill("20000,true").join(" "), f.big);
+    ok("D-330: de la piesa cu contur la corp, adâncimea nu rămâne grosimea plăcii", f.P >= 100, String(f.P));
+    const sk = await p.evaluate(() => { const g = (k, o) => { const q = __P(__C(k, o)), e = assertExportable(q), r = fixRowsOf("A"); return [e.ok, e.blocking.map(z => z.id).join("+"), r.rows.every(w => fixSolve("A", q.configs.A, w, r.rows.map(z => z.id)).some(z => z.id === "skewSquare"))].join(); };
+      return [g("cassettiera"), g("cassettiera", { angL: 45 }), g("cassettiera", { angL: 80 }), g("cassettiera", { angR: 89.9 }), g("armadio", { angL: 80 }), g("armadio", { angL: 80, tram: 0, doors: 2, drawers: 0 }), g("armadio", { angR: 100, tram: 0, doors: 2, drawers: 0 }), g("libreria", { angR: 75 })]; });
+    ok("D-330: perete oblic: față prea strâmtă, sertar lângă perete, fronturi pe lângă despărțitor = control roșu cu soluție; ușile singure trec",
+      sk.join(" ") === "true,,true false,SKEW-W,true false,SKEW-D,true true,,true false,SKEW-F,true true,,true true,,true true,,true", sk.join(" "));
+    const bo = await p.evaluate(() => { const q = __P(__C("boiserie", { L: 1653, H: 1393 })), m = atSnapParts(q).all, seen = new Set(), o = []; let twice = 0;
+      for (const x of q.pieces.filter(x => /cornice/.test(x.elemento))) for (const z of m.get(x) || []) { if (seen.has(z.pk)) twice++; seen.add(z.pk); o.push(Math.abs(Math.min(z.length, z.width) - x.larg)); }
+      return [new Set(q.pieces.filter(x => x.elemento === "Traversa cornice").map(x => x.larg)).size > 1, o.length, twice, Math.max(...o) < .5].join(); });
+    ok("D-330: traversele de 60 și 61 mm ale ramei au fiecare piesa și eticheta ei", /^true,\d\d?,0,true$/.test(bo), bo);
+    const sm = await p.evaluate(() => { const q = __P(__C("armadio")); generateInto(q, { ...__C("basecass"), name: "B" }); persist(); render(); setView("projects"); $("btnSiteMode").click(); document.querySelector('[data-sm="mount"]').click(); document.querySelector('[data-mount="A"]').click();
+      document.querySelector('#siteMode [data-sm="home"]').click(); document.querySelector('[data-sm="receipt"]').click(); $("smName").value = "Ana"; $("smPad").scrollIntoView({ block: "center" }); const r = $("smPad").getBoundingClientRect(); return [r.left, r.top]; });
+    await p.mouse.move(sm[0] + 20, sm[1] + 20); await p.mouse.down(); await p.mouse.move(sm[0] + 90, sm[1] + 60, { steps: 4 }); await p.mouse.up();
+    const pv = await p.evaluate(async () => { window.print = () => {}; const C = s => document.querySelector(s).click(); C('[data-check="1"]'); const ink = (() => { const g = $("smPad"), d = g.getContext("2d").getImageData(0, 0, g.width, g.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n > 50; })();
+      C('[data-sm="sign"]'); const sig = !!(proj().site || {}).receipt; C('#siteMode [data-sm="home"]'); C('[data-sm="mount"]'); C('[data-mount="B"]'); C('#siteMode [data-sm="home"]'); C('[data-sm="receipt"]'); C('[data-check="2"]');
+      LIC = { kind: "stripe", key: "comp_TESTTESTTESTTESTTESTTEST", status: "active", activated: true, checkedAt: Date.now() }; C('[data-sm="print"]'); const t = $("printArea").innerText; return [ink, sig, /\(1\/2\)\s*A(?!,)/.test(t), (t.match(/☑/g) || []).length].join(); });
+    ok("D-330: o bifă nu șterge semnătura desenată; procesul-verbal arată ce a semnat clientul, nu ce s-a schimbat după", pv === "true,true,true,1", pv);
+    ok("D-330: fără erori în pagină", !errs.length, errs.join("|")); await c.close();
+  }
+
+  /* D-331: un proiect se deschide, se modifică și se arată dintr-o atingere */
+  {
+    const c = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, serviceWorkers: "block" }), p = await c.newPage(), errs = [];
+    p.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await p.goto(URL + "?lang=ro"); await p.waitForFunction(() => window.MAT_LOADED === true && window.GL3D && state.seenIntro, null, { timeout: 20000 });
+    const a = await p.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), o = {}; closeSheets(); for (const d of ["bedroom", "living"]) { await demoLoad(d); closeSheets(); }
+      const gol = { id: uid(), name: "Fără corpuri", date: dayISO(), pieces: [], configs: {} }; state.projects.push(gol); setView("projects"); render(); await w(100);
+      const H = document.querySelector("#projectList > .pj-hero"), K = [...document.querySelectorAll("#projectList > .pj-wrap")], M = $("pjMore"), G = K.find(x => /Fără corpuri/.test(x.dataset.q));
+      o.ord = [H.nextElementSibling === M, M.contains($("btnSiteMode")), M.contains($("tlTiles")), $("btnImport").offsetHeight > 0].join();
+      const ic = [...H.querySelectorAll(".pj-go .btn")]; o.go = [ic.length, ic.every(b => b.offsetHeight >= 44 && b.scrollWidth <= b.clientWidth + 1), !!G.querySelector(".pj-go"), !!$("pjFind")].join();
+      K[1].querySelector(".pj-name").click(); await w(400); o.tap = [currentView, proj().id === state.activeId, GL3D.roomInfo().room].join(); o.pid = state.activeId;
+      return o; });
+    ok("D-331: proiectul activ stă primul, uneltele imediat sub el; «Deschide în 3D» și «Arată clientului» pe card; fără corpuri nu apar", a.ord === "true,true,true,true" && a.go === "2,true,false,false", JSON.stringify(a));
+    ok("D-331: atingerea cardului deschide mobila în 3D, nu lista de piese", a.tap === "build,true,true", a.tap);
+    const box = await p.evaluate(() => { const r = $("gl3d").getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }); let hit = null;
+    for (const [x, y] of [[.5, .55], [.35, .45], [.6, .5], [.45, .6]]) { await p.touchscreen.tap(box[0] + box[2] * x, box[1] + box[3] * y); await p.waitForTimeout(150); hit = await p.evaluate(() => GL3D.state.mod); if (hit) break; }
+    const ed = await p.evaluate(async () => { const o = { sel: GL3D.state.sel, mod: GL3D.state.mod, txt: $("vSel").innerText, h: $("vSel").offsetHeight }, b = document.querySelector("#vSel [data-modedit]"); if (!b) return o; b.click(); await new Promise(r => setTimeout(r, 300));
+      return { ...o, name: $("bName").value, body: GL3D.model().cfg.name, off: !GL3D.state.mod, hid: $("vSel").hidden }; });
+    ok("D-331: o atingere în camera întreagă alege corpul, camera rămâne vizibilă, iar «Modifică» îl deschide în formular", hit && ed.sel == null && ed.mod === hit && ed.name === hit && ed.body === hit && ed.off && ed.hid && ed.h < 90, JSON.stringify(ed));
+    const cl = await p.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), o = {}; setView("projects"); const K = [...document.querySelectorAll("#projectList > .pj-wrap")].find(x => x.querySelector("[data-client]") && !x.classList.contains("pj-hero")); K.querySelector("[data-client]").click(); await w(500);
+      o.room = [!$("clientMode").hidden, CM.scene, GL3D.roomInfo().room, document.querySelectorAll("#cmPanel .cm-mod.on").length, /corpuri|module/i.test($("cmHero").innerText)].join(); document.querySelector("#cmPanel [data-mod]").click(); await w(200); o.one = [CM.scene, document.querySelectorAll("#cmPanel .cm-mod.on").length].join(); clientClose(); return o; });
+    ok("D-331: clientul vede întâi toată camera; un corp atins se vede singur", cl.room === "true,room,true,0,true" && cl.one === "body,1", JSON.stringify(cl));
+    const fd = await p.evaluate(() => { for (let i = 0; i < 6; i++) state.projects.push({ id: uid(), name: "Casa " + i, client: i === 3 ? "Țîrlea" : "", date: dayISO(), pieces: [], configs: {} }); setView("projects"); render(); const V = () => [...document.querySelectorAll("#projectList .pj-wrap:not(.pj-hero)")].filter(x => x.offsetHeight > 0).length, T = v => { const f = $("pjFind"); f.value = v; f.dispatchEvent(new Event("input")); return V(); };
+      const all = V(), r = [T("tirlea"), T("zzz"), !$("pjNone").hidden, T("") === all]; return r.join(); });
+    ok("D-331: de la șase proiecte în sus se caută după nume sau client, și fără diacritice", fd === "1,0,true,true", fd);
+    ok("D-331: un proiect fără corpuri nu arată un cadru 3D gol", await p.evaluate(() => { const a = state.activeId; state.activeId = state.projects.find(q => q.name === "Fără corpuri").id; render(); const r = !document.querySelector(".pj-hero .pj-photo") && !!document.querySelector(".pj-hero [data-next]"); state.activeId = a; render(); return r && !!document.querySelector(".pj-hero .pj-photo"); }));
+    ok("D-331: fără erori în pagină", !errs.length, errs.join("|")); await c.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

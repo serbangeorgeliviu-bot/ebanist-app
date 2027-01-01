@@ -3,6 +3,29 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.233.0 — 1 ianuarie 2027
+
+**Deschizi, modifici și arăți un proiect dintr-o atingere (D-331).**
+
+- Proiectul la care lucrezi stă primul pe ecran; uneltele sunt imediat sub el. Fiecare card are «Deschide în 3D» și «Arată clientului». Atingerea cardului deschide mobila; înainte deschidea lista de piese.
+- În camera întreagă atingi un corp și apare «Modifică corpul», cu numele și gabaritul lui. Înainte se alegea o singură scândură, iar restul camerei devenea transparent, ca și cum proiectul ar fi dispărut.
+- Clientul vede întâi toată camera, nu un singur corp.
+- De la șase proiecte în sus le cauți după nume sau client. Miniatura arată corpul cel mai mare, nu o nișă goală.
+- Pe laptop, vederea 3D e mai înaltă: lista de piese nu se mai deschide singură peste ea.
+
+**Cotele și calculele, verificate câmp cu câmp (D-330).**
+
+- **Grosimea lamei de 3,2 mm se salva ca 3.** Planul de tăiere ieșea cu 0,2 mm mai puțin la fiecare tăietură. Uită-te o dată în Setări, la lamă, și scrie din nou valoarea ta. Lama 0 devenea 4, iar ora de manoperă 0 devenea 35.
+- Cotele cu zecimale se păstrează: un soclu de 99,5 mm rămânea 99.
+- O valoare în afara limitelor se corectează în câmp, cu mesaj. Înainte câmpul arăta una și corpul folosea alta.
+- O cotă cu prea multe cifre (o greșeală de tastare) îngheța aplicația la masă, boiserie și lambriu.
+- De la o piesă cu contur la un dulap, adâncimea rămânea grosimea plăcii.
+- **Corpul lângă un perete oblic.** Cu sertare sau despărțitoare ieșeau piese greșite; acum e control roșu, cu soluții. Cu uși simple era blocat degeaba; acum trece.
+- Traversele de 60 și 61 mm ale unei boiserii își primesc fiecare eticheta ei.
+- **Procesul-verbal semnat nu se mai schimbă** când bifezi montaj sau verificări după semnare. O bifă pusă după ce clientul a semnat în casetă nu mai șterge semnătura.
+
+**Site.** Pagina «nu există» e în 7 limbi, cu drumul înapoi; tabelele din politica de confidențialitate încap pe telefon; titlurile paginilor «Funcții» și «Proiecte» nu mai intră sub meniu.
+
 ## 5.232.0 — 31 decembrie 2026
 
 **Vizorul 3D arată mereu ce ai deschis (D-329).** Ecranul 3D putea rămâne gol sau putea arăta mobila altui proiect.

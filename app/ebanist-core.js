@@ -1064,6 +1064,7 @@ function reconstructedBBox(corpo, pieces, geometry) {
   return { L: out.L, H: out.H, P: out.P };
 }
 /* un angolo e "fuori squadro" solo se e dichiarato e diverso da 90 */
+function wallCot(v) { return isAngle(v) ? 1 / Math.tan(Math.max(45, Math.min(135, v)) * Math.PI / 180) : 0; }
 function isAngle(v) { return typeof v === "number" && isFinite(v) && Math.abs(v - 90) > 0.01; }
 
 /* --- GLI INVARIANTI PER RUOLO (Fase 3) -----------------------------------
@@ -1243,10 +1244,12 @@ function validateInvariants(corpo, pieces, geometry, opts) {
     /* le ante escono arrotondate al mm: su una larghezza che non si divide
        esatta la somma non torna MAI al millesimo. Mezzo millimetro per anta
        e l'arrotondamento, non un errore. */
+    /* D-330: pe un perete oblic L e măsurat la spate; fronturile închid lățimea din FAȚĂ (aceeași formulă ca `frontW` din generator) */
+    var Wf = W - (+c.P || 0) * (wallCot(c.angL) + wallCot(c.angR));
     rule("I4", "Σ L_fronturi + Σ jocuri == L_nom",
-      Math.abs(tot - W) <= (nA + colS.n) * 0.5 + 0.05,
+      Math.abs(tot - Wf) <= (nA + colS.n) * 0.5 + 0.05,
       Object.assign({ L_fronturi: Math.round(sumL), n_fronturi: nA, joc: gap, reveal: rev,
-        total: Math.round(tot), L_nom: W }, colS.n ? { L_sertare: Math.round(sumS), n_coloane_sertare: colS.n } : {}),
+        total: Math.round(tot), L_nom: Math.round(Wf * 10) / 10 }, colS.n ? { L_sertare: Math.round(sumS), n_coloane_sertare: colS.n } : {}),
       "Fronturile plus jocurile nu acoperă exact deschiderea: fie se ating, fie lasă un gol.",
       fronts.map(function (r) { return r.elemento; }));
   }

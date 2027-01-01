@@ -469,7 +469,7 @@ body{overflow-wrap:break-word}
 .rm-row .rm-name{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rm-row select,.rm-row input{padding:9px 10px;font-size:13.5px}
 .pj-add{display:flex;gap:8px;margin-top:12px}
-.pj-add .btn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pj-add .btn{flex:1;min-width:0;white-space:normal;line-height:1.2;overflow:hidden}
 .pj-stat b{font-family:var(--font-disp);font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.05}
 .pj-stat span{display:block;color:var(--faint);font-size:11px;text-transform:uppercase;letter-spacing:.8px}
 /* il progetto attivo deve saltare all'occhio: prima .tag-active non aveva stile
@@ -1149,6 +1149,7 @@ nav button{font-family:var(--font-body);text-transform:none;letter-spacing:0;fon
 .vsel-t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vsel-t small{display:block;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .vsel-x{width:28px;height:28px;border-radius:8px;font-size:18px;color:var(--muted);flex:none}
+.vsel.mod .vsel-t b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2}.vsel.mod .btn{flex:none}
 .vsel-b{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
 .vsel-e{margin-top:8px;border-top:1px solid var(--line,#ddd);padding-top:7px}.vsel-er{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:5px}.vsel-er span{font-size:11px;opacity:.7}.vsel-e small{display:block;font-size:11px;opacity:.7}
 .bld-view.full{position:fixed;inset:0;z-index:70;border-radius:0;margin:0;border:none;display:flex;flex-direction:column}
@@ -1706,7 +1707,12 @@ input,select,textarea{border-radius:12px;background:var(--field);border-color:va
 .pj-th.ic svg{width:30px!important;height:30px;padding:0}
 .pj-stat span svg{width:11px;height:11px;margin-right:4px;vertical-align:-1px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* D-296 — ecranul Proiecte: două acțiuni principale, uneltele pe un rând, proiectul activ mare, cu fotografia lui 3D */
-.pj-main{margin:0 0 8px}
+.pj-main{margin:0 0 12px}
+.pj-go{display:flex;gap:8px;margin-top:12px}
+.pj-go .btn{flex:1;min-width:0;min-height:48px;gap:8px}.pj-go .btn svg{width:18px;height:18px;flex:none}
+.pj-go+.pj-add{margin-top:8px}
+#pjMore{grid-column:1/-1;margin:4px 0 16px}.pj-find{grid-column:1/-1;margin-bottom:12px}.pj-find input{width:100%}
+.pj-wrap[hidden],.coll[hidden],.fold[hidden]{display:none}
 .pj-tools{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin:8px -16px 14px;padding:0 16px}
 .pj-tools::-webkit-scrollbar{display:none}
 .pj-tools .btn{flex:none;white-space:nowrap;font-weight:550;color:var(--text)}
@@ -1727,7 +1733,7 @@ input,select,textarea{border-radius:12px;background:var(--field);border-color:va
 @media (hover:hover){ .pj-photo:hover img.on{transform:scale(1.025)} }
 @media (min-width:900px){
   .pj-tools{margin:8px 0 16px;padding:0;flex-wrap:wrap}
-  .pj-hero>.card{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:0 24px;padding:16px;align-items:center}
+  .pj-hero>.card:has(.pj-photo){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:0 24px;padding:16px;align-items:center}
   .pj-hero .pj-photo{margin:0;aspect-ratio:auto;height:100%;min-height:300px}
 }
 /* fila nouă vine din partea în care stă în bară */
@@ -1761,7 +1767,7 @@ input,select,textarea{border-radius:12px;background:var(--field);border-color:va
 .fold-t i{font-style:normal;color:var(--muted);font-size:12.5px}
 .fold .coll-chev{width:16px;height:16px}
 .fold-body .pj-wrap{margin-bottom:0}
-.pj-compact .pj-next,.pj-compact .pj-add{display:none}
+.pj-compact .pj-next,.pj-compact .pj-add,.pj-compact .pj-go{display:none}
 .pj-compact .pj-th{width:60px;height:60px;border-radius:12px}
 .pj-compact .pj-name{font-size:16px;line-height:1.25}
 .pj-compact .prog,.pj-compact .prog+.mini{display:none}
@@ -2268,6 +2274,8 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
         <span data-i="demoBtn">Progetti demo</span>
       </button>
     </div>
+    <!-- D-331: uneltele stau sub proiectul activ; le așază renderProjects() -->
+    <div id="pjMore">
     <div class="pj-tools">
       <button class="btn sm ghost" id="btnNewColl">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6M9 14h6"/></svg>
@@ -2289,6 +2297,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
     <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.json,text/csv,text/tab-separated-values,text/plain,application/json" style="display:none">
     <!-- D-313: funcțiile pe categorii, aceleași șase culori ca în foaia «Toate funcțiile» și în Documente -->
     <div class="tl-tiles" id="tlTiles"></div>
+    </div>
     <div id="projectList"></div>
   </section>
 
@@ -3616,7 +3625,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
   <div class="f3">
     <div class="f"><label data-i="fLength" for="sPanelL">Lungh. (mm)</label><input id="sPanelL" type="number" inputmode="numeric"></div>
     <div class="f"><label data-i="fWidth" for="sPanelW">Largh. (mm)</label><input id="sPanelW" type="number" inputmode="numeric"></div>
-    <div class="f"><label data-i="fKerf" for="sKerf">Lama (mm)</label><input id="sKerf" type="number" inputmode="numeric"></div>
+    <div class="f"><label data-i="fKerf" for="sKerf">Lama (mm)</label><input id="sKerf" type="number" inputmode="decimal" step="0.1" min="0" max="20"></div>
   </div>
   <div class="f"><label data-i="fTrim" for="sTrim">Refilo lastra, per lato (mm)</label><input id="sTrim" type="number" inputmode="decimal" min="0" max="50" step="1">
     <p class="mini" data-i="trimHint"></p></div>
@@ -5274,13 +5283,13 @@ Object.assign(I18N.pl,{"frontShaker": "Rama + płyta (Shaker)", "fFrameW": "Szer
 Object.assign(I18N.es,{"frontShaker": "Marco + panel (Shaker)", "fFrameW": "Ancho del marco (mm)", "wFrameNarrow": "Puerta con marco: el campo libre quedaría por debajo de {m} mm (o la puerta es demasiado pequeña). La puerta queda lisa: reduce el marco o ensancha la puerta."});
 /* D-186: contul în ecranul Pro și la prima pornire */
 /* D-296: ecranul Proiecte și „Bun venit” */
-Object.assign(I18N.it,{"pjCont": "Riprendi da dove eri rimasto", "pjSample": "Progetto di esempio", "pjOpen3d": "Apri in 3D", "pjSampleUnit": "Armadio", "introDemo": "Apri la cucina di esempio in 3D", "introDemoSub": "Disegnata in Ebanist, pezzo per pezzo"});
-Object.assign(I18N.ro,{"pjCont": "Continuă de unde ai rămas", "pjSample": "Proiect exemplu", "pjOpen3d": "Deschide în 3D", "pjSampleUnit": "Dulap", "introDemo": "Deschide bucătăria exemplu în 3D", "introDemoSub": "Desenată în Ebanist, piesă cu piesă"});
-Object.assign(I18N.en,{"pjCont": "Continue where you left off", "pjSample": "Example project", "pjOpen3d": "Open in 3D", "pjSampleUnit": "Wardrobe", "introDemo": "Open the example kitchen in 3D", "introDemoSub": "Drawn in Ebanist, part by part"});
-Object.assign(I18N.fr,{"pjCont": "Reprendre là où vous en étiez", "pjSample": "Projet d'exemple", "pjOpen3d": "Ouvrir en 3D", "pjSampleUnit": "Armoire", "introDemo": "Ouvrir la cuisine d'exemple en 3D", "introDemoSub": "Dessinée dans Ebanist, pièce par pièce"});
-Object.assign(I18N.de,{"pjCont": "Dort weitermachen, wo Sie aufgehört haben", "pjSample": "Beispielprojekt", "pjOpen3d": "In 3D öffnen", "pjSampleUnit": "Schrank", "introDemo": "Beispielküche in 3D öffnen", "introDemoSub": "In Ebanist gezeichnet, Teil für Teil"});
-Object.assign(I18N.pl,{"pjCont": "Kontynuuj tam, gdzie skończyłeś", "pjSample": "Projekt przykładowy", "pjOpen3d": "Otwórz w 3D", "pjSampleUnit": "Szafa", "introDemo": "Otwórz przykładową kuchnię w 3D", "introDemoSub": "Narysowana w Ebanist, część po części"});
-Object.assign(I18N.es,{"pjCont": "Sigue donde lo dejaste", "pjSample": "Proyecto de ejemplo", "pjOpen3d": "Abrir en 3D", "pjSampleUnit": "Armario", "introDemo": "Abrir la cocina de ejemplo en 3D", "introDemoSub": "Dibujada en Ebanist, pieza a pieza"});
+Object.assign(I18N.it,{"asmEdit": "Modifica il corpo", "pjFind": "Cerca progetto o cliente", "pjNone": "Nessun progetto trovato", "pjCont": "Riprendi da dove eri rimasto", "pjSample": "Progetto di esempio", "pjOpen3d": "Apri in 3D", "pjSampleUnit": "Armadio", "introDemo": "Apri la cucina di esempio in 3D", "introDemoSub": "Disegnata in Ebanist, pezzo per pezzo"});
+Object.assign(I18N.ro,{"asmEdit": "Modifică corpul", "pjFind": "Caută proiect sau client", "pjNone": "Niciun proiect găsit", "pjCont": "Continuă de unde ai rămas", "pjSample": "Proiect exemplu", "pjOpen3d": "Deschide în 3D", "pjSampleUnit": "Dulap", "introDemo": "Deschide bucătăria exemplu în 3D", "introDemoSub": "Desenată în Ebanist, piesă cu piesă"});
+Object.assign(I18N.en,{"asmEdit": "Edit this unit", "pjFind": "Search project or client", "pjNone": "No project found", "pjCont": "Continue where you left off", "pjSample": "Example project", "pjOpen3d": "Open in 3D", "pjSampleUnit": "Wardrobe", "introDemo": "Open the example kitchen in 3D", "introDemoSub": "Drawn in Ebanist, part by part"});
+Object.assign(I18N.fr,{"asmEdit": "Modifier le meuble", "pjFind": "Chercher un projet ou un client", "pjNone": "Aucun projet trouvé", "pjCont": "Reprendre là où vous en étiez", "pjSample": "Projet d'exemple", "pjOpen3d": "Ouvrir en 3D", "pjSampleUnit": "Armoire", "introDemo": "Ouvrir la cuisine d'exemple en 3D", "introDemoSub": "Dessinée dans Ebanist, pièce par pièce"});
+Object.assign(I18N.de,{"asmEdit": "Korpus bearbeiten", "pjFind": "Projekt oder Kunde suchen", "pjNone": "Kein Projekt gefunden", "pjCont": "Dort weitermachen, wo Sie aufgehört haben", "pjSample": "Beispielprojekt", "pjOpen3d": "In 3D öffnen", "pjSampleUnit": "Schrank", "introDemo": "Beispielküche in 3D öffnen", "introDemoSub": "In Ebanist gezeichnet, Teil für Teil"});
+Object.assign(I18N.pl,{"asmEdit": "Zmień korpus", "pjFind": "Szukaj projektu lub klienta", "pjNone": "Nie znaleziono projektu", "pjCont": "Kontynuuj tam, gdzie skończyłeś", "pjSample": "Projekt przykładowy", "pjOpen3d": "Otwórz w 3D", "pjSampleUnit": "Szafa", "introDemo": "Otwórz przykładową kuchnię w 3D", "introDemoSub": "Narysowana w Ebanist, część po części"});
+Object.assign(I18N.es,{"asmEdit": "Modificar el mueble", "pjFind": "Buscar proyecto o cliente", "pjNone": "Ningún proyecto encontrado", "pjCont": "Sigue donde lo dejaste", "pjSample": "Proyecto de ejemplo", "pjOpen3d": "Abrir en 3D", "pjSampleUnit": "Armario", "introDemo": "Abrir la cocina de ejemplo en 3D", "introDemoSub": "Dibujada en Ebanist, pieza a pieza"});
 Object.assign(I18N.it,{"nsOwn": "Passo 1: fallo tuo, metti le tue misure", "nsOwnHint": "Metti le tue misure e genera la distinta."});
 Object.assign(I18N.ro,{"nsOwn": "Pasul 1: fă-l pe al tău, pune dimensiunile tale", "nsOwnHint": "Pune dimensiunile tale și generează lista."});
 Object.assign(I18N.en,{"nsOwn": "Step 1: make it yours, enter your own sizes", "nsOwnHint": "Enter your sizes, then generate the list."});
@@ -5860,13 +5869,13 @@ Object.assign(I18N.es,{"fHooks": "Colgadores (n.º)", "fHookY": "Altura de los c
 Object.assign(I18N.es,{"fTv":"Televisor en la pared (pulgadas, 0 = sin)","fTvY":"Altura del televisor desde la base del cuerpo (mm)","fFire":"Chimenea de bioetanol","fireNone":"Sin","fireYes":"Con nicho y quemador","fFireW":"Ancho del nicho (mm)","fFireH":"Alto del nicho (mm)","hMedia":"Pared multimedia: televisor en la pared (línea «Televisor en la pared», solo dibujo y estimación) y chimenea de bioetanol en un nicho (revestimiento de bronce y quemador). No mueven ninguna cota; las medidas son estimaciones y el quemador se comprueba con el aparato real (distancias de seguridad, ventilación).","wMedia_tv_range":"Diagonal o altura del televisor fuera de límites, o la pantalla no cabe en el cuerpo: no añadido.","wMedia_tv_overlap":"El televisor se superpone al nicho de la chimenea: no añadido.","wMedia_tv_nofront":"No hay frente donde colgar el televisor: no añadido.","wMedia_fireplace_range":"Medidas del nicho fuera de límites o fuera del cuerpo: chimenea no añadida.","wMedia_fireplace_noback":"El nicho necesita una trasera: chimenea no añadida.","wMedia_fireplace_blocked":"Un frente tapa el nicho: chimenea no añadida.","wMedia_fireplace_shallow":"El nicho es demasiado poco profundo para el quemador: chimenea no añadida."});
 Object.assign(I18N.es,{"fReveal": "Junta oscura bajo la encimera (mm, 0 = sin)", "wMedia_reveal_range": "Junta fuera de límites (10–40 mm): no añadida.", "wMedia_reveal_nofront": "No hay frente para la junta: no añadida."});
 Object.assign(I18N.es,{"fFlute": "Estrías en la puerta (fresadas)", "fluteNone": "Sin", "fluteYes": "Con estrías en las puertas", "fFluteW": "Ancho de ranura (mm)", "fFluteP": "Paso (mm)", "hFlute": "Añade a cada puerta maciza una línea de trabajo «Estriado de puerta» (ranuras × ancho / paso) y la dibuja en 3D. La medida de la puerta no cambia: el fresado se hace en su cara."});
-Object.assign(I18N.it,{"pieceQtyBad": "Quantità non valida: serve un numero intero da 1 in su.", "setRange": "Valore fuori limiti: {f}. Controlla il campo prima di salvare."}); /* audit 18.12.2026 G-01/G-02 */
-Object.assign(I18N.ro,{"pieceQtyBad": "Cantitate invalidă: trebuie un număr întreg, minim 1.", "setRange": "Valoare în afara limitelor: {f}. Verifică câmpul înainte de salvare."}); /* audit 18.12.2026 G-01/G-02 */
-Object.assign(I18N.en,{"pieceQtyBad": "Invalid quantity: enter a whole number, 1 or more.", "setRange": "Value out of range: {f}. Check the field before saving."}); /* audit 18.12.2026 G-01/G-02 */
-Object.assign(I18N.fr,{"pieceQtyBad": "Quantité invalide : entrez un nombre entier, 1 ou plus.", "setRange": "Valeur hors limites : {f}. Vérifiez le champ avant d’enregistrer."}); /* audit 18.12.2026 G-01/G-02 */
-Object.assign(I18N.de,{"pieceQtyBad": "Ungültige Menge: ganze Zahl ab 1 eingeben.", "setRange": "Wert außerhalb des Bereichs: {f}. Feld vor dem Speichern prüfen."}); /* audit 18.12.2026 G-01/G-02 */
-Object.assign(I18N.pl,{"pieceQtyBad": "Nieprawidłowa ilość: wpisz liczbę całkowitą, minimum 1.", "setRange": "Wartość poza zakresem: {f}. Sprawdź pole przed zapisem."}); /* audit 18.12.2026 G-01/G-02 */
-Object.assign(I18N.es,{"pieceQtyBad": "Cantidad no válida: introduce un número entero, 1 o más.", "setRange": "Valor fuera de rango: {f}. Revisa el campo antes de guardar."}); /* audit 18.12.2026 G-01/G-02 */
+Object.assign(I18N.it,{"skewW": "La parete obliqua stringe il mobile: davanti restano {v} mm tra i fianchi. Aumenta la larghezza, riduci la profondità o usa un angolo più vicino a 90°.", "skewD": "Cassetto accanto a una parete obliqua: il fianco si sposta di {v} mm in profondità e le guide vogliono fianchi paralleli. Fai il mobile in squadro e chiudi l’angolo con una fascia, oppure metti un tramezzo e tieni i cassetti nella sezione diritta.", "skewF": "Mobile con parete obliqua e tramezzo: la luce tra i frontali cade a {v} mm dal centro del tramezzo. Ante e cassetti non ci arriverebbero.", "skewSrc": "Mobile con parete obliqua", "fxcSquare": "Mobile in squadro (90°), angolo chiuso con una fascia", "fxcNoDrw": "Senza cassetti", "bRangeFix": "{f}: {v} non è ammesso ({r}). Ho messo {w}.", "bRangeEmpty": "vuoto", "pieceQtyBad": "Quantità non valida: serve un numero intero da 1 in su.", "setRange": "Valore fuori limiti: {f}. Controlla il campo prima di salvare."}); /* audit 18.12.2026 G-01/G-02 */
+Object.assign(I18N.ro,{"skewW": "Peretele oblic strânge corpul: în față rămân {v} mm între laterale. Mărește lățimea, micșorează adâncimea sau pune un unghi mai aproape de 90°.", "skewD": "Sertar lângă un perete oblic: laterala se depărtează cu {v} mm pe adâncime, iar glisierele cer laterale paralele. Fă corpul drept și închide colțul cu un filler, sau pune un despărțitor și ține sertarele în secțiunea dreaptă.", "skewF": "Corp cu perete oblic și despărțitor: linia dintre fronturi cade la {v} mm de mijlocul despărțitorului. Ușile și sertarele nu s-ar prinde pe el.", "skewSrc": "Corp cu perete oblic", "fxcSquare": "Corp drept (90°), colțul se închide cu filler", "fxcNoDrw": "Fără sertare", "bRangeFix": "{f}: {v} nu e permis ({r}). Am pus {w}.", "bRangeEmpty": "gol", "pieceQtyBad": "Cantitate invalidă: trebuie un număr întreg, minim 1.", "setRange": "Valoare în afara limitelor: {f}. Verifică câmpul înainte de salvare."}); /* audit 18.12.2026 G-01/G-02 */
+Object.assign(I18N.en,{"skewW": "The slanted wall narrows the unit: {v} mm are left between the sides at the front. Make it wider, shallower, or use an angle closer to 90°.", "skewD": "Drawer next to a slanted wall: the side moves away by {v} mm over the depth, and runners need parallel sides. Make the unit square and close the corner with a filler, or add a divider and keep the drawers in the straight section.", "skewF": "Unit with a slanted wall and a divider: the gap between the fronts is {v} mm off the centre of the divider. Doors and drawers would not land on it.", "skewSrc": "Unit with a slanted wall", "fxcSquare": "Square unit (90°), corner closed with a filler", "fxcNoDrw": "No drawers", "bRangeFix": "{f}: {v} is not allowed ({r}). Set to {w}.", "bRangeEmpty": "empty", "pieceQtyBad": "Invalid quantity: enter a whole number, 1 or more.", "setRange": "Value out of range: {f}. Check the field before saving."}); /* audit 18.12.2026 G-01/G-02 */
+Object.assign(I18N.fr,{"skewW": "Le mur oblique resserre le meuble : il reste {v} mm entre les côtés en façade. Élargissez-le, réduisez la profondeur ou prenez un angle plus proche de 90°.", "skewD": "Tiroir contre un mur oblique : le côté s’écarte de {v} mm sur la profondeur, et les coulisses exigent des côtés parallèles. Faites un meuble d’équerre et fermez l’angle avec un fileur, ou ajoutez une séparation et gardez les tiroirs dans la partie droite.", "skewF": "Meuble avec mur oblique et séparation : le joint entre les façades tombe à {v} mm du centre de la séparation. Portes et tiroirs ne s’y fixeraient pas.", "skewSrc": "Meuble avec mur oblique", "fxcSquare": "Meuble d’équerre (90°), angle fermé par un fileur", "fxcNoDrw": "Sans tiroirs", "bRangeFix": "{f} : {v} n’est pas admis ({r}). Mis à {w}.", "bRangeEmpty": "vide", "pieceQtyBad": "Quantité invalide : entrez un nombre entier, 1 ou plus.", "setRange": "Valeur hors limites : {f}. Vérifiez le champ avant d’enregistrer."}); /* audit 18.12.2026 G-01/G-02 */
+Object.assign(I18N.de,{"skewW": "Die schräge Wand verengt den Korpus: vorne bleiben {v} mm zwischen den Seiten. Breiter oder weniger tief bauen oder einen Winkel näher an 90° wählen.", "skewD": "Schubkasten an einer schrägen Wand: die Seite läuft über die Tiefe um {v} mm weg, Führungen brauchen parallele Seiten. Korpus rechtwinklig bauen und die Ecke mit einer Passleiste schließen, oder eine Mittelseite setzen und die Schubkästen im geraden Fach lassen.", "skewF": "Korpus mit schräger Wand und Mittelseite: die Fuge zwischen den Fronten liegt {v} mm neben der Mitte der Mittelseite. Türen und Schubkästen treffen sie nicht.", "skewSrc": "Korpus mit schräger Wand", "fxcSquare": "Rechtwinkliger Korpus (90°), Ecke mit Passleiste", "fxcNoDrw": "Ohne Schubkästen", "bRangeFix": "{f}: {v} ist nicht zulässig ({r}). Auf {w} gesetzt.", "bRangeEmpty": "leer", "pieceQtyBad": "Ungültige Menge: ganze Zahl ab 1 eingeben.", "setRange": "Wert außerhalb des Bereichs: {f}. Feld vor dem Speichern prüfen."}); /* audit 18.12.2026 G-01/G-02 */
+Object.assign(I18N.pl,{"skewW": "Skośna ściana zwęża korpus: z przodu zostaje {v} mm między bokami. Zwiększ szerokość, zmniejsz głębokość albo użyj kąta bliższego 90°.", "skewD": "Szuflada przy skośnej ścianie: bok odchodzi o {v} mm na głębokości, a prowadnice wymagają równoległych boków. Zrób korpus prosty i zamknij narożnik blendą albo dodaj przegrodę i zostaw szuflady w prostej sekcji.", "skewF": "Korpus ze skośną ścianą i przegrodą: szczelina między frontami wypada {v} mm od środka przegrody. Drzwi i szuflady na nią nie trafią.", "skewSrc": "Korpus ze skośną ścianą", "fxcSquare": "Korpus prosty (90°), narożnik zamknięty blendą", "fxcNoDrw": "Bez szuflad", "bRangeFix": "{f}: {v} jest niedozwolone ({r}). Ustawiono {w}.", "bRangeEmpty": "puste", "pieceQtyBad": "Nieprawidłowa ilość: wpisz liczbę całkowitą, minimum 1.", "setRange": "Wartość poza zakresem: {f}. Sprawdź pole przed zapisem."}); /* audit 18.12.2026 G-01/G-02 */
+Object.assign(I18N.es,{"skewW": "La pared oblicua estrecha el mueble: delante quedan {v} mm entre los laterales. Hazlo más ancho, menos profundo o usa un ángulo más cercano a 90°.", "skewD": "Cajón junto a una pared oblicua: el lateral se separa {v} mm en la profundidad y las guías necesitan laterales paralelos. Haz el mueble a escuadra y cierra el rincón con una regleta, o pon un divisor y deja los cajones en la sección recta.", "skewF": "Mueble con pared oblicua y divisor: la junta entre los frentes cae a {v} mm del centro del divisor. Puertas y cajones no se fijarían en él.", "skewSrc": "Mueble con pared oblicua", "fxcSquare": "Mueble a escuadra (90°), rincón cerrado con regleta", "fxcNoDrw": "Sin cajones", "bRangeFix": "{f}: {v} no está permitido ({r}). Se ha puesto {w}.", "bRangeEmpty": "vacío", "pieceQtyBad": "Cantidad no válida: introduce un número entero, 1 o más.", "setRange": "Valor fuera de rango: {f}. Revisa el campo antes de guardar."}); /* audit 18.12.2026 G-01/G-02 */
 Object.assign(I18N.it,{"lblNoCol": "Etich."});
 Object.assign(I18N.ro,{"lblNoCol": "Etich."});
 Object.assign(I18N.en,{"lblNoCol": "Label"});
@@ -7566,7 +7575,7 @@ const nest=(p,PL,PW,kerf,stock,defects,groups)=>EBNest.nest(p,PL,PW,kerf,stock,c
    și dimensiunea ±5 mm (fișa Egger Eurodekor, EN 14323). */
 function trimMm(){ const v=+(state.settings||{}).trim; return isFinite(v)&&v>=0?Math.min(50,v):10; }
 /* cota de reglat la circular: de la marginea îndreptată, nu de la cea brută */
-const cutAt=(c,pan,kerf)=>Math.round(c.at-kerf-((pan.trim||{})[c.dir==="v"?"x":"y"]||0));
+const cutAt=(c,pan,kerf)=>mm1(c.at-kerf-((pan.trim||{})[c.dir==="v"?"x":"y"]||0));
 /* ce scrie sub fiecare coală: întâi îndreptarea sau de ce nu e loc de ea; un rest din stoc nu are nevoie */
 function trimLine(pan){
   const T=trimMm(); if(!T||pan.stock||!pan.trim) return null;
@@ -8156,8 +8165,9 @@ function render(){
 const PJ_ALLTAGS=["lato","box","tram","zocc","rip","cass","anta","back","asta","trav","gamba","doga","desktop","rail","kbshelf"];
 const pjThumbCache=new Map();
 function projThumb(p){
-  for(const n of Object.keys(p.configs||{})){
-    const cfg=p.configs[n]; if(!cfg) continue;
+  const big=c=>(+c.L||0)*(+c.H||0);   /* D-331: corpul cel mai mare spune ce proiect e; primul putea fi o nișă goală */
+  for(const n of Object.keys(p.configs||{}).filter(n=>p.configs[n]).sort((a,b)=>big(p.configs[b])-big(p.configs[a]))){
+    const cfg=p.configs[n];
     let key; try{ key=n+"|"+JSON.stringify(cfg); }catch(e){ continue; }
     if(pjThumbCache.has(key)){ const v=pjThumbCache.get(key); if(v) return v; continue; }
     let svg=""; try{ svg=isoStep(cfg,[],PJ_ALLTAGS); }catch(e){ svg=""; }
@@ -8241,11 +8251,19 @@ function nextStep(tot,pct,p){
   if(pct>0) return {key:"nsLeft",view:"list"};
   return {key:"nsDocs",view:"list"};
 }
+let pjMoreEl=null, pjQ="";
+/* D-331: căutarea ascunde carduri, nu schimbă nimic; proiectul activ rămâne mereu sus */
+function pjFilter(){
+  const box=$("projectList"), n=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""), q=n(pjQ).trim().split(/\s+/).filter(Boolean);
+  let seen=0; box.querySelectorAll(".pj-wrap:not(.pj-hero)").forEach(w=>{ const on=q.every(k=>n(w.dataset.q).includes(k)); w.hidden=!on; if(on) seen++; });
+  box.querySelectorAll(".fold,.coll").forEach(c=>{ c.hidden=!!q.length&&!c.querySelector(".pj-wrap:not([hidden])"); });
+  const z=$("pjNone"); if(z) z.hidden=!q.length||seen>0;
+}
 function renderProjects(){
-  const box=$("projectList"); box.innerHTML="";
+  const box=$("projectList"); pjMoreEl=pjMoreEl||$("pjMore"); box.innerHTML="";
   if(!state.projects.length){
     box.innerHTML=`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><p>${esc(t("noProjects"))}</p></div>`;
-    return;
+    box.appendChild(pjMoreEl); return;
   }
   const tc=new Map(), totOf=p=>{ let v=tc.get(p); if(!v){ v=computeTotals(p); tc.set(p,v); } return v; };
   /* cardul unui proiect: același în lista plată și în colecții (compact = fără „pasul următor” și fără butoanele de adăugare, ca 12 camere să încapă pe un ecran) */
@@ -8263,7 +8281,8 @@ function renderProjects(){
     const div=document.createElement("div");
     div.className="card"+(p.id===state.activeId?" pj-active":"")+(compact?" pj-compact":"");
     const th=projThumb(p), shot=hero?"":(pjPhotos.get(pjPhotoKey(p))||"");
-    if(hero) div.innerHTML=`<button type="button" class="pj-photo${th?"":" ic"}" data-open3d aria-label="${esc(t("pjOpen3d"))}: ${esc(p.name)}">${th||PJ_IC.cube}<img alt=""><em>${PJ_IC.cube}${esc(t("pjOpen3d"))}</em></button><div class="pj-body"></div>`;
+    const own3d=buildNames(p).length>0;   /* un proiect fără corpuri nu are ce deschide în 3D */
+    if(hero) div.innerHTML=(own3d?`<button type="button" class="pj-photo${th?"":" ic"}" data-open3d aria-label="${esc(t("pjOpen3d"))}: ${esc(p.name)}">${th||PJ_IC.cube}<img alt=""><em>${PJ_IC.cube}${esc(t("pjOpen3d"))}</em></button>`:"")+`<div class="pj-body"></div>`;
     (hero?div.querySelector(".pj-body"):div).innerHTML=`
       <div class="row">
         ${hero?"":shot?`<div class="pj-th" aria-hidden="true"><img src="${shot}" alt=""></div>`:th?`<div class="pj-th" aria-hidden="true">${th}</div>`:`<div class="pj-th ic" aria-hidden="true">${PJ_IC.cube}</div>`}
@@ -8285,8 +8304,11 @@ function renderProjects(){
       </div>
       ${tot.panelPcs?`<div class="prog"><i style="width:${pct}%"></i></div><div class="mini" style="margin-top:4px">${donePz}/${tot.panelPcs} · ${pct}%</div>`:""}
       ${(ns=>`<button class="pj-next" data-next="${ns.view}"${ns.own?" data-own":""}>${esc(t(ns.key))}</button>`)(nextStep(tot,pct,p))}
+      ${buildNames(p).length?`<div class="pj-go">
+        <button class="btn sm red" data-open3d>${PJ_IC.cube}<span>${esc(t("pjOpen3d"))}</span></button>
+        <button class="btn sm" data-client>${EBTools.icon("client")}<span>${esc(EBTools.t(state.lang,"c_client"))}</span></button></div>`:""}
       <div class="pj-add">
-        <button class="btn sm red" data-addmod>＋ ${esc(t("addFurniture"))}</button>
+        <button class="btn sm ${buildNames(p).length?"ghost":"red"}" data-addmod>＋ ${esc(t("addFurniture"))}</button>
         <button class="btn sm ghost" data-addpiece>＋ ${esc(t("addPlainPiece"))}</button>
       </div>`;
     div.addEventListener("click",e=>{
@@ -8294,6 +8316,7 @@ function renderProjects(){
       if(wrap.classList.contains("pj-open")){ closeSwipe(); return; }
       if(e.target.closest("[data-edit]")){openProjectEditor(p.id);return;}
       if(e.target.closest("[data-open3d]")){openProject3D(p);return;}
+      if(e.target.closest("[data-client]")){ state.activeId=p.id; persist(); render(); clientOpen(); return; }
       if(e.target.closest("[data-org]")){collSheet({mode:"move",id:p.id});return;}
       const act=()=>{ state.activeId=p.id; listQ=""; listMatF=""; $("listSearch").value=""; persist(); };
       const nx=e.target.closest("[data-next]");
@@ -8311,10 +8334,12 @@ function renderProjects(){
       }
       if(e.target.closest("[data-addmod]")){ act(); buildLoad({...PRESETS.armadio,name:""},"__body"); setView("build"); return; }
       if(e.target.closest("[data-addpiece]")){ act(); setView("list"); openPieceEditor(null); return; }
+      /* D-331: atingerea cardului deschide mobila; lista de piese rămâne pentru proiectele fără corpuri */
+      if(buildNames(p).length){ openProject3D(p); return; }
       act(); setView("list");
     });
     /* glisare spre stânga (numai atingere): Duplică / Șterge; ștergerea trece prin același dialog și are „Anulează” */
-    const wrap=document.createElement("div"); wrap.className="pj-wrap"+(hero?" pj-hero":"");
+    const wrap=document.createElement("div"); wrap.className="pj-wrap"+(hero?" pj-hero":""); wrap.dataset.q=[p.name,p.client,p.coll&&p.coll.name,p.folder&&p.folder.name].filter(Boolean).join(" ");
     const act=document.createElement("div"); act.className="pj-act";
     act.innerHTML=`<button class="pj-a dup" aria-label="${esc(t("dupProject"))}" title="${esc(t("dupProject"))}">${PJ_IC.dup}</button><button class="pj-a del" aria-label="${esc(t("deleteProject"))}" title="${esc(t("deleteProject"))}">${PJ_IC.del}</button>`;
     wrap.appendChild(act); wrap.appendChild(div);
@@ -8340,12 +8365,19 @@ function renderProjects(){
   };
   /* proiectul activ stă primul, mare; dacă e într-o colecție, rămâne și la locul lui în folder */
   const cur=proj();
-  if(cur){ const h=mkCard(cur,false,true); box.appendChild(h); pjPhotoLater(cur,h.querySelector(".pj-photo img")); pjCount(h,cur); }
+  if(cur){ const h=mkCard(cur,false,true); box.appendChild(h); { const im=h.querySelector(".pj-photo img"); if(im) pjPhotoLater(cur,im); } pjCount(h,cur); }
+  box.appendChild(pjMoreEl);
+  if(state.projects.length>=6){
+    const f=document.createElement("div"); f.className="pj-find";
+    f.innerHTML=`<input type="search" id="pjFind" autocomplete="off" aria-label="${esc(t("pjFind"))}" placeholder="${esc(t("pjFind"))}" value="${esc(pjQ)}"><p class="mini" id="pjNone" hidden>${esc(t("pjNone"))}</p>`;
+    f.firstChild.addEventListener("input",e=>{ pjQ=e.target.value; pjFilter(); }); box.appendChild(f);
+  } else pjQ="";
   for(const it of EBColl.group(state.projects).items){
     if(it.type==="proj"&&it.p===cur) continue;
     if(it.type==="proj"){ box.appendChild(mkCard(it.p,false)); continue; }
     box.appendChild(collBlock(it,mkCard,totOf));
   }
+  if(pjQ) pjFilter();
 }
 
 /* ===== COLECȚII DE PROIECTE (D-266, ebanist-collections.js pur): colecție → foldere → proiecte; numai organizare, proiectul se deschide și se calculează ca oricare altul ===== */
@@ -8932,10 +8964,10 @@ $("btnPieceSave").addEventListener("click",()=>{
   const aL=fAng("pAngL"), aR=fAng("pAngR");
   data.angL=isAng(aL)?aL:undefined; data.angR=isAng(aR)?aR:undefined;
   if(shortEdge(lung,larg,data.angL,data.angR)<=0){ toast(t("angTooSteep")); $("pAngL").focus(); return; }
-  const scL=parseInt($("scL").value,10)||0, scW=parseInt($("scW").value,10)||0;
+  const scL=mmOf("scL",0), scW=mmOf("scW",0);
   /* si modifica il primo decupaj, gli altri (dal rilievo) restano */
   const rest=editingPieceId?scList(p.pieces.find(q=>q.id===editingPieceId)||{}).slice(1):[];
-  const first=(scL>0&&scW>0)?{l:scL,w:scW,x:parseInt($("scX").value,10)||0,y:parseInt($("scY").value,10)||0}:null;
+  const first=(scL>0&&scW>0)?{l:scL,w:scW,x:mmOf("scX",0),y:mmOf("scY",0)}:null;
   const all=(first?[first]:[]).concat(rest);
   data.scasso=all.length?(all.length===1?all[0]:all):null;
   if(editingPieceId){Object.assign(p.pieces.find(q=>q.id===editingPieceId),data);}
@@ -9163,6 +9195,8 @@ $("btnBkAuto").addEventListener("click",async()=>{
   if(!o||!o.state||!Array.isArray(o.state.projects)){ toast(t("invalidFile")); return; }
   closeSheets(); doRestore(o);
 });
+/* D-330: o cotă citită dintr-un câmp păstrează zecimala (0,1 mm) și acceptă virgula; `parseInt` o tăia fără să spună */
+function mmOf(id,def){ const el=typeof id==="string"?$(id):id, n=Math.round(parseFloat(String(el.value).replace(",","."))*10)/10; return isFinite(n)&&n>=0?n:def; }
 /* G-02 (audit 18.12.2026): limite pe setarile care intra in calcule; nimic nu se salveaza partial */
 const SET_LIMITS=[["sPanelL",100,10000],["sPanelW",100,10000],["sKerf",0,20],["sTrim",0,50],["sPriceM2",0,100000],["sPriceMl",0,100000],
   ["sWaste",0,100],["sLabor",0,1000],["sHourly",0,10000],["sMargin",0,1000],["sIva",0,100]];
@@ -9185,14 +9219,14 @@ $("btnSettingsSave").addEventListener("click",()=>{
   { const r=EBCommerce.normPlan([$("sPay1").value,$("sPay2").value,$("sPay3").value]);
     if(r.reason==="sum"||r.reason==="range"){ toast(r.reason==="sum"?EBCommerce.t(state.lang,"paySum").replace("{s}",String(r.sum)):EBCommerce.t(state.lang,"payRange")); return; }
     S.payPlan=r.plan; }
-  S.panelL=parseInt($("sPanelL").value,10)||2800; S.panelW=parseInt($("sPanelW").value,10)||2070;
+  S.panelL=mmOf("sPanelL",0)||2800; S.panelW=mmOf("sPanelW",0)||2070;
   S.decor_directional=$("sDecorDir").value==="1";
   S.edgeComp=$("sEdgeComp").value==="1";
   S.cutMatTh=$("sCutMatTh").value==="1"; S.cutNoAcc=$("sCutNoAcc").value==="1"; S.cutNoHinge=$("sCutNoHinge").value==="1";
-  S.kerf=parseInt($("sKerf").value,10)||4;
+  S.kerf=mmOf("sKerf",4);   /* D-330: lama de 3,2 mm se salva ca 3, iar 0 ca 4 */
   { const v=parseFloat(String($("sTrim").value).replace(",",".")); S.trim=isFinite(v)&&v>=0?Math.min(50,v):10; }
   S.priceM2=parseFloat($("sPriceM2").value)||0; S.priceMl=parseFloat($("sPriceMl").value)||0;
-  S.costMode=$("sCostMode").value; S.waste=parseFloat($("sWaste").value)||0; S.labor=parseFloat($("sLabor").value)||0; S.hourly=parseFloat($("sHourly").value)||35;
+  S.costMode=$("sCostMode").value; S.waste=parseFloat($("sWaste").value)||0; S.labor=parseFloat($("sLabor").value)||0; { const v=parseFloat($("sHourly").value); S.hourly=isFinite(v)&&v>=0?v:35; }
   S.margin=parseFloat($("sMargin").value)||0; S.iva=parseFloat($("sIva").value)||0;
   { const v=parseFloat(String($("sEdgeTh").value).replace(",",".")); S.edgeTh=isFinite(v)&&v>=0?Math.min(3,v):0.8; }
   S.intro=parseInt($("sIntro").value,10)?1:0; S.introSound=parseInt($("sIntroSound").value,10)?1:0;
@@ -11511,8 +11545,8 @@ function buildCore(cfg){
   if(hangSecs.length){
     add("Asta appendiabiti",Math.floor(secW-4),25,hangSecs.length,"",MAT_ACC,{role:"accessorio"});
     bxRole="asta";
-    hangSecs.forEach(si=>{ const sx0=tF+si*(secW+tD);
-      bx(sx0+15,sx0+secW-15,railY,railY+25,(P-25)/2,(P+25)/2,"p"); });
+    hangSecs.forEach(si=>{ const sx0=tF+si*(secW+tD), e=Math.min(15,Math.max(0,(secW-10)/2));   /* sub 40 mm bara ieșea cu lungime negativă în 3D */
+      bx(sx0+e,sx0+secW-e,railY,railY+25,(P-25)/2,(P+25)/2,"p"); });
   }
   // fronts
   let doorSkip=0, doorTight=0, doorOverlap=0, doorNarrow=0, frameNarrow=0, foldNarrow=0, foldLY=0, foldFront=0, foldReach=0;
@@ -13599,10 +13633,20 @@ function asmDraw(){
   { const bd=$("btnDecor3d"); if(bd) bd.hidden=!gl3dOn(); }
   return true;
 }
+/* D-331: în camera întreagă se atinge un corp, nu o scândură: se conturează, iar sub el stau numele, gabaritul și «Modifică».
+   Înainte se alegea o singură piesă, tot restul camerei devenea transparent și niciun buton nu ducea la corp. */
+function asmTap(name){ window.GL3D.set({mod:name&&name!==window.GL3D.state.mod?name:null}); paintSel(); }
+function asmTapPaint(el,name){
+  const p=proj(), c=(p.configs||{})[name], own=buildNames(p).includes(name);
+  el.hidden=false; el.classList.remove("iso"); el.classList.add("mod");
+  el.innerHTML=`<div class="vsel-t"><div><b>${esc(elName(name))}</b><small>${c?[c.L,c.H,c.P].map(v=>mm1(+v||0)).join(" × ")+" mm":""}</small></div><button class="btn sm red" data-modedit>${esc(own?t("asmEdit"):$("navSurveyLbl").textContent)}</button><button class="vsel-x" data-x aria-label="×">×</button></div>`;
+  el.querySelector("[data-x]").addEventListener("click",()=>asmTap(null));
+  el.querySelector("[data-modedit]").addEventListener("click",()=>{ if(!own){ asmTap(null); setView("survey"); return; } buildLoad({...c,name},name); drawPreview(); });
+}
 function asmLeave(){
   if(!ASM_ON) return; ASM_ON=false; { const bd=$("btnDecor3d"); if(bd) bd.hidden=true; try{ EBDecorUI.close(); }catch(e){} }
   if(window.GL3D&&window.GL3D.leaveRoom) window.GL3D.leaveRoom();
-  if(asmSaved){ Object.assign(VIEW,asmSaved.view); window.GL3D.set(Object.assign({},asmSaved.st,{sel:null,iso:false})); asmSaved=null; }
+  if(asmSaved){ Object.assign(VIEW,asmSaved.view); window.GL3D.set(Object.assign({},asmSaved.st,{sel:null,iso:false,mod:null})); asmSaved=null; }
 }
 function renderAsmChips(){
   const el=$("buildAsm"); if(!el) return;
@@ -13824,6 +13868,7 @@ function init3DControls(){
       const gp=window.GL3D.state.dims&&window.GL3D.pickGap?window.GL3D.pickGap(e.clientX,e.clientY):null;
       if(gp){ ptrs.delete(e.pointerId);pinchD=0;down=null; editGapFromTap(gp); return; }
       const pk=window.GL3D.pick(e.clientX,e.clientY), cur=window.GL3D.state.sel;
+      if(ASM_ON){ asmTap(pk==null?null:window.GL3D.modOf(pk)); ptrs.delete(e.pointerId);pinchD=0;down=null; return; }   /* D-331 */
       if(pk==null){ if(cur!=null&&!window.GL3D.state.iso) window.GL3D.select(null); }
       else window.GL3D.select(pk,window.GL3D.state.iso&&String(cur)===String(pk));
     }
@@ -14290,10 +14335,11 @@ function fmtMM(v){ return (Math.round(v*10)/10).toString().replace(/\.0$/,""); }
 function paintSel(){
   const el=$("vSel"); if(!el) return;
   const M=gl3dOn()?window.GL3D.model():null, st=gl3dOn()?window.GL3D.state:{};
+  if(ASM_ON&&st.mod&&proj()){ asmTapPaint(el,st.mod); return; }
   const pc=M&&M.ops&&st.sel!=null?M.ops.pieces.find(p=>String(p.pk)===String(st.sel)):null;
   if(!pc){ el.hidden=true; return; }
   const m=M.meta[String(pc.pk)]||{}, row=m.row||{};
-  el.hidden=false; el.classList.toggle("iso",!!st.iso);   /* piesa izolată se vede: cardul se strânge la un rând (D-317) */
+  el.hidden=false; el.classList.remove("mod"); el.classList.toggle("iso",!!st.iso);   /* piesa izolată se vede: cardul se strânge la un rând (D-317) */
   el.innerHTML=`<div class="vsel-t"><i class="pcs-n">${m.n||""}</i><div><b>${esc(partName(M,pc))}</b>`+
     `<small>${fmtMM(pc.length)} × ${fmtMM(pc.width)} × ${fmtMM(pc.thickness)} mm · ${nDrill(pc)} ${esc(t("vtHolesN"))}${row.bordo?" · "+esc(row.bordo):""}</small></div>`+
     `<button class="vsel-x" data-x aria-label="×">×</button></div>`+
@@ -14376,7 +14422,7 @@ function studioInit(){
   window.addEventListener("gl3d-select",()=>{ studioSync();
     const on=document.querySelector(".pcs-it.on"); if(on&&on.scrollIntoView) on.scrollIntoView({block:"nearest"}); });
   /* il pannello dei pezzi aperto di default sullo schermo largo */
-  if(window.matchMedia&&matchMedia("(min-width:1100px)").matches) $("grpPieces").open=true;
+  if(window.matchMedia&&matchMedia("(min-width:1440px),(min-width:1100px) and (min-height:1000px)").matches) $("grpPieces").open=true;   /* D-331: pe laptop lista ținea 3D-ul la o palmă și corpul intra sub butoane */
 }
 
 /* ---------- la scheda del pezzo: disegno della faccia 5 + tabella ---------- */
@@ -14739,7 +14785,8 @@ function clientOpen(){
   const mods=Object.keys(p.configs||{}).filter(n=>p.pieces.some(x=>x.gen===n||x.modulo===n||x.modulo===n+" A"));
   CM.demo=!isPro()&&EBDemo.clientTry(p,mods,cmSampleUnit());   // D-305: pe un demo se încearcă gratuit; semnătura, trimiterea și PDF-ul rămân Pro
   if(!CM.demo&&!proGate("client")) return;
-  CM.p=p; CM.v={}; CM.fam={}; CM.hwOpt={}; CM.exOpt={}; CM.scene=CM.demo&&mods.length>1&&gl3dOn()?"room":"body"; CM.open=false; CM.spin=true; CM.sig=null;
+  CM.p=p; CM.v={}; CM.fam={}; CM.hwOpt={}; CM.exOpt={}; CM.scene=mods.length>1&&gl3dOn()?"room":"body";   /* D-331: clientul vede întâi toată lucrarea */
+  CM.open=false; CM.spin=true; CM.sig=null;
   CM.mods=mods;
   /* un mobile solo disegnato nel generatore, non ancora in distinta: si puo
      mostrare lo stesso — e una proposta */
@@ -14812,6 +14859,7 @@ function cmSceneUi(){
   const b=$("cmRoom"); if(!b) return;
   b.hidden=!gl3dOn()||!CM.mods.length;
   const sh=$("cmShare"); if(sh){ sh.hidden=CM.demo||!gl3dOn()||!CM.mods.length||!CM.price; const l=ts("prSend"); sh.title=l; sh.setAttribute("aria-label",l); }
+  cmHeroPaint(); document.querySelectorAll("#cmPanel [data-mod]").forEach(b=>b.classList.toggle("on",CM.scene!=="room"&&b.dataset.mod===CM.cur));   /* D-331 */
   $("cmRoomLbl").textContent=ts(cmRoomIsReal()?"prRoomReal":CM.mods.length>1?"prRoomAll":"prRoomOne");
   b.classList.toggle("on",CM.scene==="room");
   $("cmAsm").hidden=CM.scene==="room";
@@ -14958,7 +15006,7 @@ function cmStepsHtml(){
 function cmHeroPaint(){
   const p=CM.p, cl=(p.client||"").trim();
   $("cmHero").innerHTML=`<span class="cm-eb">${esc(cl?ts("prEyebrow")+" "+cl:ts("prEyebrowNoClient"))}</span><h1>${esc(p.name||"")}</h1>`+
-    (CM.mods.length>1?`<span class="cm-sub">${esc(CM.cur||"")}</span>`:"");
+    (CM.mods.length>1?`<span class="cm-sub">${esc(CM.scene==="room"?CM.mods.length+" "+t("modules").toLowerCase():CM.cur||"")}</span>`:"");
   const cfg=CM.cur?cmCfg(CM.cur):null, F=cfg&&typeof presentFacts==="function"?presentFacts(cfg):null;
   $("cmDims").innerHTML=F&&F.dims.L?[["prDimW",F.dims.L],["prDimH",F.dims.H],["prDimD",F.dims.P]].map(([k,v])=>`<div><small>${esc(ts(k))}</small><b>${v}<i>mm</i></b></div>`).join(""):"";
 }
@@ -14987,7 +15035,7 @@ function cmPaint(){
   if(!CM.mods.length){ $("cmHero").innerHTML=""; $("cmDims").innerHTML=""; box.innerHTML=`<p class="cm-empty">${esc(t("cmNoMods"))}</p>`+cmPriceHtml(); return; }
   cmHeroPaint();
   if(CM.mods.length>1) h+=`<div class="cm-sec"><h4>${esc(t("cmPieces"))}</h4><div class="cm-mods">`+CM.mods.map(n=>{ const c=cmCfg(n);
-      return `<button class="cm-mod${n===CM.cur?" on":""}" data-mod="${esc(n)}">${presetIcon(c)}<span><b>${esc(n)}</b><small>${c?cfgDimsTxt(c):""}</small></span></button>`; }).join("")+`</div></div>`;
+      return `<button class="cm-mod${n===CM.cur&&CM.scene!=="room"?" on":""}" data-mod="${esc(n)}">${presetIcon(c)}<span><b>${esc(n)}</b><small>${c?cfgDimsTxt(c):""}</small></span></button>`; }).join("")+`</div></div>`;
   const cfg=cmCfg(CM.cur);
   const M=cmModel(cfg); h+=cmLookHtml(cfg,M)+cmIncHtml(cfg,M);
   for(const [key,lbl] of [["matFront","cmFront"],["matBody","cmBody"]]){
@@ -15247,7 +15295,7 @@ function renderLamCuts(){
     `<button type="button" class="btn sm ghost" data-lcdel="${i}" aria-label="×">✕</button></div>`).join("");
   box.querySelectorAll("[data-lcw]").forEach(sel=>sel.addEventListener("change",()=>{ const c=buildLamCuts[+sel.dataset.lcw]; if(sel.value==="B") c.wall="B"; else delete c.wall; drawPreview(); }));
   box.querySelectorAll("[data-lc]").forEach(inp=>inp.addEventListener("input",()=>{
-    const [i,k]=inp.dataset.lc.split(":"); buildLamCuts[+i][k]=inp.value===""?"":parseInt(inp.value,10); drawPreview(); }));
+    const [i,k]=inp.dataset.lc.split(":"); buildLamCuts[+i][k]=inp.value===""?"":mmOf(inp,0); drawPreview(); }));
   box.querySelectorAll("[data-lcdel]").forEach(b=>b.addEventListener("click",()=>{ buildLamCuts.splice(+b.dataset.lcdel,1); renderLamCuts(); drawPreview(); }));
   $("lamCutHint").textContent=t("lamCutHint");
 }
@@ -15266,8 +15314,8 @@ function contResolve(spec,T){
 const r3=q=>[+q[0].toFixed(3),+q[1].toFixed(3),+(+q[2]).toFixed(6)];
 function contSpecFromForm(){
   const shape=$("bContShape").value;
-  return {shape,L:Math.max(0,parseInt($("bL").value,10)||0),H:Math.max(0,parseInt($("bH").value,10)||0),
-    r:parseInt($("bContR").value,10)||0,rise:parseInt($("bContRise").value,10)||0,fit:$("bContFit").value,
+  return {shape,L:Math.min(BUILD_MAX,mmOf("bL",0)),H:Math.min(BUILD_MAX,mmOf("bH",0)),
+    r:mmOf("bContR",0),rise:mmOf("bContRise",0),fit:$("bContFit").value,
     src:shape==="custom"?String($("bContSrc").value).slice(0,20000):"",
     ori:$("bContOri").value==="o"?"o":"v",pz:Math.max(1,Math.min(20,parseInt($("bContPz").value,10)||1)),edge:parseInt($("bContEdge").value,10)?1:0,
     holesTxt:String($("bContHoles").value).slice(0,6000),groovesTxt:String($("bContGrooves").value).slice(0,6000)};
@@ -15409,7 +15457,7 @@ function fluteFromForm(cfg){
   const el=$("bFlute"); if(!el) return cfg;
   if(el.value==="1"&&$("bTipo").value==="standard"){
     cfg.flute=1;
-    const w=parseInt($("bFluteW").value,10), p=parseInt($("bFluteP").value,10);
+    const w=mmOf("bFluteW",0), p=mmOf("bFluteP",0);
     const W=isFinite(w)&&w>0?Math.max(3,Math.min(40,w)):0;
     if(W) cfg.fluteW=W; else delete cfg.fluteW;
     if(isFinite(p)&&p>0) cfg.fluteP=Math.max((W||12)+4,Math.min(200,p)); else delete cfg.fluteP;
@@ -15419,12 +15467,12 @@ function fluteFromForm(cfg){
 /* D-264: detalii de hol din Constructor (ebanist-hall.js). Gol/0 = câmpul nu există (distinta de dinainte). */
 function hallFromForm(cfg){
   if(!$("bHooks")) return cfg;
-  const std=$("bTipo").value==="standard", n=parseInt($("bHooks").value,10), y=parseInt($("bHookY").value,10), m=parseInt($("bMirFrame").value,10);
+  const std=$("bTipo").value==="standard", n=parseInt($("bHooks").value,10), y=mmOf("bHookY",0), m=mmOf("bMirFrame",0);
   if(std&&n>0){ cfg.hooks=Math.min(12,n); if(y>0) cfg.hookY=y; else delete cfg.hookY; } else { delete cfg.hooks; delete cfg.hookY; }
   if(std&&$("bFluteBack").value==="1") cfg.fluteBack=1; else delete cfg.fluteBack;
   if(std&&$("bFluteDrw").value==="1") cfg.fluteDrawers=1; else delete cfg.fluteDrawers;
   if(std&&m>0) cfg.mirrorFrame=Math.min(60,m); else delete cfg.mirrorFrame;
-  const df=parseInt($("bDrwFrame").value,10);   // D-294
+  const df=mmOf("bDrwFrame",0);   // D-294
   if(std&&df>0) cfg.drwFrame=Math.max(25,Math.min(90,df)); else delete cfg.drwFrame;
   if($("bFront").value==="shaker"&&$("bPanelRaise").value==="1") cfg.panelRaise=1; else delete cfg.panelRaise;
   return cfg;
@@ -15432,18 +15480,40 @@ function hallFromForm(cfg){
 /* D-265: perete media din Constructor (ebanist-media.js). Gol/0 = câmpul nu există (distinta de dinainte). */
 function mediaFromForm(cfg){
   if(!$("bTv")) return cfg;
-  const std=$("bTipo").value==="standard", n=parseInt($("bTv").value,10), y=parseInt($("bTvY").value,10), w=parseInt($("bFireW").value,10), hh=parseInt($("bFireH").value,10), rv=parseInt($("bReveal").value,10);
+  const std=$("bTipo").value==="standard", n=parseInt($("bTv").value,10), y=mmOf("bTvY",0), w=mmOf("bFireW",0), hh=mmOf("bFireH",0), rv=mmOf("bReveal",0);
   if(std&&rv>0) cfg.reveal=Math.min(40,rv); else delete cfg.reveal;
   if(std&&n>0){ cfg.tv=Math.min(86,n); if(y>0) cfg.tvY=y; else delete cfg.tvY; } else { delete cfg.tv; delete cfg.tvY; }
   if(std&&$("bFire").value==="1"){ cfg.fireplace=1; if(w>0) cfg.fireW=Math.min(2000,w); else delete cfg.fireW; if(hh>0) cfg.fireH=Math.min(600,hh); else delete cfg.fireH; } else { delete cfg.fireplace; delete cfg.fireW; delete cfg.fireH; }
   return cfg;
 }
+const BUILD_COUNT=["bContPz","bTram","bShelves","bDrawers","bDoors","bOpenDr","bDeskCab","bDeskPedDr","bBedBoxN","bRfRows","bWineCols","bWineRows","bHooks","bTv","bHngN"];
+/* gabaritul are minimul de 100 mm; un corp salvat mai mic (un raft de 60 mm) își păstrează cota */
+/* peste 20 m nu e un corp, e o cifră în plus: un lambriu de 1 000 000 mm făcea milioane de șipci și închidea pagina */
+const BUILD_MAX=20000;
+const buildLo=k=>Math.min(100,buildCfg&&+buildCfg[k]>0?+buildCfg[k]:100);
+/* D-330: o valoare din afara limitelor nu se mai schimbă pe ascuns la generare: câmpul arată cota folosită, iar mesajul spune limita.
+   0 și gol rămân „fără” la câmpurile opționale. */
+function buildRange(el){
+  if(!el||el.type!=="number"||!el.id) return;
+  const raw=String(el.value).trim(), dim={bL:"L",bH:"H",bP:"P"}[el.id], tp=$("bTipo").value;
+  if(dim&&(tp==="contur"||(dim==="P"&&["lambriu","boiserie"].includes(tp)))) return;
+  let n=parseFloat(raw.replace(",",".")), lo=null, hi=null, w;
+  if(!isFinite(n)){ if(!dim) return; w={L:800,H:720,P:500}[dim]; lo=buildLo(dim); }      /* gabarit gol: cota folosită se vede în câmp */
+  else {
+    if(dim||el.id==="bL2"){ lo=dim?buildLo(dim):300; if(n>BUILD_MAX) hi=BUILD_MAX; }
+    else { if(n===0) return; lo=el.min===""?0:+el.min; hi=el.max===""?(BUILD_COUNT.includes(el.id)||n<=BUILD_MAX?null:BUILD_MAX):+el.max; }
+    w=n; if(w<lo) w=lo; if(hi!=null&&w>hi) w=hi; if(BUILD_COUNT.includes(el.id)) w=Math.floor(w);
+    if(w===n) return;
+  }
+  el.value=w;
+  const lb=document.querySelector('label[for="'+el.id+'"]'), nm=(lb&&lb.textContent.trim())||el.getAttribute("aria-label")||"";
+  toast(t("bRangeFix").replace("{f}",nm).replace("{v}",raw===""?t("bRangeEmpty"):raw).replace("{r}",hi==null?"≥ "+lo:lo+"–"+hi).replace("{w}",w));
+}
+document.addEventListener("change",e=>{ const el=e.target; if(el&&el.closest&&el.closest("#v-build")) buildRange(el); },true);
 function cfgFromForm(){
-  const v=(id,def)=>{const n=parseInt($(id).value,10);return isFinite(n)&&n>=0?n:def;};
-  /* gabaritul la 0,1 mm: un corp de 900,5 deschis în Constructor devenea 900 fără să spună */
-  const vd=(id,def)=>{const n=Math.round(parseFloat(String($(id).value).replace(",","."))*10)/10;return isFinite(n)&&n>=0?n:def;};
-  /* minimul de 100 mm oprește o cotă scrisă pe jumătate; un corp salvat mai mic (un raft de 60 mm) își păstrează cota */
-  const lo=k=>Math.min(100,buildCfg&&+buildCfg[k]>0?+buildCfg[k]:100);
+  /* numai bucățile sunt întregi; orice cotă rămâne la 0,1 mm (un corp de 900,5 sau un soclu de 99,5 nu se taie la deschidere) */
+  const v=(id,def)=>BUILD_COUNT.includes(id)?Math.floor(mmOf(id,def)):Math.min(BUILD_MAX,mmOf(id,def)), vd=(id,def)=>Math.min(BUILD_MAX,mmOf(id,def));
+  const lo=buildLo;
   return vitrineFromForm(mediaFromForm(hallFromForm(fluteFromForm(cushionFromForm(tableFromForm(glassFromForm(wineFromForm(tiltFromForm({name:$("bName").value.trim(), type:$("bTipo").value,
     L:Math.max(lo("L"),vd("bL",800)), L2:Math.max(300,vd("bL2",900)),
     H:(()=>{ const sl=slopeFromForm(); return sl&&sl.h0>0&&sl.h1>0?Math.max(sl.h0,sl.h1):Math.max(lo("H"),vd("bH",720)); })(),
@@ -15972,8 +16042,7 @@ function slopeFromForm(){
   const sel=$("bSlope"); if(!sel) return null;
   const ax=sel.value;
   if(($("bTipo").value||"standard")!=="standard"||(ax!=="x"&&ax!=="z")) return null;
-  const h0=parseInt($("bSlopeH0").value,10), h1=parseInt($("bSlopeH1").value,10);
-  return {axis:ax,h0:isFinite(h0)?h0:0,h1:isFinite(h1)?h1:0};
+  return {axis:ax,h0:mmOf("bSlopeH0",0),h1:mmOf("bSlopeH1",0)};
 }
 function renderSlope(){
   const row=$("rowSlope"); if(!row) return;
@@ -16821,6 +16890,8 @@ function renderBuild(){
       if($("bTipo").value==="raccordato"&&!$("bRc").value) $("bRc").value=80;
       renderOpenRow();
       /* un pat cu adâncimea dulapului (600 mm) nu e un pat: la trecerea pe „Pat” cotele de dulap se înlocuiesc cu cele din presetul patului, ca la butonul din Generator */
+      /* de la o piesă subțire (contur, lambriu, boiserie) la un corp: adâncimea de 18 mm nu e a corpului */
+      if(!["contur","lambriu","boiserie","riflaj","letto"].includes($("bTipo").value)&&mmOf("bP",0)<100){ const pr=PRESETS[$("bTipo").value]; $("bP").value=(pr&&pr.P>=100)?pr.P:500; }
       if($("bTipo").value==="letto"&&(parseInt($("bP").value,10)||0)<1500){ const pr=PRESETS.letto; $("bL").value=pr.L; $("bH").value=pr.H; $("bP").value=pr.P; }
       lamRows();
       if($("bTipo").value==="lambriu"){ if(!$("bLamW").value) $("bLamW").value=40; if(!$("bLamGap").value) $("bLamGap").value=20; }
@@ -17635,6 +17706,31 @@ function opsAllOf(cfg){
 }
 /* F-07: cote afișate la 0,1 mm (regula «rotunjire la emitere»); valorile din model rămân întregi */
 function mm1(v){ const n=Number(v); return Number.isFinite(n)?Math.round(n*10)/10:v; }
+/* D-330 — corp cu perete oblic (angL/angR ≠ 90°). Casa sertarului e dreaptă, iar glisierele cer două laterale paralele; fronturile se împart pe fața reală,
+   despărțitoarele pe spate. Distinta nu poate închide cazurile astea: se spun, cu cota lor, nu se taie pe ghicite. Calculat din cutiile 3D, nu din formulele generatorului. */
+const SKEW_TOL=1.5, SKEW_FRONT_MIN=100, SKEW_SLOT=4, skewCache=new Map();
+function skewOf(cfg){
+  if(!cfg||cfg.type==="angolare"||(!isAng(cfg.angL)&&!isAng(cfg.angR))) return [];
+  let key; try{ key=JSON.stringify(cfg); }catch(e){ return []; }
+  if(skewCache.has(key)) return skewCache.get(key);
+  const out=[], cL=angCot(cfg.angL), cR=angCot(cfg.angR), P=+cfg.P, W=+cfg.L;
+  let bx; try{ bx=buildModule(cfg).boxes; }catch(e){ return []; }
+  const div=bx.filter(b=>b.role==="divisorio"), dc=div.map(b=>(b.x0+b.x1)/2), fi=bx.filter(b=>b.role==="fianco"), tF=fi.length?Math.min(...fi.map(b=>b.x1-b.x0)):0;
+  const inW=W-P*(cL+cR)-2*tF;
+  if(inW<SKEW_FRONT_MIN) out.push({id:"SKEW-W",k:"skewW",v:inW});
+  else{
+    const by={}; bx.filter(b=>/^cassetto_/.test(b.role||"")&&b.sub==="dbox").forEach(b=>{ const g=by[b.grp]=by[b.grp]||{x0:1e9,x1:-1e9}; g.x0=Math.min(g.x0,b.x0); g.x1=Math.max(g.x1,b.x1); });
+    let dev=0; Object.values(by).forEach(g=>{
+      if(!dc.some(x=>x<=g.x0+1)) dev=Math.max(dev,Math.abs(P*cL)); if(!dc.some(x=>x>=g.x1-1)) dev=Math.max(dev,Math.abs(P*cR)); });
+    if(dev>SKEW_TOL) out.push({id:"SKEW-D",k:"skewD",v:dev});
+    /* fronturile care se întâlnesc pe un despărțitor: linia dintre ele față de mijlocul lui */
+    const fr=bx.filter(b=>b.role==="cassetto_frontale"&&b.sub==="drawer").concat((+cfg.doors||0)===div.length+1?bx.filter(b=>b.role==="frontale"&&b.sub==="door"&&!b.alu):[]);
+    const ed=[...new Set(fr.map(b=>b.x0+"|"+b.x1))].map(z=>z.split("|").map(Number)).sort((a,b)=>a[0]-b[0]); let off=0;
+    for(let i=1;i<ed.length;i++){ const j=(ed[i-1][1]+ed[i][0])/2; if(Math.abs(ed[i][0]-ed[i-1][1])<12&&dc.length) off=Math.max(off,Math.min(...dc.map(x=>Math.abs(x-j)))); }
+    if(off>SKEW_SLOT) out.push({id:"SKEW-F",k:"skewF",v:off});
+  }
+  if(skewCache.size>200) skewCache.clear(); skewCache.set(key,out); return out;
+}
 function shelfHingeOf(cfg){ return opsAllOf(cfg).filter(w=>w.k==="opsShelfVsHinge"&&w.blocking); }
 /* restul avertismentelor motorului de găurire (neblocante): fiecare cheie o dată, cu text în limba aplicației */
 const OPS_NOTES=["opsTableRoundNote","opsKekuNarrow","opsDrawMoreNoHoles","opsBedFit","opsBandSeg","opsHingeNoGeom","opsNoHingePanel","opsPinMoved","opsPinUneven","opsSlideHole","opsPlateOut","opsBothSides","opsSlope","opsCurved","opsAwThin","opsHingeTB","opsKekuNoPanel","opsNoRailPanel","opsHandleFit","opsHandlePos","opsHingePos","opsHingeFew","opsJointThin","opsRazaSmall","opsRazaBig","opsRazaGrip","opsTiltNoDrill","opsWineNoDrill","opsGlassNoDrill","opsWaterfallNoDrill"];
@@ -17770,6 +17866,11 @@ function fixCandidates(cfg,row){
   const gi=(G&&G.in)||{};
   add("regen",{},"fxcRegen");
   if(cfg.geom&&Object.keys(cfg.geom).length) add("geomReset",{geom:null},"fxcGeom");
+  if(is("SKEW-W","SKEW-D","SKEW-F")){
+    add("skewSquare",{angL:null,angR:null},"fxcSquare");
+    if(is("SKEW-D")&&cfg.drawers>0) add("skewNoDrw",{drawers:0,secDrawers:null,secMode:null},"fxcNoDrw");
+    if(is("SKEW-F")&&cfg.tram>0&&!cfg.partitions) add("skewNoDiv",{tram:0,secMode:null,secDrawers:null},"fxcTram",{n:0});
+  }
   if(is("A3","A4","A5","A16","I4")){
     add("gapMin",{geom:{gap_ante:Math.max(3,+gi.gap_ante||0),gap_sup:Math.max(2,+gi.gap_sup||0),gap_inf:Math.max(2,+gi.gap_inf||0)}},"fxcGapMin");
     add("gapStd",{geom:{gap_ante:CARCASS_DEFAULTS.gap_ante,gap_sup:CARCASS_DEFAULTS.gap_sup,gap_inf:CARCASS_DEFAULTS.gap_inf}},"fxcGapStd");
@@ -17941,6 +18042,8 @@ function auditModule(cfg,pieces){
         why:t("shfWhy").replace("{y}",mm1(w.y)).replace("{h}",[...new Set(w.hy.map(mm1))].join(" · ")),
         source:t("shfSrc"),shelfFix:{y:w.y,t:w.t,up:w.up,down:w.down,hy:w.hy}});
     }
+    for(const w of skewOf(cfg))
+      failed.unshift({id:w.id,severity:"blocking",confidence:"alta",why:t(w.k).replace("{v}",mm1(w.v)),source:t("skewSrc")});
     for(const w of opsNotesOf(cfg))
       failed.push({id:"O-"+w.k,severity:"warn",confidence:"alta",why:(window.EBOpen&&EBOpen.OPS_NOTES.includes(w.k)?EBOpen.msg(w,t):opsMsg(w)),source:t("opsSrc")});
     return failed;
@@ -23515,7 +23618,7 @@ function svValidateHeight(inp){
 const SC_TYPES=["presa","interr","tubo","altro"];   // questi si risolvono con un decupaj nello schienale
 $("svWallH").addEventListener("input",()=>{
   const sv2=survey(); if(!sv2) return;
-  const v=parseInt($("svWallH").value,10);
+  const v=mmOf("svWallH",0);
   sv2.wallH=isFinite(v)&&v>0?v:null;
   svValidateHeight($("svWallH"));
   persist(); renderSvSteps(); if($("shRoom3D").classList.contains("open")) drawRoom3D();
@@ -24291,8 +24394,10 @@ function atSnapParts(p){
         c=byCfg[key]={list};
       }
       const a=[x.lung,x.larg].sort((u,v)=>v-u);
-      const all=c.list.filter(([r])=>{
-        const b=[+r.lung,+r.larg].sort((u,v)=>v-u); return r.role===(x.role||r.role)&&r.elemento===x.elemento&&Math.abs(a[0]-b[0])<1.5&&Math.abs(a[1]-b[1])<1.5; }).map(z=>z[1]);
+      /* două rânduri la 1 mm distanță (rama boiseriei: 60 și 61 mm) nu-și împart piesele: se ia numai cota cea mai apropiată */
+      const near=c.list.map(([r,q])=>{ const b=[+r.lung,+r.larg].sort((u,v)=>v-u), d0=Math.abs(a[0]-b[0]), d1=Math.abs(a[1]-b[1]);
+        return r.role===(x.role||r.role)&&r.elemento===x.elemento&&d0<1.5&&d1<1.5?{q,d:d0+d1}:null; }).filter(Boolean);
+      const dMin=near.reduce((m,z)=>Math.min(m,z.d),9), all=near.filter(z=>z.d<=dMin+.05).map(z=>z.q);
       if(all.length){ map.set(x,all[0]); map.all.set(x,all);
         const g=[key,x.elemento,x.role,a.map(v=>Math.round(v*10))].join("|"); (sib[g]=sib[g]||[]).push(x); }
     }catch(e){ console.warn(e); }
@@ -26789,12 +26894,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.232.0"; /* APP_VER-MARKER */
+const APP_VER="5.233.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v445";
+const SW_CACHE="ebanist-v446";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
