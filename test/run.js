@@ -9329,6 +9329,80 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-320: fără erori în pagină", !errs.length, errs.join("|"));
   }
 
+  /* D-329: vizorul 3D arată mereu proiectul și corpul alese, răspunde la fiecare buton și își revine după pierderea contextului grafic */
+  {
+    const c = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, serviceWorkers: "block" }), p = await c.newPage(), errs = [];
+    p.on("pageerror", e => errs.push(String(e).slice(0, 160))); p.on("console", m => { if (/viewer3d|^ops:|^corp:/.test(m.text())) errs.push(m.text().slice(0, 160)); });
+    await p.goto(URL + "?lang=ro"); await p.waitForFunction(() => window.MAT_LOADED === true && window.GL3D && state.seenIntro, null, { timeout: 20000 });
+    const gl = await p.evaluate(() => { closeSheets(); window.__w = ms => new Promise(r => setTimeout(r, ms));
+      window.__px = () => { const g = $("gl3d"), d = document.createElement("canvas"); d.width = d.height = 48; const x = d.getContext("2d"); x.drawImage(g, 0, 0, 48, 48); return Array.from(x.getImageData(0, 0, 48, 48).data); };
+      window.__diff = (a, b) => { let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 12) n++; return n; };
+      window.__see = () => ({ body: (GL3D.model() || { cfg: {} }).cfg.name, form: $("bName").value, room: GL3D.roomInfo().room, chips: [...document.querySelectorAll("#buildAsm [data-as]")].map(b => b.dataset.as).join() }); return GL3D.ok; });
+    ok("D-329: vizorul WebGL pornește în suită", gl);
+    const f = await p.evaluate(async () => { const o = {};
+      const mk = (name, L) => { const q = { id: uid(), name, date: dayISO(), pieces: [], geomVersion: GEOM_VERSION }; state.projects.unshift(q); state.activeId = q.id; L.forEach(x => generateInto(q, x)); return q; };
+      const B = mk("PB", [{ ...PRESETS.libreria, name: "B1" }, { ...PRESETS.base, name: "B2" }]), C = mk("PC", []), A = mk("PA", [{ ...PRESETS.cassettiera, name: "A1" }]); persist();
+      openProject3D(A); await __w(300); o.a = __see();
+      state.activeId = B.id; persist(); setView("projects"); setView("build"); await __w(300); o.b = __see();
+      document.querySelector('#buildAsm [data-as="B2"]').click(); await __w(200); o.b2 = __see();
+      state.activeId = A.id; setView("projects"); setView("build"); state.activeId = C.id; setView("projects"); setView("build"); await __w(300); o.c = __see();
+      $("bName").value = "Schita"; $("bName").dispatchEvent(new Event("input")); await __w(100); const D = mk("PD", []); setView("projects"); setView("build"); await __w(200); o.d = __see();
+      return o; });
+    ok("D-329: alt proiect activ = corpurile lui în 3D, nu cele dinainte", f.a.body === "A1" && f.b.body === "B1" && f.b.form === "B1", JSON.stringify(f));
+    ok("D-329: corpurile neașezate în Releveu se pot alege", f.b.chips === "B1,B2" && f.b2.body === "B2" && f.b2.form === "B2", JSON.stringify(f));
+    ok("D-329: un proiect fără corpuri nu arată mobila altuia; schița negenerată nu se pierde", f.c.form === "" && f.d.form === "Schita", JSON.stringify(f));
+    const r = await p.evaluate(async () => { const o = { btn: {} }; await demoLoad("living"); closeSheets(); openProject3D(proj()); await __w(500); o.room = __see().room;
+      const tot = async () => { asmSel = ""; asmSig = null; drawPreview(); await __w(300); };
+      for (const id of ["btnOpen3d", "btnHw3d", "btnHoles3d", "btnDims3d", "btnNums3d", "btnExplode"]) { await tot(); const a = __px(); $(id).click(); await __w(450); o.btn[id] = __diff(a, __px()) > 15 && $(id).classList.contains("on"); $(id).click(); }
+      await tot(); $("bL").value = "777"; $("bL").dispatchEvent(new Event("input")); await __w(250); o.edit = !__see().room && GL3D.model().cfg.L === 777;
+      await tot(); document.querySelectorAll("#presetChips button")[3].click(); await __w(250); o.preset = !__see().room && __see().body === $("bName").value;
+      const q = proj(), n0 = asmMods()[1], keep = q.configs[n0]; await tot(); q.configs[n0] = { ...keep, matBody: "nu_exista", matBack: "nu_exista", matFront: "nu_exista", mat: "nu_exista", L: -5 };
+      let bad = false; try { buildModule(q.configs[n0]); } catch (e) { bad = true; } asmSel = ""; asmSig = null; drawPreview(); o.note = !bad || ($("asmNote") || { textContent: "" }).textContent.includes(n0); q.configs[n0] = keep; roomOpen = 0; await tot(); return o; });
+    ok("D-329: în camera întreagă fiecare unealtă schimbă desenul", r.room && Object.values(r.btn).every(Boolean), JSON.stringify(r));
+    ok("D-329: o cotă sau un tip schimbat din camera întreagă se vede imediat pe corp", r.edit && r.preset && r.note, JSON.stringify(r));
+    /* un corp deschis singur e corpul salvat: aceleași piese, aceleași cutii 3D după trecerea prin formular */
+    const rt = await p.evaluate(async () => { const bad = []; let n = 0; const J = c => { const b = buildModule(c); return JSON.stringify([b.pieces.map(q => [q.elemento, q.pz, q.lung, q.larg, q.sp, q.mat, q.bordo]), b.boxes.map(q => [q.role, q.sub, q.x0, q.x1, q.y0, q.y1, q.z0, q.z1].map(v => typeof v === "number" ? Math.round(v) : v))]); };
+      const chk = (w, c, name) => { let a; try { a = J(c); } catch (e) { return; } n++; try { buildLoad({ ...c, name }, name); if (J(cfgFromForm()) !== a) bad.push(w + name); } catch (e) { bad.push(w + name + " " + e.message); } };
+      for (const d of ["bedroom", "living", "kitchen"]) { await demoLoad(d); for (const k of buildNames(proj())) chk(d + "/", proj().configs[k], k); }
+      const L = await (await fetch("demo/calma-materica.json")).json(); for (const q of L.projects || L) for (const k in q.configs) if (!["blat", "cadru"].includes(q.configs[k].type)) chk("calma/", q.configs[k], k);
+      for (const k in PRESETS) chk("preset/", PRESETS[k], k);
+      const M = { matBody: "bianco_19", matFront: "bianco_19", matBack: "pfl3" };
+      for (const u in KITCHEN_UNITS) { const r = buildUnit({ t: 19 }, u, {}); if (r.cfg) chk("unit/", { ...M, ...r.cfg }, u); }
+      chk("", { ...PRESETS.lambriu, ...M, P: 22, corner: "sx", wall2: 1, L2: 1500, lamCuts: [{ x: 200, y: 300, w: 80, h: 80, wall: "B" }] }, "lambriu B");
+      chk("", { ...PRESETS.libreria, matRipiano: "pal18_alb" }, "raft alt material"); buildLoad({ ...PRESETS.armadio, name: "" }, ""); return { n, bad }; });
+    ok("D-329: un corp deschis singur e exact corpul salvat (nișe, LED, materiale pe rol, tăieturi pe peretele B)", rt.n > 200 && !rt.bad.length, JSON.stringify(rt).slice(0, 600));
+    const eo = await p.evaluate(async () => { asmSel = "__body"; buildLoad({ ...PRESETS.armadio, name: "Cant" }, "__body"); drawPreview(); await __w(200); const pk = GL3D.model().ops.pieces.find(q => q.role === "fianco").pk; GL3D.select(pk);
+      const on = () => [...document.querySelectorAll("#vSel [data-eov].on")].map(b => b.dataset.eov).join(); const a = on(); document.querySelector("#vSel [data-eov=none]").click(); await __w(150); const b = on(); GL3D.select(null); return [a, b]; });
+    ok("D-329: panoul de cant al piesei arată alegerea nouă", eo[0] !== eo[1] && /^L0,C0/.test(eo[1]), eo.join(" → "));
+    /* nicio foaie nu iese din ecran, pe patru mărimi (pe calculator «La circular» se deschidea pe jumătate afară) */
+    { const vp = p.viewportSize(), out = []; await p.evaluate(async () => { const s = document.createElement("style"); s.id = "noTr"; s.textContent = "*{transition:none!important;animation:none!important}"; document.head.append(s); await demoLoad("bedroom"); setView("nest"); sawOpen(); });
+      for (const [width, height] of [[1366, 800], [820, 1180], [412, 915], [915, 412]]) { await p.setViewportSize({ width, height }); await p.waitForFunction(w => innerWidth === w, width); await p.waitForTimeout(200);
+        out.push(...await p.evaluate(async () => { const bad = []; for (const s of document.querySelectorAll(".sheet")) { closeSheets(); openSheet(s.id); await new Promise(r => requestAnimationFrame(() => r())); const off = () => { const r = s.getBoundingClientRect(); return r.top < -1 || r.left < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1 ? [r.left, r.top, r.right, r.bottom].map(Math.round) + "" : ""; };
+            /* sub sarcină foaia poate fi prinsă în mișcare: se măsoară din nou după ce s-a așezat; una care chiar iese rămâne ieșită */
+            if (off()) { await new Promise(r => setTimeout(r, 600)); if (off()) bad.push(s.id + "@" + innerWidth + ":" + off()); } } closeSheets(); return bad; })); }
+      await p.waitForTimeout(500); const nv = await p.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), st = () => [NAV.hist === navDepth(), history.state && history.state.eb === NAV.hist, document.querySelectorAll(".sheet.on").length].join(); const o = [st()];
+        openSheet("shTools"); await w(200); closeSheets(); openSheet("shProject"); await w(400); o.push(st()); setView("projects"); closeSheets(); openSheet("shTools"); await w(400); o.push(st()); history.back(); await w(400); o.push(st()); return o; });
+      ok("D-329: «Înapoi» rămâne aliniat cu foile: închide una, deschide alta, foaia nouă rămâne deschisă", nv.join(" ") === "true,true,0 true,true,1 true,true,1 true,true,0", nv.join(" "));
+      await p.evaluate(() => document.getElementById("noTr").remove()); if (vp) await p.setViewportSize(vp); await p.waitForTimeout(300);
+      ok("D-329: nicio foaie nu iese din ecran (telefon în picioare și culcat, tabletă, calculator)", !out.length, out.join(" ")); }
+    /* pornire fără rețea: catalogul de materiale se cere din nou când revine, fără reîncărcarea paginii */
+    { const c2 = await browser.newContext({ viewport: { width: 412, height: 915 }, serviceWorkers: "block" }), q = await c2.newPage(); let off = true; q.setDefaultTimeout(60000);
+      await q.route(/\/app\/data\/materials-/, r => off ? r.abort() : r.continue()); await q.goto(p.url()); await q.waitForFunction(() => window.GL3D && typeof setView === "function" && !MAT_BUSY); await q.waitForTimeout(1500);
+      const a = await q.evaluate(() => { closeSheets(); setView("build"); return MAT_LOADED; }); off = false; await q.evaluate(() => window.dispatchEvent(new Event("online"))); await q.waitForFunction(() => MAT_LOADED); await q.waitForTimeout(700);
+      const n = await q.evaluate(() => GL3D.ok ? GL3D.meshKinds().length : 1); await c2.close(); ok("D-329: pornit fără rețea, 3D-ul apare singur când revine rețeaua", a === false && n > 0, a + " → " + n); }
+    errs.length && ok("D-329: fără erori de desen până la pierderea contextului", false, errs.join("|"));
+    const l = await p.evaluate(async () => { const o = [], blank = () => { const a = __px(); let n = 0; for (let i = 4; i < a.length; i += 4) if (a[i] !== a[i - 4] || a[i + 1] !== a[i - 3]) n++; return n < 60; };
+      const ext = () => $("gl3d").getContext("webgl2").getExtension("WEBGL_lose_context");
+      await demoLoad("living"); closeSheets(); openProject3D(proj()); await __w(500);
+      let x = ext(); x.loseContext(); await __w(300); x.restoreContext(); await __w(900); o.push(["restored", GL3D.ok, blank(), __see().room]);
+      ext().loseContext(); await __w(3600); o.push(["revive", GL3D.ok, blank(), __see().room, $("gl3d").dataset.ctl]);
+      setView("survey"); $("btnRoom3D").click(); await __w(400); ext().loseContext(); await __w(3600); o.push(["sheet", GL3D.ok, blank(), __see().room]);
+      ext().loseContext(); await __w(3600); o.push(["svg", GL3D.ok, $("svgRoom3D").children.length > 5]); closeSheets(); setView("build"); await __w(300); o.push(["svgBuild", $("svg3d").style.display, $("svg3d").children.length > 5]); return o; });
+    ok("D-329: contextul grafic pierdut nu lasă ecranul gol: revine, se reface sau trece pe desenul simplu", JSON.stringify(l) === '[["restored",true,false,true],["revive",true,false,true,"1"],["sheet",true,false,true],["svg",false,true],["svgBuild","block",true]]', JSON.stringify(l));
+    ok("D-329: fără erori în pagină", !errs.filter(e => /^\w*Error/.test(e)).length, errs.join("|"));
+    await c.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

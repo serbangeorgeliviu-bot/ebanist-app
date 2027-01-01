@@ -3,6 +3,22 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.232.0 — 31 decembrie 2026
+
+**Vizorul 3D arată mereu ce ai deschis (D-329).** Ecranul 3D putea rămâne gol sau putea arăta mobila altui proiect.
+
+- Când telefonul oprea grafica 3D (memorie puțină, aplicația lăsată în fundal), ecranul rămânea gol până la repornire. Acum se reface singur. Dacă dispozitivul nu mai poate, apare desenul simplu.
+- «Proiectează» arată corpurile proiectului deschis, nu pe ale celui dinainte. Înainte, «Generează» putea pune mobila unui proiect în altul.
+- Se pot alege toate corpurile proiectului, și cele neașezate în Releveu. Sub cameră scrie ce corpuri lipsesc din ea și de ce.
+- O cotă schimbată, un tip ales sau un corp nou se văd imediat, chiar dacă pe ecran era camera întreagă.
+- În camera întreagă, «Deschide» deschide ușile și sertarele, iar Feronerie, Găuri, Cote, Numere, Montaj și Video trec pe un corp. Înainte butoanele se aprindeau fără efect.
+- Panoul de cant al piesei arată alegerea nouă după fiecare atingere.
+- **Un corp deschis singur e exact corpul salvat.** Nișele de mașină de spălat vase și de hotă se deschideau ca dulapuri obișnuite, benzile LED de pe laterale, aparatele încastrate și materialul propriu al rafturilor sau al soclului dispăreau, iar «Generează» le pierdea din proiect. Dacă ai regenerat un astfel de corp într-o versiune mai veche, verifică-l.
+- Pe telefoane lente, o foaie deschisă imediat după închiderea alteia se putea închide singură. Nu se mai întâmplă, iar «Înapoi» merge ca înainte.
+- Pe semnal slab, catalogul de materiale se încarcă mai repede. Pornită fără rețea și fără date salvate, aplicația îl cere din nou singură când revine rețeaua; înainte, 3D-ul rămânea gol până la reîncărcare.
+- Pe calculator, «La circular» ocupă tot ecranul. Înainte se deschidea pe jumătate în afara lui, fără butonul ✕ și fără prima cotă.
+- Un corp care nu se poate construi nu mai lasă pe ecran corpul dinainte și nu mai ascunde lista de corpuri.
+
 ## 5.231.1 — 30 decembrie 2026
 
 **Ușile rigate nu mai cer o placă în plus (D-328).** Rigatura se frezează pe ușa deja tăiată, dar planul de tăiere o punea pe o placă a ei, iar placa ajungea și în comanda către furnizor.
