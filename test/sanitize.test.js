@@ -166,7 +166,7 @@ test("D-340: forma unui proiect stricat se repară, iar unul sănătos rămâne 
 test("D-340: tot ce cere pagina la pornire e în pachetul fără internet", () => {
   const fs = require("fs"), path = require("path"), root = path.join(__dirname, ".."), rd = f => fs.readFileSync(path.join(root, f), "utf8");
   const sw = rd("app/sw.js"), html = rd("app/index.html");
-  const need = [...html.matchAll(/<script[^>]+src="([^"]+)"/g), ...html.matchAll(/<link href="([^"]+)" rel="stylesheet"/g), ...rd("fonts/fonts.css").matchAll(/url\(([^)]+)\)/g)].map(m => m[1]).filter(u => !/^https?:|\?rev=/.test(u));   // ?rev= = calea de rezervă pentru un motor vechi din cache
+  const need = [...html.matchAll(/<script[^>]+src="([^"]+)"/g), ...html.matchAll(/<link href="([^"]+)" rel="stylesheet"/g), ...rd("fonts/fonts.css").matchAll(/url\(([^)]+)\)/g)].map(m => m[1]).filter(u => !/^https?:/.test(u) && !u.includes("?rev="));   // ?rev= = calea de rezervă pentru un motor vechi din cache
   assert.ok(need.length > 50);
   for (const u of need) { assert.ok(sw.includes('"' + u + '"'), u + " lipsește din sw.js"); assert.ok(fs.existsSync(path.join(root, u[0] === "/" ? u : "app/" + u)), u); }
 });
