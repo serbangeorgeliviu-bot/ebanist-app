@@ -70,7 +70,7 @@
         P.push({ t: "line", s1: cs + w / 2, k1: -t - 0.9 * u, s2: cs + w / 2, k2: 0.9 * u, c: "sp-ob sp-jamb" });
         P.push({ t: "line", s1: cs - w / 2, k1: -t / 2, s2: cs + w / 2, k2: -t / 2, c: "sp-ob sp-thin" });
         if (type === "finestra") P.push({ t: "line", s1: cs - w / 2, k1: -t / 2 + 0.8 * u, s2: cs + w / 2, k2: -t / 2 + 0.8 * u, c: "sp-ob" });
-        var lp = ob && root.EBRoom3D && root.EBRoom3D.leafParts(ob, w, 0);   /* D-336: canaturile alese */
+        var lp = ob && root.EBRoom3D && root.EBRoom3D.leafParts(ob, w, 0);   /* D-337: canaturile alese */
         if (lp) {
           lp.leaves.forEach(function (l, li) {
             var h = cs - w / 2 + l.h, sg = lp.op === "out" ? -1 : 1, k0 = lp.op === "out" ? -t : 0;

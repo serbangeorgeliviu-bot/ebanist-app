@@ -3,7 +3,7 @@
  * check({mods,frames,decor,catalog,passMin}) — coordonate de cameră (mm), planul = x,y:
  *   mods: [{name,yLo,yHi,foot:[{x,y}],n:{x,y}|null (spre unde e fața),wall (nr. peretelui),off,aisle (se stă în fața lui),swings:[{kind,poly,yLo,yHi}]}]
  *   frames: [{i,a,b}]; decor = p.decor; catalog = EBDecor.CATALOG
- *   leaves: [{id,name,wall,poly,yLo,yHi}] canaturile ușilor și ferestrelor camerei (D-336); solids: [{name,foot,yLo,yHi}] ce iese din perete (calorifer, stâlp)
+ *   leaves: [{id,name,wall,poly,yLo,yHi}] canaturile ușilor și ferestrelor camerei (D-337); solids: [{name,foot,yLo,yHi}] ce iese din perete (calorifer, stâlp)
  *     → în hits: {t:"leaf",o:id,a:nume, b|d|wall}; în both: {a,b,o}
  * → { hits:[{t:"door"|"drawer",a,d}], pass:[{a,b|wall|d,mm,open}], both:[{a,b}] }  (d = tipul obiectului de decor)
  * test/clear.test.js */
@@ -54,7 +54,7 @@
     })));
     for (let i = 0; i < mods.length; i++) for (let j = i + 1; j < mods.length; j++)
       if (mods[i].swings.some(a => mods[j].swings.some(b => vOver(a, b) && hit(a.poly, b.poly, TOL)))) both.push({ a: mods[i].name, b: mods[j].name });
-    /* D-336: canatul deschis al ușii sau ferestrei camerei față de corpuri, decor, ce iese din perete și ceilalți pereți (80 mm grosime, în afară) */
+    /* D-337: canatul deschis al ușii sau ferestrei camerei față de corpuri, decor, ce iese din perete și ceilalți pereți (80 mm grosime, în afară) */
     const LV = o.leaves || [], SD = o.solids || [];
     LV.forEach(l => { const say = (k, w) => once("l|" + l.id + "|" + k, () => hits.push(Object.assign({ t: "leaf", o: l.id, a: l.name }, w))), at = (P, v) => vOver(l, v) && hit(l.poly, P, TOL);
       mods.forEach(m => { if (at(m.foot, m)) say("m" + m.name, { b: m.name }); else if (m.swings.some(sw => at(sw.poly, sw))) once("b|" + l.id + "|" + m.name, () => both.push({ a: l.name, b: m.name, o: l.id })); });
