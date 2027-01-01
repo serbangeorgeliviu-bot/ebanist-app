@@ -9545,6 +9545,54 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await c.close();
   }
 
+  /* D-338: lupa în plan, în «Camera în 3D» și în vizor; numai privește, nu schimbă vederea sau selecția */
+  {
+    head("Lupa (D-338)");
+    const c = await browser.newContext({ viewport: { width: 1280, height: 860 }, serviceWorkers: "block" }), p = await c.newPage(), errs = []; p.on("pageerror", e => errs.push(String(e)));
+    await p.goto(URL, { waitUntil: "load" }); await p.waitForFunction(() => window.EBLoupe && window.MAT_LOADED === true); await p.waitForTimeout(600);
+    await p.evaluate(async () => {
+      const q = { id: uid(), name: "P337", date: dayISO(), pieces: [], geomVersion: GEOM_VERSION }; closeSheets(); state.lang = "ro"; state.projects.unshift(q); state.activeId = q.id; persist(); setView("survey"); applyLang && applyLang();
+      const sv = survey(); sv.walls = [4200, 3100, 4200, 3100].map((len, i) => ({ id: "w" + i, len, angle: 90, bow: null })); sv.heights = [2540, 2535, 2550]; sv.wallH = 2550;
+      sv.obstacles = [{ id: "pz", type: "presa", wall: "w0", fromCorner: 600, fromFloor: 300, w: 80, h: 80 }]; persist(); renderSurvey(); EBLoupe.sync();
+      $("svgPlan").scrollIntoView({ block: "center" });
+    });
+    await p.waitForTimeout(300);
+    const pt = sel => p.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, sel);
+    const see = () => p.evaluate(() => { const e = document.querySelector(".loupe"); if (!e || e.hidden) return null; const r = e.getBoundingClientRect(), v = e.children[0], g = v.style.display === "none" ? null : v.getContext("2d").getImageData(0, 0, v.width, v.height).data, S = new Set(); if (g) for (let i = 0; i < g.length; i += 388) S.add(g[i] >> 3 << 10 | g[i + 1] >> 3 << 5 | g[i + 2] >> 3); return { r: [r.left, r.top, r.right, r.bottom].map(Math.round), vb: e.children[1].getAttribute("viewBox"), col: S.size, svg: e.children[1].style.display !== "none" }; });
+    const ob = await pt('#svgPlan [data-ob="pz"]');
+    await p.mouse.move(ob.x, ob.y); await p.waitForTimeout(150); const off = await see();
+    await p.click("#btnLoupePlan"); await p.evaluate(() => $("svgPlan").scrollIntoView({ block: "center" })); await p.waitForTimeout(150); const o2 = await pt('#svgPlan [data-ob="pz"]');
+    await p.mouse.move(o2.x + 3, o2.y); await p.mouse.move(o2.x, o2.y); await p.waitForTimeout(250); const plan = await see();
+    const z = await p.evaluate(([x, y]) => { const m = $("svgPlan").getScreenCTM(), q = new DOMPoint(x, y).matrixTransform(m.inverse()), v = document.querySelector(".loupe svg").viewBox.baseVal, L = document.querySelector(".loupe svg").getBoundingClientRect(); return { dx: Math.abs(v.x + v.width / 2 - q.x) * m.a, dy: Math.abs(v.y + v.height / 2 - q.y) * m.a, k: L.width / v.width / m.a, lbl: $("btnLoupePlan").textContent, pr: $("btnLoupePlan").getAttribute("aria-pressed") }; }, [o2.x, o2.y]);
+    ok("D-338: lupa nu apare până nu o pornești; în plan arată de 3 ori mai mare exact ce e sub mouse", off === null && plan && plan.svg && z.dx < 1 && z.dy < 1 && Math.abs(z.k - 3) < 0.05 && z.lbl === "Lupă" && z.pr === "true", JSON.stringify({ off, plan, z }));
+    await p.mouse.move(5, 5); await p.waitForTimeout(150); ok("D-338: dispare când mouse-ul iese de pe desen", (await see()) === null);
+    const d3 = async (open, sel) => {
+      await p.evaluate(open); await p.waitForTimeout(1500); const gl = await p.evaluate(() => !!(window.GL3D && GL3D.ok && $("gl3d").clientWidth)); const q = await pt(gl ? "#gl3d" : sel);
+      const V = () => p.evaluate(() => JSON.stringify([VIEW.yaw, VIEW.pitch, VIEW.zoom, asmSel])); const v0 = await V(); await p.mouse.move(q.x + 20, q.y); await p.mouse.move(q.x, q.y); await p.waitForTimeout(700);
+      const r = await see(), same = await p.evaluate(() => { const a = $("gl3d"); return [a.width, a.height].join(); }); return { gl, r, same: v0 === await V(), sz: same }; };
+    const room = await d3(() => { $("btnRoom3D").click(); }, "#svgRoom3D");
+    ok("D-338: în «Camera în 3D» butonul există, iar lupa arată camera, fără să rotească vederea", await p.evaluate(() => !!document.querySelector("#room3dSheet [data-loupe].on, .sheet [data-loupe].on, [data-loupe].chip.sm.on")) && room.r && room.same && (!room.gl || room.r.col > 3), JSON.stringify(room));
+    const bld = await d3(() => { closeSheets(); setView("build"); buildLoad && 0; drawPreview(); window.scrollTo(0, 0); }, "#svg3d");
+    /* ce arată centrul lupei = ce e pe pânză sub cursor, în mai multe puncte; cel puțin unul are detaliu, nu o față netedă */
+    const pts = []; if (bld.gl) for (const [fx, fy] of [[0.4, 0.5], [0.5, 0.55], [0.44, 0.5], [0.6, 0.8]]) {
+      const q = await p.evaluate(([a, b]) => { const r = $("gl3d").getBoundingClientRect(); return { x: Math.round(r.left + r.width * a), y: Math.round(r.top + r.height * b) }; }, [fx, fy]);
+      await p.mouse.move(q.x, q.y); await p.waitForTimeout(700); const s1 = await see();
+      const px = await p.evaluate(([x, y]) => { const g = $("gl3d"), r = g.getBoundingClientRect(), k = g.width / r.width, c2 = document.createElement("canvas"); c2.width = g.width; c2.height = g.height; const a = c2.getContext("2d"); a.drawImage(g, 0, 0); const v = document.querySelector(".loupe canvas"), m = v.width / 2, avg = (C, X, Y, n) => { const D = C.getImageData(X - n, Y - n, 2 * n + 1, 2 * n + 1).data, o = [0, 0, 0]; for (let i = 0; i < D.length; i += 4) for (let j = 0; j < 3; j++) o[j] += D[i + j]; return o.map(z => z / (D.length / 4)); }; const A = avg(a, (x - r.left) * k, (y - r.top) * k, 2), B = avg(v.getContext("2d"), m, m, 6); return Math.max(...A.map((z, i) => Math.abs(z - B[i]))); }, [q.x, q.y]);
+      pts.push([s1 && s1.col, Math.round(px)]); }
+    ok("D-338: în vizor lupa arată exact locul de sub cursor, randat mai aproape, vederea rămâne aceeași", bld.r && bld.same && (!bld.gl || (pts.every(x => x[0] && x[1] < 30) && pts.some(x => x[0] > 6))), JSON.stringify([pts, bld]));
+    await p.click("#btnLoupe3d"); const q3 = await pt(bld.gl ? "#gl3d" : "#svg3d"); await p.mouse.move(q3.x, q3.y); await p.waitForTimeout(300); ok("D-338: al doilea clic o oprește", (await see()) === null);
+    ok("D-338: fără erori în pagină", !errs.length, errs.join("|")); await c.close();
+    /* telefon: apăsare lungă = lupa, mișcarea scurtă = ca înainte */
+    const m = await browser.newContext({ viewport: { width: 390, height: 820 }, isMobile: true, hasTouch: true, serviceWorkers: "block" }), t = await m.newPage(), te = []; t.on("pageerror", e => te.push(String(e)));
+    await t.goto(URL, { waitUntil: "load" }); await t.waitForFunction(() => window.EBLoupe && window.MAT_LOADED === true); await t.waitForTimeout(3600);
+    await t.evaluate(() => { closeSheets(); setView("build"); drawPreview(); EBLoupe.set(true); }); await t.waitForTimeout(1200);
+    const b = await t.evaluate(() => { const e = GL3D.ok && $("gl3d").clientWidth ? $("gl3d") : $("svg3d"), r = e.getBoundingClientRect(); for (let y = Math.max(r.top, 70) + 20; y < Math.min(r.bottom, innerHeight - 90); y += 15) if ([0, 50, 100].every(d => [-30, 0, 30].every(g => e.contains(document.elementFromPoint(r.left + r.width / 2 + d - 40, y + g))))) return { x: r.left + r.width / 2 - 40, y }; return null; });   /* un loc liber, nu un buton din bară */
+    const cdp = await m.newCDPSession(t), touch = (type, x, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] }), vis = () => t.evaluate(() => [EBLoupe.visible(), Math.round(VIEW.yaw * 1000)]);
+    const a0 = await vis(); await touch("touchStart", b.x, b.y); await t.waitForTimeout(650); const a1 = await vis(); await touch("touchMove", b.x + 40, b.y + 10); await touch("touchMove", b.x + 70, b.y + 20); await t.waitForTimeout(200); const a2 = await vis(); await touch("touchEnd"); await t.waitForTimeout(200); const a3 = await vis();
+    await touch("touchStart", b.x, b.y); await touch("touchMove", b.x + 40, b.y); await touch("touchMove", b.x + 90, b.y); await t.waitForTimeout(500); const a4 = await vis(); await touch("touchEnd");
+    ok("D-338: pe telefon, ținut apăsat = lupa urmează degetul fără să rotească; o tragere obișnuită rotește ca înainte", !a0[0] && a1[0] && a2[0] && !a3[0] && a2[1] === a0[1] && a3[1] === a0[1] && !a4[0] && a4[1] !== a0[1] && !te.length, JSON.stringify([a0, a1, a2, a3, a4, te])); await m.close();
+  }
+
   /* D-330: camera goală în 3D, obstacole cu nume și adâncime, tabelul de găuri lângă desenul mărit */
   {
     head("Camera goală în 3D, obstacole cu nume, găurile lângă desen (D-330)");

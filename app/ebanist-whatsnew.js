@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.237.0", date: "2027-01-01", t: {
+      en: { title: "A magnifier, in the plan and in 3D", items: ["Tap “Magnifier” in Survey, in “Room in 3D” or in the 3D view. A small round window follows the mouse and shows what is under it, enlarged. On a phone, press and hold, then move your finger."] },
+      ro: { title: "O lupă, în plan și în 3D", items: ["Apasă «Lupă» în Releveu, în «Camera în 3D» sau în vederea 3D. O ferestruică rotundă urmează mouse-ul și arată mărit ce e sub el. Pe telefon ții apăsat, apoi muți degetul."] },
+      it: { title: "Una lente, in pianta e in 3D", items: ["Tocca «Lente» nel Rilievo, in «Camera in 3D» o nella vista 3D. Una piccola finestra rotonda segue il mouse e mostra ingrandito ciò che c’è sotto. Sul telefono tieni premuto, poi sposta il dito."] },
+      fr: { title: "Une loupe, sur le plan et en 3D", items: ["Touchez « Loupe » dans le Relevé, dans « Pièce en 3D » ou dans la vue 3D. Une petite fenêtre ronde suit la souris et agrandit ce qui se trouve dessous. Sur téléphone, maintenez appuyé, puis déplacez le doigt."] },
+      de: { title: "Eine Lupe, im Plan und in 3D", items: ["Tippen Sie auf „Lupe“ im Aufmaß, in „Raum in 3D“ oder in der 3D-Ansicht. Ein kleines rundes Fenster folgt der Maus und zeigt vergrößert, was darunter liegt. Am Telefon gedrückt halten und dann den Finger bewegen."] },
+      pl: { title: "Lupa, na planie i w 3D", items: ["Dotknij „Lupa” w Pomiarze, w „Pomieszczenie w 3D” lub w widoku 3D. Małe okrągłe okno podąża za myszą i pokazuje w powiększeniu to, co jest pod nią. Na telefonie przytrzymaj, a potem przesuń palec."] },
+      es: { title: "Una lupa, en el plano y en 3D", items: ["Toca «Lupa» en Medición, en «Habitación en 3D» o en la vista 3D. Una pequeña ventana redonda sigue al ratón y muestra ampliado lo que hay debajo. En el teléfono, mantén pulsado y luego mueve el dedo."] }
+    } },
     { v: "5.236.0", date: "2027-01-01", t: {
       en: { title: "Room doors and windows with real leaves", items: ["In Survey, doors and windows now have one or two leaves, also of different widths, and an opening direction. The app suggests from the width, you choose.", "In “Room in 3D” they open and close. “Does it all open?” says if an open leaf hits furniture, a radiator, a wall or another door.", "Give sockets, doors, windows or radiators a colour, or tap “Highlight” to see them all at once in 3D."] },
       ro: { title: "Ușile și ferestrele camerei, cu canaturile lor", items: ["În Releveu, ușile și ferestrele au acum unul sau două canaturi, și inegale, și sens de deschidere. Aplicația propune după lățime, tu alegi.", "În «Camera în 3D» se deschid și se închid. «Se deschide tot?» spune dacă un canat deschis lovește mobila, un calorifer, un perete sau altă ușă.", "Dai o culoare prizelor, ușilor, ferestrelor sau caloriferelor ori apeși «Evidențiază» ca să le vezi pe toate deodată în 3D."] },

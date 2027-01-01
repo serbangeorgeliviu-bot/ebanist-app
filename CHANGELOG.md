@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.237.0 — 1 ianuarie 2027
+
+**Lupă în plan și în 3D (D-338).** Butonul «Lupă» e în Releveu, în «Camera în 3D» și în bara vederii 3D. O ferestruică rotundă urmează mouse-ul și arată de trei ori mai mare ce e sub el; 3D-ul e desenat din nou mai aproape, deci rămâne clar. Pe telefon ții apăsat, apoi muți degetul. Vederea, selecția și proiectul nu se schimbă.
+
 ## 5.236.0 — 1 ianuarie 2027
 
 **Ușile și ferestrele camerei au canaturi, sens de deschidere și culoare (D-336).**
