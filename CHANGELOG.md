@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.234.1 — 1 ianuarie 2027
+
+**Glisierele și sertarele Blum din Catalog, în limba aplicației.** Titlurile listei apăreau în engleză în toate limbile, iar câteva în română. Traducerile existau deja în fișe; lista nu le folosea. Căutarea merge acum și în limba aplicației, iar numele din catalogul Blum se găsesc în continuare.
+
 ## 5.234.0 — 1 ianuarie 2027
 
 **Numele din proiectele demo urmează limba aplicației (D-333).** Proiectul, dosarele, corpurile și exemplul de pornire se traduc la schimbarea limbii și la pornire, și pentru demo-urile deja încărcate. Numele scrise de om rămân. Termenul intern „verificat:false” nu mai apare în texte. Un demo cu ofertă, recepție sau comandă Atelier nu se atinge.
