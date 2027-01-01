@@ -16,8 +16,10 @@ const HOOK=`
 const http=require("http"),fs=require("fs"),path=require("path");let chromium; try{ ({chromium}=require("playwright")); }catch(e){ ({chromium}=require("/opt/node22/lib/node_modules/playwright")); }
 const root=path.resolve(process.env.ROOT||path.join(__dirname,".."));
 const CSP=(fs.readFileSync(root+"/netlify.toml","utf8").match(/Content-Security-Policy = "([^"]+)"/)||[])[1]||"";
+const FILES=new Map(); (function walk(d,u){ for(const e of fs.readdirSync(d,{withFileTypes:true})){ if(/^(\.|node_modules$|social$|android$|ios$|test$)/.test(e.name)) continue; const p=path.join(d,e.name); if(e.isDirectory()) walk(p,u+e.name+"/"); else if(e.isFile()) FILES.set(u+e.name,p); } })(root,"/");
 const start=async(o={})=>{
- const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.url.split("?")[0]));if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,"index.html");if(!f.startsWith(root)||!fs.existsSync(f)){r.statusCode=404;return r.end();}
+ const srv=http.createServer((q,r)=>{/* numai fișiere din repo: lista se face o dată la pornire, cererea doar alege din ea */
+ let u; try{ u=decodeURIComponent(q.url.split("?")[0]); }catch(x){ u=""; } if(u.endsWith("/")) u+="index.html"; const f=FILES.get(u); if(!f){r.statusCode=404;return r.end();}
  r.setHeader("content-type",{".html":"text/html",".js":"text/javascript",".json":"application/json",".css":"text/css",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".avif":"image/avif",".woff2":"font/woff2",".webmanifest":"application/manifest+json"}[path.extname(f)]||"application/octet-stream");if(CSP)r.setHeader("Content-Security-Policy",CSP);if(f.endsWith("/viewer3d.js")){return r.end(fs.readFileSync(f,"utf8")+HOOK);}fs.createReadStream(f).pipe(r);});
  await new Promise(r=>srv.listen(0,"127.0.0.1",r));
  const b=await chromium.launch({executablePath:process.env.CHROME_PATH||["/opt/pw-browsers/chromium"].find(p=>fs.existsSync(p)),args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--no-sandbox"]});
