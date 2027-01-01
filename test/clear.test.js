@@ -59,7 +59,21 @@ test("tipurile de decor există, pragul stă în limite, textele sunt complete �
   [...C.SOFT, ...C.FIXED].forEach(k => assert.ok(CAT[k], k));
   assert.deepEqual([undefined, "x", 100, 9999, 800, "750"].map(C.passMin), [900, 900, 900, 900, 800, 750]);
   const L = ["it", "ro", "en", "fr", "de", "pl", "es"], ks = Object.keys(C.I18N.ro), ph = s => (s.match(/\{\w+\}/g) || []).sort().join();
-  assert.equal(ks.length, 14);
+  assert.equal(ks.length, 16);
   L.forEach(l => ks.forEach(k => { assert.ok(C.I18N[l][k], l + k); assert.equal(ph(C.I18N[l][k]), ph(C.I18N.ro[k]), l + k); }));
   assert.ok(rd("sw.js").includes('"./ebanist-clear.js"') && rd("index.html").includes('src="./ebanist-clear.js"'));
+});
+
+/* D-336: canatul ușii camerei */
+const leaf = (o = {}) => Object.assign({ id: "d", name: "Porta", wall: 2, yLo: 0, yHi: 2100, poly: [0, 15, 30, 45, 60, 75, 90].reduce((P, a) => { const r = a * Math.PI / 180; P.push({ x: 1000 + 900 * Math.cos(r), y: 3000 - 900 * Math.sin(r) }); return P; }, [{ x: 1000, y: 3000 }]) }, o);
+test("D-336: canatul deschis lovește corp, scaun, stâlp, alt perete; două lucruri care se întâlnesc numai deschise merg la «nu în același timp»", () => {
+  const f = room(3000).map((q, i) => Object.assign(q, { n: { x: 0, y: i ? -1 : 1 } })), g = o => go(Object.assign({ frames: f, leaves: [leaf()] }, o));
+  assert.deepEqual(g({}).hits, []);
+  assert.deepEqual(g({ mods: [M("B", 1100, 600, 2200)] }).hits, [{ t: "leaf", o: "d", a: "Porta", b: "B" }]);
+  assert.equal(g({ mods: [M("S", 1100, 600, 2200, { yLo: 2200, yHi: 2500 })] }).hits.length, 0, "corpul suspendat e deasupra ușii");
+  assert.equal(g({ decor: [D("chair", 1300, 2500)] }).hits[0].d, "chair"); assert.equal(g({ decor: [D("rug", 1300, 2500)] }).hits.length, 0);
+  assert.equal(g({ solids: [{ name: "Stâlp", yLo: 0, yHi: 2500, foot: R(1200, 2700, 1400, 3000) }] }).hits[0].b, "Stâlp");
+  assert.equal(go({ frames: [{ i: 0, a: { x: 0, y: 2500 }, b: { x: 4000, y: 2500 }, n: { x: 0, y: 1 } }], leaves: [leaf()] }).hits[0].wall, 1);
+  const b = g({ mods: [M("B", 1000, 600, 1700, { swings: [drw(1000, 600, 1700, 600)] })] }); assert.equal(b.hits.length, 0); assert.deepEqual(b.both, [{ a: "Porta", b: "B", o: "d" }]);
+  assert.equal(go({ leaves: [leaf(), leaf()] }).both.length, 0, "canaturile aceleiași uși"); assert.equal(go({ leaves: [leaf(), leaf({ id: "e" })] }).both.length, 1);
 });

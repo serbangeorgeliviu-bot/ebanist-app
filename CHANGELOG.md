@@ -3,6 +3,17 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.236.0 — 1 ianuarie 2027
+
+**Ușile și ferestrele camerei au canaturi, sens de deschidere și culoare (D-336).**
+
+- În Releveu, la o ușă sau o fereastră alegi unul sau două canaturi, cu lățimi diferite dacă e cazul, balamaua și deschiderea: spre cameră, spre afară, glisantă, fixă. Aplicația propune după lățime; nimic nu se schimbă până nu alegi. Planul desenează fiecare canat cu arcul lui.
+- În «Camera în 3D», ușile și ferestrele se deschid și se închid cu «Deschide ușile și sertarele», și fără mobilă.
+- «Se deschide tot?» verifică și canaturile lor: mobilă, decor, calorifer, stâlp, perete, altă ușă. Ce nu are deschiderea aleasă e spus ca neverificat.
+- Fiecare obstacol poate avea o culoare, pe plan și în 3D. «Evidențiază» le colorează pe toate, numai pe ecran.
+
+Numai prezentare și avertismente: distinta, devizul și găurirea nu se schimbă, iar releveele vechi arată ca înainte.
+
 ## 5.235.0 — 1 ianuarie 2027
 
 **Munca salvată nu se mai pierde la repornire, limba aleasă rămâne (D-335).**
