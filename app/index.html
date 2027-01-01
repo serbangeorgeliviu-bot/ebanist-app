@@ -21286,12 +21286,14 @@ function slideSysOf(id){
 /* lista tuturor sistemelor de glisiere și casete din catalog, cu căutare; butonul deschide fișa */
 function paintSlidesBlock(){
   const box=$("catSlidesWrap"); if(!box||!window.EBSlides) return;
-  const all=EBSlides.list().filter(x=>x.kind!=="drill").sort((a,b)=>({runner:0,box:1,accessory:2}[a.kind]-{runner:0,box:1,accessory:2}[b.kind])||a.name.localeCompare(b.name));
+  /* numele în limba aplicației (EBSlides.nameL); `name` din date e textul sursei și rămâne numai pentru căutare */
+  const nm=x=>EBSlides.nameL(x,state.lang), K={runner:0,box:1,accessory:2};
+  const all=EBSlides.list().filter(x=>x.kind!=="drill").sort((a,b)=>K[a.kind]-K[b.kind]||nm(a).localeCompare(nm(b),state.lang));
   box.innerHTML=`<input type="search" class="slFind" placeholder="🔍 ${esc(t("hwFind"))}" autocomplete="off" style="width:100%;margin-bottom:6px"><div class="slList"></div>`;
   const kindName=k=>({runner:"▭",box:"▣",accessory:"＋"}[k]||"");
   const draw=q=>{
-    const w=hwNorm(q).split(/\s+/).filter(Boolean), hit=all.filter(x=>{ const k=hwNorm(x.name+" "+x.key+" "+(x.parts||[]).slice(0,60).map(p=>p.art).join(" ")); return w.every(z=>k.includes(z)); });
-    box.querySelector(".slList").innerHTML=hit.length?hit.map(x=>`<div style="display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)"><span style="flex:1;font-size:13px">${kindName(x.kind)} ${esc(x.name)} <span class="mini">· ${(x.parts||[]).length}</span></span><button class="btn sm slOpen" data-sys="${x.key}">${esc(t("hsBtn"))}</button></div>`).join(""):`<div class="mini">${esc(t("hwFindNone"))}</div>`;
+    const w=hwNorm(q).split(/\s+/).filter(Boolean), hit=all.filter(x=>{ const k=hwNorm(nm(x)+" "+x.name+" "+x.key+" "+(x.parts||[]).slice(0,60).map(p=>p.art).join(" ")); return w.every(z=>k.includes(z)); });
+    box.querySelector(".slList").innerHTML=hit.length?hit.map(x=>`<div style="display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)"><span style="flex:1;font-size:13px">${kindName(x.kind)} ${esc(nm(x))} <span class="mini">· ${(x.parts||[]).length}</span></span><button class="btn sm slOpen" data-sys="${x.key}">${esc(t("hsBtn"))}</button></div>`).join(""):`<div class="mini">${esc(t("hwFindNone"))}</div>`;
     wireSlOpen(box);
   };
   box.querySelector(".slFind").addEventListener("input",e=>draw(e.target.value)); draw("");
@@ -26969,12 +26971,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.234.0"; /* APP_VER-MARKER */
+const APP_VER="5.234.1"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v447";
+const SW_CACHE="ebanist-v448";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
