@@ -67,8 +67,22 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
      starea gratuită (licWrite(null)) și o refac la final. */
   const PRO_INIT = () => { try { if (!localStorage.getItem("ebanist_lic")) localStorage.setItem("ebanist_lic",
     JSON.stringify({ kind: "stripe", key: "comp_TESTTESTTESTTESTTESTTEST", status: "active", activated: true, checkedAt: Date.now() })); } catch (e) {} };
+  /* Fără placă video, scenele 3D se desenează pe procesor, într-un proces comun tuturor paginilor. După probele cu 12 camere rămân
+     în coadă multe secunde de desen, iar pagina următoare așteaptă după ele: pe o mașină lentă trece de 30 s la `goto`.
+     Așteptăm întâi golirea cozii. Numai pe Linux (/proc); în altă parte nu face nimic. */
+  const gpuIdle = async () => {
+    const st = pid => { const t = fs.readFileSync(`/proc/${pid}/stat`, "utf8"), f = t.slice(t.lastIndexOf(")") + 2).split(" "); return { pp: +f[1], cpu: +f[11] + +f[12] }; };
+    const find = () => { for (const d of fs.readdirSync("/proc")) { if (!/^\d+$/.test(d)) continue;
+      try { if (!fs.readFileSync(`/proc/${d}/cmdline`, "utf8").includes("--type=gpu-process")) continue;
+        for (let q = +d, n = 0; q > 1 && n < 8; n++) { q = st(q).pp; if (q === process.pid) return +d; } } catch (e) {} } return 0; };
+    try { const g = process.platform === "linux" ? find() : 0; if (!g) return;
+      const t0 = Date.now(); let c = st(g).cpu, calm = 0;
+      while (calm < 2 && Date.now() - t0 < 180000) { await new Promise(r => setTimeout(r, 150)); const n = st(g).cpu; calm = n - c <= 7 ? calm + 1 : 0; c = n; }
+      if (Date.now() - t0 > 5000) console.log("  (coada de desen 3D golită în " + Math.round((Date.now() - t0) / 1000) + " s)");
+    } catch (e) {}
+  };
   const _newContext = browser.newContext.bind(browser);
-  browser.newContext = async (o = {}) => { const c = await _newContext(o); await c.addInitScript(PRO_INIT);
+  browser.newContext = async (o = {}) => { await gpuIdle(); const c = await _newContext(o); await c.addInitScript(PRO_INIT);
     /* o pagină care nu se încarcă spune ce aștepta: fără asta, în CI rămâne numai «Timeout 30000ms» */
     c.on("page", q => { const pend = new Set(); q.on("request", r => pend.add(r)); q.on("requestfinished", r => pend.delete(r)); q.on("requestfailed", r => pend.delete(r));
       const tm = setTimeout(() => console.log("  DIAGNOSTIC: pagină neîncărcată după 20 s; cereri în curs: " + ([...pend].map(r => r.url().slice(-80)).join(", ") || "niciuna") + "; memorie node " + Math.round(process.memoryUsage().rss / 1e6) + " MB"), 20000);
