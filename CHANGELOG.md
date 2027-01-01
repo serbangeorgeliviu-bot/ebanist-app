@@ -5,6 +5,8 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ## 5.233.0 — 1 ianuarie 2027
 
+**Numele din proiectele demo urmează limba aplicației (D-332).** Proiectul, dosarele, corpurile și exemplul de pornire se traduc la schimbarea limbii și la pornire, și pentru demo-urile deja încărcate. Numele scrise de om rămân. Un demo cu ofertă, recepție sau comandă Atelier nu se atinge.
+
 **Deschizi, modifici și arăți un proiect dintr-o atingere (D-331).**
 
 - Proiectul la care lucrezi stă primul pe ecran; uneltele sunt imediat sub el. Fiecare card are «Deschide în 3D» și «Arată clientului». Atingerea cardului deschide mobila; înainte deschidea lista de piese.

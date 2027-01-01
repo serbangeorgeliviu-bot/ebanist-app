@@ -225,6 +225,64 @@
     }
     walk(p); return map;
   }
+  /* D-332: numele proiectelor demo și ale dosarelor, ca schimbarea limbii să le poată traduce fără rețea. Aceleași ca în app/demo/*.json (verificat în showcase.test.js). */
+  var PN = {
+    living: ["Living — peretele TV", "Soggiorno — parete TV", "Living room — TV wall", "Salon — mur TV", "Wohnzimmer — TV-Wand", "Salon — ściana TV", "Salón — pared TV"],
+    kitchen: ["Bucătărie — insulă și coloane", "Cucina — isola e colonne", "Kitchen — island and tall units", "Cuisine — îlot et colonnes", "Küche — Insel und Hochschränke", "Kuchnia — wyspa i zabudowa", "Cocina — isla y columnas"],
+    bedroom: ["Dormitor și dressing", "Camera da letto e cabina armadio", "Bedroom and walk-in wardrobe", "Chambre et dressing", "Schlafzimmer und Ankleide", "Sypialnia i garderoba", "Dormitorio y vestidor"]
+  };
+  var RN = {   /* camera din Calma → [numele proiectului, numele dosarului, locul din tur] */
+    hol: [["Hol de intrare — Calma Materica", "Ingresso — Calma Materica", "Entrance hall — Calma Materica", "Hall d'entrée — Calma Materica", "Eingangshalle — Calma Materica", "Przedpokój — Calma Materica", "Recibidor — Calma Materica"], ["Hol", "Ingresso", "Entrance hall", "Entrée", "Eingang", "Przedpokój", "Recibidor"], 1],
+    living: [["Living — Calma Materica", "Soggiorno — Calma Materica", "Living room — Calma Materica", "Salon — Calma Materica", "Wohnzimmer — Calma Materica", "Salon — Calma Materica", "Salón — Calma Materica"], ["Living", "Soggiorno", "Living room", "Salon", "Wohnzimmer", "Salon", "Salón"], 2],
+    sufragerie: [["Sufragerie — Calma Materica", "Sala da pranzo — Calma Materica", "Dining room — Calma Materica", "Salle à manger — Calma Materica", "Esszimmer — Calma Materica", "Jadalnia — Calma Materica", "Comedor — Calma Materica"], ["Sufragerie", "Sala da pranzo", "Dining room", "Salle à manger", "Esszimmer", "Jadalnia", "Comedor"], 3],
+    bucatarie: [["Bucătărie cu insulă — Calma Materica", "Cucina con isola — Calma Materica", "Kitchen with island — Calma Materica", "Cuisine avec îlot — Calma Materica", "Küche mit Insel — Calma Materica", "Kuchnia z wyspą — Calma Materica", "Cocina con isla — Calma Materica"], ["Bucătărie", "Cucina", "Kitchen", "Cuisine", "Küche", "Kuchnia", "Cocina"], 4],
+    spalatorie: [["Spălătorie — Calma Materica", "Lavanderia — Calma Materica", "Laundry room — Calma Materica", "Buanderie — Calma Materica", "Hauswirtschaftsraum — Calma Materica", "Pralnia — Calma Materica", "Lavadero — Calma Materica"], ["Spălătorie", "Lavanderia", "Laundry room", "Buanderie", "Hauswirtschaftsraum", "Pralnia", "Lavadero"], 5],
+    birou: [["Birou și bibliotecă — Calma Materica", "Studio e libreria — Calma Materica", "Home office and library — Calma Materica", "Bureau et bibliothèque — Calma Materica", "Arbeitszimmer und Bibliothek — Calma Materica", "Gabinet i biblioteka — Calma Materica", "Despacho y biblioteca — Calma Materica"], ["Birou", "Studio", "Home office", "Bureau", "Arbeitszimmer", "Gabinet", "Despacho"], 6],
+    bar: [["Bar și cramă — Calma Materica", "Bar e cantina — Calma Materica", "Bar and wine room — Calma Materica", "Bar et cave à vins — Calma Materica", "Bar und Weinkeller — Calma Materica", "Bar i piwniczka na wino — Calma Materica", "Bar y bodega — Calma Materica"], ["Bar și vinuri", "Bar e cantina", "Bar & wine", "Bar et cave à vins", "Bar und Weinkeller", "Bar i wina", "Bar y bodega"], 7],
+    dormitor: [["Dormitor matrimonial — Calma Materica", "Camera matrimoniale — Calma Materica", "Master bedroom — Calma Materica", "Chambre parentale — Calma Materica", "Elternschlafzimmer — Calma Materica", "Sypialnia główna — Calma Materica", "Dormitorio principal — Calma Materica"], ["Dormitor", "Camera matrimoniale", "Master bedroom", "Chambre parentale", "Elternschlafzimmer", "Sypialnia główna", "Dormitorio principal"], 8],
+    dressing: [["Walk-in closet — Calma Materica", "Cabina armadio — Calma Materica", "Walk-in closet — Calma Materica", "Dressing — Calma Materica", "Ankleidezimmer — Calma Materica", "Garderoba walk-in — Calma Materica", "Vestidor — Calma Materica"], ["Walk-in closet", "Cabina armadio", "Walk-in closet", "Dressing", "Ankleidezimmer", "Garderoba", "Vestidor"], 9],
+    baie: [["Baie matrimonială — Calma Materica", "Bagno padronale — Calma Materica", "Master bathroom — Calma Materica", "Salle de bain parentale — Calma Materica", "Hauptbadezimmer — Calma Materica", "Łazienka główna — Calma Materica", "Baño principal — Calma Materica"], ["Baie", "Bagno", "Bathroom", "Salle de bain", "Badezimmer", "Łazienka", "Baño"], 10],
+    oaspeti: [["Cameră oaspeți — Calma Materica", "Camera ospiti — Calma Materica", "Guest room — Calma Materica", "Chambre d'amis — Calma Materica", "Gästezimmer — Calma Materica", "Pokój gościnny — Calma Materica", "Habitación de invitados — Calma Materica"], ["Cameră oaspeți", "Camera ospiti", "Guest room", "Chambre d'amis", "Gästezimmer", "Pokój gościnny", "Habitación de invitados"], 11],
+    terasa: [["Lounge terasă — Calma Materica", "Lounge terrazza — Calma Materica", "Terrace lounge — Calma Materica", "Salon de terrasse — Calma Materica", "Terrassen-Lounge — Calma Materica", "Lounge na tarasie — Calma Materica", "Lounge de terraza — Calma Materica"], ["Terasă", "Terrazza", "Terrace", "Terrasse", "Terrasse", "Taras", "Terraza"], 12]
+  };
+  /* numele din `rows` scris în orice limbă, cu sau fără « (2)» la coadă → același nume în limba cerută; altfel null (l-a scris omul) */
+  function inLang(name, rows, lang) {
+    var i = LANGS.indexOf(lang), m = /^(.*?)( \(\d+\))?$/.exec(String(name || "")); if (i < 0) i = 2;
+    for (var r = 0; r < rows.length; r++) if (rows[r].indexOf(m[1]) >= 0) return rows[r][i] + (m[2] || "");
+    return null;
+  }
+  /* numele unui corp demo, în orice limbă ar fi scris → numele din fișier. Limba de plecare e cea în care se recunosc cele mai multe corpuri. */
+  function canonOf(p, calma) {
+    var T = {}, k, best = -1, src = 0, names = Object.keys(p.configs || {});
+    if (calma) for (k in CN) T[k] = CN[k]; for (k in BN) if (!T[k]) T[k] = BN[k];   /* în Calma, numele ei au prioritate (calmaName) */
+    var keys = Object.keys(T), cols = LANGS.map(function (_, i) { var o = {}; keys.forEach(function (c) { if (!o[T[c][i]]) o[T[c][i]] = c; }); return o; });
+    function split(n, has) {
+      var q = calma ? /^((?:[A-Z]\d+[a-z]? )?)(.+?)((?: \d+)?(?: B)?)$/.exec(n) : null, m;
+      if (q && has(q[2])) return [q[1], q[2], q[3]];
+      if (has(n)) return ["", n, ""];
+      if ((m = /^(.+?)( \d+(?:\.\d+)?(?: [AB])?(?: ↑)?)$/.exec(n)) && has(m[1])) return ["", m[1], m[2]];
+      if ((m = /^(.+)( [AB])$/.exec(n)) && has(m[1])) return ["", m[1], m[2]];
+      return null;
+    }
+    cols.forEach(function (o, i) { var c = names.filter(function (n) { return split(n, function (x) { return !!o[x]; }); }).length; if (c > best) { best = c; src = i; } });
+    return function (n) {
+      var o = cols[src], r = split(n, function (x) { return !!o[x]; }); if (r) return r[0] + o[r[1]] + r[2];
+      r = split(n, function (x) { return !!T[x]; }); return r ? n : null;
+    };
+  }
+  /* D-332: copia demo (`showcase`) trece în limba cerută: proiect, colecție, dosar, corpuri. Ce a redenumit omul rămâne. Un proiect cu ofertă, recepție sau comandă nu se atinge:
+   * numele corpurilor sunt chei și în ce s-a semnat sau tipărit. → harta { corp vechi: corp nou } sau null dacă nu s-a schimbat nimic */
+  function relang(p, lang) {
+    if (!p || !p.showcase || LANGS.indexOf(lang) < 0) return null;
+    if ((p.offers && p.offers.length) || (p.site && p.site.receipt)) return null;
+    var calma = p.showcase === "calma", before = JSON.stringify([p.name, p.coll, p.folder]), canon = canonOf(p, calma), to = calma ? calmaName : bodyName;
+    var own = { name: p.name, client: p.client, notes: p.notes, coll: p.coll, folder: p.folder };
+    var map = renameBodies(p, lang, function (n) { var c = canon(n); return c == null ? n : to(c, lang); });
+    Object.keys(own).forEach(function (k) { if (own[k] !== undefined) p[k] = own[k]; });
+    var ids = Object.keys(RN), n = inLang(p.name, calma ? ids.map(function (k) { return RN[k][0]; }) : [PN[p.showcase] || []], lang); if (n) p.name = n;
+    if (p.folder && RN[p.folder.id]) { n = inLang(p.folder.name, [RN[p.folder.id][1]], lang); if (n) p.folder.name = n; }
+    return Object.keys(map).length || JSON.stringify([p.name, p.coll, p.folder]) !== before ? map : null;
+  }
   function list() { return LIST.map(function (d) { var o = { id: d.id, file: d.file, feat: d.feat.slice() }; if (d.collection) { o.collection = true; o.rooms = d.rooms.slice(); } return o; }); }
   function get(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) return list()[i]; return null; }
   function nameFor(json, lang) { var n = json && json.names; return (n && (n[lang] || n.en || n.ro)) || (json && json.name) || "Demo"; }
@@ -276,5 +334,5 @@
     var c = p.demo && !p.orSeeded && mods.length === 1 && unit && unit.names.indexOf(mods[0]) >= 0 && (p.configs || {})[mods[0]];
     return !!c && +c.L === +unit.L && +c.H === +unit.H && +c.P === +unit.P;
   }
-  return { clientTry: clientTry, list: list, get: get, prepare: prepare, prepareCollection: prepareCollection, existingAll: existingAll, newRooms: newRooms, existing: existing, counts: counts, nameFor: nameFor, bodyName: bodyName };
+  return { clientTry: clientTry, list: list, get: get, prepare: prepare, prepareCollection: prepareCollection, existingAll: existingAll, newRooms: newRooms, existing: existing, counts: counts, nameFor: nameFor, bodyName: bodyName, relang: relang, renameBodies: renameBodies, PN: PN, RN: RN };
 });

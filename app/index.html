@@ -1149,7 +1149,8 @@ nav button{font-family:var(--font-body);text-transform:none;letter-spacing:0;fon
 .vsel-t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vsel-t small{display:block;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .vsel-x{width:28px;height:28px;border-radius:8px;font-size:18px;color:var(--muted);flex:none}
-.vsel.mod .vsel-t b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2}.vsel.mod .btn{flex:none}
+.asm-bar{padding:9px 10px 9px 14px;border-top:1px solid var(--line-soft);background:var(--surface)}.asm-bar[hidden]{display:none}
+.asm-bar .vsel-t b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2}.asm-bar .btn{flex:none}
 .vsel-b{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
 .vsel-e{margin-top:8px;border-top:1px solid var(--line,#ddd);padding-top:7px}.vsel-er{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:5px}.vsel-er span{font-size:11px;opacity:.7}.vsel-e small{display:block;font-size:11px;opacity:.7}
 .bld-view.full{position:fixed;inset:0;z-index:70;border-radius:0;margin:0;border:none;display:flex;flex-direction:column}
@@ -1919,7 +1920,7 @@ input,select,textarea{border-radius:12px;background:var(--field);border-color:va
   #bldView.mini:not(.full){display:flex;align-items:stretch;height:88px;cursor:pointer}
   #bldView.mini:not(.full) .vp{width:112px;flex:none;height:86px;min-height:0;border-right:1px solid var(--line-soft)}
   #bldView.mini:not(.full) .vp>*{pointer-events:none!important}
-  #bldView.mini:not(.full) .vt,#bldView.mini:not(.full) .chips,#bldView.mini:not(.full) .vsel{display:none!important}
+  #bldView.mini:not(.full) .vt,#bldView.mini:not(.full) .chips,#bldView.mini:not(.full) .vsel,#bldView.mini:not(.full) .asm-bar{display:none!important}
   #bldView.mini:not(.full) .vfoot{flex:1;min-width:0;border-top:0;padding:7px 12px}
   #bldView.mini:not(.full) #buildInfo{font-size:13px;color:var(--text)}
   #bldView.mini:not(.full) .vmin svg{transform:rotate(180deg)}
@@ -2375,6 +2376,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
         </div>
         <div class="vsel" id="vSel" hidden></div>
       </div>
+      <div class="asm-bar" id="asmBar" hidden></div>
       <div class="chips" id="buildAsm" style="display:none"></div>
       <div class="vfoot"><span class="mini" id="buildInfo"></span><span class="mini vhint" data-i="vtHint">Trascina per ruotare · tocca un pezzo</span><span class="vtip" id="vTip" aria-hidden="true"></span><button type="button" class="vmin" id="btnVpMin" aria-expanded="true" aria-controls="vp3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div>
     </div>
@@ -8112,6 +8114,28 @@ function tAny(k){
   }
   return null;
 }
+/* D-332: demo-urile și exemplul de pornire poartă nume puse de aplicație, deci urmează limba ei; numele scrise de om rămân. → true dacă s-a schimbat ceva */
+function demoRelang(){
+  let chg=false; const cur=buildCfg&&buildCfg.name; let jobs={}; try{ jobs=atJobMap()||{}; }catch(e){}
+  for(const p of state.projects||[]){
+    let m=null;
+    try{
+      if(jobs[p.id]) continue;   /* etichetele comenzii sunt deja tipărite cu numele de acum */
+      if(p.showcase) m=EBDemo.relang(p,state.lang);
+      else if(p.demo&&!(p.offers||[]).length&&!(p.site&&p.site.receipt)){
+        const nm=p.name, mods=Object.keys(p.configs||{}), L=Object.keys(I18N), all=k=>L.map(l=>I18N[l][k]), to=t("pjSampleUnit");
+        if(mods.length===1&&mods[0]!==to&&all("pjSampleUnit").includes(mods[0])) m=EBDemo.renameBodies(p,state.lang,n=>n===mods[0]?to:n);
+        p.name=nm; if(all("demoName").includes(nm)&&nm!==t("demoName")){ p.name=t("demoName"); m=m||{}; }
+      }
+    }catch(e){ console.warn(e); }
+    if(!m) continue;
+    chg=true;
+    if(p.id===buildPid&&m[cur]){ buildCfg.name=m[cur]; $("bName").value=m[cur]; }
+    if(p.id===buildPid&&m[asmSel]) asmSel=m[asmSel];
+  }
+  if(chg){ asmSig=null; if(window.GL3D&&GL3D.state&&GL3D.state.mod) window.GL3D.set({mod:null}); persist(); }
+  return chg;
+}
 function applyLang(){
   document.documentElement.lang=state.lang;
   { const _cl=tAny("cutList"); if(_cl) document.title="Ebanist — "+_cl; }
@@ -9271,7 +9295,7 @@ $("btnLang").addEventListener("click",()=>{
   for(const code of ["it","ro","en","fr","de","pl","es"]){
     const b=document.createElement("button");
     b.className="btn"+(code===state.lang?" red":""); b.style.marginBottom="8px"; b.textContent=LANG_NAMES[code];
-    b.addEventListener("click",()=>{state.lang=code;state.langChosen=1;persist();applyLang();renderAccount();closeSheets();render();});
+    b.addEventListener("click",()=>{state.lang=code;state.langChosen=1;demoRelang();persist();applyLang();renderAccount();closeSheets();render();});
     box.appendChild(b);
   }
   openSheet("shLang");
@@ -13638,7 +13662,7 @@ function asmDraw(){
 function asmTap(name){ window.GL3D.set({mod:name&&name!==window.GL3D.state.mod?name:null}); paintSel(); }
 function asmTapPaint(el,name){
   const p=proj(), c=(p.configs||{})[name], own=buildNames(p).includes(name);
-  el.hidden=false; el.classList.remove("iso"); el.classList.add("mod");
+  el.hidden=false;
   el.innerHTML=`<div class="vsel-t"><div><b>${esc(elName(name))}</b><small>${c?[c.L,c.H,c.P].map(v=>mm1(+v||0)).join(" × ")+" mm":""}</small></div><button class="btn sm red" data-modedit>${esc(own?t("asmEdit"):$("navSurveyLbl").textContent)}</button><button class="vsel-x" data-x aria-label="×">×</button></div>`;
   el.querySelector("[data-x]").addEventListener("click",()=>asmTap(null));
   el.querySelector("[data-modedit]").addEventListener("click",()=>{ if(!own){ asmTap(null); setView("survey"); return; } buildLoad({...c,name},name); drawPreview(); });
@@ -14335,11 +14359,12 @@ function fmtMM(v){ return (Math.round(v*10)/10).toString().replace(/\.0$/,""); }
 function paintSel(){
   const el=$("vSel"); if(!el) return;
   const M=gl3dOn()?window.GL3D.model():null, st=gl3dOn()?window.GL3D.state:{};
-  if(ASM_ON&&st.mod&&proj()){ asmTapPaint(el,st.mod); return; }
+  /* D-331: bara corpului stă sub vederea 3D, nu peste mobilă */
+  { const ab=$("asmBar"), on=!!(ASM_ON&&st.mod&&proj()); if(ab){ if(on) asmTapPaint(ab,st.mod); else ab.hidden=true; } if(on){ el.hidden=true; return; } }
   const pc=M&&M.ops&&st.sel!=null?M.ops.pieces.find(p=>String(p.pk)===String(st.sel)):null;
   if(!pc){ el.hidden=true; return; }
   const m=M.meta[String(pc.pk)]||{}, row=m.row||{};
-  el.hidden=false; el.classList.remove("mod"); el.classList.toggle("iso",!!st.iso);   /* piesa izolată se vede: cardul se strânge la un rând (D-317) */
+  el.hidden=false; el.classList.toggle("iso",!!st.iso);   /* piesa izolată se vede: cardul se strânge la un rând (D-317) */
   el.innerHTML=`<div class="vsel-t"><i class="pcs-n">${m.n||""}</i><div><b>${esc(partName(M,pc))}</b>`+
     `<small>${fmtMM(pc.length)} × ${fmtMM(pc.width)} × ${fmtMM(pc.thickness)} mm · ${nDrill(pc)} ${esc(t("vtHolesN"))}${row.bordo?" · "+esc(row.bordo):""}</small></div>`+
     `<button class="vsel-x" data-x aria-label="×">×</button></div>`+
@@ -21032,7 +21057,7 @@ function undoToast(msg){
   bar.innerHTML=`<span style="flex:1">${esc(msg)}</span><button style="background:none;border:none;color:#9fd45f;font-weight:700;font-size:15px;padding:4px 8px">${esc(t("undoBtn"))}</button>`;
   bar.style.display="flex";
   bar.querySelector("button").addEventListener("click",()=>{
-    if(UNDO){ const lang=state.lang; state=JSON.parse(UNDO); state.lang=lang;
+    if(UNDO){ const lang=state.lang; state=JSON.parse(UNDO); state.lang=lang; demoRelang();
       if(typeof unmarkDeleted==="function") unmarkDeleted();   // il progetto e tornato: non cancellarlo dal server
       persist(); render(); applyLang(); }
     bar.style.display="none"; clearTimeout(undoTimer);
@@ -26728,6 +26753,7 @@ async function bootDurable(){
      riguardarlo. */
   const d=state.projects.find(q=>q.demo);
   if(d&&d.name!==t("demoName")){ d.name=t("demoName"); persist(); render(); }
+  if(demoRelang()) render();   // D-332: demo-urile încărcate în altă limbă
   /* D-296: la prima pornire, exemplul chiar e dulapul din nume: generat, cu 3D, găuri și documente. Un exemplu deschis deja sau atins rămâne cum e. */
   if(d&&MAT_LOADED&&!state.seenIntro&&!OrderRail.active()&&EBHome.seedUntouched(d,SEED_PIECES)) try{
     const q={id:d.id,pieces:[],configs:{},geomVersion:GEOM_VERSION};
