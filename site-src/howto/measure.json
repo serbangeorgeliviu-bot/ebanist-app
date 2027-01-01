@@ -487,7 +487,8 @@
       "Trage cu degetul ca să rotești camera.",
       "Apasă **Deschide ușile și sertarele** ca să vezi interiorul și cât loc ocupă deschise.",
       "Apasă numele unui corp ca să-l vezi separat. **Tot** le arată iar pe toate.",
-      "**Evidențiază** colorează prizele, ușile, ferestrele și celelalte obstacole, ca să iasă în evidență."
+      "**Evidențiază** colorează prizele, ușile, ferestrele și celelalte obstacole, ca să iasă în evidență.",
+      "**Lupă** arată mărit ce e sub mouse; pe telefon ții apăsat."
      ],
      "tip": "Camera se vede în 3D și fără mobilă, cu ușile, ferestrele și obstacolele care au perete și cote. **Decor** și **Render** schimbă numai imaginea, nu și piesele."
     },
@@ -500,7 +501,8 @@
       "Drag with a finger to turn the room.",
       "Tap **Open doors and drawers** to see the inside and how much space they take when open.",
       "Tap the name of a unit to see it on its own. **All** shows them all again.",
-      "**Highlight** colours the sockets, doors, windows and other obstacles so they stand out."
+      "**Highlight** colours the sockets, doors, windows and other obstacles so they stand out.",
+      "**Magnifier** enlarges what is under the mouse; on a phone, press and hold."
      ],
      "tip": "The room shows in 3D even without furniture, with the doors, windows and obstacles that have a wall and sizes. **Decor** and **Render** change only the picture, not the parts."
     },
@@ -513,7 +515,8 @@
       "Trascina con un dito per girare la stanza.",
       "Tocca **Apri ante e cassetti** per vedere l'interno e quanto spazio occupano da aperti.",
       "Tocca il nome di un corpo per vederlo da solo. **Tutto** li mostra di nuovo tutti.",
-      "**Evidenzia** colora prese, porte, finestre e gli altri ostacoli, così risaltano."
+      "**Evidenzia** colora prese, porte, finestre e gli altri ostacoli, così risaltano.",
+      "**Lente** ingrandisce ciò che c'è sotto il mouse; sul telefono tieni premuto."
      ],
      "tip": "La stanza si vede in 3D anche senza mobili, con porte, finestre e ostacoli che hanno parete e misure. **Decor** e **Render** cambiano solo l'immagine, non i pezzi."
     },
@@ -526,7 +529,8 @@
       "Glissez avec un doigt pour tourner la pièce.",
       "Touchez **Ouvrir portes et tiroirs** pour voir l'intérieur et la place prise une fois ouverts.",
       "Touchez le nom d'un caisson pour le voir seul. **Tout** les montre de nouveau tous.",
-      "**Mettre en évidence** colore les prises, portes, fenêtres et autres obstacles pour qu'ils ressortent."
+      "**Mettre en évidence** colore les prises, portes, fenêtres et autres obstacles pour qu'ils ressortent.",
+      "**Loupe** agrandit ce qui se trouve sous la souris ; sur téléphone, maintenez appuyé."
      ],
      "tip": "La pièce se voit en 3D même sans meubles, avec les portes, fenêtres et obstacles qui ont un mur et des cotes. **Décor** et **Render** ne changent que l'image, pas les pièces."
     },
@@ -539,7 +543,8 @@
       "Ziehen Sie mit dem Finger, um den Raum zu drehen.",
       "Tippen Sie auf **Türen und Schubladen öffnen**, um das Innere zu sehen und wie viel Platz sie geöffnet brauchen.",
       "Tippen Sie auf den Namen eines Möbels, um es einzeln zu sehen. **Alles** zeigt wieder alle.",
-      "**Hervorheben** färbt Steckdosen, Türen, Fenster und andere Hindernisse, damit sie auffallen."
+      "**Hervorheben** färbt Steckdosen, Türen, Fenster und andere Hindernisse, damit sie auffallen.",
+      "**Lupe** vergrößert, was unter der Maus liegt; am Telefon gedrückt halten."
      ],
      "tip": "Der Raum ist auch ohne Möbel in 3D zu sehen, mit den Türen, Fenstern und Hindernissen, die Wand und Maße haben. **Deko** und **Render** ändern nur das Bild, nicht die Teile."
     },
@@ -552,7 +557,8 @@
       "Przeciągnij palcem, żeby obrócić pomieszczenie.",
       "Dotknij **Otwórz drzwi i szuflady**, żeby zobaczyć wnętrze i ile miejsca zajmują po otwarciu.",
       "Dotknij nazwy mebla, żeby zobaczyć go osobno. **Całość** pokazuje znowu wszystkie.",
-      "**Wyróżnij** koloruje gniazdka, drzwi, okna i inne przeszkody, żeby były dobrze widoczne."
+      "**Wyróżnij** koloruje gniazdka, drzwi, okna i inne przeszkody, żeby były dobrze widoczne.",
+      "**Lupa** powiększa to, co jest pod myszą; na telefonie przytrzymaj."
      ],
      "tip": "Pomieszczenie widać w 3D także bez mebli, z drzwiami, oknami i przeszkodami, które mają ścianę i wymiary. **Dekoracje** i **Render** zmieniają tylko obraz, nie formatki."
     },
@@ -565,7 +571,8 @@
       "Arrastra con el dedo para girar la habitación.",
       "Toca **Abrir puertas y cajones** para ver el interior y cuánto sitio ocupan abiertos.",
       "Toca el nombre de un mueble para verlo solo. **Todo** los muestra todos otra vez.",
-      "**Resaltar** colorea enchufes, puertas, ventanas y demás obstáculos para que destaquen."
+      "**Resaltar** colorea enchufes, puertas, ventanas y demás obstáculos para que destaquen.",
+      "**Lupa** amplía lo que hay bajo el ratón; en el teléfono, mantén pulsado."
      ],
      "tip": "La habitación se ve en 3D también sin muebles, con las puertas, ventanas y obstáculos que tienen pared y medidas. **Decoración** y **Render** solo cambian la imagen, no las piezas."
     }

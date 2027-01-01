@@ -3602,6 +3602,18 @@ const GL3D = {
   },
   /* câte corpuri de feronerie sunt în scenă (pentru teste: schimbarea materialului nu le pierde) */
   /* ținta de mișcare a unei piese (pentru teste): translația și unghiul la deschidere/explozie */
+  /* D-338, lupa: zona din jurul punctului (x,y în px CSS pe pânză), randată de z ori mai aproape în `cv`; în aceeași clipă pânza se desenează la loc, deci nu clipește */
+  loupe(cv, x, y, s, z) {
+    if (!R || R.lost || R.manual || R.asm || !R.canvas.clientWidth) return false;
+    const C = R.canvas, W = C.clientWidth, H = C.clientHeight, cam = R.camera, v = cam.view && cam.view.enabled ? Object.assign({}, cam.view) : null, k = C.width / W;
+    try {
+      cam.setViewOffset(W, H, x - W / (2 * z), (v ? v.offsetY : 0) + y - H / (2 * z), W / z, H / z); renderScene();
+      const g = cv.getContext("2d"); g.fillStyle = "#777"; g.fillRect(0, 0, cv.width, cv.height);
+      g.drawImage(C, (W - s) / 2 * k, (H - s) / 2 * k, s * k, s * k, 0, 0, cv.width, cv.height);
+    } catch (e) { return false; }
+    finally { if (v) cam.setViewOffset(v.fullWidth, v.fullHeight, v.offsetX, v.offsetY, v.width, v.height); else cam.clearViewOffset(); try { renderScene(); } catch (e) { kick(); } }
+    return true;
+  },
   tgtOf(pk) { const P = R && R.pieces.get(String(pk)); return P ? { ex: P.tgt.ex / MM, ey: P.tgt.ey / MM, ez: P.tgt.ez / MM, ang: P.tgt.ang, sl: P.tgt.sl / MM, sub: P.sub, grp: P.grp, pivot: P.pivot ? { ...P.pivot } : null } : null; },
   /* pentru teste: ce fel de plasă are fiecare piesă (prismă = contur propriu, altfel cutie unitate scalată) */
   meshKinds() { const o = []; if (R) for (const P of R.pieces.values()) o.push({ pk: P.pk, role: P.role, prism: P.meshes.map(m => !!m.userData.prism) }); return o; },
