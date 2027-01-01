@@ -793,7 +793,16 @@ table.t tr:last-child td{border-bottom:none}
 .zv-hint{display:block;font-size:13px;color:#4b5548}
 @media (max-width:560px){.zv-hint{font-size:11.5px;line-height:1.25}}
 .zv-bar button{width:44px;height:44px;flex:none;border:1px solid #c9cfc2;border-radius:10px;background:#fff;color:#14181d;font-size:20px;cursor:pointer}
-.zv-box{flex:1;min-height:0;touch-action:none;cursor:grab;overflow:hidden}
+.zv-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.zv-tab{flex:none;display:flex;flex-direction:column;max-height:40%;border-top:1px solid #d9ddd3;background:#fff;--raised:#fff;--muted:#4b5548;--faint:#4b5548;--line-soft:#e4e7df;--line:#d9ddd3;--danger:#a32020}
+.zv-tab>button{min-height:44px;flex:none;border:0;background:#f3f5ef;color:#14181d;font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer;text-align:left;padding:0 12px}
+.zv-rows{overflow:auto;min-height:0}.zv-rows[hidden]{display:none}
+.zv-rows tr[data-mark]{cursor:pointer}.zv-rows tr.on td{background:#ffe9b8}
+.zv-rows table.ops td{padding:9px 5px}.zv-rows table.ops th{padding:6px 5px;letter-spacing:0;text-transform:none}.zv-rows table.ops td:nth-child(2){white-space:normal}
+@media (orientation:landscape){.zv-body{flex-direction:row}.zv-tab{max-height:none;width:min(44%,430px);border-top:0;border-left:1px solid #d9ddd3}.zv-tab.off{width:auto}}
+.zv-lb text{font-family:Barlow,system-ui,sans-serif;font-weight:600;fill:#14181d;stroke:#fff;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+.zv-lb text.on{fill:#a32020}
+.zv-box{flex:1;min-height:0;min-width:0;touch-action:none;cursor:grab;overflow:hidden}
 .zv-box svg{width:100%;height:100%;max-height:none;display:block}
 .eff b{color:var(--ok)}
 
@@ -4241,6 +4250,7 @@ if(window.CORE_REV!=="5.222.0") document.write('<script src="./ebanist-core.js?r
 <script src="./ebanist-defects.js"></script>
 <script src="./ebanist-grain-i18n.js"></script>
 <script src="./ebanist-zoom.js"></script>
+<script src="./ebanist-room3d.js"></script>
 <script src="./ebanist-a11y.js"></script>
 <script src="./ebanist-labelroll.js"></script>
 <script src="./ebanist-tools.js"></script>
@@ -5955,6 +5965,14 @@ de:{"svOpenHit":"Geöffnet stoßen sie an: {list}","room3dAll":"Alles","room3dOp
 pl:{"svOpenHit":"Po otwarciu uderzają: {list}","room3dAll":"Całość","room3dOpenAll":"Otwórz drzwi i szuflady","room3dFillers":"Zaślepki","navSurvey":"Pomiar","svTitle":"Pomiar na budowie","svSub":"Rzeczywiste wymiary z budowy","svWalls":"Ściany","svWallsHint":"Długość każdej ściany i rzeczywisty kąt narożnika — nie zakładaj 90°.","svAddWall":"Dodaj ścianę","svWall":"Ściana","svLen":"Długość (mm)","svAngle":"Kąt (°)","svBow":"Odchylenie od płaszczyzny (mm)","svHeights":"Wysokości","svHeightsHint":"Zmierz w 3 różnych punktach — podłoga nigdy nie jest idealnie pozioma.","svPoint":"Punkt","svMinH":"Wysokość minimalna","svDelta":"Różnica poziomów","svObst":"Przeszkody","svAddObst":"Dodaj przeszkodę","svType":"Typ","svOnWall":"Na ścianie","svFromCorner":"Od narożnika (mm)","svFromFloor":"Od podłogi (mm)","svW":"Szerokość (mm)","svH":"Wysokość (mm)","svExport":"Użyj w projekcie","svApply":"Wypełnij konfigurator","svApplyHint":"Przenosi wymiary do konfiguratora: szerokość z najdłuższej ściany, wysokość z najniższego punktu (minus 20 mm luzu).","svApplied":"Konfigurator wypełniony","svRoom3D":"Pomieszczenie w 3D","wtTitle":"Blat","wtHint":"Blat nad ustawionymi meblami: długość wynika z mebli przy ścianie, głębokość z najbardziej wystającego frontu, grubość z materiału. W narożniku proste połączenie na styk z wyfrezowanymi od spodu wybraniami na łączniki. Nigdy nie przelicza się sam.","wtAdd":"Dodaj blat","wtNew":"do obliczenia","wtStale":"nie odpowiada już meblom: przelicz ponownie","wtOk":"aktualny","wtMods":"Meble pod blatem","wtMat":"Materiał","wtPick":"Wybierz materiał","wtOvF":"Nawis z przodu (mm)","wtOvS":"Nawis na wolnych końcach (mm)","wtCorner":"Narożniki","wtJoint":"Narożnik {a}/{b}","wtPasses":"ściana {n} biegnie dalej","wtCutouts":"Wycięcia (zlew, płyta)","wtK_sink":"Zlew","wtK_hob":"Płyta grzewcza","wtK_other":"Inne","wtX":"X (środek na ścianie)","wtY":"Od frontu","wtW":"Szerokość","wtD":"Głębokość","wtR":"Promień","wtEdge":"krawędź","wtPockets":"wybrania na łączniki","wtCutsN":"wycięcia","wtBoltNote":"Wybrania na łączniki: Ø35 od spodu, wymiary nadal do sprawdzenia na szablonie i używanym łączniku — nie trafiają do maszyny, dopóki nie zostaną sprawdzone.","wtCalc":"Oblicz blat","wtRecalc":"Przelicz blat ponownie","wtApplied":"Blat obliczony: {n} elementów","wtManaged":"Blat edytuje się tutaj, nie w konfiguratorze.","wtSlabBig":"{n}: {l}×{p} jest większe niż płyta materiału ({L}×{W}). Ustaw format w katalogu.","wtNeedRoom":"Najpierw ustaw pomiar ze ścianami i meblami.","wtNoMods":"Wybierz co najmniej jeden mebel.","wtModMissing":"Mebel {name} już nie istnieje.","wtModRotated":"Mebel {name} jest obrócony: blaty montuje się tylko na prostych meblach.","wtNoWall":"Żaden z mebli blatu nie stoi przy ścianie.","wtWallsNotAdjacent":"Ściany wybranych mebli nie następują po sobie.","wtTooManyWalls":"Zbyt wiele ścian na jeden blat.","wtOverhangNeg":"Nawisy nie mogą być ujemne.","wtCornerAngle":"Kąt między ścianą {wall} a następną wynosi {angle}°: proste połączenie działa tylko przy 90°.","wtTooShort":"Blat na ścianie {wall} ma tylko {len} mm długości.","wtCutSize":"Wycięcie {n} wymaga szerokości i głębokości.","wtCutX":"Wycięcie {n} nie ma pozycji X.","wtCutRadius":"Wycięcie {n}: promień {r} jest za duży dla jego rozmiaru.","wtCutOutside":"Wycięcie {n} wychodzi poza element {seg} lub jest bliżej niż 30 mm od krawędzi.","wtCutOverlap":"Wycięcia {a} i {b} są zbyt blisko lub się nakładają.","wtNoMat":"Wybierz materiał blatu: grubość wynika z niego.","wtModOutside":"Mebel na ścianie {wall} wystaje poza blat.","wtGapCorner":"Brak mebla pod blatem na odcinku {mm} mm przy narożniku (ściana {wall}).","wtGapStart":"Blat na ścianie {wall} zaczyna się {mm} mm za pierwszym meblem.","wtHeights":"Meble o różnych wysokościach ({mm} mm): blat leży na najwyższym.","wtCutPocket":"Wycięcie {n} wypada na wybraniu na łącznik w elemencie {seg}.","svWallH":"Wysokość ściany (mm)","svFlipHint":"Odwróć narożnik (90↔270) — dla pomieszczeń w kształcie litery L","svAxisX":"wzdłuż ściany","svAxisY":"od ściany","svAxisZ":"wysokość od podłogi","svAxisR":"obrót (°)","svTapDrag":"Dotknij mebel na planie i przeciągnij go albo wpisz dokładną wartość.","svOpenDoors":"Drzwi otwarte","svRoomLbl":"Meble w pomieszczeniu","svRoomHint":"Wybierz ścianę i odległość od narożnika. Plan pokazuje obrysy, zakres otwierania drzwi i kolizje.","svIssues":"Znalezione problemy","svNoIssues":"Brak kolizji: wszystko się mieści i wszystko się otwiera","svIssBefore":"{a}: odległość od narożnika jest ujemna","svIssOver":"{a} wystaje poza ścianę o {mm} mm","svIssHit":"{a} i {b} nakładają się","svIssDoor":"drzwi {a} uderzają w {b}","svIssDrawer":"szuflada {a} uderza w {b}","svIssDoorWall":"drzwi {a} uderzają w ścianę {b}","svIssDrawerWall":"szuflada {a} uderza w ścianę {b}","svNoPlaced":"Brak ustawionych mebli","svModsPlaced":"mebli ustawionych","svCutouts":"wycięcia","svObstSkip":"{n} przeszkód nie da się rozwiązać wycięciem (grzejnik, belka, wnęka) — sprawdź ręcznie.","svNeedWall":"Dodaj co najmniej jedną ścianę","svNoProject":"Najpierw wybierz projekt","svEmpty":"Brak jeszcze ścian. Dotknij «Dodaj ścianę», aby zacząć.","svPerimeter":"Obwód","svNotClosed":"obrys niezamknięty","svClosed":"obrys zamknięty","tPresa":"Gniazdko","tInterr":"Włącznik","tTubo":"Rura","tCalorifero":"Grzejnik","tVano":"Otwór","tTrave":"Belka","tAltro":"Inne"},
 es:{"svOpenHit":"Abiertas, chocan con: {list}","room3dAll":"Todo","room3dOpenAll":"Abrir puertas y cajones","room3dFillers":"Cubrejuntas","navSurvey":"Medición","svTitle":"Medición en obra","svSub":"Medidas reales de la obra","svWalls":"Paredes","svWallsHint":"Longitud de cada pared y ángulo real de la esquina — no des por hecho 90°.","svAddWall":"Añadir pared","svWall":"Pared","svLen":"Largo (mm)","svAngle":"Ángulo (°)","svBow":"Desviación del plano (mm)","svHeights":"Alturas","svHeightsHint":"Mide en 3 puntos distintos — el suelo nunca está nivelado.","svPoint":"Punto","svMinH":"Altura mínima","svDelta":"Diferencia de nivel","svObst":"Obstáculos","svAddObst":"Añadir obstáculo","svType":"Tipo","svOnWall":"En la pared","svFromCorner":"Desde la esquina (mm)","svFromFloor":"Desde el suelo (mm)","svW":"Ancho (mm)","svH":"Alto (mm)","svExport":"Usar en el proyecto","svApply":"Rellenar el configurador","svApplyHint":"Copia las medidas al configurador: ancho de la pared más larga, alto del punto más bajo (menos 20 mm de holgura).","svApplied":"Configurador rellenado","svRoom3D":"Habitación en 3D","wtTitle":"Encimera","wtHint":"La encimera sobre los muebles colocados: la longitud sale de los muebles de la pared, el fondo del frente más saliente, el grosor del material. En la esquina, unión a tope recta con los alojamientos de unión fresados por debajo. Nunca se recalcula sola.","wtAdd":"Añadir encimera","wtNew":"por calcular","wtStale":"ya no coincide con los muebles: recalcula","wtOk":"al día","wtMods":"Muebles bajo la encimera","wtMat":"Material","wtPick":"Elige el material","wtOvF":"Voladizo frontal (mm)","wtOvS":"Voladizo en los extremos libres (mm)","wtCorner":"Esquinas","wtJoint":"Esquina {a}/{b}","wtPasses":"la pared {n} continúa","wtCutouts":"Recortes (fregadero, placa)","wtK_sink":"Fregadero","wtK_hob":"Placa","wtK_other":"Otro","wtX":"X (centro sobre la pared)","wtY":"Desde el frente","wtW":"Ancho","wtD":"Fondo","wtR":"Radio","wtEdge":"canto","wtPockets":"alojamientos de unión","wtCutsN":"recortes","wtBoltNote":"Alojamientos de unión: Ø35 por debajo, medidas aún por verificar con la plantilla y la unión empleada — no pasan a la máquina hasta verificarse.","wtCalc":"Calcular encimera","wtRecalc":"Recalcular encimera","wtApplied":"Encimera calculada: {n} piezas","wtManaged":"La encimera se edita aquí, no en el configurador.","wtSlabBig":"{n}: {l}×{p} es mayor que la plancha del material ({L}×{W}). Define el formato en el catálogo.","wtNeedRoom":"Configura primero la medición con paredes y muebles.","wtNoMods":"Elige al menos un mueble.","wtModMissing":"El mueble {name} ya no existe.","wtModRotated":"El mueble {name} está girado: las encimeras solo van sobre muebles rectos.","wtNoWall":"Ninguno de los muebles de la encimera está en una pared.","wtWallsNotAdjacent":"Las paredes de los muebles elegidos no son consecutivas.","wtTooManyWalls":"Demasiadas paredes para una sola encimera.","wtOverhangNeg":"Los voladizos no pueden ser negativos.","wtCornerAngle":"El ángulo entre la pared {wall} y la siguiente es {angle}°: la unión recta solo funciona a 90°.","wtTooShort":"La encimera de la pared {wall} mide solo {len} mm de largo.","wtCutSize":"El recorte {n} necesita ancho y fondo.","wtCutX":"El recorte {n} no tiene posición X.","wtCutRadius":"Recorte {n}: el radio {r} es demasiado grande para su tamaño.","wtCutOutside":"El recorte {n} sale de la pieza {seg} o queda a menos de 30 mm de un borde.","wtCutOverlap":"Los recortes {a} y {b} están demasiado juntos o se solapan.","wtNoMat":"Elige el material de la encimera: el grosor sale de él.","wtModOutside":"Un mueble de la pared {wall} sobresale de la encimera.","wtGapCorner":"No hay mueble bajo la encimera en {mm} mm junto a la esquina (pared {wall}).","wtGapStart":"La encimera de la pared {wall} empieza {mm} mm después del primer mueble.","wtHeights":"Muebles de alturas distintas ({mm} mm): la encimera se apoya en el más alto.","wtCutPocket":"El recorte {n} cae sobre un alojamiento de unión de la pieza {seg}.","svWallH":"Altura de la pared (mm)","svFlipHint":"Invertir la esquina (90↔270) — para habitaciones en L","svAxisX":"a lo largo de la pared","svAxisY":"separado de la pared","svAxisZ":"altura desde el suelo","svAxisR":"rotación (°)","svTapDrag":"Toca un mueble en el plano y arrástralo, o escribe el valor exacto.","svOpenDoors":"Puertas abiertas","svRoomLbl":"Muebles en la habitación","svRoomHint":"Elige la pared y la distancia desde la esquina. El plano muestra huellas, apertura de puertas y choques.","svIssues":"Problemas encontrados","svNoIssues":"Sin choques: todo cabe y todo se abre","svIssBefore":"{a}: la distancia desde la esquina es negativa","svIssOver":"{a} sobrepasa la pared en {mm} mm","svIssHit":"{a} y {b} se solapan","svIssDoor":"la puerta de {a} choca con {b}","svIssDrawer":"el cajón de {a} choca con {b}","svIssDoorWall":"la puerta de {a} choca con la pared {b}","svIssDrawerWall":"el cajón de {a} choca con la pared {b}","svNoPlaced":"No hay muebles colocados","svModsPlaced":"muebles colocados","svCutouts":"recortes","svObstSkip":"{n} obstáculos no se pueden resolver con un recorte (radiador, viga, hueco) — compruébalos a mano.","svNeedWall":"Añade al menos una pared","svNoProject":"Selecciona primero un proyecto","svEmpty":"Aún no hay paredes. Toca «Añadir pared» para empezar.","svPerimeter":"Perímetro","svNotClosed":"contorno sin cerrar","svClosed":"contorno cerrado","tPresa":"Enchufe","tInterr":"Interruptor","tTubo":"Tubería","tCalorifero":"Radiador","tVano":"Hueco","tTrave":"Viga","tAltro":"Otro"}
 };
+/* D-330: obstacole cu nume și adâncime, camera fără mobilă */
+Object.assign(SURVEY_I18N.it,{"tPorta": "Porta", "tFinestra": "Finestra", "tNicchia": "Nicchia", "tColonna": "Colonna", "svObName": "Che cos'è", "svObNamePh": "Es. quadro elettrico", "svObD": "Profondità (mm)", "r3Empty": "{w} pareti · {n} ostacoli disegnati. Per aggiungere un mobile, generalo e scegli la sua parete in «{card}»", "r3Todo": "Mancano parete o misure, non disegnati: {list}", "r3Guess": "Profondità non scritta, disegnata indicativa: {list}"});
+Object.assign(SURVEY_I18N.ro,{"tPorta": "Ușă", "tFinestra": "Fereastră", "tNicchia": "Nișă", "tColonna": "Stâlp", "svObName": "Ce este", "svObNamePh": "Ex. tablou electric", "svObD": "Adâncime (mm)", "r3Empty": "{w} pereți · {n} obstacole desenate. Ca să adaugi o mobilă, genereaz-o și alege-i peretele la «{card}»", "r3Todo": "Lipsesc peretele sau cotele, nedesenate: {list}", "r3Guess": "Adâncime nescrisă, desenată orientativ: {list}"});
+Object.assign(SURVEY_I18N.en,{"tPorta": "Door", "tFinestra": "Window", "tNicchia": "Niche", "tColonna": "Column", "svObName": "What it is", "svObNamePh": "E.g. fuse box", "svObD": "Depth (mm)", "r3Empty": "{w} walls · {n} obstacles drawn. To add a unit, generate it and choose its wall under “{card}”", "r3Todo": "Wall or sizes missing, not drawn: {list}", "r3Guess": "No depth entered, drawn approximately: {list}"});
+Object.assign(SURVEY_I18N.fr,{"tPorta": "Porte", "tFinestra": "Fenêtre", "tNicchia": "Niche", "tColonna": "Poteau", "svObName": "Ce que c’est", "svObNamePh": "Ex. tableau électrique", "svObD": "Profondeur (mm)", "r3Empty": "{w} murs · {n} obstacles dessinés. Pour ajouter un meuble, générez-le et choisissez son mur dans « {card} »", "r3Todo": "Mur ou cotes manquants, non dessinés : {list}", "r3Guess": "Profondeur non saisie, dessinée à titre indicatif : {list}"});
+Object.assign(SURVEY_I18N.de,{"tPorta": "Tür", "tFinestra": "Fenster", "tNicchia": "Nische", "tColonna": "Säule", "svObName": "Was es ist", "svObNamePh": "Z. B. Sicherungskasten", "svObD": "Tiefe (mm)", "r3Empty": "{w} Wände · {n} Hindernisse gezeichnet. Um ein Möbel hinzuzufügen, erzeugen Sie es und wählen Sie seine Wand unter „{card}“", "r3Todo": "Wand oder Maße fehlen, nicht gezeichnet: {list}", "r3Guess": "Tiefe nicht eingegeben, ungefähr gezeichnet: {list}"});
+Object.assign(SURVEY_I18N.pl,{"tPorta": "Drzwi", "tFinestra": "Okno", "tNicchia": "Nisza", "tColonna": "Słup", "svObName": "Co to jest", "svObNamePh": "Np. skrzynka elektryczna", "svObD": "Głębokość (mm)", "r3Empty": "Ściany: {w} · narysowane przeszkody: {n}. Aby dodać mebel, wygeneruj go i wybierz jego ścianę w sekcji „{card}”", "r3Todo": "Brak ściany lub wymiarów, nie narysowano: {list}", "r3Guess": "Głębokość niewpisana, narysowana orientacyjnie: {list}"});
+Object.assign(SURVEY_I18N.es,{"tPorta": "Puerta", "tFinestra": "Ventana", "tNicchia": "Hornacina", "tColonna": "Pilar", "svObName": "Qué es", "svObNamePh": "Ej. cuadro eléctrico", "svObD": "Profundidad (mm)", "r3Empty": "{w} paredes · {n} obstáculos dibujados. Para añadir un mueble, genéralo y elige su pared en «{card}»", "r3Todo": "Faltan la pared o las medidas, sin dibujar: {list}", "r3Guess": "Profundidad sin escribir, dibujada de forma orientativa: {list}"});
 Object.assign(SURVEY_I18N.it,{svSlope:"Soffitto",svSlopeNone:"Orizzontale",svSlopeX:"Inclinato sulla larghezza (punto 1 = sinistra, punto 3 = destra)",svSlopeZ:"Inclinato sulla profondità (punto 1 = davanti, punto 3 = dietro)",svSlopeSuggest:"I punti 1 e 3 differiscono di {d} mm: il soffitto sembra inclinato (sotto scala, mansarda). Scegli la pendenza e «Compila il generatore» la propone.",svSlopePoints:"Per la pendenza servono le altezze dei punti 1 e 3.",svSlopeFlat:"I punti 1 e 3 differiscono di soli {d} mm (minimo {m}): il cielo resta orizzontale.",svSlopeReady:"Il generatore proporrà un cielo inclinato: {a} → {b} mm (altezze misurate meno 20 mm).",svSlopeBit:"cielo inclinato {a}→{b}",svGapLbl:"Scostamento",svHintLen:"Parete {n}: dovrebbe essere {v} mm ({d})",svHintAngle:"Angolo dopo la parete {n}: dovrebbe essere {v}° ({d}°)",svHintsLbl:"Possibile causa",svHintOr:"oppure",svCloseWall:"Chiudi con una parete calcolata",svCloseNote:"Parete {n} ({len} mm) calcolata, non misurata; l'angolo dell'ultimo spigolo è stato ricalcolato.",svDiagTitle:"Diagonali",svDiagHint:"Misura una diagonale fra due spigoli: se non coincide con la pianta, sai dove cercare l'errore.",svAddDiag:"Aggiungi diagonale",svDiagA:"Dallo spigolo",svDiagB:"Allo spigolo",svDiagLen:"Misurata (mm)",svDiagPlan:"pianta {p} mm",svImportDxf:"Importa DXF",svDxfReplace:"Sostituire le pareti esistenti con quelle del DXF?",svDxfOk:"DXF importato: {n} pareti",svDxfUnits:"Unità del disegno non dichiarata: si sono usati i millimetri.",svDxfArc:"Gli archi sono stati sostituiti da tratti dritti.",svDxfGap:"Il contorno del disegno non si chiude esattamente: controlla le pareti.",svDxfBinary:"DXF binario: salvalo come DXF ASCII (testo).",svDxfNone:"Nessun contorno chiuso (polilinea o linee collegate) nel disegno.",svDxfFormat:"Il file non sembra un DXF.",svDwg:"Il DWG non si legge qui: esporta come DXF dal programma di disegno.",svPhotoAdd:"Aggiungi foto",svPhotoDel:"Elimina foto",svPhotoErr:"Foto non salvata: archivio non disponibile.",svPhotoMissing:"Foto non disponibile su questo dispositivo",svHeightPh:"Foto dei punti",svObstOnPlan:"sulla pianta"});
 Object.assign(SURVEY_I18N.ro,{svSlope:"Tavan",svSlopeNone:"Orizontal",svSlopeX:"Înclinat pe lățime (punctul 1 = stânga, punctul 3 = dreapta)",svSlopeZ:"Înclinat pe adâncime (punctul 1 = față, punctul 3 = spate)",svSlopeSuggest:"Punctele 1 și 3 diferă cu {d} mm: tavanul pare înclinat (sub scară, mansardă). Alege panta, iar «Completează generatorul» o propune.",svSlopePoints:"Pentru pantă trebuie înălțimile punctelor 1 și 3.",svSlopeFlat:"Punctele 1 și 3 diferă cu doar {d} mm (minim {m}): tavanul rămâne orizontal.",svSlopeReady:"Generatorul va propune un tavan înclinat: {a} → {b} mm (înălțimile măsurate minus 20 mm).",svSlopeBit:"tavan înclinat {a}→{b}",svGapLbl:"Decalaj",svHintLen:"Peretele {n}: ar trebui să fie {v} mm ({d})",svHintAngle:"Unghiul de după peretele {n}: ar trebui {v}° ({d}°)",svHintsLbl:"Cauză posibilă",svHintOr:"sau",svCloseWall:"Închide cu un perete calculat",svCloseNote:"Peretele {n} ({len} mm) e calculat, nu măsurat; unghiul din ultimul colț s-a recalculat.",svDiagTitle:"Diagonale",svDiagHint:"Măsoară o diagonală între două colțuri: dacă nu coincide cu planul, afli unde e eroarea.",svAddDiag:"Adaugă diagonală",svDiagA:"Din colț",svDiagB:"În colț",svDiagLen:"Măsurat (mm)",svDiagPlan:"plan {p} mm",svImportDxf:"Importă DXF",svDxfReplace:"Înlocuiești pereții existenți cu cei din DXF?",svDxfOk:"DXF importat: {n} pereți",svDxfUnits:"Unitatea desenului nu e declarată: s-au luat milimetri.",svDxfArc:"Arcele s-au înlocuit cu linii drepte.",svDxfGap:"Conturul din desen nu se închide exact: verifică pereții.",svDxfBinary:"DXF binar: salvează-l ca DXF ASCII (text).",svDxfNone:"Nu am găsit un contur închis (polilinie sau linii legate) în desen.",svDxfFormat:"Fișierul nu pare un DXF.",svDwg:"DWG nu se poate citi aici: exportă ca DXF din programul de desen.",svPhotoAdd:"Adaugă poză",svPhotoDel:"Șterge poza",svPhotoErr:"Poza nu s-a salvat: stocarea nu e disponibilă.",svPhotoMissing:"Poza nu e disponibilă pe acest dispozitiv",svHeightPh:"Poze la puncte",svObstOnPlan:"pe plan"});
 Object.assign(SURVEY_I18N.en,{svSlope:"Ceiling",svSlopeNone:"Level",svSlopeX:"Sloped across the width (point 1 = left, point 3 = right)",svSlopeZ:"Sloped along the depth (point 1 = front, point 3 = back)",svSlopeSuggest:"Points 1 and 3 differ by {d} mm: the ceiling looks sloped (under stairs, attic). Choose the slope and “Fill the builder” proposes it.",svSlopePoints:"The slope needs the heights of points 1 and 3.",svSlopeFlat:"Points 1 and 3 differ by only {d} mm (minimum {m}): the top stays flat.",svSlopeReady:"The builder will propose a sloped top: {a} → {b} mm (measured heights minus 20 mm).",svSlopeBit:"sloped top {a}→{b}",svGapLbl:"Gap",svHintLen:"Wall {n}: should be {v} mm ({d})",svHintAngle:"Corner after wall {n}: should be {v}° ({d}°)",svHintsLbl:"Possible cause",svHintOr:"or",svCloseWall:"Close with a calculated wall",svCloseNote:"Wall {n} ({len} mm) is calculated, not measured; the angle of the last corner was recalculated.",svDiagTitle:"Diagonals",svDiagHint:"Measure a diagonal between two corners: if it does not match the plan, you know where the error is.",svAddDiag:"Add diagonal",svDiagA:"From corner",svDiagB:"To corner",svDiagLen:"Measured (mm)",svDiagPlan:"plan {p} mm",svImportDxf:"Import DXF",svDxfReplace:"Replace the existing walls with those from the DXF?",svDxfOk:"DXF imported: {n} walls",svDxfUnits:"Drawing units are not declared: millimetres were used.",svDxfArc:"Arcs were replaced by straight lines.",svDxfGap:"The outline in the drawing does not close exactly: check the walls.",svDxfBinary:"Binary DXF: save it as ASCII (text) DXF.",svDxfNone:"No closed outline (polyline or connected lines) found in the drawing.",svDxfFormat:"The file does not look like a DXF.",svDwg:"DWG cannot be read here: export as DXF from the drawing program.",svPhotoAdd:"Add photo",svPhotoDel:"Delete photo",svPhotoErr:"Photo not saved: storage is not available.",svPhotoMissing:"Photo not available on this device",svHeightPh:"Point photos",svObstOnPlan:"on the plan"});
@@ -14488,6 +14506,20 @@ function outlinePath(rects,W){
   const sw=Math.max(xs[xs.length-1]-xs[0],ys[ys.length-1]-ys[0])*0.0022;
   return `<path d="${d}" stroke="var(--part-ink,#333)" stroke-width="${sw}" fill="none" stroke-linecap="square"/>`;
 }
+/* D-330: unde stă fiecare prelucrare pe desenul feței și ce scrie lângă ea în desenul mărit (aceeași așezare ca în partSVG) */
+function partMarks(pc,face){
+  const L=pc.length, W=pc.width, X=x=>face===5?x:L-x, out=[];
+  pc.operations.forEach(o=>{
+    if(o.type==="contour") return;
+    const n=o.id.replace("op_",""), dp=o.through?" ⟂":o.depth==null?"":" ↧"+fmtMM(o.depth);
+    if(o.type==="groove"){ out.push({n,x:X((o.from.x+o.to.x)/2),y:W-(o.from.y+o.to.y)/2,t:fmtMM(o.width)+dp}); return; }
+    const sz=o.type==="mill"?fmtMM(o.w)+"×"+fmtMM(o.d):o.type==="slot"?fmtMM(o.len)+"×"+fmtMM(o.thk):"Ø"+o.dia;
+    if(o.face>4) out.push({n,x:X(o.x),y:W-o.y,t:sz+dp+" · X "+fmtMM(o.x)+" Y "+fmtMM(o.y)});
+    else{ const e=o.face, at0=(e===4)===(face===5);
+      out.push({n,x:e===1||e===3?X(o.u):at0?0:L,y:e===1?W:e===3?0:W-o.u,t:sz+dp+" · u "+fmtMM(o.u)+" z "+fmtMM(o.z)}); }
+  });
+  return out;
+}
 let partCur=null;
 function openPartSheet(M,pc,face){
   /* D-131: fișa piesei se vede gratuit; A3, DXF și CSV (poarta „part”) rămân Pro. */
@@ -14500,7 +14532,7 @@ function openPartSheet(M,pc,face){
     const pos=o.type==="groove"?`${fmtMM(o.from.x)}→${fmtMM(o.to.x)}`:o.type==="contour"?"—":edge?`u ${fmtMM(o.u)}`:fmtMM(o.x);
     const pos2=o.type==="groove"?`${fmtMM(o.from.y)}→${fmtMM(o.to.y)}`:o.type==="contour"?"—":edge?`z ${fmtMM(o.z)}`:fmtMM(o.y);
     const bad=pf.some(w=>w.level==="error"&&String(w.op||"").split("/").indexOf(o.id)>=0);
-    return `<tr${bad?' class="bad"':""}><td class="mono">${o.id.replace("op_","")}</td><td><i class="dot" style="background:${o.type==="groove"?"#8a7a60":o.type==="mill"?"#6b4f9a":o.type==="slot"?"#8a5a2b":(DIA_COL[o.dia]||"#555")}"></i>${esc(opName(o))}</td><td class="n">${o.face}</td><td class="n">${pos}</td><td class="n">${pos2}</td><td class="n">${o.type==="groove"?fmtMM(o.width):o.type==="mill"?fmtMM(o.w)+"×"+fmtMM(o.d)+(o.r?" R"+fmtMM(o.r):""):o.type==="slot"?fmtMM(o.len)+"×"+fmtMM(o.thk):o.type==="contour"?"⌒ "+fmtMM(o.perim):"Ø"+o.dia}</td><td class="n">${o.through?"⟂":o.depth==null?"—":fmtMM(o.depth)}</td></tr>`; };
+    return `<tr data-mark="${esc(o.id.replace("op_",""))}"${bad?' class="bad"':""}><td class="mono">${o.id.replace("op_","")}</td><td><i class="dot" style="background:${o.type==="groove"?"#8a7a60":o.type==="mill"?"#6b4f9a":o.type==="slot"?"#8a5a2b":(DIA_COL[o.dia]||"#555")}"></i>${esc(opName(o))}</td><td class="n">${o.face}</td><td class="n">${pos}</td><td class="n">${pos2}</td><td class="n">${o.type==="groove"?fmtMM(o.width):o.type==="mill"?fmtMM(o.w)+"×"+fmtMM(o.d)+(o.r?" R"+fmtMM(o.r):""):o.type==="slot"?fmtMM(o.len)+"×"+fmtMM(o.thk):o.type==="contour"?"⌒ "+fmtMM(o.perim):"Ø"+o.dia}</td><td class="n">${o.through?"⟂":o.depth==null?"—":fmtMM(o.depth)}</td></tr>`; };
   const html=`<div class="part-head"><i class="pcs-n big">${m.n||""}</i><div><h3 style="margin:0;padding-right:44px">${esc(partName(M,pc))}</h3>`+
     `<p class="mini">${esc(row.modulo||(M.cfg&&M.cfg.name)||"")}${row.materiale||row.mat?" · "+esc(matLabelUI(row.materiale||row.mat)):""}</p></div></div>`+
     pvHtml(M&&M.rev)+
@@ -14514,7 +14546,7 @@ function openPartSheet(M,pc,face){
     (pc.fromCode?`<div class="audit" data-state="amber" style="cursor:default;border-color:#b7791f">${esc(t("pcFromCode"))}</div>`:"")+
     (pc.fromCode?"":err.length?`<div class="audit" data-state="red" style="cursor:default">${esc(t("pfErr").replace("{n}",err.length))}: ${err.map(w=>w.rule+" "+(w.op||"")).join(", ")}</div>`:
                 `<div class="audit" data-state="green">${esc(t("pfOk"))}${wrn.length?" · "+esc(t("pfWarn").replace("{n}",wrn.length)):""}${inf.length?" · "+esc(t("pfFlip")):""}</div>`)+
-    (pc.operations.length?`<div class="tbl-wrap"><table class="t ops"><thead><tr><th>#</th><th>${esc(t("opOp"))}</th><th class="n">${esc(t("opFace"))}</th><th class="n">X</th><th class="n">Y</th><th class="n">Ø</th><th class="n">${esc(t("opDepth"))}</th></tr></thead><tbody>${pc.operations.map(opRow).join("")}</tbody></table></div>`
+    (pc.operations.length?`<div class="tbl-wrap" id="partOps"><table class="t ops"><thead><tr><th>#</th><th>${esc(t("opOp"))}</th><th class="n">${esc(t("opFace"))}</th><th class="n">X</th><th class="n">Y</th><th class="n">Ø</th><th class="n">${esc(t("opDepth"))}</th></tr></thead><tbody>${pc.operations.map(opRow).join("")}</tbody></table></div>`
       :`<p class="mini">${esc(t("partNoOps"))}</p>`)+
     `<p class="mini" style="margin-top:10px">${esc(t("partAxes"))}</p>`+
     `<p class="mini warnline">${esc(t("hwVerify"))}</p>`+
@@ -14527,7 +14559,8 @@ function openPartSheet(M,pc,face){
   $("partBody").querySelector("[data-csv]").addEventListener("click",()=>partCsv(M,pc));
   $("partBody").querySelector("[data-dxf]").addEventListener("click",()=>partDxf(M,pc));
   $("partBody").querySelector("[data-a3]").addEventListener("click",()=>partSheetPrint(M,pc,face));
-  EBZoom.wire($("partBody"),".part-draw svg",state.lang,`${fmtMM(pc.length)} × ${fmtMM(pc.width)} × ${fmtMM(pc.thickness)} mm`);
+  EBZoom.wire($("partBody"),".part-draw svg",state.lang,`${fmtMM(pc.length)} × ${fmtMM(pc.width)} × ${fmtMM(pc.thickness)} mm`,
+    pc.operations.length?()=>({marks:partMarks(pc,face),table:$("partOps").innerHTML}):null);
   if(!$("shPart").classList.contains("on")) openSheet("shPart");
 }
 /* ===== D-278: eticheta scanată, comparată cu proiectul de pe dispozitiv (ebanist-partrev.js) ===== */
@@ -21784,8 +21817,9 @@ $("btnProjectDup").addEventListener("click",()=>{
 /* ================= RILIEVO (Faza 2A) =================
    Introducere manuală a cotelor, offline. Conturul se reconstruiește din
    lungimi + unghiuri reale de colț (nu se presupune 90°). */
-const OBST_TYPES=["presa","interr","tubo","calorifero","vano","trave","altro"];
+const OBST_TYPES=EBRoom3D.TYPES;
 function obstLabel(k){ return ts("t"+k.charAt(0).toUpperCase()+k.slice(1)); }
+function obstName(o){ return o.type==="altro"&&typeof o.name==="string"&&o.name.trim()||obstLabel(OBST_TYPES.indexOf(o.type)>=0?o.type:"altro"); }
 
 function survey(){
   const p=proj(); if(!p) return null;
@@ -22136,6 +22170,10 @@ function roomLeds(){
   });
   return out;
 }
+/* înălțimea camerei: cea nominală, altfel cea mai mică dintre cele măsurate */
+function roomWallH(sv){ const hs=(sv&&sv.heights||[]).filter(v=>v!=null&&isFinite(v)); return Math.max(200,+((sv&&sv.wallH))||(hs.length?Math.min.apply(null,hs):2500)); }
+function roomShell(RL){ const sv=proj().survey;   /* un perete fără lungime nu se desenează */
+  return EBRoom3D.build(RL.frames.map((f,i)=>({id:f.id,L:+sv.walls[i].len>0?f.L:0})),roomWallH(sv),sv.obstacles,(i,s,z)=>toRoom(RL.frames[i],0,s,z)); }
 /* corpurile așezate care nu s-au putut construi la ultimul desen al camerei (D-329) */
 let roomBad=new Set();
 function roomBoxes(){
@@ -22266,8 +22304,7 @@ function roomBoxes(){
       const ox=Math.min(a.x1,c.x1)-Math.max(a.x0,c.x0), oy=Math.min(a.y1,c.y1)-Math.max(a.y0,c.y0), oz=Math.min(a.z1,c.z1)-Math.max(a.z0,c.z0);
       if(ox>10&&oy>10&&oz>10){ const k=a.rmMod+"|"+c.rmMod; if(!seen.has(k)){ seen.add(k); roomHits.push({door:a.rmMod,hit:c.rmMod}); } } }); }); }
   // pareti veri, con altezza propria e colore diverso ("w")
-  const sv=p&&p.survey, hs=(sv&&sv.heights||[]).filter(v=>v!=null&&isFinite(v));
-  const wallH=Math.max(200,+((sv&&sv.wallH))||(hs.length?Math.min.apply(null,hs):2500));
+  const wallH=roomWallH(p&&p.survey);
   RL.frames.forEach(f=>{
     const th=80, pc=[[0,0],[f.L,0],[f.L,-th],[0,-th]].map(t=>toRoom(f,0,t[0],t[1]));
     out.push({x0:Math.min.apply(null,pc.map(q=>q.x)),x1:Math.max.apply(null,pc.map(q=>q.x)),
@@ -23044,7 +23081,10 @@ function renderSurveyObstacles(){
         <div class="f"><label for="of_${esc(o.id)}">${ts("svFromFloor")}</label><input class="svin" id="of_${esc(o.id)}" type="number" inputmode="decimal" data-vk="nonneg" data-k="fromFloor" data-id="${esc(o.id)}" value="${esc(o.fromFloor!=null?o.fromFloor:"")}"><div class="svmsg" role="alert"></div></div>
         <div class="f"><label for="ox_${esc(o.id)}">${ts("svW")}</label><input class="svin" id="ox_${esc(o.id)}" type="number" inputmode="decimal" data-vk="pos" data-k="w" data-id="${esc(o.id)}" value="${esc(o.w!=null?o.w:"")}"><div class="svmsg" role="alert"></div></div>
         <div class="f"><label for="oh_${esc(o.id)}">${ts("svH")}</label><input class="svin" id="oh_${esc(o.id)}" type="number" inputmode="decimal" data-vk="pos" data-k="h" data-id="${esc(o.id)}" value="${esc(o.h!=null?o.h:"")}"><div class="svmsg" role="alert"></div></div>
-      </div>${svPhWidget("obst",o.id)}`;
+      </div>${o.type==="altro"||EBRoom3D.hasDepth(o.type)?`<div class="${o.type==="altro"?"f2":"f"}">${o.type==="altro"?`
+        <div class="f"><label for="on_${esc(o.id)}">${ts("svObName")}</label><input id="on_${esc(o.id)}" type="text" maxlength="40" data-k="name" data-id="${esc(o.id)}" placeholder="${esc(ts("svObNamePh"))}" value="${esc(typeof o.name==="string"?o.name:"")}"></div>`:""}
+        <div class="f"><label for="od_${esc(o.id)}">${ts("svObD")}</label><input class="svin" id="od_${esc(o.id)}" type="number" inputmode="decimal" data-vk="pos" data-k="d" data-id="${esc(o.id)}" value="${esc(o.d!=null?o.d:"")}"><div class="svmsg" role="alert"></div></div>
+      </div>`:""}${svPhWidget("obst",o.id)}`;
     box.appendChild(c);
   });
   svPhHydrate(box);
@@ -23054,11 +23094,14 @@ function renderSurveyObstacles(){
       const sv2=survey(); const o=sv2.obstacles.find(x=>x.id===inp.dataset.id); if(!o) return;
       const k=inp.dataset.k;
       if(k==="type"||k==="wall") o[k]=inp.value||null;
+      else if(k==="name") o.name=inp.value.slice(0,40);
       else { const v=parseFloat(inp.value); o[k]=isFinite(v)?v:null; }
       if(inp.dataset.vk) svValidateInput(inp,inp.tagName==="SELECT"||inp.dataset.t==="1");
       if(k==="wall"){ const cc=box.querySelector(`[data-k="fromCorner"][data-id="${CSS.escape(String(o.id))}"]`); if(cc&&cc.value!=="") svValidateInput(cc,false); }
       persist(); renderPlan();
-      if(k==="type"){ const ic=inp.closest(".svrow").querySelector(".svob-ic"); if(ic) ic.innerHTML=EBSurveyView.icon("o_"+(EBSurveyView.OB_TYPES.indexOf(o.type)>=0?o.type:"altro")); }
+      if(k==="type"){ /* câmpurile depind de tip: «Altro» se scrie, stâlpul și nișa au adâncime */
+        if((o.type==="porta"||o.type==="colonna")&&o.fromFloor==null){ o.fromFloor=0; persist(); }
+        renderSurveyObstacles(); const q=box.querySelector(`${o.type==="altro"&&!o.name?"input[data-k=name]":"select[data-k=type]"}[data-id="${CSS.escape(String(o.id))}"]`); if(q) q.focus({preventScroll:true}); }
     });
   });
   box.querySelectorAll("button[data-del]").forEach(b=>{
@@ -23531,14 +23574,15 @@ const ROOM_VIEW={yaw:0.62,pitch:0.62,zoom:1,free:true};
    podeaua din plăci de 600 mm și pereții care se subțiază dinspre cameră.
    Canvasul se mută în foaie cât e deschisă; la închidere se întoarce. */
 var ROOM_GL=false, roomSaved=null;
-function roomGLAttach(){
+const EMPTY_ZOOM=.8;
+function roomGLAttach(empty){
   if(!gl3dOn()) return false;
   const host=$("room3dGL");
   if(!ROOM_GL){
     asmLeave();
     roomSaved={st:window.GL3D.state,view:{yaw:VIEW.yaw,pitch:VIEW.pitch,zoom:VIEW.zoom}};
     host.appendChild($("gl3d")); ROOM_GL=true;
-    Object.assign(VIEW,{yaw:ROOM_VIEW.yaw,pitch:ROOM_VIEW.pitch,zoom:1.05});
+    Object.assign(VIEW,{yaw:ROOM_VIEW.yaw,pitch:ROOM_VIEW.pitch,zoom:empty?EMPTY_ZOOM:1.05});
     host.style.display="block"; $("svgRoom3D").style.display="none";
     window.GL3D.select(null);
     window.GL3D.set({mode:"real",hw:false,holes:false,dims:false,nums:false,edges:false,open:false,explode:0});
@@ -23558,20 +23602,22 @@ function roomGLDetach(){
 }
 function drawRoom3D(){
   renderRoomChips();
-  const bx0=roomBoxes(), bx=bx0?roomFilter(bx0):bx0;
-  const el=$("svgRoom3D");
-  if(!bx||!bx.length){ el.innerHTML=""; $("room3dInfo").textContent=ts("svNoPlaced"); return; }
+  const el=$("svgRoom3D"), RL=roomLayout(), sh=RL?roomShell(RL):null;
+  if(!sh||!sh.boxes.length){ roomGLDetach(); el.innerHTML=""; $("room3dInfo").textContent=ts("svNeedWall"); return; }
+  /* D-330: camera se vede și fără mobilă; pereții vin din `roomShell`, cu golurile tăiate și obstacolele la locul lor */
+  const bx0=roomBoxes(), bx=(bx0?roomFilter(bx0).filter(b=>b.kind!=="w"):[]).concat(sh.boxes);
   const cfg={matBody:(state.settings||{}).matBody||"pal18_alb",matFront:(state.settings||{}).matFront||"pal18_alb"};
-  const RL=roomLayout();
-  if(roomGLAttach()){
+  if(roomGLAttach(!RL.mods.length)){
     const floor=RL.frames.map(f=>{ const q=toRoom(f,0,0,0); return [q.x,q.y]; });
     window.GL3D.render(cfg,Object.assign({boxes:bx,room:{floor,tone:lookTone(proj())},leds:roomLeds()},gl3dExtras())); lookStyleApply(proj());
   } else {
     el.style.display="block"; $("room3dGL").style.display="none";
     render3D(el,cfg,ROOM_VIEW,{boxes:bx,real:true,solidFronts:true});
   }
-  $("room3dInfo").textContent=RL.mods.length+" "+ts("svModsPlaced")+(roomBad.size?" · ⚠ "+t("room3dBad").replace("{list}",[...roomBad].join(", ")):"")+(RL.issues.length?" · ⚠ "+RL.issues.length:"")
-    +((roomOpen&&roomHits.length)?" · ⚠ "+ts("svOpenHit").replace("{list}",roomHits.slice(0,4).map(h=>h.door+" → "+h.hit).join(", ")+(roomHits.length>4?" …":"")):"");
+  const obL=l=>l.map(obstName).join(", ");
+  $("room3dInfo").textContent=(RL.mods.length?RL.mods.length+" "+ts("svModsPlaced"):ts("r3Empty").replace("{w}",RL.frames.length).replace("{n}",sh.drawn).replace("{card}",ts("svRoomLbl")))+(roomBad.size?" · ⚠ "+t("room3dBad").replace("{list}",[...roomBad].join(", ")):"")+(RL.issues.length?" · ⚠ "+RL.issues.length:"")
+    +((roomOpen&&roomHits.length)?" · ⚠ "+ts("svOpenHit").replace("{list}",roomHits.slice(0,4).map(h=>h.door+" → "+h.hit).join(", ")+(roomHits.length>4?" …":"")):"")
+    +(sh.todo.length?" · ⚠ "+ts("r3Todo").replace("{list}",obL(sh.todo)):"")+(sh.guess.length?" · "+ts("r3Guess").replace("{list}",obL(sh.guess)):"");
 }
 $("btnRoom3D").addEventListener("click",()=>{
   $("room3dTitle").textContent=ts("svRoom3D");
@@ -23597,7 +23643,7 @@ $("btnSvApply").addEventListener("click",()=>{
   const aL=iMax>0?aOf(sv.walls[iMax-1]):90, aR=aOf(sv.walls[iMax]);
   const wallId=sv.walls[iMax].id;
   const onWall=(sv.obstacles||[]).filter(o=>o.wall===wallId);
-  const cut=onWall.filter(o=>SC_TYPES.indexOf(o.type)>=0
+  const cut=onWall.filter(o=>SC_TYPES.indexOf(o.type)>=0&&!(o.type==="altro"&&+o.d>0)   /* D-330: ce iese din perete nu se rezolvă cu un decupaj */
       && +o.w>0 && +o.h>0 && o.fromCorner!=null && o.fromFloor!=null);
   const other=onWall.length-cut.length;
   setView("build");
@@ -25212,7 +25258,7 @@ const AI_ENUM={
   corner:["sx","dx"], cornerKind:["int","ext"],
   secMode:["hangShelf","hang","shelf","empty","drawers","drawerShelf"],
   drawerSys:DRAWSYS_IDS, drawerDist:["fix","uguali","cucina"], drawerPos:["auto","vista","interno"],
-  obst:["presa","interr","tubo","calorifero","vano","trave","altro"],
+  obst:EBRoom3D.TYPES,
   /* cote assolute */
   backMode:["incassato","applicato","in_cava"], partType:["setto","ripiano"], span:["full","left","right"],
   hinge:["left","right"], cutOn:["fianchi","setti"], cutCorner:["back-bottom","front-bottom","back-top","front-top"],
@@ -25306,7 +25352,8 @@ The room is a closed outline of walls, walked in order. Each wall has: len (mm),
 heights = three floor-to-ceiling measurements at three different points (the floor is never level). wallH = nominal wall height.
 
 OBSTACLES (sockets, switches, pipes, radiators, openings, beams). Each is placed on ONE wall, with:
-  wall = the 1-based wall number, fromCorner = mm from the START corner of that wall (his "de la stânga" / "da sinistra" when facing the wall), fromFloor = mm from the floor, w = width, h = height.
+  wall = the 1-based wall number, fromCorner = mm from the START corner of that wall (his "de la stânga" / "da sinistra" when facing the wall), fromFloor = mm from the floor, w = width, h = height, d = depth (how far it stands out of the wall, or goes into it for nicchia; only when he says it).
+porta = door, finestra = window, vano = bare opening, nicchia = niche, colonna = column, trave = beam. Anything else is "altro", with what it is in "name".
 Default sizes when he does not say: presa/interr 80x80, tubo 60x60. If he gives only one dimension, use it for both and say so in "notes".
 "The socket is at 1200 from the left and 300 from the floor" => {wall:1, type:"presa", fromCorner:1200, fromFloor:300, w:80, h:80}.
 When a photo is attached, read what it shows (number and kind of sockets, pipes, radiator, window reveal) but take every NUMBER from what he says. Never estimate a dimension off a photo; if the photo shows something he did not measure, list it in "questions".
@@ -25475,10 +25522,10 @@ function aiSchema(mode){
       obstacles:{type:"object",properties:{
         add:{type:"array",items:{type:"object",properties:{
           type:{type:"string",enum:AI_ENUM.obst}, wall:num(1,12),
-          fromCorner:num(0,20000), fromFloor:num(0,4000), w:num(10,4000), h:num(10,4000)},required:["type","wall"]}},
+          fromCorner:num(0,20000), fromFloor:num(0,4000), w:num(10,4000), h:num(10,4000), d:num(10,4000), name:{type:"string",maxLength:40}},required:["type","wall"]}},
         set:{type:"array",items:{type:"object",properties:{
           n:num(1,99), type:{type:"string",enum:AI_ENUM.obst}, wall:num(1,12),
-          fromCorner:num(0,20000), fromFloor:num(0,4000), w:num(10,4000), h:num(10,4000)},required:["n"]}},
+          fromCorner:num(0,20000), fromFloor:num(0,4000), w:num(10,4000), h:num(10,4000), d:num(10,4000), name:{type:"string",maxLength:40}},required:["n"]}},
         remove:{type:"array",items:num(1,99)}}}}},
     layout:{type:"array",maxItems:20,items:{type:"object",properties:{
       name:{type:"string",description:"Name of an existing unit in this project."},
@@ -25503,7 +25550,7 @@ function aiContext(mode){
     walls:(sv.walls||[]).map((w,i)=>({n:i+1,len:w.len,angle:w.angle,bow:w.bow})),
     obstacles:(sv.obstacles||[]).map((o,i)=>({n:i+1,type:o.type,
       wall:(sv.walls||[]).findIndex(w=>w.id===o.wall)+1||null,
-      fromCorner:o.fromCorner,fromFloor:o.fromFloor,w:o.w,h:o.h})),
+      fromCorner:o.fromCorner,fromFloor:o.fromFloor,w:o.w,h:o.h,...(o.d!=null?{d:o.d}:{}),...(o.type==="altro"&&o.name?{name:o.name}:{})})),
     units:p&&p.configs?Object.keys(p.configs):[],
     layout:p&&p.layout?Object.keys(p.layout).map(n=>({name:n,
       wall:(sv.walls||[]).findIndex(w=>w.id===p.layout[n].wall)+1||null,
@@ -25822,14 +25869,16 @@ function aiNormSurvey(raw,warn){
     out.obst.add.push({id:uid(),type:o.type,wallN:n,
       fromCorner:aiInt(o.fromCorner,0,20000),fromFloor:aiInt(o.fromFloor,0,4000),
       w:aiInt(o.w,10,4000)!=null?aiInt(o.w,10,4000):dflt(o.type),
-      h:aiInt(o.h,10,4000)!=null?aiInt(o.h,10,4000):dflt(o.type)});
+      h:aiInt(o.h,10,4000)!=null?aiInt(o.h,10,4000):dflt(o.type),
+      ...(aiInt(o.d,10,4000)!=null?{d:aiInt(o.d,10,4000)}:{}),...(o.type==="altro"&&o.name?{name:String(o.name).slice(0,40)}:{})});
   });
   (ob.set||[]).forEach(o=>{
     const cur=sv.obstacles[(aiInt(o.n,1,99)||0)-1]; if(!cur) return;
     const patch={id:cur.id};
     if(o.type&&AI_ENUM.obst.indexOf(o.type)>=0) patch.type=o.type;
     if(o.wall!=null){ const n=wallN(o.wall); if(n) patch.wallN=n; }
-    ["fromCorner","fromFloor","w","h"].forEach(k=>{ if(o[k]!=null) patch[k]=aiInt(o[k],0,20000); });
+    ["fromCorner","fromFloor","w","h","d"].forEach(k=>{ if(o[k]!=null) patch[k]=aiInt(o[k],0,20000); });
+    if(o.name) patch.name=String(o.name).slice(0,40);
     out.obst.set.push(patch);
   });
   (ob.remove||[]).forEach(n=>{ const cur=sv.obstacles[(aiInt(n,1,99)||0)-1]; if(cur) out.obst.remove.push(cur.id); });
@@ -26125,7 +26174,7 @@ function aiShowSheet(){
         if(w.bow!=null&&w.bow!==cur.bow) rows.push(aiRow(lbl+" · "+ts("svBow"),cur.bow||"—",w.bow));
       });
       P.sv.obst.add.forEach(o=>{
-        rows.push(aiRow("+ "+obstLabel(o.type),ts("svWall")+" "+o.wallN,
+        rows.push(aiRow("+ "+obstName(o),ts("svWall")+" "+o.wallN,
           `${o.fromCorner!=null?o.fromCorner:"?"} / ${o.fromFloor!=null?o.fromFloor:"?"} · ${o.w}×${o.h}`));
       });
       P.sv.obst.set.forEach(o=>{
@@ -26789,12 +26838,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.232.0"; /* APP_VER-MARKER */
+const APP_VER="5.233.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v445";
+const SW_CACHE="ebanist-v446";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

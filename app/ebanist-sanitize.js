@@ -80,7 +80,7 @@
   var PIECE_NUM = ["sp", "angL", "angR", "xc", "n"];
   var PIECE_TXT = ["modulo", "elemento", "bordo", "materiale", "mat", "joint", "role", "wing", "name"];
   /* cotele unui releveu (Rilievo): scrise direct în câmpuri `value="…"` */
-  var SURVEY_NUM = ["len", "angle", "bow", "fromCorner", "fromFloor", "w", "h", "a", "b"];
+  var SURVEY_NUM = ["len", "angle", "bow", "fromCorner", "fromFloor", "w", "h", "d", "a", "b"];
 
   function piece(x) {
     if (!isObj(x)) return null;

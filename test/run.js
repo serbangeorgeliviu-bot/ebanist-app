@@ -9403,6 +9403,38 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await c.close();
   }
 
+  /* D-330: camera goală în 3D, obstacole cu nume și adâncime, tabelul de găuri lângă desenul mărit */
+  {
+    head("Camera goală în 3D, obstacole cu nume, găurile lângă desen (D-330)");
+    const c = await browser.newContext({ viewport: { width: 400, height: 820 }, serviceWorkers: "block" }), p = await c.newPage(), errs = []; p.on("pageerror", e => errs.push(String(e)));
+    await p.goto(URL, { waitUntil: "load" }); await p.waitForFunction(() => window.EBRoom3D && window.MAT_LOADED === true);
+    const d = await p.evaluate(async () => {
+      const o = {}, w = ms => new Promise(r => setTimeout(r, ms)), q = { id: uid(), name: "P330", date: dayISO(), pieces: [], geomVersion: GEOM_VERSION };
+      closeSheets(); state.projects.unshift(q); state.activeId = q.id; persist(); setView("survey"); await w(200);
+      const sv = survey(); sv.walls = [4200, 3100, 4200, 3100].map((len, i) => ({ id: "w" + i, len, angle: 90, bow: null })); sv.heights = [2540, 2535, 2550]; sv.wallH = 2550;
+      sv.obstacles = [{ id: "oa", type: "altro", wall: "w0", fromCorner: 3000, fromFloor: 1400, w: 400, h: 500 }, { id: "op", type: "porta", wall: "w1", fromCorner: 700, fromFloor: 0, w: 900, h: 2100 }, { id: "ox", type: "presa", wall: null }];
+      persist(); renderSurvey(); await w(200);
+      const row = () => document.querySelector('[data-orow="oa"]'), set = (k, v) => { const e = row().querySelector('[data-k="' + k + '"]'); if (!e) return false; e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); return true; };
+      o.set = [set("name", "Quadro <b>X</b>"), set("d", "90")]; await w(200); const ob = survey().obstacles[0]; o.ob = [ob.name, +ob.d]; o.plan = $("svgPlan").textContent.includes("Quadro <b>X</b>"); o.inj = !!$("svgPlan").querySelector("b");
+      $("btnRoom3D").click(); await w(900); o.gl = GL3D.ok; o.room = GL3D.ok ? GL3D.roomInfo().walls : 99; o.on = $("shRoom3D") ? $("shRoom3D").classList.contains("on") : !!$("room3dTitle").offsetParent; o.info = $("room3dInfo").textContent; o.want = [ts("r3Todo").split("{")[0].trim(), ts("tPresa")]; o.pieces = proj().pieces.length;
+      closeSheets(); return o;
+    }).catch(e => ({ err: String(e) }));
+    ok("D-330: «Altro» are nume și adâncime, numele apare pe plan ca text", !d.err && String(d.set) === "true,true" && d.ob[0] === "Quadro <b>X</b>" && d.ob[1] === 90 && d.plan && !d.inj, JSON.stringify(d));
+    ok("D-330: camera fără mobilă se desenează în 3D; ce nu are perete se spune, distinta rămâne goală", !d.err && d.room > 4 && d.info.includes(d.want[0]) && d.info.includes(d.want[1]) && d.pieces === 0, JSON.stringify(d));
+    const z = await p.evaluate(async () => {
+      const o = {}, w = ms => new Promise(r => setTimeout(r, ms)), cfg = { ...PRESETS.armadio, name: "Z330" }, M = generateOperations({ boxes: buildModule(cfg).boxes, cfg, G: deriveCarcass(carcassParams(cfg, {})) });
+      const S = { cfg, rows: [], ops: M, meta: {} }, pc = M.pieces.slice().sort((a, b) => b.operations.length - a.operations.length)[0]; openPartSheet(S, pc, 5); await w(200);
+      document.querySelector("#partBody .part-draw svg").dispatchEvent(new MouseEvent("click", { bubbles: true })); await w(200);
+      const v = document.querySelector(".zoomview"), rows = [...v.querySelectorAll(".zv-rows tr[data-mark]")]; o.n = [rows.length, pc.operations.length]; o.lb = v.querySelectorAll(".zv-lb *").length > 0;
+      const b = v.querySelector(".zv-box").getBoundingClientRect(), tb = v.querySelector(".zv-tab").getBoundingClientRect(); o.apart = b.bottom <= tb.top + 1 && tb.bottom <= innerHeight + 1 && v.querySelector(".zv-rows").scrollWidth <= v.querySelector(".zv-rows").clientWidth + 1;
+      const vb = () => v.querySelector("svg").getAttribute("viewBox"), a = vb(); rows[2].click(); await w(150); o.sel = [rows[2].classList.contains("on") || rows[2].getAttribute("aria-selected") === "true", vb() !== a || v.dataset.zoom !== "1.00"]; EBZoom.close(); return o;
+    }).catch(e => ({ err: String(e) }));
+    ok("D-330: desenul mărit ține tabelul cu toate găurile sub el, fără coloane tăiate", !z.err && z.n[0] === z.n[1] && z.n[0] > 5 && z.lb && z.apart, JSON.stringify(z));
+    ok("D-330: un rând atins duce desenul la gaura lui", !z.err && String(z.sel) === "true,true", JSON.stringify(z));
+    ok("D-330: fără erori în pagină", !errs.length, errs.join("|"));
+    await c.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

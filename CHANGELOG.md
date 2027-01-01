@@ -3,6 +3,14 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.233.0 — 1 ianuarie 2027
+
+**Camera goală în 3D, găurile lângă desen, obstacole cu nume (D-330).** Trei lucruri cerute de un utilizator din Italia.
+
+- «Camera în 3D» se deschide și fără nicio mobilă așezată: pereți, uși, ferestre, nișe, coloane și restul obstacolelor, la cotele din releveu. Înainte scria numai «nicio mobilă așezată». Sub desen scrie ce obstacole n-au perete sau cote și la care adâncimea e presupusă.
+- Desenul mărit al piesei păstrează tabelul «Cote și găuri» lângă el. Un rând atins duce desenul la gaura lui, o gaură atinsă își aprinde rândul, iar lângă găuri scrie diametrul, adâncimea și poziția, unde au loc.
+- La obstacole se pot alege și ușă, fereastră, nișă și coloană, cu adâncime. La «Altele» se scrie ce este, iar numele apare pe plan.
+
 ## 5.232.0 — 31 decembrie 2026
 
 **Vizorul 3D arată mereu ce ai deschis (D-329).** Ecranul 3D putea rămâne gol sau putea arăta mobila altui proiect.
