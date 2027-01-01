@@ -203,7 +203,8 @@
       "Apasă **Adaugă obstacol**.",
       "Alege la **Tip** ce este. Dacă nu e în listă, alege **Altele** și scrie la **Ce este** despre ce e vorba.",
       "Alege peretele la **Pe perete** și scrie distanța de la colț și de la podea.",
-      "Scrie lățimea și înălțimea, apoi verifică semnul de pe plan."
+      "Scrie lățimea și înălțimea, apoi verifică semnul de pe plan.",
+      "La uși și ferestre alege **Canaturi** și **Deschidere**: aplicația propune după lățime, tu confirmi. La **Culoare** poți da fiecărui obstacol altă culoare."
      ],
      "tip": "După **Completează generatorul**, prizele, întrerupătoarele și țevile de pe peretele cel mai lung, cu toate cotele scrise, devin decupaje în spate. Caloriferele, grinzile, ușile și ferestrele le rezolvi tu."
     },
@@ -215,7 +216,8 @@
       "Tap **Add obstacle**.",
       "Under **Type**, choose what it is. If it is not in the list, choose **Other** and write it under **What it is**.",
       "Choose the wall under **On wall** and enter the distance from the corner and from the floor.",
-      "Enter the width and height, then check the mark on the plan."
+      "Enter the width and height, then check the mark on the plan.",
+      "For doors and windows, choose **Leaves** and **Opening**: the app suggests from the width, you confirm. Under **Colour** you can give each obstacle its own colour."
      ],
      "tip": "After **Fill the builder**, sockets, switches and pipes on the longest wall with all dimensions filled in become cut-outs in the back panel. Radiators, beams, doors and windows are for you to solve."
     },
@@ -227,7 +229,8 @@
       "Tocca **Aggiungi ostacolo**.",
       "In **Tipo** scegli che cos'è. Se non è nell'elenco, scegli **Altro** e scrivilo in **Che cos'è**.",
       "Scegli la parete in **Su parete** e scrivi la distanza dall'angolo e da terra.",
-      "Scrivi larghezza e altezza, poi controlla il segno in pianta."
+      "Scrivi larghezza e altezza, poi controlla il segno in pianta.",
+      "Per porte e finestre scegli **Ante** e **Apertura**: l'app propone in base alla larghezza, tu confermi. In **Colore** puoi dare a ogni ostacolo il suo colore."
      ],
      "tip": "Dopo **Compila il generatore**, prese, interruttori e tubi sulla parete più lunga, con tutte le quote scritte, diventano ritagli nello schienale. Caloriferi, travi, porte e finestre li risolvi tu."
     },
@@ -239,7 +242,8 @@
       "Touchez **Ajouter un obstacle**.",
       "Dans **Type**, choisissez ce que c'est. S'il n'est pas dans la liste, choisissez **Autre** et écrivez-le dans **Ce que c’est**.",
       "Choisissez le mur dans **Sur le mur** et saisissez la distance depuis l'angle et depuis le sol.",
-      "Saisissez la largeur et la hauteur, puis vérifiez le repère sur le plan."
+      "Saisissez la largeur et la hauteur, puis vérifiez le repère sur le plan.",
+      "Pour les portes et fenêtres, choisissez **Vantaux** et **Ouverture** : l'application propose selon la largeur, vous confirmez. Dans **Couleur**, chaque obstacle peut avoir la sienne."
      ],
      "tip": "Après **Remplir le générateur**, les prises, interrupteurs et tuyaux du mur le plus long, avec toutes leurs cotes, deviennent des découpes dans le dos. Les radiateurs, poutres, portes et fenêtres restent à traiter par vous."
     },
@@ -251,7 +255,8 @@
       "Tippen Sie auf **Hindernis hinzufügen**.",
       "Wählen Sie unter **Typ**, was es ist. Steht es nicht in der Liste, wählen Sie **Sonstiges** und schreiben Sie es unter **Was es ist**.",
       "Wählen Sie die Wand unter **An Wand** und tragen Sie den Abstand von der Ecke und vom Boden ein.",
-      "Tragen Sie Breite und Höhe ein und prüfen Sie das Zeichen im Plan."
+      "Tragen Sie Breite und Höhe ein und prüfen Sie das Zeichen im Plan.",
+      "Bei Türen und Fenstern wählen Sie **Flügel** und **Öffnung**: Die App schlägt nach der Breite vor, Sie bestätigen. Unter **Farbe** kann jedes Hindernis seine eigene Farbe haben."
      ],
      "tip": "Nach **Konfigurator ausfüllen** werden Steckdosen, Schalter und Rohre an der längsten Wand, wenn alle Maße eingetragen sind, zu Ausschnitten in der Rückwand. Heizkörper, Unterzüge, Türen und Fenster lösen Sie selbst."
     },
@@ -263,7 +268,8 @@
       "Dotknij **Dodaj przeszkodę**.",
       "W polu **Typ** wybierz, co to jest. Jeśli nie ma tego na liście, wybierz **Inne** i wpisz to w polu **Co to jest**.",
       "Wybierz ścianę w polu **Na ścianie** i wpisz odległość od narożnika i od podłogi.",
-      "Wpisz szerokość i wysokość, a potem sprawdź znak na planie."
+      "Wpisz szerokość i wysokość, a potem sprawdź znak na planie.",
+      "Przy drzwiach i oknach wybierz **Skrzydła** i **Otwieranie**: aplikacja proponuje według szerokości, Ty potwierdzasz. W polu **Kolor** każda przeszkoda może mieć własny kolor."
      ],
      "tip": "Po użyciu **Wypełnij konfigurator** gniazdka, włączniki i rury na najdłuższej ścianie, z kompletem wymiarów, stają się wycięciami w plecach. Grzejniki, belki, drzwi i okna rozwiązujesz samodzielnie."
     },
@@ -275,7 +281,8 @@
       "Toca **Añadir obstáculo**.",
       "En **Tipo**, elige qué es. Si no está en la lista, elige **Otro** y escríbelo en **Qué es**.",
       "Elige la pared en **En la pared** y escribe la distancia desde la esquina y desde el suelo.",
-      "Escribe el ancho y el alto, y comprueba la marca en el plano."
+      "Escribe el ancho y el alto, y comprueba la marca en el plano.",
+      "En puertas y ventanas elige **Hojas** y **Apertura**: la aplicación propone según el ancho y tú confirmas. En **Color** puedes dar a cada obstáculo su propio color."
      ],
      "tip": "Después de **Rellenar el configurador**, los enchufes, interruptores y tuberías de la pared más larga, con todas sus cotas, pasan a ser recortes en la trasera. Los radiadores, vigas, puertas y ventanas los resuelves tú."
     }
@@ -479,7 +486,8 @@
       "Sub plan, apasă **Camera în 3D**.",
       "Trage cu degetul ca să rotești camera.",
       "Apasă **Deschide ușile și sertarele** ca să vezi interiorul și cât loc ocupă deschise.",
-      "Apasă numele unui corp ca să-l vezi separat. **Tot** le arată iar pe toate."
+      "Apasă numele unui corp ca să-l vezi separat. **Tot** le arată iar pe toate.",
+      "**Evidențiază** colorează prizele, ușile, ferestrele și celelalte obstacole, ca să iasă în evidență."
      ],
      "tip": "Camera se vede în 3D și fără mobilă, cu ușile, ferestrele și obstacolele care au perete și cote. **Decor** și **Render** schimbă numai imaginea, nu și piesele."
     },
@@ -491,7 +499,8 @@
       "Below the plan, tap **Room in 3D**.",
       "Drag with a finger to turn the room.",
       "Tap **Open doors and drawers** to see the inside and how much space they take when open.",
-      "Tap the name of a unit to see it on its own. **All** shows them all again."
+      "Tap the name of a unit to see it on its own. **All** shows them all again.",
+      "**Highlight** colours the sockets, doors, windows and other obstacles so they stand out."
      ],
      "tip": "The room shows in 3D even without furniture, with the doors, windows and obstacles that have a wall and sizes. **Decor** and **Render** change only the picture, not the parts."
     },
@@ -503,7 +512,8 @@
       "Sotto la pianta tocca **Camera in 3D**.",
       "Trascina con un dito per girare la stanza.",
       "Tocca **Apri ante e cassetti** per vedere l'interno e quanto spazio occupano da aperti.",
-      "Tocca il nome di un corpo per vederlo da solo. **Tutto** li mostra di nuovo tutti."
+      "Tocca il nome di un corpo per vederlo da solo. **Tutto** li mostra di nuovo tutti.",
+      "**Evidenzia** colora prese, porte, finestre e gli altri ostacoli, così risaltano."
      ],
      "tip": "La stanza si vede in 3D anche senza mobili, con porte, finestre e ostacoli che hanno parete e misure. **Decor** e **Render** cambiano solo l'immagine, non i pezzi."
     },
@@ -515,7 +525,8 @@
       "Sous le plan, touchez **Pièce en 3D**.",
       "Glissez avec un doigt pour tourner la pièce.",
       "Touchez **Ouvrir portes et tiroirs** pour voir l'intérieur et la place prise une fois ouverts.",
-      "Touchez le nom d'un caisson pour le voir seul. **Tout** les montre de nouveau tous."
+      "Touchez le nom d'un caisson pour le voir seul. **Tout** les montre de nouveau tous.",
+      "**Mettre en évidence** colore les prises, portes, fenêtres et autres obstacles pour qu'ils ressortent."
      ],
      "tip": "La pièce se voit en 3D même sans meubles, avec les portes, fenêtres et obstacles qui ont un mur et des cotes. **Décor** et **Render** ne changent que l'image, pas les pièces."
     },
@@ -527,7 +538,8 @@
       "Tippen Sie unter dem Plan auf **Raum in 3D**.",
       "Ziehen Sie mit dem Finger, um den Raum zu drehen.",
       "Tippen Sie auf **Türen und Schubladen öffnen**, um das Innere zu sehen und wie viel Platz sie geöffnet brauchen.",
-      "Tippen Sie auf den Namen eines Möbels, um es einzeln zu sehen. **Alles** zeigt wieder alle."
+      "Tippen Sie auf den Namen eines Möbels, um es einzeln zu sehen. **Alles** zeigt wieder alle.",
+      "**Hervorheben** färbt Steckdosen, Türen, Fenster und andere Hindernisse, damit sie auffallen."
      ],
      "tip": "Der Raum ist auch ohne Möbel in 3D zu sehen, mit den Türen, Fenstern und Hindernissen, die Wand und Maße haben. **Deko** und **Render** ändern nur das Bild, nicht die Teile."
     },
@@ -539,7 +551,8 @@
       "Pod planem dotknij **Pomieszczenie w 3D**.",
       "Przeciągnij palcem, żeby obrócić pomieszczenie.",
       "Dotknij **Otwórz drzwi i szuflady**, żeby zobaczyć wnętrze i ile miejsca zajmują po otwarciu.",
-      "Dotknij nazwy mebla, żeby zobaczyć go osobno. **Całość** pokazuje znowu wszystkie."
+      "Dotknij nazwy mebla, żeby zobaczyć go osobno. **Całość** pokazuje znowu wszystkie.",
+      "**Wyróżnij** koloruje gniazdka, drzwi, okna i inne przeszkody, żeby były dobrze widoczne."
      ],
      "tip": "Pomieszczenie widać w 3D także bez mebli, z drzwiami, oknami i przeszkodami, które mają ścianę i wymiary. **Dekoracje** i **Render** zmieniają tylko obraz, nie formatki."
     },
@@ -551,7 +564,8 @@
       "Debajo del plano, toca **Habitación en 3D**.",
       "Arrastra con el dedo para girar la habitación.",
       "Toca **Abrir puertas y cajones** para ver el interior y cuánto sitio ocupan abiertos.",
-      "Toca el nombre de un mueble para verlo solo. **Todo** los muestra todos otra vez."
+      "Toca el nombre de un mueble para verlo solo. **Todo** los muestra todos otra vez.",
+      "**Resaltar** colorea enchufes, puertas, ventanas y demás obstáculos para que destaquen."
      ],
      "tip": "La habitación se ve en 3D también sin muebles, con las puertas, ventanas y obstáculos que tienen pared y medidas. **Decoración** y **Render** solo cambian la imagen, no las piezas."
     }
@@ -568,91 +582,91 @@
      "use": "Înainte să comanzi placa: afli dacă o ușă sau un sertar lovește ceva și dacă rămâne loc de trecere.",
      "steps": [
       "Așază corpurile pe pereți, în **Releveu**, la **Mobilierul în cameră**.",
-      "Sub plan, apasă **Se deschide tot?**. Butonul apare numai când ai corpuri așezate.",
+      "Sub plan, apasă **Se deschide tot?**. Butonul apare când ai corpuri așezate sau o ușă de cameră cu deschiderea aleasă.",
       "Citește lista: ce se lovește, ce treceri sunt înguste și ce nu se deschide în același timp.",
       "Apasă **Arată pe plan** lângă un rând ca să vezi pe plan despre ce corp e vorba.",
       "Schimbă **Trecere minimă (mm)** dacă vrei altă limită decât 900 mm.",
       "Apasă **Vezi deschis în 3D** ca să vezi camera cu tot ce se deschide."
      ],
-     "tip": "Verificarea e orientativă și nu te oprește din lucru. Mânerele, ușa camerei și tavanul nu sunt verificate: pe acelea le controlezi tu."
+     "tip": "Verificarea e orientativă și nu te oprește din lucru. Ușile și ferestrele camerei se verifică dacă le-ai ales deschiderea în Releveu. Mânerele și tavanul le controlezi tu."
     },
     "en": {
      "title": "Check that everything opens",
      "use": "Before you order the board: find out whether a door or a drawer hits something and whether there is room to pass.",
      "steps": [
       "Place the units on the walls, in **Survey**, under **Furniture in the room**.",
-      "Below the plan, tap **Does it all open?**. The button appears only when units are placed.",
+      "Below the plan, tap **Does it all open?**. The button appears when units are placed, or when a room door has its opening chosen.",
       "Read the list: what collides, which passages are narrow and what cannot be open at the same time.",
       "Tap **Show on plan** next to a line to see on the plan which unit it is.",
       "Change **Minimum passage (mm)** if you want a limit other than 900 mm.",
       "Tap **See it open in 3D** to see the room with everything open."
      ],
-     "tip": "The check is a guide and does not block your work. Handles, the room door and the ceiling are not checked: look at those yourself."
+     "tip": "The check is a guide and does not block your work. Room doors and windows are checked once you choose their opening in Survey. Look at handles and the ceiling yourself."
     },
     "it": {
      "title": "Controlla se si apre tutto",
      "use": "Prima di ordinare i pannelli: scopri se un'anta o un cassetto urta qualcosa e se resta spazio per passare.",
      "steps": [
       "Posiziona i corpi sulle pareti, in **Rilievo**, sotto **Mobili nella stanza**.",
-      "Sotto la pianta tocca **Si apre tutto?**. Il pulsante compare solo quando ci sono corpi posizionati.",
+      "Sotto la pianta tocca **Si apre tutto?**. Il pulsante compare quando ci sono corpi posizionati o una porta della stanza con l'apertura scelta.",
       "Leggi l'elenco: che cosa si urta, quali passaggi sono stretti e che cosa non si apre insieme.",
       "Tocca **Mostra in pianta** accanto a una riga per vedere in pianta di quale corpo si tratta.",
       "Cambia **Passaggio minimo (mm)** se vuoi un limite diverso da 900 mm.",
       "Tocca **Vedi aperto in 3D** per vedere la stanza con tutto aperto."
      ],
-     "tip": "Il controllo è indicativo e non blocca il lavoro. Maniglie, porta della stanza e soffitto non sono controllati: quelli li verifichi tu."
+     "tip": "Il controllo è indicativo e non blocca il lavoro. Porte e finestre della stanza sono controllate se ne hai scelto l'apertura nel Rilievo. Maniglie e soffitto li verifichi tu."
     },
     "fr": {
      "title": "Vérifier que tout s'ouvre",
      "use": "Avant de commander les panneaux : vous savez si une porte ou un tiroir heurte quelque chose et s'il reste de la place pour passer.",
      "steps": [
       "Placez les caissons contre les murs, dans **Relevé**, sous **Meubles dans la pièce**.",
-      "Sous le plan, touchez **Tout s’ouvre ?**. Le bouton n'apparaît que si des caissons sont placés.",
+      "Sous le plan, touchez **Tout s’ouvre ?**. Le bouton apparaît si des caissons sont placés ou si une porte de la pièce a son ouverture choisie.",
       "Lisez la liste : ce qui se heurte, les passages étroits et ce qui ne s'ouvre pas en même temps.",
       "Touchez **Montrer sur le plan** à côté d'une ligne pour voir sur le plan de quel caisson il s'agit.",
       "Modifiez **Passage minimal (mm)** si vous voulez une autre limite que 900 mm.",
       "Touchez **Voir ouvert en 3D** pour voir la pièce avec tout ouvert."
      ],
-     "tip": "Le contrôle est indicatif et ne bloque pas votre travail. Les poignées, la porte de la pièce et le plafond ne sont pas vérifiés : contrôlez-les vous-même."
+     "tip": "Le contrôle est indicatif et ne bloque pas votre travail. Les portes et fenêtres de la pièce sont vérifiées si leur ouverture est choisie dans le Relevé. Contrôlez vous-même les poignées et le plafond."
     },
     "de": {
      "title": "Prüfen, ob alles aufgeht",
      "use": "Bevor Sie die Platten bestellen: Sie erfahren, ob eine Tür oder ein Auszug anstößt und ob genug Platz zum Durchgehen bleibt.",
      "steps": [
       "Stellen Sie die Möbel an die Wände, in **Aufmaß** unter **Möbel im Raum**.",
-      "Tippen Sie unter dem Plan auf **Geht alles auf?**. Die Schaltfläche erscheint nur, wenn Möbel aufgestellt sind.",
+      "Tippen Sie unter dem Plan auf **Geht alles auf?**. Die Schaltfläche erscheint, wenn Möbel aufgestellt sind oder für eine Zimmertür die Öffnung gewählt ist.",
       "Lesen Sie die Liste: was zusammenstößt, welche Durchgänge eng sind und was sich nicht gleichzeitig öffnen lässt.",
       "Tippen Sie neben einer Zeile auf **Im Plan zeigen**, um im Plan zu sehen, um welches Möbel es geht.",
       "Ändern Sie **Mindestdurchgang (mm)**, wenn Sie eine andere Grenze als 900 mm möchten.",
       "Tippen Sie auf **Geöffnet in 3D ansehen**, um den Raum mit allem geöffnet zu sehen."
      ],
-     "tip": "Die Prüfung ist ein Anhaltspunkt und hält Ihre Arbeit nicht auf. Griffe, Zimmertür und Decke werden nicht geprüft: Kontrollieren Sie diese selbst."
+     "tip": "Die Prüfung ist ein Anhaltspunkt und hält Ihre Arbeit nicht auf. Zimmertüren und Fenster werden geprüft, wenn im Aufmaß ihre Öffnung gewählt ist. Griffe und Decke kontrollieren Sie selbst."
     },
     "pl": {
      "title": "Sprawdź, czy wszystko się otwiera",
      "use": "Zanim zamówisz płytę: dowiesz się, czy drzwi lub szuflada w coś uderzają i czy zostaje miejsce na przejście.",
      "steps": [
       "Ustaw meble przy ścianach, w zakładce **Pomiar**, w części **Meble w pomieszczeniu**.",
-      "Pod planem dotknij **Czy wszystko się otwiera?**. Przycisk pojawia się tylko wtedy, gdy są ustawione meble.",
+      "Pod planem dotknij **Czy wszystko się otwiera?**. Przycisk pojawia się, gdy są ustawione meble albo gdy drzwi pokoju mają wybrane otwieranie.",
       "Przeczytaj listę: co się zderza, które przejścia są wąskie i czego nie da się otworzyć jednocześnie.",
       "Dotknij **Pokaż na planie** przy wierszu, żeby zobaczyć na planie, o który mebel chodzi.",
       "Zmień **Minimalne przejście (mm)**, jeśli chcesz inną granicę niż 900 mm.",
       "Dotknij **Zobacz otwarte w 3D**, żeby zobaczyć pomieszczenie z otwartymi meblami."
      ],
-     "tip": "Kontrola jest orientacyjna i nie blokuje pracy. Uchwyty, drzwi pokoju i sufit nie są sprawdzane: skontroluj je samodzielnie."
+     "tip": "Kontrola jest orientacyjna i nie blokuje pracy. Drzwi i okna pokoju są sprawdzane, jeśli w Pomiarze wybrano ich otwieranie. Uchwyty i sufit skontroluj samodzielnie."
     },
     "es": {
      "title": "Comprueba si se abre todo",
      "use": "Antes de pedir el tablero: sabes si una puerta o un cajón choca con algo y si queda sitio para pasar.",
      "steps": [
       "Coloca los muebles en las paredes, en **Medición**, bajo **Muebles en la habitación**.",
-      "Debajo del plano, toca **¿Se abre todo?**. El botón solo aparece cuando hay muebles colocados.",
+      "Debajo del plano, toca **¿Se abre todo?**. El botón aparece cuando hay muebles colocados o una puerta de la habitación con la apertura elegida.",
       "Lee la lista: qué choca, qué pasos son estrechos y qué no se abre a la vez.",
       "Toca **Mostrar en el plano** junto a una línea para ver en el plano de qué mueble se trata.",
       "Cambia **Paso mínimo (mm)** si quieres un límite distinto de 900 mm.",
       "Toca **Ver abierto en 3D** para ver la habitación con todo abierto."
      ],
-     "tip": "La comprobación es orientativa y no bloquea tu trabajo. Los tiradores, la puerta de la habitación y el techo no se comprueban: míralos tú."
+     "tip": "La comprobación es orientativa y no bloquea tu trabajo. Las puertas y ventanas de la habitación se comprueban si has elegido su apertura en Medición. Los tiradores y el techo los miras tú."
     }
    }
   },

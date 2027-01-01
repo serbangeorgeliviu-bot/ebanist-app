@@ -36,7 +36,7 @@
      `s` = de-a lungul peretelui (de la colțul de început), `k` = spre interiorul
      camerei (negativ = în grosimea zidului). Primitivele se transformă apoi în
      coordonate de plan; același cod desenează și simbolul mic din legendă. */
-  function symbol(type, c0, c1, u, t, d) {
+  function symbol(type, c0, c1, u, t, d, ob) {
     var cs = (c0 + c1) / 2, w = Math.max(c1 - c0, 0), P = [], r, i, nf, step;
     switch (type) {
       case "presa":
@@ -70,7 +70,17 @@
         P.push({ t: "line", s1: cs + w / 2, k1: -t - 0.9 * u, s2: cs + w / 2, k2: 0.9 * u, c: "sp-ob sp-jamb" });
         P.push({ t: "line", s1: cs - w / 2, k1: -t / 2, s2: cs + w / 2, k2: -t / 2, c: "sp-ob sp-thin" });
         if (type === "finestra") P.push({ t: "line", s1: cs - w / 2, k1: -t / 2 + 0.8 * u, s2: cs + w / 2, k2: -t / 2 + 0.8 * u, c: "sp-ob" });
-        if (type === "porta") {
+        var lp = ob && root.EBRoom3D && root.EBRoom3D.leafParts(ob, w, 0);   /* D-337: canaturile alese */
+        if (lp) {
+          lp.leaves.forEach(function (l, li) {
+            var h = cs - w / 2 + l.h, sg = lp.op === "out" ? -1 : 1, k0 = lp.op === "out" ? -t : 0;
+            if (lp.op === "slide") { P.push({ t: "line", s1: h, k1: (1.2 + 0.9 * li) * u, s2: h + l.dir * l.w, k2: (1.2 + 0.9 * li) * u, c: "sp-ob" }); return; }
+            if (lp.op === "fix") { P.push({ t: "line", s1: h, k1: -t, s2: h + l.dir * l.w, k2: 0, c: "sp-ob sp-thin" }); return; }
+            P.push({ t: "line", s1: h, k1: k0, s2: h, k2: k0 + sg * l.w, c: "sp-ob" });
+            for (i = 0; i < 8; i++) { r = i * Math.PI / 16; step = (i + 1) * Math.PI / 16;
+              P.push({ t: "line", s1: h + l.dir * l.w * Math.sin(r), k1: k0 + sg * l.w * Math.cos(r), s2: h + l.dir * l.w * Math.sin(step), k2: k0 + sg * l.w * Math.cos(step), c: "sp-ob sp-thin" }); }
+          });
+        } else if (type === "porta") {
           P.push({ t: "line", s1: cs - w / 2, k1: 0, s2: cs - w / 2, k2: w, c: "sp-ob" });
           for (i = 0; i < 8; i++) { r = i * Math.PI / 16; step = (i + 1) * Math.PI / 16;
             P.push({ t: "line", s1: cs - w / 2 + w * Math.sin(r), k1: w * Math.cos(r), s2: cs - w / 2 + w * Math.sin(step), k2: w * Math.cos(step), c: "sp-ob sp-thin" }); }
@@ -224,8 +234,9 @@
       var c0 = Math.max(0, Math.min(fr.L, +b.fromCorner)), c1 = Math.max(0, Math.min(fr.L, +b.fromCorner + w));
       var type = OB_TYPES.indexOf(b.type) >= 0 ? b.type : "altro";
       legendTypes[type] = 1;
-      var g = '<g class="sp-o sp-o-' + type + (opts.selOb === b.id ? " sel" : "") + '" data-ob="' + esc(b.id) + '" style="stroke-width:' + r1(u * 0.3) + '">';
-      g += renderPrims(symbol(type, c0, c1, u, t, +b.d), fr, u);
+      var obc = root.EBRoom3D && root.EBRoom3D.canColor(type) ? root.EBRoom3D.colorOf(b) : null;
+      var g = '<g class="sp-o sp-o-' + type + (opts.selOb === b.id ? " sel" : "") + (obc ? " col" : "") + '" data-ob="' + esc(b.id) + '" style="stroke-width:' + r1(u * 0.3) + (obc ? ";--obc:" + root.EBRoom3D.COLORS[obc] : "") + '">';
+      g += renderPrims(symbol(type, c0, c1, u, t, +b.d, b), fr, u);
       /* zonă de atingere, mai generoasă decât simbolul */
       var hc = frameCenter(fr, (c0 + c1) / 2, 2.4 * u);
       g += '<circle class="sp-hit" cx="' + r1(hc.x) + '" cy="' + r1(hc.y) + '" r="' + r1(Math.max(4.2 * u, (c1 - c0) / 2)) + '"/>';

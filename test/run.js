@@ -9506,6 +9506,45 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-332: fără erori în pagină", !errs.length, errs.join("|")); await c.close();
   }
 
+  /* D-337: canaturi, sens de deschidere, conflicte și culori pentru ușile, ferestrele și obstacolele camerei */
+  {
+    head("Canaturi și culori în Releveu (D-337)");
+    const c = await browser.newContext({ viewport: { width: 390, height: 820 }, serviceWorkers: "block" }), p = await c.newPage(), errs = []; p.on("pageerror", e => errs.push(String(e)));
+    await p.goto(URL, { waitUntil: "load" }); await p.waitForFunction(() => window.EBRoom3D && window.MAT_LOADED === true);
+    const d = await p.evaluate(async () => {
+      const o = {}, w = ms => new Promise(r => setTimeout(r, ms)), q = { id: uid(), name: "P336", date: dayISO(), pieces: [], geomVersion: GEOM_VERSION };
+      closeSheets(); state.lang = "ro"; state.projects.unshift(q); state.activeId = q.id; persist(); setView("survey"); await w(200);
+      const sv = survey(); sv.walls = [4200, 3100, 4200, 3100].map((len, i) => ({ id: "w" + i, len, angle: 90, bow: null })); sv.heights = [2540, 2535, 2550]; sv.wallH = 2550;
+      sv.obstacles = [{ id: "dr", type: "porta", wall: "w1", fromCorner: 900, fromFloor: 0, w: 1300, h: 2150 }, { id: "fn", type: "finestra", wall: "w0", fromCorner: 1200, fromFloor: 900, w: 1200, h: 1500 }, { id: "pz", type: "presa", wall: "w0", fromCorner: 600, fromFloor: 300, w: 80, h: 80 }, { id: "cl", type: "calorifero", wall: "w2", fromCorner: 1100, fromFloor: 150, w: 1000, h: 600, d: 100 }];
+      persist(); renderSurvey(); await w(200);
+      const row = id => document.querySelector('[data-orow="' + id + '"]'), ob = id => survey().obstacles.find(x => x.id === id), set = async (id, k, v) => { const e = row(id).querySelector('[data-k="' + k + '"]'); if (!e) return false; e.value = v; e.dispatchEvent(new Event(e.tagName === "SELECT" ? "change" : "input", { bubbles: true })); await w(60); return true; };
+      const lines = id => $("svgPlan").querySelectorAll('[data-ob="' + id + '"] line').length;
+      o.ask = row("dr").querySelector(".svob-lf").textContent; o.untouched = ob("dr").op === undefined; o.hid = $("btnClear").hidden; o.l0 = lines("dr");
+      row("dr").querySelector("[data-use]").click(); await w(80); o.used = [ob("dr").op, ob("dr").lv]; o.l1 = lines("dr"); o.shown = !$("btnClear").hidden;
+      o.lw = await set("dr", "lw", "899.5"); o.rest = row("dr").querySelector(".svob-lf").textContent; o.val = ob("dr").lw; await set("dr", "lw", "1290"); o.bad = row("dr").querySelector(".svob-lf").textContent; await set("dr", "lw", "900");
+      await set("fn", "op", "in"); o.win = [ob("fn").op, ob("fn").lv]; await set("pz", "col", "orange"); o.col = [ob("pz").col, /--obc/.test($("svgPlan").querySelector('[data-ob="pz"]').getAttribute("style")), !!row("pz").querySelector(".obsw"), !row("pz").querySelector('[data-k="lv"]')];
+      o.fits = [...document.querySelectorAll("#svObstacles select, #svObstacles input")].every(e => { const r = e.getBoundingClientRect(); return r.right <= innerWidth && (e.labels && e.labels.length || e.getAttribute("aria-label")); });
+      const sh = () => roomShell(roomLayout()).boxes; roomOpen = 0; const shut = sh(); roomOpen = 1; const open = sh(); roomOpen = 0; const zx = b => b.filter(x => x.matId === "__beech").map(x => Math.round(Math.max(x.x1 - x.x0, 0)));
+      o.leaf = [zx(shut), zx(open)];
+      generateInto(proj(), { ...PRESETS.armadio, name: "Dulap 336", L: 900, H: 2300, P: 600 }); afterGenerate && 0; layout()["Dulap 336"] = { wall: "w2", from: 0, off: 0, lift: 0, rot: 0 }; persist(); renderPlan(); o.pieces = JSON.stringify(proj().pieces);
+      await set("dr", "hg", "l"); const CK = clearCheck(); o.leafHits = CK.hits.filter(h => h.t === "leaf").map(h => h.b || h.d || h.wall); layout()["Dulap 336"] = { wall: "w1", from: 1000, off: 300, lift: 0, rot: 0 }; renderPlan(); o.hit = clearCheck().hits.filter(h => h.t === "leaf").map(h => h.a + ">" + h.b);
+      $("btnClear").click(); await w(200); o.list = $("clearList").textContent; const b = $("clearList").querySelector('[data-ob="dr"]'); o.btn = !!b; if (b) { b.click(); await w(200); o.sel = svSelOb; }
+      o.same = o.pieces === JSON.stringify(proj().pieces);
+      delete ob("fn").op; $("btnClear").click(); await w(100); o.un = $("clearList").textContent; closeSheets(); ob("fn").op = "in";
+      delete proj().configs["Dulap 336"]; delete layout()["Dulap 336"]; proj().pieces = []; persist(); renderPlan();
+      $("btnRoom3D").click(); await w(700); o.chips = [...$("room3dChips").querySelectorAll("button")].map(x => x.textContent); $("room3dChips").querySelector("[data-rmark]").click(); await w(200); o.mark = [roomMark, $("room3dChips").querySelector("[data-rmark]").getAttribute("aria-pressed"), sh().filter(x => /^__ob_/.test(x.matId || "")).length]; $("room3dChips").querySelector("[data-ro]").click(); await w(300); o.op = roomOpen; 
+      return o;
+    }).catch(e => ({ err: String(e) }));
+    if (process.env.SHOT336) { await p.screenshot({ path: process.env.SHOT336 + "-3d.png" }); await p.evaluate(() => { closeSheets(); let e = document.querySelector("[data-orow=\"dr\"]"); for (let q = e; q; q = q.parentElement) { if (q.tagName === "DETAILS") q.open = true; } e.scrollIntoView(); }); await p.waitForTimeout(400); await p.screenshot({ path: process.env.SHOT336 + "-form.png" }); await p.evaluate(() => $("svPlanCard").scrollIntoView()); await p.waitForTimeout(300); await p.screenshot({ path: process.env.SHOT336 + "-plan.png" }); console.log(JSON.stringify(d)); }
+    ok("D-337: la 1300 mm se propun 2 canaturi, nimic nu se scrie până la alegere; planul desenează fiecare canat", !d.err && /1300 mm propun: 2 canaturi/.test(d.ask) && d.untouched && d.hid && d.shown && String(d.used) === "in,2" && d.l1 > d.l0, JSON.stringify(d));
+    ok("D-337: canaturi inegale cu zecimale; ce nu încape se spune; fereastra ia și ea 2", !d.err && d.lw && d.val === 899.5 && /400[.,]5 mm/.test(d.rest) && /⚠/.test(d.bad) && String(d.win) === "in,2", JSON.stringify(d));
+    ok("D-337: culoarea pe plan și în listă; priza nu are canaturi; formularul încape pe telefon, cu etichete", !d.err && String(d.col) === "orange,true,true,true" && d.fits, JSON.stringify(d));
+    ok("D-337: canatul deschis care lovește mobila e spus și arătat pe plan; fereastra fără deschidere e neverificată; distinta neatinsă", !d.err && d.hit.some(x => x === "Ușă (perete 2)>Dulap 336") && /canatul deschis se lovește de Dulap 336/.test(d.list) && d.btn && d.sel === "dr" && /Neverificate.*Fereastră \(perete 1\)/.test(d.un) && d.same, JSON.stringify(d));
+    ok("D-337: în camera goală ușile se deschid, obstacolele se evidențiază", !d.err && d.chips.includes("Evidențiază") && d.mark[0] === 1 && d.mark[1] === "true" && d.mark[2] > 10 && d.op === 1 && d.leaf[0].length === 2 && d.leaf[1].length === 2 && String(d.leaf[0]) !== String(d.leaf[1]), JSON.stringify(d));
+    ok("D-337: fără erori în pagină", !errs.length, errs.join("|"));
+    await c.close();
+  }
+
   /* D-330: camera goală în 3D, obstacole cu nume și adâncime, tabelul de găuri lângă desenul mărit */
   {
     head("Camera goală în 3D, obstacole cu nume, găurile lângă desen (D-330)");
