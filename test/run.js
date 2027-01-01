@@ -9607,6 +9607,17 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-335: fără erori în pagină", !errs.length, errs.join("|")); await c.close();
   }
 
+  /* D-336: numele din bara de jos nu se taie, în nicio limbă, pe telefoane înguste */
+  {
+    head("Bara de jos pe telefoane înguste (D-336)");
+    const c = await browser.newContext({ viewport: { width: 320, height: 640 }, serviceWorkers: "block" }), p = await c.newPage(), cut = [];
+    await p.goto(URL); await p.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    for (const w of [280, 320, 360, 390]) { await p.setViewportSize({ width: w, height: 640 });
+      cut.push(...await p.evaluate(w => { const o = []; closeSheets(); for (const l of Object.keys(LANG_NAMES)) { state.lang = l; applyLang();
+        document.querySelectorAll("nav button[data-view]").forEach(b => { const s = b.querySelector("span"); if (b.checkVisibility() && (s.scrollWidth > s.clientWidth || b.offsetWidth < 24)) o.push(w + " " + l + " " + s.textContent); }); } return o; }, w)); }
+    ok("D-336: numele din bara de jos apar întregi la 280–390 px, 7 limbi", !cut.length, cut.join(", ")); await c.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

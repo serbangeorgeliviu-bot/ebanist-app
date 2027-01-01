@@ -14,6 +14,13 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 Numai prezentare și avertismente: distinta, devizul și găurirea nu se schimbă, iar releveele vechi arată ca înainte.
 
+## 5.235.1 — 1 ianuarie 2027
+
+**Două detalii de finisaj (D-336).**
+
+- Pe telefon, numele din bara de jos apar întregi. «Documente», «Proiectează» sau «Documentos» se tăiau cu «…», în mai multe limbi.
+- Obiectele de decor își păstrează mărimea exactă după restaurare sau import.
+
 ## 5.235.0 — 1 ianuarie 2027
 
 **Munca salvată nu se mai pierde la repornire, limba aleasă rămâne (D-335).**

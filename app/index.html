@@ -1685,7 +1685,8 @@ input,select,textarea{border-radius:12px;background:var(--field);border-color:va
 /* 5.114.0 — interfață: bara de jos pe telefoane înguste, bara 3D defilabilă, „Pasul următor” */
 @media (max-width:420px){
   nav{left:6px;right:6px;padding:4px 2px}
-  nav button{min-width:0;padding:0 2px;font-size:10.5px;letter-spacing:0}
+  /* D-336: lățimea butonului urmează numele lui: «CNC» lasă loc pentru «Documentos»; altfel numele se tăiau cu «…» */
+  nav button{flex:1 1 auto;min-width:0;padding:0 2px;font-size:clamp(9px,3.28vw,10.5px);letter-spacing:0}
   nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 @media (max-width:560px){ .vt-top{padding-right:22px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent)} }
@@ -27048,7 +27049,7 @@ const APP_VER="5.236.0"; /* APP_VER-MARKER */
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v451";
+const SW_CACHE="ebanist-v452";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
