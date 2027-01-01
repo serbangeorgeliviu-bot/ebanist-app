@@ -30,13 +30,13 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function pos(v) { v = +v; return isFinite(v) && v > 0; }
 
-  var OB_TYPES = ["presa", "interr", "tubo", "calorifero", "vano", "trave", "altro"];
+  var OB_TYPES = ["presa", "interr", "tubo", "calorifero", "porta", "finestra", "vano", "nicchia", "colonna", "trave", "altro"];
 
   /* ---- simbolurile obstacolelor, în cadrul peretelui -------------------
      `s` = de-a lungul peretelui (de la colțul de început), `k` = spre interiorul
      camerei (negativ = în grosimea zidului). Primitivele se transformă apoi în
      coordonate de plan; același cod desenează și simbolul mic din legendă. */
-  function symbol(type, c0, c1, u, t) {
+  function symbol(type, c0, c1, u, t, d) {
     var cs = (c0 + c1) / 2, w = Math.max(c1 - c0, 0), P = [], r, i, nf, step;
     switch (type) {
       case "presa":
@@ -61,12 +61,31 @@
         nf = Math.max(3, Math.min(14, Math.floor(w / (1.7 * u)))); step = w / nf;
         for (i = 1; i < nf; i++) P.push({ t: "line", s1: cs - w / 2 + i * step, k1: 0.9 * u, s2: cs - w / 2 + i * step, k2: 2.7 * u, c: "sp-ob" });
         break;
+      case "porta":   /* golul, foaia deschisă la 90° și arcul ei */
+      case "finestra":
       case "vano":
         w = Math.max(w, 4 * u);
         P.push({ t: "rect", s0: cs - w / 2, k0: -t - 0.3 * u, s1: cs + w / 2, k1: 0.3 * u, c: "sp-gap" });
         P.push({ t: "line", s1: cs - w / 2, k1: -t - 0.9 * u, s2: cs - w / 2, k2: 0.9 * u, c: "sp-ob sp-jamb" });
         P.push({ t: "line", s1: cs + w / 2, k1: -t - 0.9 * u, s2: cs + w / 2, k2: 0.9 * u, c: "sp-ob sp-jamb" });
         P.push({ t: "line", s1: cs - w / 2, k1: -t / 2, s2: cs + w / 2, k2: -t / 2, c: "sp-ob sp-thin" });
+        if (type === "finestra") P.push({ t: "line", s1: cs - w / 2, k1: -t / 2 + 0.8 * u, s2: cs + w / 2, k2: -t / 2 + 0.8 * u, c: "sp-ob" });
+        if (type === "porta") {
+          P.push({ t: "line", s1: cs - w / 2, k1: 0, s2: cs - w / 2, k2: w, c: "sp-ob" });
+          for (i = 0; i < 8; i++) { r = i * Math.PI / 16; step = (i + 1) * Math.PI / 16;
+            P.push({ t: "line", s1: cs - w / 2 + w * Math.sin(r), k1: w * Math.cos(r), s2: cs - w / 2 + w * Math.sin(step), k2: w * Math.cos(step), c: "sp-ob sp-thin" }); }
+        }
+        break;
+      case "nicchia":
+        w = Math.max(w, 4 * u); d = d > 0 ? d : t * 0.8;
+        P.push({ t: "rect", s0: cs - w / 2, k0: -d, s1: cs + w / 2, k1: 0.3 * u, c: "sp-gap" });
+        P.push({ t: "line", s1: cs - w / 2, k1: 0, s2: cs - w / 2, k2: -d, c: "sp-ob" });
+        P.push({ t: "line", s1: cs - w / 2, k1: -d, s2: cs + w / 2, k2: -d, c: "sp-ob" });
+        P.push({ t: "line", s1: cs + w / 2, k1: -d, s2: cs + w / 2, k2: 0, c: "sp-ob" });
+        break;
+      case "colonna":
+        w = Math.max(w, 3 * u);
+        P.push({ t: "rect", s0: cs - w / 2, k0: 0, s1: cs + w / 2, k1: d > 0 ? Math.max(d, 2 * u) : Math.min(w, 6 * u), c: "sp-ob sp-solid" });
         break;
       case "trave":
         w = Math.max(w, 5 * u);
@@ -206,13 +225,17 @@
       var type = OB_TYPES.indexOf(b.type) >= 0 ? b.type : "altro";
       legendTypes[type] = 1;
       var g = '<g class="sp-o sp-o-' + type + (opts.selOb === b.id ? " sel" : "") + '" data-ob="' + esc(b.id) + '" style="stroke-width:' + r1(u * 0.3) + '">';
-      g += renderPrims(symbol(type, c0, c1, u, t), fr, u);
+      g += renderPrims(symbol(type, c0, c1, u, t, +b.d), fr, u);
       /* zonă de atingere, mai generoasă decât simbolul */
       var hc = frameCenter(fr, (c0 + c1) / 2, 2.4 * u);
       g += '<circle class="sp-hit" cx="' + r1(hc.x) + '" cy="' + r1(hc.y) + '" r="' + r1(Math.max(4.2 * u, (c1 - c0) / 2)) + '"/>';
       if (b.fromFloor != null && (type === "presa" || type === "interr" || type === "tubo" || type === "calorifero" || type === "altro")) {
         var tp = frameCenter(fr, (c0 + c1) / 2, 7.4 * u);
         g += '<text class="sp-t sp-small" x="' + r1(tp.x) + '" y="' + r1(tp.y) + '" font-size="' + r1(u * 2.5) + '" text-anchor="middle" dominant-baseline="middle">↑' + Math.round(+b.fromFloor) + '</text>';
+      }
+      if (type === "altro" && typeof b.name === "string" && b.name.trim()) {
+        var tn = frameCenter(fr, (c0 + c1) / 2, 10.6 * u), nm = b.name.trim();
+        g += '<text class="sp-t sp-small" x="' + r1(tn.x) + '" y="' + r1(tn.y) + '" font-size="' + r1(u * 2.5) + '" text-anchor="middle" dominant-baseline="middle">' + esc(nm.length > 16 ? nm.slice(0, 15) + "…" : nm) + "</text>";
       }
       o += g + "</g>";
       var pc = ph.ob && ph.ob[b.id];
