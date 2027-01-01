@@ -9676,10 +9676,10 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     const h = await p.evaluate(async () => { closeSheets(); await HYDRATED; await demoLoad("living"); window.print = () => {}; exportAllowed = () => true; isPro = () => true;
       const q = proj(); q.defects = [{ id: "q", mat: q.pieces.find(x => !isAccessoryMat(x.materiale)).materiale, sheet: 0, x: 100, y: 100, w: 700, h: 500 }];
       setView("nest"); render(); await new Promise(z => setTimeout(z, 400)); const src = document.querySelector("#v-nest .defz").closest("svg").outerHTML; setView("summary");
-      $("printArea").innerHTML = src + src; printOut(); const A = $("printArea"), ids = [...A.querySelectorAll("[id]")].map(e => e.id);
+      $("printArea").innerHTML = src + src; printOut(); const one = $("printArea").innerHTML; $("printArea").innerHTML = src + src; printOut(); const A = $("printArea"), ids = [...A.querySelectorAll("[id]")].map(e => e.id);
       const use = [...A.querySelectorAll("[fill^='url(']")].map(e => [e, e.getAttribute("fill").slice(5, -1)]);
-      return [use.length >= 4, use.every(([e, i]) => { const d = document.querySelectorAll("#" + CSS.escape(i)); return d.length === 1 && d[0].closest("svg") === e.closest("svg"); }), new Set(ids).size === ids.length].join(); });
-    ok("D-339: fiecare desen tipărit are hașurile lui, cu id-uri unice", h.startsWith("true,true,true"), h);
+      return [use.length >= 4, use.every(([e, i]) => { const d = document.querySelectorAll("#" + CSS.escape(i)); return d.length === 1 && d[0].closest("svg") === e.closest("svg"); }), new Set(ids).size === ids.length, one === A.innerHTML].join(); });
+    ok("D-339: fiecare desen tipărit are hașurile lui, cu id-uri unice; a doua tipărire iese la fel", h === "true,true,true,true", h);
     await p.evaluate(async () => { persist(); await new Promise(r => setTimeout(r, 900)); const s = JSON.parse(localStorage.getItem("tagliapro")); Object.assign(s.settings, { priceM2: null, priceMl: "1,5", waste: "x", hourly: -3, panelL: 0, margin: 27 });
       localStorage.setItem("tagliapro", JSON.stringify(s)); localStorage.setItem("tagliapro_at", String(Date.now() + 5000)); });
     await p.reload(); await up();

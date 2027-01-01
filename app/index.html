@@ -8728,7 +8728,7 @@ function renderNest(){
       const div=document.createElement("div"); div.className="panelbox";
       div.innerHTML=`<h4>${esc(matLabelUI(m.label))}</h4>
         <div class="eff">${esc(t("panel"))} ${i+1}/${res.panels.length} · ${pan.L}×${pan.W} mm${pan.stock?` <span class="stock-tag">${esc(t("fromStock"))}</span>`:""} · <b>${fmt(pan.eff,1)}%</b> ${esc(t("efficiency"))}</div>`;
-      div.insertAdjacentHTML("beforeend",panelSvg(pan,pan.L,pan.W,S.kerf,S.stockMin));
+      div.insertAdjacentHTML("beforeend",panelSvgUi(pan,pan.L,pan.W,S.kerf,S.stockMin));
       { const tl=trimLine(pan); if(tl) div.insertAdjacentHTML("beforeend",`<div class="mini trimln"${tl.warn?' style="color:var(--warn-t)"':""}>${tl.warn?"⚠ ":""}${esc(tl.t)}</div>`); }
       if(pan.cuts&&pan.cuts.length){
         const seq=pan.cuts.map((c,i)=>
@@ -8802,8 +8802,9 @@ function gsMark(r){
 }
 /* conturul util al colii, după îndreptare */
 function trimRect(tr,L,W,col,sw){ return tr&&(tr.x||tr.y)?`<rect class="trimz" x="${tr.x}" y="${tr.y}" width="${L-2*tr.x}" height="${W-2*tr.y}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-dasharray="${sw*5} ${sw*4}"/>`:""; }
+/* pe ecran, același desen stă în mai multe locuri (Debitare, Documente): fiecare cu hașurile lui. Documentele rămân cu id-uri fixe: același proiect = același text (D-339) */
+function panelSvgUi(...a){ const u="-p"+(++SVG_UID); return panelSvg(...a).replace(/(id="|url\(#)(wst|dfp)(?=[")])/g,"$1$2"+u); }
 function panelSvg(pan,PL,PW,kerf,stockMin,codeOf){
-  const uid="-p"+(++SVG_UID);
   const rects=pan.rects.map(r=>{
     const cx=r.x+r.w/2, cy=r.y+r.h/2;
     const fs=Math.min(90, r.h*0.45, r.w/6.5);
@@ -8835,16 +8836,16 @@ function panelSvg(pan,PL,PW,kerf,stockMin,codeOf){
   /* D-233: zonele de defect, hașurate roșu, cu cota lor reală (nu cu lama); piesele nu se așază peste ele */
   const dfx=(pan.defects||[]).map(d=>{
     const fs=Math.min(70,d.h*0.34,d.w/5);
-    return `<rect class="defz" x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" fill="url(#dfp${uid})" stroke="#c02f2f" stroke-width="7"/>
+    return `<rect class="defz" x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" fill="url(#dfp)" stroke="#c02f2f" stroke-width="7"/>
       ${fs>22?`<text x="${d.x+d.w/2}" y="${d.y+d.h/2}" font-size="${fs}" fill="#8c1d1d" text-anchor="middle" dominant-baseline="middle" font-family="Barlow Condensed,Arial" font-weight="700">✕ ${esc(t("defLabel"))}</text>`:""}`;
   }).join("");
   return `<svg viewBox="-12 -12 ${PL+24} ${PW+24}" xmlns="http://www.w3.org/2000/svg">
-    <defs><pattern id="wst${uid}" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <defs><pattern id="wst" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <rect width="46" height="46" fill="#eceee8"/><line x1="0" y1="0" x2="0" y2="46" stroke="#c9cfc2" stroke-width="14"/>
-    </pattern><pattern id="dfp${uid}" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+    </pattern><pattern id="dfp" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
       <rect width="40" height="40" fill="#fde8e8"/><line x1="0" y1="0" x2="0" y2="40" stroke="#e06a6a" stroke-width="12"/>
     </pattern></defs>
-    <rect x="0" y="0" width="${PL}" height="${PW}" fill="url(#wst${uid})" stroke="#0E3B2A" stroke-width="8"/>${trimRect(pan.trim,PL,PW,"#0E3B2A",4)}${keep}${rects}${dfx}
+    <rect x="0" y="0" width="${PL}" height="${PW}" fill="url(#wst)" stroke="#0E3B2A" stroke-width="8"/>${trimRect(pan.trim,PL,PW,"#0E3B2A",4)}${keep}${rects}${dfx}
     <g class="cutlay">${cuts}</g></svg>`;
 }
 
@@ -8861,7 +8862,7 @@ function renderSumNest(p){
     const eff=res.panels.length?res.panels.reduce((a,x)=>a+x.eff,0)/res.panels.length:0;
     sheets+=res.panels.length; res.panels.forEach(x=>{effS+=x.eff;effN++;});
     h+=`<div class="sn-mat" style="margin:0 0 12px"><div class="eff"><b>${esc(matLabelUI(m.label))}</b> · ${esc(t("snRow").replace("{n}",res.panels.length).replace("{y}",fmt(eff,1)))} · ${PN.L}×${PN.W} mm</div>`
-      +(isPro()&&res.panels[0]?`<div class="sn-thumb" style="max-width:420px">${panelSvg(res.panels[0],res.panels[0].L,res.panels[0].W,S.kerf,S.stockMin)}</div>`:"")+`</div>`;
+      +(isPro()&&res.panels[0]?`<div class="sn-thumb" style="max-width:420px">${panelSvgUi(res.panels[0],res.panels[0].L,res.panels[0].W,S.kerf,S.stockMin)}</div>`:"")+`</div>`;
   }
   if(!sheets){ el.innerHTML=`<p class="mini">${esc(t("snNone"))}</p>`; return; }
   h+=(isPro()?"":`<p class="mini">${esc(t("snPro"))}</p>`)+(skipped?`<p class="mini" style="color:#c02f2f">${esc(t("snSkip").replace("{n}",skipped))}</p>`:"")
@@ -9724,7 +9725,7 @@ function dcResults(){
   Object.keys(byMat).forEach(k=>{
     const PN=k?panelFor(k):{L:S.panelL,W:S.panelW}, rs=nest(byMat[k],PN.L,PN.W,S.kerf,[]);
     panels+=rs.panels.length; rs.panels.forEach((pan,i)=>{ effS+=pan.eff; effN++;
-      svg+=`<div class="panelbox"><h4>${esc(matLabelUI(k||(matById(S.matBody)||{}).label||""))}</h4><div class="eff">${esc(t("panel"))} ${i+1}/${rs.panels.length} · ${pan.L}×${pan.W} mm · <b>${fmt(pan.eff,1)}%</b></div>${panelSvg(pan,pan.L,pan.W,S.kerf,S.stockMin)}</div>`; });
+      svg+=`<div class="panelbox"><h4>${esc(matLabelUI(k||(matById(S.matBody)||{}).label||""))}</h4><div class="eff">${esc(t("panel"))} ${i+1}/${rs.panels.length} · ${pan.L}×${pan.W} mm · <b>${fmt(pan.eff,1)}%</b></div>${panelSvgUi(pan,pan.L,pan.W,S.kerf,S.stockMin)}</div>`; });
   });
   const rowsH=R.parts.map(p=>`<tr><td>${esc(t("dcPart_"+p.k))}</td><td class="n mono">${fmtMm(p.lung)} × ${fmtMm(p.larg)}</td><td class="n">${p.pz}</td><td>${esc(p.bordo||"")}</td></tr>`).join("");
   h+=`<div class="kpis" style="margin:8px 0"><div class="kpi hl"><b>${panels}</b><span>${esc(t("dcSheets"))}</span></div><div class="kpi"><b>${tt.pcs}</b><span>${esc(t("dcPcs"))}</span></div><div class="kpi"><b>${fmt(tt.area)}<small> m²</small></b><span>${esc(t("dcArea"))}</span></div><div class="kpi"><b>${fmt(tt.edge,1)}<small> m</small></b><span>${esc(t("dcEdge"))}</span></div><div class="kpi"><b>${fmt(effN?effS/effN:0,1)}<small>%</small></b><span>${esc(t("dcEff"))}</span></div></div>
@@ -18405,9 +18406,10 @@ function jpgMark(cv){
    Fiecare desen tipărit primește id-urile lui. */
 let SVG_UID=0;
 function svgOwnIds(root){
+  let k=0;   // numerotare de la 1 la fiecare tipărire: același document, același text
   root.querySelectorAll("svg").forEach(s=>{
     if(s.parentElement.closest("svg")) return;
-    const m=new Map(); s.querySelectorAll("defs [id]").forEach(d=>{ const n=d.id+"-u"+(++SVG_UID); m.set(d.id,n); d.id=n; });
+    const m=new Map(); s.querySelectorAll("defs [id]").forEach(d=>{ const n=d.id+"-t"+(++k); m.set(d.id,n); d.id=n; });
     if(!m.size) return;
     s.querySelectorAll("*").forEach(e=>{ for(const a of [...e.attributes]){
       const v=a.value.replace(/url\(#([^)]+)\)/g,(q,i)=>m.has(i)?"url(#"+m.get(i)+")":q), h=/^(xlink:)?href$/.test(a.name)&&v[0]==="#"&&m.has(v.slice(1))?"#"+m.get(v.slice(1)):v;
