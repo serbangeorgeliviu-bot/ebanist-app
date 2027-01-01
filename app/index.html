@@ -6816,8 +6816,10 @@ function persist(){
   try{
     if(json==null) throw new Error("serialize");
     localStorage.setItem(LS_KEY,json);
-    localStorage.setItem(LS_AT_KEY,String(now));
-    lsSeen=json; lsSeenAt=now;
+    /* D-335: până nu s-a citit IndexedDB la pornire, ora salvării nu se mută. Cu localStorage plin, aici e starea veche, iar cea nouă e numai dincolo:
+       cu ora de acum, cea veche trecea drept cea mai proaspătă și munca salvată se pierdea la repornire. */
+    if(idbReady) localStorage.setItem(LS_AT_KEY,String(now));
+    lsSeen=json; lsSeenAt=idbReady?now:lsSavedAt();
     lsOk=true;
   }catch(e){ lsOk=false; }
 
@@ -9308,12 +9310,21 @@ $("btnAiKeyDel").addEventListener("click",async()=>{
   $("aiKeyHint").textContent=aiKeyHintText();
   haptic(); toast(tia("aiKeyGone"));
 });
+/* D-335: la schimbarea limbii se rescriu și listele din Constructor; cotele din formular rămân */
+function langSet(code){
+  state.lang=code; state.langChosen=1;
+  let form=null; try{ if(buildFormReady) form=cfgFromForm(); }catch(e){}
+  const was=buildCfg&&buildCfg.name; demoRelang();
+  persist(); applyLang(); renderAccount();
+  if(form){ if(buildCfg&&buildCfg.name!==was) form.name=buildCfg.name; buildCfg=form; syncBuildForm(); }
+  closeSheets(); render();
+}
 $("btnLang").addEventListener("click",()=>{
   const box=$("langList"); box.innerHTML="";
   for(const code of ["it","ro","en","fr","de","pl","es"]){
     const b=document.createElement("button");
     b.className="btn"+(code===state.lang?" red":""); b.style.marginBottom="8px"; b.textContent=LANG_NAMES[code];
-    b.addEventListener("click",()=>{state.lang=code;state.langChosen=1;demoRelang();persist();applyLang();renderAccount();closeSheets();render();});
+    b.addEventListener("click",()=>langSet(code));
     box.appendChild(b);
   }
   openSheet("shLang");
@@ -18743,10 +18754,11 @@ function angPieceSvg(p){
   return `<svg viewBox="0 0 ${(x(L)+30).toFixed(0)} ${(y(Wd)+22).toFixed(0)}" style="width:100%;max-width:52mm">${o}</svg>`;
 }
 
+/* D-335: butoanele care au nevoie de corpul din formular: cote care nu se pot construi = mesajul motorului, nu un buton mut (și nu se consumă documentul gratuit) */
+function formBuilt(){ buildCfg=cfgFromForm(); try{ return buildModule(buildCfg); }catch(e){ toast(auT(e&&e.message||String(e))); return null; } }
 $("btnDraw").addEventListener("click",()=>{
-  if(!proGateSample("doc")) return;
-  buildCfg=cfgFromForm();
-  const {boxes,pieces}=buildModule(buildCfg);
+  const fb=formBuilt(); if(!fb||!proGateSample("doc")) return;
+  const {boxes,pieces}=fb;
   const S=state.settings;
   const fmtD=docDate();
   const angPcs=pieces.filter(x=>isAng(x.angL)||isAng(x.angR));
@@ -18789,9 +18801,8 @@ function printSheetsA3(svgs){
   printOut();
 }
 $("btnElab").addEventListener("click",()=>{
-  if(!proGateSample("doc")) return;
-  buildCfg=cfgFromForm();
-  const {boxes}=buildModule(buildCfg);
+  const fb=formBuilt(); if(!fb||!proGateSample("doc")) return;
+  const {boxes}=fb;
   printSheetsA3([elabSvgFor(buildCfg,boxes,proj(),1,1)]);
 });
 
@@ -20571,8 +20582,16 @@ const JIG_KINDS=()=>{
 };
 let jigState={kind:"sys32",vals:{}};
 function jigBushFor(id){ const b=(window.EBJig&&EBJig.BUSH[id])||null; return b||EBJig.BUSH[5]; }
+function jigNum(el){
+  let v=parseFloat(String(el.value).replace(",","."));
+  if(el.tagName==="SELECT") return v;
+  if(!isFinite(v)) v=parseFloat(el.defaultValue);
+  v=Math.min(+el.max,Math.max(+el.min,v));
+  return el.step==="1"?Math.round(v):v;
+}
 function jigVals(){
-  const out={}; document.querySelectorAll("#jigFields [data-jf]").forEach(el=>{ out[el.dataset.jf]=parseFloat(String(el.value).replace(",",".")); });
+  /* D-335: o valoare în afara limitelor câmpului (ori goală) nu ajunge în plasa STL: 99999999 îngheța aplicația. La ieșirea din câmp se scrie ce se folosește. */
+  const out={}; document.querySelectorAll("#jigFields [data-jf]").forEach(el=>{ out[el.dataset.jf]=jigNum(el); });
   return out;
 }
 function jigBuild(){
@@ -20596,6 +20615,7 @@ function jigRender(keepVals){
   document.querySelectorAll("#jigFields [data-jf]").forEach(el=>el.addEventListener(el.tagName==="SELECT"?"change":"input",ev=>{
     if(el.dataset.jf==="bushId"){ const b=EBJig.BUSH[+el.value]; if(b){ document.querySelector('#jigFields [data-jf="bushOD"]').value=b.od; document.querySelector('#jigFields [data-jf="bushLen"]').value=b.len; } }
     jigState.vals=jigVals(); jigInfo(); }));
+  document.querySelectorAll("#jigFields input[data-jf]").forEach(el=>el.addEventListener("change",()=>{ const v=jigNum(el); if(parseFloat(String(el.value).replace(",","."))!==v) el.value=v; }));
   jigState.vals=jigVals(); jigInfo();
 }
 function jigInfo(){
@@ -20847,7 +20867,7 @@ $("jigDl").addEventListener("click",()=>{
 });
 $("btnRoom").addEventListener("click",()=>{
   /* D-131: previzualizarea „În camera ta” e gratuită; exportul JPG (poarta „jpg”) și AR (poarta „room”) rămân Pro. */
-  buildCfg=cfgFromForm();
+  if(!formBuilt()) return;
   $("roomView").style.display="flex";
   navSync();
   const st=$("roomStage").getBoundingClientRect();
@@ -26712,7 +26732,7 @@ async function orBoot(){
   /* Limba atelierului, dar numai dacă utilizatorul n-a ales una: alegerea
      lui e a lui, pe orice link ar intra. */
   let urlLang=null;
-  try{ urlLang=new URLSearchParams(location.search).get("lang"); }catch(e){}
+  try{ urlLang=URL_LANG||new URLSearchParams(location.search).get("lang"); }catch(e){}
   if(!state.langChosen&&!urlLang&&c.language&&I18N[c.language]){ state.lang=c.language; }
 
   /* Identitatea în header. Numele aplicației lasă locul numelui
@@ -26760,6 +26780,7 @@ function orSeedBody(){
 }
 
 /* ================= INIT ================= */
+var URL_LANG=null;
 state=loadState();
 /* `?lang=` din linkul paginii de prezentare: utilizatorul tocmai a ales
    limba acolo, deci are prioritate și când aplicația are deja date salvate
@@ -26767,6 +26788,8 @@ state=loadState();
 try{
   const ul=new URLSearchParams(location.search).get("lang");
   if(ul&&LANG_NAMES[ul]&&state.lang!==ul){ state.lang=ul; state.langChosen=1; persist(); }
+  /* D-335: limba din link se aplică o dată și iese din adresă; altfel bătea, la fiecare reîncărcare, limba aleasă apoi în aplicație */
+  if(ul){ URL_LANG=ul; const u=new URL(location.href); u.searchParams.delete("lang"); history.replaceState(history.state,"",u.pathname+u.search+u.hash); }
 }catch(e){}
 /* La licenza si legge SUBITO e in modo sincrono, dallo specchio in
    localStorage: la prima stampa puo partire prima che IndexedDB abbia
@@ -26971,12 +26994,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.234.2"; /* APP_VER-MARKER */
+const APP_VER="5.235.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v449";
+const SW_CACHE="ebanist-v450";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

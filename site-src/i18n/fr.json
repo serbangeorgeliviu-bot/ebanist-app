@@ -511,6 +511,8 @@
  "cut.sheet": "Panneau",
  "cut.skipped": "Ne tiennent pas dans le panneau :",
  "cut.empty": "Saisissez au moins une pièce valide.",
+ "cut.many": "Trop de pièces : {n} au maximum.",
+ "cut.bad": "Lignes non lues (longueur, largeur, quantité) :",
  "cut.cuts": "Les coupes sont numérotées dans l'ordre d'exécution.",
  "cut.print": "Imprimer",
  "cut.note": "Les cotes sont finies. Chants, étiquettes, quincaillerie et tout le meuble viennent du projet dans Ebanist.",

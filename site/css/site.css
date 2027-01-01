@@ -945,3 +945,5 @@ a.chip-dark:hover{background:rgba(255,255,255,.18)}
 .prj-page .pj-list{padding-top:0}
 @media (max-width:600px){.prj-g3{grid-template-columns:1fr}.prj-g:not(.prj-g3){gap:22px 14px}.prj-g:not(.prj-g3) h3{font-size:1.15rem}}
 @media (prefers-reduced-motion:reduce){.prj-c img{transition:none}.prj-c:hover img{transform:none}}
+/* D-335: `hidden` ascunde și elementele cu display propriu (butoane, grile) */
+[hidden]{display:none!important}

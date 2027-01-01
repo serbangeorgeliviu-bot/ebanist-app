@@ -511,6 +511,8 @@
  "cut.sheet": "Placa",
  "cut.skipped": "Nu încap în placă:",
  "cut.empty": "Introdu cel puțin o piesă validă.",
+ "cut.many": "Prea multe piese: cel mult {n}.",
+ "cut.bad": "Linii necitite (lungime, lățime, bucăți):",
  "cut.cuts": "Tăieturile sunt numerotate în ordinea execuției.",
  "cut.print": "Tipărește",
  "cut.note": "Cotele sunt cele finite. Cantul, etichetele, feroneria și tot corpul vin din proiectul din Ebanist.",

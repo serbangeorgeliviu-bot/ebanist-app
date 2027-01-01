@@ -889,6 +889,7 @@ html.xh input,html.xh textarea{cursor:text}
 .prj-page .pj-list{padding-top:0}
 @media (max-width:600px){.prj-g3{grid-template-columns:1fr}.prj-g:not(.prj-g3){gap:22px 14px}.prj-g:not(.prj-g3) h3{font-size:1.15rem}}
 @media (prefers-reduced-motion:reduce){.prj-c img{transition:none}.prj-c:hover img{transform:none}}
+[hidden]{display:none!important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ottimizzatore di taglio","description":"Ottimizzatore di taglio online gratuito: inserisci le misure del pannello e i pezzi, ottieni lo schema di taglio a ghigliottina con tagli numerati, numero di pannelli e resa. Senza registrazione.","inLanguage":"it","url":"https://ebanist.com/it/tools/cutting-optimizer/","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"isPartOf":{"@type":"WebSite","name":"Ebanist","url":"https://ebanist.com"}}</script>
 <script data-goatcounter="https://ebanist.goatcounter.com/count" data-goatcounter-settings='{"allow_local":false}' async src="/site/js/count.js"></script>
@@ -982,7 +983,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
     <p class="sub">Inserisci la misura del pannello e i pezzi. Ottieni lo schema, il numero di pannelli e la resa. Gratis, senza registrazione, niente lascia il tuo browser.</p>
   </header>
   <section class="wrap cut-tool" id="cutTool"
-    data-sheet="Pannello" data-skipped="Non entrano nel pannello:" data-empty="Inserisci almeno un pezzo valido." data-keep="Ritaglio">
+    data-sheet="Pannello" data-skipped="Non entrano nel pannello:" data-empty="Inserisci almeno un pezzo valido." data-many="Troppi pezzi: al massimo {n}." data-bad="Righe non lette (lunghezza, larghezza, quantità):" data-keep="Ritaglio">
     <form class="cut-form" id="cutForm" novalidate>
       <fieldset class="cut-dims">
         <legend>Pannello</legend>

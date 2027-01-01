@@ -20,3 +20,14 @@ test("sitemap include pagina în 7 limbi", () => {
   const s = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
   assert.equal((s.match(/<loc>[^<]*tools\/cutting-optimizer\/<\/loc>/g) || []).length, 7);
 });
+test("D-335: liniile necitite se spun, cantitatea nu se taie pe tăcute, cifrele vechi dispar", () => {
+  const el = () => ({ dataset: { many: "max {n}", bad: "rele:", empty: "gol", sheet: "", keep: "", skipped: "" }, value: "", textContent: "", innerHTML: "", hidden: false, addEventListener(t, f) { this[t] = f; } });
+  const E = {}, c = { document: { getElementById: id => (E[id] = E[id] || el()), documentElement: { lang: "de" } } }; c.window = c; vm.createContext(c);
+  for (const f of ["app/ebanist-nest.js", "site/js/cutlist.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), c);
+  for (const i of ["cutPL", "cutPW", "cutKerf", "cutParts"]) c.document.getElementById(i);
+  E.cutPL.value = "2800"; E.cutPW.value = "2070"; E.cutKerf.value = "3"; const run = t => { E.cutParts.value = t; E.cutForm.submit({ preventDefault() {} }); };
+  run("720,5 560 4\nabc\n300 200 0"); assert.equal(E.kPcs.textContent, 4); assert.equal(E.cutMsg.textContent, "rele: «abc», «300 200 0»"); assert.match(E.kYield.textContent, /^\d+,\d%$/); assert.match(E.cutPanels.innerHTML, /720,5×560/);
+  run("100 100 700"); assert.equal(E.kPcs.textContent, 700);
+  run("100 100 99999"); assert.equal(E.cutMsg.textContent, "max 2000"); assert.ok(E.cutKpis.hidden);
+  assert.match(fs.readFileSync(path.join(ROOT, "tools/cutting-optimizer/index.html"), "utf8"), /\[hidden\]\{display:none!important\}/);
+});

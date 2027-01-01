@@ -35,6 +35,7 @@
     "audit-mates": "node audit-mates.cjs \"\" 14 1 && MIX=1 node audit-mates.cjs \"\" 14 4",
     "audit-buttons": "node audit-buttons.cjs",
     "audit-fields": "node audit-fields.cjs",
+    "audit-random": "node audit-random.cjs",
     "audit-site": "node audit-site.cjs",
     "audit3d": "node audit3d.cjs && node audit3d.cjs armadio,cassettiera,libreria,pensile,base,basecass,colonna,vetrina,tv,dressing,bagno,scorrevole,scrivania,letto,tavolo,boiserie,lambriu,tondo,ovale,raccordato,contur 6 33"
   },

@@ -889,6 +889,7 @@ html.xh input,html.xh textarea{cursor:text}
 .prj-page .pj-list{padding-top:0}
 @media (max-width:600px){.prj-g3{grid-template-columns:1fr}.prj-g:not(.prj-g3){gap:22px 14px}.prj-g:not(.prj-g3) h3{font-size:1.15rem}}
 @media (prefers-reduced-motion:reduce){.prj-c img{transition:none}.prj-c:hover img{transform:none}}
+[hidden]{display:none!important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Optymalizator rozkroju","description":"Darmowy optymalizator rozkroju online: wpisz format płyty i formatki, a otrzymasz plan cięcia gilotynowego z numerowanymi cięciami, liczbą płyt i uzyskiem. Bez rejestracji.","inLanguage":"pl","url":"https://ebanist.com/pl/tools/cutting-optimizer/","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"isPartOf":{"@type":"WebSite","name":"Ebanist","url":"https://ebanist.com"}}</script>
 <script data-goatcounter="https://ebanist.goatcounter.com/count" data-goatcounter-settings='{"allow_local":false}' async src="/site/js/count.js"></script>
@@ -982,7 +983,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
     <p class="sub">Wpisz format płyty i formatki. Otrzymasz plan, liczbę płyt i uzysk. Za darmo, bez rejestracji, nic nie opuszcza przeglądarki.</p>
   </header>
   <section class="wrap cut-tool" id="cutTool"
-    data-sheet="Płyta" data-skipped="Nie mieszczą się w płycie:" data-empty="Wpisz co najmniej jedną poprawną formatkę." data-keep="Odpad">
+    data-sheet="Płyta" data-skipped="Nie mieszczą się w płycie:" data-empty="Wpisz co najmniej jedną poprawną formatkę." data-many="Za dużo formatek: najwyżej {n}." data-bad="Nieodczytane wiersze (długość, szerokość, liczba):" data-keep="Odpad">
     <form class="cut-form" id="cutForm" novalidate>
       <fieldset class="cut-dims">
         <legend>Płyta</legend>
