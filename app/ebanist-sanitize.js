@@ -122,10 +122,49 @@
     return o;
   }
 
+  /* D-340: forma unui proiect (fișier de la altcineva, server, memorie stricată). O listă care nu e listă sau un obiect care nu e obiect
+     lăsa ecrane moarte («.map is not a function»), iar un număr uriaș de rafturi sau de bucăți îngheța pagina. Ce are forma bună rămâne neatins. */
+  var SHAPE_LIST = ["defects", "grainSets", "worktops", "offers", "decor"], SHAPE_OBJ = ["survey", "saw", "cutDays", "site", "work", "look", "bedAt"];
+  var CFG_LIST = ["partitions", "fronts", "appliances", "drawerBlocks", "cutouts", "customCuts", "pockets", "ledRuns", "shelfAt", "wineShelfAt", "slatAt", "backCols", "backCutouts", "backRails", "fillers"];
+  var CFG_OBJ = ["mitre", "mat", "hwSel", "splash", "wfMitre", "wf", "depthProfile"];
+  var CFG_COUNT = ["tram", "shelves", "drawers", "doors", "openDr", "deskPedDr", "bedBoxN", "rfRows", "wineCols", "wineRows", "hooks", "hngN", "contPz"];
+  var SURVEY_LIST = ["walls", "obstacles", "photos", "heights"];
+  var COUNT_MAX = 60, MM_MAX = 20000, QTY_MAX = 9999;
+  function keepList(o, k, any) { if (!(k in o)) return; if (!Array.isArray(o[k])) delete o[k]; else if (!any && !o[k].every(isObj)) o[k] = o[k].filter(isObj); }
+  function keepObj(o, k) { if (k in o && !isObj(o[k])) delete o[k]; }
+  function shape(p) {
+    if (!isObj(p)) return p;
+    SHAPE_LIST.forEach(function (k) { keepList(p, k); });
+    SHAPE_OBJ.forEach(function (k) { keepObj(p, k); });
+    ["configs", "layout"].forEach(function (k) {
+      if (!(k in p)) return;
+      if (!isObj(p[k])) { p[k] = {}; return; }
+      Object.keys(p[k]).forEach(function (n) { if (!isObj(p[k][n])) delete p[k][n]; });
+    });
+    Object.keys(p.configs || {}).forEach(function (n) {
+      var c = p.configs[n];
+      CFG_LIST.forEach(function (k) { if (k in c && c[k] != null && !Array.isArray(c[k]) && !isObj(c[k])) delete c[k]; });
+      CFG_OBJ.forEach(function (k) { if (k in c && c[k] != null && typeof c[k] !== "object") delete c[k]; });
+      Object.keys(c).forEach(function (k) {
+        if (typeof c[k] !== "number") return;
+        if (CFG_COUNT.indexOf(k) >= 0) { if (c[k] > COUNT_MAX) c[k] = COUNT_MAX; }
+        else if (Math.abs(c[k]) > MM_MAX) c[k] = c[k] < 0 ? -MM_MAX : MM_MAX;
+      });
+    });
+    if (isObj(p.survey)) SURVEY_LIST.forEach(function (k) {
+      var must = k === "walls" || k === "obstacles";
+      if (k in p.survey) keepList(p.survey, k, !must);
+      if (must && !p.survey[k]) p.survey[k] = [];
+    });
+    (Array.isArray(p.pieces) ? p.pieces : []).forEach(function (x) { if (x && x.pz > QTY_MAX) x.pz = QTY_MAX; });
+    return p;
+  }
+
   /* Un proiect. `null` = nu e un proiect. `dropped` = câte rânduri de distintă n-aveau cote valide. */
   function project(p) {
     var c = scrub(p);
     if (!isObj(c) || !Array.isArray(c.pieces)) return { value: null, dropped: 0 };
+    shape(c);
     var before = c.pieces.length;
     c.pieces = c.pieces.map(piece).filter(Boolean);
     ["id", "name", "client", "date", "deadline", "phone", "notes", "address"].forEach(function (k) { if (k in c) c[k] = text(c[k]); });
@@ -198,7 +237,7 @@
     return { value: out, dropped: dropped };
   }
 
-  var EBSanitize = { scrub: scrub, neutral: neutral, dataImage: dataImage, project: project, settings: settings, settingsNums: settingsNums, backup: backup, finite: finite };
+  var EBSanitize = { scrub: scrub, neutral: neutral, dataImage: dataImage, project: project, settings: settings, settingsNums: settingsNums, shape: shape, backup: backup, finite: finite };
   global.EBSanitize = EBSanitize;
   if (typeof module !== "undefined" && module.exports) module.exports = EBSanitize;
 })(typeof window !== "undefined" ? window : globalThis);

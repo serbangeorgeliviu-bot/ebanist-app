@@ -45,3 +45,11 @@ test("D-328: accesoriile și lucrările (rigatura pe ușă, rama frezată) nu ce
   for (const l of ["Rovere Halifax naturale", "Bianco", "", null, "Truciolare Bilaminato Bianco lucido 18mm"]) assert.ok(!isAcc(l), String(l));
   assert.ok(!/\/\^accessorio\/i\.test/.test(html), "test propriu pe «accessorio»: folosește isAccessoryMat()");
 });
+
+test("D-340: multe bucăți nu blochează; fiecare bucată e pe plan, iar coala plină se reîncearcă pentru o piesă mai mică", () => {
+  const P = [{ id: "a", lung: 600, larg: 400, pz: 9999 }, { id: "b", lung: 700, larg: 300, pz: 20 }, { id: "c", lung: 90, larg: 60, pz: 300 }];
+  const t0 = Date.now(), r = N.nest(P, 2800, 2070, 4, []), ms = Date.now() - t0;
+  assert.equal(r.panels.reduce((a, b) => a + b.rects.length, 0), 10319);
+  assert.equal(r.skipped.length, 0);
+  assert.ok(ms < 8000, ms + " ms (înainte: peste un minut)");
+});

@@ -9688,6 +9688,26 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-339: fără erori în pagină", !errs.length, errs.join("|")); await c.close();
   }
 
+  /* D-340: telefon culcat; proiect stricat în memorie; multe bucăți */
+  {
+    head("Telefon culcat, proiect stricat, multe bucăți (D-340)");
+    const c = await browser.newContext({ viewport: { width: 740, height: 360 }, isMobile: true, hasTouch: true, serviceWorkers: "block" }), p = await c.newPage(), errs = []; p.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    const up = () => p.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    await p.goto(URL); await up();
+    const l = await p.evaluate(async () => { closeSheets(); await HYDRATED; await demoLoad("living"); closeSheets(); scrollTo(0, 400); await new Promise(z => setTimeout(z, 300));
+      const n = document.querySelector("nav").getBoundingClientRect(), h = document.querySelector("header").getBoundingClientRect();
+      const cut = [...document.querySelectorAll("nav button span")].filter(s => s.offsetWidth && s.scrollWidth > s.clientWidth + 1).length;
+      return [h.bottom <= 0, n.height <= 46, cut, document.documentElement.scrollWidth <= innerWidth].join(); });
+    ok("D-340: culcat, antetul derulează, bara e joasă și numele întregi", l === "true,true,0,true", l);
+    await p.evaluate(async () => { persist(); await new Promise(r => setTimeout(r, 900)); const s = JSON.parse(localStorage.getItem("tagliapro")), q = s.projects.find(x => x.id === s.activeId);
+      Object.assign(q, { defects: "abc", offers: 5, worktops: {}, survey: { walls: {}, obstacles: null } }); Object.values(q.configs)[0].tram = 1e9; q.pieces.find(x => !isAccessoryMat(x.materiale)).pz = 9999;
+      localStorage.setItem("tagliapro", JSON.stringify(s)); localStorage.setItem("tagliapro_at", String(Date.now() + 5000)); });
+    await p.reload(); await up();
+    const s = await p.evaluate(async () => { await HYDRATED; closeSheets(); const o = []; for (const v of ["projects", "build", "list", "nest", "summary", "survey"]) { const t = performance.now(); try { setView(v); render(); } catch (e) { o.push(v + " " + e.message); } if (performance.now() - t > 15000) o.push(v + " lent"); } return o.join("|") || "bine"; });
+    ok("D-340: un proiect stricat, cu 9999 de bucăți, deschide toate ecranele", s === "bine", s);
+    ok("D-340: fără erori în pagină", !errs.length, errs.join("|")); await c.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

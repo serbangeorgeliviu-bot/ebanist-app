@@ -177,9 +177,15 @@ function gPack(items,PL,PW,kerf,rule,pick,stock,defs){
      (raportată), nu golește tot planul */
   const lim=400+items.length, left=[];
   let newNo=0;
+  /* D-340: locul liber al unei coli numai scade. Unde n-a încăput o piesă, nu mai încape nici una la fel, deci coala nu se mai încearcă:
+     același plan, dar 2000 de bucăți nu mai blochează ecranul. */
+  const from=new Map();
   for(const it of items){
     let done=false;
-    for(const bd of boards){ if(gPlace(bd,it,kerf,rule,pick)){done=true;break;} }
+    const key=it.w+"|"+it.h+"|"+(it.norot?1:0);
+    let j=from.get(key)||0;
+    for(;j<boards.length;j++){ if(gPlace(boards[j],it,kerf,rule,pick)){done=true;break;} }
+    from.set(key,j);
     if(done) continue;
     for(let i=0;i<pool.length&&!done;i++){
       if(taken.has(i)) continue;
