@@ -9409,6 +9409,13 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       await p.waitForTimeout(500); const nv = await p.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), st = () => [NAV.hist === navDepth(), history.state && history.state.eb === NAV.hist, document.querySelectorAll(".sheet.on").length].join(); const o = [st()];
         openSheet("shTools"); await w(200); closeSheets(); openSheet("shProject"); await w(400); o.push(st()); setView("projects"); closeSheets(); openSheet("shTools"); await w(400); o.push(st()); history.back(); await w(400); o.push(st()); return o; });
       ok("D-329: «Înapoi» rămâne aliniat cu foile: închide una, deschide alta, foaia nouă rămâne deschisă", nv.join(" ") === "true,true,0 true,true,1 true,true,1 true,true,0", nv.join(" "));
+      /* D-339: telefon lent = firul ocupat după ce se închide foaia; «înapoi»-ul întârziat nu are voie să închidă ecranul abia deschis */
+      const sl = await p.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), st = () => [currentView, NAV.hist === navDepth(), history.state && history.state.eb === NAV.hist, document.querySelectorAll(".sheet.on").length].join(), busy = ms => { const e = performance.now() + ms; while (performance.now() < e); }; const o = [];
+        setView("projects"); closeSheets(); await w(500); openSheet("shTools"); await w(300); closeSheets(); busy(1700); setView("build"); await w(700); o.push(st()); history.back(); await w(500); o.push(st());
+        openSheet("shTools"); await w(300); closeSheets(); busy(1700); openSheet("shProject"); await w(700); o.push(st()); closeSheets(); await w(500); o.push(st());
+        /* popstate care nu mai vine: plasa aliniază singură, iar «Înapoi» merge din prima */
+        openSheet("shTools"); await w(300); const go = history.go; history.go = () => {}; closeSheets(); setView("build"); history.go = go; await w(6500); o.push(st() + "," + NAV.silent); history.back(); await w(500); o.push(st()); return o; });
+      ok("D-339: pe un telefon lent, ecranul sau foaia deschisă imediat după o foaie închisă rămâne deschisă, iar «Înapoi» merge din prima", sl.join(" ") === "build,true,true,0 projects,true,true,0 projects,true,true,1 projects,true,true,0 build,true,true,0,0 projects,true,true,0", sl.join(" "));
       await p.evaluate(() => document.getElementById("noTr").remove()); if (vp) await p.setViewportSize(vp); await p.waitForTimeout(300);
       ok("D-329: nicio foaie nu iese din ecran (telefon în picioare și culcat, tabletă, calculator)", !out.length, out.join(" ")); }
     /* pornire fără rețea: catalogul de materiale se cere din nou când revine, fără reîncărcarea paginii */
