@@ -2495,7 +2495,7 @@ function applyState() {
   const st = R.st, sel = st.sel != null ? String(st.sel) : null;
   const hwMode = st.mode === "hw";
   for (const P of R.pieces.values()) {
-    const isSel = sel === P.pk;
+    const isSel = sel === P.pk, isMod = !sel && !!st.mod && !!P.boxes[0] && P.boxes[0].rmMod === st.mod;   /* D-332: corpul atins în camera întreagă: numai contur, restul camerei rămâne vizibil */
     const show = !(st.iso && sel && !isSel);
     P.g.visible = show;
     const ghost = (hwMode && !isSel) || (sel && !isSel && !st.iso);
@@ -2508,9 +2508,9 @@ function applyState() {
       m.castShadow = !ghost && !glass && !m.userData.wall && !m.userData.linen;
       const ln = m.userData.lines;
       if (ln) {
-        ln.visible = (st.edges && !st.render) || isSel;
-        ln.material.color.setHex(isSel ? 0xd4af37 : flagged ? 0x7a1111 : (R.dark ? 0x0a0c09 : 0x2b2a26));
-        ln.material.opacity = isSel ? 1 : ghost ? .25 : (st.mode === "real" ? .14 : .32);
+        ln.visible = (st.edges && !st.render) || isSel || isMod;
+        ln.material.color.setHex(isSel || isMod ? 0xd4af37 : flagged ? 0x7a1111 : (R.dark ? 0x0a0c09 : 0x2b2a26));
+        ln.material.opacity = isSel || isMod ? 1 : ghost ? .25 : (st.mode === "real" ? .14 : .32);
       }
     });
     /* ferramenta: le maniglie sempre (si vedono da fuori); il resto quando
@@ -3353,7 +3353,9 @@ const GL3D = {
   decorInfo() { return R && R.decorG ? { n: R.decorG.children.filter(c => c.userData.decorId).length, sel: R.decorG.children.filter(c => c.userData.selBox).length } : { n: 0, sel: 0 }; },
   model() { return R ? R.model : null; },
   /* ieșirea din camera 3D: fără podea, cu umbra de contact la loc */
-  leaveRoom() { if (!R) return; setDecor(null); setLook(null); setRoom(null); if (R.ceil) { R.scene.remove(R.ceil); R.ceil.material.dispose(); R.ceil = null; } R.contact.visible = true; R.need = true; kick(); },
+  /* D-332: corpul căruia îi aparține piesa atinsă în camera întreagă */
+  modOf(pk) { const P = R && R.pieces.get(String(pk)), b = P && P.boxes[0]; return (b && b.rmMod) || null; },
+  leaveRoom() { if (!R) return; setDecor(null); setLook(null); setRoom(null); R.st.mod = null; if (R.ceil) { R.scene.remove(R.ceil); R.ceil.material.dispose(); R.ceil = null; } R.contact.visible = true; R.need = true; kick(); },
   /* per le prove: podeaua și pereții camerei */
   roomInfo() { if (!R) return null; let walls = 0, faded = 0; for (const P of R.pieces.values()) for (const m of P.meshes) if (m.userData.wall) { walls++; if (m.material === WALL_FADE()) faded++; }
     return { room: !!R.room, floor: !!R.floor, walls, faded, contactHidden: R.contact ? !R.contact.visible : null }; },

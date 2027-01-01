@@ -105,7 +105,7 @@ describe("recepția", () => {
     const base = { mounted: { A: 1, B: 2 } };
     const r = S.sign(base, U, " Mario Rossi ", "data:sig", 1000);
     assert.strictEqual(r.ok, true);
-    assert.deepStrictEqual(r.site.receipt, { name: "Mario Rossi", sig: "data:sig", at: 1000, mounted: 2, total: 2, partial: false });
+    assert.deepStrictEqual(r.site.receipt, { name: "Mario Rossi", sig: "data:sig", at: 1000, mounted: 2, total: 2, partial: false, snap: { units: U.map(u => u.name), check: {}, defects: [] } });
   });
   test("semnare cu unități nemontate → recepție parțială, scrisă în ea; nu se blochează", () => {
     const r = S.sign({ mounted: { A: 1 } }, U, "Mario", "d", 1);
@@ -120,6 +120,17 @@ describe("recepția", () => {
     assert.strictEqual(r.why, "name");
     assert.strictEqual(r.site.receipt, null);
     assert.strictEqual(S.sign(null, U, "Mario", "", 1).why, "sig");
+  });
+  test("D-331: procesul-verbal semnat nu se mai schimbă: corpurile, verificările și rezervele rămân cele din clipa semnării", () => {
+    let s = S.sign({ mounted: { A: 1 }, check: { 1: true }, defects: [{ id: 1, text: "x", at: 2 }] }, U, "Mario", "d", 5).site;
+    s = S.addDefect(S.toggleCheck(S.toggleMounted(s, "B", 9), 2), "nou", "2", 9);
+    s = S.norm(JSON.parse(JSON.stringify(s)));
+    assert.deepStrictEqual(S.signed(s, U), { units: ["A"], check: { 1: true }, defects: ["x"] });
+    /* semnat de o versiune veche: fără instantaneu, se citește după dată */
+    delete s.receipt.snap;
+    const old = S.signed(s, U);
+    assert.deepStrictEqual([old.units, old.defects], [["A"], ["x"]]);
+    assert.strictEqual(S.signed({}, U), null);
   });
   test("montajul bifat după semnare nu șterge recepția; anularea e explicită și păstrează restul", () => {
     let s = S.sign({ mounted: { A: 1, B: 2 }, check: { 1: true }, defects: [{ id: 1, text: "x" }] }, U, "Mario", "d", 5).site;

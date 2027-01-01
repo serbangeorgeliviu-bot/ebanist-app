@@ -142,6 +142,13 @@ describe("Ogni regola prende quello che sorveglia", () => {
 });
 
 describe("Quello che la regola NON puo dire, lo dice", () => {
+  test("D-331: pe un perete oblic I4 compară cu lățimea din față; ușile bune trec, una cu 6 mm mai îngustă cade", () => {
+    for (const o of [{ angL: 80 }, { angR: 100 }, { angL: 75, angR: 110 }]) {
+      const b = build({ ...BASE, tram: 0, ...o }), r = b.rule("I4");
+      assert.equal(r.ok, true, JSON.stringify(o) + " " + JSON.stringify(r));
+      assert.ok(b.ko(b.pieces.map(p => p.role === "frontale" ? { ...p, larg: p.larg - 6 } : p)).includes("I4"));
+    }
+  });
   test("ante scorrevoli: I4 non si applica, e si dichiara", () => {
     const b = build({ ...BASE, type: "scorrevole", L: 2400, H: 2400, P: 650, plinth: 0, tram: 2 });
     const r = b.rule("I4");

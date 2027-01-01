@@ -164,12 +164,15 @@ function render() {
   var p = P(), el = root();
   if (!p) { el.innerHTML = head(null, st("siteTitle")) + '<div class="sm-body"><div class="sm-msg">' + E(st("siteNoProj")) + "</div></div>"; return; }
   var keepDef = document.getElementById("smDef") ? document.getElementById("smDef").value : "";
+  var c0 = document.getElementById("smPad"), keepSig = c0 && pad.drawn ? c0 : null;   /* o bifă sau un defect adăugat după ce clientul a semnat nu șterge desenul */
   var keepName = document.getElementById("smName") ? document.getElementById("smName").value : null;
   el.innerHTML = page === "mount" ? pageMount(p) : page === "receipt" ? pageReceipt(p) : pageHome(p);
   if (page === "receipt") {
     var d = document.getElementById("smDef"); if (d) d.value = keepDef;
     var n = document.getElementById("smName"); if (n && keepName != null) n.value = keepName;
     padInit();
+    var c1 = document.getElementById("smPad");
+    if (keepSig && c1) { var g = c1.getContext("2d"), d1 = window.devicePixelRatio || 1; g.drawImage(keepSig, 0, 0, c1.width / d1, c1.height / d1); pad.drawn = true; }
   }
 }
 
@@ -203,18 +206,18 @@ function padData() {
 
 /* ---------- procesul-verbal tipărit ---------- */
 function pvHtml(p) {
-  var s = site(p), r = s.receipt, U = units(p);
+  var s = site(p), r = s.receipt, U = units(p), Z = EBSite.signed(p.site, U);
   var T = function (k) { return (window.EBCommerce && EBCommerce.t) ? EBCommerce.t(state.lang, k) : k; };
-  var mounted = U.filter(function (u) { return s.mounted[u.id]; }).map(function (u) { return u.name; });
+  var mounted = Z.units.map(function (n) { return typeof elName === "function" ? elName(n) : n; });
   var h = '<div class="pr-head"><div><h1>' + E(T("hoTitle")) + '</h1><div style="font-size:9pt">' + E(T("hoSub")) + "</div>" +
     '<div style="font-size:11pt;margin-top:4px"><b>' + E(T("hoWork")) + ":</b> " + E(p.name) + "<br><b>" + E(t("client")) + ":</b> " + E(r.name) +
     "<br><b>" + E(T("hoDate")) + ":</b> " + E(dateStr(r.at)) + '</div></div><div class="co">' + (typeof prLogo === "function" ? prLogo() : "") + "<b>" + E(typeof prCoName === "function" ? prCoName() : "") + "</b><br>" + E(typeof prCoInfo === "function" ? prCoInfo() : "") + "</div></div>";
   h += '<h2 style="font-size:11pt;margin:12px 0 4px">' + E(st("sitePvUnits")) + " (" + r.mounted + "/" + r.total + ")</h2><div style=\"font-size:10.5pt\">" + E(mounted.length ? mounted.join(", ") : st("sitePvNone")) + "</div>";
   if (r.partial) h += '<p style="font-size:10.5pt"><b>' + E(st("sitePartial", { n: r.mounted, m: r.total })) + "</b></p>";
   h += '<h2 style="font-size:11pt;margin:12px 0 4px">' + E(T("hoChecks")) + "</h2>";
-  for (var i = 1; i <= EBSite.CHECKS; i++) h += '<div style="margin:2.2mm 0;font-size:10.5pt">' + (s.check[i] ? "☑" : "☐") + " " + E(T("hoC" + i)) + "</div>";
+  for (var i = 1; i <= EBSite.CHECKS; i++) h += '<div style="margin:2.2mm 0;font-size:10.5pt">' + (Z.check[i] ? "☑" : "☐") + " " + E(T("hoC" + i)) + "</div>";
   h += '<h2 style="font-size:11pt;margin:12px 0 4px">' + E(T("hoDefects")) + "</h2>";
-  h += s.defects.length ? s.defects.map(function (d) { return '<div style="font-size:10.5pt;margin:1.5mm 0">• ' + E(d.text) + "</div>"; }).join("") : '<div style="font-size:10.5pt">' + E(st("sitePvNoDef")) + "</div>";
+  h += Z.defects.length ? Z.defects.map(function (d) { return '<div style="font-size:10.5pt;margin:1.5mm 0">• ' + E(d) + "</div>"; }).join("") : '<div style="font-size:10.5pt">' + E(st("sitePvNoDef")) + "</div>";
   h += '<div style="display:flex;gap:14mm;margin-top:12mm;font-size:9.5pt"><div style="flex:1"><img alt="" src="' + E(r.sig) + '" style="height:22mm;display:block"><div style="border-top:0.3mm solid #000;padding-top:1mm">' +
     E(T("hoClient")) + " — " + E(r.name) + " · " + E(st("sitePvSigned")) + '</div></div><div style="flex:1"><div style="height:22mm"></div><div style="border-top:0.3mm solid #000;padding-top:1mm">' + E(T("hoCompany")) + " — " + E(T("hoSign")) +
     '</div></div></div><div class="pr-foot"><span>' + E(T("hoNote")) + "</span><span>Ebanist · " + E(typeof prCoName === "function" ? prCoName() : "") + "</span></div>";
@@ -278,7 +281,7 @@ function boot() {
     var b = document.createElement("button");
     b.className = "btn"; b.id = "btnSiteMode"; b.type = "button"; b.style.cssText = "width:100%;margin-top:8px;min-height:56px;justify-content:flex-start;gap:12px;text-align:left";
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M3 21h18M5 21V10l7-6 7 6v11M10 21v-6h4v6"/></svg><span><b id="btnSiteModeT"></b><br><small id="btnSiteModeS" style="opacity:.75"></small></span>';
-    anchor.insertAdjacentElement("afterend", b);
+    var more = document.getElementById("pjMore"); if (more) more.insertBefore(b, more.firstChild); else anchor.insertAdjacentElement("afterend", b);
     b.addEventListener("click", open);
   }
   paintLabels();

@@ -36,7 +36,8 @@ const start=async(o={})=>{
  return {b,ctx,pg,log,srv,url,close:async()=>{await b.close();srv.close();}};
 };
 const [,,view,dev="phone",sh="0",ns="1"]=process.argv;
-if(!view){
+if(require.main!==module) module.exports={start,FILES,chromium,http,fs};   /* audit-fields și audit-site folosesc același server și browser */
+else if(!view){
   const jobs=[]; for(const d of ["phone","pc"]) for(const [v,n] of [["projects",2],["build",4],["summary",2],["survey",1],["list",1],["nest",1],["kitchen",1],["cnc",1],["client",1],["site",1]]) for(let i=0;i<n;i++) jobs.push([v,d,i,n]);
   let bad=0; const run=()=>{ const j=jobs.shift(); if(!j) return Promise.resolve(); return new Promise(r=>{ const c=require("child_process").spawn(process.execPath,[__filename,...j.map(String)],{stdio:["ignore","pipe","inherit"]}); let o=""; c.stdout.on("data",x=>o+=x); c.on("close",k=>{ if(k) bad++; console.log("== "+j.join(" ")+"\n"+o); r(); }); }).then(run); };
   Promise.all(Array.from({length:+(process.env.JOBS||2)},run)).then(()=>{ console.log(bad?"părți cu probleme: "+bad:"nicio comandă fără efect, nicio eroare"); process.exit(bad?1:0); });

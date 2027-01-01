@@ -40,7 +40,8 @@ function serve() {
                   "X-Content-Type-Options": "nosniff" };
       if (CSP) h["Content-Security-Policy"] = CSP;
       rq.writeHead(200, h);
-      fs.createReadStream(f).pipe(rq);
+      /* o cerere întreruptă (pagină închisă în timpul precache-ului) lăsa fișierul deschis până la sfârșitul suitei */
+      const st = fs.createReadStream(f); rq.on("close", () => st.destroy()); st.on("error", () => rq.destroy()); st.pipe(rq);
     });
     s.listen(0, "127.0.0.1", () => res(s));
   });
@@ -66,8 +67,27 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
      starea gratuită (licWrite(null)) și o refac la final. */
   const PRO_INIT = () => { try { if (!localStorage.getItem("ebanist_lic")) localStorage.setItem("ebanist_lic",
     JSON.stringify({ kind: "stripe", key: "comp_TESTTESTTESTTESTTESTTEST", status: "active", activated: true, checkedAt: Date.now() })); } catch (e) {} };
+  /* Fără placă video, scenele 3D se desenează pe procesor, într-un proces comun tuturor paginilor. După probele cu 12 camere rămân
+     în coadă multe secunde de desen, iar pagina următoare așteaptă după ele: pe o mașină lentă trece de 30 s la `goto`.
+     Așteptăm întâi golirea cozii. Numai pe Linux (/proc); în altă parte nu face nimic. */
+  const gpuIdle = async () => {
+    const st = pid => { const t = fs.readFileSync(`/proc/${pid}/stat`, "utf8"), f = t.slice(t.lastIndexOf(")") + 2).split(" "); return { pp: +f[1], cpu: +f[11] + +f[12] }; };
+    const find = () => { for (const d of fs.readdirSync("/proc")) { if (!/^\d+$/.test(d)) continue;
+      try { if (!fs.readFileSync(`/proc/${d}/cmdline`, "utf8").includes("--type=gpu-process")) continue;
+        for (let q = +d, n = 0; q > 1 && n < 8; n++) { q = st(q).pp; if (q === process.pid) return +d; } } catch (e) {} } return 0; };
+    try { const g = process.platform === "linux" ? find() : 0; if (!g) return;
+      const t0 = Date.now(); let c = st(g).cpu, calm = 0;
+      while (calm < 2 && Date.now() - t0 < 180000) { await new Promise(r => setTimeout(r, 150)); const n = st(g).cpu; calm = n - c <= 7 ? calm + 1 : 0; c = n; }
+      if (Date.now() - t0 > 5000) console.log("  (coada de desen 3D golită în " + Math.round((Date.now() - t0) / 1000) + " s)");
+    } catch (e) {}
+  };
   const _newContext = browser.newContext.bind(browser);
-  browser.newContext = async (o = {}) => { const c = await _newContext(o); await c.addInitScript(PRO_INIT); return c; };
+  browser.newContext = async (o = {}) => { await gpuIdle(); const c = await _newContext(o); await c.addInitScript(PRO_INIT);
+    /* o pagină care nu se încarcă spune ce aștepta: fără asta, în CI rămâne numai «Timeout 30000ms» */
+    c.on("page", q => { const pend = new Set(); q.on("request", r => pend.add(r)); q.on("requestfinished", r => pend.delete(r)); q.on("requestfailed", r => pend.delete(r));
+      const tm = setTimeout(() => console.log("  DIAGNOSTIC: pagină neîncărcată după 20 s; cereri în curs: " + ([...pend].map(r => r.url().slice(-80)).join(", ") || "niciuna") + "; memorie node " + Math.round(process.memoryUsage().rss / 1e6) + " MB"), 20000);
+      q.once("load", () => clearTimeout(tm)); q.once("close", () => clearTimeout(tm)); });
+    return c; };
   const pg = await (await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true })).newPage();
 
   const errs = [], cspViol = [];
@@ -7079,12 +7099,12 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       const p = state.projects.find(q => q.showcase === "calma" && q.folder.id === "living");
       const fold = [...document.querySelectorAll("#projectList .fold")].find(f => f.querySelector(".fold-t b").textContent === "Living room");
       fold.querySelector(".card").click(); await w(300);
-      o.active = state.activeId === p.id; o.view = currentView;
+      o.active = state.activeId === p.id; o.view = currentView; o.own = !!p.configs[buildCfg.name];   /* D-332: cardul deschide mobila în 3D, nu lista */
       const rows = cutRows(p); o.rows = rows.length > 40;
       setView("projects"); await w(200);
       return o;
     });
-    ok("Colecții: atingerea unui card din folder deschide proiectul camerei ca pe oricare altul (distinta se calculează)", OP.active && OP.view === "list" && OP.rows, JSON.stringify(OP));
+    ok("Colecții: atingerea unui card din folder deschide proiectul camerei ca pe oricare altul (distinta se calculează)", OP.active && OP.view === "build" && OP.own && OP.rows, JSON.stringify(OP));
 
     /* mutare în folder nou: steagul showcase rămâne, nu se numără în limită */
     const MV = await pg.evaluate(async () => {
@@ -9401,6 +9421,83 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-329: contextul grafic pierdut nu lasă ecranul gol: revine, se reface sau trece pe desenul simplu", JSON.stringify(l) === '[["restored",true,false,true],["revive",true,false,true,"1"],["sheet",true,false,true],["svg",false,true],["svgBuild","block",true]]', JSON.stringify(l));
     ok("D-329: fără erori în pagină", !errs.filter(e => /^\w*Error/.test(e)).length, errs.join("|"));
     await c.close();
+  }
+
+  /* D-331: câmpurile păstrează cota scrisă, limitele se spun, corpul cu perete oblic nu iese greșit, procesul-verbal semnat nu se schimbă */
+  {
+    const c = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, serviceWorkers: "block" }), p = await c.newPage(), errs = [];
+    p.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await p.goto(URL + "?lang=ro"); await p.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    await p.evaluate(() => { closeSheets(); try { sxSet("full"); } catch (e) {} window.__fire = (id, v) => { const e = $(id); e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); };
+      window.__C = (k, o) => ({ ...JSON.parse(JSON.stringify(PRESETS[k])), ...(o || {}), name: "A" });
+      window.__P = cfg => { const q = { id: uid(), name: "D330", date: dayISO(), pieces: [], configs: {}, geomVersion: GEOM_VERSION }; state.projects.unshift(q); state.activeId = q.id; generateInto(q, cfg); return q; }; });
+    const st = await p.evaluate(async () => { const o = [], S = state.settings, s0 = JSON.stringify(S);
+      for (const [k, h] of [["3.2", "0"], ["0", "35.5"], ["", ""]]) { $("btnSettings").click(); $("sKerf").value = k; $("sHourly").value = h; $("btnSettingsSave").click(); o.push(S.kerf + "/" + S.hourly); }
+      state.settings = JSON.parse(s0); return o.join(" "); });
+    ok("D-331: lama de 3,2 mm rămâne 3,2, iar 0 rămâne 0 (lama și ora de manoperă)", st === "3.2/0 0/35.5 4/35", st);
+    const f = await p.evaluate(() => { setView("build"); const o = {}; const L = (k, x) => { buildLoad(__C(k, x), "__body"); drawPreview(); };
+      L("armadio"); __fire("bPlinth", "99.5"); o.pl = cfgFromForm().plinth; buildLoad(cfgFromForm(), "__body"); o.pl2 = cfgFromForm().plinth;
+      const R = (id, v, k) => { L("armadio"); $("toast").textContent = ""; __fire(id, v); return [$(id).value, cfgFromForm()[k], $("toast").textContent !== ""].join(); };
+      o.r = [R("bL", "80", "L"), R("bShelves", "15", "shelves"), R("bShelves", "2.7", "shelves"), R("bH", "", "H"), R("bP", "600", "P"), R("bPlinth", "0", "plinth")].join(" ");
+      o.big = ["lambriu", "boiserie", "tavolo", "armadio"].map(k => { L(k); const a = performance.now(); __fire("bL", "1000000000"); return [$("bL").value, performance.now() - a < 4000].join(); }).join(" ");
+      L("contur"); __fire("bTipo", "standard"); o.P = cfgFromForm().P; return o; });
+    ok("D-331: o cotă cu zecimale din formular nu se taie, nici la redeschidere", f.pl === 99.5 && f.pl2 === 99.5, JSON.stringify(f));
+    ok("D-331: o valoare în afara limitelor se corectează în câmp, cu mesaj; una bună nu se atinge", f.r === "100,100,true 10,10,true 2,2,true 720,720,true 600,600,false 0,0,false", f.r);
+    ok("D-331: o cotă cu prea multe cifre nu blochează aplicația", f.big === Array(4).fill("20000,true").join(" "), f.big);
+    ok("D-331: de la piesa cu contur la corp, adâncimea nu rămâne grosimea plăcii", f.P >= 100, String(f.P));
+    const sk = await p.evaluate(() => { const g = (k, o) => { const q = __P(__C(k, o)), e = assertExportable(q), r = fixRowsOf("A"); return [e.ok, e.blocking.map(z => z.id).join("+"), r.rows.every(w => fixSolve("A", q.configs.A, w, r.rows.map(z => z.id)).some(z => z.id === "skewSquare"))].join(); };
+      return [g("cassettiera"), g("cassettiera", { angL: 45 }), g("cassettiera", { angL: 80 }), g("cassettiera", { angR: 89.9 }), g("armadio", { angL: 80 }), g("armadio", { angL: 80, tram: 0, doors: 2, drawers: 0 }), g("armadio", { angR: 100, tram: 0, doors: 2, drawers: 0 }), g("libreria", { angR: 75 })]; });
+    ok("D-331: perete oblic: față prea strâmtă, sertar lângă perete, fronturi pe lângă despărțitor = control roșu cu soluție; ușile singure trec",
+      sk.join(" ") === "true,,true false,SKEW-W,true false,SKEW-D,true true,,true false,SKEW-F,true true,,true true,,true true,,true", sk.join(" "));
+    const bo = await p.evaluate(() => { const q = __P(__C("boiserie", { L: 1653, H: 1393 })), m = atSnapParts(q).all, seen = new Set(), o = []; let twice = 0;
+      for (const x of q.pieces.filter(x => /cornice/.test(x.elemento))) for (const z of m.get(x) || []) { if (seen.has(z.pk)) twice++; seen.add(z.pk); o.push(Math.abs(Math.min(z.length, z.width) - x.larg)); }
+      return [new Set(q.pieces.filter(x => x.elemento === "Traversa cornice").map(x => x.larg)).size > 1, o.length, twice, Math.max(...o) < .5].join(); });
+    ok("D-331: traversele de 60 și 61 mm ale ramei au fiecare piesa și eticheta ei", /^true,\d\d?,0,true$/.test(bo), bo);
+    const sm = await p.evaluate(() => { const q = __P(__C("armadio")); generateInto(q, { ...__C("basecass"), name: "B" }); persist(); render(); setView("projects"); $("btnSiteMode").click(); document.querySelector('[data-sm="mount"]').click(); document.querySelector('[data-mount="A"]').click();
+      document.querySelector('#siteMode [data-sm="home"]').click(); document.querySelector('[data-sm="receipt"]').click(); $("smName").value = "Ana"; $("smPad").scrollIntoView({ block: "center" }); const r = $("smPad").getBoundingClientRect(); return [r.left, r.top]; });
+    /* derularea de mai sus trebuie să ajungă pe ecran înainte de mouse: altfel apăsarea cade unde era pagina înainte și nu se desenează nimic */
+    await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 100)))));
+    { const q = await p.evaluate(() => { const r = $("smPad").getBoundingClientRect(); return [r.left, r.top]; }); sm[0] = q[0]; sm[1] = q[1]; }
+    await p.mouse.move(sm[0] + 20, sm[1] + 20); await p.mouse.down(); await p.mouse.move(sm[0] + 90, sm[1] + 60, { steps: 4 }); await p.mouse.up();
+    const pv = await p.evaluate(async () => { window.print = () => {}; const C = s => document.querySelector(s).click(); C('[data-check="1"]'); const ink = (() => { const g = $("smPad"), d = g.getContext("2d").getImageData(0, 0, g.width, g.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n > 50; })();
+      C('[data-sm="sign"]'); const sig = !!(proj().site || {}).receipt; if (!sig) return "nesemnat, desen: " + ink + ", mesaj: " + $("toast").textContent; C('#siteMode [data-sm="home"]'); C('[data-sm="mount"]'); C('[data-mount="B"]'); C('#siteMode [data-sm="home"]'); C('[data-sm="receipt"]'); C('[data-check="2"]');
+      LIC = { kind: "stripe", key: "comp_TESTTESTTESTTESTTESTTEST", status: "active", activated: true, checkedAt: Date.now() }; C('[data-sm="print"]'); const t = $("printArea").innerText; return [ink, sig, /\(1\/2\)\s*A(?!,)/.test(t), (t.match(/☑/g) || []).length].join(); });
+    ok("D-331: o bifă nu șterge semnătura desenată; procesul-verbal arată ce a semnat clientul, nu ce s-a schimbat după", pv === "true,true,true,1", pv);
+    ok("D-331: fără erori în pagină", !errs.length, errs.join("|")); await c.close();
+  }
+
+  /* D-332: un proiect se deschide, se modifică și se arată dintr-o atingere */
+  {
+    const c = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, serviceWorkers: "block" }), p = await c.newPage(), errs = [];
+    p.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    await p.goto(URL + "?lang=ro"); await p.waitForFunction(() => window.MAT_LOADED === true && window.GL3D && state.seenIntro, null, { timeout: 20000 });
+    const a = await p.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), o = {}; closeSheets(); for (const d of ["bedroom", "living"]) { await demoLoad(d); closeSheets(); }
+      const gol = { id: uid(), name: "Fără corpuri", date: dayISO(), pieces: [], configs: {} }; state.projects.push(gol); setView("projects"); render(); await w(100);
+      const H = document.querySelector("#projectList > .pj-hero"), K = [...document.querySelectorAll("#projectList > .pj-wrap")], M = $("pjMore"), G = K.find(x => /Fără corpuri/.test(x.dataset.q));
+      o.ord = [H.nextElementSibling === M, M.contains($("btnSiteMode")), M.contains($("tlTiles")), $("btnImport").offsetHeight > 0].join();
+      const ic = [...H.querySelectorAll(".pj-go .btn")]; o.go = [ic.length, ic.every(b => b.offsetHeight >= 44 && b.scrollWidth <= b.clientWidth + 1), !!G.querySelector(".pj-go"), !!$("pjFind")].join();
+      K[1].querySelector(".pj-name").click(); await w(400); o.tap = [currentView, proj().id === state.activeId, GL3D.roomInfo().room].join(); o.pid = state.activeId;
+      return o; });
+    ok("D-332: proiectul activ stă primul, uneltele imediat sub el; «Deschide în 3D» și «Arată clientului» pe card; fără corpuri nu apar", a.ord === "true,true,true,true" && a.go === "2,true,false,false", JSON.stringify(a));
+    ok("D-332: atingerea cardului deschide mobila în 3D, nu lista de piese", a.tap === "build,true,true", a.tap);
+    const box = await p.evaluate(() => { const r = $("gl3d").getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }); let hit = null;
+    for (const [x, y] of [[.5, .55], [.35, .45], [.6, .5], [.45, .6]]) { await p.touchscreen.tap(box[0] + box[2] * x, box[1] + box[3] * y); await p.waitForTimeout(150); hit = await p.evaluate(() => GL3D.state.mod); if (hit) break; }
+    const ed = await p.evaluate(async () => { const o = { sel: GL3D.state.sel, mod: GL3D.state.mod, txt: $("asmBar").innerText, h: $("asmBar").offsetHeight, free: $("vSel").hidden && $("asmBar").getBoundingClientRect().top >= $("gl3d").getBoundingClientRect().bottom - 1 }, b = document.querySelector("#asmBar [data-modedit]"); if (!b) return o; b.click(); await new Promise(r => setTimeout(r, 300));
+      return { ...o, name: $("bName").value, body: GL3D.model().cfg.name, off: !GL3D.state.mod, hid: $("asmBar").hidden }; });
+    ok("D-332: o atingere în camera întreagă alege corpul, camera rămâne vizibilă, iar «Modifică» îl deschide în formular", hit && ed.sel == null && ed.mod === hit && ed.name === hit && ed.body === hit && ed.off && ed.hid && ed.free && ed.h < 90, JSON.stringify(ed));
+    const cl = await p.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), o = {}; setView("projects"); const K = [...document.querySelectorAll("#projectList > .pj-wrap")].find(x => x.querySelector("[data-client]") && !x.classList.contains("pj-hero")); K.querySelector("[data-client]").click(); await w(500);
+      o.room = [!$("clientMode").hidden, CM.scene, GL3D.roomInfo().room, document.querySelectorAll("#cmPanel .cm-mod.on").length, /corpuri|module/i.test($("cmHero").innerText)].join(); document.querySelector("#cmPanel [data-mod]").click(); await w(200); o.one = [CM.scene, document.querySelectorAll("#cmPanel .cm-mod.on").length].join(); clientClose(); return o; });
+    ok("D-332: clientul vede întâi toată camera; un corp atins se vede singur", cl.room === "true,room,true,0,true" && cl.one === "body,1", JSON.stringify(cl));
+    const fd = await p.evaluate(() => { for (let i = 0; i < 6; i++) state.projects.push({ id: uid(), name: "Casa " + i, client: i === 3 ? "Țîrlea" : "", date: dayISO(), pieces: [], configs: {} }); setView("projects"); render(); const V = () => [...document.querySelectorAll("#projectList .pj-wrap:not(.pj-hero)")].filter(x => x.offsetHeight > 0).length, T = v => { const f = $("pjFind"); f.value = v; f.dispatchEvent(new Event("input")); return V(); };
+      const all = V(), r = [T("tirlea"), T("zzz"), !$("pjNone").hidden, T("") === all]; return r.join(); });
+    ok("D-332: de la șase proiecte în sus se caută după nume sau client, și fără diacritice", fd === "1,0,true,true", fd);
+    ok("D-332: un proiect fără corpuri nu arată un cadru 3D gol", await p.evaluate(() => { const a = state.activeId; state.activeId = state.projects.find(q => q.name === "Fără corpuri").id; render(); const r = !document.querySelector(".pj-hero .pj-photo") && !!document.querySelector(".pj-hero [data-next]"); state.activeId = a; render(); return r && !!document.querySelector(".pj-hero .pj-photo"); }));
+    { const r = await p.evaluate(async () => { const was = { a: state.activeId, l: state.lang, v: currentView }, own = state.projects.filter(q => !q.demo && !q.showcase).map(q => q.name), had = state.projects.some(q => q.showcase === "bedroom"), w = ms => new Promise(r => setTimeout(r, ms)); await demoLoad("bedroom"); closeSheets();
+        const o = [], pick = async l => { $("btnLang").click(); [...document.querySelectorAll("#langList button")].find(b => b.textContent === LANG_NAMES[l]).click(); await w(500); asmTap(asmMods()[1]); await w(100); o.push([proj().name, $("hProject").textContent, $("bName").value, $("asmBar").innerText.split("\n")[0], document.querySelectorAll("#buildAsm button")[2].innerText, assertExportable(proj()).blocking.length].join("|")); };
+        openProject3D(proj()); await w(700); await pick("pl"); await pick("de"); await pick("ro"); const d = state.projects.find(q => q.showcase === "bedroom"); if (!had) state.projects.splice(state.projects.indexOf(d), 1);
+        state.lang = was.l; state.activeId = was.a; demoRelang(); applyLang(); render(); setView(was.v); return { o, keep: own.every(n => state.projects.some(q => q.name === n)) }; });
+      ok("D-333: proiectul demo și corpurile lui trec în limba aleasă; proiectele omului rămân", r.keep && r.o[0].startsWith("Sypialnia i garderoba|Sypialnia i garderoba|W1 Szafa przesuwna|W2 Garderoba drzwi składane|W2 Garderoba drzwi składane|0") && r.o[1].startsWith("Schlafzimmer und Ankleide|Schlafzimmer und Ankleide|W1 Schiebetürschrank|") && r.o[2].startsWith("Dormitor și dressing|"), JSON.stringify(r)); }
+    ok("D-332: fără erori în pagină", !errs.length, errs.join("|")); await c.close();
   }
 
   /* D-330: camera goală în 3D, obstacole cu nume și adâncime, tabelul de găuri lângă desenul mărit */

@@ -14,7 +14,7 @@
        mounted: { "<modulo>": <ts> },
        check:   { "1": true, … "7": true },
        defects: [ { id, text, at } ],
-       receipt: { name, sig, at, mounted, total, partial } | null
+       receipt: { name, sig, at, mounted, total, partial, snap:{units,check,defects} } | null
      }
 
    Semnătura e locală: atestă ce a văzut omul pe șantier. Nu e semnare
@@ -44,6 +44,9 @@
     var r = s.receipt;
     if (isObj(r) && typeof r.name === "string" && r.name.trim().length >= NAME_MIN && typeof r.sig === "string" && r.sig) {
       out.receipt = { name: r.name.trim(), sig: r.sig, at: +r.at || 0, mounted: r.mounted | 0, total: r.total | 0, partial: !!r.partial };
+      var z = r.snap, str = function (a) { return Array.isArray(a) ? a.filter(function (x) { return typeof x === "string"; }).map(function (x) { return x.slice(0, TEXT_MAX); }) : []; };
+      if (isObj(z)) { out.receipt.snap = { units: str(z.units), check: {}, defects: str(z.defects) };
+        for (var j = 1; j <= CHECKS; j++) if (isObj(z.check) && z.check[j] === true) out.receipt.snap.check[j] = true; }
     }
     return out;
   }
@@ -107,8 +110,18 @@
     var c = canSign(name, sig);
     if (!c.ok) return { ok: false, why: c.why, site: norm(site) };
     var s = norm(site), pr = progress(s, list);
-    s.receipt = { name: String(name).trim(), sig: sig, at: now || Date.now(), mounted: pr.done, total: pr.total, partial: pr.done < pr.total };
+    s.receipt = { name: String(name).trim(), sig: sig, at: now || Date.now(), mounted: pr.done, total: pr.total, partial: pr.done < pr.total,
+      /* D-331: ce a semnat clientul nu se mai schimbă: corpurile, verificările și rezervele din clipa semnării */
+      snap: { units: list.filter(function (u) { return s.mounted[u.id]; }).map(function (u) { return String(u.name); }), check: Object.assign({}, s.check), defects: s.defects.map(function (d) { return d.text; }) } };
     return { ok: true, why: "", site: s };
+  }
+
+  /* ce scrie procesul-verbal: starea din clipa semnării; la un proiect semnat înainte de D-331, ce s-a montat și notat până la data semnării */
+  function signed(site, list) {
+    var s = norm(site), r = s.receipt; if (!r) return null;
+    if (r.snap) return r.snap;
+    return { units: list.filter(function (u) { return s.mounted[u.id] && (!r.at || s.mounted[u.id] <= r.at); }).map(function (u) { return String(u.name); }), check: s.check,
+      defects: s.defects.filter(function (d) { return !r.at || !d.at || d.at <= r.at; }).map(function (d) { return d.text; }) };
   }
 
   /* anularea semnăturii e explicită; verificările și defectele rămân */
@@ -119,6 +132,6 @@
   global.EBSite = {
     CHECKS: CHECKS, NAME_MIN: NAME_MIN, TEXT_MAX: TEXT_MAX,
     norm: norm, units: units, progress: progress, toggleMounted: toggleMounted, toggleCheck: toggleCheck,
-    addDefect: addDefect, removeDefect: removeDefect, canSign: canSign, sign: sign, unsign: unsign, checksDone: checksDone
+    addDefect: addDefect, removeDefect: removeDefect, canSign: canSign, sign: sign, unsign: unsign, signed: signed, checksDone: checksDone
   };
 })(typeof globalThis !== "undefined" ? globalThis : this);
