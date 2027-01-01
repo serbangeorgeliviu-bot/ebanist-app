@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.238.0 — 2 ianuarie 2027
+
+**Obstacolele din Releveu au și material (D-340).** Sub «Culoare» alegi din ce e făcut: lemn, vopsit, plastic, aluminiu, oțel, cupru, sticlă, beton sau piatră, numai ce are sens pentru tipul respectiv. Se vede în «Camera în 3D», cu sau fără o culoare aleasă; o ușă de sticlă lasă să se vadă prin ea. «Evidențiază» arată în continuare culorile de tip. Distinta și devizul nu se schimbă.
+
 ## 5.237.1 — 1 ianuarie 2027
 
 **Ecranul deschis rămâne deschis pe telefoane lente (D-339).** Dacă închideai o foaie și deschideai imediat alt ecran sau altă foaie, pe un telefon foarte lent te puteai trezi înapoi în Proiecte. Datele nu se pierdeau. Butonul «Înapoi» merge ca înainte.
