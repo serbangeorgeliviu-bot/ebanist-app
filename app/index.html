@@ -7925,7 +7925,7 @@ async function maybeIosTip(){
    scritta la profondita a cui appartiene: cosi anche un `go(-3)`, che su Chrome
    emette un solo popstate, si riallinea leggendo e.state invece di contare eventi. */
 const NAV_HOME="projects";
-const NAV={hist:0,silent:0,exitAt:0,on:false,goAt:0,tm:0};
+const NAV={hist:0,silent:0,exitAt:0,on:false,goAt:0};
 function navRoomOpen(){ const r=$("roomView"); return !!r && r.style.display!=="none"; }
 function navSheets(){ return Array.from(document.querySelectorAll(".sheet.on")); }
 /* profondita logica = quanti "indietro" servono per tornare alla schermata radice */
@@ -7937,15 +7937,12 @@ function navDepth(){
 function navSync(){
   if(!NAV.on) return;
   /* D-329: `history.go` e asincron. «închide foaia, deschide alta» lăsa în urmă un «înapoi» întârziat, iar două la rând închideau foaia
-     nouă. Cât e unul pe drum nu se mai atinge istoricul (îl aliniază popstate), iar coborârea se hotărăște după ce s-a terminat comanda. */
+     nouă. Cât e unul pe drum nu se mai atinge istoricul (îl aliniază popstate). Coborârea pleacă pe loc, nu amânată: un `go` întârziat ar întrerupe o navigare pornită imediat după. */
   if(NAV.silent&&Date.now()-NAV.goAt<1500) return;
   NAV.silent=0;
   const d=navDepth();
   if(d>NAV.hist){ while(NAV.hist<d){ NAV.hist++; history.pushState({eb:NAV.hist},""); } }
-  else if(d<NAV.hist&&!NAV.tm) NAV.tm=setTimeout(()=>{ NAV.tm=0;
-    if(NAV.silent&&Date.now()-NAV.goAt<1500) return;
-    const n=navDepth(); if(n>=NAV.hist){ navSync(); return; }
-    const k=NAV.hist-n; NAV.silent=1; NAV.goAt=Date.now(); NAV.hist=n; history.go(-k); },0);
+  else if(d<NAV.hist){ const k=NAV.hist-d; NAV.silent=1; NAV.goAt=Date.now(); NAV.hist=d; history.go(-k); }
 }
 /* chiude ESATTAMENTE uno strato, dal piu alto: roomView (z200) sta sopra i pannelli (z51) */
 function navCloseTop(){
