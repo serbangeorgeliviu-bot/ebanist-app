@@ -40,7 +40,7 @@ test("igienizare: tip necunoscut se omite, numerele se limitează, culoarea inva
     { t: "dragon" }, null, "x", { t: "__proto__" }, { t: "constructor" }], st);
   assert.equal(out.length, 2); assert.equal(st.dropped, 5);
   assert.equal(out[0].c, D.CATALOG.vase.c); assert.equal(out[0].r, 5); assert.equal(out[0].s, 1.5); assert.equal(out[0].on, "shelf"); assert.equal(out[0].g, undefined); assert.equal(out[0].x, 12);
-  assert.notEqual(out[0].id, out[1].id); assert.equal(out[1].c, "#ABCDEF"); assert.equal(out[1].x, 200000); assert.equal(out[1].y, -2000); assert.equal(out[1].z, 0); assert.equal(out[1].s, 0.5); assert.equal(out[1].sn, 0);
+  assert.notEqual(out[0].id, out[1].id); assert.equal(out[1].c, "#ABCDEF"); assert.equal(out[1].x, 200000); assert.equal(out[1].y, -2000); assert.equal(out[1].z, 0); assert.equal(out[1].s, 0.4); assert.equal(out[1].sn, 0);
   assert.equal(D.sanitize("nu-o-lista").length, 0);
   assert.equal(D.sanitize(Array.from({ length: 500 }, () => ({ t: "vase" }))).length, D.MAX_ITEMS);
 });
@@ -365,4 +365,15 @@ test("D-327: raftul unui corp rotit liber e raftul rotit; la 90° rămâne drept
   const s = D.surfacesFromBoxes([rot(30)])[0]; assert.ok(Math.abs(s.r - 30) < 1e-6 && Math.abs(s.cx - 2000) < 1e-6 && Math.abs(s.x1 - 300) < 1e-6);
   assert.equal(D.surfacesFromBoxes([rot(90)])[0].cx, undefined);
   const R = D.add([], "vase", null, [s]); assert.ok(Math.hypot(R.list[0].x - 2000, R.list[0].z - 1500) < 1);
+});
+
+test("D-336: decorul din demo-uri trece neschimbat prin igienizare; micșorarea nu mărește un obiect mic", () => {
+  let n = 0;
+  const walk = o => { if (Array.isArray(o)) return o.forEach(walk); if (!o || typeof o !== "object") return;
+    if (Array.isArray(o.decor)) { const q = J(D.sanitize(o.decor)); o.decor.forEach((a, i) => { n++; for (const k in a) assert.deepEqual(q[i][k], a[k], `${a.t} ${k}`); }); }
+    Object.values(o).forEach(walk); };
+  for (const f of fs.readdirSync(path.join(APP, "demo"))) if (f.endsWith(".json")) walk(JSON.parse(fs.readFileSync(path.join(APP, "demo", f), "utf8")));
+  assert.ok(n > 200);
+  const it = D.sanitize([{ id: "d1", t: "ceramic", x: 1500, y: 0, z: 2000, s: 0.45, on: "floor" }]);
+  assert.equal(D.scale(it, ["d1"], -0.1, SF)[0].s, 0.45); assert.equal(D.scale(it, ["d1"], 0.1, SF)[0].s, 0.55);
 });
