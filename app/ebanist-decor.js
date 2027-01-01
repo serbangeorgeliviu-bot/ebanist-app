@@ -27,7 +27,7 @@
   "use strict";
 
   var MAX_ITEMS = 200;
-  var SCALE_MIN = 0.5, SCALE_MAX = 1.5;
+  var SCALE_MIN = 0.5, SCALE_MAX = 1.5, SCALE_LOW = 0.4;   /* butoanele merg până la SCALE_MIN; obiectele puse mai mici în demo-uri (0,45) se păstrează (D-336) */
   var STEPS = [10, 50, 100, 250];
   var ON = ["floor", "shelf", "top"];
 
@@ -638,7 +638,7 @@
         id: id, t: it.t, c: okColor(it.c) || d.c,
         x: Math.round(num(it.x, -200000, 200000, 0) * 10) / 10, y: Math.round(num(it.y, -2000, 12000, 0) * 10) / 10, z: Math.round(num(it.z, -200000, 200000, 0) * 10) / 10,
         r: ((Math.round(num(it.r, -3600, 3600, 0)) % 360) + 360) % 360,
-        s: Math.round(num(it.s, SCALE_MIN, SCALE_MAX, 1) * 100) / 100,
+        s: Math.round(num(it.s, SCALE_LOW, SCALE_MAX, 1) * 1e4) / 1e4,   /* 0,855 rămâne 0,855 după restaurare (D-336) */
         on: ON.indexOf(it.on) >= 0 ? it.on : d.on, sn: it.sn === 0 || it.sn === false ? 0 : 1
       };
       if (okId(it.g)) o.g = it.g;
@@ -1011,7 +1011,7 @@
   }
   function scale(list, ids, delta, surfaces) {
     delta = +delta; if (!isFinite(delta)) return clone(list);
-    return patch(list, ids, function (it) { return Object.assign({}, it, { s: Math.max(SCALE_MIN, Math.min(SCALE_MAX, Math.round((it.s + delta) * 100) / 100)) }); }, surfaces);
+    return patch(list, ids, function (it) { return Object.assign({}, it, { s: Math.max(Math.min(SCALE_MIN, it.s), Math.min(SCALE_MAX, Math.round((it.s + delta) * 100) / 100)) }); }, surfaces);
   }
   function setColor(list, ids, c) {
     if (!okColor(c)) return clone(list);
