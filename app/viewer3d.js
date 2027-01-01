@@ -449,7 +449,7 @@ function materialBase(key) {
     m = new THREE.MeshStandardMaterial({ color: 0xc6c9cc, roughness: .45, metalness: .85, envMapIntensity: 1.1 });
   } else if (key === "__whitemetal") {
     m = new THREE.MeshStandardMaterial({ color: 0xf1f0ec, roughness: .35, metalness: .25 });
-  } else if (key.indexOf("__ob_") === 0) {   /* D-336: culoarea aleasă pentru un obstacol din Releveu */
+  } else if (typeof key === "string" && key.startsWith("__ob_")) {   /* D-336: culoarea aleasă pentru un obstacol din Releveu */
     m = new THREE.MeshStandardMaterial({ color: new THREE.Color((window.EBRoom3D && EBRoom3D.COLORS[key.slice(5)]) || "#8b9096"), roughness: .55, metalness: 0 });
   } else if (key === "__ceramic") {
     m = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: .15, metalness: 0, envMapIntensity: 1.2 });
