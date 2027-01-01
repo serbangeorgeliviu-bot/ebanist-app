@@ -1134,6 +1134,61 @@ function isDark() {
   return !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
 }
 
+/* D-329: contextul WebGL se poate pierde oricând (memorie puțină, aplicația trimisă în fundal, driverul repornit). Fără tratare, vizorul rămânea
+   gol pentru totdeauna. Dacă browserul îl dă înapoi, se refac numai lucrurile care trăiau în placa video și se redesenează; dacă nu, revive()
+   pune un canvas nou. De la a doua pierdere în timpul lucrului rezoluția și umbrele scad; după a patra se trece pe desenul simplu (SVG). */
+const LOST = { t: 0, n: 0, low: false, render: false };
+function mkEnv() {
+  const pm = new THREE.PMREMGenerator(R.renderer), old = R.envRT;
+  R.envRT = pm.fromScene(new RoomEnvironment(), 0.04); R.scene.environment = R.envRT.texture;
+  try { if (old) old.dispose(); pm.dispose(); } catch (e) {}
+}
+function onLost(e) {
+  if (!R || e.target !== R.canvas) return;
+  e.preventDefault(); R.lost = true;
+  if (R.asm) finishAsm(false);
+  if (!document.hidden) { LOST.n++; LOST.render = LOST.render || !!R.st.render; if (LOST.n > 1) LOST.low = true; }
+  reviveSoon(2500);
+}
+function onRestored(e) {
+  if (!R || e.target !== R.canvas) return;
+  clearTimeout(LOST.t); R.lost = false;
+  try {
+    if (R.key.shadow.map) { R.key.shadow.map.dispose(); R.key.shadow.map = null; }
+    mkEnv(); lostDone();
+  } catch (err) { console.warn("viewer3d:", err); reviveSoon(0); }
+}
+/* după revenire: stilul Render, dacă el era pornit când s-a pierdut contextul, rămâne oprit (altfel s-ar pierde din nou) */
+function lostDone() {
+  const rn = LOST.render; LOST.render = false;
+  if (rn && R.st.render) setRenderStyle(false);
+  applyShadowRes(); resize();
+  window.dispatchEvent(new CustomEvent("gl3d-revive", { detail: { renderOff: rn } }));
+}
+function reviveSoon(ms) { clearTimeout(LOST.t); LOST.t = setTimeout(() => { if (R && R.lost && !document.hidden) revive(); }, ms); }
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || !R) return;
+  if (R.renderer.getContext().isContextLost()) { R.lost = true; reviveSoon(1200); } else { R.need = true; kick(); }
+});
+function revive() {
+  const o = R, cv = o.canvas.cloneNode(false); cv.removeAttribute("data-ctl");
+  if (o.raf) cancelAnimationFrame(o.raf);
+  clearTimeout(o.fT);
+  o.canvas.replaceWith(cv);
+  try { if (o.st.render || RSTYLE) setRenderStyle(false); } catch (e) {}
+  try { o.renderer.dispose(); } catch (e) {}
+  try {
+    if (LOST.n > 3) throw new Error("context lost " + LOST.n + "x");
+    boot(cv); Object.assign(R.st, o.st, { render: false, sel: null, iso: false }); R.q = o.q; R.spin = o.spin; R.flag = o.flag;
+    if (LOST.render || !o.st.render) { lostDone(); return; }
+    lostDone(); GL3D.set({ render: true });      /* pierdut cât aplicația era în fundal: stilul ales se păstrează */
+  } catch (e) {
+    console.warn("WebGL pierdut, se trece pe SVG:", e);
+    GL3D.ok = false; GL3D.err = String((e && e.message) || e).slice(0, 70); cv.style.display = "none";
+    window.dispatchEvent(new CustomEvent("gl3d-fallback"));
+  }
+}
+
 function boot(canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: true });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1148,8 +1203,6 @@ function boot(canvas) {
   scene.background = gradientBg(dark);
   const camera = new THREE.PerspectiveCamera(34, 1, 0.01, 100);
 
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   if ("environmentIntensity" in scene) scene.environmentIntensity = 0.58;
 
   const hemi = new THREE.HemisphereLight(0xf6f3ec, 0x6f685c, 0.34);
@@ -1182,6 +1235,9 @@ function boot(canvas) {
         pieces: new Map(), model: null, sig: "", need: true, raf: 0,
         st: { explode: 0, open: 0, mode: "real", hw: false, holes: false, dims: false, sel: null, iso: false, edges: true, ledOn: true, render: false, nums: false },
         cam: { yaw: .46, pitch: .30, zoom: 1, cx: 0, cy: 0, cz: 0, rad: 1 }, bounds: null, full: null };
+  mkEnv();
+  canvas.addEventListener("webglcontextlost", onLost);
+  canvas.addEventListener("webglcontextrestored", onRestored);
   return R;
 }
 
@@ -2965,13 +3021,14 @@ function stepCamera(live) {
    se coboară singură: hi → mid (1,5×) → std. */
 function dprCap() {
   const dev = window.devicePixelRatio || 1;
+  if (LOST.low) return Math.min(dev, 1.25);
   if (R && R.q === "hi") return Math.min(dev, 2);
   if (R && R.q === "mid") return Math.min(dev, 1.5);
   return Math.min(dev, (navigator.deviceMemory && navigator.deviceMemory <= 4) ? 1.25 : 2);
 }
 function applyShadowRes() {
   const lowMem = navigator.deviceMemory && navigator.deviceMemory <= 4;
-  const n = (R.q === "hi" || R.q === "mid") ? 2048 : (lowMem ? 1024 : 2048);
+  const n = LOST.low ? 1024 : (R.q === "hi" || R.q === "mid") ? 2048 : (lowMem ? 1024 : 2048);
   if (R.key.shadow.mapSize.x === n) return;
   R.key.shadow.mapSize.set(n, n);
   if (R.key.shadow.map) { R.key.shadow.map.dispose(); R.key.shadow.map = null; }
@@ -3003,7 +3060,8 @@ function watchRenderTime() {
 }
 function resize() {
   if (!R) return;
-  const el = R.canvas, w = el.clientWidth || 1, h = el.clientHeight || 1;
+  const el = R.canvas, w = el.clientWidth, h = el.clientHeight;
+  if (!w || !h) return;      /* ascuns: desenul la 1 px pierdea imaginea până la următoarea redimensionare */
   R.renderer.setPixelRatio(dprCap());
   R.renderer.setSize(w, h, false);
   R.camera.aspect = w / h;
@@ -3077,6 +3135,7 @@ function finishAsm(done) {
 
 function frame() {
   R.raf = 0;
+  if (R.lost) return;        /* fără context nu e pe ce desena; se reia la revenire (D-329) */
   if (R.manual) return;      /* randare cadru cu cadru: ceasul și desenul le conduce scriptul */
   /* giro lento, per il modo cliente: il mobile si presenta da solo */
   if (R.spin && typeof VIEW === "object") VIEW.yaw += 0.0035 * (R.asm ? 0.4 : 1);   /* în timpul montajului camera se rotește de 2,5× mai încet: nu ajunge pe spatele mobilei */
@@ -3084,7 +3143,13 @@ function frame() {
   const a = step(), b = stepCamera(true) || !!R.spin || !!R.asm;
   watchFrameTime(); watchRenderTime();
   tickFlames();
-  renderScene();
+  try { renderScene(); }
+  catch (e) {      /* un efect care nu merge pe placa asta nu lasă ecranul gol: întâi fără Render, apoi fără umbre (D-329) */
+    if (R.renderer.getContext().isContextLost()) { R.lost = true; reviveSoon(2500); return; }   /* pierdut chiar în timpul desenului: nu efectul e de vină */
+    console.warn("viewer3d:", e); R.renderer.setRenderTarget(null);
+    if (R.st.render) { GL3D.set({ render: false }); window.dispatchEvent(new CustomEvent("gl3d-render-off", { detail: { reason: "device" } })); return; }
+    if (R.renderer.shadowMap.enabled) { R.renderer.shadowMap.enabled = false; R.scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.needsUpdate = true; }); }); kick(); return; }
+  }
   R.need = false;
   if (a || b) kick();
   else if (flameAnimating() && !R.fT) R.fT = setTimeout(() => { R.fT = 0; if (R) { R.need = true; kick(); } }, 42);   /* flacăra: ~24 de cadre/s, numai cât se vede */
@@ -3120,10 +3185,12 @@ const GL3D = {
   init(canvas) {
     try {
       const tmp = document.createElement("canvas");
-      if (!tmp.getContext("webgl2")) {
+      const g2 = tmp.getContext("webgl2");
+      if (!g2) {
         const one = tmp.getContext("webgl") || tmp.getContext("experimental-webgl");
         throw new Error(one ? "WebGL1 only, WebGL2 needed" : "no WebGL");
       }
+      try { const x = g2.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); } catch (e) {}   /* contextul de probă se eliberează */
       boot(canvas);
       this.ok = true;
     } catch (e) {
@@ -3133,9 +3200,27 @@ const GL3D = {
     }
     return this.ok;
   },
+  /* întoarce true dacă s-a desenat. O piesă rămasă stricată din desenul dinainte se aruncă și se mai încearcă o dată; un corp nou care nu se
+     poate construi golește vizorul și anunță (`gl3d-fail`), nu lasă pe ecran corpul dinainte sub numele lui (D-329). */
   render(cfg, opts) {
-    if (!this.ok) return;
+    if (!this.ok) return false;
     if (R.asm) finishAsm(false);
+    const id = opts && opts.boxes ? "__room" : String((cfg && cfg.name) || "") + "|" + ((cfg && cfg.type) || "");
+    let err = this._draw(cfg, opts);
+    if (err) { this.wipe(); if (R.okId === id && R.okArgs) this._draw(R.okArgs[0], R.okArgs[1]); else { err = this._draw(cfg, opts); if (err) this.wipe(); } }
+    if (!err) { R.okId = id; R.okArgs = [cfg, opts]; return true; }
+    console.warn("viewer3d:", err);
+    window.dispatchEvent(new CustomEvent("gl3d-fail", { detail: { name: (cfg && cfg.name) || "", why: String((err && err.message) || err).slice(0, 160), kept: R.okId === id } }));
+    return false;
+  },
+  wipe() {
+    if (!this.ok) return;
+    for (const P of R.pieces.values()) { try { disposePiece(P); } catch (e) {} }
+    R.pieces.clear(); R.sig = ""; R.boxes = []; R.model = null;
+    try { if (R.dims) clearGroup(R.dims); } catch (e) {}
+    R.need = true; kick();
+  },
+  _draw(cfg, opts) {
     try {
       opts = opts || {};
       let built = null;
@@ -3146,22 +3231,26 @@ const GL3D = {
       setRoom(opts.room);
       R.cfg = cfg;
       boxes = setModel(boxes, cfg);
-      const sig = JSON.stringify(boxes.map(b => [b.pk, b.role, Math.round(b.x0), Math.round(b.x1), Math.round(b.y0), Math.round(b.y1), Math.round(b.z0), Math.round(b.z1), keyOf(b, cfg)])) + "|" + cfg.handles + "|" + cfg.shelfType + "|" + JSON.stringify(cfg.hwSel || null) + "|" + (cfg.antiWarp || "") + "|" + (cfg.flute ? "f" + (cfg.fluteW || "") + "/" + (cfg.fluteP || "") : "") + "|" + (cfg.led || "") + (cfg.ledLen || "") + (cfg.ledSw || "") + "|" + hwProdSig() + "|" + [cfg.hngN, cfg.hngTop, cfg.hngBot, cfg.hngYs, boxes.map(b => b.hgs || "").join(";"), cfg.hooks, cfg.hookY, cfg.fluteBack, cfg.fluteDrawers, cfg.mirrorFrame, cfg.ledAt, cfg.cushionY, cfg.pullLow, cfg.hdlRef, cfg.hdlY, cfg.hdlX, cfg.hdlDir, cfg.hdsRef, cfg.hdsY].join(",") + "|" + boxes.map(b => b.hinge || b.nohandle || b.hy != null ? b.pk + (b.hinge || "") + (b.nohandle ? "-" : "") + (b.hy != null ? "@" + b.hy : "") : "").filter(Boolean).join(",") + "|" + JSON.stringify(boxes.map(b => b.cab || b.kb || b.dev ? [b.pk, b.cab || 0, b.kb || 0] : 0).filter(Boolean));
+      const sig = JSON.stringify(boxes.map(b => [b.pk, b.role, Math.round(b.x0), Math.round(b.x1), Math.round(b.y0), Math.round(b.y1), Math.round(b.z0), Math.round(b.z1), keyOf(b, cfg)])) + "|" + cfg.handles + "|" + cfg.shelfType + "|" + JSON.stringify(cfg.hwSel || null) + "|" + (cfg.antiWarp || "") + "|" + (cfg.flute ? "f" + (cfg.fluteW || "") + "/" + (cfg.fluteP || "") : "") + "|" + (cfg.led || "") + (cfg.ledLen || "") + (cfg.ledSw || "") + "|" + hwProdSig() + "|" + [cfg.hngN, cfg.hngTop, cfg.hngBot, cfg.hngYs, boxes.map(b => b.hgs || "").join(";"), cfg.hooks, cfg.hookY, cfg.fluteBack, cfg.fluteDrawers, cfg.mirrorFrame, cfg.ledAt, cfg.cushionY, cfg.pullLow, cfg.hdlRef, cfg.hdlY, cfg.hdlX, cfg.hdlDir, cfg.hdsRef, cfg.hdsY].join(",") + "|" + boxes.map(b => b.hinge || b.nohandle || b.hy != null ? b.pk + (b.hinge || "") + (b.nohandle ? "-" : "") + (b.hy != null ? "@" + b.hy : "") : "").filter(Boolean).join(",") + "|" + JSON.stringify(boxes.map(b => b.cab || b.kb || b.dev ? [b.pk, b.cab || 0, b.kb || 0] : 0).filter(Boolean)) + "|" + (opts.boxes ? "" : JSON.stringify(cfg, (k, v) => k === "name" ? undefined : v));   /* D-329: orice alegere a corpului reface modelul (cantul schimbat pe o piesă nu ajungea în panoul ei) */
       if (sig !== R.sig) {
         R.sig = sig; R.hwStale = false;
         R.model = computeModel(cfg, boxes, built || { pieces: [] });
         buildHardware(R.model);
         buildDims(R.model);
         if (R.st.sel != null && !R.pieces.has(String(R.st.sel))) { R.st.sel = null; R.st.iso = false; }
-      } else if (R.hwStale) { R.hwStale = false; if (R.model) buildHardware(R.model); }   /* panourile în pantă și cele curbe se refac la fiecare desenare */
+      } else if (R.model) R.model.cfg = cfg;      /* numai numele s-a schimbat */
+      if (R.hwStale) { R.hwStale = false; if (R.model) buildHardware(R.model); }   /* panourile în pantă și cele curbe se refac la fiecare desenare */
       R.boxes = boxes; R.luxOpen = null;
-      setRoomLeds(opts.room ? opts.leds : null);
-      setDecor(opts.room ? opts.decor : null, opts.room ? opts.decorSel : null);
+      /* luminile și decorul sunt podoabe: dacă unul nu se poate desena, mobila se vede oricum */
+      try { setRoomLeds(opts.room ? opts.leds : null); } catch (e) { console.warn("viewer3d led:", e); }
+      try { setDecor(opts.room ? opts.decor : null, opts.room ? opts.decorSel : null); } catch (e) { console.warn("viewer3d decor:", e); }
       updateBoundsAndLights(boxes);
       setTargets(boxes);
       applyState();
-      window.dispatchEvent(new CustomEvent("gl3d-model"));
-    } catch (e) { console.warn("viewer3d:", e); }
+    } catch (e) { return e || new Error("?"); }
+    /* anunțul e în afara lui try: o greșeală din panourile aplicației nu e o greșeală de desen */
+    window.dispatchEvent(new CustomEvent("gl3d-model"));
+    return null;
   },
   /* stato di visualizzazione: { explode, open, mode:'real'|'hw', hw, holes, edges } */
   set(p) {
@@ -3410,7 +3499,8 @@ const GL3D = {
     const walk0 = R.walk, fov0 = R.camera.fov, near0 = R.camera.near, far0 = R.camera.far;
     try {
       const walk = walkNorm(o.cam);   /* o.cam: {eye,target,fov} în mm; fără el, orbita ca înainte */
-      this.render(cfg, Object.assign({}, o.scene, { explode: o.explode || 0 }));   /* o.scene: {boxes, room, leds, decor, look} = camera întreagă (D-296); fără el, corpul singur */
+      /* numai materiale, fără corp și fără scenă = fotografia a ceea ce e deja pe ecran (camera întreagă, clipuri) */
+      if (o.scene || (cfg && cfg.L != null)) this.render(cfg, Object.assign({}, o.scene, { explode: o.explode || 0 }));   /* o.scene: {boxes, room, leds, decor, look} = camera întreagă (D-296); fără el, corpul singur */
       Object.assign(R.st, { mode: o.mode || "real", hw: !!o.hw, holes: !!o.holes, open: !!o.open,
         sel: null, iso: false, dims: false, nums: !!o.nums, warm: !!o.warm, edges: o.edges !== false, explode: o.explode || 0 });
       if (o.led != null) R.st.ledOn = !!o.led;   /* clipuri și poze de prezentare: lumina aprinsă/stinsă și atmosfera caldă se cer explicit; documentele nu trec nimic = neschimbat */
