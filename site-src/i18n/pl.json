@@ -511,6 +511,8 @@
  "cut.sheet": "Płyta",
  "cut.skipped": "Nie mieszczą się w płycie:",
  "cut.empty": "Wpisz co najmniej jedną poprawną formatkę.",
+ "cut.many": "Za dużo formatek: najwyżej {n}.",
+ "cut.bad": "Nieodczytane wiersze (długość, szerokość, liczba):",
  "cut.cuts": "Cięcia są ponumerowane w kolejności wykonania.",
  "cut.print": "Drukuj",
  "cut.note": "Wymiary są wykończone. Okleina, etykiety, okucia i cała szafka pochodzą z projektu w Ebanist.",

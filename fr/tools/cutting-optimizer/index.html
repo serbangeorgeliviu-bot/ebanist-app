@@ -889,6 +889,7 @@ html.xh input,html.xh textarea{cursor:text}
 .prj-page .pj-list{padding-top:0}
 @media (max-width:600px){.prj-g3{grid-template-columns:1fr}.prj-g:not(.prj-g3){gap:22px 14px}.prj-g:not(.prj-g3) h3{font-size:1.15rem}}
 @media (prefers-reduced-motion:reduce){.prj-c img{transition:none}.prj-c:hover img{transform:none}}
+[hidden]{display:none!important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Optimiseur de débit","description":"Optimiseur de débit en ligne gratuit : saisissez le format du panneau et les pièces, obtenez le plan de coupe guillotine avec coupes numérotées, nombre de panneaux et rendement. Sans inscription.","inLanguage":"fr","url":"https://ebanist.com/fr/tools/cutting-optimizer/","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"isPartOf":{"@type":"WebSite","name":"Ebanist","url":"https://ebanist.com"}}</script>
 <script data-goatcounter="https://ebanist.goatcounter.com/count" data-goatcounter-settings='{"allow_local":false}' async src="/site/js/count.js"></script>
@@ -982,7 +983,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
     <p class="sub">Saisissez le format du panneau et vos pièces. Vous obtenez le plan, le nombre de panneaux et le rendement. Gratuit, sans inscription, rien ne quitte votre navigateur.</p>
   </header>
   <section class="wrap cut-tool" id="cutTool"
-    data-sheet="Panneau" data-skipped="Ne tiennent pas dans le panneau :" data-empty="Saisissez au moins une pièce valide." data-keep="Chute">
+    data-sheet="Panneau" data-skipped="Ne tiennent pas dans le panneau :" data-empty="Saisissez au moins une pièce valide." data-many="Trop de pièces : {n} au maximum." data-bad="Lignes non lues (longueur, largeur, quantité) :" data-keep="Chute">
     <form class="cut-form" id="cutForm" novalidate>
       <fieldset class="cut-dims">
         <legend>Panneau</legend>

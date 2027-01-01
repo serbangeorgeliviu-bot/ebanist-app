@@ -511,6 +511,8 @@
  "cut.sheet": "Tablero",
  "cut.skipped": "No caben en el tablero:",
  "cut.empty": "Introduce al menos una pieza válida.",
+ "cut.many": "Demasiadas piezas: {n} como máximo.",
+ "cut.bad": "Líneas no leídas (largo, ancho, cantidad):",
  "cut.cuts": "Los cortes están numerados en el orden de ejecución.",
  "cut.print": "Imprimir",
  "cut.note": "Las medidas son acabadas. Cantos, etiquetas, herrajes y todo el mueble vienen del proyecto en Ebanist.",

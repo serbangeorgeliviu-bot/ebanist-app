@@ -11,7 +11,8 @@
   function num(s) { return parseFloat(String(s).replace(",", ".")); }
 
   /* «L W n [g]» — separatori: spațiu, x, ×, ;, tab. Linii goale și comentarii (#) se ignoră. */
-  function parse(text) {
+  /* `bad` primește liniile care nu se pot citi: se spun, nu se sar pe tăcute (D-335) */
+  function parse(text, bad) {
     var out = [];
     String(text).split(/\r?\n/).forEach(function (line) {
       var l = line.replace(/#.*/, "").trim();
@@ -19,24 +20,27 @@
       var grain = /\bg\b\s*$/i.test(l);
       l = l.replace(/\bg\b\s*$/i, "");
       var m = l.split(/[\s;x×*]+/).filter(Boolean).map(num);
-      if (m.length < 2 || !(m[0] > 0) || !(m[1] > 0)) return;
-      var q = m.length > 2 && m[2] >= 1 ? Math.min(500, Math.round(m[2])) : 1;
+      if (m.length < 2 || !(m[0] > 0) || !(m[1] > 0) || (m.length > 2 && !(m[2] >= 1))) { if (bad) bad.push(l); return; }
+      var q = m.length > 2 ? Math.round(m[2]) : 1;
       out.push({ lung: m[0], larg: m[1], pz: q, grain: grain });
     });
     return out;
   }
 
+  var LG = document.documentElement.lang || "en", MAX = 2000;
+  function nf(v, d) { return v.toLocaleString(LG, { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function mm(v) { return v.toLocaleString(LG, { maximumFractionDigits: 1, useGrouping: false }); }
   function svg(pan, PL, PW, kerf) {
     var rects = pan.rects.map(function (r) {
       var cx = r.x + r.w / 2, cy = r.y + r.h / 2, fs = Math.min(90, r.h * 0.45, r.w / 6.5);
-      var label = Math.round(r.ref.lung) + "×" + Math.round(r.ref.larg);
+      var label = mm(r.ref.lung) + "×" + mm(r.ref.larg);
       return '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="#fff" stroke="#0E3B2A" stroke-width="6"/>' +
         (fs > 26 ? '<text x="' + cx + '" y="' + cy + '" font-size="' + fs + '" fill="#14181d" text-anchor="middle" dominant-baseline="middle" font-family="Barlow Condensed,Arial" font-weight="700">' + label + "</text>" : "");
     }).join("");
     var keep = (pan.free || []).filter(function (f) { return Math.min(f.w, f.h) >= 100; }).map(function (f) {
       var fs = Math.min(80, f.h * 0.3, f.w / 9);
       return '<rect x="' + f.x + '" y="' + f.y + '" width="' + f.w + '" height="' + f.h + '" fill="rgba(47,143,78,.2)" stroke="#2f8f4e" stroke-width="7" stroke-dasharray="30 14"/>' +
-        (fs > 24 ? '<text x="' + (f.x + f.w / 2) + '" y="' + (f.y + f.h / 2) + '" font-size="' + fs + '" fill="#1f6b38" text-anchor="middle" dominant-baseline="middle" font-family="Barlow Condensed,Arial" font-weight="700">' + esc(D.keep) + " " + Math.max(f.w, f.h) + "×" + Math.min(f.w, f.h) + "</text>" : "");
+        (fs > 24 ? '<text x="' + (f.x + f.w / 2) + '" y="' + (f.y + f.h / 2) + '" font-size="' + fs + '" fill="#1f6b38" text-anchor="middle" dominant-baseline="middle" font-family="Barlow Condensed,Arial" font-weight="700">' + esc(D.keep) + " " + mm(Math.max(f.w, f.h)) + "×" + mm(Math.min(f.w, f.h)) + "</text>" : "");
     }).join("");
     var k2 = (kerf || 0) / 2;
     var cuts = (pan.cuts || []).map(function (c, i) {
@@ -50,27 +54,30 @@
 
   function calc() {
     var PL = num($("cutPL").value), PW = num($("cutPW").value), kerf = num($("cutKerf").value) || 0;
-    var pieces = parse($("cutParts").value);
+    var pieces = [], bad = [];
+    pieces = parse($("cutParts").value, bad);
     var msg = $("cutMsg"), panels = $("cutPanels"), kp = $("cutKpis");
     panels.innerHTML = ""; msg.textContent = ""; kp.hidden = true; $("cutNote").hidden = true; $("cutPrint").hidden = true;
     if (!(PL > 0) || !(PW > 0) || !pieces.length) { msg.textContent = D.empty; return; }
+    if (pieces.reduce(function (s, p) { return s + p.pz; }, 0) > MAX) { msg.textContent = D.many.replace("{n}", MAX); return; }
     var big = Math.max(PL, PW), small = Math.min(PL, PW);
     var r = window.EBNest.nest(pieces, big, small, Math.max(0, kerf), []);
     var n = r.panels.length, used = 0, total = 0;
     r.panels.forEach(function (p) { used += p.used; total += p.L * p.W; });
     var pcs = pieces.reduce(function (s, p) { return s + p.pz; }, 0) - r.skipped.length;
     $("kSheets").textContent = n;
-    $("kYield").textContent = total ? (used / total * 100).toFixed(1) + "%" : "—";
+    $("kYield").textContent = total ? nf(used / total * 100, 1) + "%" : "—";
     $("kPcs").textContent = pcs;
-    $("kArea").textContent = (used / 1e6).toFixed(2) + " m²";
+    $("kArea").textContent = nf(used / 1e6, 2) + " m²";
     kp.hidden = !n;
     panels.innerHTML = r.panels.map(function (p, i) {
-      return '<figure class="cut-panel"><figcaption><b>' + esc(D.sheet) + " " + (i + 1) + "/" + n + "</b> · " + p.L + "×" + p.W + " mm · " + p.eff.toFixed(1) + "%</figcaption>" + svg(p, p.L, p.W, kerf) + "</figure>";
+      return '<figure class="cut-panel"><figcaption><b>' + esc(D.sheet) + " " + (i + 1) + "/" + n + "</b> · " + p.L + "×" + p.W + " mm · " + nf(p.eff, 1) + "%</figcaption>" + svg(p, p.L, p.W, kerf) + "</figure>";
     }).join("");
     if (r.skipped.length) {
-      var seen = {}; r.skipped.forEach(function (s) { seen[Math.round(s.w) + "×" + Math.round(s.h)] = 1; });
+      var seen = {}; r.skipped.forEach(function (s) { seen[mm(s.w) + "×" + mm(s.h)] = 1; });
       msg.textContent = D.skipped + " " + Object.keys(seen).join(", ");
     }
+    if (bad.length) msg.textContent += (msg.textContent ? " · " : "") + D.bad + " " + bad.slice(0, 3).map(function (x) { return "«" + x.slice(0, 30) + "»"; }).join(", ") + (bad.length > 3 ? " +" + (bad.length - 3) : "");
     $("cutNote").hidden = !n; $("cutPrint").hidden = !n;
   }
 

@@ -9538,6 +9538,36 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await c.close();
   }
 
+  /* D-335: munca salvată numai în IndexedDB (localStorage plin) revine la repornire; limba aleasă bate limba din link; șabloanele STL nu îngheață */
+  {
+    head("Salvare cu memoria plină, limba aleasă, șabloane STL (D-335)");
+    const c = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: "block" }), p = await c.newPage(), errs = [];
+    p.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+    const up = () => p.waitForFunction(() => window.MAT_LOADED === true && state.seenIntro, null, { timeout: 20000 });
+    await p.goto(URL + "?lang=ro&x=1"); await up();
+    const a = await p.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)); closeSheets(); try { sxSet("full"); } catch (e) {} await demoLoad("living"); setView("build"); await w(200);
+      $("bL").value = "1234"; $("bL").dispatchEvent(new Event("input", { bubbles: true })); $("bL").dispatchEvent(new Event("change", { bubbles: true }));
+      const ro = $("bDrawSys").options[0].text; $("btnLang").click(); [...document.querySelectorAll("#langList button")].find(b => b.textContent === LANG_NAMES.de).click(); await w(300);
+      return { url: location.search, ro, de: $("bDrawSys").options[0].text, L: $("bL").value, name: $("bName").value === buildCfg.name }; });
+    ok("D-335: limba din link iese din adresă; listele din Constructor se traduc, cota scrisă rămâne", a.url === "?x=1" && /Sertar/.test(a.ro) && /Holz/.test(a.de) && a.L === "1234" && a.name, JSON.stringify(a));
+    await p.reload(); await up();
+    ok("D-335: limba aleasă rămâne după reîncărcare", await p.evaluate(() => state.lang === "de" && document.documentElement.lang === "de"));
+    await p.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)); await HYDRATED; proj().client = "vechi"; persist(); await w(900);
+      const real = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === "tagliapro") throw new DOMException("full", "QuotaExceededError"); return real.call(this, k, v); };
+      proj().client = "nou"; persist(); await w(900); });
+    await p.reload(); await up();
+    const cl = await p.evaluate(async () => { await HYDRATED; return proj().client + "/" + JSON.parse(localStorage.getItem("tagliapro")).projects.find(q => q.id === state.activeId).client; });
+    ok("D-335: cu localStorage plin, ultima modificare revine după repornire", cl === "nou/nou", cl);
+    const j = await p.evaluate(() => { jigOpen(); const e = document.querySelector('#jigFields [data-jf="n"]'), q = document.querySelector('#jigFields [data-jf="pitch"]'), t0 = performance.now(), F = (x, v) => { x.value = v; x.dispatchEvent(new Event("input", { bubbles: true })); x.dispatchEvent(new Event("change", { bubbles: true })); };
+      F(e, "99999999"); F(q, ""); const r = [e.value, q.value, $("jigErr").textContent, $("jigDl").disabled, performance.now() - t0 < 4000].join(); closeSheets(); return r; });
+    ok("D-335: o cotă uriașă la șablonul STL se aduce la limită, aplicația nu îngheață", j === "20,32,,false,true", j);
+    const im = await p.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), o = []; closeSheets(); setView("build"); buildLoad({...JSON.parse(JSON.stringify(Object.values(PRESETS).find(c => c.type === "scrivania") || Object.values(PRESETS)[0])), name: "X", type: "scrivania", deskPed: "both", deskPedW: 400, L: 1200 }, ""); await w(60);
+      let bad = false; try { buildModule(cfgFromForm()); } catch (e) { bad = true; }
+      for (const id of ["btnRoom", "btnDraw", "btnElab"]) { $("toast").textContent = ""; $(id).click(); await w(30); o.push(id + ":" + ($("toast").textContent.length > 10) + ":" + ($("roomView").style.display === "flex")); } return bad + " " + o.join(); });
+    ok("D-335: pe cote imposibile, «În camera ta», desenul și elaboratul spun de ce nu se poate", im === "true btnRoom:true:false,btnDraw:true:false,btnElab:true:false", im);
+    ok("D-335: fără erori în pagină", !errs.length, errs.join("|")); await c.close();
+  }
+
   const bad = results.filter(r => !r.cond).length;
   console.log(`\n\x1b[1m${results.length - bad}/${results.length} test superati\x1b[0m\n`);
   await browser.close();

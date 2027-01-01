@@ -889,6 +889,7 @@ html.xh input,html.xh textarea{cursor:text}
 .prj-page .pj-list{padding-top:0}
 @media (max-width:600px){.prj-g3{grid-template-columns:1fr}.prj-g:not(.prj-g3){gap:22px 14px}.prj-g:not(.prj-g3) h3{font-size:1.15rem}}
 @media (prefers-reduced-motion:reduce){.prj-c img{transition:none}.prj-c:hover img{transform:none}}
+[hidden]{display:none!important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Zuschnittoptimierer","description":"Kostenloser Online-Zuschnittoptimierer: Plattenformat und Teile eingeben, Schnittplan mit nummerierten Schnitten, Plattenzahl und Ausbeute erhalten. Ohne Anmeldung.","inLanguage":"de","url":"https://ebanist.com/de/tools/cutting-optimizer/","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"isPartOf":{"@type":"WebSite","name":"Ebanist","url":"https://ebanist.com"}}</script>
 <script data-goatcounter="https://ebanist.goatcounter.com/count" data-goatcounter-settings='{"allow_local":false}' async src="/site/js/count.js"></script>
@@ -982,7 +983,7 @@ m995 -166 c31 -19 57 -38 57 -42 0 -4 -92 -8 -205 -8 -118 0 -205 4 -205 9 0
     <p class="sub">Plattenformat und Teile eingeben. Sie erhalten Schnittplan, Plattenzahl und Ausbeute. Kostenlos, ohne Anmeldung, nichts verlässt Ihren Browser.</p>
   </header>
   <section class="wrap cut-tool" id="cutTool"
-    data-sheet="Platte" data-skipped="Passen nicht auf die Platte:" data-empty="Mindestens ein gültiges Teil eingeben." data-keep="Rest">
+    data-sheet="Platte" data-skipped="Passen nicht auf die Platte:" data-empty="Mindestens ein gültiges Teil eingeben." data-many="Zu viele Teile: höchstens {n}." data-bad="Nicht gelesene Zeilen (Länge, Breite, Anzahl):" data-keep="Rest">
     <form class="cut-form" id="cutForm" novalidate>
       <fieldset class="cut-dims">
         <legend>Platte</legend>

@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.235.0", date: "2027-01-01", t: {
+      en: { title: "Your saved work and your language stay", items: ["Your latest changes are kept after a restart even when the browser’s storage is full.", "The language you choose in the app stays, even if you came from the website in another one. The lists in Design are translated too."] },
+      ro: { title: "Munca salvată și limba aleasă rămân", items: ["Ultimele modificări rămân după repornire și când memoria browserului e plină.", "Limba aleasă în aplicație rămâne, chiar dacă ai intrat de pe site în alta. Se traduc și listele din Constructor."] },
+      it: { title: "Il lavoro salvato e la lingua scelta restano", items: ["Le ultime modifiche restano dopo il riavvio anche quando la memoria del browser è piena.", "La lingua scelta nell’app resta, anche se sei entrato dal sito in un’altra. Si traducono anche le liste del configuratore."] },
+      fr: { title: "Votre travail enregistré et votre langue restent", items: ["Vos dernières modifications sont conservées après un redémarrage, même si la mémoire du navigateur est pleine.", "La langue choisie dans l’application reste, même si vous êtes venu du site dans une autre. Les listes du configurateur sont traduites aussi."] },
+      de: { title: "Ihre Arbeit und Ihre Sprache bleiben erhalten", items: ["Die letzten Änderungen bleiben nach einem Neustart erhalten, auch wenn der Browserspeicher voll ist.", "Die in der App gewählte Sprache bleibt, auch wenn Sie von der Website in einer anderen gekommen sind. Auch die Listen im Konfigurator werden übersetzt."] },
+      pl: { title: "Zapisana praca i wybrany język zostają", items: ["Ostatnie zmiany zostają po ponownym uruchomieniu, nawet gdy pamięć przeglądarki jest pełna.", "Język wybrany w aplikacji zostaje, nawet jeśli wszedłeś ze strony w innym. Tłumaczone są też listy w konfiguratorze."] },
+      es: { title: "Tu trabajo guardado y tu idioma se mantienen", items: ["Los últimos cambios se conservan al reiniciar, aunque la memoria del navegador esté llena.", "El idioma elegido en la aplicación se mantiene, aunque hayas llegado desde la web en otro. También se traducen las listas del configurador."] }
+    } },
     { v: "5.234.1", date: "2027-01-01", t: {
       en: { title: "Blum runners and drawers in your language", items: ["In the Catalogue, the list of Blum runners and metal drawers now shows its titles in the app’s language, and you can search them in it. Before, they were in English for everyone, and a few in Romanian."] },
       ro: { title: "Glisierele și sertarele Blum, în limba ta", items: ["În Catalog, lista de glisiere și sertare metalice Blum își arată titlurile în limba aplicației și se caută în ea. Înainte erau în engleză pentru toți, iar câteva în română."] },

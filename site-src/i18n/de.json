@@ -511,6 +511,8 @@
  "cut.sheet": "Platte",
  "cut.skipped": "Passen nicht auf die Platte:",
  "cut.empty": "Mindestens ein gültiges Teil eingeben.",
+ "cut.many": "Zu viele Teile: höchstens {n}.",
+ "cut.bad": "Nicht gelesene Zeilen (Länge, Breite, Anzahl):",
  "cut.cuts": "Die Schnitte sind in der Ausführungsreihenfolge nummeriert.",
  "cut.print": "Drucken",
  "cut.note": "Maße sind Fertigmaße. Kanten, Etiketten, Beschläge und der ganze Schrank kommen aus dem Entwurf in Ebanist.",

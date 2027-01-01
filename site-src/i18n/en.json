@@ -511,6 +511,8 @@
  "cut.sheet": "Sheet",
  "cut.skipped": "Does not fit the sheet:",
  "cut.empty": "Enter at least one valid part.",
+ "cut.many": "Too many parts: {n} at most.",
+ "cut.bad": "Lines not read (length, width, quantity):",
  "cut.cuts": "Cuts are numbered in the order of execution.",
  "cut.print": "Print",
  "cut.note": "Sizes are finished sizes. Edge banding, labels, hardware and the whole cabinet come from the design in Ebanist.",

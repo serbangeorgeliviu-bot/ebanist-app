@@ -3,6 +3,18 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.235.0 — 1 ianuarie 2027
+
+**Munca salvată nu se mai pierde la repornire, limba aleasă rămâne (D-335).**
+
+- **Cu memoria browserului plină, ultimele modificări se puteau pierde.** Aplicația le salva în a doua memorie, dar la următoarea pornire punea înapoi starea veche. Acum pornește cu cea nouă.
+- Limba aleasă în aplicație rămâne. Cine intrase de pe site revenea, la fiecare reîncărcare, la limba din link.
+- După schimbarea limbii se traduc și listele din Constructor: sertare, uși glisante, lamele, profilul anti-curbare. Cotele din formular rămân.
+- Pe cote care nu se pot construi, «În camera ta», desenul și elaboratul spun de ce. Înainte butonul nu făcea nimic, iar documentul gratuit se putea consuma degeaba.
+- La șabloanele STL, o cotă cu prea multe cifre îngheța aplicația. Acum valoarea se aduce între limite, în câmp.
+
+**Site, optimizatorul de debitare.** Peste 500 de bucăți pe un rând erau tăiate la 500 fără să se spună; acum merg până la 2000, iar peste se spune. Rândurile care nu se pot citi sunt arătate. După o listă greșită nu mai rămân cifrele de dinainte. Cotele cu zecimale apar întregi, iar numerele sunt scrise ca în limba paginii.
+
 ## 5.234.2 — 1 ianuarie 2027
 
 **Catalog, în italiană:** secțiunea Blum se numește «Guide e cassetti Blum»; titlul avea un cuvânt românesc.

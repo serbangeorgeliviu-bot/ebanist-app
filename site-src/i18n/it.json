@@ -511,6 +511,8 @@
  "cut.sheet": "Pannello",
  "cut.skipped": "Non entrano nel pannello:",
  "cut.empty": "Inserisci almeno un pezzo valido.",
+ "cut.many": "Troppi pezzi: al massimo {n}.",
+ "cut.bad": "Righe non lette (lunghezza, larghezza, quantità):",
  "cut.cuts": "I tagli sono numerati nell'ordine di esecuzione.",
  "cut.print": "Stampa",
  "cut.note": "Le misure sono finite. Bordi, etichette, ferramenta e tutto il mobile vengono dal progetto in Ebanist.",
