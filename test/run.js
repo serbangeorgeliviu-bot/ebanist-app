@@ -40,7 +40,8 @@ function serve() {
                   "X-Content-Type-Options": "nosniff" };
       if (CSP) h["Content-Security-Policy"] = CSP;
       rq.writeHead(200, h);
-      fs.createReadStream(f).pipe(rq);
+      /* o cerere întreruptă (pagină închisă în timpul precache-ului) lăsa fișierul deschis până la sfârșitul suitei */
+      const st = fs.createReadStream(f); rq.on("close", () => st.destroy()); st.on("error", () => rq.destroy()); st.pipe(rq);
     });
     s.listen(0, "127.0.0.1", () => res(s));
   });
@@ -67,7 +68,12 @@ const head = s => console.log("\n\x1b[1m" + s + "\x1b[0m");
   const PRO_INIT = () => { try { if (!localStorage.getItem("ebanist_lic")) localStorage.setItem("ebanist_lic",
     JSON.stringify({ kind: "stripe", key: "comp_TESTTESTTESTTESTTESTTEST", status: "active", activated: true, checkedAt: Date.now() })); } catch (e) {} };
   const _newContext = browser.newContext.bind(browser);
-  browser.newContext = async (o = {}) => { const c = await _newContext(o); await c.addInitScript(PRO_INIT); return c; };
+  browser.newContext = async (o = {}) => { const c = await _newContext(o); await c.addInitScript(PRO_INIT);
+    /* o pagină care nu se încarcă spune ce aștepta: fără asta, în CI rămâne numai «Timeout 30000ms» */
+    c.on("page", q => { const pend = new Set(); q.on("request", r => pend.add(r)); q.on("requestfinished", r => pend.delete(r)); q.on("requestfailed", r => pend.delete(r));
+      const tm = setTimeout(() => console.log("  DIAGNOSTIC: pagină neîncărcată după 20 s; cereri în curs: " + ([...pend].map(r => r.url().slice(-80)).join(", ") || "niciuna") + "; memorie node " + Math.round(process.memoryUsage().rss / 1e6) + " MB"), 20000);
+      q.once("load", () => clearTimeout(tm)); q.once("close", () => clearTimeout(tm)); });
+    return c; };
   const pg = await (await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true })).newPage();
 
   const errs = [], cspViol = [];
@@ -7079,12 +7085,12 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       const p = state.projects.find(q => q.showcase === "calma" && q.folder.id === "living");
       const fold = [...document.querySelectorAll("#projectList .fold")].find(f => f.querySelector(".fold-t b").textContent === "Living room");
       fold.querySelector(".card").click(); await w(300);
-      o.active = state.activeId === p.id; o.view = currentView;
+      o.active = state.activeId === p.id; o.view = currentView; o.own = !!p.configs[buildCfg.name];   /* D-331: cardul deschide mobila în 3D, nu lista */
       const rows = cutRows(p); o.rows = rows.length > 40;
       setView("projects"); await w(200);
       return o;
     });
-    ok("Colecții: atingerea unui card din folder deschide proiectul camerei ca pe oricare altul (distinta se calculează)", OP.active && OP.view === "list" && OP.rows, JSON.stringify(OP));
+    ok("Colecții: atingerea unui card din folder deschide proiectul camerei ca pe oricare altul (distinta se calculează)", OP.active && OP.view === "build" && OP.own && OP.rows, JSON.stringify(OP));
 
     /* mutare în folder nou: steagul showcase rămâne, nu se numără în limită */
     const MV = await pg.evaluate(async () => {
@@ -9435,9 +9441,12 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-330: traversele de 60 și 61 mm ale ramei au fiecare piesa și eticheta ei", /^true,\d\d?,0,true$/.test(bo), bo);
     const sm = await p.evaluate(() => { const q = __P(__C("armadio")); generateInto(q, { ...__C("basecass"), name: "B" }); persist(); render(); setView("projects"); $("btnSiteMode").click(); document.querySelector('[data-sm="mount"]').click(); document.querySelector('[data-mount="A"]').click();
       document.querySelector('#siteMode [data-sm="home"]').click(); document.querySelector('[data-sm="receipt"]').click(); $("smName").value = "Ana"; $("smPad").scrollIntoView({ block: "center" }); const r = $("smPad").getBoundingClientRect(); return [r.left, r.top]; });
+    /* derularea de mai sus trebuie să ajungă pe ecran înainte de mouse: altfel apăsarea cade unde era pagina înainte și nu se desenează nimic */
+    await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 100)))));
+    { const q = await p.evaluate(() => { const r = $("smPad").getBoundingClientRect(); return [r.left, r.top]; }); sm[0] = q[0]; sm[1] = q[1]; }
     await p.mouse.move(sm[0] + 20, sm[1] + 20); await p.mouse.down(); await p.mouse.move(sm[0] + 90, sm[1] + 60, { steps: 4 }); await p.mouse.up();
     const pv = await p.evaluate(async () => { window.print = () => {}; const C = s => document.querySelector(s).click(); C('[data-check="1"]'); const ink = (() => { const g = $("smPad"), d = g.getContext("2d").getImageData(0, 0, g.width, g.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n > 50; })();
-      C('[data-sm="sign"]'); const sig = !!(proj().site || {}).receipt; C('#siteMode [data-sm="home"]'); C('[data-sm="mount"]'); C('[data-mount="B"]'); C('#siteMode [data-sm="home"]'); C('[data-sm="receipt"]'); C('[data-check="2"]');
+      C('[data-sm="sign"]'); const sig = !!(proj().site || {}).receipt; if (!sig) return "nesemnat, desen: " + ink + ", mesaj: " + $("toast").textContent; C('#siteMode [data-sm="home"]'); C('[data-sm="mount"]'); C('[data-mount="B"]'); C('#siteMode [data-sm="home"]'); C('[data-sm="receipt"]'); C('[data-check="2"]');
       LIC = { kind: "stripe", key: "comp_TESTTESTTESTTESTTESTTEST", status: "active", activated: true, checkedAt: Date.now() }; C('[data-sm="print"]'); const t = $("printArea").innerText; return [ink, sig, /\(1\/2\)\s*A(?!,)/.test(t), (t.match(/☑/g) || []).length].join(); });
     ok("D-330: o bifă nu șterge semnătura desenată; procesul-verbal arată ce a semnat clientul, nu ce s-a schimbat după", pv === "true,true,true,1", pv);
     ok("D-330: fără erori în pagină", !errs.length, errs.join("|")); await c.close();
