@@ -3,6 +3,10 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
+## 5.234.2 — 1 ianuarie 2027
+
+**Catalog, în italiană:** secțiunea Blum se numește «Guide e cassetti Blum»; titlul avea un cuvânt românesc.
+
 ## 5.234.1 — 1 ianuarie 2027
 
 **Glisierele și sertarele Blum din Catalog, în limba aplicației.** Titlurile listei apăreau în engleză în toate limbile, iar câteva în română. Traducerile existau deja în fișe; lista nu le folosea. Căutarea merge acum și în limba aplicației, iar numele din catalogul Blum se găsesc în continuare.

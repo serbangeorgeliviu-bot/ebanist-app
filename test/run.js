@@ -6478,7 +6478,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       const l0 = state.lang, tit = L => { state.lang = L; renderCatalog(); return [...document.querySelectorAll("#catSlidesWrap .slList span[style]")].map(e => e.textContent); };
       const find = q => { const i = document.querySelector("#catSlidesWrap .slFind"); i.value = q; i.dispatchEvent(new Event("input")); return rows(); };
       const ro = tit("ro"), it = tit("it"); o.titluri = ro.length === o.toate && !ro.concat(it).some(x => /drawer|cabinet|accessories|\bfor\b|variant \(/.test(x)) && !it.some(x => /accesorii|\bcu\b/.test(x)) && it.some(x => /MOVENTO accessori/.test(x));
-      o.cauta = [find("sottolavello"), find("sink cabinet")]; state.lang = l0; renderCatalog();
+      o.titluSectiune = I18N.it.slTitle === "Guide e cassetti Blum"; o.cauta = [find("sottolavello"), find("sink cabinet")]; state.lang = l0; renderCatalog();
       document.querySelector("#catSlidesWrap .slOpen").click();
       o.fisa = document.getElementById("hsSheet").classList.contains("on") && document.getElementById("hsBody").innerText.length > 200;
       closeSheets();
@@ -6489,7 +6489,7 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       renderCatalog(); const g = document.querySelector('#catHwWrap select[data-cat="guida"]'); o.guidaN = g.options.length;
       return o;
     });
-    ok("5.234.1: titlurile Blum din Catalog sunt în limba aplicației și se caută în ea", r.titluri && r.cauta[0] === 3 && r.cauta[1] === 3, JSON.stringify([r.titluri, r.cauta]));
+    ok("5.234.1: titlurile Blum din Catalog sunt în limba aplicației și se caută în ea", r.titluri && r.titluSectiune && r.cauta[0] === 3 && r.cauta[1] === 3, JSON.stringify([r.titluri, r.cauta]));
     ok("Glisiere Blum: lista din Catalog arată toate sistemele, filtrează după nume și cod, «niciun rezultat», butonul deschide fișa", r.toate === r.sisteme && r.toate >= 40 && r.filtrat && r.cod && r.nimic && r.fisa, JSON.stringify(r));
     ok("Glisiere Blum: TANDEM 19 mm taie sertarul din lemn cu 49 mm, MOVENTO cu 42; lista de glisiere are seriile noi", r.ded19 === 49 && r.ded42 === 42 && r.guidaN >= 12, JSON.stringify(r));
     ok("Glisiere Blum: nicio eroare JS", eErrs.length === 0, eErrs[0] || "nessuno");
