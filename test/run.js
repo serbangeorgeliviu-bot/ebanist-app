@@ -9506,9 +9506,9 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     ok("D-332: fără erori în pagină", !errs.length, errs.join("|")); await c.close();
   }
 
-  /* D-336: canaturi, sens de deschidere, conflicte și culori pentru ușile, ferestrele și obstacolele camerei */
+  /* D-337: canaturi, sens de deschidere, conflicte și culori pentru ușile, ferestrele și obstacolele camerei */
   {
-    head("Canaturi și culori în Releveu (D-336)");
+    head("Canaturi și culori în Releveu (D-337)");
     const c = await browser.newContext({ viewport: { width: 390, height: 820 }, serviceWorkers: "block" }), p = await c.newPage(), errs = []; p.on("pageerror", e => errs.push(String(e)));
     await p.goto(URL, { waitUntil: "load" }); await p.waitForFunction(() => window.EBRoom3D && window.MAT_LOADED === true);
     const d = await p.evaluate(async () => {
@@ -9536,12 +9536,12 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
       return o;
     }).catch(e => ({ err: String(e) }));
     if (process.env.SHOT336) { await p.screenshot({ path: process.env.SHOT336 + "-3d.png" }); await p.evaluate(() => { closeSheets(); let e = document.querySelector("[data-orow=\"dr\"]"); for (let q = e; q; q = q.parentElement) { if (q.tagName === "DETAILS") q.open = true; } e.scrollIntoView(); }); await p.waitForTimeout(400); await p.screenshot({ path: process.env.SHOT336 + "-form.png" }); await p.evaluate(() => $("svPlanCard").scrollIntoView()); await p.waitForTimeout(300); await p.screenshot({ path: process.env.SHOT336 + "-plan.png" }); console.log(JSON.stringify(d)); }
-    ok("D-336: la 1300 mm se propun 2 canaturi, nimic nu se scrie până la alegere; planul desenează fiecare canat", !d.err && /1300 mm propun: 2 canaturi/.test(d.ask) && d.untouched && d.hid && d.shown && String(d.used) === "in,2" && d.l1 > d.l0, JSON.stringify(d));
-    ok("D-336: canaturi inegale cu zecimale; ce nu încape se spune; fereastra ia și ea 2", !d.err && d.lw && d.val === 899.5 && /400[.,]5 mm/.test(d.rest) && /⚠/.test(d.bad) && String(d.win) === "in,2", JSON.stringify(d));
-    ok("D-336: culoarea pe plan și în listă; priza nu are canaturi; formularul încape pe telefon, cu etichete", !d.err && String(d.col) === "orange,true,true,true" && d.fits, JSON.stringify(d));
-    ok("D-336: canatul deschis care lovește mobila e spus și arătat pe plan; fereastra fără deschidere e neverificată; distinta neatinsă", !d.err && d.hit.some(x => x === "Ușă (perete 2)>Dulap 336") && /canatul deschis se lovește de Dulap 336/.test(d.list) && d.btn && d.sel === "dr" && /Neverificate.*Fereastră \(perete 1\)/.test(d.un) && d.same, JSON.stringify(d));
-    ok("D-336: în camera goală ușile se deschid, obstacolele se evidențiază", !d.err && d.chips.includes("Evidențiază") && d.mark[0] === 1 && d.mark[1] === "true" && d.mark[2] > 10 && d.op === 1 && d.leaf[0].length === 2 && d.leaf[1].length === 2 && String(d.leaf[0]) !== String(d.leaf[1]), JSON.stringify(d));
-    ok("D-336: fără erori în pagină", !errs.length, errs.join("|"));
+    ok("D-337: la 1300 mm se propun 2 canaturi, nimic nu se scrie până la alegere; planul desenează fiecare canat", !d.err && /1300 mm propun: 2 canaturi/.test(d.ask) && d.untouched && d.hid && d.shown && String(d.used) === "in,2" && d.l1 > d.l0, JSON.stringify(d));
+    ok("D-337: canaturi inegale cu zecimale; ce nu încape se spune; fereastra ia și ea 2", !d.err && d.lw && d.val === 899.5 && /400[.,]5 mm/.test(d.rest) && /⚠/.test(d.bad) && String(d.win) === "in,2", JSON.stringify(d));
+    ok("D-337: culoarea pe plan și în listă; priza nu are canaturi; formularul încape pe telefon, cu etichete", !d.err && String(d.col) === "orange,true,true,true" && d.fits, JSON.stringify(d));
+    ok("D-337: canatul deschis care lovește mobila e spus și arătat pe plan; fereastra fără deschidere e neverificată; distinta neatinsă", !d.err && d.hit.some(x => x === "Ușă (perete 2)>Dulap 336") && /canatul deschis se lovește de Dulap 336/.test(d.list) && d.btn && d.sel === "dr" && /Neverificate.*Fereastră \(perete 1\)/.test(d.un) && d.same, JSON.stringify(d));
+    ok("D-337: în camera goală ușile se deschid, obstacolele se evidențiază", !d.err && d.chips.includes("Evidențiază") && d.mark[0] === 1 && d.mark[1] === "true" && d.mark[2] > 10 && d.op === 1 && d.leaf[0].length === 2 && d.leaf[1].length === 2 && String(d.leaf[0]) !== String(d.leaf[1]), JSON.stringify(d));
+    ok("D-337: fără erori în pagină", !errs.length, errs.join("|"));
     await c.close();
   }
 

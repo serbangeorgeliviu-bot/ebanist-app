@@ -5946,7 +5946,7 @@ if(typeof PHOTOAI_I18N!=="undefined") for(const L of Object.keys(PHOTOAI_I18N)) 
 if(typeof SLOPE_I18N!=="undefined") for(const L of Object.keys(SLOPE_I18N)) Object.assign(I18N[L],SLOPE_I18N[L]);   // D-224: calculator de pante
 if(typeof TRANSPORT_I18N!=="undefined") for(const L of Object.keys(TRANSPORT_I18N)) Object.assign(I18N[L],TRANSPORT_I18N[L]);   // D-237: transport și acces
 if(typeof SAW_I18N!=="undefined") for(const L of Object.keys(SAW_I18N)) Object.assign(I18N[L],SAW_I18N[L]);   // D-232: «La circular»
-for(const L of Object.keys(EBBodies.I18N)) Object.assign(I18N[L],EBBodies.I18N[L],EBClear.I18N[L],EBMatSwap.I18N[L],EBHours.I18N[L],EBCutDays.I18N[L],EBRoom3D.I18N[L]);   // D-300, D-302, D-303, D-304, D-319, D-336
+for(const L of Object.keys(EBBodies.I18N)) Object.assign(I18N[L],EBBodies.I18N[L],EBClear.I18N[L],EBMatSwap.I18N[L],EBHours.I18N[L],EBCutDays.I18N[L],EBRoom3D.I18N[L]);   // D-300, D-302, D-303, D-304, D-319, D-337
 if(typeof DEFECTS_I18N!=="undefined") for(const L of Object.keys(DEFECTS_I18N)) Object.assign(I18N[L],DEFECTS_I18N[L]);
 if(typeof GRAIN_I18N!=="undefined") for(const L of Object.keys(GRAIN_I18N)) Object.assign(I18N[L],GRAIN_I18N[L]);
 if(typeof PARTREV_I18N!=="undefined") for(const L of Object.keys(PARTREV_I18N)) Object.assign(I18N[L],PARTREV_I18N[L]);
@@ -13540,7 +13540,7 @@ function render3D(svgEl,cfg,view,opts){
        si colorava tutto col predefinito di progetto, e la stanza usciva bianca
        qualunque materiale avesse scelto. Colore pieno: le venature (#wgB…)
        esistono solo per il materiale unico. */
-    const bm=b.matId&&b.matId.indexOf("__ob_")===0?{c:EBRoom3D.COLORS[b.matId.slice(5)]}:b.mat?matById(b.mat):null;   /* D-336: culoarea obstacolului și fără WebGL */
+    const bm=b.matId&&b.matId.indexOf("__ob_")===0?{c:EBRoom3D.COLORS[b.matId.slice(5)]}:b.mat?matById(b.mat):null;   /* D-337: culoarea obstacolului și fără WebGL */
     const bc=bm?(bm.c||bc0):bc0, fc=bm?(bm.c||fc0):fc0;
     const woodB=bm?false:woodB0, woodF=bm?false:woodF0;
     /* prisma a base poligonale: cilindri, ovali e angoli raccordati passano di
@@ -22152,7 +22152,7 @@ function roomLayout(){
 
 /* ---- D-302: «Se deschide tot?» ---- */
 const CLEAR_NOFRONT=["blat","cadru","tavolo","letto","scrivania","lambriu","boiserie","contur","tondo","angolare"];   /* nu se stă drept în fața lor sau n-au o singură față; rămân obstacole */
-/* D-336: canaturile ușilor și ferestrelor camerei, în coordonatele ei; numele spune și peretele, pot fi mai multe uși */
+/* D-337: canaturile ușilor și ferestrelor camerei, în coordonatele ei; numele spune și peretele, pot fi mai multe uși */
 function obstNameW(o){ const i=svWallIndex(o.wall); return obstName(o)+(i>=0?" ("+ts("svWall").toLowerCase()+" "+(i+1)+")":""); }
 function roomSwings(RL){ const sv=survey(), none={leaves:[],solids:[],ask:[]}; if(!RL||!sv) return none;
   const r=EBRoom3D.swings(RL.frames.map((f,i)=>({id:f.id,L:+sv.walls[i].len>0?f.L:0})),roomWallH(sv),sv.obstacles,(i,s,z)=>toRoom(RL.frames[i],0,s,z));
@@ -22161,7 +22161,7 @@ function clearLeafTxt(h,dn){ return t("clLeaf").replace("{a}",()=>h.a).replace("
 const decorNm=d=>state.lang==="de"?t("dcT_"+d):t("dcT_"+d).toLowerCase();
 function clearCheck(RL){
   RL=RL||roomLayout(); if(!RL) return null;
-  const SW=roomSwings(RL); if(!RL.mods.length&&!SW.leaves.length) return null;   /* D-336: ușa camerei se verifică și fără mobilă (decor, calorifer, altă ușă) */
+  const SW=roomSwings(RL); if(!RL.mods.length&&!SW.leaves.length) return null;   /* D-337: ușa camerei se verifică și fără mobilă (decor, calorifer, altă ușă) */
   const p=proj();
   const mods=RL.mods.filter(m=>!bfIsFrame(p,m.name)).map(m=>{ const a=toRoom(m.fr,m.from,0,0,m.off,m.rot,m.piv), b=toRoom(m.fr,m.from,0,100,m.off,m.rot,m.piv);
     return {name:m.name,yLo:m.yLo,yHi:m.yHi,foot:m.foot,n:{x:(b.x-a.x)/100,y:(b.y-a.y)/100},wall:m.fr.i,off:m.off,aisle:m.d>=150&&!CLEAR_NOFRONT.includes(m.cfg.type),swings:m.swings}; });
@@ -22193,7 +22193,7 @@ $("clMinIn").addEventListener("change",e=>{ state.settings.passMin=EBClear.passM
 $("clOpen3d").addEventListener("click",()=>{ roomOpen=1; $("btnRoomOpen").classList.add("on"); renderPlan(); $("btnRoom3D").click(); });
 
 /* camera intreaga in 3D: aceleasi cutii, mutate din coordonatele modulului in cele ale camerei */
-let roomOpen=0, roomOpenOnly=null, roomOpenK=0.55, roomHits=[], roomMark=0;   /* roomMark: «Evidențiază» (D-336), numai pe ecran */   /* D-290: prezentare — numai anumite sertare («corp|grup»), cu altă cursă; null = tot, ca înainte; D-291: când e dat, ușile stau închise */   // roomHits: [{door, hit}] — uși/sertare deschise care lovesc alt corp (D-175)
+let roomOpen=0, roomOpenOnly=null, roomOpenK=0.55, roomHits=[], roomMark=0;   /* roomMark: «Evidențiază» (D-337), numai pe ecran */   /* D-290: prezentare — numai anumite sertare («corp|grup»), cu altă cursă; null = tot, ca înainte; D-291: când e dat, ușile stau închise */   // roomHits: [{door, hit}] — uși/sertare deschise care lovesc alt corp (D-175)
 /* ce se vede în „Camera în 3D”: tot (null), un singur corp (numele lui) sau numai filler-ele ("__filler"); pereții rămân mereu */
 let roomSel=null;
 function roomFilter(bx){
@@ -22205,7 +22205,7 @@ function renderRoomChips(){
   const RL=roomLayout(); const names=RL?RL.mods.map(m=>m.name):[];
   /* deschide toate ușile și sertarele direct din vizorul 3D al camerei (D-183), nu numai din butonul de la releveu */
   const gl=gl3dOn()&&names.length, rOn=gl&&window.GL3D.state.render;
-  /* D-336: ușile camerei se deschid și obstacolele se evidențiază și în camera goală */
+  /* D-337: ușile camerei se deschid și obstacolele se evidențiază și în camera goală */
   const obs=RL&&(survey().obstacles||[])||[], lvs=obs.some(o=>EBRoom3D.hasLeaf(o.type)&&o.op&&o.op!=="fix");
   const openChip=(names.length||lvs?`<button class="chip sm${roomOpen?" on":""}" data-ro="1">${esc(ts("room3dOpenAll"))}</button>`:"")
     +(obs.some(o=>EBRoom3D.canColor(o.type))?`<button class="chip sm${roomMark?" on":""}" data-rmark="1" aria-pressed="${roomMark?"true":"false"}">${esc(t("obMark"))}</button>`:"")
@@ -23220,7 +23220,7 @@ function renderSurveyWalls(){
   });
 }
 
-/* D-336: canaturi și deschidere (uși, ferestre), culoare. Aplicația propune după lățime; nimic nu se scrie până nu alege omul. */
+/* D-337: canaturi și deschidere (uși, ferestre), culoare. Aplicația propune după lățime; nimic nu se scrie până nu alege omul. */
 function obLeafHtml(o){
   const id=esc(o.id), E=EBRoom3D, sel=(k,lb,cur,opts)=>`<div class="f"><label for="o_${k}_${id}">${esc(t(lb))}</label><select id="o_${k}_${id}" data-k="${k}" data-id="${id}">${opts.map(q=>`<option value="${q[0]}"${String(cur||"")===q[0]?" selected":""}>${esc(t(q[1]))}</option>`).join("")}</select></div>`;
   let h="";

@@ -13,7 +13,7 @@
   const num = v => (v == null || v === "" || !isFinite(+v) ? null : +v);
   const hasDepth = t => t in DEPTH;
 
-  /* D-336: canaturile unei uși sau ferestre de cameră — câmpuri opționale pe obstacol; fără ele se desenează ca înainte, iar conflictele nu se verifică.
+  /* D-337: canaturile unei uși sau ferestre de cameră — câmpuri opționale pe obstacol; fără ele se desenează ca înainte, iar conflictele nu se verifică.
    *   lv 1|2 canaturi; lw lățimea canatului stâng (gol = egale); op "in" (spre cameră) | "out" | "slide" | "fix"; hg "l"|"r" balamaua unui singur canat
    * Stânga = începutul peretelui, văzut din cameră. */
   const OPS = ["in", "out", "slide", "fix"], LEAF_MIN = 150, LEAF_T = 40, TWO_FROM = { porta: 1050, finestra: 1000 };   /* de la ce lățime se propun 2 canaturi: prag de practică, omul confirmă */
@@ -123,7 +123,7 @@
     return { boxes, todo, guess, drawn };
   }
 
-  /* D-336, pentru «Se deschide tot?»: canaturile care se rotesc în cameră (sfertul de cerc al fiecăruia), ce iese din perete, ușile și ferestrele fără deschidere aleasă */
+  /* D-337, pentru «Se deschide tot?»: canaturile care se rotesc în cameră (sfertul de cerc al fiecăruia), ce iese din perete, ușile și ferestrele fără deschidere aleasă */
   function swings(walls, H, obstacles, place) {
     const leaves = [], solids = [], ask = [];
     walls.forEach((w, i) => {

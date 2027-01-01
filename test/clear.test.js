@@ -64,9 +64,9 @@ test("tipurile de decor există, pragul stă în limite, textele sunt complete �
   assert.ok(rd("sw.js").includes('"./ebanist-clear.js"') && rd("index.html").includes('src="./ebanist-clear.js"'));
 });
 
-/* D-336: canatul ușii camerei */
+/* D-337: canatul ușii camerei */
 const leaf = (o = {}) => Object.assign({ id: "d", name: "Porta", wall: 2, yLo: 0, yHi: 2100, poly: [0, 15, 30, 45, 60, 75, 90].reduce((P, a) => { const r = a * Math.PI / 180; P.push({ x: 1000 + 900 * Math.cos(r), y: 3000 - 900 * Math.sin(r) }); return P; }, [{ x: 1000, y: 3000 }]) }, o);
-test("D-336: canatul deschis lovește corp, scaun, stâlp, alt perete; două lucruri care se întâlnesc numai deschise merg la «nu în același timp»", () => {
+test("D-337: canatul deschis lovește corp, scaun, stâlp, alt perete; două lucruri care se întâlnesc numai deschise merg la «nu în același timp»", () => {
   const f = room(3000).map((q, i) => Object.assign(q, { n: { x: 0, y: i ? -1 : 1 } })), g = o => go(Object.assign({ frames: f, leaves: [leaf()] }, o));
   assert.deepEqual(g({}).hits, []);
   assert.deepEqual(g({ mods: [M("B", 1100, 600, 2200)] }).hits, [{ t: "leaf", o: "d", a: "Porta", b: "B" }]);

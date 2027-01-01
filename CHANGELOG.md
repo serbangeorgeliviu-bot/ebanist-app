@@ -5,7 +5,7 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 ## 5.236.0 — 1 ianuarie 2027
 
-**Ușile și ferestrele camerei au canaturi, sens de deschidere și culoare (D-336).**
+**Ușile și ferestrele camerei au canaturi, sens de deschidere și culoare (D-337).**
 
 - În Releveu, la o ușă sau o fereastră alegi unul sau două canaturi, cu lățimi diferite dacă e cazul, balamaua și deschiderea: spre cameră, spre afară, glisantă, fixă. Aplicația propune după lățime; nimic nu se schimbă până nu alegi. Planul desenează fiecare canat cu arcul lui.
 - În «Camera în 3D», ușile și ferestrele se deschid și se închid cu «Deschide ușile și sertarele», și fără mobilă.
