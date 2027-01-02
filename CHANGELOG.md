@@ -20,6 +20,10 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
 **Site:** opt pagini alunecau lateral pe telefoane de 320 px; acum încap. `/favicon.ico` răspunde.
 
+## 5.237.1 — 1 ianuarie 2027
+
+**Ecranul deschis rămâne deschis pe telefoane lente (D-339).** Dacă închideai o foaie și deschideai imediat alt ecran sau altă foaie, pe un telefon foarte lent te puteai trezi înapoi în Proiecte. Datele nu se pierdeau. Butonul «Înapoi» merge ca înainte.
+
 ## 5.237.0 — 1 ianuarie 2027
 
 **Lupă în plan și în 3D (D-338).** Butonul «Lupă» e în Releveu, în «Camera în 3D» și în bara vederii 3D. O ferestruică rotundă urmează mouse-ul și arată de trei ori mai mare ce e sub el; 3D-ul e desenat din nou mai aproape, deci rămâne clar. Pe telefon ții apăsat, apoi muți degetul. Vederea, selecția și proiectul nu se schimbă.
