@@ -177,7 +177,7 @@ function gPack(items,PL,PW,kerf,rule,pick,stock,defs){
      (raportată), nu golește tot planul */
   const lim=400+items.length, left=[];
   let newNo=0;
-  /* D-340: locul liber al unei coli numai scade. Unde n-a încăput o piesă, nu mai încape nici una la fel, deci coala nu se mai încearcă:
+  /* D-342: locul liber al unei coli numai scade. Unde n-a încăput o piesă, nu mai încape nici una la fel, deci coala nu se mai încearcă:
      același plan, dar 2000 de bucăți nu mai blochează ecranul. */
   const from=new Map();
   for(const it of items){

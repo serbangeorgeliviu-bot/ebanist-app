@@ -122,7 +122,7 @@
     return o;
   }
 
-  /* D-340: forma unui proiect (fișier de la altcineva, server, memorie stricată). O listă care nu e listă sau un obiect care nu e obiect
+  /* D-342: forma unui proiect (fișier de la altcineva, server, memorie stricată). O listă care nu e listă sau un obiect care nu e obiect
      lăsa ecrane moarte («.map is not a function»), iar un număr uriaș de rafturi sau de bucăți îngheța pagina. Ce are forma bună rămâne neatins. */
   var SHAPE_LIST = ["defects", "grainSets", "worktops", "offers", "decor"], SHAPE_OBJ = ["survey", "saw", "cutDays", "site", "work", "look", "bedAt"];
   var CFG_LIST = ["partitions", "fronts", "appliances", "drawerBlocks", "cutouts", "customCuts", "pockets", "ledRuns", "shelfAt", "wineShelfAt", "slatAt", "backCols", "backCutouts", "backRails", "fillers"];
@@ -214,7 +214,7 @@
     return c;
   }
 
-  /* D-339: o setare numerică stricată (null = un NaN trecut prin JSON, text, negativ) bloca «Documente»; revine la valoarea implicită. `def` = setările implicite. */
+  /* D-341: o setare numerică stricată (null = un NaN trecut prin JSON, text, negativ) bloca «Documente»; revine la valoarea implicită. `def` = setările implicite. */
   function settingsNums(s, def) {
     Object.keys(def).forEach(function (k) {
       if (typeof def[k] !== "number") return;

@@ -947,5 +947,5 @@ a.chip-dark:hover{background:rgba(255,255,255,.18)}
 @media (prefers-reduced-motion:reduce){.prj-c img{transition:none}.prj-c:hover img{transform:none}}
 /* D-335: `hidden` ascunde și elementele cu display propriu (butoane, grile) */
 [hidden]{display:none!important}
-/* D-339: telefoane de 320 px: cuvintele lungi din titluri se despart, butoanele mari trec pe două rânduri; pagina nu mai alunecă lateral */
+/* D-341: telefoane de 320 px: cuvintele lungi din titluri se despart, butoanele mari trec pe două rânduri; pagina nu mai alunecă lateral */
 @media (max-width:379px){h1,h2,h3{overflow-wrap:break-word;hyphens:auto}.btn{white-space:normal;text-align:center}.top .btn{white-space:nowrap}.btn-xl{padding:10px 22px}}

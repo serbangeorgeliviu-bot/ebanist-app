@@ -147,7 +147,7 @@ describe("punctele de intrare din aplicație chiar o apelează", () => {
   });
 });
 
-test("D-340: forma unui proiect stricat se repară, iar unul sănătos rămâne neatins", () => {
+test("D-342: forma unui proiect stricat se repară, iar unul sănătos rămâne neatins", () => {
   const S = SAN;
   for (const j of ["abc", -5, {}, true, null]) {
     const r = S.project({ name: "x", pieces: [{ lung: 1, larg: 1, pz: 1e9 }], defects: j, offers: j, worktops: j, survey: { walls: j, obstacles: j }, layout: { a: null, b: { wall: 1 } },
@@ -163,7 +163,7 @@ test("D-340: forma unui proiect stricat se repară, iar unul sănătos rămâne 
   fs.readdirSync(dir).filter(f => /json$/.test(f)).forEach(f => walk(JSON.parse(fs.readFileSync(dir + "/" + f, "utf8"))));
   assert.ok(n >= 12, "proiecte demo: " + n);
 });
-test("D-340: tot ce cere pagina la pornire e în pachetul fără internet", () => {
+test("D-342: tot ce cere pagina la pornire e în pachetul fără internet", () => {
   const fs = require("fs"), path = require("path"), root = path.join(__dirname, ".."), rd = f => fs.readFileSync(path.join(root, f), "utf8");
   const sw = rd("app/sw.js"), html = rd("app/index.html");
   const need = [...html.matchAll(/<script[^>]+src="([^"]+)"/g), ...html.matchAll(/<link href="([^"]+)" rel="stylesheet"/g), ...rd("fonts/fonts.css").matchAll(/url\(([^)]+)\)/g)].map(m => m[1]).filter(u => !/^https?:/.test(u) && !u.includes("?rev="));   // ?rev= = calea de rezervă pentru un motor vechi din cache

@@ -1678,7 +1678,7 @@ input,select,textarea{border-radius:12px;background:var(--field);border-color:va
   .fab{bottom:calc(var(--nav-h) + 26px + env(safe-area-inset-bottom))}
   #v-build #btnGenerate{bottom:calc(var(--nav-h) + 22px + env(safe-area-inset-bottom))}
 }
-/* D-340: telefon culcat: antetul derulează cu pagina, bara de jos e pe un rând, ca 3D-ul să se vadă */
+/* D-342: telefon culcat: antetul derulează cu pagina, bara de jos e pe un rând, ca 3D-ul să se vadă */
 @media (max-width:1023px) and (max-height:480px) and (orientation:landscape){
   :root{--nav-h:44px}
   header{position:static}
@@ -6775,7 +6775,7 @@ const LS_AT_KEY="tagliapro_at";      // quando e stata scritta, per il confronto
 let lsSeen=null,lsSeenAt=0;           // D-320: ultima stare din localStorage pe care fila asta a citit-o sau a scris-o
 let bootFromLS=false;                // l'avvio ha trovato qualcosa in localStorage?
 
-function setOf(x){ const d=defaultState().settings; return EBSanitize.settingsNums(Object.assign({},d,x||{}),d); }   // D-339
+function setOf(x){ const d=defaultState().settings; return EBSanitize.settingsNums(Object.assign({},d,x||{}),d); }   // D-341
 function loadState(){
   try{const raw=localStorage.getItem(LS_KEY);if(raw){const s=JSON.parse(raw);if(s&&s.projects){lsSeen=raw;lsSeenAt=lsSavedAt();s.settings=setOf(s.settings);if(!Array.isArray(s.stock))s.stock=[];stampGeomVersion(s);bootFromLS=true;return s;}}}catch(e){}
   return defaultState();
@@ -6792,7 +6792,7 @@ function stampGeomVersion(st){
   if(st&&!Array.isArray(st.projects)) st.projects=[];
   if(st) st.projects=st.projects.filter(p=>p&&typeof p==="object"&&!Array.isArray(p)).map(p=>{
     p.pieces=Array.isArray(p.pieces)?p.pieces.filter(x=>x&&typeof x==="object"&&!Array.isArray(x)):[];
-    return EBSanitize.shape(p);   // D-340
+    return EBSanitize.shape(p);   // D-342
   });
   for(const p of (st&&st.projects)||[]){
     if(p.geomVersion==null) p.geomVersion=1;
@@ -8802,7 +8802,7 @@ function gsMark(r){
 }
 /* conturul util al colii, după îndreptare */
 function trimRect(tr,L,W,col,sw){ return tr&&(tr.x||tr.y)?`<rect class="trimz" x="${tr.x}" y="${tr.y}" width="${L-2*tr.x}" height="${W-2*tr.y}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-dasharray="${sw*5} ${sw*4}"/>`:""; }
-/* pe ecran, același desen stă în mai multe locuri (Debitare, Documente): fiecare cu hașurile lui. Documentele rămân cu id-uri fixe: același proiect = același text (D-339) */
+/* pe ecran, același desen stă în mai multe locuri (Debitare, Documente): fiecare cu hașurile lui. Documentele rămân cu id-uri fixe: același proiect = același text (D-341) */
 function panelSvgUi(...a){ const u="-p"+(++SVG_UID); return panelSvg(...a).replace(/(id="|url\(#)(wst|dfp)(?=[")])/g,"$1$2"+u); }
 function panelSvg(pan,PL,PW,kerf,stockMin,codeOf){
   const rects=pan.rects.map(r=>{
@@ -18402,7 +18402,7 @@ function jpgMark(cv){
     cx.fillText("ebanist.com",cv.width-fs,cv.height-Math.round(fs*.6)); cx.restore();
   }catch(e){}
 }
-/* D-339: un model SVG (hașură, decupaj) cu același id în două desene se ia din primul; dacă acela e pe un ecran ascuns, pe hârtie nu apare nimic.
+/* D-341: un model SVG (hașură, decupaj) cu același id în două desene se ia din primul; dacă acela e pe un ecran ascuns, pe hârtie nu apare nimic.
    Fiecare desen tipărit primește id-urile lui. */
 let SVG_UID=0;
 function svgOwnIds(root){

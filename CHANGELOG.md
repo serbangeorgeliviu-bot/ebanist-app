@@ -3,18 +3,16 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
-## 5.237.2 — 1 ianuarie 2027
+## 5.237.2 — 2 ianuarie 2027
 
-**Cantități mari, proiecte stricate, telefon culcat (D-340).**
+**Cantități mari, proiecte stricate, telefon culcat (D-342).**
 
 - Planul de tăiere și «Documente» nu se mai blochează la multe bucăți. La 2000 de bucăți identice se așteptau 5–7 secunde, iar la 9999 aplicația îngheța. Planul rezultat este același.
 - Un fișier de proiect cu date stricate nu mai lasă ecrane moarte și nu mai blochează pagina: partea stricată se scoate, restul se deschide.
 - Cu telefonul culcat, 3D-ul se vede: antetul derulează cu pagina, bara de jos e pe un rând.
 - Fără internet, după o actualizare, rămân literele aplicației și comenzile Atelier.
 
-## 5.237.1 — 1 ianuarie 2027
-
-**Plan de tăiere tipărit, setări, nume lungi (D-339).**
+**Plan de tăiere tipărit, setări, nume lungi (D-341).**
 
 - Pe planul de tăiere tipărit apar iar hașurile: roșu la zonele de defect, gri la rest. Pe ecran se vedeau, pe hârtie lipseau.
 - O setare de preț sau de cotă stricată nu mai blochează fila «Documente»: revine la valoarea implicită, celelalte rămân.
