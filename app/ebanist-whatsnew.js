@@ -29,6 +29,15 @@
   };
 
   var RELEASES = [
+    { v: "5.238.0", date: "2027-01-02", t: {
+      en: { title: "Obstacles with their material", items: ["In Survey, next to the colour, choose what a door, window, socket, radiator, pipe, column or beam is made of: wood, painted, plastic, aluminium, steel, glass, stone and more. You see it in “Room in 3D”."] },
+      ro: { title: "Obstacolele, cu materialul lor", items: ["În Releveu, lângă culoare, alegi din ce e făcută o ușă, o fereastră, o priză, un calorifer, o țeavă, un stâlp sau o grindă: lemn, vopsit, plastic, aluminiu, oțel, sticlă, piatră și altele. Se vede în «Camera în 3D»."] },
+      it: { title: "Gli ostacoli con il loro materiale", items: ["Nel Rilievo, accanto al colore, scegli di che materiale è una porta, una finestra, una presa, un calorifero, un tubo, una colonna o una trave: legno, verniciato, plastica, alluminio, acciaio, vetro, pietra e altri. Lo vedi in «Camera in 3D»."] },
+      fr: { title: "Les obstacles avec leur matériau", items: ["Dans le Relevé, à côté de la couleur, choisissez le matériau d’une porte, d’une fenêtre, d’une prise, d’un radiateur, d’un tuyau, d’une colonne ou d’une poutre : bois, peint, plastique, aluminium, acier, verre, pierre et d’autres. Il se voit dans « Pièce en 3D »."] },
+      de: { title: "Hindernisse mit ihrem Material", items: ["Im Aufmaß wählen Sie neben der Farbe, woraus Tür, Fenster, Steckdose, Heizkörper, Rohr, Säule oder Balken besteht: Holz, lackiert, Kunststoff, Aluminium, Stahl, Glas, Stein und mehr. Zu sehen in „Raum in 3D“."] },
+      pl: { title: "Przeszkody z ich materiałem", items: ["W Pomiarze, obok koloru, wybierasz, z czego są drzwi, okno, gniazdko, grzejnik, rura, słup lub belka: drewno, malowane, plastik, aluminium, stal, szkło, kamień i inne. Widać to w „Pomieszczenie w 3D”."] },
+      es: { title: "Los obstáculos, con su material", items: ["En Medición, junto al color, eliges de qué es una puerta, una ventana, un enchufe, un radiador, un tubo, una columna o una viga: madera, pintado, plástico, aluminio, acero, vidrio, piedra y más. Se ve en «Habitación en 3D»."] }
+    } },
     { v: "5.237.0", date: "2027-01-01", t: {
       en: { title: "A magnifier, in the plan and in 3D", items: ["Tap “Magnifier” in Survey, in “Room in 3D” or in the 3D view. A small round window follows the mouse and shows what is under it, enlarged. On a phone, press and hold, then move your finger."] },
       ro: { title: "O lupă, în plan și în 3D", items: ["Apasă «Lupă» în Releveu, în «Camera în 3D» sau în vederea 3D. O ferestruică rotundă urmează mouse-ul și arată mărit ce e sub el. Pe telefon ții apăsat, apoi muți degetul."] },

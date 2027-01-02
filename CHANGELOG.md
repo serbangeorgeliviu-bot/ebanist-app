@@ -3,7 +3,7 @@
 Formatul: ce s-a schimbat pentru cine folosește aplicația, nu lista de
 commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 
-## 5.237.2 — 2 ianuarie 2027
+## 5.238.1 — 2 ianuarie 2027
 
 **Cantități mari, proiecte stricate, telefon culcat (D-342).**
 
@@ -19,6 +19,10 @@ commit-uri. Versiunile mai vechi de 4.25.0 se citesc din istoricul git.
 - Pe telefon, numele lungi ale corpurilor și ale materialelor trec pe rândul următor, nu se mai taie.
 
 **Site:** opt pagini alunecau lateral pe telefoane de 320 px; acum încap. `/favicon.ico` răspunde.
+
+## 5.238.0 — 2 ianuarie 2027
+
+**Obstacolele din Releveu au și material (D-340).** Sub «Culoare» alegi din ce e făcut: lemn, vopsit, plastic, aluminiu, oțel, cupru, sticlă, beton sau piatră, numai ce are sens pentru tipul respectiv. Se vede în «Camera în 3D», cu sau fără o culoare aleasă; o ușă de sticlă lasă să se vadă prin ea. «Evidențiază» arată în continuare culorile de tip. Distinta și devizul nu se schimbă.
 
 ## 5.237.1 — 1 ianuarie 2027
 
