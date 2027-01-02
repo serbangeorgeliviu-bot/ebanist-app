@@ -13561,7 +13561,7 @@ function render3D(svgEl,cfg,view,opts){
        si colorava tutto col predefinito di progetto, e la stanza usciva bianca
        qualunque materiale avesse scelto. Colore pieno: le venature (#wgB…)
        esistono solo per il materiale unico. */
-    const bm=b.matId&&b.matId.indexOf("__ob_")===0?{c:EBRoom3D.COLORS[b.matId.slice(5)]}:b.mat?matById(b.mat):null;   /* D-337: culoarea obstacolului și fără WebGL */
+    const bm=b.matId&&b.matId.indexOf("__ob_")===0?{c:EBRoom3D.readKey(b.matId).hex}:b.mat?matById(b.mat):null;   /* D-337: culoarea obstacolului și fără WebGL */
     const bc=bm?(bm.c||bc0):bc0, fc=bm?(bm.c||fc0):fc0;
     const woodB=bm?false:woodB0, woodF=bm?false:woodF0;
     /* prisma a base poligonale: cilindri, ovali e angoli raccordati passano di
@@ -23254,7 +23254,7 @@ function obLeafHtml(o){
     h+=`<div class="svob-lf" data-lf="${id}">${obLeafNote(o)}</div>`;
   }
   if(E.canColor(o.type)){ const c=E.colorOf(o);
-    h+=`<div class="f"><label for="o_col_${id}">${esc(t("obColor"))}${c?`<span class="obsw" style="background:${E.COLORS[c]}" aria-hidden="true"></span>`:""}</label><select id="o_col_${id}" data-k="col" data-id="${id}"><option value="">${esc(t("obAuto"))}</option>${Object.keys(E.COLORS).map(k=>`<option value="${k}"${c===k?" selected":""}>${esc(t("obc_"+k))}</option>`).join("")}</select></div>`; }
+    h+=`<div class="f2"><div class="f"><label for="o_col_${id}">${esc(t("obColor"))}${c?`<span class="obsw" style="background:${E.COLORS[c]}" aria-hidden="true"></span>`:""}</label><select id="o_col_${id}" data-k="col" data-id="${id}"><option value="">${esc(t("obAuto"))}</option>${Object.keys(E.COLORS).map(k=>`<option value="${k}"${c===k?" selected":""}>${esc(t("obc_"+k))}</option>`).join("")}</select></div>${sel("mt","obMat",E.matOf(o),[["","obAuto"],...E.matsOf(o.type).map(k=>[k,"obm_"+k])])}</div>`; }
   return h;
 }
 function obLeafNote(o){
@@ -23307,7 +23307,7 @@ function renderSurveyObstacles(){
       const sv2=survey(); const o=sv2.obstacles.find(x=>x.id===inp.dataset.id); if(!o) return;
       const k=inp.dataset.k;
       if(k==="type"||k==="wall") o[k]=inp.value||null;
-      else if(k==="op"||k==="hg"||k==="col"||k==="lv"){ if(inp.value) o[k]=k==="lv"?+inp.value:inp.value; else{ delete o[k]; if(k==="op") delete o.lv; if(k==="lv") delete o.op; }
+      else if(k==="op"||k==="hg"||k==="col"||k==="mt"||k==="lv"){ if(inp.value) o[k]=k==="lv"?+inp.value:inp.value; else{ delete o[k]; if(k==="op") delete o.lv; if(k==="lv") delete o.op; }
         if(k==="op"||k==="lv") obLeafFill(o); }
       else if(k==="lw"){ const v=mmOf(inp); if(v>0) o.lw=v; else delete o.lw; }
       else if(k==="name") o.name=inp.value.slice(0,40);
@@ -27066,12 +27066,12 @@ persist();
 setTimeout(()=>{ try{ checkGeomVersion(); }catch(e){} },1200);
 </script>
 <script>
-const APP_VER="5.237.1"; /* APP_VER-MARKER */
+const APP_VER="5.238.0"; /* APP_VER-MARKER */
 /* DEVE combaciare con CACHE in sw.js. Se restano indietro l'uno rispetto
    all'altro, «Verifica aggiornamenti» scrive la pagina nuova in una cache
    che il service worker cancella appena si attiva: l'aggiornamento sembra
    riuscito e al riavvio successivo torna la versione vecchia. */
-const SW_CACHE="ebanist-v454";
+const SW_CACHE="ebanist-v455";
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

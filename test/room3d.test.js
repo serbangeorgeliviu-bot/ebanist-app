@@ -61,3 +61,21 @@ test("D-337: texte în 7 limbi, aceleași chei, nimic gol", () => {
   for (const l in R.I18N) { assert.deepEqual(Object.keys(R.I18N[l]), k); for (const x of k) { assert.ok(R.I18N[l][x], l + x); assert.deepEqual(R.I18N[l][x].match(/\{\w\}/g), R.I18N.en[x].match(/\{\w\}/g), l + x); } }
   for (const c in R.COLORS) assert.ok(R.I18N.en["obc_" + c]);
 });
+
+/* D-340: materialul obstacolului */
+const MT = (o, opt) => R.build(W, 2500, [Object.assign({ wall: "a", fromCorner: 200, fromFloor: 300, w: 900, h: 2000 }, o)], at, opt).boxes;
+test("D-340: materialul ales, cu sau fără culoare; fără el, desenul de dinainte; unul nepotrivit tipului sau necunoscut nu trece", () => {
+  const m = (o, opt) => MT(o, opt).find(b => b.kind === "p").matId;
+  assert.equal(m({ type: "calorifero", mt: "alu" }), "__ob_~alu"); assert.equal(m({ type: "calorifero", mt: "alu", col: "black" }), "__ob_black~alu"); assert.equal(m({ type: "calorifero", col: "black" }), "__ob_black");
+  for (const mt of ["wood", "constructor", "", 7, null]) assert.equal(m({ type: "calorifero", mt }), "__whitemetal");
+  assert.equal(m({ type: "calorifero", mt: "alu" }, { mark: true }), "__ob_yellow"); assert.equal(m({ type: "calorifero", mt: "alu", col: "black" }, { mark: true }), "__ob_black~alu");
+});
+test("D-340: ușa de sticlă are foaia de sticlă și tocul plin, închisă, deschisă și fără deschidere aleasă; «Evidențiază» o arată plină", () => {
+  for (const o of [{}, { op: "in", lv: 1 }, { op: "slide", lv: 2 }]) for (const open of [false, true]) { const b = MT(Object.assign({ type: "porta", mt: "glass" }, o), { open }); assert.equal(b.filter(q => q.kind === "g").length, o.lv || 1); assert.ok(!b.some(q => q.matId === "__beech" || /glass/.test(q.matId || ""))); }
+  assert.ok(MT({ type: "porta", mt: "glass", col: "black" }).some(q => q.matId === "__ob_black")); assert.ok(!MT({ type: "porta", mt: "glass" }, { mark: true }).some(q => q.kind === "g"));
+  assert.ok(!R.matsOf("finestra").includes("glass"));
+});
+test("D-340: fiecare tip colorabil are materiale, toate cunoscute și cu nume; cheia se citește înapoi", () => {
+  for (const t of R.TYPES) { assert.equal(R.matsOf(t).length > 0, R.canColor(t), t); for (const k of R.matsOf(t)) { assert.ok(R.MATS[k], k); assert.ok(R.I18N.en["obm_" + k], k); } }
+  assert.deepEqual(R.readKey("__ob_red"), { mat: null, hex: R.COLORS.red }); assert.deepEqual(R.readKey("__ob_red~alu"), { mat: "alu", hex: R.COLORS.red }); assert.deepEqual(R.readKey("__ob_~wood"), { mat: "wood", hex: R.MATS.wood.c }); assert.deepEqual(R.readKey("__ob_constructor~toString"), { mat: null, hex: "#8b9096" });
+});

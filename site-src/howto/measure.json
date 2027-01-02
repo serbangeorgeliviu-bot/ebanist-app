@@ -204,7 +204,7 @@
       "Alege la **Tip** ce este. Dacă nu e în listă, alege **Altele** și scrie la **Ce este** despre ce e vorba.",
       "Alege peretele la **Pe perete** și scrie distanța de la colț și de la podea.",
       "Scrie lățimea și înălțimea, apoi verifică semnul de pe plan.",
-      "La uși și ferestre alege **Canaturi** și **Deschidere**: aplicația propune după lățime, tu confirmi. La **Culoare** poți da fiecărui obstacol altă culoare."
+      "La uși și ferestre alege **Canaturi** și **Deschidere**: aplicația propune după lățime, tu confirmi. La **Culoare** și **Material** spui cum arată fiecare obstacol; le vezi în 3D."
      ],
      "tip": "După **Completează generatorul**, prizele, întrerupătoarele și țevile de pe peretele cel mai lung, cu toate cotele scrise, devin decupaje în spate. Caloriferele, grinzile, ușile și ferestrele le rezolvi tu."
     },
@@ -217,7 +217,7 @@
       "Under **Type**, choose what it is. If it is not in the list, choose **Other** and write it under **What it is**.",
       "Choose the wall under **On wall** and enter the distance from the corner and from the floor.",
       "Enter the width and height, then check the mark on the plan.",
-      "For doors and windows, choose **Leaves** and **Opening**: the app suggests from the width, you confirm. Under **Colour** you can give each obstacle its own colour."
+      "For doors and windows, choose **Leaves** and **Opening**: the app suggests from the width, you confirm. Under **Colour** and **Material** you say what each obstacle looks like; you see it in 3D."
      ],
      "tip": "After **Fill the builder**, sockets, switches and pipes on the longest wall with all dimensions filled in become cut-outs in the back panel. Radiators, beams, doors and windows are for you to solve."
     },
@@ -230,7 +230,7 @@
       "In **Tipo** scegli che cos'è. Se non è nell'elenco, scegli **Altro** e scrivilo in **Che cos'è**.",
       "Scegli la parete in **Su parete** e scrivi la distanza dall'angolo e da terra.",
       "Scrivi larghezza e altezza, poi controlla il segno in pianta.",
-      "Per porte e finestre scegli **Ante** e **Apertura**: l'app propone in base alla larghezza, tu confermi. In **Colore** puoi dare a ogni ostacolo il suo colore."
+      "Per porte e finestre scegli **Ante** e **Apertura**: l'app propone in base alla larghezza, tu confermi. In **Colore** e **Materiale** indichi com'è fatto ogni ostacolo; lo vedi in 3D."
      ],
      "tip": "Dopo **Compila il generatore**, prese, interruttori e tubi sulla parete più lunga, con tutte le quote scritte, diventano ritagli nello schienale. Caloriferi, travi, porte e finestre li risolvi tu."
     },
@@ -243,7 +243,7 @@
       "Dans **Type**, choisissez ce que c'est. S'il n'est pas dans la liste, choisissez **Autre** et écrivez-le dans **Ce que c’est**.",
       "Choisissez le mur dans **Sur le mur** et saisissez la distance depuis l'angle et depuis le sol.",
       "Saisissez la largeur et la hauteur, puis vérifiez le repère sur le plan.",
-      "Pour les portes et fenêtres, choisissez **Vantaux** et **Ouverture** : l'application propose selon la largeur, vous confirmez. Dans **Couleur**, chaque obstacle peut avoir la sienne."
+      "Pour les portes et fenêtres, choisissez **Vantaux** et **Ouverture** : l'application propose selon la largeur, vous confirmez. Avec **Couleur** et **Matériau**, vous indiquez l'aspect de chaque obstacle ; il se voit en 3D."
      ],
      "tip": "Après **Remplir le générateur**, les prises, interrupteurs et tuyaux du mur le plus long, avec toutes leurs cotes, deviennent des découpes dans le dos. Les radiateurs, poutres, portes et fenêtres restent à traiter par vous."
     },
@@ -256,7 +256,7 @@
       "Wählen Sie unter **Typ**, was es ist. Steht es nicht in der Liste, wählen Sie **Sonstiges** und schreiben Sie es unter **Was es ist**.",
       "Wählen Sie die Wand unter **An Wand** und tragen Sie den Abstand von der Ecke und vom Boden ein.",
       "Tragen Sie Breite und Höhe ein und prüfen Sie das Zeichen im Plan.",
-      "Bei Türen und Fenstern wählen Sie **Flügel** und **Öffnung**: Die App schlägt nach der Breite vor, Sie bestätigen. Unter **Farbe** kann jedes Hindernis seine eigene Farbe haben."
+      "Bei Türen und Fenstern wählen Sie **Flügel** und **Öffnung**: Die App schlägt nach der Breite vor, Sie bestätigen. Unter **Farbe** und **Material** geben Sie an, wie jedes Hindernis aussieht; zu sehen in 3D."
      ],
      "tip": "Nach **Konfigurator ausfüllen** werden Steckdosen, Schalter und Rohre an der längsten Wand, wenn alle Maße eingetragen sind, zu Ausschnitten in der Rückwand. Heizkörper, Unterzüge, Türen und Fenster lösen Sie selbst."
     },
@@ -269,7 +269,7 @@
       "W polu **Typ** wybierz, co to jest. Jeśli nie ma tego na liście, wybierz **Inne** i wpisz to w polu **Co to jest**.",
       "Wybierz ścianę w polu **Na ścianie** i wpisz odległość od narożnika i od podłogi.",
       "Wpisz szerokość i wysokość, a potem sprawdź znak na planie.",
-      "Przy drzwiach i oknach wybierz **Skrzydła** i **Otwieranie**: aplikacja proponuje według szerokości, Ty potwierdzasz. W polu **Kolor** każda przeszkoda może mieć własny kolor."
+      "Przy drzwiach i oknach wybierz **Skrzydła** i **Otwieranie**: aplikacja proponuje według szerokości, Ty potwierdzasz. W polach **Kolor** i **Materiał** podajesz, jak wygląda każda przeszkoda; widać to w 3D."
      ],
      "tip": "Po użyciu **Wypełnij konfigurator** gniazdka, włączniki i rury na najdłuższej ścianie, z kompletem wymiarów, stają się wycięciami w plecach. Grzejniki, belki, drzwi i okna rozwiązujesz samodzielnie."
     },
@@ -282,7 +282,7 @@
       "En **Tipo**, elige qué es. Si no está en la lista, elige **Otro** y escríbelo en **Qué es**.",
       "Elige la pared en **En la pared** y escribe la distancia desde la esquina y desde el suelo.",
       "Escribe el ancho y el alto, y comprueba la marca en el plano.",
-      "En puertas y ventanas elige **Hojas** y **Apertura**: la aplicación propone según el ancho y tú confirmas. En **Color** puedes dar a cada obstáculo su propio color."
+      "En puertas y ventanas elige **Hojas** y **Apertura**: la aplicación propone según el ancho y tú confirmas. En **Color** y **Material** indicas cómo es cada obstáculo; se ve en 3D."
      ],
      "tip": "Después de **Rellenar el configurador**, los enchufes, interruptores y tuberías de la pared más larga, con todas sus cotas, pasan a ser recortes en la trasera. Los radiadores, vigas, puertas y ventanas los resuelves tú."
     }

@@ -450,7 +450,11 @@ function materialBase(key) {
   } else if (key === "__whitemetal") {
     m = new THREE.MeshStandardMaterial({ color: 0xf1f0ec, roughness: .35, metalness: .25 });
   } else if (typeof key === "string" && key.startsWith("__ob_")) {   /* D-337: culoarea aleasă pentru un obstacol din Releveu */
-    m = new THREE.MeshStandardMaterial({ color: new THREE.Color((window.EBRoom3D && EBRoom3D.COLORS[key.slice(5)]) || "#8b9096"), roughness: .55, metalness: 0 });
+    const q = window.EBRoom3D ? EBRoom3D.readKey(key) : { hex: "#8b9096" }, color = new THREE.Color(q.hex), tx = { wood: "oak", concrete: "concrete", stone: "stone" }[q.mat];
+    if (tx) {   /* D-340: aceleași texturi ca la plăcile din catalog, colorate cu ce a ales omul */
+      const g = GRAIN_KINDS[tx]; m = new THREE.MeshPhysicalMaterial({ color, roughness: g.roughness || .6, clearcoat: g.clearcoat != null ? g.clearcoat : .15, clearcoatRoughness: .5 });
+      grainApply(tx, m); triplanar(m, { scale: [1 / g.m, 1 / g.m], bump: g.bump, rough: g.rough });
+    } else m = new THREE.MeshStandardMaterial(Object.assign({ color, roughness: .55, metalness: 0 }, { paint: { roughness: .32, envMapIntensity: 1.1 }, pvc: { roughness: .6 }, alu: { roughness: .45, metalness: .85, envMapIntensity: 1.1 }, steel: { roughness: .28, metalness: .95, envMapIntensity: 1.25 }, copper: { roughness: .3, metalness: .95, envMapIntensity: 1.2 }, glass: { roughness: .05, metalness: .1, envMapIntensity: 1.4 } }[q.mat]));
   } else if (key === "__ceramic") {
     m = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: .15, metalness: 0, envMapIntensity: 1.2 });
   } else if (key === "__woodknob") {

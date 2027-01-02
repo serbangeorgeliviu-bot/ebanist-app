@@ -9552,6 +9552,35 @@ head("Scheda di montaggio — tutti i tipi di corpo, passo per passo (5.119.1)")
     await c.close();
   }
 
+  /* D-340: materialul unui obstacol din Releveu, ales din listă și văzut în 3D */
+  {
+    head("Materialul obstacolelor (D-340)");
+    const c = await browser.newContext({ viewport: { width: 390, height: 820 }, serviceWorkers: "block" }), p = await c.newPage(), errs = []; p.on("pageerror", e => errs.push(String(e)));
+    await p.goto(URL, { waitUntil: "load" }); await p.waitForFunction(() => window.EBRoom3D && window.MAT_LOADED === true);
+    const d = await p.evaluate(async () => {
+      const o = {}, w = ms => new Promise(r => setTimeout(r, ms)), q = { id: uid(), name: "P340", date: dayISO(), pieces: [], geomVersion: GEOM_VERSION };
+      closeSheets(); state.lang = "ro"; state.projects.unshift(q); state.activeId = q.id; persist(); setView("survey"); await w(200);
+      const sv = survey(); sv.walls = [4200, 3100, 4200, 3100].map((len, i) => ({ id: "w" + i, len, angle: 90, bow: null })); sv.heights = [2550, 2550, 2550]; sv.wallH = 2550;
+      const ob = (id, type, x, y, W, h, d) => ({ id, type, wall: "w0", fromCorner: x, fromFloor: y, w: W, h, d });
+      sv.obstacles = [ob("st", "colonna", 60, 0, 300, 2550, 200), ob("dr", "porta", 450, 0, 800, 2100), ob("gl", "porta", 1350, 0, 800, 2100), ob("cl", "calorifero", 2300, 150, 700, 600, 100), ob("fn", "finestra", 2300, 950, 900, 1300), ob("tb", "tubo", 3300, 0, 60, 2550, 60), ob("pz", "presa", 3450, 1100, 80, 80), ob("gr", "trave", 3600, 2250, 550, 300, 250)];
+      persist(); renderSurvey(); await w(200);
+      const row = id => document.querySelector('[data-orow="' + id + '"]'), get = id => survey().obstacles.find(x => x.id === id), set = async (id, k, v) => { const e = row(id).querySelector('[data-k="' + k + '"]'); e.value = v; e.dispatchEvent(new Event("change", { bubbles: true })); await w(40); };
+      const ids = () => roomShell(roomLayout()).boxes.filter(b => b.kind !== "w").map(b => b.kind === "g" ? "g" : b.matId), was = ids().join(); o.none = !/~/.test(was); o.opts = [...row("dr").querySelector('[data-k="mt"]').options].map(x => x.textContent).join();
+      for (const [id, m] of [["st", "stone"], ["dr", "wood"], ["gl", "glass"], ["cl", "alu"], ["fn", "alu"], ["tb", "copper"], ["pz", "steel"], ["gr", "concrete"]]) await set(id, "mt", m);
+      await set("fn", "col", "black"); o.ids = [...new Set(ids())].sort().join(" "); o.sel = row("cl").querySelector('[data-k="mt"]').value; o.foc = document.activeElement && document.activeElement.dataset.k;
+      o.fits = [...document.querySelectorAll("#svObstacles select, #svObstacles input")].every(e => { const r = e.getBoundingClientRect(); return r.right <= innerWidth && (e.labels && e.labels.length || e.getAttribute("aria-label")); });
+      o.saved = JSON.parse(localStorage.getItem("tagliapro")).projects.find(x => x.id === q.id).survey.obstacles.map(x => x.mt).join(); o.pieces = proj().pieces.length;
+      await set("cl", "type", "presa"); o.valid = ids().includes("__ob_~alu"); await set("cl", "type", "colonna"); o.drop = [row("cl").querySelector('[data-k="mt"]').value, ids().includes("__plastic")]; await set("cl", "type", "calorifero");
+      await set("cl", "mt", ""); o.clear = get("cl").mt === undefined; await set("cl", "mt", "alu");
+      $("btnRoom3D").click(); await w(1500); o.gl = GL3D.ok; return o;
+    }).catch(e => ({ err: String(e) }));
+    if (process.env.SHOT340) { await p.setViewportSize({ width: 1100, height: 820 }); await p.waitForTimeout(1500); await p.screenshot({ path: process.env.SHOT340 + "-3d.png" }); await p.setViewportSize({ width: 390, height: 820 }); await p.evaluate(() => { closeSheets(); const e = document.querySelector('[data-orow="dr"]'); for (let q = e; q; q = q.parentElement) if (q.tagName === "DETAILS") q.open = true; e.scrollIntoView(); }); await p.waitForTimeout(400); await p.screenshot({ path: process.env.SHOT340 + "-form.png" }); console.log(JSON.stringify(d)); }
+    ok("D-340: fiecare obstacol ia materialul ales; fără alegere, desenul de dinainte", !d.err && d.none && d.ids === "__ob_black~alu __ob_~alu __ob_~concrete __ob_~copper __ob_~steel __ob_~stone __ob_~wood __whitemetal g", JSON.stringify(d));
+    ok("D-340: lista ușii are numai materiale de ușă; alegerea se salvează, se poate scoate și nu rămâne pe un tip nepotrivit", !d.err && d.opts === "Automată,Lemn,Vopsit,Plastic (PVC),Aluminiu,Oțel,Sticlă" && d.sel === "alu" && d.saved === "stone,wood,glass,alu,alu,copper,steel,concrete" && d.valid && d.drop[0] === "" && d.drop[1] && d.clear, JSON.stringify(d));
+    ok("D-340: formularul încape pe telefon, cu etichete; distinta neatinsă; fără erori", !d.err && d.fits && d.pieces === 0 && !errs.length, JSON.stringify(d) + errs.join("|"));
+    await c.close();
+  }
+
   /* D-338: lupa în plan, în «Camera în 3D» și în vizor; numai privește, nu schimbă vederea sau selecția */
   {
     head("Lupa (D-338)");
