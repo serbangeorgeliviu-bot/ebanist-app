@@ -146,3 +146,27 @@ describe("punctele de intrare din aplicație chiar o apelează", () => {
     assert.ok(!/(data-id|data-del|data-ddel|data-mid)="\$\{[a-z]\.id\}"/.test(sinks), "un id de releveu/material ajunge neescapat într-un atribut");
   });
 });
+
+test("D-342: forma unui proiect stricat se repară, iar unul sănătos rămâne neatins", () => {
+  const S = SAN;
+  for (const j of ["abc", -5, {}, true, null]) {
+    const r = S.project({ name: "x", pieces: [{ lung: 1, larg: 1, pz: 1e9 }], defects: j, offers: j, worktops: j, survey: { walls: j, obstacles: j }, layout: { a: null, b: { wall: 1 } },
+      configs: { c: null, d: { type: "standard", L: 1e9, tram: 1e9, doors: 1e9, shelves: 3, fronts: 5 } } }).value;
+    for (const k of ["defects", "offers", "worktops"]) assert.ok(!(k in r) || Array.isArray(r[k]), k + " " + JSON.stringify(j));
+    assert.deepEqual([r.survey.walls, r.survey.obstacles], [[], []]);
+    assert.deepEqual(Object.keys(r.layout), ["b"]); assert.deepEqual(Object.keys(r.configs), ["d"]);
+    const d = r.configs.d; assert.deepEqual([d.L, d.tram, d.doors, d.shelves, "fronts" in d], [20000, 60, 60, 3, false]);
+    assert.equal(r.pieces[0].pz, 9999);
+  }
+  const dir = require("path").join(__dirname, "../app/demo"), fs = require("fs"); let n = 0;
+  const walk = o => { if (!o || typeof o !== "object") return; if (Array.isArray(o.pieces) && o.configs) { n++; const a = JSON.stringify(o); assert.equal(JSON.stringify(S.shape(JSON.parse(a))), a, o.name); return; } Object.values(o).forEach(walk); };
+  fs.readdirSync(dir).filter(f => /json$/.test(f)).forEach(f => walk(JSON.parse(fs.readFileSync(dir + "/" + f, "utf8"))));
+  assert.ok(n >= 12, "proiecte demo: " + n);
+});
+test("D-342: tot ce cere pagina la pornire e în pachetul fără internet", () => {
+  const fs = require("fs"), path = require("path"), root = path.join(__dirname, ".."), rd = f => fs.readFileSync(path.join(root, f), "utf8");
+  const sw = rd("app/sw.js"), html = rd("app/index.html");
+  const need = [...html.matchAll(/<script[^>]+src="([^"]+)"/g), ...html.matchAll(/<link href="([^"]+)" rel="stylesheet"/g), ...rd("fonts/fonts.css").matchAll(/url\(([^)]+)\)/g)].map(m => m[1]).filter(u => !/^https?:/.test(u) && !u.includes("?rev="));   // ?rev= = calea de rezervă pentru un motor vechi din cache
+  assert.ok(need.length > 50);
+  for (const u of need) { assert.ok(sw.includes('"' + u + '"'), u + " lipsește din sw.js"); assert.ok(fs.existsSync(path.join(root, u[0] === "/" ? u : "app/" + u)), u); }
+});
